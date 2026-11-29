@@ -757,3 +757,34 @@ body.mode-study .only-practice { display: block; }
 .set-actions { margin-top: .6rem; }
 .set-form h4 { font-family: var(--serif); margin: 0 0 .5rem; }
 .print-doc { font-family: var(--sans); }
+
+/* ================= Herramientas: analizador, set lists, joke web ================= */
+.an-texto { line-height: 2.1; font-size: 1.02rem; }
+.an-frase { cursor: pointer; border-radius: 6px; padding: 1px 2px; transition: background .15s; }
+.an-frase:hover { background: #f0eaf7; }
+.an-frase.sel { outline: 2px solid #663399; background: #f0eaf7; }
+.an-chip { display: inline-block; color: #fff; font-size: .62rem; font-weight: 700; padding: 1px 7px; border-radius: 999px; margin-right: 4px; vertical-align: middle; text-transform: uppercase; letter-spacing: .04em; }
+.an-frase.t-remate .an-frag, .an-frase.t-punch .an-frag { font-weight: 700; }
+.an-tipos { display: flex; flex-wrap: wrap; gap: 6px; }
+.an-tipos .an-tipo { border-left-width: 4px; border-left-style: solid; }
+.pastillas { display: flex; flex-wrap: wrap; gap: 6px; }
+.pastilla { color: #fff; font-size: .68rem; font-weight: 700; padding: 2px 9px; border-radius: 999px; }
+
+.sl-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 8px 10px; border: 1px solid #e4e0ec; border-radius: 8px; margin-bottom: 6px; background: #fff; }
+.sl-row:nth-child(even) { background: #faf9fc; }
+.sl-orden { font-weight: 800; color: #663399; min-width: 24px; }
+.sl-titulo { flex: 1 1 220px; }
+.sl-mini { display: inline-flex; align-items: center; gap: 4px; font-size: .8rem; color: #555; }
+.sl-mini .in { width: 74px; padding: 4px 6px; }
+.sl-check input { margin: 0 4px 0 0; }
+.sl-btns { display: inline-flex; gap: 4px; }
+.sl-add { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; align-items: center; }
+.sl-add .in { max-width: 320px; }
+
+.jw-web { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-start; justify-content: center; padding: 14px; border: 1px dashed #cfc7e0; border-radius: 12px; margin-bottom: 10px; background: #fbfaff; }
+.jw-centro { background: #663399; color: #fff; font-weight: 800; padding: 14px 18px; border-radius: 999px; max-width: 220px; text-align: center; }
+.jw-rama { width: 230px; background: #fff; border: 1px solid #e4e0ec; border-radius: 10px; padding: 8px; box-shadow: 0 1px 3px rgba(60,40,100,.08); }
+.jw-rama .jw-sub { margin: 6px 0; font-size: .85rem; }
+.jw-colision-form { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+.jw-colision-form .in { max-width: 260px; }
+.jw-x { font-weight: 800; color: #c62828; }

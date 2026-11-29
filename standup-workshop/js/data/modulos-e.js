@@ -416,7 +416,12 @@ window.DATA.modulos.push(
         <li><strong>Agradece al productor y al técnico,</strong> y pregunta cómo funciona la sala antes de asumir. Los novatos que preguntan antes de escena rara vez estrenan desastres logísticos.</li>
         <li><strong>Cuida a quien viene contigo:</strong> la gente que llevas a la sala es tu primer público real; en los mics duros, son la diferencia entre probar y dejarlo.</li>
       </ul>
-      <p>Judy Carter insiste en que la carrera de comedia se construye sobre relaciones repetidas: los mismos productores, las mismas salas, los mismos compañeros. La etiqueta no es moral: es estrategia a cinco años vista (ver bibliografía).</p>` }
+      <p>Judy Carter insiste en que la carrera de comedia se construye sobre relaciones repetidas: los mismos productores, las mismas salas, los mismos compañeros. La etiqueta no es moral: es estrategia a cinco años vista (ver bibliografía).</p>` },
+    { t: 'La historia primero y el hábito de los dos minutos', h: `
+      <p>Dos ideas de Nihill que transforman la relación con el circuito:</p>
+      <p><strong>La historia primero.</strong> Nihill cuenta que su mejor material no nació buscando ser gracioso, sino al convertir su vida real (su tartamudez, sus viajes, sus vergüenzas) en materia narrativa y dejar que la comedia apareciera encima. En el circuito esto se traduce en una regla de selección: antes de aceptar un turno, pregúntate «¿tengo una historia que contar o solo chistes que soltar?». Las salas perdonan a quien cuenta algo; castigan a quien recita.</p>
+      <p><strong>El hábito de los dos minutos.</strong> Nihill atribuye su progreso acelerado a un compromiso mínimo e innegociable: dos minutos al día trabajando la comedia, sea escribiendo, ensayando, viendo un set analíticamente o editando un chiste. Dos minutos suenan inofensivos, y esa es la trampa generosa del hábito: casi nunca son solo dos, pero nunca son cero. El calendario del mapa de circuito de este módulo se alimenta de ese hábito: un mic cada dos semanas solo es realista si los días intermedios tienen sus dos minutos.</p>
+      <p>Cómo instalarlo: misma hora, mismo sitio, y una regla de inicio ridículamente fácil (abrir la app y escribir una frase). La cadena de días es el marcador, no la calidad de la sesión: una sesión floja protege la cadena; un día en blanco la rompe.</p>` }
   ],
   ejercicios: [
     {
@@ -484,6 +489,23 @@ window.DATA.modulos.push(
       ejemplo: [{ label: 'Ejemplo desarrollado', text: 'Mics: mic de los martes (lista en puerta, turnos de 5), mic de los domingos (inscripción online el lunes, turnos de 7), mic nuevo de los jueves (turnos de 3, ideal para estrenar sueltos).\nGente: el productor de los martes agradece que avises por mensaje si cancelas; dos comediantes del domingo comparten feedback tras el set.\nReglas: en la sala de los martes el micrófono cuelga bajo; en la de los domingos hay ruido de cocina tras las 22:00 (no poner material susurrado ahí).\nCalendario: semanal los martes; un estreno de material nuevo cada dos semanas; cuando la página de 5 aguante tres semanas, pedir 7 minutos.' }],
       consejos: ['La información de sala se pide con educación y se agradece dos veces: la primera, al preguntar; la segunda, tras el set.', 'Revisa el mapa antes de cada mic, no después: los trucos sirven antes de subir.'],
       criterios: ['¿Al menos tres mics documentados con su forma de entrada?', '¿El calendario tiene frecuencia concreta y material asignado?', '¿El mapa incluye reglas de sala aprendidas, no supuestas?']
+    },
+    {
+      id: 'm14-habito',
+      titulo: 'Historia primero y hábito de los dos minutos',
+      objetivo: 'Aplicar Nihill: elegir el material por su historia antes que por sus chistes, e instalar el hábito diario mínimo de dos minutos.',
+      duracion: '15 min + seguimiento',
+      consigna: '<p>Dos partes. Primera, la prueba de historia: revisa tus tres mejores piezas actuales y para cada una responde ¿qué historia estoy contando (no qué chistes estoy soltando)? Si una pieza no tiene historia, anota qué le falta (objetivo, obstáculo, cambio). Segunda parte, el diseño del hábito: define tus dos minutos diarios (qué harás exactamente, a qué hora, con qué regla de inicio ridículamente fácil) y fija cómo marcarás la cadena de días. Comprométete a una semana completa antes de evaluar.</p>',
+      fields: [
+        { key: 'historia1', label: 'Pieza 1: ¿qué historia cuenta? (si no tiene, ¿qué le falta?)', ph: 'Historia: … / Le falta: …', tall: true },
+        { key: 'historia2', label: 'Pieza 2: ¿qué historia cuenta?', ph: '…', tall: true },
+        { key: 'historia3', label: 'Pieza 3: ¿qué historia cuenta?', ph: '…', tall: true },
+        { key: 'habito', label: 'Mi hábito de dos minutos (qué, cuándo, regla de inicio fácil)', ph: 'Qué: … / Cuándo: … / Inicio fácil: abrir la app y…', tall: true },
+        { key: 'cadena', label: 'Cómo marcaré la cadena de días', ph: '…' }
+      ],
+      ejemplo: [{ label: 'Ejemplo desarrollado', text: 'Historia 1 (reloj inteligente): cuento cómo mi propio cuerpo dejó de ser de fiar y un aparato tomó el mando; tiene objetivo (recuperar autonomía) y obstáculo (el aparato tiene razón). Completa.\nHistoria 2 (ascensor del edificio): ahora mismo son tres chistes sueltos sobre vecinos; falta el objetivo (ser aceptado en la comunidad) y un cambio. Anotado para el módulo 05.\nHistoria 3 (cena de Navidad): la historia existe pero la cuento desde el final; falta el contexto mínimo.\nHábito: dos minutos al cerrar el ordenador del trabajo, con la cena aún en la mesa; inicio fácil: abrir la app y escribir una frase de cualquier campo.\nCadena: X en el calendario de la pared, junto al café; la semana vale si tiene cinco X, no siete.' }],
+      consejos: ['El hábito se diseña para el peor día, no para el mejor: si tu plan necesita cuarenta minutos de paz, no es un hábito, es un deseo.', 'Una pieza sin historia no se tira: se anota lo que le falta, porque suele ser una sesión de dos minutos, no un problema de talento.'],
+      criterios: ['¿Las tres piezas tienen historia identificable o el déficit documentado?', '¿El hábito define qué, cuándo y regla de inicio fácil?', '¿El marcado de la cadena es visible y con tolerancia realista?']
     }
   ],
   resultado: 'Un plan de mic con fecha real, la plantilla de diario instalada como hábito, una página de 5 minutos cronometrada y un mapa vivo de tu circuito con calendario. Más el cambio de régimen: el material se escribe en casa, pero se termina en la sala — y cada mic devuelve al cuaderno más material del que se llevó.'

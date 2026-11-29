@@ -212,7 +212,16 @@ window.DATA.modulos.push(
         <li><strong>Por recuerdo:</strong> activas un flashback con un detalle concreto.</li>
         <li><strong>Por detalle:</strong> un objeto de la escena anterior reaparece en la siguiente.</li>
       </ul>
-      <p>Un set bien transitado se siente como una conversación, no como un recital de temas numerados. Los callbacks (retomar un chiste anterior) son la transición más poderosa, pero exigen que el material anterior haya funcionado.</p>` }
+      <p>Un set bien transitado se siente como una conversación, no como un recital de temas numerados. Los callbacks (retomar un chiste anterior) son la transición más poderosa, pero exigen que el material anterior haya funcionado.</p>` },
+    { t: 'Callbacks: el segundo pago', h: `
+      <p>David Nihill (Do You Talk Funny?) propone tratar los callbacks no como un golpe de suerte, sino como un <strong>sistema</strong>: cada vez que un chiste funciona en vivo, se anota en la biblioteca de material con una etiqueta de «reutilizable». El callback es, según Nihill, la risa más barata del oficio: el público ya conoce al personaje o la frase, así que el trabajo de preparación está hecho y basta un eco de dos o tres palabras para reactivar la risa.</p>
+      <p>Las tres formas canónicas de recuperar un chiste anterior:</p>
+      <ul class="compact">
+        <li><strong>El eco directo:</strong> repetir la palabra o frase estrella tal cual, en un contexto nuevo (la forma más fácil y la más vista).</li>
+        <li><strong>La variación:</strong> retomar el mecanismo del chiste, no la frase literal: la misma lógica aplicada a una situación nueva (más elegante, exige saber por qué funcionó el original).</li>
+        <li><strong>El cierre-recuerdo:</strong> reservar el callback para el remate final del set: el público premia el orden porque percibe diseño, no suerte. Es el segundo pago del material: el primer pago lo dio cuando se estrenó, el segundo llega gratis.</li>
+      </ul>
+      <p>Regla de taller: nunca hagas callback de un chiste que no consiguió risa la primera vez. El callback amplifica la memoria; no crea una de nuevo.</p>` }
   ],
 
   ejercicios: [
@@ -262,7 +271,21 @@ window.DATA.modulos.push(
       fields: [{ key: 'temas', label: 'Los dos temas', ph: '' }, { key: 'seis', label: 'Las seis conexiones', ph: 'Por palabra: …\nPor asociación: …\nPor emoción: …\nPor consecuencia: …\nPor recuerdo: …\nPor detalle: …', tall: true }],
       ejemplo: [{ label: 'Muestra (inventada para este curso)', text: 'Temas: los muebles de montaje / la banca online.\nPor palabra: "…y eso me dejó sin mesa. Como el banco, que me dejó sin cuenta".\nPor consecuencia: "Al final de la mudanza quedé sin muebles y con una cuenta bloqueada: un mes entero de autoabastecimiento espiritual".' }],
       consejos: ['"Esto me recuerda" es una muleta visible: úsala en el borrador, sustitúyela al reescribir.', 'A veces basta cambiar el tono de voz: no todo puente necesita palabras.'],
-      criterios: ['¿Las transiciones parecen inevitables, no forzadas?', '¿Al menos dos funcionarían en voz alta?'] }
+      criterios: ['¿Las transiciones parecen inevitables, no forzadas?', '¿Al menos dos funcionarían en voz alta?'] },
+
+    { id: 'm05-callbacks', titulo: 'Callbacks sistemáticos',
+      objetivo: 'Convertir tu material ya estrenado en segunda risa: planear tres callbacks con las formas de Nihill y auditar tus candidatos.',
+      duracion: '20–25 min',
+      consigna: `<p>Sobre el material que ya te ha funcionado (mínimo tres chistes o bits estrenados), construye tres callbacks planeados: uno por eco directo, uno por variación (el mecanismo, no la frase) y uno reservado como cierre-recuerdo. Después audita: ¿qué frase o palabra estrella tiene cada chiste tuyo que haya reído la sala? Esa frase es tu moneda de callback. Anótala en <a href="#/bits">Mis bits</a> y en <a href="#/biblioteca">la biblioteca de material</a>: un callback que no está escrito en la biblioteca se olvida, y un callback olvidado es un minuto de risa perdido.</p>`,
+      fields: [
+        { key: 'eco', label: 'Callback 1: eco directo (palabra estrella tal cual)', ph: 'Chiste original de donde sale: …\nFrase estrella: …\nNuevo contexto donde reaparece: …', tall: true },
+        { key: 'variacion', label: 'Callback 2: variación (el mecanismo, no la frase)', ph: 'Mecanismo original (p. ej. la norma absurda del WhatsApp): …\nAplicación nueva del mecanismo: …', tall: true },
+        { key: 'cierre', label: 'Callback 3: cierre-recuerdo (reservado para el remate final)', ph: 'A qué chiste remite: …\nFrase de cierre planeada: …', tall: true },
+        { key: 'moneda', label: 'Auditoría de frases estrella (una por chiste estrenado)', ph: 'Chiste → frase estrella\n…', tall: true }
+      ],
+      ejemplo: [{ label: 'Muestra (inventada para este curso)', text: 'Eco directo: el chiste del reloj inteligente terminó en «llevo sentado demasiado tiempo». En el bloque de la boda reaparece: «me levanté solo dos veces: para el discurso y para recoger mi reloj, que también llevaba sentado demasiado tiempo».\nVariación: el mecanismo del WhatsApp (una norma doméstica absurda y soberana) se traslada al baño del despacho: «en mi oficina el papel higiénico tiene su propia política de horarios».\nCierre-recuerdo: remate final del set de cinco: «mi reloj dice que me siente a esperar a que la abuela me perdone; será un rato» (recupera el reloj del eco Y el tema de la abuela del primer bit: doble callback).\nAuditoría: reloj → «sentado demasiado tiempo»; WhatsApp → «la norma era ley»; abuela → «producción con vistas»; tostadora → «año 2007».' }],
+      consejos: ['Escribe la frase estrella exacta, no la idea: en escena no hay tiempo de traducir.', 'El callback de cierre es el que más rinde: si solo puedes construir uno, construye ese.'],
+      criterios: ['¿Los tres callbacks usan las tres formas distintas (eco, variación, cierre)?', '¿Cada callback remite a material que ya consiguió risa real?', '¿Las frases estrella quedaron anotadas en la biblioteca de material?'] }
   ],
 
   resultado: 'Una anécdota estructurada en cinco etapas, una cadena de escalada, una survanne completa y un par de temas conectados con seis transiciones. Tienes los ladrillos de tu primer set de 5 minutos.'

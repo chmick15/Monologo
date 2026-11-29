@@ -93,11 +93,14 @@
     'textos': function (a) { NOTEBOOK.renderTextos(view, a); },
     'texto': function (a, arg) { NOTEBOOK.renderTexto(arg, view, a); },
     'evolucion': function (a) { PROGRESS.renderEvolucion(view, a); },
+    'analisis': function (a, arg) { ANALYSIS.render(view, a, arg); },
+    'setlist': function (a, arg) { SETLISTS.render(view, a, arg); },
+    'jokeweb': function (a, arg) { JOKEWEB.render(view, a, arg); },
     'bibliografia': function (a) { COURSE.renderBibliografia(view, a); },
     'ajustes': function (a) { A.renderAjustes(view, a); }
   };
 
-  var NAV_KEYS = ['inicio', 'recorrido', 'curso', 'sesiones', 'creatividad', 'ideas', 'chistes', 'bits', 'personaje', 'textos', 'evolucion', 'bibliografia', 'ajustes'];
+  var NAV_KEYS = ['inicio', 'recorrido', 'curso', 'sesiones', 'creatividad', 'ideas', 'chistes', 'bits', 'personaje', 'textos', 'analisis', 'setlist', 'jokeweb', 'evolucion', 'bibliografia', 'ajustes'];
 
   function route() {
     var hash = window.location.hash.replace(/^#\/?/, '') || 'inicio';

@@ -63,6 +63,9 @@
       textos: [],
       persona: { campos: {}, notas: '', actualizado: null },
       sets: [],
+      analisis: [],
+      setlists: [],
+      jokewebs: [],
       progreso: { leidos: {}, sesiones: {}, modulos: {} },
       favoritos: {},
       ajustes: { modo: 'estudio' }
@@ -386,6 +389,75 @@
       store.scheduleSave();
     },
 
+    /* ---------- Analizador de textos (pastillas estructurales) ---------- */
+    addAnalisis: function (obj) {
+      var a = {
+        id: UTIL.uid('an'), titulo: obj.titulo || 'Análisis sin título', texto: obj.texto || '',
+        tipos: obj.tipos || {}, creado: UTIL.nowISO(), modificado: UTIL.nowISO()
+      };
+      store.data.analisis.unshift(a);
+      store.scheduleSave();
+      return a;
+    },
+    updateAnalisis: function (id, campos) {
+      var it = store.data.analisis.find(function (x) { return x.id === id; });
+      if (!it) return null;
+      Object.keys(campos).forEach(function (k) { it[k] = campos[k]; });
+      it.modificado = UTIL.nowISO();
+      store.scheduleSave();
+      return it;
+    },
+    deleteAnalisis: function (id) {
+      store.data.analisis = store.data.analisis.filter(function (x) { return x.id !== id; });
+      store.scheduleSave();
+    },
+
+    /* ---------- Set lists (constructor de orden de show) ---------- */
+    addSetlist: function (obj) {
+      var s = {
+        id: UTIL.uid('sl'), titulo: obj.titulo || 'Set list sin título', objetivoMin: obj.objetivoMin || 10,
+        items: obj.items || [], notas: obj.notas || '', creado: UTIL.nowISO(), modificado: UTIL.nowISO()
+      };
+      store.data.setlists.unshift(s);
+      store.scheduleSave();
+      return s;
+    },
+    updateSetlist: function (id, campos) {
+      var it = store.data.setlists.find(function (x) { return x.id === id; });
+      if (!it) return null;
+      Object.keys(campos).forEach(function (k) { it[k] = campos[k]; });
+      it.modificado = UTIL.nowISO();
+      store.scheduleSave();
+      return it;
+    },
+    deleteSetlist: function (id) {
+      store.data.setlists = store.data.setlists.filter(function (x) { return x.id !== id; });
+      store.scheduleSave();
+    },
+
+    /* ---------- Joke Web (Sally Holloway) ---------- */
+    addJokeweb: function (obj) {
+      var w = {
+        id: UTIL.uid('jw'), tema: obj.tema || 'Tema sin nombre', ramas: obj.ramas || [],
+        colisiones: obj.colisiones || [], creado: UTIL.nowISO(), modificado: UTIL.nowISO()
+      };
+      store.data.jokewebs.unshift(w);
+      store.scheduleSave();
+      return w;
+    },
+    updateJokeweb: function (id, campos) {
+      var it = store.data.jokewebs.find(function (x) { return x.id === id; });
+      if (!it) return null;
+      Object.keys(campos).forEach(function (k) { it[k] = campos[k]; });
+      it.modificado = UTIL.nowISO();
+      store.scheduleSave();
+      return it;
+    },
+    deleteJokeweb: function (id) {
+      store.data.jokewebs = store.data.jokewebs.filter(function (x) { return x.id !== id; });
+      store.scheduleSave();
+    },
+
     /* ---------- Estadísticas ---------- */
     stats: function () {
       var d = store.data;
@@ -429,6 +501,9 @@
         bits: d.bits.length,
         textos: d.textos.length,
         sets: d.sets.length,
+        analisis: d.analisis.length,
+        setlists: d.setlists.length,
+        jokewebs: d.jokewebs.length,
         sesionesHechas: sesionesHechas.length,
         modulosLeidos: Object.keys(d.progreso.modulos).length,
         seccionesLeidas: leidos,

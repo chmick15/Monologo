@@ -41,7 +41,17 @@ window.DATA.modulos.push(
         <li>Palabras que no sabes pronunciar con naturalidad.</li>
         <li>Remates que aparecen antes de la última palabra de la frase.</li>
       </ul>
-      <p>La reescritura oral es casi siempre un recorte: lo que sobra para la voz es el 20–40 % de lo que se escribe.</p>` }
+      <p>La reescritura oral es casi siempre un recorte: lo que sobra para la voz es el 20–40 % de lo que se escribe.</p>` },
+    { t: 'El ensayo deliberado', h: `
+      <p>Nihill separa dos cosas que los novatos confunden: <strong>ensayar</strong> (leer y repetir hasta que el texto sale solo) y <strong>ensayar deliberadamente</strong> (repetir apuntando a un fallo concreto identificado). El ensayo deliberado es a la reescritura lo que la segunda pasada a la primera: cada repetición tiene una misión distinta, no es un paseo más por el texto.</p>
+      <p>Sus cuatro principios:</p>
+      <ul class="compact">
+        <li><strong>Ensayo en voz alta y de pie,</strong> siempre: el texto aprendido sentado y por dentro se cae cuando el cuerpo está nervioso.</li>
+        <li><strong>Una misión por pasada:</strong> esta pasada solo cronometra; la siguiente solo marca respiraciones; la otra solo comprueba que cada remate termina antes de la última palabra de la frase.</li>
+        <li><strong>Graba la pasada,</strong> escúchala una vez y anota un solo fallo: el que más veces aparezca. Ese es el objetivo de la siguiente repetición.</li>
+        <li><strong>Ensayo el empalme, no solo el chiste:</strong> los huecos entre bloques son donde el nervio improvisa. Una transición sin ensayar es una invitación al desastre.</li>
+      </ul>
+      <p>Norma de taller: si puedes recitar el texto pero no puedes interrumpirte en el chiste tres y retomarlo en el cuatro, no lo sabes: lo has memorizado. El material dominado sobrevive a las interrupciones (móviles, bromas del público, apagones); el material solo memorizado no.</p>` }
   ],
 
   ejercicios: [
@@ -83,7 +93,22 @@ window.DATA.modulos.push(
       ],
       ejemplo: [{ label: 'Muestra de diagnóstico (inventada para este curso)', text: 'Funciona: el personaje de la tostadora (conservar frases exactas).\nNo funciona: el párrafo de contexto del aniversario (me quita 20 segundos sin dar risa).\nSe pierde la atención: en la tercera explicación del chiste del humo (borrar del todo).\nDesarrollo: la escena del vecino llamando al portero merece un act-out.' }],
       consejos: ['Marca primero lo que SÍ funciona: la reescritura destructiva es el error clásico.', 'La zona donde te aburres al releer es exactamente donde el público se fue.'],
-      criterios: ['¿El diagnóstico es concreto (frases, no sensaciones)?', '¿La versión mejorada conserva lo que funcionaba?'] }
+      criterios: ['¿El diagnóstico es concreto (frases, no sensaciones)?', '¿La versión mejorada conserva lo que funcionaba?'] },
+
+    { id: 'm08-ensayo', titulo: 'El ensayo deliberado',
+      objetivo: 'Aplicar el método de Nihill: pasadas con una misión cada una, grabación y un solo fallo por repetición.',
+      duracion: '30–40 min (repartidos)',
+      consigna: `<p>Toma el texto que reescribiste en los ejercicios anteriores y ensáyalo deliberadamente. Haz cuatro pasadas en voz alta y de pie, cada una con una sola misión (cronometraje / respiraciones / remates antes de la última palabra / empalmes), graba la última y anota tras cada pasada: qué misión tenía, qué fallo único detectaste y qué hará la siguiente pasada. Cierra con la prueba de interrupción: recita el chiste tres, párate en el cuatro, retoma. Si no puedes retomar, el material está memorizado, no aprendido.</p>`,
+      fields: [
+        { key: 'p1', label: 'Pasada 1 — misión: cronometraje', ph: 'Tiempo: … / Fallo único detectado: …', tall: true },
+        { key: 'p2', label: 'Pasada 2 — misión: respiraciones y pausas', ph: 'Fallo único: … / Dónde se acumula el aire: …', tall: true },
+        { key: 'p3', label: 'Pasada 3 — misión: remates antes de la última palabra', ph: 'Fallo único: …', tall: true },
+        { key: 'p4', label: 'Pasada 4 (grabada) — misión: empalmes y transiciones', ph: 'Fallo único: … / Qué escucharé en la grabación: …', tall: true },
+        { key: 'interrupcion', label: 'Prueba de interrupción (chiste tres → paro → cuatro)', ph: '¿Pude retomar sin volver a empezar? ¿Qué frase se me cayó?', tall: true }
+      ],
+      ejemplo: [{ label: 'Muestra (inventada para este curso)', text: 'P1 (crono): 2:40 cuando el objetivo era 2:00. Fallo único: me detengo a buscar la palabra exacta en el bloque de la tostadora.\nP2 (respiración): Fallo único: respiro en medio de la escalada, justo antes del remate, y le quito tensión.\nP3 (remates): Fallo único: el remate del aniversario lo suelto junto con la última palabra del setup.\nP4 (grabada/empalmes): Fallo único: la transición WhatsApp→ascensor la digo bajando la voz y se pierde.\nInterrupción: sí, pero perdí la frase «la norma era ley»; la anoto en la biblioteca como frase estrella (módulo 05).' }],
+      consejos: ['Una misión por pasada: si apuntas a tres cosas, no apuntas a ninguna.', 'Escucha la grabación una sola vez por pasada: reescuchar sin corregir es procrastinación con auriculares.'],
+      criterios: ['¿Cada pasada tenía una misión distinta y un fallo único anotado?', '¿El fallo de cada pasada es distinto del anterior (se corrigió el previo)?', '¿Superaste la prueba de interrupción o quedó documentado el punto exacto donde se rompe?'] }
   ],
 
   resultado: 'Un sistema de reescritura aplicado: tres versiones comparadas de un texto, un ejercicio de recorte del 30 % y una mejora documentada de un texto establecido, todo con historial de versiones conservado.'

@@ -57,6 +57,27 @@
         enlace: 'https://www.amazon.com/Manual-Stand-Up-Escritura-Actuaci%C3%B3n/dp/9877086581',
         etiquetaEnlace: 'Ficha en Amazon',
         aportacion: 'La segunda etapa del oficio: presentar shows como MC, improvisar con el público, actuar en eventos sociales y empresariales, y producir shows y unipersonales. En este curso, su influencia está en el Módulo 17 (profesionalización) y refuerza el Módulo 11 (improvisación) y el Módulo 14 (el circuito).'
+      },
+      {
+        autor: 'Sally Holloway',
+        titulo: 'The Serious Guide to Joke Writing (2010)',
+        enlace: 'https://sallyholloway.com/serious-guide-to-joke-writing/',
+        etiquetaEnlace: 'Web oficial de la autora',
+        aportacion: 'El método sistemático de escribir chistes por escrito: las Joke Webs (telarañas de asociación con el tema al centro y el material en las conexiones entre ramas), la minería de titulares de prensa como cantera de premisas, las redefiniciones tipo diccionario y la escritura surrealista con reglas propias. En este curso, su influencia está en la herramienta Joke Web (Herramientas) y en los ejercicios c41 a c46 del laboratorio de creatividad; refuerza el Módulo 03 (generación de material).'
+      },
+      {
+        autor: 'David Nihill',
+        titulo: 'Do You Talk Funny? 7 Comedy Habits to Become a Better (and Funnier) Public Speaker (BenBella, 2016)',
+        enlace: 'https://www.simonandschuster.com/books/Do-You-Talk-Funny/David-Nihill/9781942952275',
+        etiquetaEnlace: 'Ficha en Simon & Schuster',
+        aportacion: 'Los siete hábitos aplicables a cualquier orador: empezar con historias personales (la historia antes que el chiste), callbacks sistemáticos como segunda risa, ensayo deliberado (grabarse, una corrección por pasada), el hábito mínimo diario de dos minutos y el control del miedo escénico. En este curso, su influencia está en el Módulo 05 (callbacks), el Módulo 08 (ensayo deliberado) y el Módulo 14 (historia primero y hábito de los dos minutos); refuerza c47 y c48 del laboratorio.'
+      },
+      {
+        autor: 'Stephen Rosenfield',
+        titulo: 'Mastering Stand-Up: The Complete Guide to Becoming a Successful Comedian (Chicago Review Press, 2017)',
+        enlace: 'https://www.chicagoreviewpress.com/mastering-stand-up-products-9781613736920.php',
+        etiquetaEnlace: 'Ficha en Chicago Review Press',
+        aportacion: 'El método de la fundadora del American Comedy Institute: el arco del show (aterrizaje, subida, pico, reasentamiento, cierre), la apertura como contrato con el público, la construcción por bloques de energía y el cierre como material que nunca se estrena. En este curso, su influencia está en el Módulo 18 (estructura del show) y refuerza el Módulo 10 (sets largos) y el Módulo 15 (ritmo).'
       }
     ],
     standupFrance: {
@@ -98,7 +119,7 @@
       capas: [
         {
           t: '1. Principios documentados de los autores',
-          h: 'Los conceptos generales (premisa, preparación (setup), suposiciones, remate (punchline), persona escénica, contradicción, reescritura) son el fondo común de la enseñanza del stand-up, y los cuatro libros citados son su referencia más conocida. Aquí se presentan explicados con nuestras propias palabras. No se citan frases literales de los libros y no se reproducen capítulos.'
+          h: 'Los conceptos generales (premisa, preparación (setup), suposiciones, remate (punchline), persona escénica, contradicción, reescritura) son el fondo común de la enseñanza del stand-up, y los libros citados son su referencia más conocida. Aquí se presentan explicados con nuestras propias palabras. No se citan frases literales de los libros y no se reproducen capítulos.'
         },
         {
           t: '2. Interpretaciones pedagógicas propias',

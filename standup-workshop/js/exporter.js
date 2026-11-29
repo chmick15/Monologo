@@ -180,6 +180,16 @@
     } else if (spec.type === 'creatividad') {
       html = cabecera('Laboratorio de creatividad — enunciados', window.DATA.creatividad.length + ' ejercicios');
       html += window.DATA.creatividad.map(function (ex) { return ejPrint(ex, false); }).join('');
+    } else if (spec.type === 'analisis') {
+      var an = STORE.data.analisis.find(function (x) { return x.id === spec.id; });
+      if (!an) return null;
+      html = cabecera('Análisis — ' + an.titulo, 'Estructura, métricas y diagnóstico');
+      html += window.ANALYSIS.buildPrint(an);
+    } else if (spec.type === 'setlist') {
+      var sl = STORE.data.setlists.find(function (x) { return x.id === spec.id; });
+      if (!sl) return null;
+      html = cabecera('Set list — ' + sl.titulo, sl.objetivoMin + ' min objetivo');
+      html += window.SETLISTS.buildPrint(sl);
     } else if (spec.type === 'bibliografia') {
       var b = window.DATA.biblio;
       html = cabecera('Bibliografía y transparencia pedagógica', '');

@@ -81,6 +81,33 @@
       '<p class="muted">Media por criterio en todas tus respuestas evaluadas. Los criterios más bajos son tus áreas de trabajo, no un veredicto.</p>';
   }
 
+  function chartMensual(serie) {
+    var meses = {};
+    serie.forEach(function (p) {
+      var d = new Date(p.fecha);
+      if (isNaN(d.getTime())) return;
+      var k = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0');
+      meses[k] = (meses[k] || 0) + 1;
+    });
+    var keys = Object.keys(meses).sort().slice(-12);
+    if (!keys.length) return '<p class="muted">Sin respuestas evaluadas todavía: aquí verás tu actividad mensual.</p>';
+    var w = 560, h = 160, pad = 28;
+    var max = Math.max.apply(null, keys.map(function (k) { return meses[k]; }));
+    var step = (w - pad * 2) / keys.length;
+    var barras = keys.map(function (k, i) {
+      var bh = Math.round((meses[k] / max) * (h - pad * 2));
+      var x = pad + i * step + step * 0.15;
+      var bw = step * 0.7;
+      var etiqueta = k.slice(5) + '/' + k.slice(2, 4);
+      return '<rect x="' + x.toFixed(1) + '" y="' + (h - pad - bh) + '" width="' + bw.toFixed(1) + '" height="' + bh + '" fill="#663399"/>' +
+        '<text x="' + (x + bw / 2).toFixed(1) + '" y="' + (h - pad - bh - 4) + '" text-anchor="middle" font-size="10">' + meses[k] + '</text>' +
+        '<text x="' + (x + bw / 2).toFixed(1) + '" y="' + (h - pad + 12) + '" text-anchor="middle" font-size="9">' + etiqueta + '</text>';
+    }).join('');
+    return '<svg class="chart" viewBox="0 0 ' + w + ' ' + h + '" role="img" aria-label="Respuestas evaluadas por mes">' +
+      '<line x1="' + pad + '" y1="' + (h - pad) + '" x2="' + (w - pad) + '" y2="' + (h - pad) + '" stroke="#ccc"/>' + barras + '</svg>' +
+      '<p class="muted">Respuestas de ejercicios evaluadas por mes (últimos ' + keys.length + ' meses). La constancia, no la intensidad, es lo que mueve esta barra.</p>';
+  }
+
   P.renderEvolucion = function (view, actions) {
     var st = STORE.stats();
     var pendientes = window.DATA.creatividad.length + 0;
@@ -92,7 +119,7 @@
       '<div class="stat"><strong>' + st.numRespuestas + '</strong><span>respuestas guardadas</span></div>' +
       '<div class="stat"><strong>' + st.ejercicios + '</strong><span>ejercicios trabajados</span></div>' +
       '<div class="stat"><strong>' + (totalEj - st.ejercicios) + '</strong><span>ejercicios pendientes</span></div>' +
-      '<div class="stat"><strong>' + st.sesionesHechas + '/8</strong><span>sesiones realizadas</span></div>' +
+      '<div class="stat"><strong>' + st.sesionesHechas + '/' + window.DATA.sesiones.length + '</strong><span>sesiones realizadas</span></div>' +
       '<div class="stat"><strong>' + st.textos + '</strong><span>textos creados</span></div>' +
       '<div class="stat"><strong>' + st.bits + '</strong><span>bits desarrollados</span></div>' +
       '<div class="stat"><strong>' + st.ideas + '</strong><span>ideas en el banco</span></div>' +
@@ -100,9 +127,10 @@
       '</div></section>' +
       '<section class="section"><h3>Autoevaluación media por criterio</h3><div class="section-body">' + chartBarras(st.medias) + '</div></section>' +
       '<section class="section"><h3>Curva de evolución</h3><div class="section-body">' + chartLinea(st.serie) + '</div></section>' +
+      '<section class="section"><h3>Actividad por mes</h3><div class="section-body">' + chartMensual(st.serie) + '</div></section>' +
       '<section class="section"><h3>Última actividad</h3><div class="section-body"><ul>' +
       '<li>Última modificación de tu cuaderno: ' + UTIL.fmtDate(STORE.data.meta.modificado) + '</li>' +
-      '<li>Módulos completos: ' + st.modulosLeidos + ' de 10</li>' +
+      '<li>Módulos completos: ' + st.modulosLeidos + ' de ' + window.DATA.modulos.length + '</li>' +
       '<li>Sets en preparación: ' + st.sets + '</li>' +
       '</ul></div></section>';
 

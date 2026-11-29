@@ -766,6 +766,37 @@ body.mode-study .only-practice { display: block; }
 .set-form h4 { font-family: var(--serif); margin: 0 0 .5rem; }
 .print-doc { font-family: var(--sans); }
 
+/* ================= Herramientas: analizador, set lists, joke web ================= */
+.an-texto { line-height: 2.1; font-size: 1.02rem; }
+.an-frase { cursor: pointer; border-radius: 6px; padding: 1px 2px; transition: background .15s; }
+.an-frase:hover { background: #f0eaf7; }
+.an-frase.sel { outline: 2px solid #663399; background: #f0eaf7; }
+.an-chip { display: inline-block; color: #fff; font-size: .62rem; font-weight: 700; padding: 1px 7px; border-radius: 999px; margin-right: 4px; vertical-align: middle; text-transform: uppercase; letter-spacing: .04em; }
+.an-frase.t-remate .an-frag, .an-frase.t-punch .an-frag { font-weight: 700; }
+.an-tipos { display: flex; flex-wrap: wrap; gap: 6px; }
+.an-tipos .an-tipo { border-left-width: 4px; border-left-style: solid; }
+.pastillas { display: flex; flex-wrap: wrap; gap: 6px; }
+.pastilla { color: #fff; font-size: .68rem; font-weight: 700; padding: 2px 9px; border-radius: 999px; }
+
+.sl-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 8px 10px; border: 1px solid #e4e0ec; border-radius: 8px; margin-bottom: 6px; background: #fff; }
+.sl-row:nth-child(even) { background: #faf9fc; }
+.sl-orden { font-weight: 800; color: #663399; min-width: 24px; }
+.sl-titulo { flex: 1 1 220px; }
+.sl-mini { display: inline-flex; align-items: center; gap: 4px; font-size: .8rem; color: #555; }
+.sl-mini .in { width: 74px; padding: 4px 6px; }
+.sl-check input { margin: 0 4px 0 0; }
+.sl-btns { display: inline-flex; gap: 4px; }
+.sl-add { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; align-items: center; }
+.sl-add .in { max-width: 320px; }
+
+.jw-web { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-start; justify-content: center; padding: 14px; border: 1px dashed #cfc7e0; border-radius: 12px; margin-bottom: 10px; background: #fbfaff; }
+.jw-centro { background: #663399; color: #fff; font-weight: 800; padding: 14px 18px; border-radius: 999px; max-width: 220px; text-align: center; }
+.jw-rama { width: 230px; background: #fff; border: 1px solid #e4e0ec; border-radius: 10px; padding: 8px; box-shadow: 0 1px 3px rgba(60,40,100,.08); }
+.jw-rama .jw-sub { margin: 6px 0; font-size: .85rem; }
+.jw-colision-form { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+.jw-colision-form .in { max-width: 260px; }
+.jw-x { font-weight: 800; color: #c62828; }
+
 </style>
 </head>
 <body>
@@ -805,6 +836,10 @@ body.mode-study .only-practice { display: block; }
       <li><a href="#/bits" data-nav="bits">🎬 Mis bits</a></li>
       <li><a href="#/personaje" data-nav="personaje">🎭 Mi personaje</a></li>
       <li><a href="#/textos" data-nav="textos">📝 Mis textos</a></li>
+      <li class="nav-sep" aria-hidden="true">Herramientas</li>
+      <li><a href="#/analisis" data-nav="analisis">🔎 Analizador</a></li>
+      <li><a href="#/setlist" data-nav="setlist">🎪 Set lists</a></li>
+      <li><a href="#/jokeweb" data-nav="jokeweb">🕸️ Joke Web</a></li>
       <li class="nav-sep" aria-hidden="true">Seguimiento</li>
       <li><a href="#/evolucion" data-nav="evolucion">📈 Mi evolución</a></li>
       <li><a href="#/bibliografia" data-nav="bibliografia">📖 Bibliografía</a></li>
@@ -1504,7 +1539,16 @@ window.DATA.modulos.push(
         <li><strong>Por recuerdo:</strong> activas un flashback con un detalle concreto.</li>
         <li><strong>Por detalle:</strong> un objeto de la escena anterior reaparece en la siguiente.</li>
       </ul>
-      <p>Un set bien transitado se siente como una conversación, no como un recital de temas numerados. Los callbacks (retomar un chiste anterior) son la transición más poderosa, pero exigen que el material anterior haya funcionado.</p>` }
+      <p>Un set bien transitado se siente como una conversación, no como un recital de temas numerados. Los callbacks (retomar un chiste anterior) son la transición más poderosa, pero exigen que el material anterior haya funcionado.</p>` },
+    { t: 'Callbacks: el segundo pago', h: `
+      <p>David Nihill (Do You Talk Funny?) propone tratar los callbacks no como un golpe de suerte, sino como un <strong>sistema</strong>: cada vez que un chiste funciona en vivo, se anota en la biblioteca de material con una etiqueta de «reutilizable». El callback es, según Nihill, la risa más barata del oficio: el público ya conoce al personaje o la frase, así que el trabajo de preparación está hecho y basta un eco de dos o tres palabras para reactivar la risa.</p>
+      <p>Las tres formas canónicas de recuperar un chiste anterior:</p>
+      <ul class="compact">
+        <li><strong>El eco directo:</strong> repetir la palabra o frase estrella tal cual, en un contexto nuevo (la forma más fácil y la más vista).</li>
+        <li><strong>La variación:</strong> retomar el mecanismo del chiste, no la frase literal: la misma lógica aplicada a una situación nueva (más elegante, exige saber por qué funcionó el original).</li>
+        <li><strong>El cierre-recuerdo:</strong> reservar el callback para el remate final del set: el público premia el orden porque percibe diseño, no suerte. Es el segundo pago del material: el primer pago lo dio cuando se estrenó, el segundo llega gratis.</li>
+      </ul>
+      <p>Regla de taller: nunca hagas callback de un chiste que no consiguió risa la primera vez. El callback amplifica la memoria; no crea una de nuevo.</p>` }
   ],
 
   ejercicios: [
@@ -1554,7 +1598,21 @@ window.DATA.modulos.push(
       fields: [{ key: 'temas', label: 'Los dos temas', ph: '' }, { key: 'seis', label: 'Las seis conexiones', ph: 'Por palabra: …\nPor asociación: …\nPor emoción: …\nPor consecuencia: …\nPor recuerdo: …\nPor detalle: …', tall: true }],
       ejemplo: [{ label: 'Muestra (inventada para este curso)', text: 'Temas: los muebles de montaje / la banca online.\nPor palabra: "…y eso me dejó sin mesa. Como el banco, que me dejó sin cuenta".\nPor consecuencia: "Al final de la mudanza quedé sin muebles y con una cuenta bloqueada: un mes entero de autoabastecimiento espiritual".' }],
       consejos: ['"Esto me recuerda" es una muleta visible: úsala en el borrador, sustitúyela al reescribir.', 'A veces basta cambiar el tono de voz: no todo puente necesita palabras.'],
-      criterios: ['¿Las transiciones parecen inevitables, no forzadas?', '¿Al menos dos funcionarían en voz alta?'] }
+      criterios: ['¿Las transiciones parecen inevitables, no forzadas?', '¿Al menos dos funcionarían en voz alta?'] },
+
+    { id: 'm05-callbacks', titulo: 'Callbacks sistemáticos',
+      objetivo: 'Convertir tu material ya estrenado en segunda risa: planear tres callbacks con las formas de Nihill y auditar tus candidatos.',
+      duracion: '20–25 min',
+      consigna: `<p>Sobre el material que ya te ha funcionado (mínimo tres chistes o bits estrenados), construye tres callbacks planeados: uno por eco directo, uno por variación (el mecanismo, no la frase) y uno reservado como cierre-recuerdo. Después audita: ¿qué frase o palabra estrella tiene cada chiste tuyo que haya reído la sala? Esa frase es tu moneda de callback. Anótala en <a href="#/bits">Mis bits</a> y en <a href="#/biblioteca">la biblioteca de material</a>: un callback que no está escrito en la biblioteca se olvida, y un callback olvidado es un minuto de risa perdido.</p>`,
+      fields: [
+        { key: 'eco', label: 'Callback 1: eco directo (palabra estrella tal cual)', ph: 'Chiste original de donde sale: …\nFrase estrella: …\nNuevo contexto donde reaparece: …', tall: true },
+        { key: 'variacion', label: 'Callback 2: variación (el mecanismo, no la frase)', ph: 'Mecanismo original (p. ej. la norma absurda del WhatsApp): …\nAplicación nueva del mecanismo: …', tall: true },
+        { key: 'cierre', label: 'Callback 3: cierre-recuerdo (reservado para el remate final)', ph: 'A qué chiste remite: …\nFrase de cierre planeada: …', tall: true },
+        { key: 'moneda', label: 'Auditoría de frases estrella (una por chiste estrenado)', ph: 'Chiste → frase estrella\n…', tall: true }
+      ],
+      ejemplo: [{ label: 'Muestra (inventada para este curso)', text: 'Eco directo: el chiste del reloj inteligente terminó en «llevo sentado demasiado tiempo». En el bloque de la boda reaparece: «me levanté solo dos veces: para el discurso y para recoger mi reloj, que también llevaba sentado demasiado tiempo».\nVariación: el mecanismo del WhatsApp (una norma doméstica absurda y soberana) se traslada al baño del despacho: «en mi oficina el papel higiénico tiene su propia política de horarios».\nCierre-recuerdo: remate final del set de cinco: «mi reloj dice que me siente a esperar a que la abuela me perdone; será un rato» (recupera el reloj del eco Y el tema de la abuela del primer bit: doble callback).\nAuditoría: reloj → «sentado demasiado tiempo»; WhatsApp → «la norma era ley»; abuela → «producción con vistas»; tostadora → «año 2007».' }],
+      consejos: ['Escribe la frase estrella exacta, no la idea: en escena no hay tiempo de traducir.', 'El callback de cierre es el que más rinde: si solo puedes construir uno, construye ese.'],
+      criterios: ['¿Los tres callbacks usan las tres formas distintas (eco, variación, cierre)?', '¿Cada callback remite a material que ya consiguió risa real?', '¿Las frases estrella quedaron anotadas en la biblioteca de material?'] }
   ],
 
   resultado: 'Una anécdota estructurada en cinco etapas, una cadena de escalada, una survanne completa y un par de temas conectados con seis transiciones. Tienes los ladrillos de tu primer set de 5 minutos.'
@@ -1805,7 +1863,17 @@ window.DATA.modulos.push(
         <li>Palabras que no sabes pronunciar con naturalidad.</li>
         <li>Remates que aparecen antes de la última palabra de la frase.</li>
       </ul>
-      <p>La reescritura oral es casi siempre un recorte: lo que sobra para la voz es el 20–40 % de lo que se escribe.</p>` }
+      <p>La reescritura oral es casi siempre un recorte: lo que sobra para la voz es el 20–40 % de lo que se escribe.</p>` },
+    { t: 'El ensayo deliberado', h: `
+      <p>Nihill separa dos cosas que los novatos confunden: <strong>ensayar</strong> (leer y repetir hasta que el texto sale solo) y <strong>ensayar deliberadamente</strong> (repetir apuntando a un fallo concreto identificado). El ensayo deliberado es a la reescritura lo que la segunda pasada a la primera: cada repetición tiene una misión distinta, no es un paseo más por el texto.</p>
+      <p>Sus cuatro principios:</p>
+      <ul class="compact">
+        <li><strong>Ensayo en voz alta y de pie,</strong> siempre: el texto aprendido sentado y por dentro se cae cuando el cuerpo está nervioso.</li>
+        <li><strong>Una misión por pasada:</strong> esta pasada solo cronometra; la siguiente solo marca respiraciones; la otra solo comprueba que cada remate termina antes de la última palabra de la frase.</li>
+        <li><strong>Graba la pasada,</strong> escúchala una vez y anota un solo fallo: el que más veces aparezca. Ese es el objetivo de la siguiente repetición.</li>
+        <li><strong>Ensayo el empalme, no solo el chiste:</strong> los huecos entre bloques son donde el nervio improvisa. Una transición sin ensayar es una invitación al desastre.</li>
+      </ul>
+      <p>Norma de taller: si puedes recitar el texto pero no puedes interrumpirte en el chiste tres y retomarlo en el cuatro, no lo sabes: lo has memorizado. El material dominado sobrevive a las interrupciones (móviles, bromas del público, apagones); el material solo memorizado no.</p>` }
   ],
 
   ejercicios: [
@@ -1847,7 +1915,22 @@ window.DATA.modulos.push(
       ],
       ejemplo: [{ label: 'Muestra de diagnóstico (inventada para este curso)', text: 'Funciona: el personaje de la tostadora (conservar frases exactas).\nNo funciona: el párrafo de contexto del aniversario (me quita 20 segundos sin dar risa).\nSe pierde la atención: en la tercera explicación del chiste del humo (borrar del todo).\nDesarrollo: la escena del vecino llamando al portero merece un act-out.' }],
       consejos: ['Marca primero lo que SÍ funciona: la reescritura destructiva es el error clásico.', 'La zona donde te aburres al releer es exactamente donde el público se fue.'],
-      criterios: ['¿El diagnóstico es concreto (frases, no sensaciones)?', '¿La versión mejorada conserva lo que funcionaba?'] }
+      criterios: ['¿El diagnóstico es concreto (frases, no sensaciones)?', '¿La versión mejorada conserva lo que funcionaba?'] },
+
+    { id: 'm08-ensayo', titulo: 'El ensayo deliberado',
+      objetivo: 'Aplicar el método de Nihill: pasadas con una misión cada una, grabación y un solo fallo por repetición.',
+      duracion: '30–40 min (repartidos)',
+      consigna: `<p>Toma el texto que reescribiste en los ejercicios anteriores y ensáyalo deliberadamente. Haz cuatro pasadas en voz alta y de pie, cada una con una sola misión (cronometraje / respiraciones / remates antes de la última palabra / empalmes), graba la última y anota tras cada pasada: qué misión tenía, qué fallo único detectaste y qué hará la siguiente pasada. Cierra con la prueba de interrupción: recita el chiste tres, párate en el cuatro, retoma. Si no puedes retomar, el material está memorizado, no aprendido.</p>`,
+      fields: [
+        { key: 'p1', label: 'Pasada 1 — misión: cronometraje', ph: 'Tiempo: … / Fallo único detectado: …', tall: true },
+        { key: 'p2', label: 'Pasada 2 — misión: respiraciones y pausas', ph: 'Fallo único: … / Dónde se acumula el aire: …', tall: true },
+        { key: 'p3', label: 'Pasada 3 — misión: remates antes de la última palabra', ph: 'Fallo único: …', tall: true },
+        { key: 'p4', label: 'Pasada 4 (grabada) — misión: empalmes y transiciones', ph: 'Fallo único: … / Qué escucharé en la grabación: …', tall: true },
+        { key: 'interrupcion', label: 'Prueba de interrupción (chiste tres → paro → cuatro)', ph: '¿Pude retomar sin volver a empezar? ¿Qué frase se me cayó?', tall: true }
+      ],
+      ejemplo: [{ label: 'Muestra (inventada para este curso)', text: 'P1 (crono): 2:40 cuando el objetivo era 2:00. Fallo único: me detengo a buscar la palabra exacta en el bloque de la tostadora.\nP2 (respiración): Fallo único: respiro en medio de la escalada, justo antes del remate, y le quito tensión.\nP3 (remates): Fallo único: el remate del aniversario lo suelto junto con la última palabra del setup.\nP4 (grabada/empalmes): Fallo único: la transición WhatsApp→ascensor la digo bajando la voz y se pierde.\nInterrupción: sí, pero perdí la frase «la norma era ley»; la anoto en la biblioteca como frase estrella (módulo 05).' }],
+      consejos: ['Una misión por pasada: si apuntas a tres cosas, no apuntas a ninguna.', 'Escucha la grabación una sola vez por pasada: reescuchar sin corregir es procrastinación con auriculares.'],
+      criterios: ['¿Cada pasada tenía una misión distinta y un fallo único anotado?', '¿El fallo de cada pasada es distinto del anterior (se corrigió el previo)?', '¿Superaste la prueba de interrupción o quedó documentado el punto exacto donde se rompe?'] }
   ],
 
   resultado: 'Un sistema de reescritura aplicado: tres versiones comparadas de un texto, un ejercicio de recorte del 30 % y una mejora documentada de un texto establecido, todo con historial de versiones conservado.'
@@ -2457,7 +2540,12 @@ window.DATA.modulos.push(
         <li><strong>Agradece al productor y al técnico,</strong> y pregunta cómo funciona la sala antes de asumir. Los novatos que preguntan antes de escena rara vez estrenan desastres logísticos.</li>
         <li><strong>Cuida a quien viene contigo:</strong> la gente que llevas a la sala es tu primer público real; en los mics duros, son la diferencia entre probar y dejarlo.</li>
       </ul>
-      <p>Judy Carter insiste en que la carrera de comedia se construye sobre relaciones repetidas: los mismos productores, las mismas salas, los mismos compañeros. La etiqueta no es moral: es estrategia a cinco años vista (ver bibliografía).</p>` }
+      <p>Judy Carter insiste en que la carrera de comedia se construye sobre relaciones repetidas: los mismos productores, las mismas salas, los mismos compañeros. La etiqueta no es moral: es estrategia a cinco años vista (ver bibliografía).</p>` },
+    { t: 'La historia primero y el hábito de los dos minutos', h: `
+      <p>Dos ideas de Nihill que transforman la relación con el circuito:</p>
+      <p><strong>La historia primero.</strong> Nihill cuenta que su mejor material no nació buscando ser gracioso, sino al convertir su vida real (su tartamudez, sus viajes, sus vergüenzas) en materia narrativa y dejar que la comedia apareciera encima. En el circuito esto se traduce en una regla de selección: antes de aceptar un turno, pregúntate «¿tengo una historia que contar o solo chistes que soltar?». Las salas perdonan a quien cuenta algo; castigan a quien recita.</p>
+      <p><strong>El hábito de los dos minutos.</strong> Nihill atribuye su progreso acelerado a un compromiso mínimo e innegociable: dos minutos al día trabajando la comedia, sea escribiendo, ensayando, viendo un set analíticamente o editando un chiste. Dos minutos suenan inofensivos, y esa es la trampa generosa del hábito: casi nunca son solo dos, pero nunca son cero. El calendario del mapa de circuito de este módulo se alimenta de ese hábito: un mic cada dos semanas solo es realista si los días intermedios tienen sus dos minutos.</p>
+      <p>Cómo instalarlo: misma hora, mismo sitio, y una regla de inicio ridículamente fácil (abrir la app y escribir una frase). La cadena de días es el marcador, no la calidad de la sesión: una sesión floja protege la cadena; un día en blanco la rompe.</p>` }
   ],
   ejercicios: [
     {
@@ -2525,6 +2613,23 @@ window.DATA.modulos.push(
       ejemplo: [{ label: 'Ejemplo desarrollado', text: 'Mics: mic de los martes (lista en puerta, turnos de 5), mic de los domingos (inscripción online el lunes, turnos de 7), mic nuevo de los jueves (turnos de 3, ideal para estrenar sueltos).\nGente: el productor de los martes agradece que avises por mensaje si cancelas; dos comediantes del domingo comparten feedback tras el set.\nReglas: en la sala de los martes el micrófono cuelga bajo; en la de los domingos hay ruido de cocina tras las 22:00 (no poner material susurrado ahí).\nCalendario: semanal los martes; un estreno de material nuevo cada dos semanas; cuando la página de 5 aguante tres semanas, pedir 7 minutos.' }],
       consejos: ['La información de sala se pide con educación y se agradece dos veces: la primera, al preguntar; la segunda, tras el set.', 'Revisa el mapa antes de cada mic, no después: los trucos sirven antes de subir.'],
       criterios: ['¿Al menos tres mics documentados con su forma de entrada?', '¿El calendario tiene frecuencia concreta y material asignado?', '¿El mapa incluye reglas de sala aprendidas, no supuestas?']
+    },
+    {
+      id: 'm14-habito',
+      titulo: 'Historia primero y hábito de los dos minutos',
+      objetivo: 'Aplicar Nihill: elegir el material por su historia antes que por sus chistes, e instalar el hábito diario mínimo de dos minutos.',
+      duracion: '15 min + seguimiento',
+      consigna: '<p>Dos partes. Primera, la prueba de historia: revisa tus tres mejores piezas actuales y para cada una responde ¿qué historia estoy contando (no qué chistes estoy soltando)? Si una pieza no tiene historia, anota qué le falta (objetivo, obstáculo, cambio). Segunda parte, el diseño del hábito: define tus dos minutos diarios (qué harás exactamente, a qué hora, con qué regla de inicio ridículamente fácil) y fija cómo marcarás la cadena de días. Comprométete a una semana completa antes de evaluar.</p>',
+      fields: [
+        { key: 'historia1', label: 'Pieza 1: ¿qué historia cuenta? (si no tiene, ¿qué le falta?)', ph: 'Historia: … / Le falta: …', tall: true },
+        { key: 'historia2', label: 'Pieza 2: ¿qué historia cuenta?', ph: '…', tall: true },
+        { key: 'historia3', label: 'Pieza 3: ¿qué historia cuenta?', ph: '…', tall: true },
+        { key: 'habito', label: 'Mi hábito de dos minutos (qué, cuándo, regla de inicio fácil)', ph: 'Qué: … / Cuándo: … / Inicio fácil: abrir la app y…', tall: true },
+        { key: 'cadena', label: 'Cómo marcaré la cadena de días', ph: '…' }
+      ],
+      ejemplo: [{ label: 'Ejemplo desarrollado', text: 'Historia 1 (reloj inteligente): cuento cómo mi propio cuerpo dejó de ser de fiar y un aparato tomó el mando; tiene objetivo (recuperar autonomía) y obstáculo (el aparato tiene razón). Completa.\nHistoria 2 (ascensor del edificio): ahora mismo son tres chistes sueltos sobre vecinos; falta el objetivo (ser aceptado en la comunidad) y un cambio. Anotado para el módulo 05.\nHistoria 3 (cena de Navidad): la historia existe pero la cuento desde el final; falta el contexto mínimo.\nHábito: dos minutos al cerrar el ordenador del trabajo, con la cena aún en la mesa; inicio fácil: abrir la app y escribir una frase de cualquier campo.\nCadena: X en el calendario de la pared, junto al café; la semana vale si tiene cinco X, no siete.' }],
+      consejos: ['El hábito se diseña para el peor día, no para el mejor: si tu plan necesita cuarenta minutos de paz, no es un hábito, es un deseo.', 'Una pieza sin historia no se tira: se anota lo que le falta, porque suele ser una sesión de dos minutos, no un problema de talento.'],
+      criterios: ['¿Las tres piezas tienen historia identificable o el déficit documentado?', '¿El hábito define qué, cuándo y regla de inicio fácil?', '¿El marcado de la cadena es visible y con tolerancia realista?']
     }
   ],
   resultado: 'Un plan de mic con fecha real, la plantilla de diario instalada como hábito, una página de 5 minutos cronometrada y un mapa vivo de tu circuito con calendario. Más el cambio de régimen: el material se escribe en casa, pero se termina en la sala — y cada mic devuelve al cuaderno más material del que se llevó.'
@@ -2862,6 +2967,127 @@ window.DATA.modulos.push(
 );
 
 </script>
+<script>
+/* ============================================================
+   DATOS PEDAGÓGICOS — Módulo 18
+   m18: estructura del show (Mastering Stand-Up, de Stephen
+   Rosenfield; Manual de Stand Up II, de Kristof Micholt;
+   Standup France). Complementa los módulos 10, 16 y 17.
+   ============================================================ */
+window.DATA = window.DATA || {};
+window.DATA.modulos = window.DATA.modulos || [];
+
+window.DATA.modulos.push(
+{
+  id: 'm18',
+  num: '18',
+  titulo: 'Estructura del show: del set al espectáculo',
+  sub: 'Un conjunto de bits es un catálogo; un show es un viaje. Este módulo es el arquitecto.',
+  objetivo: 'Aprender a construir el arco de un show (5, 15, 45 y 60 minutos): elegir apertura y cierre, organizar bloques de energía y continuidad, coser con transiciones y dibujar el mapa completo antes de subirlo a escena. Usa el set list builder de las Herramientas.',
+  comoUsarlo: 'Trabájalo con material verificado (módulos 10 y 17): la estructura no arregla material flojo, lo ordena. Los ejercicios producen documentos (mapa del show, fichas de apertura y cierre) que alimentan directamente el constructor de set lists.',
+  secciones: [
+    { t: 'El arco: por qué un show no es una lista', h: `
+      <p>Stephen Rosenfield, fundador del American Comedy Institute, insiste en la diferencia entre un conjunto de chistes y un espectáculo: el espectáculo <strong>tiene forma temporal</strong> — la sala entra con una expectativa, sube, se reasienta, ríe más fuerte que al principio, y sale con una sensación final concreta. Un set que solo encadena bits «que funcionan» produce una sensación de lista, no de show: el público no sabe dónde está ni cuándo aplaudir.</p>
+      <p>El arco mínimo reconocible en cualquier duración:</p>
+      <ol class="compact">
+        <li><strong>Aterrizaje:</strong> los primeros segundos deciden si la sala te presta atención. No empiezas con tu mejor chiste: empiezas con el que instala quién eres.</li>
+        <li><strong>Subida:</strong> dos o tres piezas que confirman que merece la pena escucharte. Aquí va material sólido y conocido.</li>
+        <li><strong>Pico:</strong> tu mejor bloque, precedido de una transición que lo anuncia sin prometerlo.</li>
+        <li><strong>Reasentamiento:</strong> un momento deliberadamente más bajo (una historia, un cambio de tema) que prepara el segundo pico o el cierre.</li>
+        <li><strong>Cierre:</strong> el remate más seguro + la chuta emocional (módulo 16) si la duración lo permite.</li>
+      </ol>
+      <p>En un set de 5 minutos el arco cabe comprimido (aterrizaje → subida → cierre). En una hora hay que diseñarlo con bloques completos: es la diferencia entre escribir y componer.</p>` },
+    { t: 'La apertura: ganar la sala sin gastar el arsenal', h: `
+      <p>La apertura tiene un trabajo concreto: <strong>instalar tu persona escénica y el contrato de la noche</strong>. Errores clásicos documentados en casi todas las guías: abrir con el chiste más fuerte (y no tener dónde subir después), abrir con material de contexto improvisado durante cinco minutos (la sala espera el show), o abrir con una disculpa (disculparse es el único recurso que nunca funciona).</p>
+      <p>Qué sí hace una buena apertura:</p>
+      <ul class="compact">
+        <li><strong>Se afirma en lo local:</strong> una frase sobre la sala, la noche o la ciudad demuestra que no es un disco rayado. Una sola, no un monólogo de contexto.</li>
+        <li><strong>Presenta el territorio:</strong> si tu show va de tu familia, la apertura ya huele a familia. La sala se orienta.</li>
+        <li><strong>Consigue la primera risa rápido:</strong> con el chiste número 40 de tu catálogo, no con el número 1. Fiable por encima de brillante.</li>
+        <li><strong>No depende del público:</strong> la interacción (módulo 17) nunca es la apertura: si la sala está fría, empiezas igual.</li>
+      </ul>` },
+    { t: 'El cierre: la última impresión es la impresión', h: `
+      <p>El público no recuerda la media del show: recuerda el último minuto. Por eso el cierre se elige con criterio distinto al resto: <strong>no el chiste más valiente, el más fiable</strong>. Rosenfield recomienda cerrar con material ya probado muchas veces y cuya reacción conoces de memoria: la sala se lleva la seguridad, no la sorpresa.</p>
+      <p>Herramientas de cierre, en orden creciente de ambición:</p>
+      <ol class="compact">
+        <li><strong>El remate seguro:</strong> tu chiste con mejor porcentaje histórico. Simple y honesto.</li>
+        <li><strong>El callback final:</strong> cerrar con el eco de un chiste del principio. Requiere planificación (módulo 05) y recompensa a quien estuvo atento toda la noche: es el cierre de los shows redondos.</li>
+        <li><strong>La chuta emocional:</strong> remate + una frase verdadera (módulo 16). Para shows de 45–60 minutos; en un set de 5 suele sobrar.</li>
+      </ol>
+      <p>Regla técnica: <strong>nunca estrenes un cierre</strong>. El material nuevo estrena en el bloque medio, donde un fallo no define la noche.</p>` },
+    { t: 'Bloques de energía y continuidad', h: `
+      <p>Por encima de 15 minutos, el show se organiza en <strong>bloques temáticos</strong>: grupos de 2–4 piezas que comparten territorio (la familia, el trabajo, el cuerpo, el vecindario). Los bloques hacen tres trabajos: dan forma reconocible al show, permiten reordenar sin reescribir (mueves el bloque entero) y marcan los momentos de reasentamiento entre ellos.</p>
+      <p>La energía dentro del bloque también tiene forma: cada bloque empieza mediano, sube a su propio pico y baja. Dos picos consecutivos sin valle entre medio agotan a la sala; dos valles seguidos la pierden. En el constructor de set lists, la columna de energía (1–5) existe exactamente para dibujar esto antes del mic.</p>
+      <p>La continuidad (Standup France lo llama «l’Art de la Continuité») es la coherencia implícita entre bloques: aunque los temas cambien, <strong>la persona escénica es la misma</strong>. El show de una hora con tres estilos distintos de chiste funciona si detrás hay una sola mirada; falla si hay tres personajes sin relación.</p>` },
+    { t: 'Las transiciones: la costura invisible', h: `
+      <p>La transición es la frase (o el silencio) que lleva de un bloque al siguiente. Es la parte más olvidada del show y la que separa los sets «de fragmentos» de los sets redondos. Tipos básicos:</p>
+      <ul class="compact">
+        <li><strong>Por tema:</strong> nombra el nuevo territorio («y si mi familia es un circo, mi edificio es la jaula…»). La más segura.</li>
+        <li><strong>Por contraste:</strong> usa el bloque anterior como tabla de salto («eso fue mi semana; mi año fue peor»).</li>
+        <li><strong>Por callback:</strong> la transición dispara un eco del material anterior y el nuevo tema sale de ahí. La más elegante, la más difícil.</li>
+        <li><strong>Por gesto:</strong> cambio físico de zona escénica (módulo 16) sin palabra: la sala entiende que empieza otro capítulo.</li>
+      </ul>
+      <p>Micholt recomienda escribir las transiciones completas, igual que los chistes: son las frases que más veces dices en una noche y las que se memorizan peor. En el mapa del show, cada costura se escribe: una transición improvisada se nota.</p>` }
+  ],
+  ejercicios: [
+    { id: 'm18-arco', titulo: 'A · El mapa del arco',
+      objetivo: 'Dibujar el arco de tu próximo set (5, 15 o 45 min) con piezas reales de tu cuaderno.',
+      duracion: '30–45 min',
+      consigna: `<p>Elige la duración objetivo. Haz inventario de material verificado (módulo 10) y asigna cada pieza a una fase del arco: aterrizaje, subida, pico, reasentamiento, cierre. Las piezas que no encajen en ninguna fase son material sin lugar: no entran. Después replica el orden en el constructor de set lists (Herramientas) y comprueba la curva de energía.</p>`,
+      fields: [
+        { key: 'objetivo', label: 'Duración objetivo y cantidad de material verificado', ph: 'Ej.: 15 min · tengo 11 min verificados…', tall: true },
+        { key: 'fases', label: 'Piezas por fase del arco', ph: 'Aterrizaje: … / Subida: … / Pico: … / Reasentamiento: … / Cierre: …', tall: true },
+        { key: 'fuera', label: 'Material que no encaja (y por qué)', ph: '', tall: true }
+      ],
+      ejemplo: [{ label: 'Muestra (inventada para este curso)', text: '15 min · verificados: 12.\nAterrizaje: entradilla del gimnasio (cuerpo del personaje, sin chiste fuerte).\nSubida: bit del WhatsApp de mi madre (7 min).\nPico: bit del taxi (4 min).\nReasentamiento: observación de la sala (2 min, escrita para el día).\nCierre: remate de la dieta (el más fiable de mi catálogo).\nFuera: bit del dentista (3 min, flojo para mí: sin lugar este mes).' }],
+      consejos: ['El reasentamiento es obligatorio a partir de 15 minutos: sin valle, no hay pico.', 'Si el material verificado no llena el arco, el show es de esa longitud: no lo rellenes con suerte.'],
+      criterios: ['¿Cada fase tiene al menos una pieza (excepto reasentamiento en sets de 5)?', '¿El cierre es material verificado, no estreno?', '¿El orden está replicado en el constructor de set lists?'] },
+
+    { id: 'm18-opener', titulo: 'B · Ficha de apertura',
+      objetivo: 'Escribir tres aperturas completas de 60–90 segundos para el mismo show y elegir la mejor.',
+      duracion: '25–35 min',
+      consigna: `<p>Escribe tres aperturas distintas para el mismo set: 1) la de contexto (una frase de sala + tu chiste fiable n.º 40); 2) la de territorio (tu tema central anunciado con humor desde la primera frase); 3) la de personaje (tu persona escénica instalándose con un act-out antes de contar nada). Lee las tres en voz alta cronometrando 60–90 segundos y elige: ¿cuál instala mejor quién eres? Guárdala como apertura por defecto.</p>`,
+      fields: [
+        { key: 'contexto', label: 'Apertura 1 · contexto', ph: '', tall: true },
+        { key: 'territorio', label: 'Apertura 2 · territorio', ph: '', tall: true },
+        { key: 'personaje', label: 'Apertura 3 · personaje', ph: '', tall: true },
+        { key: 'eleccion', label: 'La elegida y por qué', ph: '', tall: true }
+      ],
+      ejemplo: [{ label: 'Muestra (inventada para este curso)', text: 'Contexto: «Bonita sala: mis brazos llegan exactamente a la barra, primera vez que un bar me respeta. [chiste fiable del gimnasio]»\nTerritorio: «Voy a hablar de mi madre y de WhatsApp. Sobreviví a los dos, por eso estoy aquí.»\nPersonaje: (entradilla con los hombros caídos y el teléfono a 20 cm de la cara, sin palabra, 4 segundos, y luego:) «Mi madre descubrió los audios de 11 minutos.»' }],
+      consejos: ['La apertura por defecto es un documento vivo: se actualiza con cada sala nueva, pero su estructura no cambia.', 'Nunca repitas la misma apertura de contexto en mics distintos: la sala de tu ciudad ya la escuchó.'],
+      criterios: ['¿Cada apertura dura entre 60 y 90 segundos cronometrados?', '¿La primera risa de cada una es material fiable?', '¿La elegida está marcada como apertura por defecto (set list o notas)?'] },
+
+    { id: 'm18-bloques', titulo: 'C · Bloques y energía',
+      objetivo: 'Organizar el material en bloques temáticos con forma de energía propia.',
+      duracion: '30–40 min',
+      consigna: `<p>Agrupa tu catálogo en 3–4 bloques temáticos (2–4 piezas cada uno). Para cada bloque: nómbralo, ordena sus piezas en forma de energía (mediano → pico → bajada) y escribe la transición de salida hacia el bloque siguiente (por tema, contraste, callback o gesto). Después monta el orden completo en el constructor de set lists con energías 1–5 y revisa que ningún par de picos consecutivos quede sin valle.</p>`,
+      fields: [
+        { key: 'bloques', label: 'Los bloques (nombre + piezas en orden)', ph: 'Bloque 1 «La familia»: …', tall: true },
+        { key: 'transiciones', label: 'Las transiciones de salida (escritas completas)', ph: '', tall: true },
+        { key: 'revision', label: 'Qué corregiste tras ver la curva de energía', ph: '', tall: true }
+      ],
+      ejemplo: [{ label: 'Muestra (inventada para este curso)', text: 'Bloque 1 «La familia»: entradilla gimnasio (3) → WhatsApp madre (4) → tag abuela (2).\nTransición por contraste: «Esa fue mi familia. Mi edificio es igual pero con votaciones.»\nBloque 2 «El edificio»: …' }],
+      consejos: ['El bloque con tu mejor pieza no tiene por qué ir último: el pico medio sostiene la hora entera.', 'Si una transición necesita explicación, cambia de tipo: las costuras no se notan.'],
+      criterios: ['¿Cada bloque tiene 2–4 piezas con energía en forma (sube, pico, baja)?', '¿Las transiciones están escritas frase a frase?', '¿La curva del set list no tiene dos picos 5 consecutivos?'] },
+
+    { id: 'm18-cierre', titulo: 'D · El candidato a cierre',
+      objetivo: 'Elegir y preparar el cierre por datos, no por cariño: porcentaje de éxito, no brillo.',
+      duracion: '20–30 min',
+      consigna: `<p>Saca tu diario de mics (módulo 14) y lista tus 5 remates más utilizados con su porcentaje de éxito estimado (cuántas veces funcionó de cuántas se usó). Elige el cierre: el de mejor porcentaje entre los que te sigan gustando decir. Escribe el cierre completo: remate + (si el show supera 45 min) la chuta emocional de dos frases como máximo. Marca el último elemento de tu set list con la casilla «cierre».</p>`,
+      fields: [
+        { key: 'candidatos', label: 'Los 5 candidatos con su porcentaje', ph: 'Remate: 8/10 mics funcionó…', tall: true },
+        { key: 'elegido', label: 'El cierre elegido (y por qué)', ph: '', tall: true },
+        { key: 'chuta', label: 'Chuta emocional (si aplica)', ph: '', tall: true }
+      ],
+      ejemplo: [{ label: 'Muestra (inventada para este curso)', text: 'Candidatos: «dieta del chiste» 9/11 · «taxi» 8/9 · «dentista» 5/12 · «gimnasio» 10/12 · «terapeuta» 6/8.\nElegido: gimnasio (10/12 y me sigue gustando decirlo; el terapeuta falla en salas jóvenes).\nChuta (para el show de 45): «Entreno para poder cargar con la vida. De momento solo cargo con la barra… y con los audios de mi madre.»' }],
+      consejos: ['El porcentaje se estima honesto del diario, no deseado: el cierre es matemática con cariño.', 'Si tu mejor remate es también el más valiente, prepara los dos cierres y decide según la sala antes de salir.'],
+      criterios: ['¿Los porcentajes vienen del diario de mics (no de la memoria)?', '¿El cierre elegido es el de mejor porcentaje entre los que aún te gustan?', '¿El elemento de cierre está marcado en el set list?'] }
+  ],
+  resultado: 'El mapa del arco de tu próximo set con material real, una ficha de apertura elegida entre tres, el material organizado en bloques con transiciones escritas y curva de energía revisada, y un cierre elegido por datos del diario de mics. Más un documento nuevo: tu apertura por defecto, guardada y viva.'
+}
+);
+</script>
+
 <script>
 /* ============================================================
    PROGRAMA GUIADO — 8 sesiones
@@ -3333,7 +3559,7 @@ window.DATA.sesiones = [
 <script>
 /* ============================================================
    LABORATORIO DE CREATIVIDAD DIARIA
-   40 ejercicios originales · 16 categorías · 3 niveles
+   48 ejercicios originales · 20 categorías · 3 niveles
    ============================================================ */
 window.DATA = window.DATA || {};
 
@@ -3673,7 +3899,71 @@ window.DATA.creatividad = [
   ejemplo:'"Paraprosdokian: «Yo no procrastino: rindo mejor bajo presión, y la he citado para el domingo por la noche.»\nSwitcheroo: «En mi casa mi gato tiene horarios y yo un calendario que él aprueba.»',
   variantes:['Dos chistes en formato rant.','Dos chistes en formato de repetición (eco de una frase anterior).'],
   consejos:['El molde no hace el chiste: llena el molde con un detalle que sea exclusivamente tuyo.','La frase final del ejercicio (tu forma natural) es información de carrera: guárdala.'],
-  fields:[{key:'forma1',label:'Forma 1 · dos chistes tuyos',ph:'',tall:true},{key:'forma2',label:'Forma 2 · dos chistes tuyos',ph:'',tall:true},{key:'sintesis',label:'Mi forma natural (y la que me obliga a material nuevo)',ph:'',tall:true}] }
+  fields:[{key:'forma1',label:'Forma 1 · dos chistes tuyos',ph:'',tall:true},{key:'forma2',label:'Forma 2 · dos chistes tuyos',ph:'',tall:true},{key:'sintesis',label:'Mi forma natural (y la que me obliga a material nuevo)',ph:'',tall:true}] },
+
+{ id:'c41', titulo:'Minería de titulares', cat:'Minería de prensa', nivel:'Intermedio', duracion:'10 min',
+  explicacion:'Holloway recomienda convertir el periódico en cantera: un titular es un hecho absurdo ya verificado por la realidad, y la realidad no necesita permiso para ser cómica. El chiste nace de la pregunta que el titular no se hace.',
+  consigna:'Toma tres titulares reales de hoy (prensa, apps de noticias o boletines locales). Para cada uno: resume el titular en una frase, anota la pregunta absurda que plantea («¿cómo llegó aquí?»), y escribe un chiste que responda esa pregunta con tu voz. Prohibido chistes sobre las víctimas: el objetivo del titular es la institución o el proceso, nunca las personas que sufrieron el hecho.',
+  ejemplo:'Titular: «Un oso aparece en la recepción de un hotel de montaña y se queda a dormir la siesta».\nPregunta absurda: ¿el hotel le cobró la noche?\nChiste: «Por fin un hotel de montaña honesto: el único huésped que no se quejó del WiFi es el que llegó por la chimenea.»',
+  variantes:['Tres titulares deportivos (el vernáculo más rico en rituales absurdos).','Titulares de tu barrio o ciudad pequeña: la comedia hiperlocal casi nunca está explotada.','Un titular serio convertido en chiste sin cambiar ni una cifra.'],
+  consejos:['La regla de oro del periódico: cuanto más trágico el hecho, más lejos el chiste; busca la burocracia, no el drama.','Guarda los titulares sin usar en un banco: envejecen mejor de lo que crees.'],
+  fields:[{key:'t1',label:'Titular 1 (resumen · pregunta absurda · chiste)',ph:'',tall:true},{key:'t2',label:'Titular 2 (resumen · pregunta absurda · chiste)',ph:'',tall:true},{key:'t3',label:'Titular 3 (resumen · pregunta absurda · chiste)',ph:'',tall:true}] },
+
+{ id:'c42', titulo:'Redefiniciones', cat:'Redefiniciones', nivel:'Principiante', duracion:'7 min',
+  explicacion:'Técnica de Holloway: tomar una palabra cotidiana y redefinirla como si el diccionario hubiera estado equivocado toda la vida. La risa viene del clic de reconocimiento: «siempre lo sentí, nunca lo supe decir».',
+  consigna:'Elige cinco palabras comunes (reunión, fin de semana, dieta, amistad, silencio) y redefine cada una en una frase, con formato de diccionario pero contenido de confesión. Restricción: la redefinición debe ser verdadera para ti aunque falsa para el diccionario.',
+  ejemplo:'«Silencio, el: estado de alerta máxima que sigue a la pregunta "¿podemos hablar un momento?".»\n«Reunión, la: evento donde se decide cuándo será la próxima reunión.»\n«Dieta, la: fase de investigación intensiva sobre la repostería ajena.»',
+  variantes:['Redefiniciones de oficios (fontanero, profesor, community manager).','Redefiniciones de objetos de tu casa desde el punto de vista del objeto.','Redefiniciones al revés: palabras bonitas con definición honesta («descanso, el»).'],
+  consejos:['Usa la sintaxis literal de diccionario (artículo, dos puntos, definición): el formato seco es la mitad del chiste.','La mejor redefinición revela un proceso que todos sufrimos y nadie describe.'],
+  fields:[{key:'defs',label:'Cinco redefiniciones con formato de diccionario',ph:'1. …\n2. …\n3. …\n4. …\n5. …',tall:true}] },
+
+{ id:'c43', titulo:'Inquisición surrealista', cat:'Escritura surrealista', nivel:'Avanzado', duracion:'10 min',
+  explicacion:'Holloway propone empujar la lógica de una situación hasta el surrealismo y redescender: el chiste surrealista funciona cuando conserva una regla real y le aplica física propia. Sin regla, es ruido; con regla, es mundo.',
+  consigna:'Elige una situación cotidiana tuya (una compra, una cita médica, un grupo de WhatsApp). Aplícale tres reglas imposibles (el tiempo va al revés, los objetos hablan y facturan, la vergüenza es visible como humo) y escribe una respuesta surrealista de la situación para cada regla. Al final: marca la respuesta que conserva más verdad humana — esa es la convertible en chiste.',
+  ejemplo:'Situación: el dentista me dice que abra más.\nRegla: los objetos facturan por uso. «La bujía de la luz del consultorio me pasó factura a los veinte minutos: según ella, yo fui el evento del trimestre.»\nRegla: la vergüenza es humo. «A los treinta minutos con la boca abierta, la sala estaba en neblina y el dentista trabajaba con antorcha.»\nRegla: el tiempo va al revés. «Entré con un diente y salí con tres: el dentista devuelve.»\nLa que conserva más verdad: la del humo — todos conocemos esa vergüenza grupal que se respira.',
+  variantes:['Surrealismo doméstico: tu nevera como institución.','Surrealismo burocrático: un formulario oficial para una situación íntima.','Surrealismo corporal: una parte de tu cuerpo renuncia por escrito.'],
+  consejos:['Una regla imposible por respuesta: apilar dos reglas mata la legibilidad.','La gracia no está en lo imposible sino en la seriedad con que el mundo lo admite.'],
+  fields:[{key:'reglas',label:'Tres reglas imposibles y sus respuestas (marca la convertible)',ph:'',tall:true},{key:'verdad',label:'La verdad humana que conserva la respuesta marcada',ph:'',tall:true}] },
+
+{ id:'c44', titulo:'Cadáver exquisito', cat:'Improvisación escrita', nivel:'Intermedio', duracion:'8 min',
+  explicacion:'Juego surrealista clásico adaptado a la escritura en solitario: cada párrafo se escribe sin poder releer el anterior (dobla el papel o tapa la pantalla). El resultado suele ser una lógica rota que esconde, en algún punto, una premisa valiosa.',
+  consigna:'Escribe una historia de cinco párrafos (dos frases por párrafo) donde no puedes releer lo anterior: empieza con «Ayer descubrí que…». Después, relee el conjunto completo por primera vez, subraya la frase más absurda y escribe un chiste que la explique como si el mundo siempre hubiera funcionado así.',
+  ejemplo:'Frase subrayada (fruto del caos): «…y el ascensor, que había escogido bando, se detuvo a mitad del piso tres para no ser testigo».\nChiste de explicación: «Los ascensores no se estropean: declaran. El mío tomó partido en la discusión del portal y desde entonces nos lleva por separado.»',
+  variantes:['Cadáver exquisito a dúo: párrafos alternos por mensaje y releen juntos.','Versión temática: toda la historia debe rozar un solo tema tuyo.','Versión estricta: cada párrafo empieza con la última palabra del anterior (sin releerlo, a memoria).'],
+  consejos:['La prohibición de releer es la técnica entera: si haces trampa, es solo escritura normal.','El chiste final debe honrar la lógica rota, no corregirla.'],
+  fields:[{key:'historia',label:'Los cinco párrafos a ciegas',ph:'',tall:true},{key:'frase',label:'La frase más absurda (subrayada al releer)',ph:'',tall:true},{key:'chiste',label:'El chiste que la explica',ph:'',tall:true}] },
+
+{ id:'c45', titulo:'Telaraña exprés', cat:'Asociaciones improbables', nivel:'Principiante', duracion:'6 min',
+  explicacion:'La versión exprés del Joke Web de Holloway (herramienta completa en la sección Herramientas): una idea al centro, ramas de asociación libre, y el oro está en las conexiones entre ramas, no en las ramas.',
+  consigna:'Escribe tu tema al centro de una hoja (o en el campo de abajo). Suelta seis ramas de asociación rápida (palabras, personas, objetos). Ahora cruza cada rama con la vecina y anota qué escena nace de cada cruce. Marca el cruce más absurdo que conserve verdad personal.',
+  ejemplo:'Centro: la mudanza.\nRamas: cajas · vecinos · ascensor · la mesa de montaje · cinta adhesiva · mi espalda.\nCruces: cajas✕espalda (un peso económicamente injustificable), vecinos✕cinta adhesiva (la comunión del portal), ascensor✕mesa (la mesa mide 4 cm más que la cabina)…\nMarcado: ascensor✕mesa — cuatro centímetros medidos con la dignidad de una tesista.',
+  variantes:['Telaraña de una persona de tu familia en el centro.','Telaraña con un objeto protagonista (el móvil, la tostadora).','Telaraña doble: dos centros y las ramas que se tocan.'],
+  consejos:['No corrijas las ramas: la asociación sin filtro es el combustible; el filtro viene después.','Los cruces diagonales (ramas lejanas) dan material más original que los vecinos.'],
+  fields:[{key:'centro',label:'Tema central',ph:''},{key:'ramas',label:'Las seis ramas',ph:'1. …\n2. …\n3. …\n4. …\n5. …\n6. …',tall:true},{key:'cruces',label:'Los cruces y sus escenas (marca el mejor)',ph:'',tall:true}] },
+
+{ id:'c46', titulo:'Colisión de temas', cat:'Asociaciones improbables', nivel:'Avanzado', duracion:'10 min',
+  explicacion:'Extensión del Joke Web de Holloway que ya usa la herramienta de colisiones: dos temas sin relación se estrellan a propósito y la premisa vive en la zona de impacto. Es la técnica de los cierres de show profesionales: dos bloques que parecían independientes revelan que conversaban.',
+  consigna:'Elige dos temas tuyos sin relación aparente (p. ej. el gimnasio y los trámites del ayuntamiento). Escribe tres colisiones: (1) una frase donde el vocabulario de A describa un momento de B, (2) una frase donde las reglas de B gobiernen a A, (3) un personaje que viva en los dos mundos y hable en la lengua mezclada. Marca la colisión con más futuro y desarrolla un chiste completo.',
+  ejemplo:'Gimnasio ✕ Ayuntamiento.\n(1) Vocabulario cruzado: «En el gimnasio también hice trámites: tres series de documentación, una cita previa con el press de banca y una tasa por retraso.»\n(2) Reglas cruzadas: «Quisiera que el ayuntamiento tuviera la política del gimnasio: si no vienes, sigues pagando.»\n(3) Personaje: el recepcionista del gimnasio con energía de ventanilla municipal.\nChiste desarrollado: «Mi gimnasio me cobra por no ir. Es el único sitio donde mi inactividad genera facturas; el ayuntamiento lo intenta, pero aún no le sale el papeleo.»',
+  variantes:['Colisión de un tema tuyo con un tema de la prensa de hoy.','Colisión de dos relaciones distintas (tu madre ✕ tu jefe).','Colisión invertida: elige primero el chiste imposible y busca los dos temas que lo producirían.'],
+  consejos:['La colisión necesita que ambos temas sean tuyos: dos temas ajenos chocan y no pasa nada.','Si una colisión no produce chiste, no la fuerces: cambia el ángulo de impacto (reglas, vocabulario, personaje).'],
+  fields:[{key:'temas',label:'Los dos temas',ph:''},{key:'colisiones',label:'Las tres colisiones (vocabulario / reglas / personaje)',ph:'',tall:true},{key:'chiste',label:'El chiste desarrollado de la colisión marcada',ph:'',tall:true}] },
+
+{ id:'c47', titulo:'Historia primero', cat:'Escritura autobiográfica', nivel:'Intermedio', duracion:'12 min',
+  explicacion:'El principio de Nihill: la comedia duradera nace de convertir la vida real en materia narrativa y dejar que los chistes aparezcan encima, no al revés. Primero la historia; los chistes son su superficie.',
+  consigna:'Piensa en una experiencia real tuya que todavía te incomode o te sorprenda. Escríbela como historia pura (máximo 200 palabras), sin chistes, con objetivo, obstáculo y cambio. Después: subraya las tres frases donde la realidad fue más absurda que la ficción y escribe un chiste para cada una. Prohibido inventar hechos; permitido inventar comentarios sobre los hechos.',
+  ejemplo:'Historia (resumen): quise impresionar en la segunda cita cocinando; el objetivo era parecer natural, el obstáculo mi historial de incendios domésticos, el cambio: pedimos comida a domicilio y yo presenté el repartidor como «un amigo que trae postre».\nFrases absurdas subrayadas: «oculté el detector de humo en el armario de los abrigos» · «el repartidor conocía el portal mejor que yo» · «mentí sobre el pimentón».\nChistes: «Llevo el detector de humo en el armario de los abrigos, como quien guarda un testigo incómodo.» / «El repartidor conocía el portal mejor que yo: lleva más cenas en mi casa que yo en mi casa.»',
+  variantes:['Historia de un hábito que dejaste (o no dejaste).','Historia de una promesa que no cumpliste con estilo.','Historia de tu peor logro: algo que salió bien y no debía.'],
+  consejos:['Si la historia no tiene cambio (antes ≠ después), no es historia: es anécdota; vuélvela a mirar.','Los chistes deben comentar los hechos reales, no corregirlos: la verdad es tu activo.'],
+  fields:[{key:'historia',label:'La historia pura (máx. 200 palabras, sin chistes)',ph:'',tall:true},{key:'absurdas',label:'Las tres frases donde la realidad fue más absurda',ph:'',tall:true},{key:'chistes',label:'Un chiste por frase subrayada',ph:'',tall:true}] },
+
+{ id:'c48', titulo:'Caza de callbacks', cat:'Estructura de show', nivel:'Avanzado', duracion:'10 min',
+  explicacion:'El hábito de biblioteca de Nihill: los callbacks no se improvisan, se cazan. Cada chiste que funciona deja una frase estrella; quien la anota tiene material de segunda risa gratis para el resto de su carrera.',
+  consigna:'Revisa tu cuaderno completo (bits, textos, chistes). Extrae de cada pieza que haya funcionado (o que te guste) su frase estrella: la palabra o sonido que la sala recordaría. Construye después un «mapa de eco»: qué frase estrella podría reaparecer en qué otra pieza tuya. Cierra marcando tu frase estrella suprema: la que merece cerrar un show.',
+  ejemplo:'Pieza: reloj inteligente → frase estrella: «llevo sentado demasiado tiempo».\nPieza: la norma del WhatsApp → «la norma era ley».\nPieza: la tostadora de 2007 → «año 2007».\nMapa de eco: «sentado demasiado tiempo» puede reaparecer en el bit de la boda (la silla reservada); «la norma era ley» funciona en el bloque del edificio (la comunidad de vecinos y sus bandos).\nFrase estrella suprema: «sentado demasiado tiempo» — reaparece en tres piezas y admite variación física.',
+  variantes:['Caza en material ajeno: qué frase estrella repiten los monologuistas que admiras (aprender el mecanismo, no la frase).','Caza de callbacks fallidos: frases tuyas que querías que fueran estrella y no lo fueron — ¿por qué?','Mapa de eco entre módulos: conecta una frase del módulo 01 con un bit del módulo 14.'],
+  consejos:['La frase estrella es la que repetiría un espectador a la salida, no la que tú prefieres.','Un callback no planeado es una coincidencia; cinco callbacks planeados son un estilo.'],
+  fields:[{key:'estrellas',label:'Frase estrella por pieza (pieza → frase)',ph:'Bit/texto → frase estrella\n…',tall:true},{key:'mapa',label:'Mapa de eco (qué frase reaparece en qué pieza)',ph:'',tall:true},{key:'suprema',label:'Mi frase estrella suprema (y por qué merece cerrar)',ph:'',tall:true}] }
 ];
 
 </script>
@@ -3737,6 +4027,27 @@ window.DATA.creatividad = [
         enlace: 'https://www.amazon.com/Manual-Stand-Up-Escritura-Actuaci%C3%B3n/dp/9877086581',
         etiquetaEnlace: 'Ficha en Amazon',
         aportacion: 'La segunda etapa del oficio: presentar shows como MC, improvisar con el público, actuar en eventos sociales y empresariales, y producir shows y unipersonales. En este curso, su influencia está en el Módulo 17 (profesionalización) y refuerza el Módulo 11 (improvisación) y el Módulo 14 (el circuito).'
+      },
+      {
+        autor: 'Sally Holloway',
+        titulo: 'The Serious Guide to Joke Writing (2010)',
+        enlace: 'https://sallyholloway.com/serious-guide-to-joke-writing/',
+        etiquetaEnlace: 'Web oficial de la autora',
+        aportacion: 'El método sistemático de escribir chistes por escrito: las Joke Webs (telarañas de asociación con el tema al centro y el material en las conexiones entre ramas), la minería de titulares de prensa como cantera de premisas, las redefiniciones tipo diccionario y la escritura surrealista con reglas propias. En este curso, su influencia está en la herramienta Joke Web (Herramientas) y en los ejercicios c41 a c46 del laboratorio de creatividad; refuerza el Módulo 03 (generación de material).'
+      },
+      {
+        autor: 'David Nihill',
+        titulo: 'Do You Talk Funny? 7 Comedy Habits to Become a Better (and Funnier) Public Speaker (BenBella, 2016)',
+        enlace: 'https://www.simonandschuster.com/books/Do-You-Talk-Funny/David-Nihill/9781942952275',
+        etiquetaEnlace: 'Ficha en Simon & Schuster',
+        aportacion: 'Los siete hábitos aplicables a cualquier orador: empezar con historias personales (la historia antes que el chiste), callbacks sistemáticos como segunda risa, ensayo deliberado (grabarse, una corrección por pasada), el hábito mínimo diario de dos minutos y el control del miedo escénico. En este curso, su influencia está en el Módulo 05 (callbacks), el Módulo 08 (ensayo deliberado) y el Módulo 14 (historia primero y hábito de los dos minutos); refuerza c47 y c48 del laboratorio.'
+      },
+      {
+        autor: 'Stephen Rosenfield',
+        titulo: 'Mastering Stand-Up: The Complete Guide to Becoming a Successful Comedian (Chicago Review Press, 2017)',
+        enlace: 'https://www.chicagoreviewpress.com/mastering-stand-up-products-9781613736920.php',
+        etiquetaEnlace: 'Ficha en Chicago Review Press',
+        aportacion: 'El método de la fundadora del American Comedy Institute: el arco del show (aterrizaje, subida, pico, reasentamiento, cierre), la apertura como contrato con el público, la construcción por bloques de energía y el cierre como material que nunca se estrena. En este curso, su influencia está en el Módulo 18 (estructura del show) y refuerza el Módulo 10 (sets largos) y el Módulo 15 (ritmo).'
       }
     ],
     standupFrance: {
@@ -3778,7 +4089,7 @@ window.DATA.creatividad = [
       capas: [
         {
           t: '1. Principios documentados de los autores',
-          h: 'Los conceptos generales (premisa, preparación (setup), suposiciones, remate (punchline), persona escénica, contradicción, reescritura) son el fondo común de la enseñanza del stand-up, y los cuatro libros citados son su referencia más conocida. Aquí se presentan explicados con nuestras propias palabras. No se citan frases literales de los libros y no se reproducen capítulos.'
+          h: 'Los conceptos generales (premisa, preparación (setup), suposiciones, remate (punchline), persona escénica, contradicción, reescritura) son el fondo común de la enseñanza del stand-up, y los libros citados son su referencia más conocida. Aquí se presentan explicados con nuestras propias palabras. No se citan frases literales de los libros y no se reproducen capítulos.'
         },
         {
           t: '2. Interpretaciones pedagógicas propias',
@@ -3869,6 +4180,9 @@ window.DATA.creatividad = [
       textos: [],
       persona: { campos: {}, notas: '', actualizado: null },
       sets: [],
+      analisis: [],
+      setlists: [],
+      jokewebs: [],
       progreso: { leidos: {}, sesiones: {}, modulos: {} },
       favoritos: {},
       ajustes: { modo: 'estudio' }
@@ -4192,6 +4506,75 @@ window.DATA.creatividad = [
       store.scheduleSave();
     },
 
+    /* ---------- Analizador de textos (pastillas estructurales) ---------- */
+    addAnalisis: function (obj) {
+      var a = {
+        id: UTIL.uid('an'), titulo: obj.titulo || 'Análisis sin título', texto: obj.texto || '',
+        tipos: obj.tipos || {}, creado: UTIL.nowISO(), modificado: UTIL.nowISO()
+      };
+      store.data.analisis.unshift(a);
+      store.scheduleSave();
+      return a;
+    },
+    updateAnalisis: function (id, campos) {
+      var it = store.data.analisis.find(function (x) { return x.id === id; });
+      if (!it) return null;
+      Object.keys(campos).forEach(function (k) { it[k] = campos[k]; });
+      it.modificado = UTIL.nowISO();
+      store.scheduleSave();
+      return it;
+    },
+    deleteAnalisis: function (id) {
+      store.data.analisis = store.data.analisis.filter(function (x) { return x.id !== id; });
+      store.scheduleSave();
+    },
+
+    /* ---------- Set lists (constructor de orden de show) ---------- */
+    addSetlist: function (obj) {
+      var s = {
+        id: UTIL.uid('sl'), titulo: obj.titulo || 'Set list sin título', objetivoMin: obj.objetivoMin || 10,
+        items: obj.items || [], notas: obj.notas || '', creado: UTIL.nowISO(), modificado: UTIL.nowISO()
+      };
+      store.data.setlists.unshift(s);
+      store.scheduleSave();
+      return s;
+    },
+    updateSetlist: function (id, campos) {
+      var it = store.data.setlists.find(function (x) { return x.id === id; });
+      if (!it) return null;
+      Object.keys(campos).forEach(function (k) { it[k] = campos[k]; });
+      it.modificado = UTIL.nowISO();
+      store.scheduleSave();
+      return it;
+    },
+    deleteSetlist: function (id) {
+      store.data.setlists = store.data.setlists.filter(function (x) { return x.id !== id; });
+      store.scheduleSave();
+    },
+
+    /* ---------- Joke Web (Sally Holloway) ---------- */
+    addJokeweb: function (obj) {
+      var w = {
+        id: UTIL.uid('jw'), tema: obj.tema || 'Tema sin nombre', ramas: obj.ramas || [],
+        colisiones: obj.colisiones || [], creado: UTIL.nowISO(), modificado: UTIL.nowISO()
+      };
+      store.data.jokewebs.unshift(w);
+      store.scheduleSave();
+      return w;
+    },
+    updateJokeweb: function (id, campos) {
+      var it = store.data.jokewebs.find(function (x) { return x.id === id; });
+      if (!it) return null;
+      Object.keys(campos).forEach(function (k) { it[k] = campos[k]; });
+      it.modificado = UTIL.nowISO();
+      store.scheduleSave();
+      return it;
+    },
+    deleteJokeweb: function (id) {
+      store.data.jokewebs = store.data.jokewebs.filter(function (x) { return x.id !== id; });
+      store.scheduleSave();
+    },
+
     /* ---------- Estadísticas ---------- */
     stats: function () {
       var d = store.data;
@@ -4235,6 +4618,9 @@ window.DATA.creatividad = [
         bits: d.bits.length,
         textos: d.textos.length,
         sets: d.sets.length,
+        analisis: d.analisis.length,
+        setlists: d.setlists.length,
+        jokewebs: d.jokewebs.length,
         sesionesHechas: sesionesHechas.length,
         modulosLeidos: Object.keys(d.progreso.modulos).length,
         seccionesLeidas: leidos,
@@ -5555,6 +5941,683 @@ window.DATA.creatividad = [
 
 </script>
 <script>
+/* Analizador de textos: etiqueta fragmentos con pastillas estructurales
+   (observación, contexto, premisa, setup, desvío, remate, tag, act-out,
+   pausa, callback, chuta emocional) y calcula métricas del texto.
+   Persistencia: STORE.data.analisis[{ id, titulo, texto, tipos }] donde
+   tipos es un mapa { índiceDeFrase: tipo }. */
+(function () {
+  'use strict';
+
+  var A = {};
+
+  var TIPOS = [
+    { key: 'observacion',  nombre: 'Observación',      color: '#2c6fbb' },
+    { key: 'contexto',     nombre: 'Contexto',         color: '#7a7a7a' },
+    { key: 'premisa',      nombre: 'Premisa',          color: '#663399' },
+    { key: 'setup',        nombre: 'Setup',            color: '#2e7d32' },
+    { key: 'desvio',       nombre: 'Desvío',           color: '#ef6c00' },
+    { key: 'remate',       nombre: 'Remate',           color: '#c62828' },
+    { key: 'tag',          nombre: 'Tag',              color: '#00838f' },
+    { key: 'actout',       nombre: 'Act-out',          color: '#b8860b' },
+    { key: 'pausa',        nombre: 'Pausa',            color: '#424242' },
+    { key: 'callback',     nombre: 'Callback',         color: '#6a1b9a' },
+    { key: 'chuta',        nombre: 'Chuta emocional',  color: '#1a237e' }
+  ];
+
+  function tipoInfo(key) {
+    return TIPOS.find(function (t) { return t.key === key; }) || null;
+  }
+
+  /* Divide el texto en frases numeradas (por líneas y puntuación). */
+  function frases(texto) {
+    var out = [];
+    String(texto || '').split(/\n+/).forEach(function (linea) {
+      var limpio = linea.trim();
+      if (!limpio) return;
+      var trozos = limpio.split(/(?<=[.!?…])\s+/);
+      trozos.forEach(function (t) { if (t.trim()) out.push(t.trim()); });
+    });
+    return out;
+  }
+
+  function metricas(texto, tipos) {
+    var fs = frases(texto);
+    var totalPalabras = UTIL.words(texto);
+    var numRemates = 0, palabrasRemates = 0, numTags = 0, numPausas = 0;
+    var tieneCallback = false, tieneChuta = false, numSetup = 0, palabrasSetup = 0;
+    fs.forEach(function (f, i) {
+      var t = tipos[i];
+      if (t === 'remate') { numRemates++; palabrasRemates += UTIL.words(f); }
+      if (t === 'tag') numTags++;
+      if (t === 'pausa') numPausas++;
+      if (t === 'callback') tieneCallback = true;
+      if (t === 'chuta') tieneChuta = true;
+      if (t === 'setup') { numSetup++; palabrasSetup += UTIL.words(f); }
+    });
+    var minutos = totalPalabras / 130;
+    var densidad = minutos > 0 ? (numRemates + numTags) / minutos : 0;
+    return {
+      frases: fs.length, totalPalabras: totalPalabras, numRemates: numRemates,
+      palabrasRemates: palabrasRemates, mediaRemate: numRemates ? Math.round(palabrasRemates / numRemates * 10) / 10 : 0,
+      numTags: numTags, numPausas: numPausas, numSetup: numSetup,
+      mediaSetup: numSetup ? Math.round(palabrasSetup / numSetup * 10) / 10 : 0,
+      ratio: numRemates ? Math.round((numSetup / numRemates) * 10) / 10 : 0,
+      minutos: Math.round(minutos * 10) / 10, densidad: Math.round(densidad * 10) / 10,
+      tieneCallback: tieneCallback, tieneChuta: tieneChuta
+    };
+  }
+
+  function pastillasHTML(m) {
+    return '<div class="pastillas">' +
+      TIPOS.map(function (t) { return '<span class="pastilla" style="background:' + t.color + '">' + t.nombre + '</span>'; }).join('') +
+      '</div>';
+  }
+
+  function textoAnotadoHTML(a) {
+    var fs = frases(a.texto);
+    if (!fs.length) return '<p class="muted">Escribe el texto para empezar a etiquetarlo.</p>';
+    return '<div class="an-texto">' + fs.map(function (f, i) {
+      var t = tipoInfo(a.tipos[i]);
+      var clase = t ? ' an-frase t-' + t.key : ' an-frase';
+      return '<span class="' + clase.trim() + '" data-idx="' + i + '" data-idx-texto="' + i + '">' +
+        (t ? '<span class="an-chip" style="background:' + t.color + '">' + t.nombre + '</span>' : '') +
+        '<span class="an-frag">' + UTIL.esc(f) + '</span></span> ';
+    }).join('') + '</div>';
+  }
+
+  function metricasHTML(m) {
+    return '<div class="stat-grid">' +
+      '<div class="stat"><strong>' + m.totalPalabras + '</strong><span>palabras · ~' + m.minutos + ' min a 130 ppm</span></div>' +
+      '<div class="stat"><strong>' + m.numRemates + '</strong><span>remates · media ' + m.mediaRemate + ' palabras</span></div>' +
+      '<div class="stat"><strong>' + m.numSetup + '</strong><span>setups · media ' + m.mediaSetup + ' palabras</span></div>' +
+      '<div class="stat"><strong>' + m.numTags + '</strong><span>tags</span></div>' +
+      '<div class="stat"><strong>' + m.numPausas + '</strong><span>pausas marcadas</span></div>' +
+      '<div class="stat"><strong>' + m.ratio + ':1</strong><span>ratio setup/remate</span></div>' +
+      '<div class="stat"><strong>' + m.densidad + '</strong><span>remates por minuto</span></div>' +
+      '<div class="stat"><strong>' + (m.tieneCallback ? 'sí' : 'no') + '</strong><span>callback presente</span></div>' +
+      '</div>';
+  }
+
+  function diagnosticoHTML(m) {
+    var notas = [];
+    if (m.numRemates === 0) notas.push('Aún no has marcado ningún remate: marca al menos uno para poder leer métricas.');
+    else {
+      if (m.mediaRemate > 10) notas.push('Remates largos (media ' + m.mediaRemate + ' palabras): aplica la dieta del chiste (módulo 15), busca la versión con 30 % menos.');
+      if (m.ratio > 3) notas.push('Mucho setup por remate (' + m.ratio + ':1): la sala espera mucho entre pagos; corta contexto o añade tags.');
+      if (m.densidad < 2) notas.push('Densidad baja (< 2 remates/min): material para sets largos o estilo narrativo; para un set corto, sube el número de remates.');
+      if (!m.tieneCallback) notas.push('No hay callback: revisa tu biblioteca de bits, un eco barato puede valer un remate (módulo 05).');
+      if (!m.tieneChuta && m.numRemates >= 5) notas.push('Sin chuta emocional: un cierre con resonancia (módulo 16) convierte un buen texto en un show.');
+    }
+    if (!notas.length) notas.push('Métricas dentro de rango: la prueba real sigue siendo el mic.');
+    return '<ul class="compact">' + notas.map(function (n) { return '<li>' + n + '</li>'; }).join('') + '</ul>';
+  }
+
+  A.render = function (view, actions, arg) {
+    if (!arg) { renderLista(view, actions); return; }
+    var a = STORE.data.analisis.find(function (x) { return x.id === arg; });
+    if (!a) {
+      view.innerHTML = '<header class="page-head"><h2>Análisis no encontrado</h2></header>';
+      return;
+    }
+    renderEditor(view, actions, a);
+  };
+
+  function renderLista(view, actions) {
+    var lista = STORE.data.analisis;
+    view.innerHTML =
+      '<header class="page-head"><p class="page-kicker">Herramientas</p><h2>Analizador de textos</h2>' +
+      '<p class="page-sub">Pega o escribe un texto, divídelo en frases y etiqueta cada una con su función (observación, setup, remate, tag, act-out…). Verás el texto con pastillas de colores y métricas: remates por minuto, palabras por remate, ratio setup/remate y tiempo de recitado.</p></header>' +
+      '<section class="section"><h3>Nuevo análisis</h3><div class="section-body">' +
+      '<form id="an-nueva"><input class="in" id="an-titulo" placeholder="Título (ej.: Bit del gimnasio — versión 3)">' +
+      '<button type="submit" class="btn">Crear análisis</button></form></div></section>' +
+      '<section class="section"><h3>Mis análisis (' + lista.length + ')</h3><div class="section-body">' +
+      (lista.length ? lista.map(function (a) {
+        return '<article class="item-row"><span class="item-main"><a href="#/analisis/' + a.id + '">' + UTIL.esc(a.titulo) + '</a>' +
+          '<span class="muted"> · ' + UTIL.words(a.texto) + ' palabras · ' + Object.keys(a.tipos).length + ' frases etiquetadas · ' + UTIL.fmtDate(a.modificado) + '</span></span>' +
+          '<button type="button" class="btn btn-ghost btn-sm" data-del-an="' + a.id + '">Eliminar</button></article>';
+      }).join('') : '<p class="muted">Aún no hay análisis. El mejor candidato: el texto de un bit que ya funcione (módulo 05).</p>') +
+      '</div></section>';
+
+    view.querySelector('#an-nueva').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var titulo = view.querySelector('#an-titulo').value.trim();
+      var a = STORE.addAnalisis({ titulo: titulo });
+      window.location.hash = '#/analisis/' + a.id;
+      window.dispatchEvent(new HashChangeEvent('hashchange'));
+    });
+    view.querySelectorAll('[data-del-an]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        if (!window.confirm('¿Eliminar este análisis?')) return;
+        STORE.deleteAnalisis(btn.getAttribute('data-del-an'));
+        A.render(view, actions, '');
+      });
+    });
+  }
+
+  function renderEditor(view, actions, a) {
+    var modoEdicion = view.dataset.anEditar === a.id;
+    var fs = frases(a.texto);
+    var m = metricas(a.texto, a.tipos);
+
+    var html =
+      '<header class="page-head"><p class="page-kicker">Analizador de textos</p><h2>' + UTIL.esc(a.titulo) + '</h2>' +
+      '<p class="page-sub">Haz clic en una frase y asígnale un tipo. Las pastillas de color muestran la estructura; el panel de métricas se recalcula al guardar.</p></header>' +
+      '<section class="section"><h3>Texto</h3><div class="section-body">';
+    if (modoEdicion || !a.texto.trim()) {
+      html += '<textarea id="an-texto" class="in" rows="10" placeholder="Pega aquí tu texto (chiste, bit, monólogo)…">' + UTIL.esc(a.texto) + '</textarea>' +
+        '<div><button type="button" class="btn" id="an-guardar-texto">Guardar texto (' + fs.length + ' frases detectadas)</button>' +
+        (a.texto.trim() ? ' <button type="button" class="btn btn-ghost" id="an-cancelar">Cancelar</button>' : '') + '</div>';
+    } else {
+      html += textoAnotadoHTML(a) +
+        '<div><button type="button" class="btn btn-ghost" id="an-editar">✏️ Editar texto</button></div>';
+    }
+    html += '</div></section>';
+
+    if (a.texto.trim() && !modoEdicion) {
+      html += '<section class="section"><h3>Etiquetar la frase seleccionada</h3><div class="section-body">' +
+        '<p class="muted" id="an-sel-info">Frase seleccionada: ninguna</p>' +
+        '<div class="an-tipos">' + TIPOS.map(function (t) {
+          return '<button type="button" class="btn btn-ghost btn-sm an-tipo" data-tipo="' + t.key + '" data-color="' + t.color + '">' + t.nombre + '</button>';
+        }).join('') +
+        '<button type="button" class="btn btn-ghost btn-sm an-tipo" data-tipo="">Quitar etiqueta</button></div>' +
+        '</div></section>' +
+        '<section class="section"><h3>Métricas</h3><div class="section-body">' + metricasHTML(m) + '</div></section>' +
+        '<section class="section"><h3>Diagnóstico</h3><div class="section-body">' + diagnosticoHTML(m) + '</div></section>' +
+        '<section class="section"><h3>Leyenda</h3><div class="section-body">' + pastillasHTML({}) + '</div></section>';
+    }
+
+    view.innerHTML = html;
+    if (window.EXPORTER && a.texto.trim()) window.EXPORTER.mount(actions, { type: 'analisis', id: a.id });
+
+    var seleccion = null;
+
+    function refrescarSelInfo() {
+      var info = view.querySelector('#an-sel-info');
+      if (info) info.textContent = seleccion != null
+        ? 'Frase seleccionada: n.º ' + (seleccion + 1) + ' — «' + UTIL.esc(frases(a.texto)[seleccion] || '').slice(0, 60) + '…»'
+        : 'Frase seleccionada: ninguna';
+    }
+
+    view.querySelectorAll('.an-frase').forEach(function (el) {
+      el.addEventListener('click', function () {
+        view.querySelectorAll('.an-frase.sel').forEach(function (x) { x.classList.remove('sel'); });
+        el.classList.add('sel');
+        seleccion = parseInt(el.getAttribute('data-idx'), 10);
+        refrescarSelInfo();
+      });
+    });
+    view.querySelectorAll('.an-tipo').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        if (seleccion == null) { UTIL.toast('Primero haz clic en una frase.', 'err'); return; }
+        var t = btn.getAttribute('data-tipo');
+        if (t) a.tipos[seleccion] = t; else delete a.tipos[seleccion];
+        STORE.updateAnalisis(a.id, { tipos: a.tipos });
+        var el = view.querySelector('.an-frase[data-idx="' + seleccion + '"]');
+        var info = tipoInfo(t);
+        var chip = el.querySelector('.an-chip');
+        if (!info) { if (chip) chip.remove(); el.className = 'an-frase'; }
+        else {
+          if (!chip) { chip = document.createElement('span'); el.insertBefore(chip, el.firstChild); }
+          chip.className = 'an-chip'; chip.style.background = info.color; chip.textContent = info.nombre;
+          el.className = 'an-frase t-' + info.key;
+        }
+        el.classList.add('sel');
+        view.querySelectorAll('.stat-grid').forEach(function () {});
+      });
+    });
+    var btnEditar = view.querySelector('#an-editar');
+    if (btnEditar) btnEditar.addEventListener('click', function () {
+      view.dataset.anEditar = a.id;
+      A.render(view, actions, a.id);
+    });
+    var btnCancelar = view.querySelector('#an-cancelar');
+    if (btnCancelar) btnCancelar.addEventListener('click', function () {
+      view.dataset.anEditar = '';
+      A.render(view, actions, a.id);
+    });
+    var btnGuardar = view.querySelector('#an-guardar-texto');
+    if (btnGuardar) btnGuardar.addEventListener('click', function () {
+      STORE.updateAnalisis(a.id, { texto: view.querySelector('#an-texto').value });
+      view.dataset.anEditar = '';
+      A.render(view, actions, a.id);
+    });
+  }
+
+  /* Para el exportador PDF */
+  A.buildPrint = function (a) {
+    var fs = frases(a.texto);
+    var m = metricas(a.texto, a.tipos);
+    var filas = fs.map(function (f, i) {
+      var t = tipoInfo(a.tipos[i]);
+      return '<tr><td>' + (t ? '<strong>' + t.nombre + '</strong>' : '—') + '</td><td>' + UTIL.esc(f) + '</td></tr>';
+    }).join('');
+    return '<h2>Estructura del texto</h2><table><thead><tr><th style="width:22%">Tipo</th><th>Frase</th></tr></thead><tbody>' + filas + '</tbody></table>' +
+      '<h2>Métricas</h2>' + metricasHTML(m) + '<h2>Diagnóstico</h2>' + diagnosticoHTML(m);
+  };
+
+  A.TIPOS = TIPOS;
+  A.metricas = metricas;
+  window.ANALYSIS = A;
+})();
+</script>
+<script>
+/* Constructor de set lists: elige elementos del cuaderno (ideas, chistes,
+   bits, textos o líneas libres), ordénalos, estima duraciones y curva de
+   energía, y comprueba apertura, cierre y tiempo total vs objetivo.
+   Persistencia: STORE.data.setlists[{ id, titulo, objetivoMin, items, notas }]
+   donde items = [{ refId, refType, titulo, duracionMin, energia, cierre }]. */
+(function () {
+  'use strict';
+
+  var S = {};
+  var PPM = 130;
+
+  function itemNuevo() {
+    return { refId: '', refType: 'libre', titulo: '', duracionMin: 0, energia: 3, cierre: false };
+  }
+
+  function catalogo() {
+    var out = [];
+    STORE.data.bits.forEach(function (b) {
+      out.push({ refType: 'bit', refId: b.id, label: 'Bit · ' + (b.titulo || 'sin título'), duracionSugerida: parseFloat(b.duracion) || null });
+    });
+    STORE.data.chistes.forEach(function (c, i) {
+      var p = c.punchline || c.setup || ('chiste ' + (i + 1));
+      out.push({ refType: 'chiste', refId: c.id, label: 'Chiste · ' + String(p).slice(0, 50), duracionSugerida: 0.5 });
+    });
+    STORE.data.textos.forEach(function (t) {
+      var est = UTIL.words(t.contenido) / PPM;
+      out.push({ refType: 'texto', refId: t.id, label: 'Texto · ' + (t.titulo || 'sin título'), duracionSugerida: Math.round(est * 10) / 10 });
+    });
+    STORE.data.ideas.forEach(function (i2) {
+      out.push({ refType: 'idea', refId: i2.id, label: 'Idea · ' + (i2.titulo || 'sin título'), duracionSugerida: null });
+    });
+    return out;
+  }
+
+  function totalMin(items) {
+    return Math.round(items.reduce(function (a, it) { return a + (parseFloat(it.duracionMin) || 0); }, 0) * 10) / 10;
+  }
+
+  function curvaEnergiaHTML(items) {
+    if (items.length < 2) return '<p class="muted">Con dos o más elementos verás aquí la curva de energía del show.</p>';
+    var w = Math.max(320, items.length * 60), h = 150, pad = 24;
+    var step = (w - pad * 2) / (items.length - 1);
+    var pts = items.map(function (it, i) {
+      var e = Math.min(5, Math.max(1, parseFloat(it.energia) || 3));
+      var x = pad + i * step;
+      var y = h - pad - ((e - 1) / 4) * (h - pad * 2);
+      return { x: x, y: y, e: e };
+    });
+    var path = pts.map(function (p, i) { return (i ? 'L' : 'M') + p.x.toFixed(1) + ',' + p.y.toFixed(1); }).join(' ');
+    var dots = pts.map(function (p) { return '<circle cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="4" fill="#663399"/>'; }).join('');
+    var lineas = '<line x1="' + pad + '" y1="' + (h - pad) + '" x2="' + (w - pad) + '" y2="' + (h - pad) + '" stroke="#ccc"/>' +
+      '<line x1="' + pad + '" y1="' + pad + '" x2="' + pad + '" y2="' + (h - pad) + '" stroke="#ccc"/>' +
+      '<text x="' + (pad - 6) + '" y="' + (pad + 4) + '" text-anchor="end" font-size="10">5</text>' +
+      '<text x="' + (pad - 6) + '" y="' + (h - pad + 4) + '" text-anchor="end" font-size="10">1</text>';
+    return '<svg class="chart" viewBox="0 0 ' + w + ' ' + h + '" role="img" aria-label="Curva de energía del set list">' + lineas +
+      '<path d="' + path + '" fill="none" stroke="#663399" stroke-width="2.5"/>' + dots + '</svg>' +
+      '<p class="muted">Energía (1–5) por elemento en el orden del show. Sube hacia el final y cae en picado en el cierre: es la forma clásica (ver módulo 18).</p>';
+  }
+
+  function comprobacionesHTML(sl) {
+    var items = sl.items, notas = [];
+    var total = totalMin(items);
+    var obj = parseFloat(sl.objetivoMin) || 0;
+    if (!items.length) notas.push('El set list está vacío: añade elementos desde tu cuaderno.');
+    else {
+      var primero = items[0], ultimo = items[items.length - 1];
+      if ((parseFloat(primero.energia) || 3) < 3 && !primero.cierre) notas.push('Apertura floja: el primer elemento debería entrar con energía 3 o más.');
+      if (ultimo.cierre) notas.push('Cierre marcado ✓. Recuerda: el cierre por defecto es tu remate más seguro, no el más valiente.');
+      else notas.push('Ningún elemento marcado como cierre: marca el último con la casilla «cierre».');
+      if (obj) {
+        if (total > obj * 1.1) notas.push('Te pasas del objetivo (' + total + ' min > ' + obj + ' min): corta algo antes de que lo corte el organizador.');
+        else if (total < obj * 0.9) notas.push('Te queda corto (' + total + ' min < ' + obj + ' min): deja hueco para el material que nace en el escenario.');
+        else notas.push('Duración dentro del objetivo ✓ (' + total + ' min de ' + obj + ').');
+      }
+      var sinDur = items.filter(function (it) { return !(parseFloat(it.duracionMin) > 0); }).length;
+      if (sinDur) notas.push(sinDur + ' elemento(s) sin duración estimada: la suma no es fiable todavía.');
+    }
+    return '<ul class="compact">' + notas.map(function (n) { return '<li>' + n + '</li>'; }).join('') + '</ul>';
+  }
+
+  S.render = function (view, actions, arg) {
+    if (!arg) { renderLista(view, actions); return; }
+    var sl = STORE.data.setlists.find(function (x) { return x.id === arg; });
+    if (!sl) {
+      view.innerHTML = '<header class="page-head"><h2>Set list no encontrado</h2></header>';
+      return;
+    }
+    renderEditor(view, actions, sl);
+  };
+
+  function renderLista(view, actions) {
+    var lista = STORE.data.setlists;
+    view.innerHTML =
+      '<header class="page-head"><p class="page-kicker">Herramientas</p><h2>Set lists</h2>' +
+      '<p class="page-sub">El constructor de tu orden de show: elige material de tu cuaderno, ordénalo, estima tiempos y revisa la curva de energía antes del mic.</p></header>' +
+      '<section class="section"><h3>Nuevo set list</h3><div class="section-body">' +
+      '<form id="sl-nueva"><input class="in" id="sl-titulo" placeholder="Título (ej.: Open mic La Chispa — 22:00)">' +
+      '<input class="in" id="sl-objetivo" type="number" min="1" max="90" step="0.5" placeholder="Minutos objetivo (ej.: 5)">' +
+      '<button type="submit" class="btn">Crear</button></form></div></section>' +
+      '<section class="section"><h3>Mis set lists (' + lista.length + ')</h3><div class="section-body">' +
+      (lista.length ? lista.map(function (sl) {
+        var total = totalMin(sl.items);
+        return '<article class="item-row"><span class="item-main"><a href="#/setlist/' + sl.id + '">' + UTIL.esc(sl.titulo) + '</a>' +
+          '<span class="muted"> · ' + sl.items.length + ' elementos · ' + total + ' / ' + sl.objetivoMin + ' min · ' + UTIL.fmtDate(sl.modificado) + '</span></span>' +
+          '<button type="button" class="btn btn-ghost btn-sm" data-del-sl="' + sl.id + '">Eliminar</button></article>';
+      }).join('') : '<p class="muted">Aún no hay set lists. Empieza con uno de 5 minutos: dos bits y tres chistes.</p>') +
+      '</div></section>';
+
+    view.querySelector('#sl-nueva').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var sl = STORE.addSetlist({
+        titulo: view.querySelector('#sl-titulo').value.trim(),
+        objetivoMin: parseFloat(view.querySelector('#sl-objetivo').value) || 5
+      });
+      window.location.hash = '#/setlist/' + sl.id;
+      window.dispatchEvent(new HashChangeEvent('hashchange'));
+    });
+    view.querySelectorAll('[data-del-sl]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        if (!window.confirm('¿Eliminar este set list?')) return;
+        STORE.deleteSetlist(btn.getAttribute('data-del-sl'));
+        S.render(view, actions, '');
+      });
+    });
+  }
+
+  function renderEditor(view, actions, sl) {
+    var cat = catalogo();
+    var total = totalMin(sl.items);
+    var html =
+      '<header class="page-head"><p class="page-kicker">Set list</p><h2>' + UTIL.esc(sl.titulo) + '</h2>' +
+      '<p class="page-sub">Ordena los elementos (subir/bajar), ajusta duración y energía. El tiempo total y las comprobaciones se recalculan al guardar.</p></header>' +
+      '<section class="section"><h3>Elementos (' + sl.items.length + ')</h3><div class="section-body">';
+
+    html += sl.items.length ? sl.items.map(function (it, i) {
+      return '<div class="sl-row" data-i="' + i + '">' +
+        '<span class="sl-orden">' + (i + 1) + '</span>' +
+        '<span class="sl-titulo">' + UTIL.esc(it.titulo || '(sin título)') + ' <span class="muted">(' + it.refType + ')</span></span>' +
+        '<label class="sl-mini">min <input class="in sl-min" data-i="' + i + '" type="number" step="0.5" min="0" value="' + (it.duracionMin || 0) + '"></label>' +
+        '<label class="sl-mini">energía <select class="sl-ene" data-i="' + i + '">' + [1, 2, 3, 4, 5].map(function (n) {
+          return '<option value="' + n + '"' + (parseInt(it.energia, 10) === n ? ' selected' : '') + '>' + n + '</option>';
+        }).join('') + '</select></label>' +
+        '<label class="sl-mini sl-check"><input type="checkbox" class="sl-cierre" data-i="' + i + '"' + (it.cierre ? ' checked' : '') + '> cierre</label>' +
+        '<span class="sl-btns">' +
+        '<button type="button" class="btn btn-ghost btn-sm" data-subir="' + i + '" ' + (i === 0 ? 'disabled' : '') + '>↑</button>' +
+        '<button type="button" class="btn btn-ghost btn-sm" data-bajar="' + i + '" ' + (i === sl.items.length - 1 ? 'disabled' : '') + '>↓</button>' +
+        '<button type="button" class="btn btn-ghost btn-sm" data-quitar="' + i + '">✕</button>' +
+        '</span></div>';
+    }).join('') : '<p class="muted">Sin elementos todavía. Añádelos desde tu cuaderno abajo.</p>';
+
+    html += '<p><strong>Total: ' + total + ' min</strong> de un objetivo de ' + sl.objetivoMin + ' min</p>' +
+      '<div class="sl-add">' +
+      '<select id="sl-pick" class="in"><option value="">— Añadir de mi cuaderno —</option>' +
+      cat.map(function (c, i) { return '<option value="' + i + '">' + UTIL.esc(c.label) + (c.duracionSugerida ? ' (~' + c.duracionSugerida + ' min)' : '') + '</option>'; }).join('') +
+      '</select><button type="button" class="btn" id="sl-add-cat">Añadir</button>' +
+      '<input class="in" id="sl-libre" placeholder="O una línea libre (ej.: entradilla de bienvenida)">' +
+      '<button type="button" class="btn btn-ghost" id="sl-add-libre">Añadir libre</button>' +
+      '</div></div></section>' +
+      '<section class="section"><h3>Curva de energía</h3><div class="section-body">' + curvaEnergiaHTML(sl.items) + '</div></section>' +
+      '<section class="section"><h3>Comprobaciones</h3><div class="section-body">' + comprobacionesHTML(sl) + '</div></section>' +
+      '<section class="section"><h3>Notas del día (sala, público, aprendizajes)</h3><div class="section-body">' +
+      '<textarea id="sl-notas" class="in" rows="4" placeholder="Sala: … / Público: … / Qué funcionó…">' + UTIL.esc(sl.notas || '') + '</textarea>' +
+      '<button type="button" class="btn" id="sl-guardar-notas">Guardar notas</button></div></section>';
+
+    view.innerHTML = html;
+    if (window.EXPORTER && sl.items.length) window.EXPORTER.mount(actions, { type: 'setlist', id: sl.id });
+
+    function persistir(mut) {
+      mut(sl);
+      STORE.updateSetlist(sl.id, { items: sl.items, notas: sl.notas, objetivoMin: sl.objetivoMin });
+      S.render(view, actions, sl.id);
+    }
+
+    view.querySelector('#sl-add-cat').addEventListener('click', function () {
+      var idx = parseInt(view.querySelector('#sl-pick').value, 10);
+      if (isNaN(idx) || !cat[idx]) return;
+      var c = cat[idx];
+      var it = itemNuevo();
+      it.refType = c.refType; it.refId = c.refId; it.titulo = c.label.replace(/^[A-Za-z]+ · /, '');
+      if (c.duracionSugerida) it.duracionMin = c.duracionSugerida;
+      persistir(function (s) { s.items.push(it); });
+    });
+    view.querySelector('#sl-add-libre').addEventListener('click', function () {
+      var v = view.querySelector('#sl-libre').value.trim();
+      if (!v) return;
+      var it = itemNuevo();
+      it.titulo = v; it.refType = 'libre';
+      persistir(function (s) { s.items.push(it); });
+    });
+    view.querySelectorAll('[data-subir]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var i = parseInt(btn.getAttribute('data-subir'), 10);
+        if (i <= 0) return;
+        persistir(function (s) { var tmp = s.items[i - 1]; s.items[i - 1] = s.items[i]; s.items[i] = tmp; });
+      });
+    });
+    view.querySelectorAll('[data-bajar]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var i = parseInt(btn.getAttribute('data-bajar'), 10);
+        if (i >= sl.items.length - 1) return;
+        persistir(function (s) { var tmp = s.items[i + 1]; s.items[i + 1] = s.items[i]; s.items[i] = tmp; });
+      });
+    });
+    view.querySelectorAll('[data-quitar]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        persistir(function (s) { s.items.splice(parseInt(btn.getAttribute('data-quitar'), 10), 1); });
+      });
+    });
+    view.querySelectorAll('.sl-min').forEach(function (inp) {
+      inp.addEventListener('change', function () {
+        var i = parseInt(inp.getAttribute('data-i'), 10);
+        sl.items[i].duracionMin = parseFloat(inp.value) || 0;
+        STORE.updateSetlist(sl.id, { items: sl.items });
+      });
+    });
+    view.querySelectorAll('.sl-ene').forEach(function (sel) {
+      sel.addEventListener('change', function () {
+        var i = parseInt(sel.getAttribute('data-i'), 10);
+        sl.items[i].energia = parseInt(sel.value, 10) || 3;
+        STORE.updateSetlist(sl.id, { items: sl.items });
+      });
+    });
+    view.querySelectorAll('.sl-cierre').forEach(function (chk) {
+      chk.addEventListener('change', function () {
+        var i = parseInt(chk.getAttribute('data-i'), 10);
+        sl.items[i].cierre = chk.checked;
+        STORE.updateSetlist(sl.id, { items: sl.items });
+      });
+    });
+    view.querySelector('#sl-guardar-notas').addEventListener('click', function () {
+      STORE.updateSetlist(sl.id, { notas: view.querySelector('#sl-notas').value });
+      UTIL.toast('Notas guardadas.');
+    });
+  }
+
+  S.buildPrint = function (sl) {
+    var total = totalMin(sl.items);
+    var filas = sl.items.map(function (it, i) {
+      return '<tr><td>' + (i + 1) + '</td><td>' + UTIL.esc(it.titulo) + '</td><td>' + (it.refType) + '</td><td>' +
+        (it.duracionMin || '—') + '</td><td>' + (it.energia || '—') + '/5</td><td>' + (it.cierre ? 'CIERRE' : '') + '</td></tr>';
+    }).join('');
+    return '<h2>Orden del show</h2><table><thead><tr><th>#</th><th>Elemento</th><th>Tipo</th><th>Min</th><th>Energía</th><th>Cierre</th></tr></thead><tbody>' +
+      filas + '</tbody></table>' +
+      '<p><strong>Total: ' + total + ' min de ' + sl.objetivoMin + ' min objetivo</strong></p>' +
+      '<h2>Comprobaciones</h2>' + comprobacionesHTML(sl) +
+      (sl.notas ? '<h2>Notas del día</h2><div>' + UTIL.esc(sl.notas) + '</div>' : '');
+  };
+
+  window.SETLISTS = S;
+})();
+</script>
+<script>
+/* Joke Web: herramienta interactiva basada en el método de Sally Holloway
+   (The Serious Guide to Joke Writing, 2010). Telaña de asociaciones sobre
+   un tema, colisiones entre ramas (el "Hadron Joke Collider") y envío de
+   resultados al banco de ideas. Redacción original en español.
+   Persistencia: STORE.data.jokewebs[{ id, tema, ramas, colisiones }]. */
+(function () {
+  'use strict';
+
+  var J = {};
+
+  function renderLista(view, actions) {
+    var lista = STORE.data.jokewebs;
+    view.innerHTML =
+      '<header class="page-head"><p class="page-kicker">Herramientas</p><h2>Joke Web</h2>' +
+      '<p class="page-sub">El método de Sally Holloway (The Serious Guide to Joke Writing) para escribir chistes «a pedido» sobre cualquier tema: una telaraña de asociaciones alrededor de tu tema, y después colisiones entre ramas para encontrar el chiste. Todo se guarda y se puede enviar al banco de ideas.</p></header>' +
+      '<section class="section"><h3>Nueva telaraña</h3><div class="section-body">' +
+      '<form id="jw-nueva"><input class="in" id="jw-tema" placeholder="Tema (ej.: el coche compartido con mi hermano)">' +
+      '<button type="submit" class="btn">Crear telaraña</button></form>' +
+      '<div class="inset"><strong>Cómo funciona (4 pasos):</strong> 1) escribe tu tema en el centro; 2) llena las ramas con asociaciones honestas (no graciosas todavía): quién, qué va mal, qué se repite, qué temes, qué te da vergüenza; 3) profundiza cada rama con sus propias asociaciones; 4) colisiona ramas: cruza dos asociaciones y busca el chiste en la zona de impacto.</div></div></section>' +
+      '<section class="section"><h3>Mis telarañas (' + lista.length + ')</h3><div class="section-body">' +
+      (lista.length ? lista.map(function (w) {
+        return '<article class="item-row"><span class="item-main"><a href="#/jokeweb/' + w.id + '">' + UTIL.esc(w.tema) + '</a>' +
+          '<span class="muted"> · ' + w.ramas.length + ' ramas · ' + w.colisiones.length + ' colisiones · ' + UTIL.fmtDate(w.modificado) + '</span></span>' +
+          '<button type="button" class="btn btn-ghost btn-sm" data-del-jw="' + w.id + '">Eliminar</button></article>';
+      }).join('') : '<p class="muted">Aún no hay telarañas. Empieza por un tema que te obsesione (tu raye del módulo 01 funciona muy bien como centro).</p>') +
+      '</div></section>';
+
+    view.querySelector('#jw-nueva').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var w = STORE.addJokeweb({ tema: view.querySelector('#jw-tema').value.trim() });
+      window.location.hash = '#/jokeweb/' + w.id;
+      window.dispatchEvent(new HashChangeEvent('hashchange'));
+    });
+    view.querySelectorAll('[data-del-jw]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        if (!window.confirm('¿Eliminar esta telaraña?')) return;
+        STORE.deleteJokeweb(btn.getAttribute('data-del-jw'));
+        J.render(view, actions, '');
+      });
+    });
+  }
+
+  J.render = function (view, actions, arg) {
+    if (!arg) { renderLista(view, actions); return; }
+    var w = STORE.data.jokewebs.find(function (x) { return x.id === arg; });
+    if (!w) {
+      view.innerHTML = '<header class="page-head"><h2>Telaraña no encontrada</h2></header>';
+      return;
+    }
+    renderTelarana(view, actions, w);
+  };
+
+  function renderTelarana(view, actions, w) {
+    var html =
+      '<header class="page-head"><p class="page-kicker">Joke Web</p><h2>' + UTIL.esc(w.tema) + '</h2>' +
+      '<p class="page-sub">Paso 1–2: ramas de asociación. Paso 3: profundidad (opcional, en la nota de cada rama). Paso 4: colisiones.</p></header>' +
+      '<section class="section"><h3>Centro</h3><div class="section-body">' +
+      '<input class="in" id="jw-tema-edit" value="' + UTIL.esc(w.tema) + '">' +
+      '<button type="button" class="btn btn-ghost" id="jw-guardar-tema">Renombrar tema</button></div></section>' +
+
+      '<section class="section"><h3>Ramas de asociación (' + w.ramas.length + '/10)</h3><div class="section-body">' +
+      '<div class="jw-web">' +
+      '<div class="jw-centro">' + UTIL.esc(w.tema) + '</div>' +
+      (w.ramas.length ? w.ramas.map(function (r, i) {
+        return '<div class="jw-rama" data-i="' + i + '">' +
+          '<input class="in jw-texto" data-i="' + i + '" value="' + UTIL.esc(r.texto) + '" placeholder="Asociación ' + (i + 1) + '">' +
+          '<textarea class="in jw-sub" data-i="' + i + '" rows="2" placeholder="Profundiza (opcional): quiénes, qué va mal, qué se repite…">' + UTIL.esc(r.sub || '') + '</textarea>' +
+          '<button type="button" class="btn btn-ghost btn-sm" data-borrar-rama="' + i + '">✕ rama</button>' +
+          '</div>';
+      }).join('') : '<p class="muted">Sin ramas todavía.</p>') +
+      '</div>' +
+      '<button type="button" class="btn" id="jw-add-rama" ' + (w.ramas.length >= 10 ? 'disabled' : '') + '>+ Añadir rama</button>' +
+      '</div></section>' +
+
+      '<section class="section"><h3>Colisiones (' + w.colisiones.length + ')</h3><div class="section-body">' +
+      '<p class="muted">Elige dos ramas y crúzalas: ¿qué pasa cuando el mundo de la rama A invade el de la rama B? Escribe el chiste que aparece (o la observación que todavía no lo es).</p>' +
+      '<div class="jw-colision-form">' +
+      '<select id="jw-col-a" class="in">' + w.ramas.map(function (r, i) { return '<option value="' + i + '">' + UTIL.esc(r.texto || 'rama ' + (i + 1)) + '</option>'; }).join('') + '</select>' +
+      '<span class="jw-x">✕</span>' +
+      '<select id="jw-col-b" class="in">' + w.ramas.map(function (r, i) { return '<option value="' + i + '"' + (i === 1 ? ' selected' : '') + '>' + UTIL.esc(r.texto || 'rama ' + (i + 1)) + '</option>'; }).join('') + '</select>' +
+      '</div>' +
+      '<textarea id="jw-col-texto" class="in" rows="3" placeholder="El chiste que nace de la colisión…"></textarea>' +
+      '<button type="button" class="btn" id="jw-add-col" ' + (w.ramas.length < 2 ? 'disabled' : '') + '>Guardar colisión</button>' +
+      (w.colisiones.length ? '<ul class="compact">' + w.colisiones.map(function (c, i) {
+        return '<li><strong>' + UTIL.esc((w.ramas[c.a] || {}).texto || '?') + ' ✕ ' + UTIL.esc((w.ramas[c.b] || {}).texto || '?') + ':</strong> ' +
+          UTIL.esc(c.texto) + ' <button type="button" class="btn btn-ghost btn-sm" data-col-idea="' + i + '">→ idea</button>' +
+          ' <button type="button" class="btn btn-ghost btn-sm" data-col-borrar="' + i + '">✕</button></li>';
+      }).join('') + '</ul>' : '<p class="muted">Sin colisiones todavía.</p>') +
+      '</div></section>';
+
+    view.innerHTML = html;
+
+    function persistir(campos) {
+      STORE.updateJokeweb(w.id, campos);
+    }
+    function recargar() { J.render(view, actions, w.id); }
+
+    view.querySelector('#jw-guardar-tema').addEventListener('click', function () {
+      persistir({ tema: view.querySelector('#jw-tema-edit').value.trim() || w.tema });
+      recargar();
+    });
+    view.querySelector('#jw-add-rama').addEventListener('click', function () {
+      var ramas = w.ramas.concat([{ texto: '', sub: '' }]);
+      persistir({ ramas: ramas });
+      recargar();
+    });
+    view.querySelectorAll('.jw-texto').forEach(function (inp) {
+      inp.addEventListener('change', function () {
+        var i = parseInt(inp.getAttribute('data-i'), 10);
+        w.ramas[i].texto = inp.value;
+        persistir({ ramas: w.ramas });
+      });
+    });
+    view.querySelectorAll('.jw-sub').forEach(function (ta) {
+      ta.addEventListener('change', function () {
+        var i = parseInt(ta.getAttribute('data-i'), 10);
+        w.ramas[i].sub = ta.value;
+        persistir({ ramas: w.ramas });
+      });
+    });
+    view.querySelectorAll('[data-borrar-rama]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        w.ramas.splice(parseInt(btn.getAttribute('data-borrar-rama'), 10), 1);
+        persistir({ ramas: w.ramas });
+        recargar();
+      });
+    });
+    view.querySelector('#jw-add-col').addEventListener('click', function () {
+      var a = parseInt(view.querySelector('#jw-col-a').value, 10);
+      var b = parseInt(view.querySelector('#jw-col-b').value, 10);
+      var texto = view.querySelector('#jw-col-texto').value.trim();
+      if (isNaN(a) || isNaN(b) || !texto) { UTIL.toast('Elige dos ramas y escribe el chiste.', 'err'); return; }
+      w.colisiones.push({ a: a, b: b, texto: texto, fecha: UTIL.nowISO() });
+      persistir({ colisiones: w.colisiones });
+      recargar();
+    });
+    view.querySelectorAll('[data-col-borrar]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        w.colisiones.splice(parseInt(btn.getAttribute('data-col-borrar'), 10), 1);
+        persistir({ colisiones: w.colisiones });
+        recargar();
+      });
+    });
+    view.querySelectorAll('[data-col-idea]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var c = w.colisiones[parseInt(btn.getAttribute('data-col-idea'), 10)];
+        if (!c) return;
+        STORE.addIdea({
+          titulo: 'Colisión: ' + ((w.ramas[c.a] || {}).texto || '?') + ' ✕ ' + ((w.ramas[c.b] || {}).texto || '?'),
+          idea: c.texto,
+          tema: w.tema,
+          estado: 'Idea',
+          etiquetas: ['joke-web']
+        });
+        UTIL.toast('Enviada al banco de ideas.');
+      });
+    });
+  }
+
+  window.JOKEWEB = J;
+})();
+</script>
+
+<script>
 /* Seguimiento: Mi recorrido (progreso del programa) y Mi evolución (gráficos locales). */
 (function () {
   'use strict';
@@ -5638,6 +6701,33 @@ window.DATA.creatividad = [
       '<p class="muted">Media por criterio en todas tus respuestas evaluadas. Los criterios más bajos son tus áreas de trabajo, no un veredicto.</p>';
   }
 
+  function chartMensual(serie) {
+    var meses = {};
+    serie.forEach(function (p) {
+      var d = new Date(p.fecha);
+      if (isNaN(d.getTime())) return;
+      var k = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0');
+      meses[k] = (meses[k] || 0) + 1;
+    });
+    var keys = Object.keys(meses).sort().slice(-12);
+    if (!keys.length) return '<p class="muted">Sin respuestas evaluadas todavía: aquí verás tu actividad mensual.</p>';
+    var w = 560, h = 160, pad = 28;
+    var max = Math.max.apply(null, keys.map(function (k) { return meses[k]; }));
+    var step = (w - pad * 2) / keys.length;
+    var barras = keys.map(function (k, i) {
+      var bh = Math.round((meses[k] / max) * (h - pad * 2));
+      var x = pad + i * step + step * 0.15;
+      var bw = step * 0.7;
+      var etiqueta = k.slice(5) + '/' + k.slice(2, 4);
+      return '<rect x="' + x.toFixed(1) + '" y="' + (h - pad - bh) + '" width="' + bw.toFixed(1) + '" height="' + bh + '" fill="#663399"/>' +
+        '<text x="' + (x + bw / 2).toFixed(1) + '" y="' + (h - pad - bh - 4) + '" text-anchor="middle" font-size="10">' + meses[k] + '</text>' +
+        '<text x="' + (x + bw / 2).toFixed(1) + '" y="' + (h - pad + 12) + '" text-anchor="middle" font-size="9">' + etiqueta + '</text>';
+    }).join('');
+    return '<svg class="chart" viewBox="0 0 ' + w + ' ' + h + '" role="img" aria-label="Respuestas evaluadas por mes">' +
+      '<line x1="' + pad + '" y1="' + (h - pad) + '" x2="' + (w - pad) + '" y2="' + (h - pad) + '" stroke="#ccc"/>' + barras + '</svg>' +
+      '<p class="muted">Respuestas de ejercicios evaluadas por mes (últimos ' + keys.length + ' meses). La constancia, no la intensidad, es lo que mueve esta barra.</p>';
+  }
+
   P.renderEvolucion = function (view, actions) {
     var st = STORE.stats();
     var pendientes = window.DATA.creatividad.length + 0;
@@ -5649,7 +6739,7 @@ window.DATA.creatividad = [
       '<div class="stat"><strong>' + st.numRespuestas + '</strong><span>respuestas guardadas</span></div>' +
       '<div class="stat"><strong>' + st.ejercicios + '</strong><span>ejercicios trabajados</span></div>' +
       '<div class="stat"><strong>' + (totalEj - st.ejercicios) + '</strong><span>ejercicios pendientes</span></div>' +
-      '<div class="stat"><strong>' + st.sesionesHechas + '/8</strong><span>sesiones realizadas</span></div>' +
+      '<div class="stat"><strong>' + st.sesionesHechas + '/' + window.DATA.sesiones.length + '</strong><span>sesiones realizadas</span></div>' +
       '<div class="stat"><strong>' + st.textos + '</strong><span>textos creados</span></div>' +
       '<div class="stat"><strong>' + st.bits + '</strong><span>bits desarrollados</span></div>' +
       '<div class="stat"><strong>' + st.ideas + '</strong><span>ideas en el banco</span></div>' +
@@ -5657,9 +6747,10 @@ window.DATA.creatividad = [
       '</div></section>' +
       '<section class="section"><h3>Autoevaluación media por criterio</h3><div class="section-body">' + chartBarras(st.medias) + '</div></section>' +
       '<section class="section"><h3>Curva de evolución</h3><div class="section-body">' + chartLinea(st.serie) + '</div></section>' +
+      '<section class="section"><h3>Actividad por mes</h3><div class="section-body">' + chartMensual(st.serie) + '</div></section>' +
       '<section class="section"><h3>Última actividad</h3><div class="section-body"><ul>' +
       '<li>Última modificación de tu cuaderno: ' + UTIL.fmtDate(STORE.data.meta.modificado) + '</li>' +
-      '<li>Módulos completos: ' + st.modulosLeidos + ' de 10</li>' +
+      '<li>Módulos completos: ' + st.modulosLeidos + ' de ' + window.DATA.modulos.length + '</li>' +
       '<li>Sets en preparación: ' + st.sets + '</li>' +
       '</ul></div></section>';
 
@@ -5853,6 +6944,16 @@ window.DATA.creatividad = [
     } else if (spec.type === 'creatividad') {
       html = cabecera('Laboratorio de creatividad — enunciados', window.DATA.creatividad.length + ' ejercicios');
       html += window.DATA.creatividad.map(function (ex) { return ejPrint(ex, false); }).join('');
+    } else if (spec.type === 'analisis') {
+      var an = STORE.data.analisis.find(function (x) { return x.id === spec.id; });
+      if (!an) return null;
+      html = cabecera('Análisis — ' + an.titulo, 'Estructura, métricas y diagnóstico');
+      html += window.ANALYSIS.buildPrint(an);
+    } else if (spec.type === 'setlist') {
+      var sl = STORE.data.setlists.find(function (x) { return x.id === spec.id; });
+      if (!sl) return null;
+      html = cabecera('Set list — ' + sl.titulo, sl.objetivoMin + ' min objetivo');
+      html += window.SETLISTS.buildPrint(sl);
     } else if (spec.type === 'bibliografia') {
       var b = window.DATA.biblio;
       html = cabecera('Bibliografía y transparencia pedagógica', '');
@@ -6001,11 +7102,14 @@ window.DATA.creatividad = [
     'textos': function (a) { NOTEBOOK.renderTextos(view, a); },
     'texto': function (a, arg) { NOTEBOOK.renderTexto(arg, view, a); },
     'evolucion': function (a) { PROGRESS.renderEvolucion(view, a); },
+    'analisis': function (a, arg) { ANALYSIS.render(view, a, arg); },
+    'setlist': function (a, arg) { SETLISTS.render(view, a, arg); },
+    'jokeweb': function (a, arg) { JOKEWEB.render(view, a, arg); },
     'bibliografia': function (a) { COURSE.renderBibliografia(view, a); },
     'ajustes': function (a) { A.renderAjustes(view, a); }
   };
 
-  var NAV_KEYS = ['inicio', 'recorrido', 'curso', 'sesiones', 'creatividad', 'ideas', 'chistes', 'bits', 'personaje', 'textos', 'evolucion', 'bibliografia', 'ajustes'];
+  var NAV_KEYS = ['inicio', 'recorrido', 'curso', 'sesiones', 'creatividad', 'ideas', 'chistes', 'bits', 'personaje', 'textos', 'analisis', 'setlist', 'jokeweb', 'evolucion', 'bibliografia', 'ajustes'];
 
   function route() {
     var hash = window.location.hash.replace(/^#\/?/, '') || 'inicio';

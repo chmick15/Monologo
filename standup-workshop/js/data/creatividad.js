@@ -1,6 +1,6 @@
 /* ============================================================
    LABORATORIO DE CREATIVIDAD DIARIA
-   40 ejercicios originales · 16 categorías · 3 niveles
+   48 ejercicios originales · 20 categorías · 3 niveles
    ============================================================ */
 window.DATA = window.DATA || {};
 
@@ -340,5 +340,69 @@ window.DATA.creatividad = [
   ejemplo:'"Paraprosdokian: «Yo no procrastino: rindo mejor bajo presión, y la he citado para el domingo por la noche.»\nSwitcheroo: «En mi casa mi gato tiene horarios y yo un calendario que él aprueba.»',
   variantes:['Dos chistes en formato rant.','Dos chistes en formato de repetición (eco de una frase anterior).'],
   consejos:['El molde no hace el chiste: llena el molde con un detalle que sea exclusivamente tuyo.','La frase final del ejercicio (tu forma natural) es información de carrera: guárdala.'],
-  fields:[{key:'forma1',label:'Forma 1 · dos chistes tuyos',ph:'',tall:true},{key:'forma2',label:'Forma 2 · dos chistes tuyos',ph:'',tall:true},{key:'sintesis',label:'Mi forma natural (y la que me obliga a material nuevo)',ph:'',tall:true}] }
+  fields:[{key:'forma1',label:'Forma 1 · dos chistes tuyos',ph:'',tall:true},{key:'forma2',label:'Forma 2 · dos chistes tuyos',ph:'',tall:true},{key:'sintesis',label:'Mi forma natural (y la que me obliga a material nuevo)',ph:'',tall:true}] },
+
+{ id:'c41', titulo:'Minería de titulares', cat:'Minería de prensa', nivel:'Intermedio', duracion:'10 min',
+  explicacion:'Holloway recomienda convertir el periódico en cantera: un titular es un hecho absurdo ya verificado por la realidad, y la realidad no necesita permiso para ser cómica. El chiste nace de la pregunta que el titular no se hace.',
+  consigna:'Toma tres titulares reales de hoy (prensa, apps de noticias o boletines locales). Para cada uno: resume el titular en una frase, anota la pregunta absurda que plantea («¿cómo llegó aquí?»), y escribe un chiste que responda esa pregunta con tu voz. Prohibido chistes sobre las víctimas: el objetivo del titular es la institución o el proceso, nunca las personas que sufrieron el hecho.',
+  ejemplo:'Titular: «Un oso aparece en la recepción de un hotel de montaña y se queda a dormir la siesta».\nPregunta absurda: ¿el hotel le cobró la noche?\nChiste: «Por fin un hotel de montaña honesto: el único huésped que no se quejó del WiFi es el que llegó por la chimenea.»',
+  variantes:['Tres titulares deportivos (el vernáculo más rico en rituales absurdos).','Titulares de tu barrio o ciudad pequeña: la comedia hiperlocal casi nunca está explotada.','Un titular serio convertido en chiste sin cambiar ni una cifra.'],
+  consejos:['La regla de oro del periódico: cuanto más trágico el hecho, más lejos el chiste; busca la burocracia, no el drama.','Guarda los titulares sin usar en un banco: envejecen mejor de lo que crees.'],
+  fields:[{key:'t1',label:'Titular 1 (resumen · pregunta absurda · chiste)',ph:'',tall:true},{key:'t2',label:'Titular 2 (resumen · pregunta absurda · chiste)',ph:'',tall:true},{key:'t3',label:'Titular 3 (resumen · pregunta absurda · chiste)',ph:'',tall:true}] },
+
+{ id:'c42', titulo:'Redefiniciones', cat:'Redefiniciones', nivel:'Principiante', duracion:'7 min',
+  explicacion:'Técnica de Holloway: tomar una palabra cotidiana y redefinirla como si el diccionario hubiera estado equivocado toda la vida. La risa viene del clic de reconocimiento: «siempre lo sentí, nunca lo supe decir».',
+  consigna:'Elige cinco palabras comunes (reunión, fin de semana, dieta, amistad, silencio) y redefine cada una en una frase, con formato de diccionario pero contenido de confesión. Restricción: la redefinición debe ser verdadera para ti aunque falsa para el diccionario.',
+  ejemplo:'«Silencio, el: estado de alerta máxima que sigue a la pregunta "¿podemos hablar un momento?".»\n«Reunión, la: evento donde se decide cuándo será la próxima reunión.»\n«Dieta, la: fase de investigación intensiva sobre la repostería ajena.»',
+  variantes:['Redefiniciones de oficios (fontanero, profesor, community manager).','Redefiniciones de objetos de tu casa desde el punto de vista del objeto.','Redefiniciones al revés: palabras bonitas con definición honesta («descanso, el»).'],
+  consejos:['Usa la sintaxis literal de diccionario (artículo, dos puntos, definición): el formato seco es la mitad del chiste.','La mejor redefinición revela un proceso que todos sufrimos y nadie describe.'],
+  fields:[{key:'defs',label:'Cinco redefiniciones con formato de diccionario',ph:'1. …\n2. …\n3. …\n4. …\n5. …',tall:true}] },
+
+{ id:'c43', titulo:'Inquisición surrealista', cat:'Escritura surrealista', nivel:'Avanzado', duracion:'10 min',
+  explicacion:'Holloway propone empujar la lógica de una situación hasta el surrealismo y redescender: el chiste surrealista funciona cuando conserva una regla real y le aplica física propia. Sin regla, es ruido; con regla, es mundo.',
+  consigna:'Elige una situación cotidiana tuya (una compra, una cita médica, un grupo de WhatsApp). Aplícale tres reglas imposibles (el tiempo va al revés, los objetos hablan y facturan, la vergüenza es visible como humo) y escribe una respuesta surrealista de la situación para cada regla. Al final: marca la respuesta que conserva más verdad humana — esa es la convertible en chiste.',
+  ejemplo:'Situación: el dentista me dice que abra más.\nRegla: los objetos facturan por uso. «La bujía de la luz del consultorio me pasó factura a los veinte minutos: según ella, yo fui el evento del trimestre.»\nRegla: la vergüenza es humo. «A los treinta minutos con la boca abierta, la sala estaba en neblina y el dentista trabajaba con antorcha.»\nRegla: el tiempo va al revés. «Entré con un diente y salí con tres: el dentista devuelve.»\nLa que conserva más verdad: la del humo — todos conocemos esa vergüenza grupal que se respira.',
+  variantes:['Surrealismo doméstico: tu nevera como institución.','Surrealismo burocrático: un formulario oficial para una situación íntima.','Surrealismo corporal: una parte de tu cuerpo renuncia por escrito.'],
+  consejos:['Una regla imposible por respuesta: apilar dos reglas mata la legibilidad.','La gracia no está en lo imposible sino en la seriedad con que el mundo lo admite.'],
+  fields:[{key:'reglas',label:'Tres reglas imposibles y sus respuestas (marca la convertible)',ph:'',tall:true},{key:'verdad',label:'La verdad humana que conserva la respuesta marcada',ph:'',tall:true}] },
+
+{ id:'c44', titulo:'Cadáver exquisito', cat:'Improvisación escrita', nivel:'Intermedio', duracion:'8 min',
+  explicacion:'Juego surrealista clásico adaptado a la escritura en solitario: cada párrafo se escribe sin poder releer el anterior (dobla el papel o tapa la pantalla). El resultado suele ser una lógica rota que esconde, en algún punto, una premisa valiosa.',
+  consigna:'Escribe una historia de cinco párrafos (dos frases por párrafo) donde no puedes releer lo anterior: empieza con «Ayer descubrí que…». Después, relee el conjunto completo por primera vez, subraya la frase más absurda y escribe un chiste que la explique como si el mundo siempre hubiera funcionado así.',
+  ejemplo:'Frase subrayada (fruto del caos): «…y el ascensor, que había escogido bando, se detuvo a mitad del piso tres para no ser testigo».\nChiste de explicación: «Los ascensores no se estropean: declaran. El mío tomó partido en la discusión del portal y desde entonces nos lleva por separado.»',
+  variantes:['Cadáver exquisito a dúo: párrafos alternos por mensaje y releen juntos.','Versión temática: toda la historia debe rozar un solo tema tuyo.','Versión estricta: cada párrafo empieza con la última palabra del anterior (sin releerlo, a memoria).'],
+  consejos:['La prohibición de releer es la técnica entera: si haces trampa, es solo escritura normal.','El chiste final debe honrar la lógica rota, no corregirla.'],
+  fields:[{key:'historia',label:'Los cinco párrafos a ciegas',ph:'',tall:true},{key:'frase',label:'La frase más absurda (subrayada al releer)',ph:'',tall:true},{key:'chiste',label:'El chiste que la explica',ph:'',tall:true}] },
+
+{ id:'c45', titulo:'Telaraña exprés', cat:'Asociaciones improbables', nivel:'Principiante', duracion:'6 min',
+  explicacion:'La versión exprés del Joke Web de Holloway (herramienta completa en la sección Herramientas): una idea al centro, ramas de asociación libre, y el oro está en las conexiones entre ramas, no en las ramas.',
+  consigna:'Escribe tu tema al centro de una hoja (o en el campo de abajo). Suelta seis ramas de asociación rápida (palabras, personas, objetos). Ahora cruza cada rama con la vecina y anota qué escena nace de cada cruce. Marca el cruce más absurdo que conserve verdad personal.',
+  ejemplo:'Centro: la mudanza.\nRamas: cajas · vecinos · ascensor · la mesa de montaje · cinta adhesiva · mi espalda.\nCruces: cajas✕espalda (un peso económicamente injustificable), vecinos✕cinta adhesiva (la comunión del portal), ascensor✕mesa (la mesa mide 4 cm más que la cabina)…\nMarcado: ascensor✕mesa — cuatro centímetros medidos con la dignidad de una tesista.',
+  variantes:['Telaraña de una persona de tu familia en el centro.','Telaraña con un objeto protagonista (el móvil, la tostadora).','Telaraña doble: dos centros y las ramas que se tocan.'],
+  consejos:['No corrijas las ramas: la asociación sin filtro es el combustible; el filtro viene después.','Los cruces diagonales (ramas lejanas) dan material más original que los vecinos.'],
+  fields:[{key:'centro',label:'Tema central',ph:''},{key:'ramas',label:'Las seis ramas',ph:'1. …\n2. …\n3. …\n4. …\n5. …\n6. …',tall:true},{key:'cruces',label:'Los cruces y sus escenas (marca el mejor)',ph:'',tall:true}] },
+
+{ id:'c46', titulo:'Colisión de temas', cat:'Asociaciones improbables', nivel:'Avanzado', duracion:'10 min',
+  explicacion:'Extensión del Joke Web de Holloway que ya usa la herramienta de colisiones: dos temas sin relación se estrellan a propósito y la premisa vive en la zona de impacto. Es la técnica de los cierres de show profesionales: dos bloques que parecían independientes revelan que conversaban.',
+  consigna:'Elige dos temas tuyos sin relación aparente (p. ej. el gimnasio y los trámites del ayuntamiento). Escribe tres colisiones: (1) una frase donde el vocabulario de A describa un momento de B, (2) una frase donde las reglas de B gobiernen a A, (3) un personaje que viva en los dos mundos y hable en la lengua mezclada. Marca la colisión con más futuro y desarrolla un chiste completo.',
+  ejemplo:'Gimnasio ✕ Ayuntamiento.\n(1) Vocabulario cruzado: «En el gimnasio también hice trámites: tres series de documentación, una cita previa con el press de banca y una tasa por retraso.»\n(2) Reglas cruzadas: «Quisiera que el ayuntamiento tuviera la política del gimnasio: si no vienes, sigues pagando.»\n(3) Personaje: el recepcionista del gimnasio con energía de ventanilla municipal.\nChiste desarrollado: «Mi gimnasio me cobra por no ir. Es el único sitio donde mi inactividad genera facturas; el ayuntamiento lo intenta, pero aún no le sale el papeleo.»',
+  variantes:['Colisión de un tema tuyo con un tema de la prensa de hoy.','Colisión de dos relaciones distintas (tu madre ✕ tu jefe).','Colisión invertida: elige primero el chiste imposible y busca los dos temas que lo producirían.'],
+  consejos:['La colisión necesita que ambos temas sean tuyos: dos temas ajenos chocan y no pasa nada.','Si una colisión no produce chiste, no la fuerces: cambia el ángulo de impacto (reglas, vocabulario, personaje).'],
+  fields:[{key:'temas',label:'Los dos temas',ph:''},{key:'colisiones',label:'Las tres colisiones (vocabulario / reglas / personaje)',ph:'',tall:true},{key:'chiste',label:'El chiste desarrollado de la colisión marcada',ph:'',tall:true}] },
+
+{ id:'c47', titulo:'Historia primero', cat:'Escritura autobiográfica', nivel:'Intermedio', duracion:'12 min',
+  explicacion:'El principio de Nihill: la comedia duradera nace de convertir la vida real en materia narrativa y dejar que los chistes aparezcan encima, no al revés. Primero la historia; los chistes son su superficie.',
+  consigna:'Piensa en una experiencia real tuya que todavía te incomode o te sorprenda. Escríbela como historia pura (máximo 200 palabras), sin chistes, con objetivo, obstáculo y cambio. Después: subraya las tres frases donde la realidad fue más absurda que la ficción y escribe un chiste para cada una. Prohibido inventar hechos; permitido inventar comentarios sobre los hechos.',
+  ejemplo:'Historia (resumen): quise impresionar en la segunda cita cocinando; el objetivo era parecer natural, el obstáculo mi historial de incendios domésticos, el cambio: pedimos comida a domicilio y yo presenté el repartidor como «un amigo que trae postre».\nFrases absurdas subrayadas: «oculté el detector de humo en el armario de los abrigos» · «el repartidor conocía el portal mejor que yo» · «mentí sobre el pimentón».\nChistes: «Llevo el detector de humo en el armario de los abrigos, como quien guarda un testigo incómodo.» / «El repartidor conocía el portal mejor que yo: lleva más cenas en mi casa que yo en mi casa.»',
+  variantes:['Historia de un hábito que dejaste (o no dejaste).','Historia de una promesa que no cumpliste con estilo.','Historia de tu peor logro: algo que salió bien y no debía.'],
+  consejos:['Si la historia no tiene cambio (antes ≠ después), no es historia: es anécdota; vuélvela a mirar.','Los chistes deben comentar los hechos reales, no corregirlos: la verdad es tu activo.'],
+  fields:[{key:'historia',label:'La historia pura (máx. 200 palabras, sin chistes)',ph:'',tall:true},{key:'absurdas',label:'Las tres frases donde la realidad fue más absurda',ph:'',tall:true},{key:'chistes',label:'Un chiste por frase subrayada',ph:'',tall:true}] },
+
+{ id:'c48', titulo:'Caza de callbacks', cat:'Estructura de show', nivel:'Avanzado', duracion:'10 min',
+  explicacion:'El hábito de biblioteca de Nihill: los callbacks no se improvisan, se cazan. Cada chiste que funciona deja una frase estrella; quien la anota tiene material de segunda risa gratis para el resto de su carrera.',
+  consigna:'Revisa tu cuaderno completo (bits, textos, chistes). Extrae de cada pieza que haya funcionado (o que te guste) su frase estrella: la palabra o sonido que la sala recordaría. Construye después un «mapa de eco»: qué frase estrella podría reaparecer en qué otra pieza tuya. Cierra marcando tu frase estrella suprema: la que merece cerrar un show.',
+  ejemplo:'Pieza: reloj inteligente → frase estrella: «llevo sentado demasiado tiempo».\nPieza: la norma del WhatsApp → «la norma era ley».\nPieza: la tostadora de 2007 → «año 2007».\nMapa de eco: «sentado demasiado tiempo» puede reaparecer en el bit de la boda (la silla reservada); «la norma era ley» funciona en el bloque del edificio (la comunidad de vecinos y sus bandos).\nFrase estrella suprema: «sentado demasiado tiempo» — reaparece en tres piezas y admite variación física.',
+  variantes:['Caza en material ajeno: qué frase estrella repiten los monologuistas que admiras (aprender el mecanismo, no la frase).','Caza de callbacks fallidos: frases tuyas que querías que fueran estrella y no lo fueron — ¿por qué?','Mapa de eco entre módulos: conecta una frase del módulo 01 con un bit del módulo 14.'],
+  consejos:['La frase estrella es la que repetiría un espectador a la salida, no la que tú prefieres.','Un callback no planeado es una coincidencia; cinco callbacks planeados son un estilo.'],
+  fields:[{key:'estrellas',label:'Frase estrella por pieza (pieza → frase)',ph:'Bit/texto → frase estrella\n…',tall:true},{key:'mapa',label:'Mapa de eco (qué frase reaparece en qué pieza)',ph:'',tall:true},{key:'suprema',label:'Mi frase estrella suprema (y por qué merece cerrar)',ph:'',tall:true}] }
 ];
