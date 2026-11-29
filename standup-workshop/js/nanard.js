@@ -180,11 +180,51 @@
     if (panel && visibleEnAjustes() && !ocultoSesion) pintar();
   }
 
+  function sugerencias() {
+    var out = [];
+    try {
+      var d = window.STORE && window.STORE.data;
+      if (!d) return out;
+      var ideasLibres = (d.ideas || []).filter(function (i) { return window.STORE.usoDe('idea', i.id).enChistes === 0 && window.STORE.usoDe('idea', i.id).enTextos === 0; });
+      if ((d.ideas || []).length && ideasLibres.length) {
+        out.push('Tienes ' + ideasLibres.length + ' idea(s) sin usar. Coge una del banco y conviértela en chiste: en «Mis chistes» elige «Nacido de la idea».');
+      }
+      var chistesSueltos = (d.chistes || []).filter(function (c) {
+        var u = window.STORE.usoDe('chiste', c.id);
+        return u.enBits === 0 && u.enSetlists === 0 && u.enTextos === 0;
+      });
+      if ((d.chistes || []).length && chistesSueltos.length) {
+        out.push(chistesSueltos.length + ' chiste(s) todavía no alimentan nada: conviértelos en bit o mételos en una set list para que no se pierdan.');
+      }
+      var bitsSueltos = (d.bits || []).filter(function (b) {
+        var u = window.STORE.usoDe('bit', b.id);
+        return u.enSetlists === 0 && u.enTextos === 0;
+      });
+      if ((d.bits || []).length && bitsSueltos.length) {
+        out.push(bitsSueltos.length + ' bit(s) fuera de toda set list: un bit que no se programa no se ensaya. Arrástralos a un set list.');
+      }
+      var sinEstructura = (d.textos || []).filter(function (t) { return !(t.estructura || []).filter(Boolean).length && t.contenido; });
+      if (sinEstructura.length) {
+        out.push(sinEstructura.length + ' texto(s) sin estructura marcada: en el editor, marca Preparación / Remate / Acting y mira la versión final con los remates en negrita.');
+      }
+      var personas = window.STORE.getPersonas ? window.STORE.getPersonas() : [];
+      var usadas = {};
+      (d.chistes || []).concat(d.bits || [], d.textos || []).forEach(function (x) { if (x.personaId) usadas[x.personaId] = true; });
+      var sinMaterial = personas.filter(function (p) { return !usadas[p.id]; });
+      if (personas.length > 1 && sinMaterial.length) {
+        out.push('La persona escénica «' + sinMaterial[0].nombre + '» aún no dice nada tuyo: asigna chistes o bits a una persona para darle voz.');
+      }
+      if (!out.length) out.push('Tu material está bien encadenado (ideas → chistes → bits → set lists). Ahora, ensaya: lee un texto en voz alta con el temporizador.');
+    } catch (e) { /* sin sugerencias si algo falla */ }
+    return out;
+  }
+
   window.NANARD = {
     beretSVG: beretSVG,
     box: function (texto) {
       return '<div class="nanard-tip">' + beretSVG(20) + '<div><strong>Nanard:</strong> ' + texto + '</div></div>';
     },
+    sugerencias: sugerencias,
     setRuta: setRuta,
     init: function () {
       if (!visibleEnAjustes() || ocultoSesion) return;

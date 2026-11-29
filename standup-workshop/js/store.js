@@ -370,6 +370,7 @@
         punchline: obj.punchline || '', tags: obj.tags || '', tecnica: obj.tecnica || '',
         etiquetas: obj.etiquetas || [],
         estado: obj.estado || 'Idea', notas: obj.notas || '',
+        origenIdea: obj.origenIdea || '', personaId: obj.personaId || '',
         fecha: UTIL.nowISO(), modificado: UTIL.nowISO()
       };
       store.data.chistes.unshift(c);
@@ -397,7 +398,9 @@
         premisa: obj.premisa || '', texto: obj.texto || '', duracion: obj.duracion || '',
         punchlines: obj.punchlines || '', tags: obj.tags || '', callbacks: obj.callbacks || '',
         etiquetas: obj.etiquetas || [],
-        estado: obj.estado || 'Idea', fecha: UTIL.nowISO(), modificado: UTIL.nowISO()
+        estado: obj.estado || 'Idea',
+        origenChiste: obj.origenChiste || '', personaId: obj.personaId || '',
+        fecha: UTIL.nowISO(), modificado: UTIL.nowISO()
       };
       store.data.bits.unshift(b);
       store._xp(10);
@@ -423,6 +426,8 @@
         id: UTIL.uid('tx'), titulo: obj.titulo || 'Texto sin título', contenido: obj.contenido || '',
         estado: obj.estado || 'Idea', notas: obj.notas || '', versiones: [],
         etiquetas: obj.etiquetas || [],
+        ideaId: obj.ideaId || '', bitId: obj.bitId || '', personaId: obj.personaId || '',
+        estructura: obj.estructura || [], materiales: obj.materiales || [],
         creado: UTIL.nowISO(), modificado: UTIL.nowISO()
       };
       store.data.textos.unshift(t);
@@ -467,6 +472,33 @@
     deleteTexto: function (id) {
       store.data.textos = store.data.textos.filter(function (x) { return x.id !== id; });
       store.scheduleSave();
+    },
+
+    /* ---------- Reutilización de material entre elementos ---------- */
+    usoDe: function (tipo, id) {
+      var d = store.data, out = { enChistes: 0, enBits: 0, enSetlists: 0, enTextos: 0 };
+      if (tipo === 'idea') {
+        out.enChistes = (d.chistes || []).filter(function (c) { return c.origenIdea === id; }).length;
+      }
+      if (tipo === 'chiste') {
+        out.enBits = (d.bits || []).filter(function (b) { return b.origenChiste === id; }).length;
+      }
+      out.enSetlists = (d.setlists || []).filter(function (s) {
+        return (s.items || []).some(function (it) { return it.refId === id; });
+      }).length;
+      out.enTextos = (d.textos || []).filter(function (t) {
+        if (tipo === 'idea') return t.ideaId === id || (t.materiales || []).some(function (m) { return m.tipo === 'idea' && m.id === id; });
+        if (tipo === 'bit') return t.bitId === id || (t.materiales || []).some(function (m) { return m.tipo === 'bit' && m.id === id; });
+        return (t.materiales || []).some(function (m) { return m.tipo === tipo && m.id === id; });
+      }).length;
+      return out;
+    },
+    registrarUsoTexto: function (textoId, tipo, id) {
+      var t = store.data.textos.find(function (x) { return x.id === textoId; });
+      if (!t || !id) return;
+      t.materiales = t.materiales || [];
+      var ya = t.materiales.some(function (m) { return m.tipo === tipo && m.id === id; });
+      if (!ya) { t.materiales.push({ tipo: tipo, id: id }); t.modificado = UTIL.nowISO(); store.scheduleSave(); }
     },
 
     /* ---------- Persona escénica ---------- */

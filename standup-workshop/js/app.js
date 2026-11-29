@@ -253,6 +253,12 @@
       }).join('') +
       '<p class="muted">Se renuevan cada semana y se generan con tus propios temas. Cada paso completado: +10 XP.</p>' +
       '</div></section>' +
+      (function () {
+        var sugs = window.NANARD ? window.NANARD.sugerencias() : [];
+        if (!sugs.length) return '';
+        return '<section class="section nanard-sugerencias"><h3>\uD83E\uDDBE Sugerencias de Nanard: tu material, ahora mismo</h3><div class="section-body"><ul>' +
+          sugs.map(function (s) { return '<li>' + UTIL.esc(s) + '</li>'; }).join('') + '</ul></div></section>';
+      })() +
       '<section class="section"><h3>Por d\u00f3nde empezar</h3><div class="section-body">' +
       '<ol><li>Lee <a href="#/recorrido">el recorrido</a> y abre la <strong>Sesi\u00f3n 1</strong>: es el taller completo (90\u2013120 min) y te deja con tu primer texto.</li>' +
       '<li>Si prefieres calentar, haz un <a href="#/creatividad">ejercicio corto de creatividad</a>.</li>' +
