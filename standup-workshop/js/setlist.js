@@ -129,12 +129,12 @@
     var total = totalMin(sl.items);
     var html =
       '<header class="page-head"><p class="page-kicker">Set list</p><h2>' + UTIL.esc(sl.titulo) + '</h2>' +
-      '<p class="page-sub">Ordena los elementos (subir/bajar), ajusta duración y energía. El tiempo total y las comprobaciones se recalculan al guardar.</p></header>' +
+      '<p class="page-sub">Ordena los elementos arrastrando las filas (o con subir/bajar), ajusta duración y energía. El tiempo total y las comprobaciones se recalculan al guardar.</p></header>' +
       '<section class="section"><h3>Elementos (' + sl.items.length + ')</h3><div class="section-body">';
 
     html += sl.items.length ? sl.items.map(function (it, i) {
-      return '<div class="sl-row" data-i="' + i + '">' +
-        '<span class="sl-orden">' + (i + 1) + '</span>' +
+      return '<div class="sl-row" data-i="' + i + '" draggable="true">' +
+        '<span class="sl-orden" title="Arrastra la fila para reordenar">' + (i + 1) + '</span>' +
         '<span class="sl-titulo">' + UTIL.esc(it.titulo || '(sin título)') + ' <span class="muted">(' + it.refType + ')</span></span>' +
         '<label class="sl-mini">min <input class="in sl-min" data-i="' + i + '" type="number" step="0.5" min="0" value="' + (it.duracionMin || 0) + '"></label>' +
         '<label class="sl-mini">energía <select class="sl-ene" data-i="' + i + '">' + [1, 2, 3, 4, 5].map(function (n) {
@@ -201,6 +201,35 @@
         persistir(function (s) { var tmp = s.items[i + 1]; s.items[i + 1] = s.items[i]; s.items[i] = tmp; });
       });
     });
+    (function () {
+      var origen = null;
+      view.querySelectorAll('.sl-row').forEach(function (row) {
+        row.addEventListener('dragstart', function (e) {
+          origen = parseInt(row.getAttribute('data-i'), 10);
+          row.classList.add('sl-drag');
+          e.dataTransfer.effectAllowed = 'move';
+          try { e.dataTransfer.setData('text/plain', String(origen)); } catch (err) { /* IE */ }
+        });
+        row.addEventListener('dragend', function () { row.classList.remove('sl-drag'); });
+        row.addEventListener('dragover', function (e) {
+          e.preventDefault();
+          e.dataTransfer.dropEffect = 'move';
+          row.classList.add('sl-over');
+        });
+        row.addEventListener('dragleave', function () { row.classList.remove('sl-over'); });
+        row.addEventListener('drop', function (e) {
+          e.preventDefault();
+          row.classList.remove('sl-over');
+          var destino = parseInt(row.getAttribute('data-i'), 10);
+          if (isNaN(origen) || isNaN(destino) || origen === destino) return;
+          persistir(function (s) {
+            var movido = s.items.splice(origen, 1)[0];
+            s.items.splice(destino, 0, movido);
+          });
+        });
+      });
+    })();
+
     view.querySelectorAll('[data-quitar]').forEach(function (btn) {
       btn.addEventListener('click', function () {
         persistir(function (s) { s.items.splice(parseInt(btn.getAttribute('data-quitar'), 10), 1); });

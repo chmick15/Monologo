@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Taller de Stand-Up — Laboratorio personal de escritura de comedia</title>
+<title>Taller de Nanard — Laboratorio personal de escritura de comedia</title>
 <meta name="description" content="Aplicación local para aprender a escribir stand-up comedy desde cero: teoría, ejercicios interactivos, cuaderno de escritura y seguimiento de tu evolución.">
 <style>
 /* ============================================================
@@ -1073,6 +1073,134 @@ body.tema-oscuro .diff-words ins { background: rgba(99, 189, 133, .22); }
 
 body.tema-oscuro .stat-card { background: var(--bg-card); border-color: var(--line); }
 
+/* ---------- Logo béret ---------- */
+.beret-svg { display: inline-block; vertical-align: middle; }
+.brand-mark { display: inline-flex; align-items: center; }
+
+/* ---------- Nanard, compañero de taller ---------- */
+.nanard-root { position: fixed; left: 1rem; bottom: 1rem; z-index: 60; }
+.nanard-bubble {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 46px; height: 46px; border-radius: 50%;
+  background: var(--bg-card); border: 1.5px solid var(--line-strong);
+  box-shadow: 0 4px 14px rgba(0,0,0,.18); cursor: pointer;
+}
+.nanard-bubble:hover { transform: translateY(-2px); transition: transform .15s; }
+.nanard-panel {
+  position: absolute; left: 0; bottom: 56px; width: min(320px, 78vw);
+  background: var(--bg-card); border: 1px solid var(--line-strong); border-radius: 12px;
+  box-shadow: 0 8px 26px rgba(0,0,0,.22); padding: .7rem .8rem;
+}
+.nanard-head { display: flex; align-items: center; gap: .5rem; margin-bottom: .4rem; }
+.nanard-quien { display: flex; flex-direction: column; line-height: 1.25; }
+.nanard-quien strong { font-size: .95rem; }
+.nanard-quien span { font-size: .72rem; color: var(--ink-soft); }
+.nanard-x { margin-left: auto; background: none; border: 0; cursor: pointer; color: var(--ink-soft); font-size: .9rem; padding: .2rem .4rem; }
+.nanard-dicho { margin: 0 0 .55rem; font-size: .88rem; line-height: 1.55; }
+.nanard-foot { display: flex; gap: .4rem; }
+.nanard-tip {
+  display: flex; gap: .6rem; align-items: flex-start;
+  background: var(--bg-inset); border: 1px solid var(--line);
+  border-left: 4px solid var(--accent); border-radius: 8px;
+  padding: .6rem .75rem; margin: .3rem 0 .9rem; font-size: .88rem; line-height: 1.55;
+}
+.nanard-tip .beret-svg { flex: 0 0 auto; margin-top: .15rem; }
+
+/* ---------- Onboarding (primera visita) ---------- */
+.onboarding-overlay {
+  position: fixed; inset: 0; z-index: 90; display: flex; align-items: center; justify-content: center;
+  background: rgba(15, 10, 20, .55); padding: 1rem;
+}
+.onboarding-card {
+  background: var(--bg-card); color: var(--ink); border: 1px solid var(--line-strong);
+  border-radius: 14px; max-width: 460px; width: 100%; padding: 1.4rem 1.5rem;
+  box-shadow: 0 14px 40px rgba(0,0,0,.35); text-align: center;
+}
+.onb-logo { margin-bottom: .4rem; }
+.onboarding-card h2 { margin: .1rem 0 .6rem; }
+.onb-txt { font-size: .92rem; line-height: 1.6; }
+.onboarding-card label { display: block; text-align: left; font-weight: 600; font-size: .88rem; margin: .9rem 0 .3rem; }
+.onboarding-card input {
+  width: 100%; margin-top: .3rem; font: inherit; padding: .55rem .7rem;
+  border: 1px solid var(--line-strong); border-radius: 8px; background: #fff; color: var(--ink);
+}
+.onboarding-card .btn { margin-top: .8rem; }
+
+/* ---------- Menú lateral: grupos desplegables ---------- */
+.nav-grupo { margin: .1rem 0; }
+.nav-grupo > summary.nav-sep {
+  list-style: none; cursor: pointer; display: block;
+  margin: .55rem .7rem .25rem; padding: .15rem 0;
+  font-size: .7rem; text-transform: uppercase; letter-spacing: .14em; color: var(--ink-soft);
+  user-select: none;
+}
+.nav-grupo > summary.nav-sep::before { content: '▸ '; display: inline-block; transition: transform .12s; }
+.nav-grupo[open] > summary.nav-sep::before { content: '▾ '; }
+.nav-grupo > summary.nav-sep::-webkit-details-marker { display: none; }
+.nav-grupo > summary.nav-sep:hover { color: var(--accent); }
+.nav-grupo > ul { list-style: none; margin: 0; padding: 0; }
+.nav-grupo > ul li { margin: 0; }
+
+/* ---------- Mi recorrido: cabecera de columnas y menos aire ---------- */
+.rec-row { display: grid; grid-template-columns: 2.2rem minmax(0, 1.4fr) minmax(6rem, 1fr) minmax(0, 1.2fr); gap: .55rem; align-items: center; padding: .45rem .3rem; border-bottom: 1px solid var(--line); }
+.rec-row:last-child { border-bottom: 0; }
+.rec-head { border-bottom: 1.5px solid var(--line-strong); font-size: .68rem; text-transform: uppercase; letter-spacing: .1em; color: var(--ink-faint); padding: .2rem .3rem .3rem; }
+@media (max-width: 720px) { .rec-head { display: none; } }
+.rec-mic { text-align: center; opacity: .45; }
+.rec-mic.on { opacity: 1; }
+.rec-titulo a { font-weight: 600; }
+.rec-dato { font-size: .82rem; color: var(--ink-soft); }
+
+/* ---------- Temporizador más legible ---------- */
+.timer-widget { width: 240px; padding: .9rem 1rem; }
+.timer-label-top { font-size: .74rem; text-align: center; opacity: .85; margin-bottom: .3rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.timer-time { font-size: 2.1rem; font-weight: 700; letter-spacing: .06em; color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.4); }
+
+/* ---------- Set lists: drag & drop ---------- */
+.sl-row { cursor: grab; }
+.sl-row.sl-drag { opacity: .45; }
+.sl-row.sl-over { outline: 2px dashed var(--accent); outline-offset: 2px; }
+.sl-orden { cursor: grab; font-weight: 700; color: var(--ink-soft); text-align: center; font-variant-numeric: tabular-nums; }
+
+/* ---------- Joke Web: canvas y campos ---------- */
+.jw-canvas { width: 100%; max-width: 640px; height: auto; display: block; margin: .2rem auto .8rem; }
+.jw-campo { display: flex; flex-direction: column; gap: .3rem; font-weight: 600; font-size: .85rem; color: var(--ink-soft); }
+.jw-nueva { display: flex; flex-direction: column; gap: .6rem; max-width: 560px; }
+.jw-colision-form { display: flex; flex-wrap: wrap; align-items: end; gap: .6rem; margin: .5rem 0; }
+.jw-colision-form .jw-campo { flex: 1 1 180px; }
+.jw-x { font-size: 1.1rem; color: var(--ink-soft); padding-bottom: .45rem; }
+
+/* ---------- Campos sueltos (.in) legibles en claro y oscuro ---------- */
+.in {
+  font: inherit; font-weight: 400; color: var(--ink);
+  background: var(--bg-card); border: 1px solid var(--line-strong); border-radius: 8px;
+  padding: .5rem .7rem; width: 100%;
+}
+.in:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.jw-texto { margin-bottom: .35rem; }
+
+/* ---------- Botones de borrado legibles en ambos temas ---------- */
+.btn-ghost.btn-danger { background: transparent; }
+.btn-danger { color: #fff; }
+.btn-ghost.btn-danger { color: #a63a2e; border-color: #a63a2e; }
+.btn-ghost.btn-danger:hover { background: rgba(166, 58, 46, .12); }
+body.tema-oscuro .btn-ghost.btn-danger { color: #ff9d8f; border-color: #b95548; }
+body.tema-oscuro .btn-ghost.btn-danger:hover { background: rgba(255, 157, 143, .16); }
+body.tema-oscuro .section.zona-peligro { background: rgba(166, 58, 46, .12); }
+body.tema-oscuro .in { background: var(--bg-inset); color: var(--ink); }
+body.tema-oscuro .jw-campo, body.tema-oscuro .onboarding-card label { color: var(--ink-soft); }
+body.tema-oscuro .onboarding-card input { background: var(--bg-inset); color: var(--ink); }
+body.tema-oscuro .nanard-bubble { background: var(--bg-card); }
+
+/* ---------- Espaciado general: menos aire inútil, márgenes útiles ---------- */
+.page-head { margin-bottom: .9rem; }
+.section { margin-bottom: 1.05rem; }
+.section-body { margin-top: .5rem; }
+.page-sub { margin: .25rem 0 0; line-height: 1.6; }
+main .muted { line-height: 1.55; }
+.item-row { padding: .5rem .2rem; }
+.nb-actions { margin: .6rem 0; }
+
 </style>
 </head>
 <body>
@@ -1083,8 +1211,8 @@ body.tema-oscuro .stat-card { background: var(--bg-card); border-color: var(--li
     <span class="menu-glyph" aria-hidden="true">☰</span><span class="icon-btn-label">Menú</span>
   </button>
   <a class="brand" href="#/inicio">
-    <span class="brand-mark" aria-hidden="true">🎙</span>
-    <span class="brand-name">Taller de <strong>Stand-Up</strong></span>
+    <span class="brand-mark" aria-hidden="true"><svg width="30" height="22" viewBox="0 0 64 46"><path d="M7 34 C3 20 15 8 32 8 C49 8 61 20 57 34 Z" fill="#6b7a4f"/><path d="M7 34 C3 20 15 8 32 8 C22 12 12 22 10 34 Z" fill="#7d8b5a"/><rect x="4" y="32" width="56" height="7" rx="3.5" fill="#57643f"/><circle cx="32" cy="7" r="3.2" fill="#4a5535"/></svg></span>
+    <span class="brand-name">Taller de <strong>Nanard</strong></span>
   </a>
   <div class="topbar-tools">
     <button id="btn-buscar" class="btn btn-ghost btn-sm" type="button">🔍 Buscar</button>
@@ -1107,28 +1235,40 @@ body.tema-oscuro .stat-card { background: var(--bg-card); border-color: var(--li
   <nav id="sidebar" class="sidebar" aria-label="Navegación principal">
     <ul class="nav-list">
       <li><a href="#/inicio" data-nav="inicio">🏠 Inicio</a></li>
-      <li class="nav-sep" aria-hidden="true">Aprender</li>
-      <li><a href="#/recorrido" data-nav="recorrido">🧭 Mi recorrido</a></li>
-      <li><a href="#/curso" data-nav="curso">📚 Curso</a></li>
-      <li><a href="#/sesiones" data-nav="sesiones">🗓 Sesiones</a></li>
-      <li><a href="#/creatividad" data-nav="creatividad">🎲 Creatividad diaria</a></li>
-      <li><a href="#/glosario" data-nav="glosario">🔤 Glosario</a></li>
-      <li class="nav-sep" aria-hidden="true">Cuaderno</li>
-      <li><a href="#/ideas" data-nav="ideas">💡 Banco de ideas</a></li>
-      <li><a href="#/chistes" data-nav="chistes">😂 Mis chistes</a></li>
-      <li><a href="#/bits" data-nav="bits">🎬 Mis bits</a></li>
-      <li><a href="#/personaje" data-nav="personaje">🎭 Mi personaje</a></li>
-      <li><a href="#/textos" data-nav="textos">📝 Mis textos</a></li>
-      <li class="nav-sep" aria-hidden="true">Herramientas</li>
-      <li><a href="#/analisis" data-nav="analisis">🔎 Analizador</a></li>
-      <li><a href="#/setlist" data-nav="setlist">🎪 Set lists</a></li>
-      <li><a href="#/jokeweb" data-nav="jokeweb">🕸️ Joke Web</a></li>
-      <li><a href="#/rutas" data-nav="rutas">🧭 Rutas</a></li>
-      <li class="nav-sep" aria-hidden="true">Seguimiento</li>
-      <li><a href="#/evolucion" data-nav="evolucion">📈 Mi evolución</a></li>
-      <li><a href="#/estadisticas" data-nav="estadisticas">📊 Estadísticas</a></li>
-      <li><a href="#/bibliografia" data-nav="bibliografia">📖 Bibliografía</a></li>
-      <li><a href="#/ajustes" data-nav="ajustes">⚙️ Ajustes y exportación</a></li>
+      <li><details class="nav-grupo" open><summary class="nav-sep">Aprender</summary>
+        <ul>
+          <li><a href="#/recorrido" data-nav="recorrido">🗭 Mi recorrido</a></li>
+          <li><a href="#/curso" data-nav="curso">📚 Curso</a></li>
+          <li><a href="#/sesiones" data-nav="sesiones">🗓 Sesiones</a></li>
+          <li><a href="#/creatividad" data-nav="creatividad">🎲 Creatividad diaria</a></li>
+          <li><a href="#/glosario" data-nav="glosario">🔤 Glosario</a></li>
+        </ul>
+      </details></li>
+      <li><details class="nav-grupo" open><summary class="nav-sep">Cuaderno</summary>
+        <ul>
+          <li><a href="#/ideas" data-nav="ideas">💡 Banco de ideas</a></li>
+          <li><a href="#/chistes" data-nav="chistes">😂 Mis chistes</a></li>
+          <li><a href="#/bits" data-nav="bits">🎬 Mis bits</a></li>
+          <li><a href="#/personaje" data-nav="personaje">🎭 Mi personaje</a></li>
+          <li><a href="#/textos" data-nav="textos">📝 Mis textos</a></li>
+        </ul>
+      </details></li>
+      <li><details class="nav-grupo" open><summary class="nav-sep">Herramientas</summary>
+        <ul>
+          <li><a href="#/analisis" data-nav="analisis">🔎 Analizador</a></li>
+          <li><a href="#/setlist" data-nav="setlist">🎪 Set lists</a></li>
+          <li><a href="#/jokeweb" data-nav="jokeweb">🕸️ Joke Web</a></li>
+          <li><a href="#/rutas" data-nav="rutas">🗭 Rutas</a></li>
+        </ul>
+      </details></li>
+      <li><details class="nav-grupo" open><summary class="nav-sep">Seguimiento</summary>
+        <ul>
+          <li><a href="#/evolucion" data-nav="evolucion">📈 Mi evolución</a></li>
+          <li><a href="#/estadisticas" data-nav="estadisticas">📊 Estadísticas</a></li>
+          <li><a href="#/bibliografia" data-nav="bibliografia">📖 Bibliografía</a></li>
+          <li><a href="#/ajustes" data-nav="ajustes">⚙️ Ajustes y exportación</a></li>
+        </ul>
+      </details></li>
     </ul>
     <div class="sidebar-progress">
       <div class="progress-label"><span>Progreso general</span><span id="nav-progress-num">0 %</span></div>
@@ -1155,6 +1295,7 @@ body.tema-oscuro .stat-card { background: var(--bg-card); border-color: var(--li
 
 <!-- Temporizador global -->
 <div id="timer-widget" class="timer-widget no-print" hidden aria-live="polite">
+  <div class="timer-label-top" id="timer-label" hidden>Temporizador de escritura</div>
   <div class="timer-time" id="timer-time">05:00</div>
   <div class="timer-bar"><div class="timer-bar-fill" id="timer-bar-fill"></div></div>
   <div class="timer-actions">
@@ -4898,6 +5039,7 @@ window.DATA.creatividad = [
       persona: { campos: {}, notas: '', actualizado: null },
       personas: [],
       personaActiva: null,
+      perfil: { nombre: '', creado: null },
       sets: [],
       analisis: [],
       setlists: [],
@@ -4926,6 +5068,48 @@ window.DATA.creatividad = [
       typeof d.progreso === 'object' && typeof d.favoritos === 'object';
   }
 
+  /* ---------- Archivo de perfil .nrd (JSON envuelto, opcionalmente cifrado) ---------- */
+  function xorCad(s, key) {
+    if (!key) return s;
+    var out = '';
+    for (var i = 0; i < s.length; i++) out += String.fromCharCode(s.charCodeAt(i) ^ key.charCodeAt(i % key.length));
+    return out;
+  }
+  function b64u(s) { return btoa(unescape(encodeURIComponent(s))); }
+  function b64d(s) { return decodeURIComponent(escape(atob(s.replace(/\s+/g, '')))); }
+  function exportNRD(frase) {
+    var env = {
+      formato: 'nanard-perfil',
+      v: 1,
+      cifrado: !!frase,
+      nombre: (store.data.perfil && store.data.perfil.nombre) || '',
+      fecha: store.isoDayLocal(),
+      datos: b64u(xorCad(JSON.stringify(store.data), frase || ''))
+    };
+    return JSON.stringify(env, null, 2);
+  }
+  function importNRD(texto, frase) {
+    var env;
+    try { env = JSON.parse(texto); } catch (e) { return { ok: false, error: 'El archivo no es un perfil .nrd válido.' }; }
+    if (!env || env.formato !== 'nanard-perfil' || typeof env.datos !== 'string') {
+      return { ok: false, error: 'El archivo no es un perfil .nrd válido.' };
+    }
+    var json;
+    try {
+      json = xorCad(b64d(env.datos), frase || '');
+    } catch (e) {
+      return { ok: false, error: 'No se pudo descifrar. ¿Frase contraseña incorrecta?' };
+    }
+    var parsed;
+    try { parsed = JSON.parse(json); } catch (e) { parsed = null; }
+    if (!parsed || !looksValid(parsed)) {
+      return env.cifrado
+        ? { ok: false, error: 'Contenido ilegible: la frase contraseña no coincide (o el archivo está dañado).' }
+        : { ok: false, error: 'Contenido ilegible: el archivo está dañado.' };
+    }
+    return { ok: true, json: json, nombre: env.nombre || '' };
+  }
+
   function deepMergeDefaults(d) {
     var def = defaultData();
     var out = def;
@@ -4939,7 +5123,8 @@ window.DATA.creatividad = [
           modo: d[k].modo === 'practica' ? 'practica' : 'estudio',
           tema: d[k].tema === 'oscuro' ? 'oscuro' : 'claro',
           objetivoTipo: d[k].objetivoTipo === 'ejercicios' ? 'ejercicios' : 'min',
-          objetivoCant: (cant > 0 && cant <= 500) ? cant : 10
+          objetivoCant: (cant > 0 && cant <= 500) ? cant : 10,
+          nanard: d[k].nanard === 'off' ? 'off' : 'on'
         };
       } else if (k === 'meta' && d[k] && typeof d[k] === 'object') {
         out.meta = d[k];
@@ -4947,6 +5132,8 @@ window.DATA.creatividad = [
         out[k] = d[k];
       }
     });
+    if (!out.perfil || typeof out.perfil !== 'object') out.perfil = { nombre: '', creado: null };
+    if (typeof out.perfil.nombre !== 'string') out.perfil.nombre = '';
     migratePersonas(out);
     return out;
   }
@@ -5537,6 +5724,12 @@ window.DATA.creatividad = [
     /* ---------- Exportar / importar JSON ---------- */
     exportJSON: function () {
       return JSON.stringify(store.data, null, 2);
+    },
+    exportNRD: function (frase) { return exportNRD(frase); },
+    importNRD: function (texto, frase) { return importNRD(texto, frase); },
+    guardarPerfil: function (nombre) {
+      store.data.perfil = { nombre: String(nombre || '').trim().slice(0, 60), creado: store.data.perfil && store.data.perfil.creado ? store.data.perfil.creado : UTIL.nowISO() };
+      store.scheduleSave();
     },
     validateJSON: function (text) {
       var d;
@@ -7730,12 +7923,12 @@ window.DATA.creatividad = [
     var total = totalMin(sl.items);
     var html =
       '<header class="page-head"><p class="page-kicker">Set list</p><h2>' + UTIL.esc(sl.titulo) + '</h2>' +
-      '<p class="page-sub">Ordena los elementos (subir/bajar), ajusta duración y energía. El tiempo total y las comprobaciones se recalculan al guardar.</p></header>' +
+      '<p class="page-sub">Ordena los elementos arrastrando las filas (o con subir/bajar), ajusta duración y energía. El tiempo total y las comprobaciones se recalculan al guardar.</p></header>' +
       '<section class="section"><h3>Elementos (' + sl.items.length + ')</h3><div class="section-body">';
 
     html += sl.items.length ? sl.items.map(function (it, i) {
-      return '<div class="sl-row" data-i="' + i + '">' +
-        '<span class="sl-orden">' + (i + 1) + '</span>' +
+      return '<div class="sl-row" data-i="' + i + '" draggable="true">' +
+        '<span class="sl-orden" title="Arrastra la fila para reordenar">' + (i + 1) + '</span>' +
         '<span class="sl-titulo">' + UTIL.esc(it.titulo || '(sin título)') + ' <span class="muted">(' + it.refType + ')</span></span>' +
         '<label class="sl-mini">min <input class="in sl-min" data-i="' + i + '" type="number" step="0.5" min="0" value="' + (it.duracionMin || 0) + '"></label>' +
         '<label class="sl-mini">energía <select class="sl-ene" data-i="' + i + '">' + [1, 2, 3, 4, 5].map(function (n) {
@@ -7802,6 +7995,35 @@ window.DATA.creatividad = [
         persistir(function (s) { var tmp = s.items[i + 1]; s.items[i + 1] = s.items[i]; s.items[i] = tmp; });
       });
     });
+    (function () {
+      var origen = null;
+      view.querySelectorAll('.sl-row').forEach(function (row) {
+        row.addEventListener('dragstart', function (e) {
+          origen = parseInt(row.getAttribute('data-i'), 10);
+          row.classList.add('sl-drag');
+          e.dataTransfer.effectAllowed = 'move';
+          try { e.dataTransfer.setData('text/plain', String(origen)); } catch (err) { /* IE */ }
+        });
+        row.addEventListener('dragend', function () { row.classList.remove('sl-drag'); });
+        row.addEventListener('dragover', function (e) {
+          e.preventDefault();
+          e.dataTransfer.dropEffect = 'move';
+          row.classList.add('sl-over');
+        });
+        row.addEventListener('dragleave', function () { row.classList.remove('sl-over'); });
+        row.addEventListener('drop', function (e) {
+          e.preventDefault();
+          row.classList.remove('sl-over');
+          var destino = parseInt(row.getAttribute('data-i'), 10);
+          if (isNaN(origen) || isNaN(destino) || origen === destino) return;
+          persistir(function (s) {
+            var movido = s.items.splice(origen, 1)[0];
+            s.items.splice(destino, 0, movido);
+          });
+        });
+      });
+    })();
+
     view.querySelectorAll('[data-quitar]').forEach(function (btn) {
       btn.addEventListener('click', function () {
         persistir(function (s) { s.items.splice(parseInt(btn.getAttribute('data-quitar'), 10), 1); });
@@ -7849,6 +8071,7 @@ window.DATA.creatividad = [
 
   window.SETLISTS = S;
 })();
+
 </script>
 <script>
 /* Joke Web: herramienta interactiva basada en el método de Sally Holloway
@@ -7867,7 +8090,12 @@ window.DATA.creatividad = [
       '<header class="page-head"><p class="page-kicker">Herramientas</p><h2>Joke Web</h2>' +
       '<p class="page-sub">El método de Sally Holloway (The Serious Guide to Joke Writing) para escribir chistes «a pedido» sobre cualquier tema: una telaraña de asociaciones alrededor de tu tema, y después colisiones entre ramas para encontrar el chiste. Todo se guarda y se puede enviar al banco de ideas.</p></header>' +
       '<section class="section"><h3>Nueva telaraña</h3><div class="section-body">' +
-      '<form id="jw-nueva"><input class="in" id="jw-tema" placeholder="Tema (ej.: el coche compartido con mi hermano)">' +
+      '<form id="jw-nueva" class="jw-nueva"><label class="jw-campo">Tema de la telaraña (un tema que te obsesione, no un tema "gracioso")' +
+      '<input class="in" id="jw-tema" list="jw-temas-ej" placeholder="Ej.: el coche compartido con mi hermano" autocomplete="off">' +
+      '</label>' +
+      '<datalist id="jw-temas-ej">' +
+      ['El coche compartido con mi hermano', 'Mi raye: lo que me critican siempre', 'Las reuniones de trabajo', 'Comprar con mi madre', 'El gimnasio en enero'].map(function (t) { return '<option value="' + t + '"></option>'; }).join('') +
+      '</datalist>' +
       '<button type="submit" class="btn">Crear telaraña</button></form>' +
       '<div class="inset jw-ejemplo"><strong>Cómo funciona (4 pasos):</strong> 1) escribe tu tema en el centro; 2) llena las ramas con asociaciones <em>honestas</em> (aún no graciosas): quién aparece, qué va mal, qué se repite, qué temes, qué te da vergüenza; 3) profundiza cada rama con sus propias asociaciones en la nota de cada rama; 4) colisiona ramas: cruza dos asociaciones y busca el chiste en la zona de impacto. El chiste casi nunca está en una rama: aparece al estrellar dos contra otra.</div>' +
       '<div class="inset jw-ejemplo"><strong>Ejemplo trabajado — tema: «el coche compartido con mi hermano».</strong> Ramas honestas: <em>él</em> (llega tarde, pide favores, nunca pone gasolina), <em>yo</em> (taxista gratis, nervioso, pago las reparaciones), <em>el coche</em> (huele a kebab, radio secuestrada, repuesto en el asiento). Colisiono «él llega tarde» × «yo pago las reparaciones» y sale: «Mi hermano y yo compartimos coche: él comparte el coche, yo comparto los gastos, los seguros y la terapeuta.» Fíjate: ninguna rama era graciosa por sí sola; el chiste apareció al cruzar dos verdades aburridas.</div>' +
@@ -7925,15 +8153,41 @@ window.DATA.creatividad = [
     renderTelarana(view, actions, w);
   };
 
+  function canvasHTML(w) {
+    var Wd = 640, Hd = 340, cx = Wd / 2, cy = Hd / 2;
+    var n = w.ramas.length;
+    var rx = 245, ry = 118;
+    var pts = w.ramas.map(function (r, i) {
+      var ang = (2 * Math.PI * i) / Math.max(n, 1) - Math.PI / 2;
+      return { x: cx + rx * Math.cos(ang), y: cy + ry * Math.sin(ang), t: (r.texto || 'rama ' + (i + 1)).slice(0, 28) };
+    });
+    var lineas = pts.map(function (p) {
+      var dx = cx - p.x, dy = cy - p.y, len = Math.sqrt(dx * dx + dy * dy) || 1;
+      var ex = p.x + (dx / len) * 118, ey = p.y + (dy / len) * 40;
+      return '<line x1="' + p.x.toFixed(1) + '" y1="' + p.y.toFixed(1) + '" x2="' + ex.toFixed(1) + '" y2="' + ey.toFixed(1) + '" stroke="#94a0b0" stroke-width="1.4" marker-end="url(#jw-arrow)"/>';
+    }).join('');
+    var nodos = pts.map(function (p, i) {
+      return '<g><circle cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="9" style="fill:var(--accent)"/>' +
+        '<text x="' + p.x.toFixed(1) + '" y="' + (p.y - 15).toFixed(1) + '" text-anchor="middle" font-size="11" fill="currentColor">' + UTIL.esc(p.t) + '</text></g>';
+    }).join('');
+    return '<svg class="jw-canvas" viewBox="0 0 ' + Wd + ' ' + Hd + '" role="img" aria-label="Telaraña: tema en el centro y ramas alrededor">' +
+      '<defs><marker id="jw-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#94a0b0"/></marker></defs>' +
+      lineas + nodos +
+      '<rect x="' + (cx - 115) + '" y="' + (cy - 24) + '" width="230" height="48" rx="24" style="fill:var(--accent-soft, #eee)" stroke="#94a0b0" stroke-width="1.5"/>' +
+      '<text x="' + cx + '" y="' + (cy + 5) + '" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">' + UTIL.esc(w.tema.slice(0, 32)) + '</text>' +
+      '</svg>';
+  }
+
   function renderTelarana(view, actions, w) {
     var html =
       '<header class="page-head"><p class="page-kicker">Joke Web</p><h2>' + UTIL.esc(w.tema) + '</h2>' +
-      '<p class="page-sub">Paso 1–2: ramas de asociación. Paso 3: profundidad (opcional, en la nota de cada rama). Paso 4: colisiones.</p></header>' +
-      '<section class="section"><h3>Centro</h3><div class="section-body">' +
+      '<p class="page-sub">Trabaja en orden: centro → ramas → profundidad → colisiones. El canvas muestra tu telaraña actual.</p></header>' +
+      '<section class="section"><h3>Paso 1 · El centro</h3><div class="section-body">' +
       '<input class="in" id="jw-tema-edit" value="' + UTIL.esc(w.tema) + '">' +
       '<button type="button" class="btn btn-ghost" id="jw-guardar-tema">Renombrar tema</button></div></section>' +
 
-      '<section class="section"><h3>Ramas de asociación (' + w.ramas.length + '/10)</h3><div class="section-body">' +
+      '<section class="section"><h3>Paso 2 · Ramas de asociación (' + w.ramas.length + '/10)</h3><div class="section-body">' +
+      (w.ramas.length ? canvasHTML(w) : '') +
       '<div class="jw-web">' +
       '<div class="jw-centro">' + UTIL.esc(w.tema) + '</div>' +
       (w.ramas.length ? w.ramas.map(function (r, i) {
@@ -7946,15 +8200,23 @@ window.DATA.creatividad = [
       '</div>' +
       '<button type="button" class="btn" id="jw-add-rama" ' + (w.ramas.length >= 10 ? 'disabled' : '') + '>+ Añadir rama</button>' +
       '</div></section>' +
+      '<section class="section"><h3>Paso 3 · Colisiones: el Hadron Joke Collider (' + w.colisiones.length + ')</h3><div class="section-body">' +
 
-      '<section class="section"><h3>Colisiones (' + w.colisiones.length + ')</h3><div class="section-body">' +
-      '<p class="muted">Elige dos ramas y crúzalas: ¿qué pasa cuando el mundo de la rama A invade el de la rama B? Escribe el chiste que aparece (o la observación que todavía no lo es).</p>' +
+      '<div class="inset jw-ejemplo"><strong>Cómo colisionar (método Holloway):</strong> elige dos ramas y hazte estas cuatro preguntas, en orden:<br>' +
+      '1) ¿Qué pasa cuando el mundo de la rama A invade el de la rama B? (imagina la escena, no la gracia)<br>' +
+      '2) ¿Quién manda en esa colisión? El desequilibrio de poder es cómico: uno siempre sale perdiendo.<br>' +
+      '3) ¿Cuál es la PEOR versión posible del cruce? (ejercicio "la peor versión" del módulo 08)<br>' +
+      '4) ¿Qué exagero hasta el absurdo y qué dejo literal?<br>' +
+      '<strong>Ejemplos de verdad</strong> (de la telaraña "el coche compartido con mi hermano"):<br>' +
+      '«él llega tarde» × «yo pago las reparaciones» → «Mi hermano dice que compartimos todo: él comparte el coche, yo comparto los gastos, los seguros y la terapeuta.» (pregunta 1: el mundo de él invade mi cartera; pregunta 2: yo pierdo)<br>' +
+      '«yo taxista gratis» × «el coche huele a kebab» → «Soy taxista sin tarifa: me pagan en envoltorios de kebab.» (pregunta 3: la peor versión de mi "trabajo")<br>' +
+      'Si el cruce solo produce una observación todavía no graciosa, guárdala igual: una observación honesta es una premisa esperando su remate (módulo 08).</div>' +
       '<div class="jw-colision-form">' +
-      '<select id="jw-col-a" class="in">' + w.ramas.map(function (r, i) { return '<option value="' + i + '">' + UTIL.esc(r.texto || 'rama ' + (i + 1)) + '</option>'; }).join('') + '</select>' +
+      '<label class="jw-campo">Rama A<select id="jw-col-a" class="in">' + w.ramas.map(function (r, i) { return '<option value="' + i + '">' + UTIL.esc(r.texto || 'rama ' + (i + 1)) + '</option>'; }).join('') + '</select></label>' +
       '<span class="jw-x">✕</span>' +
-      '<select id="jw-col-b" class="in">' + w.ramas.map(function (r, i) { return '<option value="' + i + '"' + (i === 1 ? ' selected' : '') + '>' + UTIL.esc(r.texto || 'rama ' + (i + 1)) + '</option>'; }).join('') + '</select>' +
+      '<label class="jw-campo">Rama B<select id="jw-col-b" class="in">' + w.ramas.map(function (r, i) { return '<option value="' + i + '"' + (i === 1 ? ' selected' : '') + '>' + UTIL.esc(r.texto || 'rama ' + (i + 1)) + '</option>'; }).join('') + '</select></label>' +
       '</div>' +
-      '<textarea id="jw-col-texto" class="in" rows="3" placeholder="El chiste que nace de la colisión…"></textarea>' +
+      '<label class="jw-campo">El chiste (o la observación todavía no graciosa) que nace del cruce<textarea id="jw-col-texto" class="in" rows="3" placeholder="Imagina la escena y escríbela tal cual; el remate se pule después…"></textarea></label>' +
       '<button type="button" class="btn" id="jw-add-col" ' + (w.ramas.length < 2 ? 'disabled' : '') + '>Guardar colisión</button>' +
       (w.colisiones.length ? '<ul class="compact">' + w.colisiones.map(function (c, i) {
         return '<li><strong>' + UTIL.esc((w.ramas[c.a] || {}).texto || '?') + ' ✕ ' + UTIL.esc((w.ramas[c.b] || {}).texto || '?') + ':</strong> ' +
@@ -8034,6 +8296,7 @@ window.DATA.creatividad = [
 
   window.JOKEWEB = J;
 })();
+
 </script>
 
 <script>
@@ -8234,6 +8497,13 @@ window.RUTAS.push(
         '</article>';
     }).join('');
 
+    var cabecera = '<div class="rec-row rec-head" aria-hidden="true">' +
+      '<span class="rec-mic">Estado</span>' +
+      '<span class="rec-titulo">Módulo / sesión</span>' +
+      '<span class="rec-bar">Secciones leídas</span>' +
+      '<span class="rec-dato">Detalle: secciones y ejercicios con respuesta guardada</span>' +
+      '</div>';
+
     var sesHTML = ses.map(function (s, i) {
       var hecha = STORE.isSesionDone(s.id);
       var resp = s.ejercicios.filter(function (ex) { return (STORE.getEx(ex.id).respuestas || []).length; }).length;
@@ -8248,8 +8518,9 @@ window.RUTAS.push(
     view.innerHTML =
       '<header class="page-head"><p class="page-kicker">Seguimiento</p><h2>Mi recorrido</h2>' +
       '<p class="page-sub">Dónde estás dentro del programa completo. Los porcentajes cuentan secciones marcadas como leídas; los ejercicios cuentan respuestas guardadas.</p></header>' +
-      '<section class="section"><h3>Curso: ' + window.DATA.modulos.length + ' módulos</h3><div class="section-body">' + modsHTML + '</div></section>' +
-      '<section class="section"><h3>Programa guiado: ' + window.DATA.sesiones.length + ' sesiones</h3><div class="section-body">' + sesHTML + '</div></section>' +
+      (window.NANARD ? window.NANARD.box('Cada fila es un módulo (o una sesión). El micrófono se enciende al completarlo, la barra cuenta secciones leídas y el texto de la derecha distingue secciones de ejercicios: leer no es practicar, haz ambos.') : '') +
+      '<section class="section"><h3>Curso: ' + window.DATA.modulos.length + ' módulos</h3><div class="section-body">' + cabecera + modsHTML + '</div></section>' +
+      '<section class="section"><h3>Programa guiado: ' + window.DATA.sesiones.length + ' sesiones</h3><div class="section-body">' + cabecera + sesHTML + '</div></section>' +
       '<section class="section"><h3>Resumen</h3><div class="section-body"><ul>' +
       '<li>' + st.numRespuestas + ' respuestas de ejercicios guardadas (' + st.ejercicios + ' ejercicios trabajados)</li>' +
       '<li>' + st.seccionesLeidas + ' secciones marcadas como leídas</li>' +
@@ -8426,6 +8697,7 @@ window.RUTAS.push(
 
   window.PROGRESS = P;
 })();
+
 </script>
 <script>
 /* Estadísticas del taller: producción, oficio, actividad diaria y material por estado. */
@@ -8585,10 +8857,10 @@ window.RUTAS.push(
   function cabecera(titulo, sub) {
     return '<h1>' + UTIL.esc(titulo) + '</h1>' +
       '<p class="p-meta">' + (sub ? UTIL.esc(sub) + ' · ' : '') +
-      'Taller de Stand-Up · ' + new Date().toLocaleDateString('es-ES', { day: '2-digit', month: 'long', year: 'numeric' }) + '</p>';
+      'Taller de Nanard · ' + new Date().toLocaleDateString('es-ES', { day: '2-digit', month: 'long', year: 'numeric' }) + '</p>';
   }
   function pie() {
-    return '<p class="p-footer">Generado localmente por el Taller de Stand-Up. Tu texto permanece en tu navegador.</p>';
+    return '<p class="p-footer">Generado localmente por el Taller de Nanard. Tu texto permanece en tu navegador.</p>';
   }
   function bloque(label, contenidoHTML) {
     if (!contenidoHTML) return '';
@@ -8813,11 +9085,11 @@ window.RUTAS.push(
       if (nombre === null) return null;
       var carD = window.CARRERA ? window.CARRERA.nivelDe(stD.xp || 0) : null;
       html = '<div class="p-diploma">' +
-        '<p class="p-dip-kicker">Taller de Stand-Up · Laboratorio personal de escritura de comedia</p>' +
+        '<p class="p-dip-kicker">Taller de Nanard · Laboratorio personal de escritura de comedia</p>' +
         '<h1 class="p-dip-titulo">' + (completo ? 'Diploma de finalización' : 'Certificado de progreso') + '</h1>' +
         '<p class="p-dip-nombre">' + UTIL.esc(nombre || 'Comediante en formación') + '</p>' +
         '<p class="p-dip-texto">' + (completo
-          ? 'ha completado el programa completo del Taller de Stand-Up (' + totalM + ' módulos estudiados).'
+          ? 'ha completado el programa completo del Taller de Nanard (' + totalM + ' módulos estudiados).'
           : 'ha completado el ' + pctMod + ' % del programa (módulos estudiados) y sigue en camino.') + '</p>' +
         '<table><tbody>' +
         '<tr><th>Fecha</th><td>' + new Date().toLocaleDateString('es-ES', { day: '2-digit', month: 'long', year: 'numeric' }) + '</td></tr>' +
@@ -8867,6 +9139,203 @@ window.RUTAS.push(
 
 </script>
 <script>
+/* Nanard: compañero de taller. Consejos contextuales por página, panel flotante
+   y caja de consejo reutilizable (.nanard-tip) para insertar en páginas concretas.
+   Personalidad: veterano del stand-up, directo y cálido, tutea. */
+(function () {
+  'use strict';
+
+  function beretSVG(size) {
+    return '<svg class="beret-svg" width="' + (size || 26) + '" height="' + Math.round((size || 26) * 0.72) + '" viewBox="0 0 64 46" aria-hidden="true">' +
+      '<path d="M7 34 C3 20 15 8 32 8 C49 8 61 20 57 34 Z" fill="#6b7a4f"/>' +
+      '<path d="M7 34 C3 20 15 8 32 8 C22 12 12 22 10 34 Z" fill="#7d8b5a"/>' +
+      '<rect x="4" y="32" width="56" height="7" rx="3.5" fill="#57643f"/>' +
+      '<circle cx="32" cy="7" r="3.2" fill="#4a5535"/>' +
+      '</svg>';
+  }
+
+  var TIPS = {
+    inicio: [
+      'Regla de la casa: quince minutos al día valen más que tres horas el domingo. Empieza por "Escribe hoy" y no pienses demasiado.',
+      'Si no sabes qué escribir, pulsa 🎤 Sorpréndeme. El músculo se entrena con temas incómodos, no con los que te quedan bien.',
+      'Tu cuaderno no es un diario íntimo: es un taller. Escribir mal hoy es el precio del material bueno de dentro de un mes.'
+    ],
+    recorrido: [
+      'Esta página es tu mapa: cada fila es un módulo o una sesión. La barra muestra las secciones leídas; el texto de la derecha, los ejercicios con respuesta guardada.',
+      'No hace falta ir en orden, pero el orden está pensado: los módulos de las fases 1 y 2 alimentan los de las fases 3 y 4.',
+      'Un módulo se marca como estudiado cuando has leído TODAS sus secciones. Los ejercicios son donde de verdad aprendes: los números de la derecha no mienten.'
+    ],
+    curso: [
+      'El curso tiene 4 fases: primero tu material (quién eres), después la técnica, luego la escena y al final el show. Mira tu porcentaje de fase arriba de cada bloque.',
+      'Los ejercicios se pueden repetir: cada respuesta se guarda con fecha y puedes volver a comparar. Nadie evalúa esto excepto tú.'
+    ],
+    glosario: [
+      'Busca cualquier palabra técnica aquí antes de asumir que la sabes: "premisa", "actitud", "remate"… el vocabulario exacto te ahorra meses de confusión.'
+    ],
+    sesiones: [
+      'Las sesiones guiadas combinan teoría y ejercicios con temporizador. Perfectas para los días en que la motivación no da para más.'
+    ],
+    creatividad: [
+      'El generador no busca que escribas algo gracioso: busca que escribas algo tuyo. Lo gracioso llega al reescribir.',
+      'Un ejercicio de creatividad al día mantiene el músculo. Marca tus favoritos: son tus temas señal.'
+    ],
+    ideas: [
+      'Registra la idea aunque te parezca tonta. Las ideas no se juzgan al entrar: se juzgan al reescribir.',
+      'Usa etiquetas (familia, trabajo, transporte…). Cuando montes un set list, filtrar por etiqueta te ahorra media hora.'
+    ],
+    chistes: [
+      'Escribe el remate primero y la preparación después: así sabes exactamente qué necesita el chiste y qué sobra.',
+      'Si un chiste no funciona, suele ser la premisa, no el remate. Cambia el ángulo, no la gracia.'
+    ],
+    bits: [
+      'Un bit es un chiste largo con estructura. Sepáralo en pasos (actitud → preparación → remates encadenados) y ensaya los puentes tanto como las gracias.'
+    ],
+    personaje: [
+      'Tu persona escénica no es una máscara: es tu contradicción central amplificada. Puedes crear varias (yo de club, alter ego…) y compararlas.',
+      'La columna "realidad interior" es oro. El público se ríe de la verdad, no del personaje.'
+    ],
+    textos: [
+      'Cada guardado crea una versión. Compara versiones con el botón de comparar: verás palabra a palabra qué has cambiado.',
+      'Lee tu texto en voz alta con el temporizador: 140 palabras son un minuto de escenario. Lo que se lee rápido pero se dice lento, sobra.'
+    ],
+    analisis: [
+      'Analiza un pasaje real tuyo, no un ejemplo ideal: el analizador trabaja sobre tus palabras y te señala estructura, remates y ritmo.'
+    ],
+    setlist: [
+      'Arrastra las filas para reordenar el show. La regla clásica: apertura sólida, pico antes del final y cierre demoledor.',
+      'Mira las comprobaciones antes de un mic: objetivo de tiempo, apertura, cierre y huecos. Son la lista de la compra del show.'
+    ],
+    jokeweb: [
+      'La telaraña funciona en dos tiempos: primero asociaciones honestas (aburridas, verdaderas), después colisiones entre ramas. El chiste casi nunca vive en una rama: vive en el cruce.',
+      'Ejemplo de colisión: "él llega tarde" × "yo pago las reparaciones" → "compartimos coche: él comparte el coche, yo comparto los gastos y la terapeuta". Cruza dos verdades secas y deja que chispee.'
+    ],
+    rutas: [
+      'Las rutas son recorridos alternativos al curso: desde cero, primer micrófono, salvar un bloqueo… elige la que se parezca a tu semana, no a tu ego.'
+    ],
+    evolucion: [
+      'La media de autoevaluación es tu percepción, no un veredicto. Mírala por tendencia: si sube 0,2 en un mes, vas bien de verdad.',
+      'La cadena de práctica estilo Seinfeld es adictiva por diseño: no rompas la racha con excusas, rómpela solo con descanso elegido.'
+    ],
+    estadisticas: [
+      'Los números no juzgan: diagnostican. Si las palabras escritas suben pero los ejercicios no, estás puliendo en vez de crear; al revés, estás empezando mucho y terminando poco.'
+    ],
+    bibliografia: [
+      'Todo el curso está construido sobre fuentes verificadas. Si te engancha un libro de la lista, cómpralo: este taller es la antesala, no el sustituto.'
+    ],
+    ajustes: [
+      'Exporta una copia .nrd o JSON cada semana. Si el navegador limpia los datos, el taller entero desaparece: la copia es tu seguro.',
+      'El perfil .nrd sirve para llevarte el taller a otro navegador: exporta con frase contraseña, importa en el otro sitio, y sigues donde lo dejaste.'
+    ],
+    modulo: [
+      'Marca las secciones como leídas a medida que avanzas: el porcentaje de fase y tu diploma se calculan con eso.'
+    ],
+    sesion: [
+      'Haz los ejercicios con el temporizador y sin borrar. Lo que sales en quince minutos sucios es más tuyo que lo que pulirías en dos horas limpias.'
+    ],
+    texto: [
+      'Usa los bloques del cuaderno para arrastrar chistes y bits al texto, y las etiquetas para reencontrarlos después.'
+    ]
+  };
+
+  var GENERICOS = [
+    'Escribe hoy aunque sea mal. Mañana tú, que estarás más descansado, reescribes mejor.',
+    'La audiencia perdona una frase floja, no perdona que no digas nada. Que cada minuto tenga una idea.',
+    'El humor negro, la comedia de situación, el one liner: son instrumentos distintos, no niveles. Prueba todos.',
+    'Si te da vergüenza escribirlo, escríbelo. Ese escalofrío es el mapa del tesoro.',
+    'Graba tus ensayos con el móvil. Tu oído detecta lo que tu ojo perdona.'
+  ];
+
+  var panel = null, tipIdx = 0, rutaActual = 'inicio', ocultoSesion = false;
+
+  function tipsDeRuta() {
+    var pool = (TIPS[rutaActual] || []).concat(GENERICOS);
+    return pool;
+  }
+
+  function tipHTML() {
+    var pool = tipsDeRuta();
+    var t = pool[tipIdx % pool.length];
+    return '<p class="nanard-dicho">' + t + '</p>';
+  }
+
+  function visibleEnAjustes() {
+    try { return (window.STORE.data.ajustes.nanard || 'on') !== 'off'; } catch (e) { return true; }
+  }
+
+  function montar() {
+    if (document.getElementById('nanard-root')) return;
+    var root = document.createElement('div');
+    root.id = 'nanard-root';
+    root.className = 'nanard-root no-print';
+    root.innerHTML =
+      '<button type="button" class="nanard-bubble" id="nanard-bubble" aria-label="Consejo de Nanard" title="Consejo de Nanard">' +
+      beretSVG(30) + '</button>' +
+      '<div class="nanard-panel" id="nanard-panel" hidden role="status">' +
+      '<header class="nanard-head">' + beretSVG(24) +
+      '<div class="nanard-quien"><strong>Nanard</strong><span>tu compañero de taller</span></div>' +
+      '<button type="button" class="nanard-x" id="nanard-x" aria-label="Cerrar consejo">✕</button></header>' +
+      '<div id="nanard-cuerpo">' + tipHTML() + '</div>' +
+      '<footer class="nanard-foot">' +
+      '<button type="button" class="btn btn-sm btn-ghost" id="nanard-otro">Otro consejo</button>' +
+      '<button type="button" class="btn btn-sm btn-ghost" id="nanard-silencio">Silenciar hoy</button>' +
+      '</footer></div>';
+    document.body.appendChild(root);
+    panel = root;
+    root.querySelector('#nanard-bubble').addEventListener('click', function () {
+      var p = root.querySelector('#nanard-panel');
+      p.hidden = !p.hidden;
+      if (!p.hidden) pintar();
+    });
+    root.querySelector('#nanard-x').addEventListener('click', function () {
+      root.querySelector('#nanard-panel').hidden = true;
+    });
+    root.querySelector('#nanard-otro').addEventListener('click', function () {
+      tipIdx++;
+      pintar();
+    });
+    root.querySelector('#nanard-silencio').addEventListener('click', function () {
+      ocultoSesion = true;
+      root.querySelector('#nanard-panel').hidden = true;
+      root.querySelector('#nanard-bubble').hidden = true;
+      try {
+        window.STORE.data.ajustes.nanard = 'off';
+        window.STORE.scheduleSave();
+      } catch (e) { /* sin store no pasa nada */ }
+      if (window.UTIL) window.UTIL.toast('Nanard se calla. Puedes reactivarlo en Ajustes.');
+    });
+    window.addEventListener('hashchange', function () {
+      var r = window.location.hash.replace(/^#\//, '').split('/')[0] || 'inicio';
+      setRuta(r);
+    });
+    setRuta(window.location.hash.replace(/^#\//, '').split('/')[0] || 'inicio');
+  }
+
+  function pintar() {
+    if (!panel) return;
+    panel.querySelector('#nanard-cuerpo').innerHTML = tipHTML();
+  }
+
+  function setRuta(r) {
+    rutaActual = TIPS[r] ? r : 'inicio';
+    tipIdx = 0;
+    if (panel && visibleEnAjustes() && !ocultoSesion) pintar();
+  }
+
+  window.NANARD = {
+    beretSVG: beretSVG,
+    box: function (texto) {
+      return '<div class="nanard-tip">' + beretSVG(20) + '<div><strong>Nanard:</strong> ' + texto + '</div></div>';
+    },
+    setRuta: setRuta,
+    init: function () {
+      if (!visibleEnAjustes() || ocultoSesion) return;
+      montar();
+    }
+  };
+})();
+
+</script>
+<script>
 /* Aplicación: enrutado por hash, temporizador, búsqueda, modos, inicio y ajustes. */
 (function () {
   'use strict';
@@ -8889,6 +9358,8 @@ window.RUTAS.push(
   window.TIMER = {
     start: function (seconds, label) {
       timer.total = seconds; timer.rest = seconds; timer.running = true;
+      var lab = document.getElementById('timer-label');
+      if (lab) { lab.textContent = label ? label : 'Temporizador de escritura'; lab.hidden = false; }
       if (window.STORE) STORE.addDiario(Math.round(seconds / 60), 0);
       clearInterval(timer.t);
       timerWidget().hidden = false;
@@ -9160,8 +9631,19 @@ window.RUTAS.push(
     viewEl.innerHTML =
       '<header class="page-head"><p class="page-kicker">Datos</p><h2>Ajustes y exportación</h2>' +
       '<p class="page-sub">Tus datos viven solo en este navegador (clave "sw:data" de localStorage). Exporta copias JSON con regularidad: si borras el historial del navegador, borras el taller.</p></header>' +
+      '<section class="section"><h3>Mi perfil</h3><div class="section-body">' +
+      '<div class="form-grid">' +
+      '<label>Nombre de comediante<input id="perfil-nombre" type="text" maxlength="60" value="' + UTIL.esc(STORE.data.perfil.nombre || '') + '" placeholder="Tu nombre o nombre artístico"></label>' +
+      '<label>Consejero Nanard<select id="nanard-select">' +
+      '<option value="on"' + ((STORE.data.ajustes.nanard || 'on') !== 'off' ? ' selected' : '') + '>Activo (consejos por página)</option>' +
+      '<option value="off"' + ((STORE.data.ajustes.nanard || 'on') === 'off' ? ' selected' : '') + '>Silenciado</option>' +
+      '</select></label>' +
+      '</div>' +
+      '<div class="nb-actions"><button type="button" class="btn" data-perfil-save>Guardar perfil</button></div>' +
+      '<p class="muted">El perfil viaja dentro de tus copias: al exportarlo como archivo .nrd puedes abrir el taller en otro navegador con tu nombre, tus textos y tu progreso.</p>' +
+      '</div></section>' +
       '<section class="section"><h3>Copias de seguridad JSON</h3><div class="section-body">' +
-      '<p>La copia incluye todo: respuestas de ejercicios, ideas, chistes, bits, textos con sus versiones, persona escénica, sets, progreso y favoritos.</p>' +
+      '<p>La copia incluye todo: respuestas de ejercicios, ideas, chistes, bits, textos con sus versiones, personas escénicas, sets, progreso y favoritos.</p>' +
       '<div class="nb-actions">' +
       '<button type="button" class="btn" data-export-json>⬇ Exportar copia JSON</button>' +
       '<label class="btn btn-ghost" style="cursor:pointer">⬆ Importar copia JSON' +
@@ -9174,6 +9656,15 @@ window.RUTAS.push(
       '</select></label>' +
       '</div>' +
       '<p class="muted" id="import-info"></p>' +
+      '</div></section>' +
+      '<section class="section"><h3>Perfil portátil (.nrd)</h3><div class="section-body">' +
+      '<p>Un archivo <code>.nrd</code> lleva TODO el taller dentro y puede ir protegido con una frase contraseña (cifrado simple, ideal para compartirlo o guardarlo en la nube sin dejarlo en claro). Para abrirlo, impórtalo en cualquier navegador con esta misma app.</p>' +
+      '<div class="nb-actions">' +
+      '<button type="button" class="btn" data-export-nrd>⬇ Exportar perfil .nrd</button>' +
+      '<label class="btn btn-ghost" style="cursor:pointer">⬆ Abrir perfil .nrd' +
+      '<input type="file" id="import-nrd" accept=".nrd,.json,application/json" hidden></label>' +
+      '</div>' +
+      '<p class="muted">Si pusiste frase contraseña al exportar, te la pedirá al abrir. Sin frase, el archivo es legible como JSON normal.</p>' +
       '</div></section>' +
       '<section class="section"><h3>Apariencia</h3><div class="section-body">' +
       '<div class="form-grid">' +
@@ -9203,6 +9694,66 @@ window.RUTAS.push(
       '<p class="muted">Pide doble confirmación. Exporta antes si no estás seguro.</p>' +
       '</div></section>';
 
+    viewEl.querySelector('[data-perfil-save]').addEventListener('click', function () {
+      var nom = viewEl.querySelector('#perfil-nombre').value.trim();
+      STORE.guardarPerfil(nom);
+      UTIL.toast(nom ? 'Perfil guardado: hola, ' + nom + '.' : 'Perfil guardado.');
+    });
+    viewEl.querySelector('#nanard-select').addEventListener('change', function (e) {
+      STORE.data.ajustes.nanard = e.target.value;
+      STORE.scheduleSave();
+      var nr = document.getElementById('nanard-root');
+      if (e.target.value === 'off') { if (nr) nr.remove(); }
+      else if (window.NANARD) { window.NANARD.init(); }
+      UTIL.toast(e.target.value === 'off' ? 'Nanard silenciado.' : 'Nanard vuelve al escenario.');
+    });
+    viewEl.querySelector('[data-export-nrd]').addEventListener('click', function () {
+      var frase = window.prompt('Frase contraseña para el archivo .nrd (vacía = sin cifrar; compártela solo con quien quieras que lo abra):', '');
+      if (frase === null) return;
+      var blob = new Blob([STORE.exportNRD(frase)], { type: 'application/json' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      var fecha = new Date().toISOString().slice(0, 10);
+      a.download = 'taller-de-nanard-' + fecha + '.nrd';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+      UTIL.toast(frase ? 'Perfil .nrd cifrado descargado. No pierdas la frase.' : 'Perfil .nrd descargado.');
+    });
+
+    var nrdInput = viewEl.querySelector('#import-nrd');
+    nrdInput.addEventListener('change', function () {
+      var file = nrdInput.files[0];
+      if (!file) return;
+      var reader = new FileReader();
+      reader.onload = function () {
+        var texto = String(reader.result);
+        var info = viewEl.querySelector('#import-info');
+        var r = { ok: false, error: '' };
+        var esNRD = false;
+        try { esNRD = JSON.parse(texto) && JSON.parse(texto).formato === 'nanard-perfil'; } catch (e) { esNRD = false; }
+        if (esNRD) {
+          var env = JSON.parse(texto);
+          var frase = '';
+          if (env.cifrado) {
+            frase = window.prompt('Este perfil está cifrado. Frase contraseña:', '');
+            if (frase === null) { info.textContent = 'Apertura cancelada.'; return; }
+          }
+          r = STORE.importNRD(texto, frase);
+          if (!r.ok) { info.textContent = r.error; UTIL.toast(r.error, 'err'); return; }
+          var modo = viewEl.querySelector('#import-mode').value;
+          aplicarImport(r.json, modo, info);
+        } else {
+          var modo2 = viewEl.querySelector('#import-mode').value;
+          aplicarImport(texto, modo2, info);
+        }
+      };
+      reader.readAsText(file);
+      nrdInput.value = '';
+    });
+
     viewEl.querySelector('[data-export-json]').addEventListener('click', function () {
       var blob = new Blob([STORE.exportJSON()], { type: 'application/json' });
       var url = URL.createObjectURL(blob);
@@ -9216,6 +9767,28 @@ window.RUTAS.push(
       setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
       UTIL.toast('Copia JSON descargada.');
     });
+
+    function aplicarImport(jsonTexto, modo, info) {
+      var v = STORE.validateJSON(jsonTexto);
+      if (!v.ok) {
+        info.textContent = '❌ ' + v.error;
+        UTIL.toast(v.error, 'err');
+        return;
+      }
+      var r = v.resumen;
+      var msg = 'Copia válida: ' + r.ideas + ' ideas, ' + r.chistes + ' chistes, ' + r.bits + ' bits, ' + r.textos + ' textos, ' + r.ejercicios + ' ejercicios con datos. ';
+      if (modo === 'replace' && !window.confirm(msg + 'Se REEMPLAZARÁ todo tu contenido actual. ¿Continuar?')) return;
+      if (modo === 'merge' && !window.confirm(msg + 'Se fusionará con tu contenido actual evitando duplicados. ¿Continuar?')) return;
+      var res = STORE.importJSON(jsonTexto, modo);
+      if (res.ok) {
+        UTIL.toast('Importación completada.');
+        info.textContent = '✅ Importación completada (' + (modo === 'replace' ? 'reemplazo' : 'fusión') + ').';
+        refreshProgress();
+      } else {
+        UTIL.toast(res.error, 'err');
+        info.textContent = '❌ ' + res.error;
+      }
+    }
 
     var fileInput = viewEl.querySelector('#import-file');
     fileInput.addEventListener('change', function () {
@@ -9623,7 +10196,44 @@ window.RUTAS.push(
     window.addEventListener('hashchange', route);
     route();
     refreshProgress();
+    if (window.NANARD && window.NANARD.init) window.NANARD.init();
+    if (!STORE.data.perfil.nombre && !hayContenido()) showOnboarding();
   };
+
+  function hayContenido() {
+    var d = STORE.data;
+    return (d.ideas.length + d.chistes.length + d.bits.length + d.textos.length +
+      Object.keys(d.ejercicios).length) > 0;
+  }
+
+  function showOnboarding() {
+    var old = document.getElementById('onboarding');
+    if (old) old.remove();
+    var ov = document.createElement('div');
+    ov.id = 'onboarding';
+    ov.className = 'onboarding-overlay';
+    var beret = window.NANARD ? NANARD.beretSVG(64) : '';
+    ov.innerHTML =
+      '<div class="onboarding-card">' +
+      '<div class="onb-logo">' + beret + '</div>' +
+      '<p class="page-kicker">Bienvenida o bienvenido al</p>' +
+      '<h2>Taller de Nanard</h2>' +
+      '<p class="onb-txt">Un laboratorio local para escribir stand-up: 20 módulos, 8 sesiones guiadas, 90 ejercicios y un cuaderno con historial de versiones. Todo se guarda solo en este navegador.</p>' +
+      '<label>¿Cómo te llama el escenario?<input id="onb-nombre" type="text" placeholder="Tu nombre o nombre artístico" maxlength="60"></label>' +
+      '<p class="muted">Puedes dejarlo vacío y cambiarlo después en Ajustes. Nanard, tu compañero de taller, te irá dando consejos por el camino.</p>' +
+      '<button type="button" class="btn" id="onb-empezar">Empezar a escribir</button>' +
+      '</div>';
+    document.body.appendChild(ov);
+    var input = ov.querySelector('#onb-nombre');
+    input.focus();
+    function empezar() {
+      STORE.guardarPerfil(input.value.trim());
+      ov.remove();
+      UTIL.toast('Perfil creado. Bien al taller: empieza por Mi recorrido o pulsa 🎤 Sorpréndeme.');
+    }
+    ov.querySelector('#onb-empezar').addEventListener('click', empezar);
+    input.addEventListener('keydown', function (e) { if (e.key === 'Enter') empezar(); });
+  }
 
   window.APP = A;
 

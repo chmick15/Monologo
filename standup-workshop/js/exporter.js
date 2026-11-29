@@ -9,10 +9,10 @@
   function cabecera(titulo, sub) {
     return '<h1>' + UTIL.esc(titulo) + '</h1>' +
       '<p class="p-meta">' + (sub ? UTIL.esc(sub) + ' · ' : '') +
-      'Taller de Stand-Up · ' + new Date().toLocaleDateString('es-ES', { day: '2-digit', month: 'long', year: 'numeric' }) + '</p>';
+      'Taller de Nanard · ' + new Date().toLocaleDateString('es-ES', { day: '2-digit', month: 'long', year: 'numeric' }) + '</p>';
   }
   function pie() {
-    return '<p class="p-footer">Generado localmente por el Taller de Stand-Up. Tu texto permanece en tu navegador.</p>';
+    return '<p class="p-footer">Generado localmente por el Taller de Nanard. Tu texto permanece en tu navegador.</p>';
   }
   function bloque(label, contenidoHTML) {
     if (!contenidoHTML) return '';
@@ -237,11 +237,11 @@
       if (nombre === null) return null;
       var carD = window.CARRERA ? window.CARRERA.nivelDe(stD.xp || 0) : null;
       html = '<div class="p-diploma">' +
-        '<p class="p-dip-kicker">Taller de Stand-Up · Laboratorio personal de escritura de comedia</p>' +
+        '<p class="p-dip-kicker">Taller de Nanard · Laboratorio personal de escritura de comedia</p>' +
         '<h1 class="p-dip-titulo">' + (completo ? 'Diploma de finalización' : 'Certificado de progreso') + '</h1>' +
         '<p class="p-dip-nombre">' + UTIL.esc(nombre || 'Comediante en formación') + '</p>' +
         '<p class="p-dip-texto">' + (completo
-          ? 'ha completado el programa completo del Taller de Stand-Up (' + totalM + ' módulos estudiados).'
+          ? 'ha completado el programa completo del Taller de Nanard (' + totalM + ' módulos estudiados).'
           : 'ha completado el ' + pctMod + ' % del programa (módulos estudiados) y sigue en camino.') + '</p>' +
         '<table><tbody>' +
         '<tr><th>Fecha</th><td>' + new Date().toLocaleDateString('es-ES', { day: '2-digit', month: 'long', year: 'numeric' }) + '</td></tr>' +

@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Taller de Stand-Up — Laboratorio personal de escritura de comedia</title>
+<title>Taller de Nanard — Laboratorio personal de escritura de comedia</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 46'%3E%3Cpath d='M7 34 C3 20 15 8 32 8 C49 8 61 20 57 34 Z' fill='%236b7a4f'/%3E%3Crect x='4' y='32' width='56' height='7' rx='3.5' fill='%2357643f'/%3E%3Ccircle cx='32' cy='7' r='3.2' fill='%234a5535'/%3E%3C/svg%3E">
 <meta name="description" content="Aplicación local para aprender a escribir stand-up comedy desde cero: teoría, ejercicios interactivos, cuaderno de escritura y seguimiento de tu evolución.">
 <link rel="stylesheet" href="styles.css">
 </head>
@@ -15,8 +16,8 @@
     <span class="menu-glyph" aria-hidden="true">☰</span><span class="icon-btn-label">Menú</span>
   </button>
   <a class="brand" href="#/inicio">
-    <span class="brand-mark" aria-hidden="true">🎙</span>
-    <span class="brand-name">Taller de <strong>Stand-Up</strong></span>
+    <span class="brand-mark" aria-hidden="true"><svg width="30" height="22" viewBox="0 0 64 46"><path d="M7 34 C3 20 15 8 32 8 C49 8 61 20 57 34 Z" fill="#6b7a4f"/><path d="M7 34 C3 20 15 8 32 8 C22 12 12 22 10 34 Z" fill="#7d8b5a"/><rect x="4" y="32" width="56" height="7" rx="3.5" fill="#57643f"/><circle cx="32" cy="7" r="3.2" fill="#4a5535"/></svg></span>
+    <span class="brand-name">Taller de <strong>Nanard</strong></span>
   </a>
   <div class="topbar-tools">
     <button id="btn-buscar" class="btn btn-ghost btn-sm" type="button">🔍 Buscar</button>
@@ -39,28 +40,40 @@
   <nav id="sidebar" class="sidebar" aria-label="Navegación principal">
     <ul class="nav-list">
       <li><a href="#/inicio" data-nav="inicio">🏠 Inicio</a></li>
-      <li class="nav-sep" aria-hidden="true">Aprender</li>
-      <li><a href="#/recorrido" data-nav="recorrido">🧭 Mi recorrido</a></li>
-      <li><a href="#/curso" data-nav="curso">📚 Curso</a></li>
-      <li><a href="#/sesiones" data-nav="sesiones">🗓 Sesiones</a></li>
-      <li><a href="#/creatividad" data-nav="creatividad">🎲 Creatividad diaria</a></li>
-      <li><a href="#/glosario" data-nav="glosario">🔤 Glosario</a></li>
-      <li class="nav-sep" aria-hidden="true">Cuaderno</li>
-      <li><a href="#/ideas" data-nav="ideas">💡 Banco de ideas</a></li>
-      <li><a href="#/chistes" data-nav="chistes">😂 Mis chistes</a></li>
-      <li><a href="#/bits" data-nav="bits">🎬 Mis bits</a></li>
-      <li><a href="#/personaje" data-nav="personaje">🎭 Mi personaje</a></li>
-      <li><a href="#/textos" data-nav="textos">📝 Mis textos</a></li>
-      <li class="nav-sep" aria-hidden="true">Herramientas</li>
-      <li><a href="#/analisis" data-nav="analisis">🔎 Analizador</a></li>
-      <li><a href="#/setlist" data-nav="setlist">🎪 Set lists</a></li>
-      <li><a href="#/jokeweb" data-nav="jokeweb">🕸️ Joke Web</a></li>
-      <li><a href="#/rutas" data-nav="rutas">🧭 Rutas</a></li>
-      <li class="nav-sep" aria-hidden="true">Seguimiento</li>
-      <li><a href="#/evolucion" data-nav="evolucion">📈 Mi evolución</a></li>
-      <li><a href="#/estadisticas" data-nav="estadisticas">📊 Estadísticas</a></li>
-      <li><a href="#/bibliografia" data-nav="bibliografia">📖 Bibliografía</a></li>
-      <li><a href="#/ajustes" data-nav="ajustes">⚙️ Ajustes y exportación</a></li>
+      <li><details class="nav-grupo" open><summary class="nav-sep">Aprender</summary>
+        <ul>
+          <li><a href="#/recorrido" data-nav="recorrido">🗭 Mi recorrido</a></li>
+          <li><a href="#/curso" data-nav="curso">📚 Curso</a></li>
+          <li><a href="#/sesiones" data-nav="sesiones">🗓 Sesiones</a></li>
+          <li><a href="#/creatividad" data-nav="creatividad">🎲 Creatividad diaria</a></li>
+          <li><a href="#/glosario" data-nav="glosario">🔤 Glosario</a></li>
+        </ul>
+      </details></li>
+      <li><details class="nav-grupo" open><summary class="nav-sep">Cuaderno</summary>
+        <ul>
+          <li><a href="#/ideas" data-nav="ideas">💡 Banco de ideas</a></li>
+          <li><a href="#/chistes" data-nav="chistes">😂 Mis chistes</a></li>
+          <li><a href="#/bits" data-nav="bits">🎬 Mis bits</a></li>
+          <li><a href="#/personaje" data-nav="personaje">🎭 Mi personaje</a></li>
+          <li><a href="#/textos" data-nav="textos">📝 Mis textos</a></li>
+        </ul>
+      </details></li>
+      <li><details class="nav-grupo" open><summary class="nav-sep">Herramientas</summary>
+        <ul>
+          <li><a href="#/analisis" data-nav="analisis">🔎 Analizador</a></li>
+          <li><a href="#/setlist" data-nav="setlist">🎪 Set lists</a></li>
+          <li><a href="#/jokeweb" data-nav="jokeweb">🕸️ Joke Web</a></li>
+          <li><a href="#/rutas" data-nav="rutas">🗭 Rutas</a></li>
+        </ul>
+      </details></li>
+      <li><details class="nav-grupo" open><summary class="nav-sep">Seguimiento</summary>
+        <ul>
+          <li><a href="#/evolucion" data-nav="evolucion">📈 Mi evolución</a></li>
+          <li><a href="#/estadisticas" data-nav="estadisticas">📊 Estadísticas</a></li>
+          <li><a href="#/bibliografia" data-nav="bibliografia">📖 Bibliografía</a></li>
+          <li><a href="#/ajustes" data-nav="ajustes">⚙️ Ajustes y exportación</a></li>
+        </ul>
+      </details></li>
     </ul>
     <div class="sidebar-progress">
       <div class="progress-label"><span>Progreso general</span><span id="nav-progress-num">0 %</span></div>
@@ -87,6 +100,7 @@
 
 <!-- Temporizador global -->
 <div id="timer-widget" class="timer-widget no-print" hidden aria-live="polite">
+  <div class="timer-label-top" id="timer-label" hidden>Temporizador de escritura</div>
   <div class="timer-time" id="timer-time">05:00</div>
   <div class="timer-bar"><div class="timer-bar-fill" id="timer-bar-fill"></div></div>
   <div class="timer-actions">
@@ -121,6 +135,7 @@
 <script src="js/progress.js"></script>
 <script src="js/estadisticas.js"></script>
 <script src="js/exporter.js"></script>
+<script src="js/nanard.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>

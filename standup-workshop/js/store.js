@@ -71,6 +71,7 @@
       persona: { campos: {}, notas: '', actualizado: null },
       personas: [],
       personaActiva: null,
+      perfil: { nombre: '', creado: null },
       sets: [],
       analisis: [],
       setlists: [],
@@ -99,6 +100,48 @@
       typeof d.progreso === 'object' && typeof d.favoritos === 'object';
   }
 
+  /* ---------- Archivo de perfil .nrd (JSON envuelto, opcionalmente cifrado) ---------- */
+  function xorCad(s, key) {
+    if (!key) return s;
+    var out = '';
+    for (var i = 0; i < s.length; i++) out += String.fromCharCode(s.charCodeAt(i) ^ key.charCodeAt(i % key.length));
+    return out;
+  }
+  function b64u(s) { return btoa(unescape(encodeURIComponent(s))); }
+  function b64d(s) { return decodeURIComponent(escape(atob(s.replace(/\s+/g, '')))); }
+  function exportNRD(frase) {
+    var env = {
+      formato: 'nanard-perfil',
+      v: 1,
+      cifrado: !!frase,
+      nombre: (store.data.perfil && store.data.perfil.nombre) || '',
+      fecha: store.isoDayLocal(),
+      datos: b64u(xorCad(JSON.stringify(store.data), frase || ''))
+    };
+    return JSON.stringify(env, null, 2);
+  }
+  function importNRD(texto, frase) {
+    var env;
+    try { env = JSON.parse(texto); } catch (e) { return { ok: false, error: 'El archivo no es un perfil .nrd válido.' }; }
+    if (!env || env.formato !== 'nanard-perfil' || typeof env.datos !== 'string') {
+      return { ok: false, error: 'El archivo no es un perfil .nrd válido.' };
+    }
+    var json;
+    try {
+      json = xorCad(b64d(env.datos), frase || '');
+    } catch (e) {
+      return { ok: false, error: 'No se pudo descifrar. ¿Frase contraseña incorrecta?' };
+    }
+    var parsed;
+    try { parsed = JSON.parse(json); } catch (e) { parsed = null; }
+    if (!parsed || !looksValid(parsed)) {
+      return env.cifrado
+        ? { ok: false, error: 'Contenido ilegible: la frase contraseña no coincide (o el archivo está dañado).' }
+        : { ok: false, error: 'Contenido ilegible: el archivo está dañado.' };
+    }
+    return { ok: true, json: json, nombre: env.nombre || '' };
+  }
+
   function deepMergeDefaults(d) {
     var def = defaultData();
     var out = def;
@@ -112,7 +155,8 @@
           modo: d[k].modo === 'practica' ? 'practica' : 'estudio',
           tema: d[k].tema === 'oscuro' ? 'oscuro' : 'claro',
           objetivoTipo: d[k].objetivoTipo === 'ejercicios' ? 'ejercicios' : 'min',
-          objetivoCant: (cant > 0 && cant <= 500) ? cant : 10
+          objetivoCant: (cant > 0 && cant <= 500) ? cant : 10,
+          nanard: d[k].nanard === 'off' ? 'off' : 'on'
         };
       } else if (k === 'meta' && d[k] && typeof d[k] === 'object') {
         out.meta = d[k];
@@ -120,6 +164,8 @@
         out[k] = d[k];
       }
     });
+    if (!out.perfil || typeof out.perfil !== 'object') out.perfil = { nombre: '', creado: null };
+    if (typeof out.perfil.nombre !== 'string') out.perfil.nombre = '';
     migratePersonas(out);
     return out;
   }
@@ -710,6 +756,12 @@
     /* ---------- Exportar / importar JSON ---------- */
     exportJSON: function () {
       return JSON.stringify(store.data, null, 2);
+    },
+    exportNRD: function (frase) { return exportNRD(frase); },
+    importNRD: function (texto, frase) { return importNRD(texto, frase); },
+    guardarPerfil: function (nombre) {
+      store.data.perfil = { nombre: String(nombre || '').trim().slice(0, 60), creado: store.data.perfil && store.data.perfil.creado ? store.data.perfil.creado : UTIL.nowISO() };
+      store.scheduleSave();
     },
     validateJSON: function (text) {
       var d;

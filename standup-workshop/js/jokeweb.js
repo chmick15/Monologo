@@ -14,7 +14,12 @@
       '<header class="page-head"><p class="page-kicker">Herramientas</p><h2>Joke Web</h2>' +
       '<p class="page-sub">El método de Sally Holloway (The Serious Guide to Joke Writing) para escribir chistes «a pedido» sobre cualquier tema: una telaraña de asociaciones alrededor de tu tema, y después colisiones entre ramas para encontrar el chiste. Todo se guarda y se puede enviar al banco de ideas.</p></header>' +
       '<section class="section"><h3>Nueva telaraña</h3><div class="section-body">' +
-      '<form id="jw-nueva"><input class="in" id="jw-tema" placeholder="Tema (ej.: el coche compartido con mi hermano)">' +
+      '<form id="jw-nueva" class="jw-nueva"><label class="jw-campo">Tema de la telaraña (un tema que te obsesione, no un tema "gracioso")' +
+      '<input class="in" id="jw-tema" list="jw-temas-ej" placeholder="Ej.: el coche compartido con mi hermano" autocomplete="off">' +
+      '</label>' +
+      '<datalist id="jw-temas-ej">' +
+      ['El coche compartido con mi hermano', 'Mi raye: lo que me critican siempre', 'Las reuniones de trabajo', 'Comprar con mi madre', 'El gimnasio en enero'].map(function (t) { return '<option value="' + t + '"></option>'; }).join('') +
+      '</datalist>' +
       '<button type="submit" class="btn">Crear telaraña</button></form>' +
       '<div class="inset jw-ejemplo"><strong>Cómo funciona (4 pasos):</strong> 1) escribe tu tema en el centro; 2) llena las ramas con asociaciones <em>honestas</em> (aún no graciosas): quién aparece, qué va mal, qué se repite, qué temes, qué te da vergüenza; 3) profundiza cada rama con sus propias asociaciones en la nota de cada rama; 4) colisiona ramas: cruza dos asociaciones y busca el chiste en la zona de impacto. El chiste casi nunca está en una rama: aparece al estrellar dos contra otra.</div>' +
       '<div class="inset jw-ejemplo"><strong>Ejemplo trabajado — tema: «el coche compartido con mi hermano».</strong> Ramas honestas: <em>él</em> (llega tarde, pide favores, nunca pone gasolina), <em>yo</em> (taxista gratis, nervioso, pago las reparaciones), <em>el coche</em> (huele a kebab, radio secuestrada, repuesto en el asiento). Colisiono «él llega tarde» × «yo pago las reparaciones» y sale: «Mi hermano y yo compartimos coche: él comparte el coche, yo comparto los gastos, los seguros y la terapeuta.» Fíjate: ninguna rama era graciosa por sí sola; el chiste apareció al cruzar dos verdades aburridas.</div>' +
@@ -72,15 +77,41 @@
     renderTelarana(view, actions, w);
   };
 
+  function canvasHTML(w) {
+    var Wd = 640, Hd = 340, cx = Wd / 2, cy = Hd / 2;
+    var n = w.ramas.length;
+    var rx = 245, ry = 118;
+    var pts = w.ramas.map(function (r, i) {
+      var ang = (2 * Math.PI * i) / Math.max(n, 1) - Math.PI / 2;
+      return { x: cx + rx * Math.cos(ang), y: cy + ry * Math.sin(ang), t: (r.texto || 'rama ' + (i + 1)).slice(0, 28) };
+    });
+    var lineas = pts.map(function (p) {
+      var dx = cx - p.x, dy = cy - p.y, len = Math.sqrt(dx * dx + dy * dy) || 1;
+      var ex = p.x + (dx / len) * 118, ey = p.y + (dy / len) * 40;
+      return '<line x1="' + p.x.toFixed(1) + '" y1="' + p.y.toFixed(1) + '" x2="' + ex.toFixed(1) + '" y2="' + ey.toFixed(1) + '" stroke="#94a0b0" stroke-width="1.4" marker-end="url(#jw-arrow)"/>';
+    }).join('');
+    var nodos = pts.map(function (p, i) {
+      return '<g><circle cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="9" style="fill:var(--accent)"/>' +
+        '<text x="' + p.x.toFixed(1) + '" y="' + (p.y - 15).toFixed(1) + '" text-anchor="middle" font-size="11" fill="currentColor">' + UTIL.esc(p.t) + '</text></g>';
+    }).join('');
+    return '<svg class="jw-canvas" viewBox="0 0 ' + Wd + ' ' + Hd + '" role="img" aria-label="Telaraña: tema en el centro y ramas alrededor">' +
+      '<defs><marker id="jw-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#94a0b0"/></marker></defs>' +
+      lineas + nodos +
+      '<rect x="' + (cx - 115) + '" y="' + (cy - 24) + '" width="230" height="48" rx="24" style="fill:var(--accent-soft, #eee)" stroke="#94a0b0" stroke-width="1.5"/>' +
+      '<text x="' + cx + '" y="' + (cy + 5) + '" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">' + UTIL.esc(w.tema.slice(0, 32)) + '</text>' +
+      '</svg>';
+  }
+
   function renderTelarana(view, actions, w) {
     var html =
       '<header class="page-head"><p class="page-kicker">Joke Web</p><h2>' + UTIL.esc(w.tema) + '</h2>' +
-      '<p class="page-sub">Paso 1–2: ramas de asociación. Paso 3: profundidad (opcional, en la nota de cada rama). Paso 4: colisiones.</p></header>' +
-      '<section class="section"><h3>Centro</h3><div class="section-body">' +
+      '<p class="page-sub">Trabaja en orden: centro → ramas → profundidad → colisiones. El canvas muestra tu telaraña actual.</p></header>' +
+      '<section class="section"><h3>Paso 1 · El centro</h3><div class="section-body">' +
       '<input class="in" id="jw-tema-edit" value="' + UTIL.esc(w.tema) + '">' +
       '<button type="button" class="btn btn-ghost" id="jw-guardar-tema">Renombrar tema</button></div></section>' +
 
-      '<section class="section"><h3>Ramas de asociación (' + w.ramas.length + '/10)</h3><div class="section-body">' +
+      '<section class="section"><h3>Paso 2 · Ramas de asociación (' + w.ramas.length + '/10)</h3><div class="section-body">' +
+      (w.ramas.length ? canvasHTML(w) : '') +
       '<div class="jw-web">' +
       '<div class="jw-centro">' + UTIL.esc(w.tema) + '</div>' +
       (w.ramas.length ? w.ramas.map(function (r, i) {
@@ -93,15 +124,23 @@
       '</div>' +
       '<button type="button" class="btn" id="jw-add-rama" ' + (w.ramas.length >= 10 ? 'disabled' : '') + '>+ Añadir rama</button>' +
       '</div></section>' +
+      '<section class="section"><h3>Paso 3 · Colisiones: el Hadron Joke Collider (' + w.colisiones.length + ')</h3><div class="section-body">' +
 
-      '<section class="section"><h3>Colisiones (' + w.colisiones.length + ')</h3><div class="section-body">' +
-      '<p class="muted">Elige dos ramas y crúzalas: ¿qué pasa cuando el mundo de la rama A invade el de la rama B? Escribe el chiste que aparece (o la observación que todavía no lo es).</p>' +
+      '<div class="inset jw-ejemplo"><strong>Cómo colisionar (método Holloway):</strong> elige dos ramas y hazte estas cuatro preguntas, en orden:<br>' +
+      '1) ¿Qué pasa cuando el mundo de la rama A invade el de la rama B? (imagina la escena, no la gracia)<br>' +
+      '2) ¿Quién manda en esa colisión? El desequilibrio de poder es cómico: uno siempre sale perdiendo.<br>' +
+      '3) ¿Cuál es la PEOR versión posible del cruce? (ejercicio "la peor versión" del módulo 08)<br>' +
+      '4) ¿Qué exagero hasta el absurdo y qué dejo literal?<br>' +
+      '<strong>Ejemplos de verdad</strong> (de la telaraña "el coche compartido con mi hermano"):<br>' +
+      '«él llega tarde» × «yo pago las reparaciones» → «Mi hermano dice que compartimos todo: él comparte el coche, yo comparto los gastos, los seguros y la terapeuta.» (pregunta 1: el mundo de él invade mi cartera; pregunta 2: yo pierdo)<br>' +
+      '«yo taxista gratis» × «el coche huele a kebab» → «Soy taxista sin tarifa: me pagan en envoltorios de kebab.» (pregunta 3: la peor versión de mi "trabajo")<br>' +
+      'Si el cruce solo produce una observación todavía no graciosa, guárdala igual: una observación honesta es una premisa esperando su remate (módulo 08).</div>' +
       '<div class="jw-colision-form">' +
-      '<select id="jw-col-a" class="in">' + w.ramas.map(function (r, i) { return '<option value="' + i + '">' + UTIL.esc(r.texto || 'rama ' + (i + 1)) + '</option>'; }).join('') + '</select>' +
+      '<label class="jw-campo">Rama A<select id="jw-col-a" class="in">' + w.ramas.map(function (r, i) { return '<option value="' + i + '">' + UTIL.esc(r.texto || 'rama ' + (i + 1)) + '</option>'; }).join('') + '</select></label>' +
       '<span class="jw-x">✕</span>' +
-      '<select id="jw-col-b" class="in">' + w.ramas.map(function (r, i) { return '<option value="' + i + '"' + (i === 1 ? ' selected' : '') + '>' + UTIL.esc(r.texto || 'rama ' + (i + 1)) + '</option>'; }).join('') + '</select>' +
+      '<label class="jw-campo">Rama B<select id="jw-col-b" class="in">' + w.ramas.map(function (r, i) { return '<option value="' + i + '"' + (i === 1 ? ' selected' : '') + '>' + UTIL.esc(r.texto || 'rama ' + (i + 1)) + '</option>'; }).join('') + '</select></label>' +
       '</div>' +
-      '<textarea id="jw-col-texto" class="in" rows="3" placeholder="El chiste que nace de la colisión…"></textarea>' +
+      '<label class="jw-campo">El chiste (o la observación todavía no graciosa) que nace del cruce<textarea id="jw-col-texto" class="in" rows="3" placeholder="Imagina la escena y escríbela tal cual; el remate se pule después…"></textarea></label>' +
       '<button type="button" class="btn" id="jw-add-col" ' + (w.ramas.length < 2 ? 'disabled' : '') + '>Guardar colisión</button>' +
       (w.colisiones.length ? '<ul class="compact">' + w.colisiones.map(function (c, i) {
         return '<li><strong>' + UTIL.esc((w.ramas[c.a] || {}).texto || '?') + ' ✕ ' + UTIL.esc((w.ramas[c.b] || {}).texto || '?') + ':</strong> ' +

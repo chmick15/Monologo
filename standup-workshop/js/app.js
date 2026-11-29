@@ -20,6 +20,8 @@
   window.TIMER = {
     start: function (seconds, label) {
       timer.total = seconds; timer.rest = seconds; timer.running = true;
+      var lab = document.getElementById('timer-label');
+      if (lab) { lab.textContent = label ? label : 'Temporizador de escritura'; lab.hidden = false; }
       if (window.STORE) STORE.addDiario(Math.round(seconds / 60), 0);
       clearInterval(timer.t);
       timerWidget().hidden = false;
@@ -291,8 +293,19 @@
     viewEl.innerHTML =
       '<header class="page-head"><p class="page-kicker">Datos</p><h2>Ajustes y exportación</h2>' +
       '<p class="page-sub">Tus datos viven solo en este navegador (clave "sw:data" de localStorage). Exporta copias JSON con regularidad: si borras el historial del navegador, borras el taller.</p></header>' +
+      '<section class="section"><h3>Mi perfil</h3><div class="section-body">' +
+      '<div class="form-grid">' +
+      '<label>Nombre de comediante<input id="perfil-nombre" type="text" maxlength="60" value="' + UTIL.esc(STORE.data.perfil.nombre || '') + '" placeholder="Tu nombre o nombre artístico"></label>' +
+      '<label>Consejero Nanard<select id="nanard-select">' +
+      '<option value="on"' + ((STORE.data.ajustes.nanard || 'on') !== 'off' ? ' selected' : '') + '>Activo (consejos por página)</option>' +
+      '<option value="off"' + ((STORE.data.ajustes.nanard || 'on') === 'off' ? ' selected' : '') + '>Silenciado</option>' +
+      '</select></label>' +
+      '</div>' +
+      '<div class="nb-actions"><button type="button" class="btn" data-perfil-save>Guardar perfil</button></div>' +
+      '<p class="muted">El perfil viaja dentro de tus copias: al exportarlo como archivo .nrd puedes abrir el taller en otro navegador con tu nombre, tus textos y tu progreso.</p>' +
+      '</div></section>' +
       '<section class="section"><h3>Copias de seguridad JSON</h3><div class="section-body">' +
-      '<p>La copia incluye todo: respuestas de ejercicios, ideas, chistes, bits, textos con sus versiones, persona escénica, sets, progreso y favoritos.</p>' +
+      '<p>La copia incluye todo: respuestas de ejercicios, ideas, chistes, bits, textos con sus versiones, personas escénicas, sets, progreso y favoritos.</p>' +
       '<div class="nb-actions">' +
       '<button type="button" class="btn" data-export-json>⬇ Exportar copia JSON</button>' +
       '<label class="btn btn-ghost" style="cursor:pointer">⬆ Importar copia JSON' +
@@ -305,6 +318,15 @@
       '</select></label>' +
       '</div>' +
       '<p class="muted" id="import-info"></p>' +
+      '</div></section>' +
+      '<section class="section"><h3>Perfil portátil (.nrd)</h3><div class="section-body">' +
+      '<p>Un archivo <code>.nrd</code> lleva TODO el taller dentro y puede ir protegido con una frase contraseña (cifrado simple, ideal para compartirlo o guardarlo en la nube sin dejarlo en claro). Para abrirlo, impórtalo en cualquier navegador con esta misma app.</p>' +
+      '<div class="nb-actions">' +
+      '<button type="button" class="btn" data-export-nrd>⬇ Exportar perfil .nrd</button>' +
+      '<label class="btn btn-ghost" style="cursor:pointer">⬆ Abrir perfil .nrd' +
+      '<input type="file" id="import-nrd" accept=".nrd,.json,application/json" hidden></label>' +
+      '</div>' +
+      '<p class="muted">Si pusiste frase contraseña al exportar, te la pedirá al abrir. Sin frase, el archivo es legible como JSON normal.</p>' +
       '</div></section>' +
       '<section class="section"><h3>Apariencia</h3><div class="section-body">' +
       '<div class="form-grid">' +
@@ -334,6 +356,66 @@
       '<p class="muted">Pide doble confirmación. Exporta antes si no estás seguro.</p>' +
       '</div></section>';
 
+    viewEl.querySelector('[data-perfil-save]').addEventListener('click', function () {
+      var nom = viewEl.querySelector('#perfil-nombre').value.trim();
+      STORE.guardarPerfil(nom);
+      UTIL.toast(nom ? 'Perfil guardado: hola, ' + nom + '.' : 'Perfil guardado.');
+    });
+    viewEl.querySelector('#nanard-select').addEventListener('change', function (e) {
+      STORE.data.ajustes.nanard = e.target.value;
+      STORE.scheduleSave();
+      var nr = document.getElementById('nanard-root');
+      if (e.target.value === 'off') { if (nr) nr.remove(); }
+      else if (window.NANARD) { window.NANARD.init(); }
+      UTIL.toast(e.target.value === 'off' ? 'Nanard silenciado.' : 'Nanard vuelve al escenario.');
+    });
+    viewEl.querySelector('[data-export-nrd]').addEventListener('click', function () {
+      var frase = window.prompt('Frase contraseña para el archivo .nrd (vacía = sin cifrar; compártela solo con quien quieras que lo abra):', '');
+      if (frase === null) return;
+      var blob = new Blob([STORE.exportNRD(frase)], { type: 'application/json' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      var fecha = new Date().toISOString().slice(0, 10);
+      a.download = 'taller-de-nanard-' + fecha + '.nrd';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+      UTIL.toast(frase ? 'Perfil .nrd cifrado descargado. No pierdas la frase.' : 'Perfil .nrd descargado.');
+    });
+
+    var nrdInput = viewEl.querySelector('#import-nrd');
+    nrdInput.addEventListener('change', function () {
+      var file = nrdInput.files[0];
+      if (!file) return;
+      var reader = new FileReader();
+      reader.onload = function () {
+        var texto = String(reader.result);
+        var info = viewEl.querySelector('#import-info');
+        var r = { ok: false, error: '' };
+        var esNRD = false;
+        try { esNRD = JSON.parse(texto) && JSON.parse(texto).formato === 'nanard-perfil'; } catch (e) { esNRD = false; }
+        if (esNRD) {
+          var env = JSON.parse(texto);
+          var frase = '';
+          if (env.cifrado) {
+            frase = window.prompt('Este perfil está cifrado. Frase contraseña:', '');
+            if (frase === null) { info.textContent = 'Apertura cancelada.'; return; }
+          }
+          r = STORE.importNRD(texto, frase);
+          if (!r.ok) { info.textContent = r.error; UTIL.toast(r.error, 'err'); return; }
+          var modo = viewEl.querySelector('#import-mode').value;
+          aplicarImport(r.json, modo, info);
+        } else {
+          var modo2 = viewEl.querySelector('#import-mode').value;
+          aplicarImport(texto, modo2, info);
+        }
+      };
+      reader.readAsText(file);
+      nrdInput.value = '';
+    });
+
     viewEl.querySelector('[data-export-json]').addEventListener('click', function () {
       var blob = new Blob([STORE.exportJSON()], { type: 'application/json' });
       var url = URL.createObjectURL(blob);
@@ -347,6 +429,28 @@
       setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
       UTIL.toast('Copia JSON descargada.');
     });
+
+    function aplicarImport(jsonTexto, modo, info) {
+      var v = STORE.validateJSON(jsonTexto);
+      if (!v.ok) {
+        info.textContent = '❌ ' + v.error;
+        UTIL.toast(v.error, 'err');
+        return;
+      }
+      var r = v.resumen;
+      var msg = 'Copia válida: ' + r.ideas + ' ideas, ' + r.chistes + ' chistes, ' + r.bits + ' bits, ' + r.textos + ' textos, ' + r.ejercicios + ' ejercicios con datos. ';
+      if (modo === 'replace' && !window.confirm(msg + 'Se REEMPLAZARÁ todo tu contenido actual. ¿Continuar?')) return;
+      if (modo === 'merge' && !window.confirm(msg + 'Se fusionará con tu contenido actual evitando duplicados. ¿Continuar?')) return;
+      var res = STORE.importJSON(jsonTexto, modo);
+      if (res.ok) {
+        UTIL.toast('Importación completada.');
+        info.textContent = '✅ Importación completada (' + (modo === 'replace' ? 'reemplazo' : 'fusión') + ').';
+        refreshProgress();
+      } else {
+        UTIL.toast(res.error, 'err');
+        info.textContent = '❌ ' + res.error;
+      }
+    }
 
     var fileInput = viewEl.querySelector('#import-file');
     fileInput.addEventListener('change', function () {
@@ -754,7 +858,44 @@
     window.addEventListener('hashchange', route);
     route();
     refreshProgress();
+    if (window.NANARD && window.NANARD.init) window.NANARD.init();
+    if (!STORE.data.perfil.nombre && !hayContenido()) showOnboarding();
   };
+
+  function hayContenido() {
+    var d = STORE.data;
+    return (d.ideas.length + d.chistes.length + d.bits.length + d.textos.length +
+      Object.keys(d.ejercicios).length) > 0;
+  }
+
+  function showOnboarding() {
+    var old = document.getElementById('onboarding');
+    if (old) old.remove();
+    var ov = document.createElement('div');
+    ov.id = 'onboarding';
+    ov.className = 'onboarding-overlay';
+    var beret = window.NANARD ? NANARD.beretSVG(64) : '';
+    ov.innerHTML =
+      '<div class="onboarding-card">' +
+      '<div class="onb-logo">' + beret + '</div>' +
+      '<p class="page-kicker">Bienvenida o bienvenido al</p>' +
+      '<h2>Taller de Nanard</h2>' +
+      '<p class="onb-txt">Un laboratorio local para escribir stand-up: 20 módulos, 8 sesiones guiadas, 90 ejercicios y un cuaderno con historial de versiones. Todo se guarda solo en este navegador.</p>' +
+      '<label>¿Cómo te llama el escenario?<input id="onb-nombre" type="text" placeholder="Tu nombre o nombre artístico" maxlength="60"></label>' +
+      '<p class="muted">Puedes dejarlo vacío y cambiarlo después en Ajustes. Nanard, tu compañero de taller, te irá dando consejos por el camino.</p>' +
+      '<button type="button" class="btn" id="onb-empezar">Empezar a escribir</button>' +
+      '</div>';
+    document.body.appendChild(ov);
+    var input = ov.querySelector('#onb-nombre');
+    input.focus();
+    function empezar() {
+      STORE.guardarPerfil(input.value.trim());
+      ov.remove();
+      UTIL.toast('Perfil creado. Bien al taller: empieza por Mi recorrido o pulsa 🎤 Sorpréndeme.');
+    }
+    ov.querySelector('#onb-empezar').addEventListener('click', empezar);
+    input.addEventListener('keydown', function (e) { if (e.key === 'Enter') empezar(); });
+  }
 
   window.APP = A;
 

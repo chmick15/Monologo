@@ -22,6 +22,13 @@
         '</article>';
     }).join('');
 
+    var cabecera = '<div class="rec-row rec-head" aria-hidden="true">' +
+      '<span class="rec-mic">Estado</span>' +
+      '<span class="rec-titulo">Módulo / sesión</span>' +
+      '<span class="rec-bar">Secciones leídas</span>' +
+      '<span class="rec-dato">Detalle: secciones y ejercicios con respuesta guardada</span>' +
+      '</div>';
+
     var sesHTML = ses.map(function (s, i) {
       var hecha = STORE.isSesionDone(s.id);
       var resp = s.ejercicios.filter(function (ex) { return (STORE.getEx(ex.id).respuestas || []).length; }).length;
@@ -36,8 +43,9 @@
     view.innerHTML =
       '<header class="page-head"><p class="page-kicker">Seguimiento</p><h2>Mi recorrido</h2>' +
       '<p class="page-sub">Dónde estás dentro del programa completo. Los porcentajes cuentan secciones marcadas como leídas; los ejercicios cuentan respuestas guardadas.</p></header>' +
-      '<section class="section"><h3>Curso: ' + window.DATA.modulos.length + ' módulos</h3><div class="section-body">' + modsHTML + '</div></section>' +
-      '<section class="section"><h3>Programa guiado: ' + window.DATA.sesiones.length + ' sesiones</h3><div class="section-body">' + sesHTML + '</div></section>' +
+      (window.NANARD ? window.NANARD.box('Cada fila es un módulo (o una sesión). El micrófono se enciende al completarlo, la barra cuenta secciones leídas y el texto de la derecha distingue secciones de ejercicios: leer no es practicar, haz ambos.') : '') +
+      '<section class="section"><h3>Curso: ' + window.DATA.modulos.length + ' módulos</h3><div class="section-body">' + cabecera + modsHTML + '</div></section>' +
+      '<section class="section"><h3>Programa guiado: ' + window.DATA.sesiones.length + ' sesiones</h3><div class="section-body">' + cabecera + sesHTML + '</div></section>' +
       '<section class="section"><h3>Resumen</h3><div class="section-body"><ul>' +
       '<li>' + st.numRespuestas + ' respuestas de ejercicios guardadas (' + st.ejercicios + ' ejercicios trabajados)</li>' +
       '<li>' + st.seccionesLeidas + ' secciones marcadas como leídas</li>' +

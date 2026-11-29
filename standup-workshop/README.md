@@ -42,6 +42,10 @@ No se necesita conexión a internet: no hay fuentes, librerías ni recursos exte
 | **Joke Web** (Herramientas) | Telaraña de chistes según Sally Holloway: tema al centro, hasta 10 ramas, colisiones entre ramas convertibles en chistes y envío directo al banco de ideas. |
 | **Mi carrera** (en Mi evolución) | XP, nivel de carrera con barra de progreso, vitrina de 20 logros y diploma/certificado exportable a PDF. |
 | **Mi evolución** | Estadísticas locales y gráficos sencillos (barras por criterio, línea de evolución de la media de autoevaluación, actividad mensual de respuestas evaluadas) y cadena de práctica estilo Seinfeld: rejilla de 35 días marcables con racha, récord y total. |
+| **Nanard, compañero de taller** | Un consejero con béret caqui da consejos contextuales en cada página (se puede silenciar en Ajustes) y aparece en cajas de consejo puntuales, como la leyenda de Mi recorrido. |
+| **Perfil portátil .nrd** | Primera visita: el taller pide tu nombre y crea tu perfil. En Ajustes puedes exportar TODO el taller como archivo `.nrd` (opcionalmente cifrado con una frase contraseña) y abrirlo en otro navegador con esta misma app. |
+| **Set lists con drag & drop** | Reordena el show arrastrando filas (además de subir/bajar), con resaltado de destino. |
+| **Joke Web mejorado** | Canvas SVG con el tema en el centro y flechas hacia cada rama, creación y edición en pasos numerados (centro → ramas → colisiones), campos con etiquetas y explicación detallada de colisiones con ejemplos trabajados. |
 | **Estadísticas** | Página nueva con números del taller: producción (ideas, chistes, bits, textos y versiones, palabras escritas), oficio (XP, nivel de carrera, logros, módulos), actividad de los últimos 14 días, material por estado, etiquetas más usadas y tiempo estimado de material. |
 | **Varias personas escénicas** | Puedes crear varias fichas de persona escénica (yo de club, alter ego…), cambiar entre ellas y exportar la activa; la ficha clásica se mantiene como espejo de la activa. |
 | **Comparador palabra a palabra** | Al comparar versiones de un texto, el diff marca con precisión palabras añadidas y eliminadas (con contador), no solo bloques laterales. |
@@ -81,7 +85,7 @@ standup-workshop/
 ├── taller-standup-unsoloarchivo.html   Versión todo-en-uno: mismo código con CSS y JS incrustados (370 KB, cero dependencias externas). Basta con descargar ese único archivo y abrirlo; no necesita la carpeta js/ ni styles.css.
 ├── README.md             Este archivo
 ├── test-store.node.js    Prueba de persistencia fuera del navegador (solo desarrollo)
-├── test-carga.node.js    Prueba de carga de los 26 scripts con DOM simulado (solo desarrollo)
+├── test-carga.node.js    Prueba de carga de los 27 scripts con DOM simulado (solo desarrollo)
 └── js/
     ├── data/             Contenido pedagógico (datos, no lógica)
     │   ├── modulos-a.js … modulos-g.js   Módulos 1–20
@@ -97,6 +101,7 @@ standup-workshop/
     ├── creativity.js     Creatividad diaria: filtros, aleatorio, lista
     ├── notebook.js       Cuaderno: ideas, chistes, bits, personas, textos, versiones, etiquetas reutilizables y bloques arrastrables
 ├── estadisticas.js   Página de estadísticas del taller: producción, oficio, actividad y material por estado
+├── nanard.js         Compañero Nanard: consejos contextuales, panel flotante y cajas de consejo
     ├── analysis.js       Analizador de textos: frases, pastillas, métricas, diagnóstico
     ├── setlist.js        Constructor de set lists: catálogo, energía, comprobaciones
     ├── jokeweb.js        Telarañas de chistes (Joke Web) y colisiones
@@ -124,7 +129,7 @@ Requieren Node.js; no son parte de la aplicación y pueden borrarse sin afectarl
 
 ```bash
 node test-store.node.js   # 32 comprobaciones de la capa de persistencia
-node test-carga.node.js   # carga de los 26 scripts en orden con DOM simulado
+node test-carga.node.js   # carga de los 27 scripts en orden con DOM simulado
 ```
 
 Las interacciones puramente de navegador (diálogo de impresión/PDF, descarga del JSON, `confirm()` de borrados, temporizador en tiempo real, layout responsivo) solo pueden verificarse abriendo la aplicación en un navegador; no hay ninguna automatizada para ellas.
