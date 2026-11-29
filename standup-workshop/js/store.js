@@ -66,6 +66,8 @@
       analisis: [],
       setlists: [],
       jokewebs: [],
+      cadena: [],
+      rutas: {},
       progreso: { leidos: {}, sesiones: {}, modulos: {} },
       favoritos: {},
       ajustes: { modo: 'estudio' }
@@ -458,6 +460,23 @@
       store.scheduleSave();
     },
 
+    toggleCadena: function (fecha) {
+      var arr = store.data.cadena || (store.data.cadena = []);
+      var i = arr.indexOf(fecha);
+      if (i >= 0) arr.splice(i, 1); else arr.push(fecha);
+      arr.sort();
+      store.scheduleSave();
+      return i < 0;
+    },
+    rutaPaso: function (rutaId, pasoKey, done) {
+      var r = store.data.rutas || (store.data.rutas = {});
+      var arr = r[rutaId] || (r[rutaId] = []);
+      var i = arr.indexOf(pasoKey);
+      if (done && i < 0) { arr.push(pasoKey); store.scheduleSave(); }
+      if (!done && i >= 0) { arr.splice(i, 1); store.scheduleSave(); }
+      return arr;
+    },
+
     /* ---------- Estadísticas ---------- */
     stats: function () {
       var d = store.data;
@@ -504,6 +523,7 @@
         analisis: d.analisis.length,
         setlists: d.setlists.length,
         jokewebs: d.jokewebs.length,
+        cadenaDias: (d.cadena || []).length,
         sesionesHechas: sesionesHechas.length,
         modulosLeidos: Object.keys(d.progreso.modulos).length,
         seccionesLeidas: leidos,

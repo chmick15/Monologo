@@ -96,11 +96,13 @@
     'analisis': function (a, arg) { ANALYSIS.render(view, a, arg); },
     'setlist': function (a, arg) { SETLISTS.render(view, a, arg); },
     'jokeweb': function (a, arg) { JOKEWEB.render(view, a, arg); },
+    'rutas': function (a) { RUTAVIEW.render(view, a); },
+    'ruta': function (a, arg) { RUTAVIEW.renderRuta(arg, view, a); },
     'bibliografia': function (a) { COURSE.renderBibliografia(view, a); },
     'ajustes': function (a) { A.renderAjustes(view, a); }
   };
 
-  var NAV_KEYS = ['inicio', 'recorrido', 'curso', 'sesiones', 'creatividad', 'ideas', 'chistes', 'bits', 'personaje', 'textos', 'analisis', 'setlist', 'jokeweb', 'evolucion', 'bibliografia', 'ajustes'];
+  var NAV_KEYS = ['inicio', 'recorrido', 'curso', 'sesiones', 'creatividad', 'ideas', 'chistes', 'bits', 'personaje', 'textos', 'analisis', 'setlist', 'jokeweb', 'rutas', 'evolucion', 'bibliografia', 'ajustes'];
 
   function route() {
     var hash = window.location.hash.replace(/^#\/?/, '') || 'inicio';

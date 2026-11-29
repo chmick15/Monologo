@@ -10,8 +10,8 @@ window.DATA.modulos.push(
   num: '03',
   titulo: 'Mecanismos del humor',
   sub: 'Por qué una situación puede provocar risa: el catálogo de herramientas.',
-  objetivo: 'Entender y manejar 20 mecanismos prácticos de generación de humor, distinguiendo claramente entre teorías psicológicas (contexto) y técnicas de escritura (herramientas de trabajo).',
-  comoUsarlo: 'No intentes aprender los 20 mecanismos de un tirón. Trabájalos como un catálogo: cada semana, elige dos y pruébalos sobre temas de tu inventario. Al final del módulo hay un laboratorio de asociaciones para entrenar el motor generador.',
+  objetivo: 'Entender y manejar 24 mecanismos prácticos de generación de humor, distinguiendo claramente entre teorías psicológicas (contexto) y técnicas de escritura (herramientas de trabajo).',
+  comoUsarlo: 'No intentes aprender los 24 mecanismos de un tirón. Trabájalos como un catálogo: cada semana, elige dos y pruébalos sobre temas de tu inventario. Al final del módulo hay un laboratorio de asociaciones para entrenar el motor generador.',
 
   secciones: [
     { t: 'Teorías del humor y técnicas de escritura: no es lo mismo', h: `
@@ -26,7 +26,7 @@ window.DATA.modulos.push(
         <li><strong>El ritmo y la estructura</strong> (repetición, regla de tres, escalada, absurdo, especificidad, contraste, observación social): organizan el material en el tiempo.</li>
       </ul>
       <p>Los chistes completos suelen combinar dos o tres mecanismos a la vez. Descomponer chistes ajenos (y los tuyos) en mecanismos es uno de los entrenamientos más rentables que existen.</p>` },
-    { t: 'El catálogo: 20 mecanismos', h: `
+    { t: 'El catálogo: 24 mecanismos', h: `
       <p>Despliega cada mecanismo. Cada uno incluye: explicación, ejemplo original, descomposición del ejemplo, variaciones, un ejercicio rápido y el error más frecuente.</p>
       <div id="mech-list"></div>` }
   ],
@@ -55,7 +55,7 @@ window.DATA.modulos.push(
       criterios: ['¿Completaste los seis bloques?', '¿Hay al menos dos frases que reutilizarías en un texto real?'] }
   ],
 
-  resultado: 'Un catálogo de 20 mecanismos comprendidos y probados, más un lote de material del laboratorio de asociaciones. Guarda las mejores conexiones: son ladrillos para los chistes del módulo 04.'
+  resultado: 'Un catálogo de 24 mecanismos comprendidos y probados, más un lote de material del laboratorio de asociaciones. Guarda las mejores conexiones: son ladrillos para los chistes del módulo 04.'
 },
 
 {

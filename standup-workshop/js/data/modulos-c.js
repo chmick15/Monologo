@@ -107,9 +107,23 @@ window.DATA.modulos.push(
       ejemplo: [{ label: 'Muestra (inventada para este curso)', text: 'Relación: lo exhibo, pero disfrazado de logística: cuento el abandono como si fuera un problema de agenda.\nEspera la sala: que me rompa un poco. Cuando no me rompo, se aburren.\nFrases: «Mi padre no faltaba a nada: al fútbol, al trabajo, a la casa nueva. Lo del cumpleaños era material descartable.» «Aprendí a pedir perdón por existir con una eficiencia que hoy admiro.» «Lo mío no fue un abandono: fue una externalización temprana.»\nLínea de ficha: «Cuenta las heridas como si fueran informes de gestión: la distancia ES el personaje.»' }],
       consejos: ['La voz del adolorido no es triste: es el mecanismo que usas para sobrevivir a lo tuyo, contado tal cual. Ese mecanismo, visto de fuera, ya es cómico.', 'Si las tres frases piden permiso o explican demasiado, son queja: reescribe haciéndote cargo.'],
       criterios: ['¿La relación con el raye está nombrada (esconder, exhibir, pelear, comedia)?', '¿Las tres frases se hacen cargo sin pedir permiso?', '¿La línea de ficha es específica tuya (otra persona no podría firmarla)?'] },
+
+    { id: 'm06-nosoy', titulo: 'Quién no soy',
+      objetivo: 'Definir la persona escénica por su espacio negativo (ejercicio «Qui n’êtes-vous pas?» de Standup France): lo que NO eres es tan distintivo como lo que eres.',
+      duracion: '15–20 min',
+      consigna: `<p>Escribe tres listas sobre tu persona escénica. 1) «No soy»: cinco adjetivos o papeles que el público podría asumir de ti y que no aplican (el soñador, el barbudo serio, el furioso…). 2) «No haré»: tres cosas que otros cómicos hacen y tú no (humor de impresiones, chistes de tu pareja, material político…). 3) «No digo»: dos frases típicas del escenario que jamás saldrían de tu boca. Después, la parte seria: para cada «no», escribe qué SÍ haces en su lugar. La persona escénica se define por lo que elige tanto como por lo que rechaza: tus rechazos son tu territorio.</p>`,
+      fields: [
+        { key: 'nosoy', label: 'No soy (cinco y su “en su lugar soy…”)', ph: '1. No soy … → en su lugar: …', tall: true },
+        { key: 'nohare', label: 'No haré (tres y qué hago en su lugar)', ph: '', tall: true },
+        { key: 'nodigo', label: 'No digo (dos frases prohibidas para mi voz)', ph: '', tall: true },
+        { key: 'territorio', label: 'Mi territorio (una frase que resuma lo que queda)', ph: '', tall: true }
+      ],
+      ejemplo: [{ label: 'Muestra (inventada para este curso)', text: 'No soy: el valiente (→ soy el que se asusta con estilo), el experto (→ el que documenta su torpeza), el furioso (→ el que se irrita con cortesía notarial), el víctima (→ el auditor de sus desgracias), el amateur encantador (→ el torpe profesional).\nNo haré: impresiones (no salen ni pagando), humor de mi pareja (más vale conservar la pareja), chistes de avalanchas de estilo internacional (mi material vive en el portal de abajo).\nNo digo: «¿Estáis bien?» automático (yo pregunto cosas específicas), «sin ofender a nadie» (ofendo eligiendo bien el blanco).\nTerritorio: la burocracia emocional vista por un contable involuntario.' }],
+      consejos: ['Cada «no» sin «en su lugar» es solo una queja: la persona escénica se construye con alternativas.', 'Vuelve a esta ficha cuando un texto suene a imitación: suele significar que pisaste tu «no haré».'],
+      criterios: ['¿Los tres «no» tienen su alternativa positiva escrita?', '¿Los rechazos son específicos (no genéricos como «no soy malo»)?', '¿La frase de territorio es reconocible para quien te ha visto actuar?'] }
   ],
 
-  resultado: 'Una ficha de persona escénica editable, guardada en "Mi personaje": contradicciones, defecto recurrente, punto de vista y relación con el público. Revisita la ficha cada mes: debe evolucionar con tu práctica.'
+  resultado: 'Una ficha de persona escénica editable, guardada en "Mi personaje": contradicciones, defecto recurrente, punto de vista, relación con el público y espacio negativo (quién no eres, qué no harás, qué no dirás). Revisita la ficha cada mes: debe evolucionar con tu práctica.'
 },
 
 {

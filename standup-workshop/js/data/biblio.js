@@ -78,7 +78,14 @@
         enlace: 'https://www.chicagoreviewpress.com/mastering-stand-up-products-9781613736920.php',
         etiquetaEnlace: 'Ficha en Chicago Review Press',
         aportacion: 'El método de la fundadora del American Comedy Institute: el arco del show (aterrizaje, subida, pico, reasentamiento, cierre), la apertura como contrato con el público, la construcción por bloques de energía y el cierre como material que nunca se estrena. En este curso, su influencia está en el Módulo 18 (estructura del show) y refuerza el Módulo 10 (sets largos) y el Módulo 15 (ritmo).'
-      }
+      },
+        {
+          autor: 'Martín Pugliese y Flor D’Agostino',
+          titulo: 'El Libro del Stand Up — Nivel 1 (curso online grabado, Referentes del Stand Up)',
+          enlace: 'https://referentesdelstandup.tiendup.com/curso/nivel-1-stand-up',
+          etiquetaEnlace: 'Página del curso',
+          aportacion: 'La escuela argentina de Referentes del Stand Up (Pugliese, comediante con paso por Comedy Central Stand Up, y D’Agostino): la cadena tópico → actitud → premisa con las ocho actitudes básicas (odio, me parece raro, me molesta, me da miedo, es difícil, es estúpido, me da vergüenza, me incomoda), los recorridos de aprendizaje por colores (amarillo, verde, rojo, violeta, azul), la técnica de micrófono, pie y escenario y los mecanismos del one liner, la extrapolación, las listas y números y el reverso. En este curso: la cadena de actitudes del Módulo 02, los mecanismos 21–24 del Módulo 03, la sección de micrófono del Módulo 16 y las Rutas de aprendizaje.'
+        }
     ],
     standupFrance: {
       intro: 'Standup France (FR) publica fichas de ejercicios de stand-up en francés. Este proyecto las usa únicamente como fuente de inspiración pedagógica: cada ejercicio de este curso es una redacción original en español, ampliada y adaptada al programa (objetivos propios, teoría propia, ejemplos ficticios propios, campos de escritura y evaluación). No se ha copiado ningún texto, consigna ni ejemplo de esas páginas.',
@@ -111,7 +118,17 @@
         { tema: 'La chuta emocional → sección de m16 y ejercicio m09-emocional', nota: 'Inspirado en los artículos «La chute émotionnelle — quand le rire se transforme en silence» y «Le concept du rire différé» de Standup France.' },
         { tema: 'El roast → sección y ejercicio de m12', nota: 'Inspirado en el artículo «Les 5 qualités d’une bonne blague de roast» y en las reglas del roast battle publicadas por Standup France («on ne roast que ceux que l’on aime»).' },
         { tema: 'El MC → sección de m17 y ejercicio m17-mc', nota: 'Inspirado en los artículos «Le MC n’est pas là pour briller, il est là pour faire briller» y «Et si tu cassais la routine du MC ?» de Standup France.' },
-        { tema: 'Contratos y cachets → ejercicio m17-produccion', nota: 'Inspirado en los artículos «Comment Négocier un Contrat avec son Producteur» y «La Négociation des Cachets» de Standup France.' }
+        { tema: 'Contratos y cachets → ejercicio m17-produccion', nota: 'Inspirado en los artículos «Comment Négocier un Contrat avec son Producteur» y «La Négociation des Cachets» de Standup France.' },
+        { tema: 'Quién no soy → ejercicio m06-nosoy', nota: 'Inspirado en el ejercicio «Qui n’êtes-vous pas?» listado en la biblioteca de ejercicios de Standup France.' },
+        { tema: 'La peor versión → ejercicio m08-peor', nota: 'Inspirado en el ejercicio «la pire version» listado en la biblioteca de ejercicios de Standup France.' },
+        { tema: 'El pitch de tu humor → ejercicio m17-pitch', nota: 'Inspirado en los ejercicios «Résumer son spectacle», «Résumez votre humour» y «le pitch version twitter» listados en la biblioteca de ejercicios de Standup France.' },
+        { tema: 'El punto de vista extraterrestre → creatividad c50', nota: 'Inspirado en el ejercicio «L’extraterrestre» listado en la biblioteca de ejercicios de Standup France.' },
+        { tema: 'La historia que se encoge → creatividad c51', nota: 'Inspirado en el ejercicio «l’histoire qui rétrécit» listado en la biblioteca de ejercicios de Standup France.' },
+        { tema: 'El objeto inesperado → creatividad c52', nota: 'Inspirado en el ejercicio «L’Objet Inattendu» listado en la biblioteca de ejercicios de Standup France.' },
+        { tema: 'Viaje temporal → creatividad c53', nota: 'Inspirado en el ejercicio «Voyage Temporel» listado en la biblioteca de ejercicios de Standup France.' },
+        { tema: 'El ángulo familiar → creatividad c54', nota: 'Inspirado en el ejercicio «l’angle familial» listado en la biblioteca de ejercicios de Standup France.' },
+        { tema: 'El meme → creatividad c55', nota: 'Inspirado en los ejercicios sobre memes y formatos replicables de la biblioteca de ejercicios de Standup France.' },
+        { tema: 'Las siete edades → creatividad c56', nota: 'Inspirado en el ejercicio «les sept âges» listado en la biblioteca de ejercicios de Standup France.' }
       ]
     },
     comoEstaConstruido: {
@@ -123,7 +140,7 @@
         },
         {
           t: '2. Interpretaciones pedagógicas propias',
-          h: 'La organización en módulos y sesiones, la progresión OBSERVAR → ... → PROBAR EN ESCENA, los criterios de autoevaluación de 1 a 5 y las definiciones simplificadas (por ejemplo, presentar 20 "mecanismos del humor" como herramientas de escritura y no como teorías psicológicas) son decisiones de diseño didáctico de este taller.'
+          h: 'La organización en módulos y sesiones, la progresión OBSERVAR → ... → PROBAR EN ESCENA, los criterios de autoevaluación de 1 a 5 y las definiciones simplificadas (por ejemplo, presentar 24 "mecanismos del humor" como herramientas de escritura y no como teorías psicológicas) son decisiones de diseño didáctico de este taller.'
         },
         {
           t: '3. Ejercicios originales y adaptaciones',

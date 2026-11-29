@@ -179,7 +179,15 @@ Realidad: tengo una caja de cables «por si acaso» que me he mudado a tres piso
       <p>Este catálogo es una herramienta de escritura práctica: si te atascas, recorre la tabla y pruébalas todas. Cinco minutos por actitud.</p>` },
     { t: 'La regla del extremo honesto', h: `
       <p>El ángulo más potente casi siempre está en el extremo donde <strong>tú sales mal parado o donde tu opinión es impopular</strong>. Elogiar lo obvio no arriesga nada. Decir «yo soy el problema» o «todos están equivocados y soy yo quien lo ve» compromete al autor, y el público se ríe de quien se compromete.</p>
-      <p>Esto se vincula con el principio que Steve Kaplan describe en torno al personaje cómico: el humor surge de personajes que, persiguiendo lo que quieren, se comportan de forma mal adaptada (ver <a href="#/bibliografia">bibliografía</a>). En la escritura personal, tu "mal adaptación" es tu mina.</p>` }
+      <p>Esto se vincula con el principio que Steve Kaplan describe en torno al personaje cómico: el humor surge de personajes que, persiguiendo lo que quieren, se comportan de forma mal adaptada (ver <a href="#/bibliografia">bibliografía</a>). En la escritura personal, tu "mal adaptación" es tu mina.</p>` },
+    { t: 'La cadena tópico → actitud → premisa', h: `
+      <p>La escuela argentina (el método que enseñan Martín Pugliese y Flor D'Agostino en su curso, y que Kristof Micholt recoge en su manual) insiste en una cadena de tres eslabones que este módulo recorre en orden inverso:</p>
+      <ul class="compact">
+        <li><strong>Tópico</strong> (el tema que eliges): la materia. Lo más genérico posible al principio: el supermercado, la familia, el trabajo.</li>
+        <li><strong>Actitud</strong> (lo que sientes tú sobre ese tópico): la energía y la dirección. No hay stand-up sin actitud: el mismo tópico con odio, con vergüenza o con miedo produce tres shows distintos.</li>
+        <li><strong>Premisa</strong> (el tópico + la actitud en una frase): el punto de partida de cada chiste. Siempre vuelven las mismas ocho actitudes básicas: <em>odio, me parece raro, me molesta, me da miedo, es difícil, es estúpido, me da vergüenza, me incomoda</em>.</li>
+      </ul>
+      <p>Dos reglas de la escuela sobre la premisa: debe <strong>generar interés</strong> (algo discutible, no una constatación) y la actitud debe <strong>verse al decirla</strong> — la vergüenza que solo está en el papel no existe. Y un consejo de proceso: en la primera frase de un chiste (tópico y actitud) no se busca ser gracioso; se busca ser sincero. La gracia llega después, en la preparación y el remate (módulo 04).</p>` }
   ],
 
   ejercicios: [
@@ -235,9 +243,23 @@ Realidad: tengo una caja de cables «por si acaso» que me he mudado a tres piso
       fields: [{ key: 'defensa', label: 'La defensa entusiasta', ph: '', tall: true }],
       ejemplo: [{ label: 'Muestra (inventada para este curso)', text: 'Tesis defendida: la rueda de reconocimientos del supermercado (la de la ficha).\n"Si tu ficha dice "disponible" y llega el tercero, no es un error: es una carrera. El que la deja fuera porque se llena de moho lleva años comiendo gratis en mi casa".' }],
       consejos: ['Los mejores argumentos en contra son los que citan datos reales con interpretación torticera.', 'Cuida el final: remata con la consecuencia más ilegal dicha con naturalidad.'],
-      criterios: ['¿Sostienes la postura contraria sin romperla?', '¿Hay algún argumento que sorprenda por su lógica?'] }
+      criterios: ['¿Sostienes la postura contraria sin romperla?', '¿Hay algún argumento que sorprenda por su lógica?'] },
+
+    { id: 'm02-actitudes', titulo: 'Premisas desde las ocho actitudes',
+      objetivo: 'Aplicar la cadena tópico → actitud → premisa del método argentino: un mismo tópico recorrido por las ocho actitudes básicas.',
+      duracion: '15–20 min',
+      consigna: `<p>Elige UN tópico genérico (el supermercado, las bodas, el trabajo, tu barrio). Escribe ocho premisas, una por cada actitud básica (odio, me parece raro, me molesta, me da miedo, es difícil, es estúpido, me da vergüenza, me incomoda), cada una en una frase con formato «[actitud] + [lo que me pasa con el tópico]». Después: marca las dos que son más TUYAS (las que podrías decir en una cena sin actuar) y desarrolla una de ellas en un chiste completo (premisa + preparación + remate).</p>`,
+      fields: [
+        { key: 'topico', label: 'El tópico', ph: '' },
+        { key: 'ocho', label: 'Las ocho premisas (una por actitud)', ph: 'Odio: …\nMe parece raro: …\nMe molesta: …\nMe da miedo: …\nEs difícil: …\nEs estúpido: …\nMe da vergüenza: …\nMe incomoda: …', tall: true },
+        { key: 'mias', label: 'Las dos más tuyas (y por qué)', ph: '', tall: true },
+        { key: 'chiste', label: 'El chiste desarrollado desde una de ellas', ph: '', tall: true }
+      ],
+      ejemplo: [{ label: 'Muestra (inventada para este curso)', text: 'Tópico: el supermercado.\nOdio: «Odio las cintas rápidas: son un examen de reflejos que nadie estudió para».\nMe parece raro: «Me parece raro que el pan esté junto al detergente: alguien decidió que el olor a lavavajillas abre el apetito».\nMe molesta: «Me molesta el que deja el carrito a medio pasillo: su mapa mental tiene un solo corredor».\nMe da miedo: «Me da miedo el pescadero: sabe mi nombre y yo no sé si es amistad o control».\nEs difícil: «Es difícil salir del súper con tres cosas: la tercera siempre trae amigos».\nEs estúpido: «Es estúpido pedir baldas ordenadas: el desorden es el diseño real».\nMe da vergüenza: «Me da vergüenza pagarlo todo con monedas: soy el retraso oficial de la fila».\nMe incomoda: «Me incomoda el eco en la zona de congelados: se oyen mis decisiones».\nMarcadas: miedo (el pescadero tiene potencial de personaje) y vergüenza (monedas).\nChiste: «Pagar con monedas convierte la cola en tribunal: doce personas calculando si yo soy el problema o la valuta».' }],
+      consejos: ['La actitud se escribe desde el cuerpo: si la premisa de vergüenza no te da vergüenza releerla, aún no es la tuya.', 'No corrijas las ocho al escribirlas: primero el abanico completo, luego la selección.'],
+      criterios: ['¿Las ocho actitudes están presentes y distinguibles entre sí?', '¿Cada premisa es discutible (alguien podría llevarle la contraria)?', '¿Las dos marcadas suenan a ti, no a un cómico genérico?'] }
   ],
 
-  resultado: 'Un catálogo personal de ángulos: cinco por cada tema trabajado, tu "mundo en una frase", y al menos dos textos argumentales (opinión desproporcionada y abogado del diablo) que ya se pueden empezar a recortar en chistes.'
+  resultado: 'Un catálogo personal de ángulos: cinco por cada tema trabajado, tu "mundo en una frase", las ocho premisas de actitud sobre un tópico y al menos dos textos argumentales (opinión desproporcionada y abogado del diablo) que ya se pueden empezar a recortar en chistes.'
 }
 );

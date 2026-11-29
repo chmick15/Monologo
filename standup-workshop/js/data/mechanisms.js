@@ -1,6 +1,6 @@
 /* ============================================================
    MÓDULO 03 — Mecanismos del humor
-   20 técnicas prácticas de escritura. Ejemplos originales de
+   24 técnicas prácticas de escritura. Ejemplos originales de
    este curso. No son "teorías del humor": son herramientas.
    ============================================================ */
 window.MECHANISMS = window.MECHANISMS || [];
@@ -194,3 +194,39 @@ mech(20, 'Autodesprecio',
   'Confiesa habilidades inútiles, miedos pequeños, hábitos ridículos, contradicciones domésticas. Evita los agravios genéricos ("soy un desastre").',
   'Escribe tres frases "Tengo el talento raro de…" y remata cada una con su consecuencia práctica.',
   'Caer en la lástima o en el autoboicot: el autodesprecio cómico exige autoestima; ríete de ti, no te lastimes.');
+
+mech(21, 'One liner',
+  'Un chiste completo comprimido en una sola frase.',
+  'El one liner es la forma más densa del stand-up: premisa, tensión y remate caben en una respiración. No es un chiste corto: es un chiste donde cada palabra trabaja y ninguna negocia. Su fuerza es la velocidad del golpe; su riesgo, que no hay segunda oportunidad ni contexto que lo sostenga. Stewart Francis, Milton Jones y el one liner anglosajón son la escuela: pilares de la frase, silencio justo, y un remate que reordena todo lo anterior en el último posible segundo.',
+  '\u00abDe pequeño soñaba con ser arqueólogo. Hoy excavo en mi bolso buscando las llaves mientras la gente me mira: los sueños se cumplen, solo cambia el público.\u00bb',
+  'La frase abre con el sueño (premisa seria), introduce la escena minúscula (el bolso, las llaves) y remata reordenando: el arqueólogo existe, solo cambió el yacimiento y los espectadores. Tres actos en una respiración.',
+  'Convierte cualquier chiste tuyo en one liner: quédate con el remate y la premisa, corta el camino. Escribe frases que empiecen por una declaración seria y terminen con una evidencia doméstica.',
+  'Escribe cinco one liners sobre tu inventario: máximo quince palabras cada uno.',
+  'Poner el remate en medio: en el one liner, la última palabra es sagrada; si la frase sigue sonando después del golpe, hay una palabra de sobra.');
+
+mech(22, 'Extrapolación',
+  'Llevar una lógica verdadera hasta su consecuencia extrema.',
+  'En lugar de inventar un absurdo desde cero, tomas una regla real (un lema publicitario, una norma, un consejo de tu madre) y la aplicas con más rigor del que nadie se atreve. El público ríe porque la lógica es impecable: la única trampa es la dosis. Es el mecanismo de los análisis de costumbres y de buena parte del humor negro bien construido: la conclusión no la inventas tú, la firma el sistema.',
+  '\u00abEn el gimnasio dicen que no hay excusas. Ahora entreno los días que estoy enfermo, los días que estoy de viaje y los días que el gimnasio está cerrado: la constancia ya no es un músculo, es una fe.\u00bb',
+  'La regla real (no hay excusas) se aplica donde suenan sus límites (enfermo, cerrado) y el remate renombra la consecuencia con una palabra que no le correspondía (fe en vez de músculo).',
+  'Extrapola: lemas que te repitieron de niño, términos y condiciones, consejos de productividad, normas de convivencia. Pregúntate «¿y si alguien lo cumpliera de verdad?».',
+  'Elige dos normas reales de tu vida y escribe el párrafo del día en que alguien las cumplió al pie de la letra.',
+  'Extrapolación sin regla previa: si la lógica de partida no es reconocible para el público, el absurdo parece tuyo y deja de ser cómico.');
+
+mech(23, 'Listas y números',
+  'Usar precisión numérica y el último puesto de la lista para rematar.',
+  'Dos herramientas gemelas. La lista funciona por el ritmo: los primeros elementos crean el patrón, el último lo rompe, y el orden de las palabras manda (nunca pongas el mejor remate en medio). El número funciona por autoridad: «mucho tiempo» no es nada, «seis años y cuatro meses» ya es un informe; la precisión inventada es más creíble que la vaguedad real.',
+  '\u00abLlevo seis años y cuatro meses pagando un gimnasio al que he ido nueve veces. Sí: nueve. Las cuento como alguien que cuenta porque si no lo hace, habrá sido en vano.\u00bb',
+  'La lista aquí es implícita (los días no idos) y el número doble (seis años y cuatro meses / nueve) carga la autoridad; el remate nombra el verdadero motor: contar para que no haya sido en vano.',
+  'Convierte vaguedades en cifras absurdas pero plausibles. Construye listas de tres a cinco elementos y prueba todos los órdenes: el remate siempre al final.',
+  'Escribe tres listas sobre tus temas con el elemento más fuerte movido a la última posición, y tres frases donde un número exacto sustituya a una cantidad vaga.',
+  'El número tan absurdo que nadie lo cree: la precisión debe ser inventada, no imposible; y la lista con remate en penúltima posición, que es donde se muere.');
+
+mech(24, 'Reverso (cambio de eje)',
+  'Contar el chiste desde el punto de vista que nadie eligió.',
+  'Toda situación tiene dos (o más) puntos de vista y el chiste oficial suele estar en el más obvio. El reverso cambia el eje: el ladrón que se queja del cliente torpe, el examen que evalúa al profesor, el regalo que opina de quien lo recibe. También funciona dentro de la misma frase: negar la expectativa que acabas de crear. Es un mecanismo hermano del giro y de la paradoja: comparten el principio de que el público necesita creer primero en la versión obvia.',
+  '\u00abFui a reclamar mi paquete perdido. El paquete había reclamado primero: llevaba tres días en la oficina pidiendo que alguien me viniera a buscar a este señor.\u00bb',
+  'El eje cambia de sujeto a mitad de frase: el reclamante es el paquete y el objeto reclamado es el narrador. La escena es la misma, el reparto de papeles está invertido, y el remate se apoya en ese intercambio.',
+  'Reescribe una escena tuya desde el punto de vista del objeto, del otro, del testigo silencioso. Prueba el reverso intrafrase: declara algo y niega su premisa en la misma línea.',
+  'Toma tres anécdotas tuyas y cuenta cada una desde el punto de vista del elemento que no tenía voz.',
+  'El reverso sin inversión real: si el punto de vista nuevo acaba pensando igual que el original, no hay reverso, hay una frase más larga.');

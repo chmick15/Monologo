@@ -797,6 +797,34 @@ body.mode-study .only-practice { display: block; }
 .jw-colision-form .in { max-width: 260px; }
 .jw-x { font-weight: 800; color: #c62828; }
 
+/* ---------- Rutas de aprendizaje ---------- */
+.rt-card { background: #fff; border: 1px solid #e4e0ec; border-radius: 12px; padding: 14px 16px; box-shadow: 0 1px 4px rgba(60,40,100,.06); display: flex; flex-direction: column; gap: 8px; }
+.rt-card-head { display: flex; align-items: center; gap: 10px; }
+.rt-emoji { font-size: 1.5rem; }
+.rt-card h3 { margin: 0; font-size: 1.02rem; }
+.rt-meta { font-size: .78rem; color: #666; }
+.rt-desc { font-size: .88rem; color: #444; margin: 0; }
+.rt-bar { background: #ece7f4; border-radius: 999px; height: 10px; overflow: hidden; }
+.rt-bar-in { background: #663399; height: 100%; }
+.rt-bar.big { height: 14px; }
+.rt-lista { list-style: none; padding: 0; margin: 0; }
+.rt-paso { display: flex; align-items: flex-start; gap: 10px; padding: 10px 12px; border: 1px solid #e4e0ec; border-radius: 10px; margin-bottom: 8px; background: #fff; }
+.rt-paso.done { background: #f3eefb; border-color: #d9cdf0; }
+.rt-check { margin-top: 3px; }
+.rt-paso-body { flex: 1; }
+.rt-paso-kicker { font-size: .72rem; font-weight: 700; color: #663399; text-transform: uppercase; letter-spacing: .05em; }
+.rt-paso-body h4 { margin: 2px 0 4px; font-size: .95rem; }
+.rt-paso-body p { margin: 0; font-size: .85rem; color: #555; }
+.rt-hito { display: inline-block; margin-top: 6px; font-size: .74rem; color: #2e7d32; font-weight: 700; }
+.rt-uso { background: #fbfaff; border: 1px dashed #cfc7e0; border-radius: 10px; padding: 12px 14px; font-size: .88rem; color: #444; }
+
+/* ---------- Cadena de práctica (Seinfeld) ---------- */
+.chain-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; max-width: 300px; }
+.chain-day { aspect-ratio: 1; border-radius: 6px; border: 1px solid #ddd; background: #fff; cursor: pointer; padding: 0; font-size: .6rem; color: #999; }
+.chain-day:hover { border-color: #663399; }
+.chain-day.on { background: #2e7d32; border-color: #2e7d32; color: #fff; font-weight: 700; }
+.chain-stats { font-size: .85rem; color: #555; margin: 8px 0; }
+
 </style>
 </head>
 <body>
@@ -840,6 +868,7 @@ body.mode-study .only-practice { display: block; }
       <li><a href="#/analisis" data-nav="analisis">🔎 Analizador</a></li>
       <li><a href="#/setlist" data-nav="setlist">🎪 Set lists</a></li>
       <li><a href="#/jokeweb" data-nav="jokeweb">🕸️ Joke Web</a></li>
+      <li><a href="#/rutas" data-nav="rutas">🧭 Rutas</a></li>
       <li class="nav-sep" aria-hidden="true">Seguimiento</li>
       <li><a href="#/evolucion" data-nav="evolucion">📈 Mi evolución</a></li>
       <li><a href="#/bibliografia" data-nav="bibliografia">📖 Bibliografía</a></li>
@@ -1061,7 +1090,15 @@ Realidad: tengo una caja de cables «por si acaso» que me he mudado a tres piso
       <p>Este catálogo es una herramienta de escritura práctica: si te atascas, recorre la tabla y pruébalas todas. Cinco minutos por actitud.</p>` },
     { t: 'La regla del extremo honesto', h: `
       <p>El ángulo más potente casi siempre está en el extremo donde <strong>tú sales mal parado o donde tu opinión es impopular</strong>. Elogiar lo obvio no arriesga nada. Decir «yo soy el problema» o «todos están equivocados y soy yo quien lo ve» compromete al autor, y el público se ríe de quien se compromete.</p>
-      <p>Esto se vincula con el principio que Steve Kaplan describe en torno al personaje cómico: el humor surge de personajes que, persiguiendo lo que quieren, se comportan de forma mal adaptada (ver <a href="#/bibliografia">bibliografía</a>). En la escritura personal, tu "mal adaptación" es tu mina.</p>` }
+      <p>Esto se vincula con el principio que Steve Kaplan describe en torno al personaje cómico: el humor surge de personajes que, persiguiendo lo que quieren, se comportan de forma mal adaptada (ver <a href="#/bibliografia">bibliografía</a>). En la escritura personal, tu "mal adaptación" es tu mina.</p>` },
+    { t: 'La cadena tópico → actitud → premisa', h: `
+      <p>La escuela argentina (el método que enseñan Martín Pugliese y Flor D'Agostino en su curso, y que Kristof Micholt recoge en su manual) insiste en una cadena de tres eslabones que este módulo recorre en orden inverso:</p>
+      <ul class="compact">
+        <li><strong>Tópico</strong> (el tema que eliges): la materia. Lo más genérico posible al principio: el supermercado, la familia, el trabajo.</li>
+        <li><strong>Actitud</strong> (lo que sientes tú sobre ese tópico): la energía y la dirección. No hay stand-up sin actitud: el mismo tópico con odio, con vergüenza o con miedo produce tres shows distintos.</li>
+        <li><strong>Premisa</strong> (el tópico + la actitud en una frase): el punto de partida de cada chiste. Siempre vuelven las mismas ocho actitudes básicas: <em>odio, me parece raro, me molesta, me da miedo, es difícil, es estúpido, me da vergüenza, me incomoda</em>.</li>
+      </ul>
+      <p>Dos reglas de la escuela sobre la premisa: debe <strong>generar interés</strong> (algo discutible, no una constatación) y la actitud debe <strong>verse al decirla</strong> — la vergüenza que solo está en el papel no existe. Y un consejo de proceso: en la primera frase de un chiste (tópico y actitud) no se busca ser gracioso; se busca ser sincero. La gracia llega después, en la preparación y el remate (módulo 04).</p>` }
   ],
 
   ejercicios: [
@@ -1117,10 +1154,24 @@ Realidad: tengo una caja de cables «por si acaso» que me he mudado a tres piso
       fields: [{ key: 'defensa', label: 'La defensa entusiasta', ph: '', tall: true }],
       ejemplo: [{ label: 'Muestra (inventada para este curso)', text: 'Tesis defendida: la rueda de reconocimientos del supermercado (la de la ficha).\n"Si tu ficha dice "disponible" y llega el tercero, no es un error: es una carrera. El que la deja fuera porque se llena de moho lleva años comiendo gratis en mi casa".' }],
       consejos: ['Los mejores argumentos en contra son los que citan datos reales con interpretación torticera.', 'Cuida el final: remata con la consecuencia más ilegal dicha con naturalidad.'],
-      criterios: ['¿Sostienes la postura contraria sin romperla?', '¿Hay algún argumento que sorprenda por su lógica?'] }
+      criterios: ['¿Sostienes la postura contraria sin romperla?', '¿Hay algún argumento que sorprenda por su lógica?'] },
+
+    { id: 'm02-actitudes', titulo: 'Premisas desde las ocho actitudes',
+      objetivo: 'Aplicar la cadena tópico → actitud → premisa del método argentino: un mismo tópico recorrido por las ocho actitudes básicas.',
+      duracion: '15–20 min',
+      consigna: `<p>Elige UN tópico genérico (el supermercado, las bodas, el trabajo, tu barrio). Escribe ocho premisas, una por cada actitud básica (odio, me parece raro, me molesta, me da miedo, es difícil, es estúpido, me da vergüenza, me incomoda), cada una en una frase con formato «[actitud] + [lo que me pasa con el tópico]». Después: marca las dos que son más TUYAS (las que podrías decir en una cena sin actuar) y desarrolla una de ellas en un chiste completo (premisa + preparación + remate).</p>`,
+      fields: [
+        { key: 'topico', label: 'El tópico', ph: '' },
+        { key: 'ocho', label: 'Las ocho premisas (una por actitud)', ph: 'Odio: …\nMe parece raro: …\nMe molesta: …\nMe da miedo: …\nEs difícil: …\nEs estúpido: …\nMe da vergüenza: …\nMe incomoda: …', tall: true },
+        { key: 'mias', label: 'Las dos más tuyas (y por qué)', ph: '', tall: true },
+        { key: 'chiste', label: 'El chiste desarrollado desde una de ellas', ph: '', tall: true }
+      ],
+      ejemplo: [{ label: 'Muestra (inventada para este curso)', text: 'Tópico: el supermercado.\nOdio: «Odio las cintas rápidas: son un examen de reflejos que nadie estudió para».\nMe parece raro: «Me parece raro que el pan esté junto al detergente: alguien decidió que el olor a lavavajillas abre el apetito».\nMe molesta: «Me molesta el que deja el carrito a medio pasillo: su mapa mental tiene un solo corredor».\nMe da miedo: «Me da miedo el pescadero: sabe mi nombre y yo no sé si es amistad o control».\nEs difícil: «Es difícil salir del súper con tres cosas: la tercera siempre trae amigos».\nEs estúpido: «Es estúpido pedir baldas ordenadas: el desorden es el diseño real».\nMe da vergüenza: «Me da vergüenza pagarlo todo con monedas: soy el retraso oficial de la fila».\nMe incomoda: «Me incomoda el eco en la zona de congelados: se oyen mis decisiones».\nMarcadas: miedo (el pescadero tiene potencial de personaje) y vergüenza (monedas).\nChiste: «Pagar con monedas convierte la cola en tribunal: doce personas calculando si yo soy el problema o la valuta».' }],
+      consejos: ['La actitud se escribe desde el cuerpo: si la premisa de vergüenza no te da vergüenza releerla, aún no es la tuya.', 'No corrijas las ocho al escribirlas: primero el abanico completo, luego la selección.'],
+      criterios: ['¿Las ocho actitudes están presentes y distinguibles entre sí?', '¿Cada premisa es discutible (alguien podría llevarle la contraria)?', '¿Las dos marcadas suenan a ti, no a un cómico genérico?'] }
   ],
 
-  resultado: 'Un catálogo personal de ángulos: cinco por cada tema trabajado, tu "mundo en una frase", y al menos dos textos argumentales (opinión desproporcionada y abogado del diablo) que ya se pueden empezar a recortar en chistes.'
+  resultado: 'Un catálogo personal de ángulos: cinco por cada tema trabajado, tu "mundo en una frase", las ocho premisas de actitud sobre un tópico y al menos dos textos argumentales (opinión desproporcionada y abogado del diablo) que ya se pueden empezar a recortar en chistes.'
 }
 );
 
@@ -1128,7 +1179,7 @@ Realidad: tengo una caja de cables «por si acaso» que me he mudado a tres piso
 <script>
 /* ============================================================
    MÓDULO 03 — Mecanismos del humor
-   20 técnicas prácticas de escritura. Ejemplos originales de
+   24 técnicas prácticas de escritura. Ejemplos originales de
    este curso. No son "teorías del humor": son herramientas.
    ============================================================ */
 window.MECHANISMS = window.MECHANISMS || [];
@@ -1322,6 +1373,42 @@ mech(20, 'Autodesprecio',
   'Confiesa habilidades inútiles, miedos pequeños, hábitos ridículos, contradicciones domésticas. Evita los agravios genéricos ("soy un desastre").',
   'Escribe tres frases "Tengo el talento raro de…" y remata cada una con su consecuencia práctica.',
   'Caer en la lástima o en el autoboicot: el autodesprecio cómico exige autoestima; ríete de ti, no te lastimes.');
+
+mech(21, 'One liner',
+  'Un chiste completo comprimido en una sola frase.',
+  'El one liner es la forma más densa del stand-up: premisa, tensión y remate caben en una respiración. No es un chiste corto: es un chiste donde cada palabra trabaja y ninguna negocia. Su fuerza es la velocidad del golpe; su riesgo, que no hay segunda oportunidad ni contexto que lo sostenga. Stewart Francis, Milton Jones y el one liner anglosajón son la escuela: pilares de la frase, silencio justo, y un remate que reordena todo lo anterior en el último posible segundo.',
+  '\u00abDe pequeño soñaba con ser arqueólogo. Hoy excavo en mi bolso buscando las llaves mientras la gente me mira: los sueños se cumplen, solo cambia el público.\u00bb',
+  'La frase abre con el sueño (premisa seria), introduce la escena minúscula (el bolso, las llaves) y remata reordenando: el arqueólogo existe, solo cambió el yacimiento y los espectadores. Tres actos en una respiración.',
+  'Convierte cualquier chiste tuyo en one liner: quédate con el remate y la premisa, corta el camino. Escribe frases que empiecen por una declaración seria y terminen con una evidencia doméstica.',
+  'Escribe cinco one liners sobre tu inventario: máximo quince palabras cada uno.',
+  'Poner el remate en medio: en el one liner, la última palabra es sagrada; si la frase sigue sonando después del golpe, hay una palabra de sobra.');
+
+mech(22, 'Extrapolación',
+  'Llevar una lógica verdadera hasta su consecuencia extrema.',
+  'En lugar de inventar un absurdo desde cero, tomas una regla real (un lema publicitario, una norma, un consejo de tu madre) y la aplicas con más rigor del que nadie se atreve. El público ríe porque la lógica es impecable: la única trampa es la dosis. Es el mecanismo de los análisis de costumbres y de buena parte del humor negro bien construido: la conclusión no la inventas tú, la firma el sistema.',
+  '\u00abEn el gimnasio dicen que no hay excusas. Ahora entreno los días que estoy enfermo, los días que estoy de viaje y los días que el gimnasio está cerrado: la constancia ya no es un músculo, es una fe.\u00bb',
+  'La regla real (no hay excusas) se aplica donde suenan sus límites (enfermo, cerrado) y el remate renombra la consecuencia con una palabra que no le correspondía (fe en vez de músculo).',
+  'Extrapola: lemas que te repitieron de niño, términos y condiciones, consejos de productividad, normas de convivencia. Pregúntate «¿y si alguien lo cumpliera de verdad?».',
+  'Elige dos normas reales de tu vida y escribe el párrafo del día en que alguien las cumplió al pie de la letra.',
+  'Extrapolación sin regla previa: si la lógica de partida no es reconocible para el público, el absurdo parece tuyo y deja de ser cómico.');
+
+mech(23, 'Listas y números',
+  'Usar precisión numérica y el último puesto de la lista para rematar.',
+  'Dos herramientas gemelas. La lista funciona por el ritmo: los primeros elementos crean el patrón, el último lo rompe, y el orden de las palabras manda (nunca pongas el mejor remate en medio). El número funciona por autoridad: «mucho tiempo» no es nada, «seis años y cuatro meses» ya es un informe; la precisión inventada es más creíble que la vaguedad real.',
+  '\u00abLlevo seis años y cuatro meses pagando un gimnasio al que he ido nueve veces. Sí: nueve. Las cuento como alguien que cuenta porque si no lo hace, habrá sido en vano.\u00bb',
+  'La lista aquí es implícita (los días no idos) y el número doble (seis años y cuatro meses / nueve) carga la autoridad; el remate nombra el verdadero motor: contar para que no haya sido en vano.',
+  'Convierte vaguedades en cifras absurdas pero plausibles. Construye listas de tres a cinco elementos y prueba todos los órdenes: el remate siempre al final.',
+  'Escribe tres listas sobre tus temas con el elemento más fuerte movido a la última posición, y tres frases donde un número exacto sustituya a una cantidad vaga.',
+  'El número tan absurdo que nadie lo cree: la precisión debe ser inventada, no imposible; y la lista con remate en penúltima posición, que es donde se muere.');
+
+mech(24, 'Reverso (cambio de eje)',
+  'Contar el chiste desde el punto de vista que nadie eligió.',
+  'Toda situación tiene dos (o más) puntos de vista y el chiste oficial suele estar en el más obvio. El reverso cambia el eje: el ladrón que se queja del cliente torpe, el examen que evalúa al profesor, el regalo que opina de quien lo recibe. También funciona dentro de la misma frase: negar la expectativa que acabas de crear. Es un mecanismo hermano del giro y de la paradoja: comparten el principio de que el público necesita creer primero en la versión obvia.',
+  '\u00abFui a reclamar mi paquete perdido. El paquete había reclamado primero: llevaba tres días en la oficina pidiendo que alguien me viniera a buscar a este señor.\u00bb',
+  'El eje cambia de sujeto a mitad de frase: el reclamante es el paquete y el objeto reclamado es el narrador. La escena es la misma, el reparto de papeles está invertido, y el remate se apoya en ese intercambio.',
+  'Reescribe una escena tuya desde el punto de vista del objeto, del otro, del testigo silencioso. Prueba el reverso intrafrase: declara algo y niega su premisa en la misma línea.',
+  'Toma tres anécdotas tuyas y cuenta cada una desde el punto de vista del elemento que no tenía voz.',
+  'El reverso sin inversión real: si el punto de vista nuevo acaba pensando igual que el original, no hay reverso, hay una frase más larga.');
 
 </script>
 <script>
@@ -1730,9 +1817,23 @@ window.DATA.modulos.push(
       ejemplo: [{ label: 'Muestra (inventada para este curso)', text: 'Relación: lo exhibo, pero disfrazado de logística: cuento el abandono como si fuera un problema de agenda.\nEspera la sala: que me rompa un poco. Cuando no me rompo, se aburren.\nFrases: «Mi padre no faltaba a nada: al fútbol, al trabajo, a la casa nueva. Lo del cumpleaños era material descartable.» «Aprendí a pedir perdón por existir con una eficiencia que hoy admiro.» «Lo mío no fue un abandono: fue una externalización temprana.»\nLínea de ficha: «Cuenta las heridas como si fueran informes de gestión: la distancia ES el personaje.»' }],
       consejos: ['La voz del adolorido no es triste: es el mecanismo que usas para sobrevivir a lo tuyo, contado tal cual. Ese mecanismo, visto de fuera, ya es cómico.', 'Si las tres frases piden permiso o explican demasiado, son queja: reescribe haciéndote cargo.'],
       criterios: ['¿La relación con el raye está nombrada (esconder, exhibir, pelear, comedia)?', '¿Las tres frases se hacen cargo sin pedir permiso?', '¿La línea de ficha es específica tuya (otra persona no podría firmarla)?'] },
+
+    { id: 'm06-nosoy', titulo: 'Quién no soy',
+      objetivo: 'Definir la persona escénica por su espacio negativo (ejercicio «Qui n’êtes-vous pas?» de Standup France): lo que NO eres es tan distintivo como lo que eres.',
+      duracion: '15–20 min',
+      consigna: `<p>Escribe tres listas sobre tu persona escénica. 1) «No soy»: cinco adjetivos o papeles que el público podría asumir de ti y que no aplican (el soñador, el barbudo serio, el furioso…). 2) «No haré»: tres cosas que otros cómicos hacen y tú no (humor de impresiones, chistes de tu pareja, material político…). 3) «No digo»: dos frases típicas del escenario que jamás saldrían de tu boca. Después, la parte seria: para cada «no», escribe qué SÍ haces en su lugar. La persona escénica se define por lo que elige tanto como por lo que rechaza: tus rechazos son tu territorio.</p>`,
+      fields: [
+        { key: 'nosoy', label: 'No soy (cinco y su “en su lugar soy…”)', ph: '1. No soy … → en su lugar: …', tall: true },
+        { key: 'nohare', label: 'No haré (tres y qué hago en su lugar)', ph: '', tall: true },
+        { key: 'nodigo', label: 'No digo (dos frases prohibidas para mi voz)', ph: '', tall: true },
+        { key: 'territorio', label: 'Mi territorio (una frase que resuma lo que queda)', ph: '', tall: true }
+      ],
+      ejemplo: [{ label: 'Muestra (inventada para este curso)', text: 'No soy: el valiente (→ soy el que se asusta con estilo), el experto (→ el que documenta su torpeza), el furioso (→ el que se irrita con cortesía notarial), el víctima (→ el auditor de sus desgracias), el amateur encantador (→ el torpe profesional).\nNo haré: impresiones (no salen ni pagando), humor de mi pareja (más vale conservar la pareja), chistes de avalanchas de estilo internacional (mi material vive en el portal de abajo).\nNo digo: «¿Estáis bien?» automático (yo pregunto cosas específicas), «sin ofender a nadie» (ofendo eligiendo bien el blanco).\nTerritorio: la burocracia emocional vista por un contable involuntario.' }],
+      consejos: ['Cada «no» sin «en su lugar» es solo una queja: la persona escénica se construye con alternativas.', 'Vuelve a esta ficha cuando un texto suene a imitación: suele significar que pisaste tu «no haré».'],
+      criterios: ['¿Los tres «no» tienen su alternativa positiva escrita?', '¿Los rechazos son específicos (no genéricos como «no soy malo»)?', '¿La frase de territorio es reconocible para quien te ha visto actuar?'] }
   ],
 
-  resultado: 'Una ficha de persona escénica editable, guardada en "Mi personaje": contradicciones, defecto recurrente, punto de vista y relación con el público. Revisita la ficha cada mes: debe evolucionar con tu práctica.'
+  resultado: 'Una ficha de persona escénica editable, guardada en "Mi personaje": contradicciones, defecto recurrente, punto de vista, relación con el público y espacio negativo (quién no eres, qué no harás, qué no dirás). Revisita la ficha cada mes: debe evolucionar con tu práctica.'
 },
 
 {
@@ -1903,6 +2004,20 @@ window.DATA.modulos.push(
       ejemplo: [{ label: 'Muestra de recorte (inventada para este curso)', text: 'ANTES (52 palabras): "El otro día fui a la tienda del barrio a comprar pan, que es algo que hago con bastante frecuencia, y me encontré con que no había pan, lo cual me pareció una situación bastante curiosa para una tienda que se dedica principalmente a vender pan."\nDESPUÉS (30 palabras): "Fui a la panadería a comprar pan. No había pan. Me pareció curioso, en un establecimiento cuya única idea de negocio es el pan."' }],
       consejos: ['Los primeros candidatos: adjetivos decorativos, "bastante", "prácticamente", frases de contexto duplicadas.', 'Cuenta los remates: si pierdes alguno, recortaste de más.'],
       criterios: ['¿Lograste el objetivo de recorte?', '¿El texto recortado es más rápido de decir en voz alta?'] },
+
+    { id: 'm08-peor', titulo: 'La peor versión',
+      objetivo: 'Desbloquear la reescritura por la vía inversa (ejercicio «la pire version» de Standup France): escribir a propósito la peor versión posible para ver el material desde fuera.',
+      duracion: '10–15 min',
+      consigna: `<p>Toma un texto que tengas atascado (te gusta a medias, no ríe, no lo sueltas). Escríbele LA PEOR VERSIÓN POSIBLE: exagera sus defectos (contexto interminable, explicaciones, clichés, remate anticipado) sin cambiar el tema. Léela en voz alta y ríete. Después responde: ¿qué defecto mío de verdad aparece ampliado en la peor versión? Ese defecto, con nombre, es la reescritura pendiente. Cierra con la versión 3: la buena, escrita justo después de saber qué combatir.</p>`,
+      fields: [
+        { key: 'original', label: 'El texto atascado (resumen o pegado)', ph: '', tall: true },
+        { key: 'peor', label: 'La peor versión posible (a propósito, con orgullo)', ph: '', tall: true },
+        { key: 'defectos', label: 'Mis defectos reales amplificados en la peor versión', ph: '', tall: true },
+        { key: 'buena', label: 'La versión 3 (la buena, ya desbloqueada)', ph: '', tall: true }
+      ],
+      ejemplo: [{ label: 'Muestra (inventada para este curso)', text: 'Texto atascado: el bit de la boda con discurso.\nPeor versión: "En la boda había gente. Comían. Yo hice un discurso. El discurso trataba de los novios. Todos se rieron porque el discurso era gracioso. Fin".\nDefectos reales ampliados: 1) cuento el marco y no la escena (nada ocurre, solo informo); 2) explico el chiste en vez de montarlo; 3) el remate no reencuadra: solo cierra.\nVersión 3: "Hice el discurso de mi hermana. Sobreviví. Mi cuñado también, aunque dejó de llamarme tío: ahora soy «el que improvisa»."' }],
+      consejos: ['La peor versión es un diagnóstico vestido de parodia: no la escribas con humor, escríbala con precisión.', 'Si la peor versión te da risa, anota por qué: a veces el desastre encontró un mecanismo que la buena había escondido.'],
+      criterios: ['¿La peor versión amplifica defectos concretos del texto, no defectos genéricos?', '¿Identificaste al menos un defecto con nombre propio?', '¿La versión 3 corrige específicamente ese defecto?'] },
 
     { id: 'm08-sketch', titulo: 'Mejorar un sketch establecido',
       objetivo: 'Diagnosticar y mejorar un texto que ya consideras terminado.',
@@ -2805,7 +2920,15 @@ window.DATA.modulos.push(
         <li><strong>Máximo dos frases:</strong> a partir de la tercera ya es un discurso. Una sola frase verdadera pesa más.</li>
         <li><strong>Del mismo tema del set:</strong> la chuta emocional reencuadra el material que la sala acaba de reír, no abre un tema nuevo.</li>
         <li><strong>Sin pedir nada:</strong> no es una moraleja ni un aplauso pedido. Es una verdad dicha al pasar.</li>
-      </ul>` }
+      </ul>` },
+    { t: 'El micrófono, el pie y el escenario', h: `
+      <p>La logística escénica que el curso de Pugliese y D'Agostino dedica a una clase entera, porque los desastres técnicos cuestan más risas que los chistes malos. Tres operaciones, ensayadas antes de necesitarlas:</p>
+      <ul class="compact">
+        <li><strong>Sacar el micrófono del pie</strong> es el primer gesto que ve la sala. Ensáyalo: una mano firme, sin mirar el mic, mientras dices tu primera frase. El gesto torpe se ve desde la última fila y contagia nervio.</li>
+        <li><strong>La distancia al mic:</strong> puño + muñeca entre la rejilla y tu boca. Más cerca satura; más lejos te obliga a gritar y pierdes matices. Cuando gires la cabeza para un act-out, gira con el mic: el volumen del personaje no debe depender de dónde miras.</li>
+        <li><strong>El pie y el cable:</strong> ocupa tu espacio en los primeros segundos (dónde está el pie, por dónde baja el cable). Decidirlo antes de la primera frase libera la cabeza para el texto; descubrirlo en pleno bit produce mudanzas incómodas y chistes pisados.</li>
+      </ul>
+      <p>Y la regla general: cada sala es distinta (altura del mic, sonido, monitores). Antes de tu turno, mira cómo suenan los demás y ajusta tu distancia mental. Preguntar al técnico nunca resta profesionalidad (módulo 14: etiqueta del circuito).</p>` }
   ],
   ejercicios: [
     { id: 'm16-cuerpo', titulo: 'A · Los tres puntos del escenario',
@@ -2960,9 +3083,23 @@ window.DATA.modulos.push(
       ],
       ejemplo: [{ label: 'Muestra (inventada para este curso)', text: 'Material: 34 min verificados (bits m04, m05) + 12 min en pruebas = falta una hora; plan: 2 meses de mics a 4 por semana.\nSala: 45 butacas, 120 €/noche.\nPresupuesto: 120 alquiler + 60 técnico + 80 promoción = 260 € → entrada a 10 € con 60 % de ocupación cubre y deja margen para invitados.' }],
       consejos: ['El presupuesto se hace antes del entusiasmo, no después: es lo que separa un show de un capricho.', 'Rehaz el dossier cada tres meses: el material crece y la sala correcta cambia con él.'],
-      criterios: ['¿El inventario distingue minutos verificados de minutos en pruebas?', '¿El precio de entrada cubre el presupuesto con un 60 % de ocupación (número, no esperanza)?', '¿Los cinco puntos del contrato están en una lista cerrada y firmable?'] }
+      criterios: ['¿El inventario distingue minutos verificados de minutos en pruebas?', '¿El precio de entrada cubre el presupuesto con un 60 % de ocupación (número, no esperanza)?', '¿Los cinco puntos del contrato están en una lista cerrada y firmable?'] },
+
+    { id: 'm17-pitch', titulo: 'E · El pitch de tu humor',
+      objetivo: 'Resumir tu humor en tres formatos (ejercicios «résumer son spectacle», «résumez votre humour» y «le pitch version twitter» de Standup France): una frase, 30 segundos y un tuit.',
+      duracion: '15–20 min',
+      consigna: `<p>El pitch no vende el show: orienta al que escucha (un productor, un programa, una sala) sobre qué va a ver. Escribe tu humor en tres formatos. 1) La frase (una línea, sin nombres de cómicos ajenos): «Hago stand-up sobre… con una mirada…». 2) Los 30 segundos (40–60 palabras): qué temas, qué actitud, qué el espectador se lleva. 3) El tuit (280 caracteres): la versión con un chiste tuyo dentro, no una descripción de chistes. Prueba de fuego: díselo a alguien que nunca te ha visto y pídele que resuma qué hace tu humor; si su resumen se parece al tuyo, funciona.</p>`,
+      fields: [
+        { key: 'frase', label: 'La frase (una línea)', ph: 'Hago stand-up sobre… con una mirada…', tall: true },
+        { key: 'treinta', label: 'Los 30 segundos (40–60 palabras)', ph: '', tall: true },
+        { key: 'tuit', label: 'El tuit (280 caracteres, con un chiste dentro)', ph: '', tall: true },
+        { key: 'prueba', label: 'La prueba: qué respondió alguien que no te ha visto', ph: '', tall: true }
+      ],
+      ejemplo: [{ label: 'Muestra (inventada para este curso)', text: 'Frase: «Hago stand-up sobre la burocracia emocional: todo lo que gestionamos mal, con acta firmada».\n30 segundos: «Cuento mi vida como si fuera un trámite: la mudanza con acta, el luto con formulario, la familia con comisión mixta. Humor de gestión: torpe, documentado y con incidencias. Sales pensando que tu desorden doméstico, al menos, no tiene expediente».\nTuit: «Mi gimnasio me cobra por no ir. Es el único sitio donde mi inactividad genera facturas. El ayuntamiento lo intenta, pero aún no le sale el papeleo. Stand-up sobre la burocracia emocional, viernes, 19:00».\nPrueba: respondió «lo de los papeles y las emociones» — el núcleo aguantó.' }],
+      consejos: ['Prohibido citar cómicos ajenos en el pitch («es como X pero…»): describe TU territorio, no una comparación de mercado.', 'Los tres formatos deben decir lo mismo con distinta longitud: si el tuit contradice a la frase, el pitch está roto.'],
+      criterios: ['¿Los tres formatos son coherentes entre sí?', '¿El tuit contiene un chiste real, no una descripción?', '¿La prueba con terceros confirma que el núcleo llega?'] }
   ],
-  resultado: 'Un kit de MC completo y cronometrado, un protocolo de interacción con plan B probado con personas reales, tres chistes adaptados a un evento con blanco justificado y el dossier completo de un unipersonal (material, sala, presupuesto, título y contrato). Más un cambio de criterio: el nivel profesional se sube con material verificado, no con material nuevo.'
+  resultado: 'Un kit de MC completo y cronometrado, un protocolo de interacción con plan B probado con personas reales, tres chistes adaptados a un evento con blanco justificado, el dossier completo de un unipersonal (material, sala, presupuesto, título y contrato) y el pitch de tu humor en tres formatos. Más un cambio de criterio: el nivel profesional se sube con material verificado, no con material nuevo.'
 }
 );
 
@@ -3559,7 +3696,7 @@ window.DATA.sesiones = [
 <script>
 /* ============================================================
    LABORATORIO DE CREATIVIDAD DIARIA
-   48 ejercicios originales · 20 categorías · 3 niveles
+   56 ejercicios originales · 20 categorías · 3 niveles
    ============================================================ */
 window.DATA = window.DATA || {};
 
@@ -3963,7 +4100,71 @@ window.DATA.creatividad = [
   ejemplo:'Pieza: reloj inteligente → frase estrella: «llevo sentado demasiado tiempo».\nPieza: la norma del WhatsApp → «la norma era ley».\nPieza: la tostadora de 2007 → «año 2007».\nMapa de eco: «sentado demasiado tiempo» puede reaparecer en el bit de la boda (la silla reservada); «la norma era ley» funciona en el bloque del edificio (la comunidad de vecinos y sus bandos).\nFrase estrella suprema: «sentado demasiado tiempo» — reaparece en tres piezas y admite variación física.',
   variantes:['Caza en material ajeno: qué frase estrella repiten los monologuistas que admiras (aprender el mecanismo, no la frase).','Caza de callbacks fallidos: frases tuyas que querías que fueran estrella y no lo fueron — ¿por qué?','Mapa de eco entre módulos: conecta una frase del módulo 01 con un bit del módulo 14.'],
   consejos:['La frase estrella es la que repetiría un espectador a la salida, no la que tú prefieres.','Un callback no planeado es una coincidencia; cinco callbacks planeados son un estilo.'],
-  fields:[{key:'estrellas',label:'Frase estrella por pieza (pieza → frase)',ph:'Bit/texto → frase estrella\n…',tall:true},{key:'mapa',label:'Mapa de eco (qué frase reaparece en qué pieza)',ph:'',tall:true},{key:'suprema',label:'Mi frase estrella suprema (y por qué merece cerrar)',ph:'',tall:true}] }
+  fields:[{key:'estrellas',label:'Frase estrella por pieza (pieza → frase)',ph:'Bit/texto → frase estrella\n…',tall:true},{key:'mapa',label:'Mapa de eco (qué frase reaparece en qué pieza)',ph:'',tall:true},{key:'suprema',label:'Mi frase estrella suprema (y por qué merece cerrar)',ph:'',tall:true}] },
+
+{ id:'c49', titulo:'Estrategias oblicuas', cat:'Cambios de perspectiva', nivel:'Avanzado', duracion:'10 min',
+  explicacion:'Las Oblique Strategies de Brian Eno y Peter Schmidt (1975) son tarjetas con consignas indirectas («Honra tu error como acto de intención», «Haz algo aburrido») para desbloquear decisiones creativas. Aplicadas al stand-up, fuerzan ángulos que tu lógica de comediante nunca elegiría sola.',
+  consigna:'Escribe en tres papelitos (o en las tres líneas del campo de abajo) tres estrategias oblicuas propias: consignas breves, en imperativo, que corten tu inercia de escritura (ejemplos reales adaptados: «Acelera hasta perder el control», «Dilo como nadie quiere escucharlo», «Quita lo más gracioso»). Elige al azar una pieza tuya a medio hacer y aplica la estrategia que te haya tocado. Reescribe el fragmento.',
+  ejemplo:'Pieza: la tostadora de 2007. Estrategia tocada al azar: «Quita lo más gracioso» (la explosión, la chispa). Reescritura: «Mi tostadora de 2007 no explota ni echa chispas: lo que hace es dudar. Metes el pan y te mira. Nos conocemos, ese aparato y yo; compartimos la misma relación con las decisiones».',
+  variantes:['Tres estrategias para improvisar en escena, no para escribir.','Aplica una estrategia oblicua a un chiste que ya funciona, a ver si mejora o muere (ambas cosas enseñan).','Crea tu mazo completo de 10 tarjetas y guárdalo en el cuaderno.'],
+  consejos:['Una buena estrategia oblicua no dice «sé más gracioso»: indica una acción concreta y desplazada.','La consigna «Quita lo más gracioso» es la más poderosa del mazo: enseña qué sostenía tu chiste.'],
+  fields:[{key:'tarjetas',label:'Tres estrategias oblicuas propias',ph:'1. \u2026\n2. \u2026\n3. \u2026',tall:true},{key:'aplicacion',label:'Pieza elegida y reescritura con la estrategia',ph:'',tall:true}] },
+
+{ id:'c50', titulo:'El punto de vista extraterrestre', cat:'Cambios de perspectiva', nivel:'Principiante', duracion:'8 min',
+  explicacion:'Variante del ejercicio «L\u2019extraterrestre» de la biblioteca de Standup France: un visitante que no comparte ninguna de nuestras costumbres describe lo que ve sin la anestesia de lo normal. El extrañamiento sistemático convierte lo invisible en material.',
+  consigna:'Elige un ritual humano cotidiano (una reunión de trabajo, el gimnasio, una boda, la fila del banco). Descríbelo como lo vería un extraterrestre recién llegado que solo informa: qué hace la especie, con qué objetos, y qué hipótesis razonables se forma sobre el propósito del ritual. Tres párrafos en tono de informe.',
+  ejemplo:'«Informe: a las 7:00, la especie se introduce en recintos cerrados llamados gimnasios y corre hacia ningún lugar, sobre cintas que mueven el suelo. La hipótesis inicial (huida de un depredador) queda descartada: nadie mira hacia atrás. Hipótesis revisada: se trata de un pago ritual; se abona mensualmente para poder no ir.»',
+  variantes:['El extraterrestre observa una relación personal tuya (familia, pareja, amigos).','El extraterrestre analiza un objeto tuyo y emite una teoría.','Informe invertido: tú eres el humano explicando al alien por qué tú no haces eso… y haciendo trampas.'],
+  consejos:['Prohibido explicar el chiste: el informe no sabe que es gracioso, y ahí está la gracia.','Las hipótesis del alien deben ser lógicas con los datos que ve: la comicidad nace del rigor.'],
+  fields:[{key:'ritual',label:'Ritual humano elegido',ph:''},{key:'informe',label:'El informe del extraterrestre',ph:'',tall:true}] },
+
+{ id:'c51', titulo:'La historia que se encoge', cat:'Estructura de show', nivel:'Avanzado', duracion:'12 min',
+  explicacion:'Ejercicio «l\u2019histoire qui rétrécit» de la biblioteca de Standup France, aquí adaptado a escritura de bit: cuentas la misma historia tres veces, y cada versión es más corta y más afilada. Es el entrenamiento del recorte del Módulo 08 hecho deporte: la primera versión tiene la verdad, la última tiene el chiste.',
+  consigna:'Elige una anécdota real tuya. Versión A: cuéntala completa (150 palabras, como se la contarías a un amigo paciente). Versión B: 60 palabras, conservando obligatoriamente el momento más absurdo. Versión C: 25 palabras, formato monólogo: directo al momento, remate incluido. Compara las tres y marca qué materiales sobraban ya en la A.',
+  ejemplo:'Versión A (resumen): boda de mi prima, mesa 9, el tío de los discursos, el camarero que solo trataba a los que llevaban traje… Versión B: «En la boda de mi prima, el camarero decidía quién comía primero según la ropa; el tío de los discursos pasó hambre.» Versión C: «En mi familia el camarero es quien reparte la justicia; el tío de los discursos esperó el postre de pie.»',
+  variantes:['Encoge al revés: parte de 25 palabras y estira a 150 (aprendes a añadir aire, no grasa).','Versión C alternativa: en formato tuit, con límite de caracteres.','Encoge una historia que ya tengas montada como bit: descubre cuánta grasa le llevabas.'],
+  consejos:['Lo que desaparece de la A a la C es tu lista personal de muletas: archívala.','La versión C debe poder contarse sin contexto previo: si necesita la A, aún no está lista.'],
+  fields:[{key:'a',label:'Versión A (150 palabras, la verdad completa)',ph:'',tall:true},{key:'b',label:'Versión B (60 palabras, el momento absurdo intacto)',ph:'',tall:true},{key:'c',label:'Versión C (25 palabras, formato monólogo)',ph:'',tall:true}] },
+
+{ id:'c52', titulo:'El objeto inesperado', cat:'Historias absurdas', nivel:'Intermedio', duracion:'8 min',
+  explicacion:'Adaptación del ejercicio «L\u2019Objet Inattendu» de Standup France: un objeto que no pinta nada entra en tu historia y la reordena. La comedia de situación vive de estos intrusos: el ayudante que no debía estar, el regalo en el momento equivocado, la herramienta imposible.',
+  consigna:'Piensa en una situación tuya reciente (una cena, un viaje, una discusión, un trámite). Ahora introduce en ella un objeto que no estaba: un sombrero de copa, un acuario, una válvula de bicicleta. Reescribe un fragmento de la situación donde el objeto está desde el principio y nadie lo cuestiona. El personaje que lo porta debe defenderlo con lógica propia.',
+  ejemplo:'Situación: mi evaluación anual de trabajo. Objeto: un timbre de barco. «Mi evaluador sacó un timbre de barco del cajón y lo puso sobre la mesa. No lo comentamos; llevábamos tres años sin comentar nada. Cuando dijo “compromiso con los resultados”, lo tocó dos veces. Yo también. Entendimos el informe entero sin usar palabras: mi nivel de compromiso, dos toques; el del equipo, uno largo.»',
+  variantes:['El objeto es una persona nueva en la escena (un testigo silencioso).','Dos situaciones distintas comparten el mismo objeto inesperado.','El objeto desaparece a mitad de la historia y nadie sabe cuándo.'],
+  consejos:['El absurdo funciona si el resto de la escena es verosímil: todo normal, salvo el objeto.','Da al objeto una función narrativa (testigo, juez, señal): un objeto decorativo muere en dos frases.'],
+  fields:[{key:'situacion',label:'Situación real elegida',ph:''},{key:'objeto',label:'El objeto inesperado',ph:''},{key:'fragmento',label:'El fragmento reescrito',ph:'',tall:true}] },
+
+{ id:'c53', titulo:'Viaje temporal', cat:'Cambios de perspectiva', nivel:'Intermedio', duracion:'10 min',
+  explicacion:'Adaptación del ejercicio «Voyage Temporel» de Standup France: tu persona de hoy viaja y conversa contigo en otra edad. La técnica de la persona escénica del Módulo 09 necesita distancia sobre tu propio carácter; el salto temporal la fabrica sola.',
+  consigna:'Elige una edad tuya concreta (tú a los 14, tú a los 22…). Escribe un diálogo de diez líneas entre tu persona actual y esa versión: el actual informa de una sola cosa del futuro (un trabajo, una tecnología, una relación) y la versión pasada interroga con su escala de valores de entonces. Cierra con la pregunta de la versión pasada que más te incomode.',
+  ejemplo:'Yo (14): «¿Y qué es un podcast?» Yo (hoy): «Radio que escuchas cuando quieres.» Yo (14): «¿Y ganáis dinero con eso?» Yo (hoy): «Yo no.» Yo (14): «¿Y entonces…?» Yo (hoy): «Exacto. ¿Tú qué querías ser?» Yo (14): «No te voy a decir, me vas a poner en un cuaderno.»',
+  variantes:['Tres edades en línea: 14 → hoy → tú a los 70 (los dos extremos interrogan al del medio).','El viaje es a un momento puntual tuyo (el día del examen, el primer día de trabajo) y solo se permite observar.','El personaje no eres tú: viaja tu padre, tu jefa o tu vecina.'],
+  consejos:['La versión pasada debe tener la lógica moral de su época, no la de hoy: ahí está el choque.','La pregunta final incomoda si toca una decisión que sigues sin responder.'],
+  fields:[{key:'edad',label:'La edad elegida (y una cosa del futuro que le cuentas)',ph:''},{key:'dialogo',label:'El diálogo (10 líneas)',ph:'',tall:true},{key:'pregunta',label:'La pregunta final que te incomoda',ph:'',tall:true}] },
+
+{ id:'c54', titulo:'El ángulo familiar', cat:'Escritura autobiográfica', nivel:'Intermedio', duracion:'10 min',
+  explicacion:'Adaptación de «l\u2019angle familial» de Standup France: los espectadores no compran tus temas, compran tu origen. El material más indefendiblemente tuyo es el que solo tu casa puede producir: su vocabulario, sus jerarquías, sus investigaciones privadas.',
+  consigna:'Haz el inventario del microcosmos de tu familia o de tu casa: una expresión que solo decís ahí, una regla que nadie más tiene, un puesto hereditario («el que apaga las luces», «el de las reclamaciones»), una polémica que lleva años abierta. Elige el más absurdo que conserve verdad y escribe un fragmento de monólogo donde lo expliques a un visitante extranjero que da por normal lo suyo.',
+  ejemplo:'«En mi casa hay un cargo electo no electo: el guardián del mando. No manda sobre el país, manda sobre los canales. Mi madre lo ejerce desde 1991 sin oposición, ni siquiera candidaturas: nosotros votamos con el mando fijo en la mano y ella interpreta el silencio como confianza.»',
+  variantes:['El ángulo de tu pareja o de tu piso compartido (un microcosmos nuevo, con tratado fundacional incluido).','La expresión familiar como título del bit: el bit debe explicar cómo nació.','Contraste: tu familia frente a la de tu pareja, en la primera comida.'],
+  consejos:['El detalle específico (un año, un objeto, un cargo con nombre) es lo que vuelve universal el material.','Si el público puede decir «en mi casa era igual pero distinto», el ángulo funciona: no lo expliques más.'],
+  fields:[{key:'inventario',label:'Inventario del microcosmos (expresión, regla, cargo, polémica)',ph:'',tall:true},{key:'bit',label:'El bit del visitante extranjero',ph:'',tall:true}] },
+
+{ id:'c55', titulo:'El meme', cat:'Juegos de palabras', nivel:'Principiante', duracion:'6 min',
+  explicacion:'Un meme es una premisa + un formato + una variación infinita: exactamente la anatomía de un bit que resiste. Escribir memes propios entrena el músculo de la frase replicable, esa que el público repite a la salida (el principio del callback del Módulo 18).',
+  consigna:'Copia tres formatos de meme que conozcas (los que veas esta semana: «nadie: / yo:», «expectativa / realidad», «yo explicando…»). Rellénalos tres veces cada uno con material tuyo: tus temas, tus personajes, tus trámites. Marca el que rellenarías una cuarta vez sin esfuerzo: ese es tu formato estrella.',
+  ejemplo:'Formato «nadie: / yo:»\nNadie: …\nYo, en el gimnasio que pago y no piso: «la inactividad también es un músculo».\nNadie: …\nYo, abriendo el cuaderno del taller: «hoy toca ser gracioso por contrato».\nFormato estrella marcado: «nadie: / yo:» — funciona con cualquier tema mío porque mi persona escénica ya es una reacción sin estímulo.',
+  variantes:['Un meme sobre un meme: el formato explica su propio éxito.','Meme con formato propio: inventa el esqueleto y ponle tres variaciones.','Traduce un meme ajeno a tu microcosmos familiar (ejercicio c54).'],
+  consejos:['El meme que explicas ya no es meme: si necesita pie, no está terminado.','La frase replicable es corta y tiene hueco para que otro la rellene con su vida.'],
+  fields:[{key:'formatos',label:'Los tres formatos × tres variaciones (marca tu formato estrella)',ph:'',tall:true}] },
+
+{ id:'c56', titulo:'Las siete edades', cat:'Escritura autobiográfica', nivel:'Avanzado', duracion:'15 min',
+  explicacion:'Adaptación del ejercicio «les sept âges» de Standup France (homenaje al monólogo de Shakespeare en Como gustéis): recorrer tu vida en edades con una línea de humor por edad. Es el mapa maestro de tu persona escénica: siete rasgos que ya tienen cronología.',
+  consigna:'Divide tu vida en siete edades (las que quieras: por casas, por trabajos, por cortes de pelo). Para cada edad: un rasgo dominante de tu carácter y una frase de humor que lo retrate (chiste, definición o imagen). Cierra con la edad octava: la que viene, tal como tu humor la prevé.',
+  ejemplo:'1. Los 7: yo era un notario de pocas palabras; mis frases más largas eran excusas. / 2. Los 12: dije mi primer chiste en clase y aprendí que el aplauso se puede deber. / 3. Los 17: exámenes y teorías propias, todas falsas. / 4. Los 22: me mudé con seis cajas y ninguna sellada. / 5. Los 30: descubrí el gimnasio de pago a distancia. / 6. Hoy: escribo en un cuaderno que no me lee nadie y me parece un progreso. / 7. (la que falta por vivir, y por tanto, la más prometedora). / 8. La octava: espero seguir sin tener que explicar el chiste de la edad uno.',
+  variantes:['Las siete edades de una relación (o de un trabajo, o de un grupo de amigos).','Las siete edades contadas por un objeto que te acompañó (el móvil, la bici, el abrigo).','Siete edades en siete chistes de una sola frase, sin contexto: el reto de la densidad.'],
+  consejos:['El rasgo dominante debe poder reconocerlo alguien que te conociera en esa edad.','La edad octava es el cierre: su chiste debe mirar hacia delante, no hacia atrás.'],
+  fields:[{key:'edades',label:'Las siete edades (rasgo + frase de humor por edad)',ph:'',tall:true},{key:'octava',label:'La edad octava (la que viene)',ph:'',tall:true}] }
 ];
 
 </script>
@@ -4048,7 +4249,14 @@ window.DATA.creatividad = [
         enlace: 'https://www.chicagoreviewpress.com/mastering-stand-up-products-9781613736920.php',
         etiquetaEnlace: 'Ficha en Chicago Review Press',
         aportacion: 'El método de la fundadora del American Comedy Institute: el arco del show (aterrizaje, subida, pico, reasentamiento, cierre), la apertura como contrato con el público, la construcción por bloques de energía y el cierre como material que nunca se estrena. En este curso, su influencia está en el Módulo 18 (estructura del show) y refuerza el Módulo 10 (sets largos) y el Módulo 15 (ritmo).'
-      }
+      },
+        {
+          autor: 'Martín Pugliese y Flor D’Agostino',
+          titulo: 'El Libro del Stand Up — Nivel 1 (curso online grabado, Referentes del Stand Up)',
+          enlace: 'https://referentesdelstandup.tiendup.com/curso/nivel-1-stand-up',
+          etiquetaEnlace: 'Página del curso',
+          aportacion: 'La escuela argentina de Referentes del Stand Up (Pugliese, comediante con paso por Comedy Central Stand Up, y D’Agostino): la cadena tópico → actitud → premisa con las ocho actitudes básicas (odio, me parece raro, me molesta, me da miedo, es difícil, es estúpido, me da vergüenza, me incomoda), los recorridos de aprendizaje por colores (amarillo, verde, rojo, violeta, azul), la técnica de micrófono, pie y escenario y los mecanismos del one liner, la extrapolación, las listas y números y el reverso. En este curso: la cadena de actitudes del Módulo 02, los mecanismos 21–24 del Módulo 03, la sección de micrófono del Módulo 16 y las Rutas de aprendizaje.'
+        }
     ],
     standupFrance: {
       intro: 'Standup France (FR) publica fichas de ejercicios de stand-up en francés. Este proyecto las usa únicamente como fuente de inspiración pedagógica: cada ejercicio de este curso es una redacción original en español, ampliada y adaptada al programa (objetivos propios, teoría propia, ejemplos ficticios propios, campos de escritura y evaluación). No se ha copiado ningún texto, consigna ni ejemplo de esas páginas.',
@@ -4081,7 +4289,17 @@ window.DATA.creatividad = [
         { tema: 'La chuta emocional → sección de m16 y ejercicio m09-emocional', nota: 'Inspirado en los artículos «La chute émotionnelle — quand le rire se transforme en silence» y «Le concept du rire différé» de Standup France.' },
         { tema: 'El roast → sección y ejercicio de m12', nota: 'Inspirado en el artículo «Les 5 qualités d’une bonne blague de roast» y en las reglas del roast battle publicadas por Standup France («on ne roast que ceux que l’on aime»).' },
         { tema: 'El MC → sección de m17 y ejercicio m17-mc', nota: 'Inspirado en los artículos «Le MC n’est pas là pour briller, il est là pour faire briller» y «Et si tu cassais la routine du MC ?» de Standup France.' },
-        { tema: 'Contratos y cachets → ejercicio m17-produccion', nota: 'Inspirado en los artículos «Comment Négocier un Contrat avec son Producteur» y «La Négociation des Cachets» de Standup France.' }
+        { tema: 'Contratos y cachets → ejercicio m17-produccion', nota: 'Inspirado en los artículos «Comment Négocier un Contrat avec son Producteur» y «La Négociation des Cachets» de Standup France.' },
+        { tema: 'Quién no soy → ejercicio m06-nosoy', nota: 'Inspirado en el ejercicio «Qui n’êtes-vous pas?» listado en la biblioteca de ejercicios de Standup France.' },
+        { tema: 'La peor versión → ejercicio m08-peor', nota: 'Inspirado en el ejercicio «la pire version» listado en la biblioteca de ejercicios de Standup France.' },
+        { tema: 'El pitch de tu humor → ejercicio m17-pitch', nota: 'Inspirado en los ejercicios «Résumer son spectacle», «Résumez votre humour» y «le pitch version twitter» listados en la biblioteca de ejercicios de Standup France.' },
+        { tema: 'El punto de vista extraterrestre → creatividad c50', nota: 'Inspirado en el ejercicio «L’extraterrestre» listado en la biblioteca de ejercicios de Standup France.' },
+        { tema: 'La historia que se encoge → creatividad c51', nota: 'Inspirado en el ejercicio «l’histoire qui rétrécit» listado en la biblioteca de ejercicios de Standup France.' },
+        { tema: 'El objeto inesperado → creatividad c52', nota: 'Inspirado en el ejercicio «L’Objet Inattendu» listado en la biblioteca de ejercicios de Standup France.' },
+        { tema: 'Viaje temporal → creatividad c53', nota: 'Inspirado en el ejercicio «Voyage Temporel» listado en la biblioteca de ejercicios de Standup France.' },
+        { tema: 'El ángulo familiar → creatividad c54', nota: 'Inspirado en el ejercicio «l’angle familial» listado en la biblioteca de ejercicios de Standup France.' },
+        { tema: 'El meme → creatividad c55', nota: 'Inspirado en los ejercicios sobre memes y formatos replicables de la biblioteca de ejercicios de Standup France.' },
+        { tema: 'Las siete edades → creatividad c56', nota: 'Inspirado en el ejercicio «les sept âges» listado en la biblioteca de ejercicios de Standup France.' }
       ]
     },
     comoEstaConstruido: {
@@ -4093,7 +4311,7 @@ window.DATA.creatividad = [
         },
         {
           t: '2. Interpretaciones pedagógicas propias',
-          h: 'La organización en módulos y sesiones, la progresión OBSERVAR → ... → PROBAR EN ESCENA, los criterios de autoevaluación de 1 a 5 y las definiciones simplificadas (por ejemplo, presentar 20 "mecanismos del humor" como herramientas de escritura y no como teorías psicológicas) son decisiones de diseño didáctico de este taller.'
+          h: 'La organización en módulos y sesiones, la progresión OBSERVAR → ... → PROBAR EN ESCENA, los criterios de autoevaluación de 1 a 5 y las definiciones simplificadas (por ejemplo, presentar 24 "mecanismos del humor" como herramientas de escritura y no como teorías psicológicas) son decisiones de diseño didáctico de este taller.'
         },
         {
           t: '3. Ejercicios originales y adaptaciones',
@@ -4183,6 +4401,8 @@ window.DATA.creatividad = [
       analisis: [],
       setlists: [],
       jokewebs: [],
+      cadena: [],
+      rutas: {},
       progreso: { leidos: {}, sesiones: {}, modulos: {} },
       favoritos: {},
       ajustes: { modo: 'estudio' }
@@ -4575,6 +4795,23 @@ window.DATA.creatividad = [
       store.scheduleSave();
     },
 
+    toggleCadena: function (fecha) {
+      var arr = store.data.cadena || (store.data.cadena = []);
+      var i = arr.indexOf(fecha);
+      if (i >= 0) arr.splice(i, 1); else arr.push(fecha);
+      arr.sort();
+      store.scheduleSave();
+      return i < 0;
+    },
+    rutaPaso: function (rutaId, pasoKey, done) {
+      var r = store.data.rutas || (store.data.rutas = {});
+      var arr = r[rutaId] || (r[rutaId] = []);
+      var i = arr.indexOf(pasoKey);
+      if (done && i < 0) { arr.push(pasoKey); store.scheduleSave(); }
+      if (!done && i >= 0) { arr.splice(i, 1); store.scheduleSave(); }
+      return arr;
+    },
+
     /* ---------- Estadísticas ---------- */
     stats: function () {
       var d = store.data;
@@ -4621,6 +4858,7 @@ window.DATA.creatividad = [
         analisis: d.analisis.length,
         setlists: d.setlists.length,
         jokewebs: d.jokewebs.length,
+        cadenaDias: (d.cadena || []).length,
         sesionesHechas: sesionesHechas.length,
         modulosLeidos: Object.keys(d.progreso.modulos).length,
         seccionesLeidas: leidos,
@@ -6618,6 +6856,178 @@ window.DATA.creatividad = [
 </script>
 
 <script>
+/* ============================================================
+   RUTAS DE APRENDIZAJE — parcours alternativos con progresión
+   Inspirado en los recorridos por módulo / por orden / por color
+   del curso "El Libro del Stand Up — Nivel 1" de Martín Pugliese
+   y Flor D'Agostino (Referentes del Stand Up), adaptados al mapa
+   de módulos y herramientas de este taller.
+   ============================================================ */
+window.RUTAS = window.RUTAS || [];
+
+window.RUTAS.push(
+  {
+    id: 'desde-cero',
+    emoji: '🧭',
+    titulo: 'Ruta desde cero',
+    duracion: '12 semanas · 3–5 h/semana',
+    sub: 'El recorrido completo por los 18 módulos, con hito semanal.',
+    paraQuien: 'Para quien empieza sin prisa y quiere una base sólida: cada semana cierra con algo escrito y revisado.',
+    pasos: [
+      { k: 's1', tipo: 'Módulo', ref: 'm01', titulo: 'Semana 1 · Materia prima: tu vida y tu raye', accion: 'Lee las secciones y haz los ejercicios m01-temas y m01-raye.', hito: 'Inventario de 10–15 temas con su raye identificado.' },
+      { k: 's2', tipo: 'Módulo', ref: 'm02', titulo: 'Semana 2 · Tu mirada y tu actitud', accion: 'Haz m02-mundo y m02-actitudes: premisas desde las ocho actitudes básicas.', hito: 'Cinco premisas discutibles con actitud visible.' },
+      { k: 's3', tipo: 'Módulo', ref: 'm03', titulo: 'Semana 3 · El catálogo de mecanismos', accion: 'Dos mecanismos por día sobre tus temas. Cierra con el laboratorio de asociaciones.', hito: 'Conexiones guardadas en la biblioteca de material.' },
+      { k: 's4', tipo: 'Módulo', ref: 'm04', titulo: 'Semana 4 · La máquina de chistes', accion: 'm04-maquina, m04-chute y m04-regla3. Analiza dos de tus chistes con el Analizador.', hito: 'Tres chistes completos con setup, remate y tags.' },
+      { k: 's5', tipo: 'Módulo', ref: 'm05', titulo: 'Semana 5 · Bits y transiciones', accion: 'm05-cinco, m05-transiciones y m05-callbacks.', hito: 'Un bit de 2 minutos con transiciones escritas.' },
+      { k: 's6', tipo: 'Módulo', ref: 'm06', titulo: 'Semana 6 · Persona escénica', accion: 'm06-autorretrato y m06-nosoy (quién no eres).', hito: 'Tu persona escénica descrita por dentro y por fuera.' },
+      { k: 's7', tipo: 'Módulo', ref: 'm08', titulo: 'Semana 7 · Reescritura', accion: 'm08-tres, m08-recorte y m08-peor. Ensaya deliberado (m08-ensayo).', hito: 'Un texto pasado por tres versiones documentadas.' },
+      { k: 's8', tipo: 'Módulo', ref: 'm09', titulo: 'Semana 8 · Interpretación', accion: 'm09-actitud, m09-silencios y m09-movimiento. Grábate.', hito: 'Un video de tu bit y una lista de correcciones.' },
+      { k: 's9', tipo: 'Módulo', ref: 'm10', titulo: 'Semana 9 · Tu primer set', accion: 'm10-set5 con el constructor de set lists y su curva de energía.', hito: 'Set de 5 minutos montado y cronometrado.' },
+      { k: 's10', tipo: 'Módulo', ref: 'm15', titulo: 'Semana 10 · Ritmo y voz', accion: 'm15-beat y m15-dieta; m16-grabacion para comparar tomas.', hito: 'El mismo bit, una versión más rápida y más limpia.' },
+      { k: 's11', tipo: 'Módulo', ref: 'm11', titulo: 'Semana 11 · Improvisación y desastres', accion: 'm11-siy, m11-tags y m11-desastres.', hito: 'Protocolos de rescate ensayados en voz alta.' },
+      { k: 's12', tipo: 'Módulo', ref: 'm14', titulo: 'Semana 12 · El circuito', accion: 'm14-plan, m14-set5 y m14-habito. Marca tu mic en el calendario.', hito: 'Primer mic agendado y hábito de los dos minutos instalado.' }
+    ]
+  },
+  {
+    id: 'primer-mic',
+    emoji: '🎤',
+    titulo: 'Ruta: primer mic en 30 días',
+    duracion: '4 semanas · 20 min/día',
+    sub: 'El mínimo viable para subirse a un open mic con material propio (método Nihill: historia primero, hábito de dos minutos).',
+    paraQuien: 'Para quien ya tiene una fecha (o la quiere tener) y necesita priorizar sin abandonar el rigor.',
+    pasos: [
+      { k: 'd1', tipo: 'Módulo', ref: 'm01', titulo: 'Días 1–3 · Temas con raye', accion: 'm01-temas y m01-raye. Elige un solo tema protagonista.', hito: 'Un tema con historia (módulo 14: la historia primero).' },
+      { k: 'd2', tipo: 'Módulo', ref: 'm02', titulo: 'Días 4–6 · Actitud y premisa', accion: 'm02-actitudes: elige LA actitud que define tu mirada sobre el tema.', hito: 'Premisa de una frase con actitud.' },
+      { k: 'd3', tipo: 'Módulo', ref: 'm03', titulo: 'Días 7–10 · Mecanismos de emergencia', accion: 'Solo cuatro: expectativa y sorpresa, exageración, especificidad, regla de tres. Aplica cada uno al tema.', hito: 'Cuatro chistes candidatos.' },
+      { k: 'd4', tipo: 'Herramienta', ref: 'analisis', titulo: 'Día 11 · Chequeo con el Analizador', accion: 'Pega los chistes, etiqueta setup/remate y revisa el diagnóstico.', hito: 'Chistes con ratio y ritmo medidos, no sensaciones.' },
+      { k: 'd5', tipo: 'Módulo', ref: 'm05', titulo: 'Días 12–16 · El bit de dos minutos', accion: 'm05-cinco sobre tu tema. Un callback planeado (m05-callbacks).', hito: 'Bit estructurado de 2 minutos.' },
+      { k: 'd6', tipo: 'Módulo', ref: 'm08', titulo: 'Días 17–20 · Recorte y ensayo', accion: 'm08-recorte y m08-ensayo (grabado).', hito: 'Bit en 1:45 de texto, ensayado de pie.' },
+      { k: 'd7', tipo: 'Herramienta', ref: 'setlist', titulo: 'Días 21–23 · Monta el set', accion: 'Set list de 5: apertura fiable + tu bit + cierre preparado. Revisa la curva de energía.', hito: 'Set list con cierre marcado.' },
+      { k: 'd8', tipo: 'Módulo', ref: 'm14', titulo: 'Días 24–30 · El mic', accion: 'm14-plan (elige el mic y pide turno), m14-diario para después, m14-habito para seguir.', hito: 'Mic hecho y diario de mic rellenado el mismo día.' }
+    ]
+  },
+  {
+    id: 'hilos',
+    emoji: '🎨',
+    titulo: 'Ruta por hilos temáticos (colores)',
+    duracion: ' Flexible · un hilo por vez',
+    sub: 'Los recorridos por color del método Pugliese/D\'Agostino aplicados a este taller: cada hilo desarrolla UN eje de punta a punta, sin mezclar conceptos.',
+    paraQuien: 'Para quien ya recorrió el curso una vez y quiere profundizar por eje, o para quien siente que un solo eje le freina.',
+    pasos: [
+      { k: 'h1', tipo: 'Hilo verde · Actitud', ref: 'm02', titulo: 'Hilo verde 1/3 · La actitud', accion: 'm02-actitudes: las ocho actitudes básicas sobre tus temas.', hito: 'Tu actitud dominante identificada.' },
+      { k: 'h2', tipo: 'Hilo verde · Actitud', ref: 'm06', titulo: 'Hilo verde 2/3 · Persona escénica', accion: 'm06-autorretrato y m06-nosoy.', hito: 'Persona escénica coherente con tu actitud.' },
+      { k: 'h3', tipo: 'Hilo verde · Actitud', ref: 'm12', titulo: 'Hilo verde 3/3 · Actitud y límites', accion: 'm12-distancias: la actitud frente al tema oscuro.', hito: 'Manifiesto personal de límites.' },
+      { k: 'h4', tipo: 'Hilo azul · El chiste', ref: 'm03', titulo: 'Hilo azul 1/4 · Mecanismos', accion: 'Catálogo completo (26 mecanismos) probado sobre tus temas.', hito: 'Tus cuatro mecanismos naturales identificados.' },
+      { k: 'h5', tipo: 'Hilo azul · El chiste', ref: 'm04', titulo: 'Hilo azul 2/4 · La máquina de chistes', accion: 'm04-maquina y m04-retournement.', hito: 'Chistes completos con las dos direcciones de escritura.' },
+      { k: 'h6', tipo: 'Hilo azul · El chiste', ref: 'm15', titulo: 'Hilo azul 3/4 · Ritmo', accion: 'm15-beat, m15-tres y m15-dieta.', hito: 'Chistes con ritmo medido (~92 bpm de referencia).' },
+      { k: 'h7', tipo: 'Hilo azul · El chiste', ref: 'm08', titulo: 'Hilo azul 4/4 · Reescritura', accion: 'm08-tres y m08-peor.', hito: 'Tres versiones comparadas de tu mejor chiste.' },
+      { k: 'h8', tipo: 'Hilo violeta · La escena', ref: 'm09', titulo: 'Hilo violeta 1/3 · Interpretación', accion: 'm09-actitud, m09-silencios, m09-movimiento.', hito: 'Tu bit interpretado, no recitado.' },
+      { k: 'h9', tipo: 'Hilo violeta · La escena', ref: 'm16', titulo: 'Hilo violeta 2/3 · Voz y cuerpo', accion: 'm16-cuerpo y m16-grabacion.', hito: 'Correcciones de voz/cuerpo documentadas en vídeo.' },
+      { k: 'h10', tipo: 'Hilo violeta · La escena', ref: 'm11', titulo: 'Hilo violeta 3/3 · Improvisación', accion: 'm11-siy y m11-publico.', hito: 'Juego con el público ensayado.' },
+      { k: 'h11', tipo: 'Hilo naranja · La carrera', ref: 'm14', titulo: 'Hilo naranja 1/3 · El circuito', accion: 'm14-red y m14-habito.', hito: 'Mapa vivo de mics y hábito diario.' },
+      { k: 'h12', tipo: 'Hilo naranja · La carrera', ref: 'm17', titulo: 'Hilo naranja 2/3 · Profesionalización', accion: 'm17-pitch, m17-mc y m17-evento.', hito: 'Pitch de tu humor en tres formatos.' },
+      { k: 'h13', tipo: 'Hilo naranja · La carrera', ref: 'm18', titulo: 'Hilo naranja 3/3 · Estructura del show', accion: 'm18-arco, m18-opener, m18-bloques, m18-cierre.', hito: 'Arco completo de tu primer show de 15 minutos.' }
+    ]
+  },
+  {
+    id: 'rescate',
+    emoji: '🛠️',
+    titulo: 'Ruta de rescate: material estancado',
+    duracion: '1 semana · para cuando nada funciona',
+    sub: 'Diagnóstico antes que talento: usa las herramientas para encontrar POR QUÉ un material no ríe, y reparalo con método.',
+    paraQuien: 'Para quien tiene material probado que cae, o un set que ya no crece.',
+    pasos: [
+      { k: 'r1', tipo: 'Herramienta', ref: 'analisis', titulo: 'Día 1 · Radiografía', accion: 'Pega el material en el Analizador. Etiqueta cada frase y lee el diagnóstico: densidad de remates, ratio, callback ausente.', hito: 'Mapa de pastillas del material completo.' },
+      { k: 'r2', tipo: 'Módulo', ref: 'm14', titulo: 'Día 2 · El diario de mic', accion: 'm14-diario sobre el último set: hechos, no adjetivos. Diagnóstico entre las cuatro causas (material, orden, tiempo de risa, sala).', hito: 'UNA causa identificada.' },
+      { k: 'r3', tipo: 'Módulo', ref: 'm08', titulo: 'Días 3–4 · Reescritura quirúrgica', accion: 'm08-sketch (mejorar lo establecido) y m08-recorte. Si la causa es la preparación, m08-peor para desbloquear.', hito: 'Versión nueva con historial conservado.' },
+      { k: 'r4', tipo: 'Módulo', ref: 'm15', titulo: 'Día 5 · Ritmo', accion: 'm15-beat y m15-dieta sobre los remates débiles detectados en el día 1.', hito: 'Remates antes de la última palabra.' },
+      { k: 'r5', tipo: 'Módulo', ref: 'm16', titulo: 'Día 6 · Entrega', accion: 'm16-grabacion: la misma toma, dos actitudes distintas. Compara silencios (m16-silencios).', hito: 'Una grabación con la entrega corregida.' },
+      { k: 'r6', tipo: 'Herramienta', ref: 'setlist', titulo: 'Día 7 · Reordenar y volver', accion: 'Reordena la set list con la curva de energía y las comprobaciones. Marca el próximo mic en m14-plan.', hito: 'Material reparado y fecha de prueba.' }
+    ]
+  }
+);
+
+(function () {
+  'use strict';
+
+  var V = {};
+
+  function progreso(rutaId, pasos) {
+    var done = (STORE.data.rutas && STORE.data.rutas[rutaId]) || [];
+    var n = pasos.filter(function (p) { return done.indexOf(p.k) >= 0; }).length;
+    return { done: n, total: pasos.length, pct: pasos.length ? Math.round((n / pasos.length) * 100) : 0 };
+  }
+
+  function linkDe(p) {
+    return '#/' + (p.tipo === 'Herramienta' ? p.ref : 'modulo/' + p.ref);
+  }
+
+  V.render = function (view, actions) {
+    var cards = window.RUTAS.map(function (r) {
+      var pr = progreso(r.id, r.pasos);
+      return '<a class="card rt-card" href="#/ruta/' + r.id + '">' +
+        '<div class="rt-card-head"><span class="rt-emoji">' + r.emoji + '</span>' +
+        '<div><h3>' + r.titulo + '</h3><p class="muted">' + r.duracion + '</p></div></div>' +
+        '<p>' + r.sub + '</p>' +
+        '<div class="rt-bar" role="progressbar" aria-valuenow="' + pr.pct + '" aria-valuemin="0" aria-valuemax="100"><div class="rt-bar-in" style="width:' + pr.pct + '%"></div></div>' +
+        '<p class="muted">' + pr.done + ' de ' + pr.total + ' pasos completados' + (pr.pct === 100 ? ' · ¡ruta completa!' : '') + '</p>' +
+        '</a>';
+    }).join('');
+    view.innerHTML =
+      '<header class="page-head"><p class="page-kicker">Herramientas</p><h2>Rutas de aprendizaje</h2>' +
+      '<p class="page-sub">El mismo taller, cuatro maneras de recorrerlo: por módulo, por objetivo, por hilo temático (los "colores" del método de Pugliese y D\'Agostino) o por necesidad. Cada ruta marca hitos verificables: al cerrar un paso, ya tienes algo hecho.</p></header>' +
+      '<div class="card-grid">' + cards + '</div>' +
+      '<section class="section"><h3>La cadena de práctica</h3><div class="section-body">' +
+      '<p>Cualquier ruta se sostiene sobre lo mismo: no romper la cadena. Marca tus días de práctica (aunque sean los dos minutos de Nihill) en <a href="#/evolucion">Mi evolución</a>; la cadena se dibuja sola.</p>' +
+      '</div></section>';
+  };
+
+  V.renderRuta = function (arg, view, actions) {
+    var r = window.RUTAS.find(function (x) { return x.id === arg; });
+    if (!r) {
+      view.innerHTML = '<header class="page-head"><h2>Ruta no encontrada</h2><p class="page-sub"><a href="#/rutas">Volver a las rutas</a></p></header>';
+      return;
+    }
+    var pr = progreso(r.id, r.pasos);
+    var filas = r.pasos.map(function (p) {
+      var done = ((STORE.data.rutas && STORE.data.rutas[r.id]) || []).indexOf(p.k) >= 0;
+      return '<div class="rt-paso' + (done ? ' done' : '') + '">' +
+        '<label class="rt-check"><input type="checkbox" data-rpaso="' + r.id + '|' + p.k + '"' + (done ? ' checked' : '') + '> <span></span></label>' +
+        '<div class="rt-paso-body">' +
+        '<p class="rt-paso-kicker">' + p.tipo + '</p>' +
+        '<h4><a href="' + linkDe(p) + '">' + p.titulo + '</a></h4>' +
+        '<p>' + p.accion + '</p>' +
+        '<p class="rt-hito"><strong>Hito:</strong> ' + p.hito + '</p>' +
+        '</div></div>';
+    }).join('');
+    view.innerHTML =
+      '<header class="page-head"><p class="page-kicker"><a href="#/rutas">← Rutas de aprendizaje</a></p>' +
+      '<h2>' + r.emoji + ' ' + r.titulo + '</h2>' +
+      '<p class="page-sub">' + r.sub + ' <em>' + r.duracion + '</em>. ' + r.paraQuien + '</p></header>' +
+      '<section class="section"><h3>Progreso: ' + pr.done + ' de ' + pr.total + '</h3><div class="section-body">' +
+      '<div class="rt-bar big" role="progressbar" aria-valuenow="' + pr.pct + '" aria-valuemin="0" aria-valuemax="100"><div class="rt-bar-in" style="width:' + pr.pct + '%"></div></div>' +
+      '</div></section>' +
+      '<div class="rt-lista">' + filas + '</div>' +
+      '<section class="section"><h3>Cómo usar esta ruta</h3><div class="section-body">' +
+      '<ul class="compact">' +
+      '<li>Un paso se cierra cuando su <strong>hito es verificable</strong> (un documento, una grabación, una fecha), no cuando "te lo sientes".</li>' +
+      '<li>Los pasos enlazan a módulos y herramientas: puedes saltar dentro del paso sin perder el hilo.</li>' +
+      '<li>Marca días de práctica en la cadena de <a href="#/evolucion">Mi evolución</a>: la ruta dice hacia dónde; la cadena, cuánto.</li>' +
+      '</ul></div></section>';
+
+    view.querySelectorAll('[data-rpaso]').forEach(function (box) {
+      box.addEventListener('change', function () {
+        var parts = this.getAttribute('data-rpaso').split('|');
+        STORE.rutaPaso(parts[0], parts[1], this.checked);
+        V.renderRuta(arg, view, actions);
+      });
+    });
+  };
+
+  window.RUTAVIEW = V;
+})();
+</script>
+<script>
 /* Seguimiento: Mi recorrido (progreso del programa) y Mi evolución (gráficos locales). */
 (function () {
   'use strict';
@@ -6728,6 +7138,36 @@ window.DATA.creatividad = [
       '<p class="muted">Respuestas de ejercicios evaluadas por mes (últimos ' + keys.length + ' meses). La constancia, no la intensidad, es lo que mueve esta barra.</p>';
   }
 
+  function isoDay(d) {
+    var p = function (n) { return (n < 10 ? '0' : '') + n; };
+    return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate());
+  }
+
+  function cadenaHTML() {
+    var dias = STORE.data.cadena || [];
+    var hoy = new Date();
+    var celdas = '', i, d, iso, on;
+    for (i = 34; i >= 0; i--) {
+      d = new Date(hoy.getFullYear(), hoy.getMonth(), hoy.getDate() - i);
+      iso = isoDay(d);
+      on = dias.indexOf(iso) >= 0;
+      celdas += '<button type="button" class="chain-day' + (on ? ' on' : '') + '" data-cadena="' + iso + '" title="' + iso + '" aria-label="Marcar el ' + iso + '" aria-pressed="' + on + '"></button>';
+    }
+    var actual = 0, record = 0, run = 0;
+    dias.forEach(function (iso, idx) {
+      var prev = idx > 0 ? dias[idx - 1] : null;
+      var contigua = prev && (new Date(iso) - new Date(prev)) === 86400000;
+      run = contigua ? run + 1 : 1;
+      if (run > record) record = run;
+    });
+    for (i = 0; i < 365; i++) {
+      iso = isoDay(new Date(hoy.getFullYear(), hoy.getMonth(), hoy.getDate() - i));
+      if (dias.indexOf(iso) >= 0) actual++; else if (i > 0) break;
+    }
+    return '<div class="chain-grid">' + celdas + '</div>' +
+      '<p class="muted">Últimas 5 semanas: toca un día para marcarlo o desmarcarlo. Cadena actual: <strong>' + actual + ' día' + (actual === 1 ? '' : 's') + '</strong> · Récord: <strong>' + record + '</strong> · Total marcado: <strong>' + dias.length + '</strong>. Método de las cruces de Jerry Seinfeld: no rompas la cadena (ver ejercicio m14-habito).</p>';
+  }
+
   P.renderEvolucion = function (view, actions) {
     var st = STORE.stats();
     var pendientes = window.DATA.creatividad.length + 0;
@@ -6748,6 +7188,7 @@ window.DATA.creatividad = [
       '<section class="section"><h3>Autoevaluación media por criterio</h3><div class="section-body">' + chartBarras(st.medias) + '</div></section>' +
       '<section class="section"><h3>Curva de evolución</h3><div class="section-body">' + chartLinea(st.serie) + '</div></section>' +
       '<section class="section"><h3>Actividad por mes</h3><div class="section-body">' + chartMensual(st.serie) + '</div></section>' +
+      '<section class="section"><h3>Cadena de práctica (Seinfeld)</h3><div class="section-body">' + cadenaHTML() + '</div></section>' +
       '<section class="section"><h3>Última actividad</h3><div class="section-body"><ul>' +
       '<li>Última modificación de tu cuaderno: ' + UTIL.fmtDate(STORE.data.meta.modificado) + '</li>' +
       '<li>Módulos completos: ' + st.modulosLeidos + ' de ' + window.DATA.modulos.length + '</li>' +
@@ -6755,6 +7196,12 @@ window.DATA.creatividad = [
       '</ul></div></section>';
 
     if (window.EXPORTER) window.EXPORTER.mount(actions, { type: 'progreso', titulo: 'Mi evolución — estadísticas' });
+    view.querySelectorAll('[data-cadena]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        STORE.toggleCadena(this.getAttribute('data-cadena'));
+        P.renderEvolucion(view, actions);
+      });
+    });
   };
 
   window.PROGRESS = P;
@@ -7105,11 +7552,13 @@ window.DATA.creatividad = [
     'analisis': function (a, arg) { ANALYSIS.render(view, a, arg); },
     'setlist': function (a, arg) { SETLISTS.render(view, a, arg); },
     'jokeweb': function (a, arg) { JOKEWEB.render(view, a, arg); },
+    'rutas': function (a) { RUTAVIEW.render(view, a); },
+    'ruta': function (a, arg) { RUTAVIEW.renderRuta(arg, view, a); },
     'bibliografia': function (a) { COURSE.renderBibliografia(view, a); },
     'ajustes': function (a) { A.renderAjustes(view, a); }
   };
 
-  var NAV_KEYS = ['inicio', 'recorrido', 'curso', 'sesiones', 'creatividad', 'ideas', 'chistes', 'bits', 'personaje', 'textos', 'analisis', 'setlist', 'jokeweb', 'evolucion', 'bibliografia', 'ajustes'];
+  var NAV_KEYS = ['inicio', 'recorrido', 'curso', 'sesiones', 'creatividad', 'ideas', 'chistes', 'bits', 'personaje', 'textos', 'analisis', 'setlist', 'jokeweb', 'rutas', 'evolucion', 'bibliografia', 'ajustes'];
 
   function route() {
     var hash = window.location.hash.replace(/^#\/?/, '') || 'inicio';

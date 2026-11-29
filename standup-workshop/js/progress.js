@@ -108,6 +108,36 @@
       '<p class="muted">Respuestas de ejercicios evaluadas por mes (últimos ' + keys.length + ' meses). La constancia, no la intensidad, es lo que mueve esta barra.</p>';
   }
 
+  function isoDay(d) {
+    var p = function (n) { return (n < 10 ? '0' : '') + n; };
+    return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate());
+  }
+
+  function cadenaHTML() {
+    var dias = STORE.data.cadena || [];
+    var hoy = new Date();
+    var celdas = '', i, d, iso, on;
+    for (i = 34; i >= 0; i--) {
+      d = new Date(hoy.getFullYear(), hoy.getMonth(), hoy.getDate() - i);
+      iso = isoDay(d);
+      on = dias.indexOf(iso) >= 0;
+      celdas += '<button type="button" class="chain-day' + (on ? ' on' : '') + '" data-cadena="' + iso + '" title="' + iso + '" aria-label="Marcar el ' + iso + '" aria-pressed="' + on + '"></button>';
+    }
+    var actual = 0, record = 0, run = 0;
+    dias.forEach(function (iso, idx) {
+      var prev = idx > 0 ? dias[idx - 1] : null;
+      var contigua = prev && (new Date(iso) - new Date(prev)) === 86400000;
+      run = contigua ? run + 1 : 1;
+      if (run > record) record = run;
+    });
+    for (i = 0; i < 365; i++) {
+      iso = isoDay(new Date(hoy.getFullYear(), hoy.getMonth(), hoy.getDate() - i));
+      if (dias.indexOf(iso) >= 0) actual++; else if (i > 0) break;
+    }
+    return '<div class="chain-grid">' + celdas + '</div>' +
+      '<p class="muted">Últimas 5 semanas: toca un día para marcarlo o desmarcarlo. Cadena actual: <strong>' + actual + ' día' + (actual === 1 ? '' : 's') + '</strong> · Récord: <strong>' + record + '</strong> · Total marcado: <strong>' + dias.length + '</strong>. Método de las cruces de Jerry Seinfeld: no rompas la cadena (ver ejercicio m14-habito).</p>';
+  }
+
   P.renderEvolucion = function (view, actions) {
     var st = STORE.stats();
     var pendientes = window.DATA.creatividad.length + 0;
@@ -128,6 +158,7 @@
       '<section class="section"><h3>Autoevaluación media por criterio</h3><div class="section-body">' + chartBarras(st.medias) + '</div></section>' +
       '<section class="section"><h3>Curva de evolución</h3><div class="section-body">' + chartLinea(st.serie) + '</div></section>' +
       '<section class="section"><h3>Actividad por mes</h3><div class="section-body">' + chartMensual(st.serie) + '</div></section>' +
+      '<section class="section"><h3>Cadena de práctica (Seinfeld)</h3><div class="section-body">' + cadenaHTML() + '</div></section>' +
       '<section class="section"><h3>Última actividad</h3><div class="section-body"><ul>' +
       '<li>Última modificación de tu cuaderno: ' + UTIL.fmtDate(STORE.data.meta.modificado) + '</li>' +
       '<li>Módulos completos: ' + st.modulosLeidos + ' de ' + window.DATA.modulos.length + '</li>' +
@@ -135,6 +166,12 @@
       '</ul></div></section>';
 
     if (window.EXPORTER) window.EXPORTER.mount(actions, { type: 'progreso', titulo: 'Mi evolución — estadísticas' });
+    view.querySelectorAll('[data-cadena]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        STORE.toggleCadena(this.getAttribute('data-cadena'));
+        P.renderEvolucion(view, actions);
+      });
+    });
   };
 
   window.PROGRESS = P;

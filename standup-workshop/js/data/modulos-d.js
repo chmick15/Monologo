@@ -82,6 +82,20 @@ window.DATA.modulos.push(
       consejos: ['Los primeros candidatos: adjetivos decorativos, "bastante", "prácticamente", frases de contexto duplicadas.', 'Cuenta los remates: si pierdes alguno, recortaste de más.'],
       criterios: ['¿Lograste el objetivo de recorte?', '¿El texto recortado es más rápido de decir en voz alta?'] },
 
+    { id: 'm08-peor', titulo: 'La peor versión',
+      objetivo: 'Desbloquear la reescritura por la vía inversa (ejercicio «la pire version» de Standup France): escribir a propósito la peor versión posible para ver el material desde fuera.',
+      duracion: '10–15 min',
+      consigna: `<p>Toma un texto que tengas atascado (te gusta a medias, no ríe, no lo sueltas). Escríbele LA PEOR VERSIÓN POSIBLE: exagera sus defectos (contexto interminable, explicaciones, clichés, remate anticipado) sin cambiar el tema. Léela en voz alta y ríete. Después responde: ¿qué defecto mío de verdad aparece ampliado en la peor versión? Ese defecto, con nombre, es la reescritura pendiente. Cierra con la versión 3: la buena, escrita justo después de saber qué combatir.</p>`,
+      fields: [
+        { key: 'original', label: 'El texto atascado (resumen o pegado)', ph: '', tall: true },
+        { key: 'peor', label: 'La peor versión posible (a propósito, con orgullo)', ph: '', tall: true },
+        { key: 'defectos', label: 'Mis defectos reales amplificados en la peor versión', ph: '', tall: true },
+        { key: 'buena', label: 'La versión 3 (la buena, ya desbloqueada)', ph: '', tall: true }
+      ],
+      ejemplo: [{ label: 'Muestra (inventada para este curso)', text: 'Texto atascado: el bit de la boda con discurso.\nPeor versión: "En la boda había gente. Comían. Yo hice un discurso. El discurso trataba de los novios. Todos se rieron porque el discurso era gracioso. Fin".\nDefectos reales ampliados: 1) cuento el marco y no la escena (nada ocurre, solo informo); 2) explico el chiste en vez de montarlo; 3) el remate no reencuadra: solo cierra.\nVersión 3: "Hice el discurso de mi hermana. Sobreviví. Mi cuñado también, aunque dejó de llamarme tío: ahora soy «el que improvisa»."' }],
+      consejos: ['La peor versión es un diagnóstico vestido de parodia: no la escribas con humor, escríbala con precisión.', 'Si la peor versión te da risa, anota por qué: a veces el desastre encontró un mecanismo que la buena había escondido.'],
+      criterios: ['¿La peor versión amplifica defectos concretos del texto, no defectos genéricos?', '¿Identificaste al menos un defecto con nombre propio?', '¿La versión 3 corrige específicamente ese defecto?'] },
+
     { id: 'm08-sketch', titulo: 'Mejorar un sketch establecido',
       objetivo: 'Diagnosticar y mejorar un texto que ya consideras terminado.',
       duracion: '25–30 min',

@@ -165,7 +165,15 @@ window.DATA.modulos.push(
         <li><strong>Máximo dos frases:</strong> a partir de la tercera ya es un discurso. Una sola frase verdadera pesa más.</li>
         <li><strong>Del mismo tema del set:</strong> la chuta emocional reencuadra el material que la sala acaba de reír, no abre un tema nuevo.</li>
         <li><strong>Sin pedir nada:</strong> no es una moraleja ni un aplauso pedido. Es una verdad dicha al pasar.</li>
-      </ul>` }
+      </ul>` },
+    { t: 'El micrófono, el pie y el escenario', h: `
+      <p>La logística escénica que el curso de Pugliese y D'Agostino dedica a una clase entera, porque los desastres técnicos cuestan más risas que los chistes malos. Tres operaciones, ensayadas antes de necesitarlas:</p>
+      <ul class="compact">
+        <li><strong>Sacar el micrófono del pie</strong> es el primer gesto que ve la sala. Ensáyalo: una mano firme, sin mirar el mic, mientras dices tu primera frase. El gesto torpe se ve desde la última fila y contagia nervio.</li>
+        <li><strong>La distancia al mic:</strong> puño + muñeca entre la rejilla y tu boca. Más cerca satura; más lejos te obliga a gritar y pierdes matices. Cuando gires la cabeza para un act-out, gira con el mic: el volumen del personaje no debe depender de dónde miras.</li>
+        <li><strong>El pie y el cable:</strong> ocupa tu espacio en los primeros segundos (dónde está el pie, por dónde baja el cable). Decidirlo antes de la primera frase libera la cabeza para el texto; descubrirlo en pleno bit produce mudanzas incómodas y chistes pisados.</li>
+      </ul>
+      <p>Y la regla general: cada sala es distinta (altura del mic, sonido, monitores). Antes de tu turno, mira cómo suenan los demás y ajusta tu distancia mental. Preguntar al técnico nunca resta profesionalidad (módulo 14: etiqueta del circuito).</p>` }
   ],
   ejercicios: [
     { id: 'm16-cuerpo', titulo: 'A · Los tres puntos del escenario',
@@ -320,8 +328,22 @@ window.DATA.modulos.push(
       ],
       ejemplo: [{ label: 'Muestra (inventada para este curso)', text: 'Material: 34 min verificados (bits m04, m05) + 12 min en pruebas = falta una hora; plan: 2 meses de mics a 4 por semana.\nSala: 45 butacas, 120 €/noche.\nPresupuesto: 120 alquiler + 60 técnico + 80 promoción = 260 € → entrada a 10 € con 60 % de ocupación cubre y deja margen para invitados.' }],
       consejos: ['El presupuesto se hace antes del entusiasmo, no después: es lo que separa un show de un capricho.', 'Rehaz el dossier cada tres meses: el material crece y la sala correcta cambia con él.'],
-      criterios: ['¿El inventario distingue minutos verificados de minutos en pruebas?', '¿El precio de entrada cubre el presupuesto con un 60 % de ocupación (número, no esperanza)?', '¿Los cinco puntos del contrato están en una lista cerrada y firmable?'] }
+      criterios: ['¿El inventario distingue minutos verificados de minutos en pruebas?', '¿El precio de entrada cubre el presupuesto con un 60 % de ocupación (número, no esperanza)?', '¿Los cinco puntos del contrato están en una lista cerrada y firmable?'] },
+
+    { id: 'm17-pitch', titulo: 'E · El pitch de tu humor',
+      objetivo: 'Resumir tu humor en tres formatos (ejercicios «résumer son spectacle», «résumez votre humour» y «le pitch version twitter» de Standup France): una frase, 30 segundos y un tuit.',
+      duracion: '15–20 min',
+      consigna: `<p>El pitch no vende el show: orienta al que escucha (un productor, un programa, una sala) sobre qué va a ver. Escribe tu humor en tres formatos. 1) La frase (una línea, sin nombres de cómicos ajenos): «Hago stand-up sobre… con una mirada…». 2) Los 30 segundos (40–60 palabras): qué temas, qué actitud, qué el espectador se lleva. 3) El tuit (280 caracteres): la versión con un chiste tuyo dentro, no una descripción de chistes. Prueba de fuego: díselo a alguien que nunca te ha visto y pídele que resuma qué hace tu humor; si su resumen se parece al tuyo, funciona.</p>`,
+      fields: [
+        { key: 'frase', label: 'La frase (una línea)', ph: 'Hago stand-up sobre… con una mirada…', tall: true },
+        { key: 'treinta', label: 'Los 30 segundos (40–60 palabras)', ph: '', tall: true },
+        { key: 'tuit', label: 'El tuit (280 caracteres, con un chiste dentro)', ph: '', tall: true },
+        { key: 'prueba', label: 'La prueba: qué respondió alguien que no te ha visto', ph: '', tall: true }
+      ],
+      ejemplo: [{ label: 'Muestra (inventada para este curso)', text: 'Frase: «Hago stand-up sobre la burocracia emocional: todo lo que gestionamos mal, con acta firmada».\n30 segundos: «Cuento mi vida como si fuera un trámite: la mudanza con acta, el luto con formulario, la familia con comisión mixta. Humor de gestión: torpe, documentado y con incidencias. Sales pensando que tu desorden doméstico, al menos, no tiene expediente».\nTuit: «Mi gimnasio me cobra por no ir. Es el único sitio donde mi inactividad genera facturas. El ayuntamiento lo intenta, pero aún no le sale el papeleo. Stand-up sobre la burocracia emocional, viernes, 19:00».\nPrueba: respondió «lo de los papeles y las emociones» — el núcleo aguantó.' }],
+      consejos: ['Prohibido citar cómicos ajenos en el pitch («es como X pero…»): describe TU territorio, no una comparación de mercado.', 'Los tres formatos deben decir lo mismo con distinta longitud: si el tuit contradice a la frase, el pitch está roto.'],
+      criterios: ['¿Los tres formatos son coherentes entre sí?', '¿El tuit contiene un chiste real, no una descripción?', '¿La prueba con terceros confirma que el núcleo llega?'] }
   ],
-  resultado: 'Un kit de MC completo y cronometrado, un protocolo de interacción con plan B probado con personas reales, tres chistes adaptados a un evento con blanco justificado y el dossier completo de un unipersonal (material, sala, presupuesto, título y contrato). Más un cambio de criterio: el nivel profesional se sube con material verificado, no con material nuevo.'
+  resultado: 'Un kit de MC completo y cronometrado, un protocolo de interacción con plan B probado con personas reales, tres chistes adaptados a un evento con blanco justificado, el dossier completo de un unipersonal (material, sala, presupuesto, título y contrato) y el pitch de tu humor en tres formatos. Más un cambio de criterio: el nivel profesional se sube con material verificado, no con material nuevo.'
 }
 );

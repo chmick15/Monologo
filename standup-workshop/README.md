@@ -1,6 +1,6 @@
 # Taller de Stand-Up — Laboratorio personal de escritura de comedia
 
-Aplicación web **100 % local, interactiva y en español** para aprender a escribir stand-up desde cero: manual, curso de 18 módulos, programa guiado de 8 sesiones, taller de creatividad (48 ejercicios), cuaderno personal con historial de versiones, herramientas para preparar sets de 2, 5, 10 y 15 minutos y un banco de herramientas de análisis y estructura (analizador de textos con pastillas, constructor de set lists, telarañas de chistes y gráficas de evolución).
+Aplicación web **100 % local, interactiva y en español** para aprender a escribir stand-up desde cero: manual, curso de 18 módulos, programa guiado de 8 sesiones, taller de creatividad (56 ejercicios), cuaderno personal con historial de versiones, herramientas para preparar sets de 2, 5, 10 y 15 minutos y un banco de herramientas de análisis y estructura (analizador de textos con pastillas, constructor de set lists, telarañas de chistes y gráficas de evolución).
 
 Sin cuentas, sin backend, sin APIs externas. Todo lo que escribes se guarda en tu propio navegador.
 
@@ -32,14 +32,15 @@ No se necesita conexión a internet: no hay fuentes, librerías ni recursos exte
 | Sección | Contenido |
 |---|---|
 | **Mi recorrido** | Panorama del programa: progreso de lectura de los 18 módulos y de las 8 sesiones. |
-| **Curso** | 18 módulos completos (M01 materia prima → M10 construcción de set, M11 improvisación, M12 humor negro, M13 comedia de situación, M14 open mics, M15 ritmo del chiste, M16 voz/cuerpo/silencio, M17 profesionalización, M18 estructura del show), con teoría en secciones marcables, ejemplos y ejercicios interactivos. El M03 incluye el laboratorio con los 20 mecanismos del humor. |
+| **Curso** | 18 módulos completos (M01 materia prima → M10 construcción de set, M11 improvisación, M12 humor negro, M13 comedia de situación, M14 open mics, M15 ritmo del chiste, M16 voz/cuerpo/silencio, M17 profesionalización, M18 estructura del show), con teoría en secciones marcables, ejemplos y ejercicios interactivos. El M03 incluye el laboratorio con los 24 mecanismos del humor. |
 | **Sesiones** | 8 sesiones guiadas progresivas (la primera, de 90–120 min, con 12 ejercicios paso a paso, A–L) con autoevaluación de 5 afirmaciones. |
-| **Creatividad diaria** | 48 ejercicios originales en 20 categorías y 3 niveles, con generador aleatorio, filtros y favoritos. |
+| **Creatividad diaria** | 56 ejercicios originales en 20 categorías y 3 niveles, con generador aleatorio, filtros y favoritos. |
 | **Cuaderno personal** | Banco de ideas, banco de chistes, biblioteca de bits, ficha de persona escénica editable y biblioteca de textos con 8 estados, historial de versiones, comparación lado a lado y restauración. |
 | **Analizador de textos** (Herramientas) | Editor de análisis estructural: pega un texto, divídelo en frases y etiqueta cada una con pastillas de color (observación, contexto, premisa, setup, desvío, remate, tag, act-out, pausa, callback, chuta). Genera métricas (palabras, número y densidad de remates, ratio setup/remate, minutos estimados) y un diagnóstico automático. |
 | **Set lists** (Herramientas) | Constructor de set lists con catálogo de tu material (bits, chistes, textos, ideas), duración y energía por elemento, curva de energía SVG, comprobaciones automáticas (apertura floja, cierre sin marcar, total fuera del objetivo) y notas del día. |
+| **Rutas de aprendizaje** | 4 recorridos con progresión e hitos: Desde cero (12 semanas), Primer mic en 30 días, Los hilos de Pugliese (recorrido por colores: tópicos, actitud, premisa, persona escénica, el chiste) y Kit de rescate (1 semana). Cada paso enlaza su módulo o herramienta y se marca al completarse; el progreso se guarda y se muestra en cada ruta. |
 | **Joke Web** (Herramientas) | Telaraña de chistes según Sally Holloway: tema al centro, hasta 10 ramas, colisiones entre ramas convertibles en chistes y envío directo al banco de ideas. |
-| **Mi evolución** | Estadísticas locales y gráficos sencillos (barras por criterio, línea de evolución de la media de autoevaluación, actividad mensual de respuestas evaluadas). |
+| **Mi evolución** | Estadísticas locales y gráficos sencillos (barras por criterio, línea de evolución de la media de autoevaluación, actividad mensual de respuestas evaluadas) y cadena de práctica estilo Seinfeld: rejilla de 35 días marcables con racha, récord y total. |
 | **Bibliografía** | Fuentes reales verificadas y sección «Cómo está construido este curso». |
 | **Ajustes** | Exportar/importar copia JSON, exportar a PDF, documentación de guardado y reinicio con doble confirmación. |
 
@@ -75,13 +76,13 @@ standup-workshop/
 ├── taller-standup-unsoloarchivo.html   Versión todo-en-uno: mismo código con CSS y JS incrustados (370 KB, cero dependencias externas). Basta con descargar ese único archivo y abrirlo; no necesita la carpeta js/ ni styles.css.
 ├── README.md             Este archivo
 ├── test-store.node.js    Prueba de persistencia fuera del navegador (solo desarrollo)
-├── test-carga.node.js    Prueba de carga de los 22 scripts con DOM simulado (solo desarrollo)
+├── test-carga.node.js    Prueba de carga de los 23 scripts con DOM simulado (solo desarrollo)
 └── js/
     ├── data/             Contenido pedagógico (datos, no lógica)
     │   ├── modulos-a.js … modulos-g.js   Módulos 1–18
-    │   ├── mechanisms.js   Los 20 mecanismos del humor
+    │   ├── mechanisms.js   Los 24 mecanismos del humor
     │   ├── sesiones.js     Las 8 sesiones guiadas
-    │   ├── creatividad.js  Los 48 ejercicios de creatividad
+    │   ├── creatividad.js  Los 56 ejercicios de creatividad
     │   └── biblio.js       Bibliografía y transparencia pedagógica
     ├── store.js          Persistencia (localStorage) y capa de datos
     ├── render.js         Motor de tarjetas de ejercicio
@@ -91,6 +92,7 @@ standup-workshop/
     ├── analysis.js       Analizador de textos: frases, pastillas, métricas, diagnóstico
     ├── setlist.js        Constructor de set lists: catálogo, energía, comprobaciones
     ├── jokeweb.js        Telarañas de chistes (Joke Web) y colisiones
+    │   ├── rutas.js          Rutas de aprendizaje con progresión e hitos
     ├── progress.js       Recorrido y evolución (gráficos)
     ├── exporter.js       Maqueta editorial para PDF/imprimir
     └── app.js            Router, temporizador, búsqueda, modos, inicio, ajustes
@@ -102,7 +104,7 @@ Separación de responsabilidades: **contenido** (`js/data/`), **presentación** 
 
 ## Fuentes y transparencia
 
-El contenido se basa en los enfoques documentados de Judy Carter (*The New Comedy Bible*), Greg Dean (*Step by Step to Stand-Up Comedy*), Gene Perret (*The New Comedy Writing Step by Step*), Steve Kaplan (*The Hidden Tools of Comedy*), Gonzalo Valderrama (*Del Raye a la Rutina*), Kristof Micholt (*Manual de Stand Up I–II*), Sally Holloway (*The Serious Guide to Joke Writing*), David Nihill (*Do You Talk Funny?*) y Stephen Rosenfield (*Mastering Stand-Up*), y usa las páginas de ejercicios de Standup France como inspiración pedagógica (enlaces concretos en la sección Bibliografía de la app).
+El contenido se basa en los enfoques documentados de Judy Carter (*The New Comedy Bible*), Greg Dean (*Step by Step to Stand-Up Comedy*), Gene Perret (*The New Comedy Writing Step by Step*), Steve Kaplan (*The Hidden Tools of Comedy*), Gonzalo Valderrama (*Del Raye a la Rutina*), Kristof Micholt (*Manual de Stand Up I–II*), Sally Holloway (*The Serious Guide to Joke Writing*), David Nihill (*Do You Talk Funny?*), Stephen Rosenfield (*Mastering Stand-Up*) y el curso *El Libro del Stand Up — Nivel 1* de Martín Pugliese y Flor D’Agostino (Referentes del Stand Up), y usa las páginas de ejercicios de Standup France como inspiración pedagógica (enlaces concretos en la sección Bibliografía de la app).
 
 No se reproducen textos protegidos de esos libros ni de esos sitios: los ejercicios son originales o adaptaciones propias, los ejemplos son ficticios y la sección «Cómo está construido este curso» dentro de la aplicación distingue cada capa. No es un curso oficial de ninguno de esos autores o sitios.
 
@@ -114,7 +116,7 @@ Requieren Node.js; no son parte de la aplicación y pueden borrarse sin afectarl
 
 ```bash
 node test-store.node.js   # 32 comprobaciones de la capa de persistencia
-node test-carga.node.js   # carga de los 22 scripts en orden con DOM simulado
+node test-carga.node.js   # carga de los 23 scripts en orden con DOM simulado
 ```
 
 Las interacciones puramente de navegador (diálogo de impresión/PDF, descarga del JSON, `confirm()` de borrados, temporizador en tiempo real, layout responsivo) solo pueden verificarse abriendo la aplicación en un navegador; no hay ninguna automatizada para ellas.

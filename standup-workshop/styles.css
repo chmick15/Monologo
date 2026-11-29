@@ -788,3 +788,31 @@ body.mode-study .only-practice { display: block; }
 .jw-colision-form { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
 .jw-colision-form .in { max-width: 260px; }
 .jw-x { font-weight: 800; color: #c62828; }
+
+/* ---------- Rutas de aprendizaje ---------- */
+.rt-card { background: #fff; border: 1px solid #e4e0ec; border-radius: 12px; padding: 14px 16px; box-shadow: 0 1px 4px rgba(60,40,100,.06); display: flex; flex-direction: column; gap: 8px; }
+.rt-card-head { display: flex; align-items: center; gap: 10px; }
+.rt-emoji { font-size: 1.5rem; }
+.rt-card h3 { margin: 0; font-size: 1.02rem; }
+.rt-meta { font-size: .78rem; color: #666; }
+.rt-desc { font-size: .88rem; color: #444; margin: 0; }
+.rt-bar { background: #ece7f4; border-radius: 999px; height: 10px; overflow: hidden; }
+.rt-bar-in { background: #663399; height: 100%; }
+.rt-bar.big { height: 14px; }
+.rt-lista { list-style: none; padding: 0; margin: 0; }
+.rt-paso { display: flex; align-items: flex-start; gap: 10px; padding: 10px 12px; border: 1px solid #e4e0ec; border-radius: 10px; margin-bottom: 8px; background: #fff; }
+.rt-paso.done { background: #f3eefb; border-color: #d9cdf0; }
+.rt-check { margin-top: 3px; }
+.rt-paso-body { flex: 1; }
+.rt-paso-kicker { font-size: .72rem; font-weight: 700; color: #663399; text-transform: uppercase; letter-spacing: .05em; }
+.rt-paso-body h4 { margin: 2px 0 4px; font-size: .95rem; }
+.rt-paso-body p { margin: 0; font-size: .85rem; color: #555; }
+.rt-hito { display: inline-block; margin-top: 6px; font-size: .74rem; color: #2e7d32; font-weight: 700; }
+.rt-uso { background: #fbfaff; border: 1px dashed #cfc7e0; border-radius: 10px; padding: 12px 14px; font-size: .88rem; color: #444; }
+
+/* ---------- Cadena de práctica (Seinfeld) ---------- */
+.chain-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; max-width: 300px; }
+.chain-day { aspect-ratio: 1; border-radius: 6px; border: 1px solid #ddd; background: #fff; cursor: pointer; padding: 0; font-size: .6rem; color: #999; }
+.chain-day:hover { border-color: #663399; }
+.chain-day.on { background: #2e7d32; border-color: #2e7d32; color: #fff; font-weight: 700; }
+.chain-stats { font-size: .85rem; color: #555; margin: 8px 0; }
