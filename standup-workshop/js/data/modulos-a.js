@@ -9,6 +9,7 @@ window.DATA.modulos = window.DATA.modulos || [];
 window.DATA.modulos.push(
 {
   id: 'm01',
+  slug: 'materia-prima',
   num: '01',
   titulo: 'Materia prima: encontrar temas',
   sub: 'La comedia no nace en el escenario: nace en tu vida cotidiana.',
@@ -144,6 +145,7 @@ Realidad: tengo una caja de cables «por si acaso» que me he mudado a tres piso
 
 {
   id: 'm02',
+  slug: 'mirada-comica',
   num: '02',
   titulo: 'Mirada cómica: encontrar ángulos',
   sub: 'Cualquier tema está gastado. Ningún ángulo lo está.',

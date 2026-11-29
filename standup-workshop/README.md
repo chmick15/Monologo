@@ -52,6 +52,7 @@ No se necesita conexión a internet: no hay fuentes, librerías ni recursos exte
 - **Búsqueda global** (Ctrl/Cmd + K) sobre tu contenido (ideas, chistes, bits, textos, ficha de personaje, sets, análisis, joke webs y respuestas guardadas) y sobre todo el curso (módulos, sesiones, 90+62 ejercicios, mecanismos, glosario y bibliografía), con filtro por ámbito, búsqueda sin acentos y multi-palabra, resaltado, navegación por teclado (↑ ↓ + Enter) y búsquedas recientes.
 - **Exportación PDF** con maqueta editorial A4 independiente de la pantalla (usa «Guardar como PDF» del navegador): módulo, sesión, ejercicio, persona escénica, texto, bit, set, cuaderno completo o resumen de progreso.
 - **Autosave** con indicador de estado (Guardando… / Guardado · hora / Error) y fecha de última actividad.
+- **URLs legibles y numeración por fases**: cada módulo tiene dirección propia tipo `#/modulo/estructura-show` (los identificadores clásicos `m01`…`m20` siguen funcionando) y numeración moderna por fase (1.1 … 4.7), con el número clásico visible como referencia (n.º 19) en el encabezado, el PDF y el buscador.
 - **Historial de ejercicios**: los ejercicios se pueden repetir sin perder las respuestas anteriores (se pueden restaurar o borrar).
 
 ---

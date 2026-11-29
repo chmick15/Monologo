@@ -10,6 +10,7 @@ window.DATA.modulos = window.DATA.modulos || [];
 window.DATA.modulos.push(
 {
   id: 'm18',
+  slug: 'estructura-show',
   num: '18',
   titulo: 'Estructura del show: del set al espectáculo',
   sub: 'Un conjunto de bits es un catálogo; un show es un viaje. Este módulo es el arquitecto.',
@@ -120,6 +121,7 @@ window.DATA.modulos.push(
 window.DATA.modulos.push(
 {
   id: 'm19',
+  slug: 'grabacion-autoevaluacion',
   num: '19',
   titulo: 'Grabación y autoevaluación: la sala de verdad es tu móvil',
   sub: 'Lo que crees que dijiste, lo que dijiste y lo que el público oyó son tres cosas distintas. Este módulo las pone en la misma mesa.',
@@ -205,6 +207,7 @@ window.DATA.modulos.push(
 },
 {
   id: 'm20',
+  slug: 'aprender-maestros',
   num: '20',
   titulo: 'Aprender de los maestros: visión activa de los especiales clásicos',
   sub: 'Ver comedia como fan ya lo haces. Este módulo enseña a verla como artesano: con ficha, lápiz y preguntas.',

@@ -16,7 +16,7 @@
       var hechas = m.ejercicios.filter(function (ex) { return (STORE.getEx(ex.id).respuestas || []).length; }).length;
       return '<article class="rec-row">' +
         '<span class="rec-mic' + (STORE.isModuloDone(m.id) ? ' on' : '') + '" aria-hidden="true">\uD83C\uDF99\uFE0F</span>' +
-        '<span class="rec-titulo"><a href="#/modulo/' + m.id + '">M' + m.num + ' · ' + UTIL.esc(m.titulo) + '</a></span>' +
+        '<span class="rec-titulo"><a href="#/modulo/' + (m.slug || m.id) + '" title="Módulo ' + parseInt(m.num, 10) + ' de 20">' + UTIL.numModulo(m) + ' · ' + UTIL.esc(m.titulo) + '</a></span>' +
         '<span class="rec-bar"><span class="progress-track"><span class="progress-fill" style="width:' + pct + '%"></span></span></span>' +
         '<span class="rec-dato">' + leidas + '/' + m.secciones.length + ' secciones · ' + hechas + '/' + m.ejercicios.length + ' ejercicios' + (STORE.isModuloDone(m.id) ? ' · ✓ estudiado' : '') + '</span>' +
         '</article>';

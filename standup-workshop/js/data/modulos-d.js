@@ -7,6 +7,7 @@ window.DATA.modulos = window.DATA.modulos || [];
 window.DATA.modulos.push(
 {
   id: 'm08',
+  slug: 'reescritura',
   num: '08',
   titulo: 'Reescritura y edición',
   sub: 'El oficio está en la segunda pasada, no en la primera.',
@@ -130,6 +131,7 @@ window.DATA.modulos.push(
 
 {
   id: 'm09',
+  slug: 'interpretacion-escenica',
   num: '09',
   titulo: 'Interpretación escénica',
   sub: 'El texto es la mitad del espectáculo. La otra mitad eres tú.',
@@ -233,6 +235,7 @@ window.DATA.modulos.push(
 
 {
   id: 'm10',
+  slug: 'construir-set',
   num: '10',
   titulo: 'Construir un set de stand-up',
   sub: 'De la colección de piezas a un espectáculo con forma.',

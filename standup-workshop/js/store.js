@@ -14,6 +14,13 @@
       return (prefix ? prefix + '-' : '') + s;
     },
     nowISO: function () { return new Date().toISOString(); },
+    numModulo: function (m) {
+      if (!m || !m.num) return '';
+      var n = parseInt(m.num, 10);
+      var fase = n >= 14 ? 4 : n >= 9 ? 3 : n >= 5 ? 2 : 1;
+      var base = [0, 0, 4, 8, 13][fase];
+      return fase + '.' + (n - base);
+    },
     fmtDate: function (iso) {
       if (!iso) return '—';
       try {

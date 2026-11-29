@@ -111,7 +111,7 @@
     'recorrido': function (a) { PROGRESS.renderRecorrido(view, a); },
     'curso': function (a) { COURSE.renderCurso(view); },
     'glosario': function (a) { GLOSARIOVIEW.render(view, a); },
-    'modulo': function (a, arg) { COURSE.renderModulo(arg, view, a); },
+    'modulo': function (a, arg) { var mm = window.DATA.modulos.find(function (x) { return x.id === arg || x.slug === arg; }); COURSE.renderModulo(mm ? mm.id : arg, view, a); },
     'sesiones': function (a) { COURSE.renderSesiones(view); },
     'sesion': function (a, arg) { COURSE.renderSesion(arg, view, a); },
     'creatividad': function (a) { CREATIVITY.render(view, a); },
@@ -526,7 +526,7 @@
       (D.modulos || []).forEach(function (m) {
         var blob = blobDe({ titulo: m.titulo, sub: m.sub, objetivo: m.objetivo, comoUsarlo: m.comoUsarlo, secciones: m.secciones, resultado: m.resultado });
         if (matchBlob(blob, words)) {
-          hits.push({ tipo: 'Módulo ' + (m.num || ''), pagina: '#/modulo/' + m.id, anchor: '', titulo: m.titulo, texto: blob });
+          hits.push({ tipo: 'Módulo ' + (UTIL.numModulo(m) || m.num), pagina: '#/modulo/' + (m.slug || m.id), anchor: '', titulo: m.titulo, texto: blob });
         }
         (m.ejercicios || []).forEach(function (ex) {
           var eb = blobDe(ex, ['fields']);

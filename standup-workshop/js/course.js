@@ -4,8 +4,8 @@
 
   var C = {};
 
-  function head(num, titulo, sub) {
-    return '<header class="page-head"><p class="page-kicker">Curso · Módulo ' + num + '</p>' +
+  function head(kicker, titulo, sub) {
+    return '<header class="page-head"><p class="page-kicker">Curso · ' + kicker + '</p>' +
       '<h2>' + titulo + '</h2>' + (sub ? '<p class="page-sub">' + sub + '</p>' : '') + '</header>';
   }
 
@@ -39,12 +39,12 @@
           '<div class="module-list">' + enFase.map(function (m) {
             var pctM = pctModulo(m);
             return '<details class="module-card" id="mod-' + m.id + '">' +
-              '<summary><span class="module-num">' + m.num + '</span>' +
+              '<summary><span class="module-num" title="Módulo ' + parseInt(m.num, 10) + ' de ' + mods.length + '">' + UTIL.numModulo(m) + '</span>' +
               '<span class="module-titles"><strong>' + UTIL.esc(m.titulo) + '</strong><em>' + UTIL.esc(m.sub) + '</em></span>' +
               '<span class="module-pct">' + pctM + ' %</span></summary>' +
               '<div class="module-body"><p><strong>Objetivo:</strong> ' + m.objetivo + '</p>' +
               '<p class="module-meta">' + m.secciones.length + ' secciones de teoría · ' + m.ejercicios.length + ' ejercicios interactivos</p>' +
-              '<a class="btn" href="#/modulo/' + m.id + '">Abrir el módulo</a></div></details>';
+              '<a class="btn" href="#/modulo/' + (m.slug || m.id) + '">Abrir el módulo</a></div></details>';
           }).join('') + '</div></section>';
       }).join('');
     view.innerHTML = html;
@@ -71,7 +71,7 @@
       terminos.map(function (g) { return '<a class="gl-link" href="#/glosario">' + UTIL.esc(g.t) + '</a>'; }).join('') + '</p></div></section>' : '';
 
     view.innerHTML =
-      head(m.num, m.titulo, m.sub) +
+      head('Fase ' + (parseInt(m.num, 10) >= 14 ? 'IV' : parseInt(m.num, 10) >= 9 ? 'III' : parseInt(m.num, 10) >= 5 ? 'II' : 'I') + ' · Módulo ' + UTIL.numModulo(m) + ' (n.º ' + parseInt(m.num, 10) + ')', m.titulo, m.sub) +
       '<div class="page-intro"><p><strong>Objetivo del módulo:</strong> ' + m.objetivo + '</p>' +
       (m.comoUsarlo ? '<p><strong>Cómo usarlo:</strong> ' + m.comoUsarlo + '</p>' : '') +
       '<button type="button" class="btn btn-ghost" data-mod-done>' + (STORE.isModuloDone(m.id) ? '✓ Módulo estudiado (clic para desmarcar)' : 'Marcar módulo completo') + '</button></div>' +
@@ -100,7 +100,7 @@
     RENDER.renderInto(view.querySelector('#mod-exercises'), m.ejercicios, { meta: false });
     if (m.id === 'm10') mountSets(view);
 
-    if (window.EXPORTER) window.EXPORTER.mount(actions, { type: 'modulo', id: m.id, titulo: 'Módulo ' + m.num + ' — ' + m.titulo });
+    if (window.EXPORTER) window.EXPORTER.mount(actions, { type: 'modulo', id: m.id, titulo: 'Módulo ' + UTIL.numModulo(m) + ' — ' + m.titulo + ' (n.º ' + parseInt(m.num, 10) + ')' });
   };
 
   function renderMechanisms(container) {

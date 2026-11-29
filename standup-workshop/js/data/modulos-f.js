@@ -13,6 +13,7 @@ window.DATA.modulos = window.DATA.modulos || [];
 window.DATA.modulos.push(
 {
   id: 'm15',
+  slug: 'ritmo-chiste',
   num: '15',
   titulo: 'El ritmo del chiste: la música del habla',
   sub: 'Un chiste es significado y también música: el significado sorprende, la música aterriza.',
@@ -125,6 +126,7 @@ window.DATA.modulos.push(
 
 {
   id: 'm16',
+  slug: 'voz-cuerpo-silencio',
   num: '16',
   titulo: 'Voz, cuerpo y silencio: la interpretación avanzada',
   sub: 'El principiante se mueve para llenar; el avanzado se mueve para narrar. Este módulo entrena lo que la sala ve y oye antes de entender.',
@@ -222,6 +224,7 @@ window.DATA.modulos.push(
 
 {
   id: 'm17',
+  slug: 'vivir-del-standup',
   num: '17',
   titulo: 'Vivir del stand-up: MC, eventos y producción',
   sub: 'Del open mic gratuito al show propio: la segunda mitad del oficio no es escrita, se gestiona.',

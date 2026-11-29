@@ -7,6 +7,7 @@ window.DATA.modulos = window.DATA.modulos || [];
 window.DATA.modulos.push(
 {
   id: 'm03',
+  slug: 'mecanismos-humor',
   num: '03',
   titulo: 'Mecanismos del humor',
   sub: 'Por qué una situación puede provocar risa: el catálogo de herramientas.',
@@ -60,6 +61,7 @@ window.DATA.modulos.push(
 
 {
   id: 'm04',
+  slug: 'construccion-chistes',
   num: '04',
   titulo: 'Construcción de chistes',
   sub: 'De la premisa al remate: la ingeniería del chiste.',
@@ -177,6 +179,7 @@ window.DATA.modulos.push(
 
 {
   id: 'm05',
+  slug: 'storytelling-bits',
   num: '05',
   titulo: 'Storytelling y construcción de bits',
   sub: 'De la frase suelta a la secuencia que sostiene dos minutos.',

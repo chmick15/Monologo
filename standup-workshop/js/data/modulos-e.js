@@ -11,6 +11,7 @@ window.DATA.modulos = window.DATA.modulos || [];
 window.DATA.modulos.push(
 {
   id: 'm11',
+  slug: 'improvisacion',
   num: '11',
   titulo: 'Improvisación para monologuistas',
   sub: 'El texto es el mapa; la improvisación es saber conducir cuando el mapa no sirve.',
@@ -119,6 +120,7 @@ window.DATA.modulos.push(
 
 {
   id: 'm12',
+  slug: 'humor-negro',
   num: '12',
   titulo: 'Humor negro: técnica, ética y dosificación',
   sub: 'El territorio difícil no está prohibido: está sin firmar. Este módulo es el topógrafo.',
@@ -240,6 +242,7 @@ window.DATA.modulos.push(
 
 {
   id: 'm13',
+  slug: 'comedia-situacion',
   num: '13',
   titulo: 'Comedia de situación: sketch y personajes',
   sub: 'Cuando la gracia no está en el remate sino en el mundo que se descontrola.',
@@ -364,6 +367,7 @@ window.DATA.modulos.push(
 
 {
   id: 'm14',
+  slug: 'open-mics',
   num: '14',
   titulo: 'Open mics y vida en el circuito',
   sub: 'El texto se escribe solo; el monologuista se escribe en la sala.',

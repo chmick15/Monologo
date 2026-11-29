@@ -7,6 +7,7 @@ window.DATA.modulos = window.DATA.modulos || [];
 window.DATA.modulos.push(
 {
   id: 'm06',
+  slug: 'persona-escenica',
   num: '06',
   titulo: 'Crear tu persona escénica',
   sub: 'El personaje que el público recuerda: no una impostura, una selección de ti.',
@@ -128,6 +129,7 @@ window.DATA.modulos.push(
 
 {
   id: 'm07',
+  slug: 'estilo-propio',
   num: '07',
   titulo: 'Encontrar tu estilo',
   sub: 'Qué hace reconocible tu escritura cuando te leen sin firma.',

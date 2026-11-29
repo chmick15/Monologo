@@ -62,7 +62,7 @@
     if (spec.type === 'modulo') {
       var m = window.DATA.modulos.find(function (x) { return x.id === spec.id; });
       if (!m) return null;
-      html = cabecera('Módulo ' + m.num + ' — ' + m.titulo, m.sub);
+      html = cabecera('Módulo ' + UTIL.numModulo(m) + ' (n.º ' + parseInt(m.num, 10) + ') — ' + m.titulo, m.sub);
       html += bloque('Objetivo', m.objetivo);
       if (m.comoUsarlo) html += bloque('Cómo usarlo', m.comoUsarlo);
       m.secciones.forEach(function (s) {
