@@ -1,6 +1,6 @@
 /* ============================================================
    LABORATORIO DE CREATIVIDAD DIARIA
-   32 ejercicios originales · 16 categorías · 3 niveles
+   40 ejercicios originales · 16 categorías · 3 niveles
    ============================================================ */
 window.DATA = window.DATA || {};
 
@@ -275,5 +275,70 @@ window.DATA.creatividad = [
   ejemplo:'"Querido grupo de WhatsApp: te escribo a las 2:14 de la madrugada, otra vez. No sé cómo llegamos aquí. Bueno, sí: tú empezaste con las fotos de atardeceres."',
   variantes:['Carta de amor a una aplicación.','Carta de reclamo a tu espalda (a los 25 años te escribes…).'],
   consejos:['Los detalles cronológicos y materiales ("a las 2:14") son lo que hace real la relación.'],
-  fields:[{key:'carta',label:'La carta',ph:'',tall:true}] }
+  fields:[{key:'carta',label:'La carta',ph:'',tall:true}] },
+
+// --- Comparaciones ---
+{ id:'c33', titulo:'«Es como…» forzado', cat:'Comparaciones', nivel:'Principiante', duracion:'5 min',
+  explicacion:'La comparación absurda (el «c\'est comme» de los ejercicios de Standup France) funciona cuando comparte un solo rasgo real y aplasta los demás. Entrena el salto lateral.',
+  consigna:'Escribe cinco frases del tipo «X es como Y porque…» donde X sea algo de tu vida cotidiana y Y algo de otro universo (medieval, animal, burocrático, cosmético). Solo cuenta la comparación si comparte UN rasgo exacto.',
+  ejemplo:'"La fila del banco es como una romería medieval: todos avanzan por fe, nadie sabe qué hay al final y hay un santo al que todos le rezan."',
+  variantes:['Tu trabajo es como un videojuego de los 90.','Tu familia es como un equipo de fútbol de tercera.','El grupo de WhatsApp es como un imperio decadente.'],
+  consejos:['Si compartes dos rasgos, la comparación gana precisión pero pierde sorpresa: elige el rasgo más injusto.','El «porque» es el chiste: sin justificación absurda es solo un símil.'],
+  fields:[{key:'como',label:'Tus cinco «es como»',ph:'1) …',tall:true}] },
+
+{ id:'c34', titulo:'El manual de mi oficio', cat:'Observación cotidiana', nivel:'Intermedio', duracion:'8 min',
+  explicacion:'El humor del propio trabajo (el «Ce que je fais…» de Standup France) funciona porque nadie mejor que tú conoce sus rituales absurdos — y todo oficio tiene rituales absurdos.',
+  consigna:'Describe tu trabajo (o tu rol en la casa) como si fuera un manual de instrucciones para alienígenas: tres pasos con su jerga técnica, y una advertencia de seguridad ridícula que sea cierta.',
+  ejemplo:'"Paso 3: convierte dos hojas de cálculo en una reunión de una hora. Advertencia: si alguien pregunta \'¿y esto para qué sirve?\', activa el modo presentación y eleva el tono un 20 %."',
+  variantes:['El manual de tu hobby más absurdo.','El manual de tu rol familiar (el que organiza las cenas).'],
+  consejos:['La jerga técnica real de tu oficio ya es graciosa para quien no la conoce: no la traduzcas.','La advertencia ridícula debe poder cumplirse literalmente.'],
+  fields:[{key:'manual',label:'El manual',ph:'',tall:true}] },
+
+{ id:'c35', titulo:'Turismo forzado', cat:'Escritura autobiográfica', nivel:'Principiante', duracion:'6 min',
+  explicacion:'Los viajes concentran el material: tú fuera de tu rutina es un personaje nuevo en un escenario prestado. Standup France lo usa como ejercicio de arranque.',
+  consigna:'Piensa en tu último viaje (o escapada) y escribe cinco cosas que SOLO pasan de vacaciones: comportamientos tuyos o ajenos que en casa serían absurdos y allí pasaron desapercibidos. Remata el mejor con una frase.',
+  ejemplo:'"De vacaciones como desayunar con una cerveza a las 10 y me parece equilibrado, porque el sistema me dice que el zumo de naranja es el exceso."',
+  variantes:['La playa.','La montaña.','Ese viaje en el que todo salió mal y lo contamos riéndonos.'],
+  consejos:['Lo gracioso no es el lugar: es que tú te conviertas en otra persona al llegar.','El remate funciona con el contraste «en casa esto sería escandaloso».'],
+  fields:[{key:'viaje',label:'Tus cinco «solo de vacaciones»',ph:'',tall:true}] },
+
+{ id:'c36', titulo:'La explotación del remate', cat:'Punchlines', nivel:'Avanzado', duracion:'10 min',
+  explicacion:'Una buena broma merece que se le dedique tiempo (principio de Standup France): un remate que funciona contiene más remates dentro, todavía no extraídos.',
+  consigna:'Toma un chiste tuyo que ya funcione y extrae cinco variantes cambiando UNA sola cosa cada vez: el blanco, el detalle concreto, el formato (noticia, telegrama, reseña), el punto de vista o el remate final. No borres el original: compáralas.',
+  ejemplo:'"Original: «Mi médico me mandó reducir el estrés. Le dije que era un método caro.»\nVariante de formato: «Novedad médica: el estrés se reduce. No el mío, pero se reduce.»\nVariante de punto de vista: el mismo chiste dicho por la secretaria de la consulta."',
+  variantes:['Explota un remate de otro cómico (sin copiar el texto: solo el mecanismo).','Explota la última frase graciosa que dijiste en una conversación.'],
+  consejos:['Cambia solo una cosa por variante: si cambias dos, no sabrás qué mejoró.','Algunas variantes serán peores que el original: eso también es información.'],
+  fields:[{key:'original',label:'El chiste original',ph:'',tall:true},{key:'variantes',label:'Las cinco variantes',ph:'',tall:true}] },
+
+{ id:'c37', titulo:'Motor sin inspiración', cat:'Improvisación escrita', nivel:'Principiante', duracion:'5 min',
+  explicacion:'Escribir sin inspiración es la disciplina central del oficio (Standup France lo repite como mantra): el músculo no puede depender del ánimo.',
+  consigna:'Ponte un temporizador de 5 minutos y escribe diez frases sobre lo que ves ahora mismo desde donde estás: objetos, sonidos, tu propia postura. Prohibido borrar y prohibido juzgar. La frase número 10 suele ser la mejor: es la que ya no está vigilada.',
+  ejemplo:'"Mi lámpara parpadea con la regularidad de quien solo quiere llamar la atención sin asumir las consecuencias."',
+  variantes:['Diez frases sobre tu última conversación.','Diez frases sobre lo que te preocupa ahora mismo.'],
+  consejos:['La frase 1 a la 5 son calentamiento: no las cuentan.','Si crees que una frase no es graciosa, escríbela igual: el juicio se activa después del temporizador.'],
+  fields:[{key:'frases',label:'Las diez frases',ph:'',tall:true}] },
+
+{ id:'c38', titulo:'El dicho saboteado', cat:'Juegos de palabras', nivel:'Intermedio', duracion:'7 min',
+  explicacion:'El desvío de expresiones hechas (el «détournement d\'expression» de Standup France) funciona porque el refrán lleva su ritmo propio: la sala espera el final oficial y recibe el tuyo.',
+  consigna:'Escribe cinco dichos, refranes o frases hechas y cámbiales el final (o una palabra clave) para que digan una verdad tuya. El giro debe aparecer en la última palabra: el principio del dicho se queda intacto.',
+  ejemplo:'"Más vale pájaro en mano… que diez años pagando su nido." — «Quien duerme despierta… a las cuatro de la tarde con el móvil en la cara.»',
+  variantes:['Frases de anuncios publicitarios.','Frases de tu infancia (las de tus padres).','Citas motivacionales de LinkedIn.'],
+  consejos:['El refrán completo debe ser reconocible: si tienes que explicarlo, no es saboteo, es adivinanza.','La gracia vive en la última palabra: todo lo anterior es la rampa.'],
+  fields:[{key:'dichos',label:'Tus cinco dichos saboteados',ph:'',tall:true}] },
+
+{ id:'c39', titulo:'Ternario exprés', cat:'Regla de tres', nivel:'Intermedio', duracion:'6 min',
+  explicacion:'El ternario es el patrón rítmico más estable del humor (ver módulo 15): dos confirmaciones y una rotura. Entrenarlo en corto lo convierte en reflejo.',
+  consigna:'Escribe cinco ternarios exprés sobre tu semana: los dos primeros elementos confirman un patrón normal y el tercero lo rompe. Restricción: el tercer elemento debe ser el más corto de los tres.',
+  ejemplo:'"Esta semana hice tres cosas adultas: pagar el alquiler, pedir cita médica y llorar en el pasillo del súper mirando los precios del aceite."',
+  variantes:['Ternarios sobre un familiar.','Ternarios sobre tu trabajo.','Ternarios sobre tus hábitos digitales.'],
+  consejos:['Si el tercero es el más largo, hay reparación pendiente: córtalo a la mitad.','Los dos primeros deben ser creíbles hasta el aburrimiento.'],
+  fields:[{key:'ternarios',label:'Los cinco ternarios',ph:'',tall:true}] },
+
+{ id:'c40', titulo:'El robo honrado de forma', cat:'Cambios de perspectiva', nivel:'Avanzado', duracion:'10 min',
+  explicacion:'Las formas del chiste (paraprosdokian, switcheroo, símil absurdo: ver módulo 15) son moldes públicos: robar la forma es legítimo, robar el contenido no.',
+  consigna:'Elige dos formas del catálogo (paraprosdokian y switcheroo, por ejemplo) y produce dos chistes tuyos en cada una, sobre temas tuyos. Al final escribe en una frase qué forma te sale más natural y qué forma te obliga a material nuevo.',
+  ejemplo:'"Paraprosdokian: «Yo no procrastino: rindo mejor bajo presión, y la he citado para el domingo por la noche.»\nSwitcheroo: «En mi casa mi gato tiene horarios y yo un calendario que él aprueba.»',
+  variantes:['Dos chistes en formato rant.','Dos chistes en formato de repetición (eco de una frase anterior).'],
+  consejos:['El molde no hace el chiste: llena el molde con un detalle que sea exclusivamente tuyo.','La frase final del ejercicio (tu forma natural) es información de carrera: guárdala.'],
+  fields:[{key:'forma1',label:'Forma 1 · dos chistes tuyos',ph:'',tall:true},{key:'forma2',label:'Forma 2 · dos chistes tuyos',ph:'',tall:true},{key:'sintesis',label:'Mi forma natural (y la que me obliga a material nuevo)',ph:'',tall:true}] }
 ];

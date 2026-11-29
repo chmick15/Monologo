@@ -178,7 +178,7 @@
       }).join('') + '</tbody></table>';
       html += '<p class="p-meta">Estas cifras reflejan tu propia autoevaluación, no una medida objetiva de talento.</p>';
     } else if (spec.type === 'creatividad') {
-      html = cabecera('Laboratorio de creatividad — enunciados', '32 ejercicios');
+      html = cabecera('Laboratorio de creatividad — enunciados', window.DATA.creatividad.length + ' ejercicios');
       html += window.DATA.creatividad.map(function (ex) { return ejPrint(ex, false); }).join('');
     } else if (spec.type === 'bibliografia') {
       var b = window.DATA.biblio;

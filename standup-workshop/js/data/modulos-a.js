@@ -63,7 +63,11 @@ Realidad: tengo una caja de cables «por si acaso» que me he mudado a tres piso
         <li><strong>Obsesiones:</strong> aquello en lo que piensas más de lo razonable. Si tú te obsesionas con algo, puedes llevar al público a obsesionarse contigo.</li>
         <li><strong>Recuerdos de infancia y adolescencia:</strong> funcionan porque todos los del público pasaron por aquello, pero tú tienes los detalles exactos.</li>
         <li><strong>Gente que conoces:</strong> el payaso de la oficina, el familiar que siempre dice lo mismo. Ojo: cambia nombres, mezcla rasgos y protégete. El objetivo no es ajusticiar a nadie, es retratar patrones.</li>
-      </ul>` }
+      </ul>` },
+    { t: 'El raye: la herida que se convierte en material', h: `
+      <p>El monologuista colombiano Gonzalo Valderrama, en <em>Del Raye a la Rutina</em>, pone nombre a la materia prima más honesta del stand-up: <strong>el raye</strong>. Un raye es la fisura que dejan en la cabeza los dolores cotidianos —la rabia, el desamor, el olvido, la frustración que no se resolvió— esa cosa que te sigue rondando meses después y que ya no puedes contar en una cena porque «sigue vivo» (ver bibliografía).</p>
+      <p>La tesis de Valderrama invierte el orden habitual del taller: no buscas material en tu vida y ya; <strong>empiezas por lo que te duele</strong>, porque el raye reúne las tres condiciones del mejor material: te obsesiona (tendrás versiones nuevas durante años), te importa de verdad (la sala lo nota) y tiene punto de vista natural (nadie es neutro con su propio raye). La rutina, en este marco, no es «contar un chiste sobre algo»: es <strong>convertir el raye en algo que puedes sostener, mirar y rematar</strong> — la comedia como forma de hablar a través de los demonios interiores en vez de hablar de ellos.</p>
+      <div class="inset"><strong>Diferencia con la queja:</strong> el raye contado como queja pide permiso a la sala («no soy yo, es él»); el raye convertido en rutina se hace cargo («esto me pasa, así reacciono, así de absurdo es»). La queja busca aliados; la rutina, complicidad. El mismo contenido, dos relaciones distintas con el público.</div>` }
   ],
 
   ejercicios: [
@@ -120,7 +124,19 @@ Realidad: tengo una caja de cables «por si acaso» que me he mudado a tres piso
       ],
       ejemplo: [{ label: 'Muestra (inventada para este curso)', text: 'Instituto: estuve a punto de representar "Hamlet" con un cómic de lectura rápida porque nadie había leído la obra, incluido yo.\nConflicto: impostar cultura frente a reconocer la ignorancia en público.\nMejor detalle: el momento en que el profesor me pregunta qué significa "ser o no ser" y digo "es un dilema de transporte".' }],
       consejos: ['Las historias que ya funciona en cenas son las que el público de un bar aceptará antes.', 'Anota siempre el mejor detalle: la escena vive ahí.'],
-      criterios: ['¿Hay conflicto (algo que querer y algo que lo impide)?', '¿Puedes señalar un detalle que solo tú sabes?'] }
+      criterios: ['¿Hay conflicto (algo que querer y algo que lo impide)?', '¿Puedes señalar un detalle que solo tú sabes?'] },
+        { id: 'm01-raye', titulo: 'E · Inventario de rayes',
+      objetivo: 'Identificar los dolores no resueltos que ya tienes encima y elegir el primero a convertir en material.',
+      duracion: '20–30 min',
+      consigna: `<p>Sin buscarles la gracia todavía, lista hasta diez rayes tuyos: cosas que te siguen rondando, frustraciones vivas, desamores, rabias pequeñas que ya deberías haber soltado. Para cada uno anota su edad (cuándo empezó) y si sigue activo. Después elige el más activo y escribe: qué pasó (hechos), cómo reaccionas tú cuando vuelve a pasar (tu patrón), y una primera frase que lo diga en voz alta como lo dirías en un escenario — no como queja, haciéndote cargo.</p>`,
+      fields: [
+        { key: 'rayes', label: 'Los rayes (con su edad)', ph: '1) … (empezó en 20XX, sigue activo)', tall: true },
+        { key: 'elegido', label: 'El raye elegido: hechos y tu patrón', ph: '', tall: true },
+        { key: 'frase', label: 'La primera frase (haciéndote cargo, no quejándote)', ph: '', tall: true }
+      ],
+      ejemplo: [{ label: 'Muestra (inventada para este curso)', text: 'Raye elegido: mi grupo de amigos del barrio organiza planes y los cancela. Edad: 7 años, activísimo.\nPatrón: sigo proponiendo planes y preparándome como si fuera el primero.\nPrimera frase: «Mi plan de sábado lleva siete años en producción. Es el proyecto más ambicioso de mi grupo de amigos y el único que nunca sale.»' }],
+      consejos: ['Un raye con más de dos años de antigüedad es mejor material que uno reciente: tiene capas y tiene obsesión.', 'Si un raye duele demasiado para contarlo hoy, anótalo igual: está en la lista y la lista espera.'],
+      criterios: ['¿Hay al menos seis rayes con edad y estado?', '¿El raye elegido tiene hechos y patrón (no solo emoción)?', '¿La primera frase te hace cargo del problema en vez de pedir permiso?'] },
   ],
 
   resultado: 'Una biblioteca inicial con al menos 20–50 ideas personales clasificadas (vergonzosos, absurdos, frustraciones, hábitos, contradicciones, obsesiones y tres historias candidatas a bit). Guarda todo: lo usarás en los módulos 02, 04, 05 y 06.'

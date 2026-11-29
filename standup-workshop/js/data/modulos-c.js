@@ -31,7 +31,16 @@ window.DATA.modulos.push(
         <li><strong>Comportamiento:</strong> cómo reaccionas (qué haces cuando algo sale mal). Es lo que el público <em>ve</em>, más que lo que dices.</li>
         <li><strong>Relación con el conflicto:</strong> huyes, atacas, te haces el tonto, negocias, te rindes con estilo.</li>
         <li><strong>Relación con el público:</strong> ¿eres el que confiesa, el que acusa, el que explica, el que se rinde?</li>
-      </ul>` }
+      </ul>` },
+    { t: 'Del raye a la persona escénica: la voz del adolorido', h: `
+      <p>El marco de Gonzalo Valderrama aporta una pieza que la teoría clásica de la persona escénica no desarrolla: <strong>la persona escénica como procesamiento del raye</strong> (ver bibliografía). Su frase central —la comedia es «hablar a través de los demonios interiores»— define un tipo de persona escénica reconocible al instante: no el que posee un estilo, sino el que <strong>tiene heridas visibles y ha aprendido a manejarlas en público</strong>. Al que la sala escucha de verdad es al que está convirtiendo su dolor en algo manipulable, en tiempo real, delante de todos.</p>
+      <p>Qué añade esto a tu ficha de persona escénica:</p>
+      <ul class="compact">
+        <li><strong>El punto de vista del adolorido:</strong> tu persona escénica no necesita ser «graciosa» por naturaleza; necesita una relación reconocible con lo que le duele. El público identifica la fisura y la expectativa queda instalada: ¿cómo va a manejar este tipo ESTO?</li>
+        <li><strong>La repetición como firma:</strong> el mismo raye contado de formas distintas durante años no es material repetido: es el personaje mostrando su mecanismo de afrontamiento, que evoluciona contigo.</li>
+        <li><strong>La honestidad como autoridad:</strong> quien nombra su fisura gana permiso para el chiste más duro. La persona escénica del adolorido puede ir más lejos en el humor negro (módulo 12) que cualquier otra, porque la sala sabe de dónde viene.</li>
+      </ul>
+      <div class="inset"><strong>Cruce con el módulo 01:</strong> el ejercicio «E · Inventario de rayes» te dio la materia. Aquí la pregunta es distinta: no «qué me duele», sino «quién soy yo cuando lo cuento». La persona escénica es la respuesta consistente a esa segunda pregunta.</div>` }
   ],
 
   ejercicios: [
@@ -84,7 +93,20 @@ window.DATA.modulos.push(
       fields: [{ key: 'experiencia', label: 'La experiencia', ph: '' }, { key: 'tres', label: 'Las tres versiones', ph: 'El que se justifica: …\nEl sarcástico: …\nEl que se rinde con elegancia: …', tall: true }],
       ejemplo: [{ label: 'Muestra (inventada para este curso)', text: 'Experiencia: quemé la cena de aniversario.\nEl que se justifica: "El manual decía 45 minutos. Nadie aclara que son 45 minutos EXISTIENDO".\nEl sarcástico: "Sí, salió humo. Es lo que hay cuando combinas cocina y confianza".\nEl que se rinde: "Apagué el horno, apagué la vela y dijimos: aniversario de sangre fría".' }],
       consejos: ['No juzgues todavía: el objetivo es oír las tres voces.', 'La versión más natural probablemente se parece a tu persona escénica real.'],
-      criterios: ['¿Se oyen tres voces distintas?', '¿Puedes señalar cuál es la tuya?'] }
+      criterios: ['¿Se oyen tres voces distintas?', '¿Puedes señalar cuál es la tuya?'] },
+        { id: 'm06-raye', titulo: 'La voz del adolorido',
+      objetivo: 'Definir quién eres tú en el escenario cuando cuentas lo que te duele, y fijarlo en la ficha de persona escénica.',
+      duracion: '20–30 min',
+      consigna: `<p>Toma el raye que trabajaste en el módulo 01 (o el más activo de tu lista). Responde: 1) ¿qué relación tienes con tu raye cuando lo cuentas (lo escondes, lo exhibes, lo peleas, le haces la comedia)?; 2) ¿qué espera la sala de ti cuando dices que vas a hablar de eso?; 3) escribe tres frases de «voz del adolorido»: la misma herida contada con tu punto de vista, haciéndote cargo y sin pedir permiso. Por último, decide si esta voz es parte de tu ficha de persona escénica y escribe la línea que se añade a la ficha.</p>`,
+      fields: [
+        { key: 'relacion', label: 'Mi relación con mi raye en el escenario', ph: '', tall: true },
+        { key: 'expectativa', label: 'Qué espera la sala de mí cuando lo cuento', ph: '', tall: true },
+        { key: 'frases', label: 'Las tres frases de la voz del adolorido', ph: '', tall: true },
+        { key: 'ficha', label: 'La línea que añado a mi ficha de persona escénica', ph: '', tall: true }
+      ],
+      ejemplo: [{ label: 'Muestra (inventada para este curso)', text: 'Relación: lo exhibo, pero disfrazado de logística: cuento el abandono como si fuera un problema de agenda.\nEspera la sala: que me rompa un poco. Cuando no me rompo, se aburren.\nFrases: «Mi padre no faltaba a nada: al fútbol, al trabajo, a la casa nueva. Lo del cumpleaños era material descartable.» «Aprendí a pedir perdón por existir con una eficiencia que hoy admiro.» «Lo mío no fue un abandono: fue una externalización temprana.»\nLínea de ficha: «Cuenta las heridas como si fueran informes de gestión: la distancia ES el personaje.»' }],
+      consejos: ['La voz del adolorido no es triste: es el mecanismo que usas para sobrevivir a lo tuyo, contado tal cual. Ese mecanismo, visto de fuera, ya es cómico.', 'Si las tres frases piden permiso o explican demasiado, son queja: reescribe haciéndote cargo.'],
+      criterios: ['¿La relación con el raye está nombrada (esconder, exhibir, pelear, comedia)?', '¿Las tres frases se hacen cargo sin pedir permiso?', '¿La línea de ficha es específica tuya (otra persona no podría firmarla)?'] },
   ],
 
   resultado: 'Una ficha de persona escénica editable, guardada en "Mi personaje": contradicciones, defecto recurrente, punto de vista y relación con el público. Revisita la ficha cada mes: debe evolucionar con tu práctica.'

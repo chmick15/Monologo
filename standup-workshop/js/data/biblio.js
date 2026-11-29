@@ -29,6 +29,34 @@
         enlace: 'https://www.kaplancomedy.com/product/book/',
         etiquetaEnlace: 'Página oficial de Steve Kaplan',
         aportacion: 'Comedia basada en el personaje: contradicciones entre la imagen que uno quiere proyectar y la realidad interior, objetivos, comportamientos y conflicto como motores del humor. En este curso, su influencia está en el Módulo 06 (contradicción central, defecto como superpoder) y en el Módulo 07 (estilo personal).'
+      },
+      {
+        autor: 'Jimmy Carr, Amanda Baker y Abi Grant',
+        titulo: 'On Jokes (or, why everything you know about comedy is wrong): The Hidden Mechanics of Funny (2026)',
+        enlace: 'https://www.jimmycarr.com/product/on-jokes/',
+        etiquetaEnlace: 'Página oficial de Jimmy Carr',
+        aportacion: 'Codificación del chiste como lenguaje con gramática propia: componentes separables (premisa, ángulo, preparación, desvío, remate, tag), catálogo de formas recurrentes (paraprosdokian, switcheroo, símil, rant, repetición, chiste largo) y ritmo métrico del texto hablado (palabra clave sobre el pulso, ~92 bpm conversacionales). En este curso, su influencia está en el Módulo 15 (ritmo, anatomía extendida y economía del chiste) y refuerza el Módulo 04 (construcción).'
+      },
+      {
+        autor: 'Gonzalo Valderrama',
+        titulo: 'Del Raye a la Rutina: guía de comedia para seres adoloridos (Planeta, 2024)',
+        enlace: 'https://www.planetadelibros.com.co/libro-del-raye-a-la-rutina/390156',
+        etiquetaEnlace: 'Ficha en Planeta de Libros',
+        aportacion: 'El marco hispanohablante del stand-up: «el raye» como la fisura que dejan los dolores cotidianos (rabia, desamor, olvido) y la rutina como su conversión en material manejable; la comedia como forma de sanación y de hablar a través de los demonios interiores. En este curso, su influencia está en el Módulo 01 (el raye como materia prima), el Módulo 06 (la persona escénica del adolorido) y el Módulo 14 (el heckling).'
+      },
+      {
+        autor: 'Kristof Micholt',
+        titulo: 'Manual de Stand Up I: ¿Cómo Hacer Stand Up? Escritura y Actuación (2020)',
+        enlace: 'https://www.amazon.com/Manual-Stand-Up-Escritura-Actuaci%C3%B3n/dp/9877086581',
+        etiquetaEnlace: 'Ficha en Amazon',
+        aportacion: 'Método en español para principiantes: extraer el humor de la propia vida, escribirlo y convertirlo en una primera rutina; escritura y actuación nivel 1. En este curso, su influencia está en los Módulos 01 a 04 (de la vida al primer chiste verificado) y en el Módulo 09 (actuación).'
+      },
+      {
+        autor: 'Kristof Micholt',
+        titulo: 'Manual de Stand Up II: ¿Cómo Vivir del Stand Up? Profesionalismo, Presentación, Improvisación, Eventos y Producción (2020)',
+        enlace: 'https://www.amazon.com/Manual-Stand-Up-Escritura-Actuaci%C3%B3n/dp/9877086581',
+        etiquetaEnlace: 'Ficha en Amazon',
+        aportacion: 'La segunda etapa del oficio: presentar shows como MC, improvisar con el público, actuar en eventos sociales y empresariales, y producir shows y unipersonales. En este curso, su influencia está en el Módulo 17 (profesionalización) y refuerza el Módulo 11 (improvisación) y el Módulo 14 (el circuito).'
       }
     ],
     standupFrance: {
@@ -54,7 +82,15 @@
         { tema: 'Mejorar un sketch establecido → ejercicio m08-sketch', nota: 'Inspirado en el ejercicio «améliorer un sketch déjà bien établi» listado en la biblioteca de ejercicios de Standup France.' },
         { tema: 'Mi mundo en una frase → ejercicio m02-mundo', nota: 'Inspirado en el ejercicio «Ton monde en une phrase» listado en la biblioteca de ejercicios de Standup France.' },
         { tema: 'Preparar un set largo → m10-set10 / m10-set15', nota: 'Inspirado en el ejercicio «Préparez et testez votre première demi-heure» listado en la biblioteca de ejercicios de Standup France.' },
-        { tema: 'Sinceridad en escena → ejercicios m06-autorretrato y m07-manifiesto', nota: 'Inspirado en el ejercicio «Testez votre sincérité» listado en la biblioteca de ejercicios de Standup France.' }
+        { tema: 'Sinceridad en escena → ejercicios m06-autorretrato y m07-manifiesto', nota: 'Inspirado en el ejercicio «Testez votre sincérité» listado en la biblioteca de ejercicios de Standup France.' },
+        { tema: 'Ritmo ternario y regla de tres → ejercicio m15-tres', nota: 'Inspirado en los artículos «La règle des triples» y «L’art du rythme ternaire en stand-up» listados en la sección Débutants de Standup France.' },
+        { tema: 'Economía de texto → ejercicio m15-dieta', nota: 'Inspirado en el principio «chaque mot inutile affaiblit la blague» publicado por Standup France.' },
+        { tema: 'Cuerpo cómico → ejercicio m16-cuerpo', nota: 'Inspirado en el artículo «Le corps comique — faire rire avant même de parler» listado en la sección Avancés de Standup France.' },
+        { tema: 'Voz como arma oculta → ejercicio m16-grabacion', nota: 'Inspirado en el enfoque de la voz (ritmo, música, tensión, sinceridad; grabarse contando una historia simple) publicado por Standup France.' },
+        { tema: 'La chuta emocional → sección de m16 y ejercicio m09-emocional', nota: 'Inspirado en los artículos «La chute émotionnelle — quand le rire se transforme en silence» y «Le concept du rire différé» de Standup France.' },
+        { tema: 'El roast → sección y ejercicio de m12', nota: 'Inspirado en el artículo «Les 5 qualités d’une bonne blague de roast» y en las reglas del roast battle publicadas por Standup France («on ne roast que ceux que l’on aime»).' },
+        { tema: 'El MC → sección de m17 y ejercicio m17-mc', nota: 'Inspirado en los artículos «Le MC n’est pas là pour briller, il est là pour faire briller» y «Et si tu cassais la routine du MC ?» de Standup France.' },
+        { tema: 'Contratos y cachets → ejercicio m17-produccion', nota: 'Inspirado en los artículos «Comment Négocier un Contrat avec son Producteur» y «La Négociation des Cachets» de Standup France.' }
       ]
     },
     comoEstaConstruido: {
@@ -66,11 +102,11 @@
         },
         {
           t: '2. Interpretaciones pedagógicas propias',
-          h: 'La organización en 10 módulos, la progresión OBSERVAR → ... → PROBAR EN ESCENA, los criterios de autoevaluación de 1 a 5 y las definiciones simplificadas (por ejemplo, presentar 20 "mecanismos del humor" como herramientas de escritura y no como teorías psicológicas) son decisiones de diseño didáctico de este taller.'
+          h: 'La organización en módulos y sesiones, la progresión OBSERVAR → ... → PROBAR EN ESCENA, los criterios de autoevaluación de 1 a 5 y las definiciones simplificadas (por ejemplo, presentar 20 "mecanismos del humor" como herramientas de escritura y no como teorías psicológicas) son decisiones de diseño didáctico de este taller.'
         },
         {
           t: '3. Ejercicios originales y adaptaciones',
-          h: 'Los ejercicios de los módulos, de las 8 sesiones y de los 32 del laboratorio de creatividad son redacciones originales en español. Cuando un ejercicio parte de una idea ya existente (por ejemplo, el "retournement" o la "survanne"), se indica en la sección de fuentes de Standup France qué ejercicio lo inspiró. Las consignas, los pasos, las variantes y los consejos son propios.'
+          h: 'Los ejercicios de los módulos, de las sesiones y del laboratorio de creatividad son redacciones originales en español. Cuando un ejercicio parte de una idea ya existente (por ejemplo, el "retournement" o la "survanne"), se indica en la sección de fuentes de Standup France qué ejercicio lo inspiró. Las consignas, los pasos, las variantes y los consejos son propios.'
         },
         {
           t: '4. Ejemplos ficticios',

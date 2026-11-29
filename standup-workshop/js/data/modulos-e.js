@@ -161,7 +161,18 @@ window.DATA.modulos.push(
         <li><strong>No lo expliques.</strong> Explicar un chiste oscuro lo convierte en una tesis. Si necesita explicación, estaba mal construido: vuelve al taller.</li>
         <li><strong>Frase puente preparada:</strong> ten una transición neutra ensayada para ese chiste concreto («Bueno, esa era mi parte optimista…»). Romper tu propio silencio con humor sobrio devuelve el control.</li>
         <li><strong>Diagnóstico honesto en el diario de mic:</strong> ¿falló el blanco, la distancia, el momento del set o la sala? Cuatro causas distintas, cuatro soluciones distintas.</li>
-      </ul>` }
+      </ul>` },
+    { t: 'El roast y la broma de ataque: se ataca a quien se quiere', h: `
+      <p>El roast es la forma disciplinada del humor de ataque: bromas dirigidas a una persona concreta, con su consentimiento, en un contexto pactado. La regla de oro de la cultura del roast battle la resume Standup France: <strong>«solo se hace roast a quien se quiere»</strong> — el ataque es un juego que solo funciona entre personas (o con instituciones) que pueden responder y saben que es un juego.</p>
+      <p>Las cinco cualidades de una buena broma de roast (según la ficha de Standup France, adaptada aquí):</p>
+      <ol class="compact">
+        <li><strong>Concreta:</strong> ataca un rasgo exacto y reconocible, no una categoría. «Eres tacaño» es una acusación; «pediste dividir el postre del café» es un roast.</li>
+        <li><strong>Verdadera:</strong> la broma debe ser reconocible como verdad por quien la recibe. El roast miente mal: si el atacado no se siente descrito, la sala siente crueldad.</li>
+        <li><strong>Sin ventaja real:</strong> atacas desde el mismo nivel. Si tienes poder real sobre la persona (jefe, mayor, famoso en la sala), el roast se convierte en acoso con risa de fondo.</li>
+        <li><strong>Con cariño estructural:</strong> la broma dice «te conozco y te quiero igual». El detalle revela atención: se roastea a quien se mira de cerca.</li>
+        <li><strong>Sostenible:</strong> el roast vive del intercambio: la otra persona puede devolverte el golpe. Si no puede responder, no es roast: es tiro al blanco.</li>
+      </ol>
+      <div class="inset"><strong>El autoroast como entrenamiento:</strong> el blanco más seguro de toda la comedia (módulo 06) es también el mejor gimnasio del roast: si puedes escribir cinco bromas filosas sobre ti mismo, tienes el ojo del detalle que el roast exige — y ningún blanco que se marche herido.</div>` }
   ],
   ejercicios: [
     {
@@ -209,7 +220,20 @@ window.DATA.modulos.push(
       ejemplo: [{ label: 'Ejemplo desarrollado', text: 'SÍ: la enfermedad de mi padre (me toca, yo implicado, la verdad es la burocracia del cuidado). SÍ: la muerte vista desde su logística absurda.\nNO: desgracias ajenas actuales (no tengo nada que añadir salvo morbo). NO: el cuerpo de otras personas (el blanco cae siempre en quien no está en escena).\nRegla: material negro solo tras dos chistes de confianza; nunca de apertura; en un open mic nuevo, máximo uno.' }],
       consejos: ['Relee tu línea cada vez que estrenes material oscuro: se actualiza con la experiencia y está bien.', 'Tu línea es tuya: no copies la de tu monologuista favorito, la sala ya tiene uno.'],
       criterios: ['¿Los cuatro temas están justificados en una frase cada uno?', '¿La regla de contexto es operativa (aplicable en un vestuario)?', '¿El documento suena a ti y no a un manual?']
-    }
+    },
+        { id: 'm12-roast', titulo: 'Tu primer roast amable',
+      objetivo: 'Escribir cinco bromas de roast sobre un blanco consentido y verificarlas contra las cinco cualidades.',
+      duracion: '20–30 min',
+      consigna: `<p>Elige un blanco seguro: un amigo con humor, tu hermano, o tú mismo (la opción recomendada). Escribe cinco bromas de roast. Después, la verificación: para cada una marca las cinco cualidades (concreta, verdadera, sin ventaja real, con cariño estructural, sostenible) y tacha las que fallen alguna. Las supervivientes se leen en voz alta: la prueba final es si tú te reirías recibiéndolas.</p>`,
+      fields: [
+        { key: 'blanco', label: 'El blanco (y por qué está en juego)', ph: '' },
+        { key: 'bromas', label: 'Las cinco bromas', ph: '1) …', tall: true },
+        { key: 'verificacion', label: 'Verificación por cualidad (qué sobrevive)', ph: '', tall: true },
+        { key: 'respuesta', label: 'La réplica que te devolvería el blanco', ph: '', tall: true }
+      ],
+      ejemplo: [{ label: 'Muestra (inventada para este curso)', text: 'Blanco: mi hermano (autoproclamado experto en vino).\n1) «Te llamas experto en vino con la misma facilidad con la que llamas taxi a tu suegra.» Concreta ✓ Verdadera ✓\n2) «Tus maridajes son tan precisos que el queso pidió cambio de mesa.» Concreta ✓ Con cariño ✓ (el detalle es doméstico, no cruel)\n3) «Pediste el vino más caro para luego decir "no está mal" — tu única coherencia.» ✓\nVerificación final: la 1 y la 3 sobreviven; la 2 tachada (exagerada, no verdadera).\nRéplica esperada: «Y tú pides agua del grifo en un restaurante.» Sostenible ✓' }],
+      consejos: ['Si dudas entre dos versiones, la más concreta gana: la vaguedad es la crueldad del roast.', 'El blanco que no pueda responderte hoy no es blanco: es una agenda pendiente.'],
+      criterios: ['¿Las cinco bromas atacan un rasgo exacto y reconocible?', '¿La verificación tacha al menos una por romper alguna cualidad?', '¿La réplica esperada demuestra que el blanco puede devolver el juego?'] }
   ],
   resultado: 'Un tema oscuro trabajado en tres distancias con su versión final, tres chistes con el blanco verificado por escrito y un manifiesto personal de límites con regla de contexto. Más una destreza: reconocer en vivo si un silencio es procesamiento o rechazo, y qué hacer en cada caso.'
 },
