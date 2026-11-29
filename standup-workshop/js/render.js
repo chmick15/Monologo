@@ -52,7 +52,8 @@
 
   function ejemplosHTML(ex) {
     if (!ex.ejemplo || !ex.ejemplo.length) return '';
-    var items = ex.ejemplo.map(function (e) {
+    var items = (Array.isArray(ex.ejemplo) ? ex.ejemplo : [{ label: 'Ejemplo', text: ex.ejemplo }]).map(function (e) {
+      if (typeof e === 'string') return '<li>' + UTIL.esc(e) + '</li>';
       return '<li><strong>' + UTIL.esc(e.label) + '</strong><div class="ejemplo-texto">' + e.text + '</div></li>';
     }).join('');
     return '<details class="ex-bloque"><summary>Ejemplos</summary><ul class="ex-ejemplo">' + items + '</ul></details>';

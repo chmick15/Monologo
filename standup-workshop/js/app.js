@@ -108,7 +108,7 @@
     actions.innerHTML = '';
     view.scrollTop = 0;
     window.scrollTo(0, 0);
-    fn(arg);
+    fn(actions, arg);
     document.querySelectorAll('[data-nav]').forEach(function (link) {
       var active = link.getAttribute('data-nav') === name;
       link.classList.toggle('active', active);
