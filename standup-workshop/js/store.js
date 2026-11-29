@@ -4,6 +4,15 @@
 (function () {
   'use strict';
 
+  function hashLocal(txt) {
+    var t = String(txt || '');
+    var h = 5381;
+    for (var i = 0; i < t.length; i++) h = ((h << 5) + h + t.charCodeAt(i)) >>> 0;
+    var h2 = 52711;
+    for (var j = t.length - 1; j >= 0; j--) h2 = ((h2 << 5) + h2 + t.charCodeAt(j)) >>> 0;
+    return 'v1-' + h.toString(36) + '-' + h2.toString(36) + '-' + t.length;
+  }
+
   var KEY = 'sw:data';
   var SAVE_DEBOUNCE = 600;
 
@@ -807,8 +816,18 @@
     exportNRD: function (frase) { return exportNRD(frase); },
     importNRD: function (texto, frase) { return importNRD(texto, frase); },
     guardarPerfil: function (nombre) {
-      store.data.perfil = { nombre: String(nombre || '').trim().slice(0, 60), creado: store.data.perfil && store.data.perfil.creado ? store.data.perfil.creado : UTIL.nowISO() };
+      var prev = store.data.perfil || {};
+      store.data.perfil = { nombre: String(nombre || '').trim().slice(0, 60), creado: prev.creado ? prev.creado : UTIL.nowISO() };
+      if (prev.passHash) store.data.perfil.passHash = prev.passHash;
       store.scheduleSave();
+    },
+    setContrasena: function (pass) {
+      if (!pass) delete store.data.perfil.passHash;
+      else store.data.perfil.passHash = hashLocal(pass);
+      store.scheduleSave();
+    },
+    contrasenaOk: function (pass) {
+      return !!store.data.perfil.passHash && store.data.perfil.passHash === hashLocal(pass);
     },
     validateJSON: function (text) {
       var d;

@@ -66,12 +66,139 @@
     });
   }
 
-  function etqChipsDe(x) {
+  function etqChipsDe(x, conBorrar) {
     var es = etqDe(x);
     if (!es.length) return '';
     return '<div class="card-etq">' + es.map(function (e) {
-      return '<span class="chip-etq">' + UTIL.esc(e) + '</span>';
+      var del = conBorrar ? ' <button type="button" class="etq-x" data-etq-del-item="' + UTIL.esc(e) + '" title="Quitar esta etiqueta">×</button>' : '';
+      return '<span class="chip-etq">' + UTIL.esc(e) + del + '</span>';
     }).join('') + '</div>';
+  }
+
+  function actualizarEtiquetas(tipo, id, nuevas) {
+    if (tipo === 'idea') STORE.updateIdea(id, { etiquetas: nuevas });
+    else if (tipo === 'chiste') STORE.updateChiste(id, { etiquetas: nuevas });
+    else if (tipo === 'bit') STORE.updateBit(id, { etiquetas: nuevas });
+    else STORE.saveTexto(id, { etiquetas: nuevas });
+  }
+
+  function bindEtqItem(list, refresh) {
+    list.querySelectorAll('[data-etq-del-item]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var card = b.closest('.nb-card');
+        if (!card) return;
+        var tipo = card.getAttribute('data-tipo');
+        var id = card.getAttribute('data-id');
+        var col = { idea: 'ideas', chiste: 'chistes', bit: 'bits', texto: 'textos' }[tipo];
+        var it = (STORE.data[col] || []).filter(function (x) { return x.id === id; })[0];
+        if (!it) return;
+        var e = b.getAttribute('data-etq-del-item');
+        var nuevas = etqDe(it).filter(function (t) { return t.toLowerCase() !== e.toLowerCase(); });
+        if (nuevas.length === etqDe(it).length) return;
+        actualizarEtiquetas(tipo, id, nuevas);
+        refresh();
+        UTIL.toast('Etiqueta quitada: ' + e + '. La lista del banco se actualiza.');
+      });
+    });
+  }
+
+  function sugerenciasEtq(inputId) {
+    var todas = unionEtiquetas();
+    if (!todas.length) return '';
+    return '<div class="etq-sugerencias"><span class="muted">Tus etiquetas (clic para añadir):</span> ' + todas.slice(0, 14).map(function (e) {
+      return '<button type="button" class="etq-chip etq-add" data-etq-add="' + UTIL.esc(e) + '" data-target="' + inputId + '">+ ' + UTIL.esc(e) + '</button>';
+    }).join('') + '</div>';
+  }
+
+  function bindSugerenciasEtq(view) {
+    view.querySelectorAll('[data-etq-add]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var inp = view.querySelector('#' + b.getAttribute('data-target'));
+        if (!inp) return;
+        var e = b.getAttribute('data-etq-add');
+        var actuales = inp.value.split(',').map(function (t) { return t.trim(); }).filter(Boolean);
+        if (actuales.some(function (t) { return t.toLowerCase() === e.toLowerCase(); })) return;
+        actuales.push(e);
+        inp.value = actuales.join(', ');
+      });
+    });
+  }
+
+  function gestionEtqHTML() {
+    var todas = unionEtiquetas();
+    if (!todas.length) return '<p class="muted">Aún no hay etiquetas en el cuaderno.</p>';
+    return '<div class="etq-gestion">' + todas.map(function (e) {
+      return '<span class="chip-etq">' + UTIL.esc(e) +
+        ' <button type="button" class="etq-x" data-etq-ren="' + UTIL.esc(e) + '" title="Renombrar en todo el cuaderno">✎</button>' +
+        ' <button type="button" class="etq-x etq-x-del" data-etq-delg="' + UTIL.esc(e) + '" title="Eliminar en todo el cuaderno">×</button></span>';
+    }).join('') + '</div><p class="muted">Renombrar o eliminar afecta a todas las ideas, chistes, bits y textos que la usan.</p>';
+  }
+
+  function mapEtiquetas(fn) {
+    ['ideas', 'chistes', 'bits', 'textos'].forEach(function (col) {
+      (STORE.data[col] || []).forEach(function (x) {
+        var es = etqDe(x);
+        if (!es.length) return;
+        var nuevas = fn(es);
+        if (nuevas.join('§') !== es.join('§')) actualizarEtiquetas(col === 'ideas' ? 'idea' : col === 'chistes' ? 'chiste' : col === 'bits' ? 'bit' : 'texto', x.id, nuevas);
+      });
+    });
+  }
+  function renombrarEtiqueta(vieja, nueva) {
+    mapEtiquetas(function (es) {
+      return es.map(function (t) { return t.toLowerCase() === vieja.toLowerCase() ? nueva : t; });
+    });
+  }
+  function eliminarEtiqueta(e) {
+    mapEtiquetas(function (es) {
+      return es.filter(function (t) { return t.toLowerCase() !== e.toLowerCase(); });
+    });
+  }
+  function bindGestionEtq(view, refresh) {
+    view.querySelectorAll('[data-etq-ren]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var vieja = b.getAttribute('data-etq-ren');
+        var nueva = window.prompt('Nuevo nombre para la etiqueta "' + vieja + '" (se cambia en todo el cuaderno):', vieja);
+        if (!nueva || !nueva.trim() || nueva.trim() === vieja) return;
+        renombrarEtiqueta(vieja, nueva.trim());
+        refresh();
+        UTIL.toast('Etiqueta renombrada en todo el cuaderno.');
+      });
+    });
+    view.querySelectorAll('[data-etq-delg]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var e = b.getAttribute('data-etq-delg');
+        if (!window.confirm('¿Eliminar la etiqueta "' + e + '" de todos los elementos del cuaderno?')) return;
+        eliminarEtiqueta(e);
+        refresh();
+        UTIL.toast('Etiqueta eliminada de todo el cuaderno.');
+      });
+    });
+  }
+
+  function selectEstadosId(idHtml, sel) {
+    return '<select id="' + idHtml + '">' + ESTADOS.map(function (e) {
+      return '<option' + (e === sel ? ' selected' : '') + '>' + e + '</option>';
+    }).join('') + '</select>';
+  }
+
+  function tecnicaDatalist() {
+    return '<datalist id="tecnicas-dl">' + (window.MECHANISMS || []).map(function (m) {
+      return '<option value="' + UTIL.esc(m.nombre) + '">';
+    }).join('') + '</datalist>';
+  }
+
+  function personaInfoHTML(pid) {
+    var p = (STORE.getPersonas() || []).filter(function (x) { return x.id === pid; })[0];
+    if (!p) return '';
+    var rasgos = PERSONA_CAMPOS.map(function (c) {
+      var v = (p.campos || {})[c.key];
+      return v && String(v).trim() ? '<li><strong>' + UTIL.esc(c.label) + ':</strong> ' + UTIL.esc(v) + '</li>' : '';
+    }).filter(Boolean).join('');
+    return '<div class="persona-info"><h4>' + UTIL.esc(p.nombre) + '</h4>' +
+      (rasgos ? '<ul class="persona-rasgos">' + rasgos + '</ul>' : '<p class="muted">Esta persona aún no tiene rasgos: rellena su ficha en la sección Persona del cuaderno.</p>') +
+      window.NANARD.box('Cuenta este material con la voz de ' + UTIL.esc(p.nombre) + ': su actitud dominante es el motor y su contradicción central es la mina de humor. Si el remate no suena a él o a ella, aún no es suyo.') +
+      '</div>';
   }
 
   function etqInput(id, val) {
@@ -181,9 +308,13 @@
   }
   /* ================= Banco de ideas ================= */
   N.renderIdeas = function (view, actions) {
+    view.classList.add('nb-flex');
     view.innerHTML = '<header class="page-head"><p class="page-kicker">Cuaderno</p><h2>Banco de ideas</h2>' +
       '<p class="page-sub">Captura temas, observaciones, opiniones y ángulos. Una idea bien anotada hoy es un bit dentro de tres meses.</p></header>' +
-      '<section class="nb-form"><h3>Nueva idea</h3>' +
+      '<section class="nb-list"><h3>Mis ideas (<span id="idea-count">0</span>)</h3>' +
+      '<details class="nb-form-crear nb-gestion"><summary>Gestionar etiquetas del cuaderno (renombrar o eliminar)</summary><div id="idea-gestion"></div></details>' +
+      '<div id="ideas-list"></div></section>' +
+      '<section class="nb-form"><details class="nb-form-crear"><summary>+ Añadir una idea nueva</summary>' +
       '<div class="form-grid">' +
       '<label>Título<input id="idea-titulo" type="text" placeholder="Mi madre y los cupones"></label>' +
       '<label>Tema<input id="idea-tema" type="text" placeholder="Familia, dinero, vecinos…"></label>' +
@@ -195,28 +326,29 @@
       '</div>' +
       '<label>Ángulo<textarea id="idea-angulo" rows="2" placeholder="Desde qué perspectiva lo contaría."></textarea></label>' +
       '<div class="form-grid">' +
-      '<label>Estado' + selectEstados('Idea') + '</label>' +
-      '<label>Etiquetas (separadas por coma)<input id="idea-etiquetas" type="text" placeholder="familia, dinero"></label>' +
-      '</div>' +
-      '<button type="button" class="btn" data-idea-add>Guardar idea</button></section>' +
-      '<section class="nb-list"><h3>Mis ideas (<span id="idea-count">0</span>)</h3><div id="ideas-list"></div></section>';
+      '<label>Estado' + selectEstadosId('idea-estado', 'Idea') + '</label>' +
+      '<label>Etiquetas (separadas por coma)<input id="idea-etiquetas" type="text" list="etq-datalist" placeholder="familia, dinero"></label>' +
+      '</div>' + sugerenciasEtq('idea-etiquetas') + etqDatalist() +
+      '<button type="button" class="btn" data-idea-add>Guardar idea</button></details></section>';
 
     var list = view.querySelector('#ideas-list');
     function refresh() {
       var ideas = STORE.data.ideas;
       view.querySelector('#idea-count').textContent = ideas.length;
-      if (!ideas.length) { list.innerHTML = '<p class="muted">Todavía no hay ideas. La sección de arriba es tu capturador.</p>'; return; }
+      view.querySelector('#idea-gestion').innerHTML = gestionEtqHTML();
+      bindGestionEtq(view, refresh);
+      if (!ideas.length) { list.innerHTML = '<p class="muted">Todavía no hay ideas. Usa «+ Añadir una idea nueva» de abajo: es tu capturador.</p>'; return; }
       list.innerHTML = ideas.map(function (it) {
-        return '<article class="nb-card" data-idea="' + it.id + '">' +
+        return '<article class="nb-card" data-tipo="idea" data-id="' + it.id + '" data-idea="' + it.id + '">' +
           '<header><h4>' + UTIL.esc(it.titulo) + '</h4><span>' + listaEstados(it.estado) + ' <small class="muted">' + UTIL.fmtDate(it.modificado) + '</small></span></header>' +
           '<div class="card-usos">' + chipUsos('idea', it.id) + '</div>' +
+          etqChipsDe(it, true) +
           '<dl class="nb-dl">' +
           (it.tema ? '<div><dt>Tema</dt><dd>' + UTIL.esc(it.tema) + '</dd></div>' : '') +
           (it.idea ? '<div><dt>Idea</dt><dd>' + UTIL.esc(it.idea) + '</dd></div>' : '') +
           (it.observacion ? '<div><dt>Observación</dt><dd>' + UTIL.esc(it.observacion) + '</dd></div>' : '') +
           (it.opinion ? '<div><dt>Opinión</dt><dd>' + UTIL.esc(it.opinion) + '</dd></div>' : '') +
           (it.angulo ? '<div><dt>Ángulo</dt><dd>' + UTIL.esc(it.angulo) + '</dd></div>' : '') +
-          (it.etiquetas && it.etiquetas.length ? '<div><dt>Etiquetas</dt><dd>' + it.etiquetas.map(UTIL.esc).join(', ') + '</dd></div>' : '') +
           '</dl>' +
           '<div class="nb-actions">' +
           '<button type="button" class="btn btn-sm btn-ghost" data-edit>Editar</button>' +
@@ -236,7 +368,7 @@
           '<label>Ángulo<textarea data-f="angulo" rows="2">' + UTIL.esc(it.angulo) + '</textarea></label>' +
           '<div class="form-grid">' +
           '<label>Estado' + selectEstados(it.estado) + '</label>' +
-          '<label>Etiquetas<input data-f="etiquetas" type="text" value="' + UTIL.esc((it.etiquetas || []).join(', ')) + '"></label>' +
+          '<label>Etiquetas<input data-f="etiquetas" type="text" list="etq-datalist" value="' + UTIL.esc((it.etiquetas || []).join(', ')) + '"></label>' +
           '</div>' +
           '<button type="button" class="btn btn-sm" data-save-edit>Guardar cambios</button>' +
           '<button type="button" class="btn btn-sm btn-ghost" data-cancel-edit>Cancelar</button>' +
@@ -268,6 +400,7 @@
           window.location.hash = '#/texto/' + t.id;
         });
       });
+      bindEtqItem(list, refresh);
     }
 
     view.querySelector('[data-idea-add]').addEventListener('click', function () {
@@ -280,7 +413,7 @@
         observacion: view.querySelector('#idea-obs').value,
         opinion: view.querySelector('#idea-opinion').value,
         angulo: view.querySelector('#idea-angulo').value,
-        estado: view.querySelector('.nb-form select').value,
+        estado: view.querySelector('#idea-estado').value,
         etiquetas: view.querySelector('#idea-etiquetas').value.split(',').map(function (s) { return s.trim(); }).filter(Boolean)
       });
       ['idea-titulo', 'idea-tema', 'idea-idea', 'idea-obs', 'idea-opinion', 'idea-angulo', 'idea-etiquetas'].forEach(function (i) { view.querySelector('#' + i).value = ''; });
@@ -294,31 +427,66 @@
   };
 
   /* ================= Banco de chistes ================= */
+  function refrescarEvolucion(view) {
+    var box = view.querySelector('#ch-evolucion');
+    if (!box || box.hidden) return;
+    var campos = [
+      { id: 'ch-premisa', nom: 'Premisa' },
+      { id: 'ch-setup', nom: 'Setup' },
+      { id: 'ch-punch', nom: 'Remate' },
+      { id: 'ch-tags', nom: 'Tags' },
+      { id: 'ch-tecnica', nom: 'Técnica' },
+      { id: 'ch-persona', nom: 'Persona' }
+    ];
+    var faltan = [];
+    var items = campos.map(function (c) {
+      var v = view.querySelector('#' + c.id).value.trim();
+      if (!v) faltan.push(c.nom);
+      return '<span class="chip ' + (v ? 'evol-ok' : 'evol-pend') + '">' + (v ? '✓ ' : '· ') + c.nom + '</span>';
+    });
+    box.innerHTML = '<p class="muted">Evolución de la idea a chiste:</p><div class="evolucion-chips">' + items.join('') + '</div>' +
+      (faltan.length ? '<p class="muted">Falta por completar: ' + faltan.join(', ') + '. Puedes guardar igual: el chiste quedará en desarrollo y podrás terminarlo después.</p>' : '<p class="muted">Chiste completo: todo listo para escena.</p>');
+  }
+
   N.renderChistes = function (view, actions) {
+    view.classList.add('nb-flex');
     view.innerHTML = '<header class="page-head"><p class="page-kicker">Cuaderno</p><h2>Mis chistes</h2>' +
       '<p class="page-sub">Estructura cada chiste: premisa, preparación (setup), remate (punchline) y tags. La técnica elegida queda anotada para reutilizarla.</p></header>' +
-      '<section class="nb-form"><h3>Nuevo chiste</h3>' +
+      '<section class="nb-list"><h3>Mis chistes (<span id="ch-count">0</span>)</h3><div id="ch-filtro" class="filtro-etq"></div><div id="chistes-list"></div></section>' +
+      '<section class="nb-form"><details class="nb-form-crear"><summary>+ Añadir un chiste</summary>' +
+      '<h3 class="nb-crear-titulo">Nuevo chiste</h3>' +
+      window.NANARD.box('Un chiste es una idea que ha evolucionado. Elige primero su origen: si nace de una idea de tu banco, verás qué te falta para completar la evolución idea → chiste.') +
+      '<fieldset class="origen-box"><legend>¿De dónde viene este chiste?</legend>' +
+      '<div class="radio-row">' +
+      '<label><input type="radio" name="ch-origen-tipo" value="existente"> De una idea de mi banco</label>' +
+      '<label><input type="radio" name="ch-origen-tipo" value="nueva"> De una idea nueva (se guarda también en el banco)</label>' +
+      '<label><input type="radio" name="ch-origen-tipo" value="libre" checked> Chiste libre</label>' +
+      '</div>' +
+      '<div id="ch-origen-existente" hidden><label>Idea origen' + selectOrigenIdeas('ch-origen', '') + '</label><div id="ch-evolucion" hidden></div></div>' +
+      '<div id="ch-origen-nueva" hidden>' +
+      '<div class="form-grid"><label>Título de la idea<input id="ch-idea-titulo" type="text" placeholder="Si lo dejas vacío se usa la premisa"></label>' +
+      '<label>Tema<input id="ch-idea-tema" type="text" placeholder="Familia, trabajo, dinero…"></label></div>' +
+      '<label>La idea<textarea id="ch-idea-texto" rows="2"></textarea></label>' +
+      '<label>Observación<textarea id="ch-idea-obs" rows="2"></textarea></label>' +
+      '<label>Opinión<textarea id="ch-idea-opinion" rows="2"></textarea></label>' +
+      '</div></fieldset>' +
       '<label>Premisa<textarea id="ch-premisa" rows="2" placeholder="La idea seria que arranca el chiste."></textarea></label>' +
       '<label>Preparación (setup)<textarea id="ch-setup" rows="2" placeholder="Lo que el público oye primero y crea una expectativa."></textarea></label>' +
       '<label>Remate (punchline)<textarea id="ch-punch" rows="2" placeholder="La sorpresa que rompe la expectativa."></textarea></label>' +
       '<div class="form-grid">' +
       '<label>Tags (remates extra)<textarea id="ch-tags" rows="2" placeholder="Segundo y tercer remate sobre la misma sorpresa."></textarea></label>' +
-      '<label>Técnica utilizada<input id="ch-tecnica" type="text" placeholder="Exageración, regla de tres, doble sentido…"></label>' +
-      '</div>' +
+      '<label>Técnica utilizada<input id="ch-tecnica" type="text" list="tecnicas-dl" placeholder="Elige de la lista o escribe la tuya"></label>' +
+      '</div>' + tecnicaDatalist() +
       '<div class="form-grid">' +
-      '<label>Estado' + selectEstados('Idea') + '</label>' +
+      '<label>Estado' + selectEstadosId('ch-estado', 'Idea') + '</label>' +
       '<label>Notas<textarea id="ch-notas" rows="1" placeholder="Cómo sonó al leerlo en voz alta."></textarea></label>' +
       '</div>' +
       '<div class="form-grid">' +
-      '<label>Nacido de la idea (opcional)' + selectOrigenIdeas('ch-origen', '') + '</label>' +
       '<label>Persona escénica que lo dice' + selectPersonas('ch-persona', '') + '</label>' +
-      '</div>' +
-      '<div class="form-grid">' +
       '<label>Etiquetas (reutilizables)' + etqInput('ch-etq', '') + '</label>' +
-      '</div>' +
-      etqDatalist() +
-      '<button type="button" class="btn" data-ch-add>Guardar chiste</button></section>' +
-      '<section class="nb-list"><h3>Mis chistes (<span id="ch-count">0</span>)</h3><div id="ch-filtro" class="filtro-etq"></div><div id="chistes-list"></div></section>';
+      '</div>' + sugerenciasEtq('ch-etq') + etqDatalist() +
+      '<button type="button" class="btn" data-ch-add>Guardar chiste</button>' +
+      '</details></section>';
 
     var list = view.querySelector('#chistes-list');
     var filtroCh = '';
@@ -328,12 +496,12 @@
       view.querySelector('#ch-filtro').innerHTML = chipsEtiquetas(filtroCh);
       bindFiltroEtq(view.querySelector('#ch-filtro'), function (e) { filtroCh = e; }, refresh);
       view.querySelector('#ch-count').textContent = cs.length;
-      if (!cs.length) { list.innerHTML = '<p class="muted">' + (hayFiltroCh ? 'Ningún chiste coincide con el filtro de etiquetas.' : 'Nada guardado aún. Completa el Módulo 04 y trae tus resultados aquí.') + '</p>'; return; }
+      if (!cs.length) { list.innerHTML = '<p class="muted">' + (hayFiltroCh ? 'Ningún chiste coincide con el filtro de etiquetas.' : 'Nada guardado aún. Abre «+ Añadir un chiste» abajo, o trae aquí los resultados del módulo de mecanismos.') + '</p>'; return; }
       list.innerHTML = cs.map(function (c) {
-        return '<article class="nb-card" data-ch="' + c.id + '">' +
+        return '<article class="nb-card" data-tipo="chiste" data-id="' + c.id + '" data-ch="' + c.id + '">' +
           '<header><h4>' + (UTIL.esc(c.premisa.slice(0, 60)) || 'Chiste') + (c.premisa.length > 60 ? '…' : '') + '</h4><span>' + listaEstados(c.estado) + ' <small class="muted">' + UTIL.fmtDate(c.modificado) + '</small></span></header>' +
           '<div class="card-usos">' + chipOrigen('idea', c.origenIdea, 'idea') + chipPersona(c.personaId) + chipUsos('chiste', c.id) + '</div>' +
-          etqChipsDe(c) +
+          etqChipsDe(c, true) +
           '<dl class="nb-dl">' +
           '<div><dt>Premisa</dt><dd>' + UTIL.esc(c.premisa) + '</dd></div>' +
           '<div><dt>Setup</dt><dd>' + UTIL.esc(c.setup) + '</dd></div>' +
@@ -352,7 +520,7 @@
           '<label>Punchline<textarea data-f="punchline" rows="2">' + UTIL.esc(c.punchline) + '</textarea></label>' +
           '<label>Tags<textarea data-f="tags" rows="2">' + UTIL.esc(c.tags) + '</textarea></label>' +
           '<div class="form-grid">' +
-          '<label>Técnica<input data-f="tecnica" type="text" value="' + UTIL.esc(c.tecnica) + '"></label>' +
+          '<label>Técnica<input data-f="tecnica" type="text" list="tecnicas-dl" value="' + UTIL.esc(c.tecnica) + '"></label>' +
           '<label>Estado' + selectEstados(c.estado) + '</label>' +
           '</div>' +
           '<label>Notas<textarea data-f="notas" rows="2">' + UTIL.esc(c.notas || '') + '</textarea></label>' +
@@ -378,22 +546,76 @@
           if (window.confirm('¿Eliminar este chiste definitivamente?')) { STORE.deleteChiste(id); refresh(); }
         });
       });
+      bindEtqItem(list, refresh);
     }
+
+    view.querySelectorAll('[name="ch-origen-tipo"]').forEach(function (r) {
+      r.addEventListener('change', function () {
+        if (!r.checked) return;
+        var v = r.value;
+        view.querySelector('#ch-origen-existente').hidden = v !== 'existente';
+        view.querySelector('#ch-origen-nueva').hidden = v !== 'nueva';
+        var ev = view.querySelector('#ch-evolucion');
+        if (ev) ev.hidden = v !== 'existente';
+      });
+    });
+    view.querySelector('#ch-origen').addEventListener('change', function (e) {
+      var id = e.target.value;
+      var ev = view.querySelector('#ch-evolucion');
+      if (!id) { ev.hidden = true; return; }
+      var it = STORE.data.ideas.filter(function (x) { return x.id === id; })[0];
+      if (!it) return;
+      var pr = view.querySelector('#ch-premisa');
+      if (!pr.value.trim()) pr.value = it.opinion || it.idea || '';
+      var etq = view.querySelector('#ch-etq');
+      if (!etq.value.trim() && (it.etiquetas || []).length) etq.value = it.etiquetas.join(', ');
+      ev.hidden = false;
+      refrescarEvolucion(view);
+    });
+    ['ch-premisa', 'ch-setup', 'ch-punch', 'ch-tags', 'ch-tecnica'].forEach(function (i) {
+      view.querySelector('#' + i).addEventListener('input', function () { refrescarEvolucion(view); });
+    });
+    bindSugerenciasEtq(view);
 
     view.querySelector('[data-ch-add]').addEventListener('click', function () {
       var p = view.querySelector('#ch-premisa').value.trim();
+      var s = view.querySelector('#ch-setup').value.trim();
       var pu = view.querySelector('#ch-punch').value.trim();
-      if (!p || !pu) { UTIL.toast('Un chiste necesita al menos premisa y remate.', 'err'); return; }
+      if (!p && !s && !pu) { UTIL.toast('Escribe al menos la premisa, el setup o el remate.', 'err'); return; }
+      var tipoOr = (view.querySelector('[name="ch-origen-tipo"]:checked') || {}).value || 'libre';
+      var origen = '';
+      var etiquetas = etqDe({ etiquetas: view.querySelector('#ch-etq').value });
+      if (tipoOr === 'nueva') {
+        var nueva = STORE.addIdea({
+          titulo: view.querySelector('#ch-idea-titulo').value.trim() || p || pu || 'Idea nueva',
+          tema: view.querySelector('#ch-idea-tema').value,
+          idea: view.querySelector('#ch-idea-texto').value,
+          observacion: view.querySelector('#ch-idea-obs').value,
+          opinion: p,
+          angulo: '',
+          etiquetas: etiquetas
+        });
+        origen = nueva.id;
+      } else if (tipoOr === 'existente') {
+        origen = view.querySelector('#ch-origen').value;
+      }
+      var faltan = [];
+      if (!p) faltan.push('premisa');
+      if (!s) faltan.push('setup');
+      if (!pu) faltan.push('remate');
+      if (!view.querySelector('#ch-tags').value.trim()) faltan.push('tags');
       STORE.addChiste({
         premisa: p, setup: view.querySelector('#ch-setup').value, punchline: pu,
         tags: view.querySelector('#ch-tags').value, tecnica: view.querySelector('#ch-tecnica').value,
-        estado: view.querySelector('.nb-form select').value, notas: view.querySelector('#ch-notas').value,
-        etiquetas: etqDe({ etiquetas: view.querySelector('#ch-etq').value }),
-        origenIdea: view.querySelector('#ch-origen').value, personaId: view.querySelector('#ch-persona').value
+        estado: view.querySelector('#ch-estado').value, notas: view.querySelector('#ch-notas').value,
+        etiquetas: etiquetas, origenIdea: origen, personaId: view.querySelector('#ch-persona').value
       });
-      ['ch-premisa', 'ch-setup', 'ch-punch', 'ch-tags', 'ch-tecnica', 'ch-notas', 'ch-etq'].forEach(function (i) { view.querySelector('#' + i).value = ''; });
+      ['ch-premisa', 'ch-setup', 'ch-punch', 'ch-tags', 'ch-tecnica', 'ch-notas', 'ch-etq', 'ch-idea-titulo', 'ch-idea-tema', 'ch-idea-texto', 'ch-idea-obs', 'ch-idea-opinion'].forEach(function (i) { view.querySelector('#' + i).value = ''; });
       refresh();
-      UTIL.toast('Chiste guardado.');
+      var msg = 'Chiste guardado.';
+      if (tipoOr === 'nueva') msg = 'Chiste guardado y también la idea nueva en el banco.';
+      if (faltan.length) msg += ' Pendiente por completar: ' + faltan.join(', ') + '.';
+      UTIL.toast(msg);
       if (window.APP) window.APP.refreshProgress();
     });
 
@@ -403,9 +625,12 @@
 
   /* ================= Biblioteca de bits ================= */
   N.renderBits = function (view, actions) {
+    view.classList.add('nb-flex');
     view.innerHTML = '<header class="page-head"><p class="page-kicker">Cuaderno</p><h2>Mis bits</h2>' +
       '<p class="page-sub">Un bit es una secuencia desarrollada, no una frase suelta. Guarda aquí tus historias con premisa, escalada y remates.</p></header>' +
-      '<section class="nb-form"><h3>Nuevo bit</h3>' +
+      '<section class="nb-list"><h3>Mis bits (<span id="bit-count">0</span>)</h3><div id="bit-filtro" class="filtro-etq"></div><div id="bits-list"></div></section>' +
+      '<section class="nb-form"><details class="nb-form-crear"><summary>+ Añadir un bit</summary>' +
+      '<h3 class="nb-crear-titulo">Nuevo bit</h3>' +
       '<div class="form-grid">' +
       '<label>Título<input id="bit-titulo" type="text" placeholder="La mudanza"></label>' +
       '<label>Tema central<input id="bit-tema" type="text" placeholder="Mudanzas, desapego…"></label>' +
@@ -414,7 +639,7 @@
       '<label>Texto completo<textarea id="bit-texto" rows="8" class="mono" placeholder="Escribe el bit tal como lo dirías en escena."></textarea></label>' +
       '<div class="form-grid">' +
       '<label>Duración estimada (min)<input id="bit-duracion" type="number" step="0.5" min="0" placeholder="Se calcula por palabras"></label>' +
-      '<label>Estado' + selectEstados('Idea') + '</label>' +
+      '<label>Estado' + selectEstadosId('bit-estado', 'Idea') + '</label>' +
       '</div>' +
       '<div class="form-grid">' +
       '<label>Punchlines<textarea id="bit-punch" rows="2" placeholder="Lista de remates del bit."></textarea></label>' +
@@ -425,12 +650,12 @@
       '<label>Se alimenta del chiste (opcional)' + selectOrigenChistes('bit-origen', '') + '</label>' +
       '<label>Persona escénica que lo cuenta' + selectPersonas('bit-persona', '') + '</label>' +
       '</div>' +
+      '<div id="bit-import" hidden></div>' +
+      '<div id="bit-persona-info"></div>' +
       '<div class="form-grid">' +
       '<label>Etiquetas (reutilizables)' + etqInput('bit-etq', '') + '</label>' +
-      '</div>' +
-      etqDatalist() +
-      '<button type="button" class="btn" data-bit-add>Guardar bit</button></section>' +
-      '<section class="nb-list"><h3>Mis bits (<span id="bit-count">0</span>)</h3><div id="bit-filtro" class="filtro-etq"></div><div id="bits-list"></div></section>';
+      '</div>' + sugerenciasEtq('bit-etq') + etqDatalist() +
+      '<button type="button" class="btn" data-bit-add>Guardar bit</button></details></section>';
 
     var list = view.querySelector('#bits-list');
     var filtroBt = '';
@@ -440,13 +665,13 @@
       view.querySelector('#bit-filtro').innerHTML = chipsEtiquetas(filtroBt);
       bindFiltroEtq(view.querySelector('#bit-filtro'), function (e) { filtroBt = e; }, refresh);
       view.querySelector('#bit-count').textContent = bs.length;
-      if (!bs.length) { list.innerHTML = '<p class="muted">' + (hayFiltroBt ? 'Ningún bit coincide con el filtro de etiquetas.' : 'Ningún bit todavía. Los ejercicios del Módulo 05 son un buen punto de partida.') + '</p>'; return; }
+      if (!bs.length) { list.innerHTML = '<p class="muted">' + (hayFiltroBt ? 'Ningún bit coincide con el filtro de etiquetas.' : 'Ningún bit todavía. Abre «+ Añadir un bit» abajo, o parte de un chiste tuyo.') + '</p>'; return; }
       list.innerHTML = bs.map(function (b) {
         var est = parseFloat(b.duracion) || (UTIL.words(b.texto) ? Math.round((UTIL.words(b.texto) / 140) * 1.3 * 10) / 10 : 0);
-        return '<article class="nb-card" data-bit="' + b.id + '">' +
+        return '<article class="nb-card" data-tipo="bit" data-id="' + b.id + '" data-bit="' + b.id + '">' +
           '<header><h4>' + UTIL.esc(b.titulo) + '</h4><span>' + listaEstados(b.estado) + ' <span class="chip">' + est + ' min est.</span> <small class="muted">' + UTIL.fmtDate(b.modificado) + '</small></span></header>' +
           '<div class="card-usos">' + chipOrigen('chiste', b.origenChiste, 'chiste') + chipPersona(b.personaId) + chipUsos('bit', b.id) + '</div>' +
-          etqChipsDe(b) +
+          etqChipsDe(b, true) +
           '<dl class="nb-dl">' +
           (b.tema ? '<div><dt>Tema</dt><dd>' + UTIL.esc(b.tema) + '</dd></div>' : '') +
           (b.premisa ? '<div><dt>Premisa</dt><dd>' + UTIL.esc(b.premisa) + '</dd></div>' : '') +
@@ -500,7 +725,43 @@
           window.location.hash = '#/texto/' + t.id;
         });
       });
+      bindEtqItem(list, refresh);
     }
+
+    view.querySelector('#bit-origen').addEventListener('change', function (e) {
+      var id = e.target.value;
+      var panel = view.querySelector('#bit-import');
+      var c = STORE.data.chistes.filter(function (x) { return x.id === id; })[0];
+      if (!id || !c) { panel.hidden = true; panel.innerHTML = ''; return; }
+      panel.hidden = false;
+      panel.innerHTML = '<h4>Tomar del chiste (copia editable: el chiste original no se toca)</h4>' +
+        '<div class="radio-row">' +
+        '<label class="check-label"><input type="checkbox" id="bi-premisa" checked> Premisa</label>' +
+        '<label class="check-label"><input type="checkbox" id="bi-setup" checked> Setup + remate como texto</label>' +
+        '<label class="check-label"><input type="checkbox" id="bi-punch" checked> Punchlines</label>' +
+        '<label class="check-label"><input type="checkbox" id="bi-tags" checked> Tags</label>' +
+        '</div>' +
+        '<button type="button" class="btn btn-sm" data-bit-importar>Copiar al formulario del bit</button>' +
+        '<p class="muted" id="bit-import-res"></p>';
+      panel.querySelector('[data-bit-importar]').addEventListener('click', function () {
+        var toks = [];
+        if (panel.querySelector('#bi-premisa').checked) { view.querySelector('#bit-premisa').value = c.premisa || ''; toks.push('premisa'); }
+        if (panel.querySelector('#bi-setup').checked) {
+          var txt = [c.setup, c.punchline, c.tags ? 'Tag: ' + c.tags : ''].filter(Boolean).join('\n\n');
+          if (txt) view.querySelector('#bit-texto').value = txt;
+          toks.push('setup y remate');
+        }
+        if (panel.querySelector('#bi-punch').checked) { view.querySelector('#bit-punch').value = c.punchline || ''; toks.push('punchlines'); }
+        if (panel.querySelector('#bi-tags').checked) { view.querySelector('#bit-tags').value = c.tags || ''; toks.push('tags'); }
+        if (!toks.length) { view.querySelector('#bit-import-res').textContent = 'Marca al menos una casilla.'; return; }
+        view.querySelector('#bit-import-res').textContent = 'Copiado al formulario del bit: ' + toks.join(', ') + '. Edítalo aquí sin miedo: el chiste y la idea originales no cambian.';
+        UTIL.toast('Chiste copiado al bit (el original no cambia).');
+      });
+    });
+    view.querySelector('#bit-persona').addEventListener('change', function (e) {
+      view.querySelector('#bit-persona-info').innerHTML = e.target.value ? personaInfoHTML(e.target.value) : '';
+    });
+    bindSugerenciasEtq(view);
 
     view.querySelector('[data-bit-add]').addEventListener('click', function () {
       var tit = view.querySelector('#bit-titulo').value.trim();
@@ -511,10 +772,13 @@
         texto: txt, duracion: view.querySelector('#bit-duracion').value, punchlines: view.querySelector('#bit-punch').value,
         tags: view.querySelector('#bit-tags').value, callbacks: view.querySelector('#bit-callbacks').value,
         etiquetas: etqDe({ etiquetas: view.querySelector('#bit-etq').value }),
-        estado: view.querySelector('.nb-form select').value,
+        estado: view.querySelector('#bit-estado').value,
         origenChiste: view.querySelector('#bit-origen').value, personaId: view.querySelector('#bit-persona').value
       });
       ['bit-titulo', 'bit-tema', 'bit-premisa', 'bit-texto', 'bit-duracion', 'bit-punch', 'bit-tags', 'bit-callbacks', 'bit-etq'].forEach(function (i) { view.querySelector('#' + i).value = ''; });
+      view.querySelector('#bit-import').hidden = true;
+      view.querySelector('#bit-import').innerHTML = '';
+      view.querySelector('#bit-persona-info').innerHTML = '';
       refresh();
       UTIL.toast('Bit guardado en la biblioteca.');
       if (window.APP) window.APP.refreshProgress();
@@ -601,15 +865,28 @@
   };
 
   /* ================= Biblioteca de textos ================= */
+  function bitsChecksHTML() {
+    var bs = STORE.data.bits || [];
+    if (!bs.length) return '<p class="muted">Aún no tienes bits: crea alguno en Mis bits para poder componer textos a partir de ellos.</p>';
+    return bs.map(function (b) {
+      return '<label class="check-label"><input type="checkbox" value="' + b.id + '"> ' + UTIL.esc(b.titulo) +
+        ' <span class="muted">(' + UTIL.esc(String(b.premisa || b.texto || '').slice(0, 60)) + ')</span></label>';
+    }).join('');
+  }
+
   N.renderTextos = function (view, actions) {
+    view.classList.add('nb-flex');
     view.innerHTML = '<header class="page-head"><p class="page-kicker">Cuaderno</p><h2>Mis textos</h2>' +
       '<p class="page-sub">Documentos independientes con historial de versiones: cada guardado conserva la versión anterior; puedes compararlas y restaurarlas. Nunca se sobrescribe en silencio.</p></header>' +
-      '<section class="nb-form"><h3>Nuevo texto</h3>' +
+      '<section class="nb-list"><h3>Mis textos (<span id="tx-count">0</span>)</h3><div id="tx-filtro" class="filtro-etq"></div><div id="textos-list"></div></section>' +
+      '<section class="nb-form"><details class="nb-form-crear"><summary>+ Añadir un texto</summary>' +
+      '<h3 class="nb-crear-titulo">Nuevo texto</h3>' +
       '<label>Título<input id="tx-titulo" type="text" placeholder="Mi primer texto de 5 minutos"></label>' +
+      '<details class="nb-form-crear tx-componer"><summary>Componer a partir de mis bits (copia única)</summary><div id="tx-bits">' + bitsChecksHTML() + '</div>' +
+      '<p class="muted">Se crea un texto nuevo con el contenido de los bits unidos: los bits originales no se modifican y quedan registrados como material usado del texto.</p></details>' +
       '<label>Etiquetas (reutilizables)' + etqInput('tx-etq', '') + '</label>' +
-      etqDatalist() +
-      '<button type="button" class="btn" data-tx-add>Crear texto</button></section>' +
-      '<section class="nb-list"><h3>Mis textos (<span id="tx-count">0</span>)</h3><div id="tx-filtro" class="filtro-etq"></div><div id="textos-list"></div></section>';
+      sugerenciasEtq('tx-etq') + etqDatalist() +
+      '<button type="button" class="btn" data-tx-add>Crear texto</button></details></section>';
 
     var list = view.querySelector('#textos-list');
     var filtroTx = '';
@@ -619,13 +896,13 @@
       view.querySelector('#tx-filtro').innerHTML = chipsEtiquetas(filtroTx);
       bindFiltroEtq(view.querySelector('#tx-filtro'), function (e) { filtroTx = e; }, refresh);
       view.querySelector('#tx-count').textContent = ts.length;
-      if (!ts.length) { list.innerHTML = '<p class="muted">' + (hayFiltroTx ? 'Ningún texto coincide con el filtro de etiquetas.' : 'Ningún texto todavía. Crea uno arriba o convierte una idea o un bit en texto.') + '</p>'; return; }
+      if (!ts.length) { list.innerHTML = '<p class="muted">' + (hayFiltroTx ? 'Ningún texto coincide con el filtro de etiquetas.' : 'Ningún texto todavía. Abre «+ Añadir un texto» abajo, o convierte una idea o un bit en texto.') + '</p>'; return; }
       list.innerHTML = ts.map(function (t) {
         var min = UTIL.words(t.contenido) ? Math.round((UTIL.words(t.contenido) / 140) * 1.3 * 10) / 10 : 0;
-        return '<article class="nb-card"><header><h4><a href="#/texto/' + t.id + '">' + UTIL.esc(t.titulo) + '</a></h4>' +
+        return '<article class="nb-card" data-tipo="texto" data-id="' + t.id + '"><header><h4><a href="#/texto/' + t.id + '">' + UTIL.esc(t.titulo) + '</a></h4>' +
           '<span>' + listaEstados(t.estado) + ' <span class="chip">' + min + ' min est.</span> <span class="chip">' + t.versiones.length + ' versión(es)</span> <small class="muted">' + UTIL.fmtDate(t.modificado) + '</small></span></header>' +
           '<div class="card-usos">' + (t.ideaId ? chipOrigen('idea', t.ideaId, 'idea') : '') + (t.bitId ? chipOrigen('bit', t.bitId, 'bit') : '') + chipPersona(t.personaId) + chipUsos('texto', t.id) + '</div>' +
-          etqChipsDe(t) +
+          etqChipsDe(t, true) +
           '<p class="muted">Creado: ' + UTIL.fmtDate(t.creado) + ' · Última modificación: ' + UTIL.fmtDate(t.modificado) + '</p>' +
           '<div class="nb-actions">' +
           '<a class="btn btn-sm" href="#/texto/' + t.id + '">Abrir editor</a>' +
@@ -641,15 +918,31 @@
           }
         });
       });
+      bindEtqItem(list, refresh);
     }
 
+    bindSugerenciasEtq(view);
     view.querySelector('[data-tx-add]').addEventListener('click', function () {
       var tit = view.querySelector('#tx-titulo').value.trim();
       if (!tit) { UTIL.toast('Dale un título al texto.', 'err'); return; }
-      var t = STORE.addTexto({ titulo: tit, etiquetas: view.querySelector('#tx-etq').value.split(',').map(function (s) { return s.trim(); }).filter(Boolean) });
+      var elegidos = Array.prototype.slice.call(view.querySelectorAll('#tx-bits input:checked')).map(function (i) { return i.value; });
+      var partes = [];
+      elegidos.forEach(function (bid) {
+        var b = STORE.data.bits.filter(function (x) { return x.id === bid; })[0];
+        if (b) partes.push(b.texto || '');
+      });
+      var t = STORE.addTexto({
+        titulo: tit,
+        contenido: partes.join('\n\n'),
+        etiquetas: view.querySelector('#tx-etq').value.split(',').map(function (s) { return s.trim(); }).filter(Boolean),
+        bitId: elegidos[0] || '',
+        estado: elegidos.length ? 'Primera versión' : 'Idea'
+      });
+      elegidos.forEach(function (bid) { if (bid !== elegidos[0]) STORE.registrarUsoTexto(t.id, 'bit', bid); });
       view.querySelector('#tx-titulo').value = '';
       view.querySelector('#tx-etq').value = '';
       refresh();
+      if (elegidos.length) UTIL.toast('Texto creado a partir de ' + elegidos.length + ' bit(s), como copia única.');
       window.location.hash = '#/texto/' + t.id;
     });
 

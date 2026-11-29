@@ -114,7 +114,7 @@
     'curso': function (a) { COURSE.renderCurso(view); },
     'glosario': function (a) { GLOSARIOVIEW.render(view, a); },
     'modulo': function (a, arg) { var mm = window.DATA.modulos.find(function (x) { return x.id === arg || x.slug === arg; }); COURSE.renderModulo(mm ? mm.id : arg, view, a); },
-    'sesiones': function (a) { COURSE.renderSesiones(view); },
+    'sesiones': function (a) { PROGRESS.renderRecorrido(view, a); },
     'sesion': function (a, arg) { COURSE.renderSesion(arg, view, a); },
     'creatividad': function (a) { CREATIVITY.render(view, a); },
     'ideas': function (a) { NOTEBOOK.renderIdeas(view, a); },
@@ -166,7 +166,43 @@
       var ta = view.querySelector('textarea');
       if (ta) ta.focus();
     }
+    A.injectNavCaminos();
+    A.toastNanardOcasional();
   }
+
+  /* Grupo dinámico del menú: los pasos de cada camino activo. */
+  A.injectNavCaminos = function () {
+    var slot = document.getElementById('nav-camino-slot');
+    if (!slot) return;
+    var activas = (STORE.rutasActivas ? STORE.rutasActivas() : []).map(function (id) {
+      return (window.RUTAS || []).find(function (r) { return r.id === id; });
+    }).filter(Boolean);
+    if (!activas.length) { slot.innerHTML = ''; return; }
+    var hash = (window.location.hash || '').replace(/^#\/?/, '');
+    slot.innerHTML = activas.map(function (r) {
+      var done = (STORE.data.rutas && STORE.data.rutas[r.id]) || [];
+      return '<details class="nav-grupo nav-camino"><summary class="nav-sep">' + r.emoji + ' Camino: ' + UTIL.esc(r.titulo) + '</summary><ul>' +
+        r.pasos.map(function (p) {
+          var link = p.tipo === 'Herramienta' ? '#/' + p.ref : '#/modulo/' + p.ref;
+          var on = done.indexOf(p.k) >= 0;
+          var activo = ('#/' + hash) === link || ('#' + hash) === link;
+          return '<li><a href="' + link + '"' + (activo ? ' class="active"' : '') + '>' + (on ? '\u2713 ' : '\u00b7 ') + UTIL.esc(p.titulo) + '</a></li>';
+        }).join('') + '</ul></details>';
+    }).join('');
+  };
+
+  /* Consejos de Nanard como notificación ocasional (máximo uno cada 4 min). */
+  var ultimoToastNanard = 0;
+  A.toastNanardOcasional = function () {
+    if (!window.NANARD || (STORE.data.ajustes.nanard || 'on') === 'off') return;
+    var ahora = Date.now();
+    if (ahora - ultimoToastNanard < 4 * 60 * 1000) return;
+    if (Math.random() > 0.4) return;
+    var tips = NANARD.sugerencias();
+    if (!tips.length) return;
+    ultimoToastNanard = ahora;
+    UTIL.toast('\uD83E\uDDBE Nanard: ' + tips[Math.floor(Math.random() * tips.length)]);
+  };
 
   function closeSidebar() {
     document.getElementById('sidebar').classList.remove('open');
@@ -197,11 +233,38 @@
   A.refreshProgress = refreshProgress;
 
   /* ================= Inicio ================= */
+  var PLANES_TIEMPO = {
+    5: { plan: [
+      ['Elige una idea del <a href="#/ideas">banco de ideas</a> (o captura una nueva: tema + observación + opinión).'],
+      ['Escribe UN remate para esa idea. Uno solo, pero concreto.'],
+      ['Si te fluye, añade un tag (segundo remate).']
+    ], aviso: '5 minutos no dan para estudiar un módulo: dan para capturar material. Escribir una línea honesta vale más que leer tres lecciones.' },
+    10: { plan: [
+      ['Un <a href="#/creatividad">ejercicio de creatividad</a> (o pulsa Sorpréndeme) con el temporizador de 5 min.'],
+      ['Guarda lo mejor del ejercicio como idea o chiste en el cuaderno.'],
+      ['Lee en voz alta lo que escribiste, dos veces.']
+    ], aviso: '10 minutos alcanzan para un ejercicio completo, no para lección + ejercicio de módulo: elige uno de los dos.' },
+    20: { plan: [
+      ['Abre tu módulo del <a href="#/curso">curso</a> y estudia UNA lección (despliégala y márcala como estudiada).'],
+      ['Haz UNO de sus ejercicios asociados (el enlace está justo bajo la lección).'],
+      ['Guarda el resultado en el cuaderno con etiquetas.']
+    ], aviso: '20 minutos: una lección y un ejercicio, no más. Los módulos se validan con constancia, no con maratones.' },
+    30: { plan: [
+      ['Escribe o reescribe un bit durante 15 min (uno de la <a href="#/bits">biblioteca</a> o uno nuevo).'],
+      ['Léelo en voz alta con el temporizador: 10 min.'],
+      ['5 min de notas: qué frase aterrizó, cuál sobra.']
+    ], aviso: '30 minutos es el bloque mínimo para un bit de verdad. Si llevas días sin escribir, empieza aquí y no por leer teoría.' },
+    60: { plan: [
+      ['Haz una <a href="#/recorrido">sesión guiada</a> completa (o dos lecciones + ejercicios de tu módulo).'],
+      ['Analiza lo que salió con el <a href="#/analisis">analizador de textos</a> (15 min).'],
+      ['Cierra exportando una copia y marca tu día en la <a href="#/evolucion">cadena de práctica</a>.']
+    ], aviso: 'Una hora es una sesión completa de taller: entra con agua y sal con material guardado. Nanard revisa tu cuaderno al final.' }
+  };
+  A.PLANES_TIEMPO = PLANES_TIEMPO;
+
   A.renderInicio = function (viewEl, actionsEl) {
     var st = STORE.stats();
     var totalEj = RENDER.allExercises().length;
-    var siguiente = window.DATA.sesiones.find(function (s) { return !STORE.isSesionDone(s.id); }) || window.DATA.sesiones[0];
-    var idx = window.DATA.sesiones.indexOf(siguiente);
     var sinResponder = window.DATA.creatividad.filter(function (ex) { return !(STORE.getEx(ex.id).respuestas || []).length; });
     var recomendado = sinResponder.length ? sinResponder[Math.floor(Math.random() * sinResponder.length)] : window.DATA.creatividad[Math.floor(Math.random() * window.DATA.creatividad.length)];
     var pct = Math.round(((st.modulosLeidos + st.sesionesHechas) / (window.DATA.modulos.length + window.DATA.sesiones.length)) * 100);
@@ -213,93 +276,120 @@
     var pctObj = Math.min(100, Math.round((hecho / cant) * 100));
     var mision = STORE.getMision();
     var ultimo = STORE.data.ultimo;
-    var objetivoPista = aj.objetivoTipo === 'ejercicios'
-      ? hecho + ' de ' + cant + ' ejercicio(s) con respuesta hoy'
-      : hecho + ' de ' + cant + ' min con temporizador hoy';
 
     viewEl.innerHTML =
       '<header class="page-head"><p class="page-kicker">Bienvenida' +
-      (nivG.nombre ? ' \u00b7 Nivel de formaci\u00f3n: <strong>' + nivG.nombre + '</strong> (' + nivG.pct + ' % del programa)' : '') + '</p>' +
+      (nivG.nombre ? ' \u00b7 Nivel de formación: <strong>' + nivG.nombre + '</strong> (' + nivG.pct + ' % del programa)' : '') + '</p>' +
       '<h2>Tu laboratorio de escritura de stand-up</h2>' +
-      (car ? '<p class="page-sub carrera-linea"><span class="carrera-emoji">' + car.emoji + '</span> <strong>' + car.nombre + '</strong> \u00b7 ' + car.xp + ' XP \u00b7 nivel ' + (car.i + 1) + ' de ' + window.CARRERA.NIVELES.length + ' de la carrera. Todo funciona en local, sin cuentas ni servidores: lo que escribas se queda en este navegador y sobrevive al reinicio.</p>'
-           : '<p class="page-sub">Todo funciona en local, sin cuentas ni servidores: lo que escribas se queda en este navegador y sobrevive al reinicio.</p>') + '</header>' +
-      '<section class="home-progress"><div class="progress-label"><span>Progreso general del programa</span><span>' + pct + ' %</span></div>' +
-      '<div class="progress-track"><div class="progress-fill" style="width:' + pct + '%"></div></div>' +
-      '<p class="muted">' + st.numRespuestas + ' respuestas guardadas \u00b7 ' + st.ejercicios + ' de ' + totalEj + ' ejercicios trabajados \u00b7 ' + st.sesionesHechas + '/' + window.DATA.sesiones.length + ' sesiones</p></section>' +
-      '<section class="section escribir-hoy"><h3>\uD83C\uDFA4 Escribe hoy</h3><div class="section-body">' +
-      '<div class="objetivo-row">' +
-      '<div class="objetivo-config no-print">' +
+      (car ? '<p class="page-sub carrera-linea"><span class="carrera-emoji">' + car.emoji + '</span> <strong>' + car.nombre + '</strong> \u00b7 ' + car.xp + ' XP \u00b7 nivel ' + (car.i + 1) + ' de ' + window.CARRERA.NIVELES.length + ' de la carrera. Todo funciona en local, sin servidores: lo que escribas se queda en este navegador.</p>'
+           : '<p class="page-sub">Todo funciona en local, sin servidores: lo que escribas se queda en este navegador y sobrevive al reinicio.</p>') + '</header>' +
+
+      /* 1) Presentación de la aplicación y sus funcionalidades */
+      '<section class="section home-presentacion"><h3>\uD83E\uDDBE Presentación del taller</h3><div class="section-body">' +
+      '<p>Nanard, tu compañero de taller (el del béret caqui), te presenta en dos minutos cómo funciona todo esto:</p>' +
+      '<div class="nb-actions"><button type="button" class="btn" data-tour-nanard>\uD83E\uDDFE Ver la presentación de la aplicación</button>' +
+      '<a class="btn btn-ghost" href="#/recorrido">Explorar el taller por mi cuenta</a></div>' +
+      '<p class="muted">El taller tiene cuatro partes: <strong>Aprender</strong> (caminos y curso con lecciones y ejercicios), <strong>Cuaderno</strong> (ideas → chistes → bits → textos, con personas escénicas), <strong>Herramientas</strong> (analizador, set lists, Joke Web) y <strong>Seguimiento</strong> (evolución, estadísticas, carrera). Tu perfil y tu contraseña local se crean al llegar por primera vez o en Ajustes.</p>' +
+      '</div></section>' +
+
+      /* 2) Propuesta para empezar a escribir, según el tiempo disponible */
+      '<section class="section escribir-hoy"><h3>\uD83C\uDFA4 ¿Cuánto tiempo tienes ahora mismo?</h3><div class="section-body">' +
+      '<div class="tiempos-row no-print">' +
+      [5, 10, 20, 30, 60].map(function (mm) {
+        return '<button type="button" class="btn btn-ghost btn-tiempo" data-tiempo="' + mm + '">' + mm + ' min</button>';
+      }).join('') +
+      '</div>' +
+      '<div id="plan-tiempo" class="plan-tiempo"><p class="muted">Elige tu tiempo y Nanard te propone un plan concreto (y te avisa si es poco para lo que quieres hacer).</p></div>' +
+      '<div class="objetivo-row no-print">' +
+      '<div class="objetivo-config">' +
       '<label>Objetivo diario <select id="obj-tipo"><option value="min"' + (aj.objetivoTipo === 'min' ? ' selected' : '') + '>minutos de escritura</option><option value="ejercicios"' + (aj.objetivoTipo === 'ejercicios' ? ' selected' : '') + '>ejercicios</option></select></label>' +
       '<label>cantidad <input id="obj-cant" type="number" min="1" max="500" value="' + cant + '"></label>' +
       '</div>' +
-      '<span class="chip" id="obj-estado">' + objetivoPista + '</span>' +
+      '<span class="chip" id="obj-estado">' + (aj.objetivoTipo === 'ejercicios' ? hecho + ' de ' + cant + ' ejercicio(s) con respuesta hoy' : hecho + ' de ' + cant + ' min con temporizador hoy') + '</span>' +
       '</div>' +
       '<div class="progress-track"><div class="progress-fill" style="width:' + pctObj + '%"></div></div>' +
-      '<div class="nb-actions" style="margin-top:10px">' +
-      '<button type="button" class="btn" data-sorprendeme>\uD83C\uDFA4 Sorpr\u00e9ndeme: ejercicio aleatorio + 5 min de reloj</button>' +
-      '<span class="muted">La constancia vale m\u00e1s que la inspiraci\u00f3n: marca tus d\u00edas en la <a href="#/evolucion">cadena de pr\u00e1ctica</a>.</span>' +
+      '<div class="nb-actions no-print" style="margin-top:10px">' +
+      '<button type="button" class="btn" data-sorprendeme>\uD83C\uDFA4 Sorpréndeme: ejercicio aleatorio + 5 min de reloj</button>' +
+      '<span class="muted">La constancia vale más que la inspiración: marca tus días en la <a href="#/evolucion">cadena de práctica</a>.</span>' +
       '</div>' +
       '</div></section>' +
+
+      /* 3) Tarjetas de continuación */
       '<div class="home-cards">' +
-      (ultimo ? '<article class="home-card"><h3>Contin\u00faa donde lo dejaste</h3>' +
-      '<p><strong>' + UTIL.esc(ultimo.titulo || '') + '</strong><br><span class="muted">' + UTIL.fmtDate(ultimo.fecha) + '</span></p>' +
-      '<a class="btn btn-ghost" href="' + UTIL.esc(ultimo.ref || '#/inicio') + '">Abrir</a></article>' : '') +
-      '<article class="home-card"><h3>Continuar</h3>' +
-      '<p>Sesi\u00f3n ' + (idx + 1) + ': <strong>' + UTIL.esc(siguiente.titulo) + '</strong> (' + UTIL.esc(siguiente.duracion) + ')</p>' +
-      '<a class="btn" href="#/sesion/' + siguiente.id + '">Abrir la sesi\u00f3n</a></article>' +
-      '<article class="home-card"><h3>Ejercicio recomendado</h3>' +
-      '<p><strong>' + UTIL.esc(recomendado.titulo) + '</strong><br>' + UTIL.esc(recomendado.cat) + ' \u00b7 ' + UTIL.esc(recomendado.nivel) + ' \u00b7 ' + UTIL.esc(recomendado.duracion) + '</p>' +
-      '<a class="btn btn-ghost" href="#/creatividad">Ir a creatividad</a></article>' +
       (function () {
         var activa = (STORE.rutasActivas ? STORE.rutasActivas() : []).map(function (id2) {
           return (window.RUTAS || []).find(function (r) { return r.id === id2; });
         }).filter(Boolean)[0];
-        if (!activa) return '';
-        var done = (STORE.data.rutas && STORE.data.rutas[activa.id]) || [];
-        var np = activa.pasos.filter(function (p) { return done.indexOf(p.k) < 0; })[0];
-        if (!np) return '';
-        return '<article class="home-card"><h3>' + activa.emoji + ' Tu camino: ' + UTIL.esc(activa.titulo) + '</h3>' +
-          '<p>Siguiente paso: <strong>' + UTIL.esc(np.titulo) + '</strong></p>' +
-          '<a class="btn" href="' + (np.tipo === 'Herramienta' ? '#/' + np.ref : '#/modulo/' + np.ref) + '">Ir al paso</a></article>';
+        if (activa) {
+          var done = (STORE.data.rutas && STORE.data.rutas[activa.id]) || [];
+          var np = activa.pasos.filter(function (p) { return done.indexOf(p.k) < 0; })[0];
+          if (np) return '<article class="home-card"><h3>' + activa.emoji + ' Tu camino: ' + UTIL.esc(activa.titulo) + '</h3>' +
+            '<p>Siguiente paso: <strong>' + UTIL.esc(np.titulo) + '</strong></p>' +
+            '<a class="btn" href="' + (np.tipo === 'Herramienta' ? '#/' + np.ref : '#/modulo/' + np.ref) + '">Ir al paso</a></article>';
+        }
+        if (ultimo) return '<article class="home-card"><h3>Continúa donde lo dejaste</h3>' +
+          '<p><strong>' + UTIL.esc(ultimo.titulo || '') + '</strong><br><span class="muted">' + UTIL.fmtDate(ultimo.fecha) + '</span></p>' +
+          '<a class="btn" href="' + UTIL.esc(ultimo.ref || '#/inicio') + '">Abrir</a></article>';
+        return '';
       })() +
-      '<article class="home-card"><h3>Acceso r\u00e1pido al cuaderno</h3>' +
+      '<article class="home-card"><h3>Ejercicio recomendado</h3>' +
+      '<p><strong>' + UTIL.esc(recomendado.titulo) + '</strong><br>' + UTIL.esc(recomendado.cat) + ' \u00b7 ' + UTIL.esc(recomendado.nivel) + ' \u00b7 ' + UTIL.esc(recomendado.duracion) + '</p>' +
+      '<a class="btn btn-ghost" href="#/creatividad">Ir a creatividad</a></article>' +
+      '<article class="home-card"><h3>Acceso rápido al cuaderno</h3>' +
       '<p>' + st.ideas + ' ideas \u00b7 ' + st.chistes + ' chistes \u00b7 ' + st.bits + ' bits<br>' + st.textos + ' textos \u00b7 ' + st.sets + ' sets</p>' +
-      '<a class="btn btn-ghost" href="#/ideas">Abrir banco de ideas</a></article>' +
+      '<a class="btn btn-ghost" href="#/ideas">Abrir el cuaderno</a></article>' +
       '</div>' +
-      '<section class="section mision-semanal"><h3>\uD83C\uDFAF Misi\u00f3n semanal \u00b7 ' + UTIL.esc(mision.semana || '') + '</h3><div class="section-body">' +
+
+      /* 4) Misión semanal */
+      '<section class="section mision-semanal"><h3>\uD83C\uDFAF Misión semanal \u00b7 ' + UTIL.esc(mision.semana || '') + '</h3><div class="section-body">' +
       mision.pasos.map(function (p, i) {
         return '<label class="mision-paso' + (p.done ? ' done' : '') + '"><input type="checkbox" data-mision="' + i + '"' + (p.done ? ' checked' : '') + '> <span><strong>' + UTIL.esc(p.t) + '</strong> <em class="muted">' + UTIL.esc(p.pista || '') + '</em></span></label>';
       }).join('') +
       '<p class="muted">Se renuevan cada semana y se generan con tus propios temas. Cada paso completado: +10 XP.</p>' +
       '</div></section>' +
-      (window.NANARD ? '<section class=\"section nav-guia\"><h3>\uD83E\uDDBE \u00bfC\u00f3mo se organiza el taller?</h3><div class=\"section-body\">' +
-      '<button type=\"button\" class=\"btn btn-ghost\" data-tour-nanard>🧾 Presentación del taller por Nanard</button>' +
-      '<details class=\"nav-guia-det\"><summary>Cuatro formas de trabajar (y cuándo usar cada una)</summary>' +
-      '<dl class=\"nav-guia-lista\">' +
-      '<dt><a href=\"#/curso\">Aprender con el curso (módulos → lecciones → ejercicios)</a></dt><dd>El programa completo en 20 módulos y 4 fases. Cada módulo se ve en dos partes: primero sus <strong>lecciones teóricas</strong> (lectura) y después sus <strong>ejercicios prácticos</strong>; cada lección enlaza sus ejercicios y cada ejercicio indica su lección. Es el camino para <strong>aprender un tema de fondo</strong>.</dd>' +
-      '<dt><a href=\"#/rutas\">Caminos: seguir uno o varios recorridos</a></dt><dd>Los caminos combinan módulos y herramientas en recorridos con hitos (desde cero, primer mic, por hilos, rescate). Puedes <strong>seguir uno o varios a la vez</strong> con el botón «+ Seguir este camino»; su progreso aparece en <a href=\"#/recorrido\">Mi recorrido</a> y en la tarjeta «Tu camino» de arriba.</dd>' +
-      '<dt><a href=\"#/creatividad\">Ejercicios libres</a></dt><dd>62 ejercicios cortos de creatividad sin orden obligatorio, con generador aleatorio (o el botón 🎤 Sorpréndeme de arriba). Es el camino para <strong>calentar o escribir sin plan</strong>.</dd>' +
-      '<dt>Descubrimiento libre y buscador</dt><dd>Puedes leer el curso, el <a href=\"#/glosario\">glosario</a> o la <a href=\"#/bibliografia\">bibliografía</a> sin seguir ningún orden. Para un punto preciso, pulsa <strong>Ctrl/Cmd + K</strong> y escribe una <strong>frase completa</strong> (secuencia de palabras exacta): busca en tu material y en todo el curso, sin acentos.</dd>' +
+
+      /* 5) Sumario del taller (guía de páginas) */
+      (window.NANARD ? '<section class="section nav-guia"><h3>\uD83D\uDCC2 Sumario del taller: qué hay en cada parte</h3><div class="section-body">' +
+      '<button type="button" class="btn btn-ghost" data-tour-nanard>\uD83E\uDDFE Presentación guiada por Nanard</button>' +
+      '<details class="nav-guia-det"><summary>Abrir el sumario de páginas</summary>' +
+      '<dl class="nav-guia-lista">' +
+      '<dt><a href="#/rutas">Caminos (primera parada)</a></dt><dd>Recorridos con hitos: desde cero, primer mic, hilos de Pugliese, rescate. Sigue uno o varios a la vez; al seguir uno, su nombre aparece en el menú con sus pasos.</dd>' +
+      '<dt><a href="#/curso">Curso (módulos)</a></dt><dd>Cada módulo = <strong>lecciones teóricas</strong> (desplegables, se validan al estudiarlas) + <strong>ejercicios prácticos</strong>. Al validar todas las lecciones, el módulo queda validado.</dd>' +
+      '<dt><a href="#/recorrido">Explorar y consultar</a></dt><dd>Consulta libre de módulos y sesiones con <strong>buscador de temas</strong>: escribe un tema (vecinos, familia, trabajo…) y salta directo.</dd>' +
+      '<dt><a href="#/creatividad">Creatividad diaria</a></dt><dd>Ejercicios cortos con filtros (pendientes, hechos, favoritos) para calentar o escribir sin plan.</dd>' +
+      '<dt><a href="#/ideas">Cuaderno: ideas → chistes → bits → textos</a></dt><dd>La jerarquía de tu material. Cada nivel se alimenta del anterior y las etiquetas son reutilizables en todo el cuaderno.</dd>' +
+      '<dt><a href="#/analisis">Herramientas</a></dt><dd>Analizador de textos, set lists con curva de energía y Joke Web (telaraña de Sally Holloway).</dd>' +
+      '<dt><a href="#/evolucion">Seguimiento</a></dt><dd>Mi evolución, estadísticas, XP con niveles y logros, bibliografía.</dd>' +
       '</dl>' +
-      '<p class=\"muted\">Regla de Nanard: si quieres aprender, curso o camino; si quieres escribir, ejercicio libre; si quieres consultar, el buscador. Todo lo que escribes acaba en el cuaderno, reutilizable en chistes, bits, textos y set lists.</p>' +
+      '<p class="muted">Regla de Nanard: para aprender, caminos o curso; para escribir, un plan de tiempo arriba o un ejercicio libre; para consultar, el buscador (Ctrl/Cmd + K, frases completas).</p>' +
       '</details></div></section>' : '') +
+
+      /* 6) Sugerencias de Nanard sobre el material */
       (function () {
         var sugs = window.NANARD ? window.NANARD.sugerencias() : [];
         if (!sugs.length) return '';
         return '<section class="section nanard-sugerencias"><h3>\uD83E\uDDBE Sugerencias de Nanard: tu material, ahora mismo</h3><div class="section-body"><ul>' +
-          sugs.map(function (s) { return '<li>' + UTIL.esc(s) + '</li>'; }).join('') + '</ul></div></section>';
+          sugs.map(function (s2) { return '<li>' + UTIL.esc(s2) + '</li>'; }).join('') + '</ul></div></section>';
       })() +
-      '<section class="section"><h3>Por d\u00f3nde empezar</h3><div class="section-body">' +
-      '<ol><li>Lee <a href="#/recorrido">el recorrido</a> y elige si sigues el programa guiado o un <a href="#/rutas">camino</a> (puedes seguir varios).</li>' +
-      '<li>Estudia los <a href="#/curso">m\u00f3dulos</a> a tu ritmo: cada lecci\u00f3n enlaza sus ejercicios asociados, y cada ejercicio indica su lecci\u00f3n.</li>' +
-      '<li>Si prefieres calentar, haz un <a href="#/creatividad">ejercicio libre de creatividad</a> o pulsa Sorpr\u00e9ndeme.</li>' +
-      '<li>Para consultar un tema concreto (un t\u00e9rmino, un m\u00f3dulo, un ejercicio), usa el <strong>buscador</strong> (Ctrl/Cmd + K).</li>' +
-      '<li>Anota absolutamente todo en el <a href="#/ideas">banco de ideas</a>: la materia prima se pierde si no se captura.</li>' +
-      '<li>Antes de escribir en serio, exporta una <a href="#/ajustes">copia JSON</a> de seguridad.</li></ol>' +
-      '</div></section>';
+      '<section class="section home-progress-mini"><div class="progress-label"><span>Progreso general del programa</span><span>' + pct + ' %</span></div>' +
+      '<div class="progress-track"><div class="progress-fill" style="width:' + pct + '%"></div></div>' +
+      '<p class="muted">' + st.numRespuestas + ' respuestas guardadas \u00b7 ' + st.ejercicios + ' de ' + totalEj + ' ejercicios trabajados \u00b7 ' + st.sesionesHechas + '/' + window.DATA.sesiones.length + ' sesiones</p></section>';
 
-    var tourBtn = viewEl.querySelector('[data-tour-nanard]');
-    if (tourBtn) tourBtn.addEventListener('click', function () { showTourNanard(); });
+    var tourBtns = viewEl.querySelectorAll('[data-tour-nanard]');
+    tourBtns.forEach(function (b) { b.addEventListener('click', function () { showTourNanard(); }); });
+
+    viewEl.querySelectorAll('[data-tiempo]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var mm = parseInt(this.getAttribute('data-tiempo'), 10);
+        var plan = PLANES_TIEMPO[mm];
+        viewEl.querySelectorAll('.btn-tiempo').forEach(function (x) { x.classList.remove('on'); });
+        this.classList.add('on');
+        viewEl.querySelector('#plan-tiempo').innerHTML =
+          '<h4>Plan de ' + mm + ' minutos</h4><ol>' + plan.plan.map(function (paso) { return '<li>' + paso[0] + '</li>'; }).join('') + '</ol>' +
+          '<p class="plan-aviso">' + plan.aviso + '</p>';
+        UTIL.toast('\uD83E\uDDBE Nanard: ' + (mm <= 10 ? 'poco tiempo, captura material: idea o remate. Nada de leer teoría.' : mm <= 20 ? 'una lección y un ejercicio. Menos es más si escribes de verdad.' : 'buen bloque: empieza por escribir, termina guardando todo.'));
+      });
+    });
 
     viewEl.querySelector('#obj-tipo').value = aj.objetivoTipo;
     viewEl.querySelector('#obj-cant').value = cant;
@@ -341,8 +431,11 @@
       '<option value="off"' + ((STORE.data.ajustes.nanard || 'on') === 'off' ? ' selected' : '') + '>Silenciado</option>' +
       '</select></label>' +
       '</div>' +
+      '<div class="form-grid">' +
+      '<label>Contraseña local (opcional)<input id="perfil-pass" type="password" placeholder="' + (STORE.data.perfil.passHash ? 'Candado activo: escribe para cambiarla' : 'Sin candado: escribe una para activarlo') + '"></label>' +
+      '</div>' +
       '<div class="nb-actions"><button type="button" class="btn" data-perfil-save>Guardar perfil</button></div>' +
-      '<p class="muted">El perfil viaja dentro de tus copias: al exportarlo como archivo .nrd puedes abrir el taller en otro navegador con tu nombre, tus textos y tu progreso.</p>' +
+      '<p class="muted">El perfil viaja dentro de tus copias: al exportarlo como archivo .nrd puedes abrir el taller en otro navegador con tu nombre, tus textos y tu progreso. La contraseña local es solo de este navegador: se guarda como hash y pide el taller al abrirlo (para quitarla, deja el campo vacío y guarda).</p>' +
       '</div></section>' +
       '<section class="section"><h3>Copias de seguridad JSON</h3><div class="section-body">' +
       '<p>La copia incluye todo: respuestas de ejercicios, ideas, chistes, bits, textos con sus versiones, personas escénicas, sets, progreso y favoritos.</p>' +
@@ -398,6 +491,8 @@
 
     viewEl.querySelector('[data-perfil-save]').addEventListener('click', function () {
       var nom = viewEl.querySelector('#perfil-nombre').value.trim();
+      var pass = viewEl.querySelector('#perfil-pass').value;
+      STORE.setContrasena(pass || null);
       STORE.guardarPerfil(nom);
       UTIL.toast(nom ? 'Perfil guardado: hola, ' + nom + '.' : 'Perfil guardado.');
     });
@@ -910,8 +1005,45 @@
     route();
     refreshProgress();
     if (window.NANARD && window.NANARD.init) window.NANARD.init();
+    if (STORE.data.perfil.passHash) { showLock(); return; }
     if (!STORE.data.perfil.nombre && !hayContenido()) showOnboarding();
   };
+
+  function showLock() {
+    var viejo = document.getElementById('lock');
+    if (viejo) viejo.remove();
+    var ov = document.createElement('div');
+    ov.id = 'lock';
+    ov.className = 'onboarding-overlay';
+    var beret = window.NANARD ? NANARD.beretSVG(56) : '';
+    ov.innerHTML =
+      '<div class="onboarding-card">' +
+      '<div class="onb-logo">' + beret + '</div>' +
+      '<p class="page-kicker">Taller con candado local</p>' +
+      '<h2>¿Eres tú, ' + UTIL.esc(STORE.data.perfil.nombre || 'comediante') + '?</h2>' +
+      '<label>Contraseña local<input id="lock-pass" type="password"></label>' +
+      '<p class="muted" id="lock-err"></p>' +
+      '<button type="button" class="btn" id="lock-entrar">Abrir el taller</button>' +
+      '<p class="muted"><a href="#" id="lock-olvidada">Olvidé la contraseña</a> (quita el candado; no borra tu material).</p>' +
+      '</div>';
+    document.body.appendChild(ov);
+    var inp = ov.querySelector('#lock-pass');
+    inp.focus();
+    function entrar() {
+      if (STORE.contrasenaOk(inp.value)) { ov.remove(); A.renderInicio(view, actions); A.injectNavCaminos(); }
+      else { ov.querySelector('#lock-err').textContent = 'No es la contraseña de este navegador. Prueba otra vez.'; inp.value = ''; inp.focus(); }
+    }
+    ov.querySelector('#lock-entrar').addEventListener('click', entrar);
+    inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') entrar(); });
+    ov.querySelector('#lock-olvidada').addEventListener('click', function (e) {
+      e.preventDefault();
+      if (window.confirm('¿Quitar el candado de este navegador? Tu material no se borra.')) {
+        STORE.setContrasena(null);
+        ov.remove();
+        A.renderInicio(view, actions);
+      }
+    });
+  }
 
   function showTourNanard() {
     var old = document.getElementById('tour-nanard');
@@ -959,7 +1091,8 @@
       '<h2>Taller de Nanard</h2>' +
       '<p class="onb-txt">Un laboratorio local para escribir stand-up: 20 módulos, 8 sesiones guiadas, 90 ejercicios y un cuaderno con historial de versiones. Todo se guarda solo en este navegador.</p>' +
       '<label>¿Cómo te llama el escenario?<input id="onb-nombre" type="text" placeholder="Tu nombre o nombre artístico" maxlength="60"></label>' +
-      '<p class="muted">Puedes dejarlo vacío y cambiarlo después en Ajustes. Nanard, tu compañero de taller, te irá dando consejos por el camino.</p>' +
+      '<label>Contraseña local (opcional)<input id="onb-pass" type="password" placeholder="Deja vacío si no quieres candado en este navegador"></label>' +
+      '<p class="muted">La contraseña vive solo en este navegador (se guarda como hash local, nunca en claro) y pide el taller al abrirlo. Si la olvidas podrás quitar el candado sin perder tu material. Puedes dejarlo todo vacío y cambiarlo después en Ajustes.</p>' +
       '<button type="button" class="btn" id="onb-empezar">Empezar a escribir</button>' +
       '</div>';
     document.body.appendChild(ov);
@@ -967,9 +1100,11 @@
     input.focus();
     function empezar() {
       STORE.guardarPerfil(input.value.trim());
+      var pass = ov.querySelector('#onb-pass').value;
+      if (pass) { STORE.setContrasena(pass); }
       ov.remove();
       showTourNanard();
-      UTIL.toast('Perfil creado. Bien al taller: empieza por Mi recorrido o pulsa 🎤 Sorpréndeme.');
+      UTIL.toast('Perfil creado' + (pass ? ' con candado local.' : '') + ' Empieza por Caminos o pulsa 🎤 Sorpréndeme.');
     }
     ov.querySelector('#onb-empezar').addEventListener('click', empezar);
     input.addEventListener('keydown', function (e) { if (e.key === 'Enter') empezar(); });

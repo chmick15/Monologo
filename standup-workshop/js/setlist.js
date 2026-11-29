@@ -87,6 +87,13 @@
       body += '<div class="sl-preview-texto">' + (cuerpoHTML(c) || '<p class="muted">(sin contenido escrito todavía)</p>') + '</div>';
     } else {
       body += '<p class="muted">Elemento libre o sin contenido enlazado: usa la nota de abajo para tus ajustes de este set.</p>';
+      var catL = catalogo();
+      if (catL.length) {
+        body += '<div class="an-import"><select class="in sl-libre-src" data-i="' + i + '"><option value="">— Rellenar desde mi cuaderno —</option>' +
+          catL.map(function (c2, j) { return '<option value="' + j + '">' + UTIL.esc(c2.label) + '</option>'; }).join('') +
+          '</select><button type="button" class="btn btn-ghost btn-sm" data-libre-fill="' + i + '">Rellenar la nota</button></div>' +
+          '<p class="muted">Crea una copia para este set desde una idea, chiste, bit o texto: el original no se modifica.</p>';
+      }
     }
     body += '<label class="sl-nota">Nota para este set (no modifica el elemento original)<textarea class="sl-nota-ta" data-i="' + i + '" rows="2" placeholder="Versión corta, entradilla distinta, recordatorio de actuación...">' + UTIL.esc(it.nota || '') + '</textarea></label>';
     return '<details class="sl-preview"><summary>Ver contenido y ajustar para este set</summary><div class="sl-preview-body">' + body + '</div></details>';
@@ -153,18 +160,18 @@
     view.innerHTML =
       '<header class="page-head"><p class="page-kicker">Herramientas</p><h2>Set lists</h2>' +
       '<p class="page-sub">El constructor de tu orden de show: elige material de tu cuaderno, ordénalo, estima tiempos y revisa la curva de energía antes del mic.</p></header>' +
-      '<section class="section"><h3>Nuevo set list</h3><div class="section-body">' +
-      '<form id="sl-nueva"><input class="in" id="sl-titulo" placeholder="Título (ej.: Open mic La Chispa — 22:00)">' +
-      '<input class="in" id="sl-objetivo" type="number" min="1" max="90" step="0.5" placeholder="Minutos objetivo (ej.: 5)">' +
-      '<button type="submit" class="btn">Crear</button></form></div></section>' +
       '<section class="section"><h3>Mis set lists (' + lista.length + ')</h3><div class="section-body">' +
       (lista.length ? lista.map(function (sl) {
         var total = totalMin(sl.items);
         return '<article class="item-row"><span class="item-main"><a href="#/setlist/' + sl.id + '">' + UTIL.esc(sl.titulo) + '</a>' +
           '<span class="muted"> · ' + sl.items.length + ' elementos · ' + total + ' / ' + sl.objetivoMin + ' min · ' + UTIL.fmtDate(sl.modificado) + '</span></span>' +
           '<button type="button" class="btn btn-ghost btn-sm" data-del-sl="' + sl.id + '">Eliminar</button></article>';
-      }).join('') : '<p class="muted">Aún no hay set lists. Empieza con uno de 5 minutos: dos bits y tres chistes.</p>') +
-      '</div></section>';
+      }).join('') : '<p class="muted">Aún no hay set lists. Crea el primero abajo: empieza con uno de 5 minutos, dos bits y tres chistes.</p>') +
+      '</div></section>' +
+      '<details class="section nb-form-crear"><summary>+ Crear un nuevo set list</summary><div class="section-body">' +
+      '<form id="sl-nueva"><input class="in" id="sl-titulo" placeholder="Título (ej.: Open mic La Chispa — 22:00)">' +
+      '<input class="in" id="sl-objetivo" type="number" min="1" max="90" step="0.5" placeholder="Minutos objetivo (ej.: 5)">' +
+      '<button type="submit" class="btn">Crear</button></form></div></details>';
 
     view.querySelector('#sl-nueva').addEventListener('submit', function (e) {
       e.preventDefault();
@@ -291,6 +298,21 @@
       });
     })();
 
+    view.querySelectorAll('[data-libre-fill]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var i = parseInt(btn.getAttribute('data-libre-fill'), 10);
+        var sel = view.querySelector('.sl-libre-src[data-i="' + i + '"]');
+        var c = cat[parseInt(sel.value, 10)];
+        if (!c) return;
+        var cont = contenidoDe(c.refType, c.refId);
+        var txt = cont ? (cont.setup ? cont.setup + '\n\n' : '') + (cont.parrafos || []).join('\n\n') + ((cont.remates && cont.remates.length) ? '\n\n' + cont.remates.join('\n') : '') : '';
+        if (!txt.trim()) { UTIL.toast('Ese elemento no tiene texto todavía.', 'err'); return; }
+        sl.items[i].nota = 'Copia para este set (el original queda intacto):\n' + txt;
+        STORE.updateSetlist(sl.id, { items: sl.items });
+        S.render(view, actions, sl.id);
+        UTIL.toast('Nota del elemento rellenada desde el cuaderno (solo este set).');
+      });
+    });
     view.querySelectorAll('[data-quitar]').forEach(function (btn) {
       btn.addEventListener('click', function () {
         persistir(function (s) { s.items.splice(parseInt(btn.getAttribute('data-quitar'), 10), 1); });
@@ -345,7 +367,17 @@
     return '<h2>Orden del show</h2><table><thead><tr><th>#</th><th>Elemento</th><th>Tipo</th><th>Min</th><th>Energía</th><th>Cierre</th></tr></thead><tbody>' +
       filas + '</tbody></table>' +
       '<p><strong>Total: ' + total + ' min de ' + sl.objetivoMin + ' min objetivo</strong></p>' +
+      '<h2>Resumen del show</h2><ul class="compact">' +
+      '<li>' + sl.items.length + ' elementos · ' + total + ' min de ' + sl.objetivoMin + ' min objetivo.</li>' +
+      (sl.items.length ? '<li>Apertura: ' + UTIL.esc(sl.items[0].titulo) + ' (energía ' + (sl.items[0].energia || 3) + '/5).</li>' : '<li>Sin elementos todavía.</li>') +
+      (function () {
+        var ci = sl.items.filter(function (x) { return x.cierre; })[0];
+        return '<li>Cierre: ' + (ci ? UTIL.esc(ci.titulo) + ' (energía ' + (ci.energia || 3) + '/5).' : 'sin marcar: marca el último elemento con la casilla cierre.') + '</li>';
+      })() +
+      '</ul>' +
+      '<h2>Curva de energía</h2>' + curvaEnergiaHTML(sl.items) +
       '<h2>Comprobaciones</h2>' + comprobacionesHTML(sl) +
+      '<p class="print-nota-tipografia">Tipografía de lectura: los remates van en <strong>negrita</strong>, las notas de acting entre paréntesis y las notas escénicas entre corchetes. Marca las pausas con «(pausa)» al ensayar: la risa necesita sitio para nacer.</p>' +
       (textos ? '<h2>Textos para el mic (remates en negrita)</h2>' + textos : '') +
       '<h2>Consejos de aprendizaje</h2><ul class="compact">' +
       '<li>Apertura sólida: el primer minuto decide si te escuchan.</li>' +

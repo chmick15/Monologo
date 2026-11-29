@@ -22,6 +22,20 @@
     { key: 'chuta',        nombre: 'Chuta emocional',  color: '#1a237e' }
   ];
 
+  var LEYENDA = {
+    observacion: 'Algo que has visto de verdad: el punto de partida del material. Por sí sola no hace reír: hace creer.',
+    contexto: 'Información que el público necesita para entender el chiste. Mantenla al mínimo: cada palabra de contexto retrasa el pago.',
+    premisa: 'La opinión seria con tensión: lo que defiendes de verdad. Sin premisa fuerte no hay chiste que aguante.',
+    setup: 'La construcción de la expectativa: lo que el público oye primero y le hace imaginar un final.',
+    desvio: 'Un giro que cambia el tema o el punto de vista sin pagar aún: sirve para recaptar la atención, no abuses.',
+    remate: 'La sorpresa que rompe la expectativa. Debe ir lo más tarde posible y con las mejores palabras.',
+    tag: 'Segundo o tercer remate sobre la misma expectativa: risa casi gratis, no hace repetir el setup.',
+    actout: 'Interpretas a un personaje del chiste y lo dejas hablar. Rompe el ritmo a propósito y da aire visual.',
+    pausa: 'Silencio marcado: la risa necesita sitio para nacer. Marca dónde callar, no solo qué decir.',
+    callback: 'Referencia a un chiste anterior ya aterrizado: remate gratis que premia a quien siguió el show.',
+    chuta: 'Remate emocional que cierra un bloque con verdad o ternura: cambia el registro y da profundidad.'
+  };
+
   function tipoInfo(key) {
     return TIPOS.find(function (t) { return t.key === key; }) || null;
   }
@@ -151,6 +165,18 @@
     view.innerHTML =
       '<header class="page-head"><p class="page-kicker">Herramientas</p><h2>Analizador de textos</h2>' +
       '<p class="page-sub">Pega o escribe un texto, divídelo en frases y etiqueta cada una con su función (observación, setup, remate, tag, act-out…). Verás el texto con pastillas de colores y métricas: remates por minuto, palabras por remate, ratio setup/remate y tiempo de recitado.</p></header>' +
+      '<details class="section how-to"><summary>¿Cómo funciona el analizador? (léelo una vez, 2 minutos)</summary><div class="section-body an-como">' +
+      '<ol>' +
+      '<li><strong>Crea el análisis</strong>: desde «Nuevo análisis» o importando un texto, bit, chiste o idea de tu cuaderno (queda enlazado a su origen).</li>' +
+      '<li><strong>Marca las frases</strong>: haz clic en una frase del texto y luego en el tipo que le corresponde. Cada frase recibe una pastilla de color.</li>' +
+      '<li><strong>Lee las métricas</strong>: remates por minuto (densidad), palabras por remate (dieta del chiste), ratio setup/remate, pausas, callbacks y duración estimada a 130 palabras por minuto.</li>' +
+      '<li><strong>Aplica el diagnóstico</strong>: debajo de las métricas hay sugerencias concretas (acortar remates, cortar contexto, añadir tags, meter un callback). Reanaliza tras reescribir y compara.</li>' +
+      '</ol>' +
+      '<h4>Leyenda de pastillas</h4>' +
+      '<dl class="an-leyenda">' +
+      TIPOS.map(function (t) { return '<div><dt><span class="pastilla" style="background:' + t.color + '">' + t.nombre + '</span></dt><dd>' + LEYENDA[t.key] + '</dd></div>'; }).join('') +
+      '</dl>' +
+      '</div></details>' +
       '<section class="section"><h3>Nuevo análisis</h3><div class="section-body">' +
       '<form id="an-nueva"><input class="in" id="an-titulo" placeholder="Título (ej.: Bit del gimnasio — versión 3)">' +
       '<button type="submit" class="btn">Crear análisis</button></form></div></section>' +

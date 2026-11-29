@@ -51,11 +51,21 @@
   };
 
   /* ================= Módulo ================= */
+  function tiempoNanard(m) {
+    var minLecc = m.secciones.length * 4;
+    var minEj = Math.max(5, m.ejercicios.length * 3);
+    var total = minLecc + minEj;
+    return 'Tiempo que te pido para este módulo: unos ' + total + ' min (' + minLecc + ' de lecciones + ' + minEj + ' de ejercicios). ' +
+      'Si tienes menos, haz una lección y UN ejercicio. No cierres el taller sin haber escrito al menos tres frases: leer solo no escribe el monólogo por ti.';
+  }
   C.renderModulo = function (id, view, actions) {
     var m = window.DATA.modulos.find(function (x) { return x.id === id; });
     if (!m) { view.innerHTML = '<p class="muted">Módulo no encontrado.</p>'; return; }
 
     var EJSEC = window.EJ_SECCION || {};
+    var validadas = m.secciones.filter(function (s, i) { return STORE.isLeido(m.id + '-sec' + i); }).length;
+    var todasValid = validadas === m.secciones.length;
+    var primeraPend = m.secciones.findIndex(function (s, i) { return !STORE.isLeido(m.id + '-sec' + i); });
     var secsHTML = m.secciones.map(function (s, i) {
       var key = m.id + '-sec' + i;
       var ejs = m.ejercicios.filter(function (e) { return (EJSEC[e.id] || []).indexOf(i) >= 0; });
@@ -63,11 +73,14 @@
         ? '<div class="lej-ejercicios"><span class="muted">Ejercicios de esta lección:</span> ' +
           ejs.map(function (e) { return '<a class="lej-ej" href="#ex-' + UTIL.esc(e.id) + '">' + UTIL.esc(e.titulo) + '</a>'; }).join('') + '</div>'
         : '';
-      return '<section class="section theory only-study" data-sec="' + key + '" id="sec-' + key + '">' +
-        '<h3>' + s.t + '</h3><div class="section-body">' + s.h + '</div>' +
+      var leida = STORE.isLeido(key);
+      return '<details class="section theory leccion' + (leida ? ' leccion-ok' : '') + '" data-sec="' + key + '" id="sec-' + key + '"' + (i === primeraPend ? ' open' : '') + '>' +
+        '<summary><span class="lej-num">Lección ' + (i + 1) + '</span><span class="lej-titulo">' + s.t + '</span>' +
+        '<span class="lej-chip' + (leida ? ' ok' : '') + '">' + (leida ? '\u2713 estudiada' : 'pendiente') + '</span></summary>' +
+        '<div class="section-body">' + s.h + '</div>' +
         ejsHTML +
-        '<label class="leido-check"><input type="checkbox" data-leido="' + key + '" ' + (STORE.isLeido(key) ? 'checked' : '') + '> Marcar sección como leída</label>' +
-        '</section>';
+        '<label class="leido-check"><input type="checkbox" data-leido="' + key + '" ' + (leida ? 'checked' : '') + '> Lección estudiada (despliega, lee y marca: al validarlas todas, el módulo queda validado)</label>' +
+        '</details>';
     }).join('');
 
     var GL = window.GLOSARIO || [];
@@ -90,8 +103,13 @@
       (m.comoUsarlo ? '<p><strong>Cómo usarlo:</strong> ' + m.comoUsarlo + '</p>' : '') +
       rutasHTML +
       '<button type="button" class="btn btn-ghost" data-mod-done>' + (STORE.isModuloDone(m.id) ? '✓ Módulo estudiado (clic para desmarcar)' : 'Marcar módulo completo') + '</button></div>' +
+      (window.NANARD ? window.NANARD.box(tiempoNanard(m)) : '') +
       '<section class="teoria-bloque"><h3 class="teoria-titulo">Parte teórica · Lecciones (' + m.secciones.length + ')</h3>' +
-      '<p class="muted">Lee cada lección y márcala como leída; bajo cada una tienes sus ejercicios asociados. Lecciones + ejercicios = este módulo.</p>' +
+      '<div class="lecciones-progreso"><span id="lecciones-count">' + validadas + ' de ' + m.secciones.length + ' lecciones estudiadas</span>' +
+      '<span class="progress-track"><span class="progress-fill" style="width:' + Math.round((validadas / m.secciones.length) * 100) + '%"></span></span>' +
+      (todasValid ? '<span class="chip chip-mod-ok" id="mod-validado">\u2713 Módulo validado: todas las lecciones estudiadas</span>' : '<span class="chip muted" id="mod-validado">Módulo validado cuando estudies todas las lecciones</span>') +
+      '</div>' +
+      '<p class="muted">Despliega cada lección, léela y márcala como estudiada; bajo cada una tienes sus ejercicios asociados. Lecciones + ejercicios = este módulo.</p>' +
       secsHTML + '</section>' +
       termHTML +
       (m.id === 'm03' ? '<section class="section"><h3>Laboratorio de asociaciones de ideas</h3><div class="section-body"><div id="mech-list" class="mech-list"></div></div></section>' : '') +
@@ -100,9 +118,29 @@
       (m.resultado ? '<section class="section resultado"><h3>Resultado esperado</h3><div class="section-body">' + m.resultado + '</div></section>' : '');
 
     var botones = view.querySelectorAll('[data-leido]');
+    function actualizarProgresoLecciones() {
+      var vals = m.secciones.filter(function (s, i) { return STORE.isLeido(m.id + '-sec' + i); }).length;
+      var cnt = view.querySelector('#lecciones-count');
+      if (cnt) cnt.textContent = vals + ' de ' + m.secciones.length + ' lecciones estudiadas';
+      var bar = view.querySelector('.lecciones-progreso .progress-fill');
+      if (bar) bar.style.width = Math.round((vals / m.secciones.length) * 100) + '%';
+      var badge = view.querySelector('#mod-validado');
+      if (badge && vals === m.secciones.length) {
+        badge.className = 'chip chip-mod-ok';
+        badge.textContent = '\u2713 Módulo validado: todas las lecciones estudiadas';
+        UTIL.toast('Módulo validado. Ahora los ejercicios: sin escribir no hay módulo.');
+      }
+    }
     botones.forEach(function (cb) {
       cb.addEventListener('change', function () {
         STORE.markLeido(cb.getAttribute('data-leido'), cb.checked);
+        var det = cb.closest('details.leccion');
+        if (det) {
+          det.classList.toggle('leccion-ok', cb.checked);
+          var chip = det.querySelector('.lej-chip');
+          if (chip) { chip.textContent = cb.checked ? '\u2713 estudiada' : 'pendiente'; chip.classList.toggle('ok', cb.checked); }
+        }
+        actualizarProgresoLecciones();
         if (window.APP) window.APP.refreshProgress();
       });
     });
