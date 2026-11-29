@@ -1,6 +1,6 @@
 # Taller de Stand-Up — Laboratorio personal de escritura de comedia
 
-Aplicación web **100 % local, interactiva y en español** para aprender a escribir stand-up desde cero: manual, curso de 18 módulos, programa guiado de 8 sesiones, taller de creatividad (56 ejercicios), cuaderno personal con historial de versiones, herramientas para preparar sets de 2, 5, 10 y 15 minutos y un banco de herramientas de análisis y estructura (analizador de textos con pastillas, constructor de set lists, telarañas de chistes y gráficas de evolución) con gamificación ligera: XP por escribir, niveles de carrera (Open mic → Headliner), 20 logros, nivel de formación calculado, misión semanal y objetivo diario.
+Aplicación web **100 % local, interactiva y en español** para aprender a escribir stand-up desde cero: manual, curso de 20 módulos organizados en 4 fases, programa guiado de 8 sesiones, taller de creatividad (62 ejercicios), cuaderno personal con historial de versiones, herramientas para preparar sets de 2, 5, 10 y 15 minutos y un banco de herramientas de análisis y estructura (analizador de textos con pastillas, constructor de set lists, telarañas de chistes y gráficas de evolución) con gamificación ligera: XP por escribir, niveles de carrera (Open mic → Headliner), 20 logros, nivel de formación calculado, misión semanal y objetivo diario.
 
 Sin cuentas, sin backend, sin APIs externas. Todo lo que escribes se guarda en tu propio navegador.
 
@@ -31,10 +31,10 @@ No se necesita conexión a internet: no hay fuentes, librerías ni recursos exte
 
 | Sección | Contenido |
 |---|---|
-| **Mi recorrido** | Panorama del programa: progreso de lectura de los 18 módulos y de las 8 sesiones. |
-| **Curso** | 18 módulos completos (M01 materia prima → M10 construcción de set, M11 improvisación, M12 humor negro, M13 comedia de situación, M14 open mics, M15 ritmo del chiste, M16 voz/cuerpo/silencio, M17 profesionalización, M18 estructura del show), con teoría en secciones marcables, ejemplos y ejercicios interactivos. El M03 incluye el laboratorio con los 24 mecanismos del humor. |
+| **Mi recorrido** | Panorama del programa: progreso de lectura de los 20 módulos y de las 8 sesiones. |
+| **Curso** | 18 módulos completos (M01 materia prima → M10 construcción de set, M11 improvisación, M12 humor negro, M13 comedia de situación, M14 open mics, M15 ritmo del chiste, M16 voz/cuerpo/silencio, M17 profesionalización, M18 estructura del show), organizados en 4 fases con porcentaje por fase (I Fundamentos, II Escritura, III Escena, IV Carrera y oficio), con teoría en secciones marcables, ejemplos, ejercicios interactivos y «Términos de este módulo» enlazados al glosario. El M03 incluye el laboratorio con los 24 mecanismos del humor. |
 | **Sesiones** | 8 sesiones guiadas progresivas (la primera, de 90–120 min, con 12 ejercicios paso a paso, A–L) con autoevaluación de 5 afirmaciones. |
-| **Creatividad diaria** | 56 ejercicios originales en 20 categorías y 3 niveles, con generador aleatorio, filtros y favoritos. |
+| **Creatividad diaria** | 62 ejercicios originales en 20+ categorías y 3 niveles, con generador aleatorio, filtros y favoritos. |
 | **Cuaderno personal** | Banco de ideas, banco de chistes, biblioteca de bits, ficha de persona escénica editable y biblioteca de textos con 8 estados, historial de versiones, comparación lado a lado y restauración. |
 | **Analizador de textos** (Herramientas) | Editor de análisis estructural: pega un texto, divídelo en frases y etiqueta cada una con pastillas de color (observación, contexto, premisa, setup, desvío, remate, tag, act-out, pausa, callback, chuta). Genera métricas (palabras, número y densidad de remates, ratio setup/remate, minutos estimados) y un diagnóstico automático. |
 | **Set lists** (Herramientas) | Constructor de set lists con catálogo de tu material (bits, chistes, textos, ideas), duración y energía por elemento, curva de energía SVG, comprobaciones automáticas (apertura floja, cierre sin marcar, total fuera del objetivo) y notas del día. |
@@ -49,7 +49,7 @@ No se necesita conexión a internet: no hay fuentes, librerías ni recursos exte
 
 - **Temporizador** de escritura (3, 5, 10, 15 min o personalizado). Nunca borra texto al terminar.
 - **Modo práctica / modo estudio**: en modo práctica se ocultan teoría y ejemplos para escribir sin pistas.
-- **Búsqueda global** (Ctrl/Cmd + K) sobre tu contenido (ideas, chistes, bits, textos, ficha de personaje, sets, análisis, joke webs y respuestas guardadas) y sobre todo el curso (módulos, sesiones, 82+56 ejercicios, mecanismos y bibliografía), con filtro por ámbito, búsqueda sin acentos y multi-palabra, resaltado, navegación por teclado (↑ ↓ + Enter) y búsquedas recientes.
+- **Búsqueda global** (Ctrl/Cmd + K) sobre tu contenido (ideas, chistes, bits, textos, ficha de personaje, sets, análisis, joke webs y respuestas guardadas) y sobre todo el curso (módulos, sesiones, 90+62 ejercicios, mecanismos, glosario y bibliografía), con filtro por ámbito, búsqueda sin acentos y multi-palabra, resaltado, navegación por teclado (↑ ↓ + Enter) y búsquedas recientes.
 - **Exportación PDF** con maqueta editorial A4 independiente de la pantalla (usa «Guardar como PDF» del navegador): módulo, sesión, ejercicio, persona escénica, texto, bit, set, cuaderno completo o resumen de progreso.
 - **Autosave** con indicador de estado (Guardando… / Guardado · hora / Error) y fecha de última actividad.
 - **Historial de ejercicios**: los ejercicios se pueden repetir sin perder las respuestas anteriores (se pueden restaurar o borrar).
@@ -77,20 +77,21 @@ standup-workshop/
 ├── taller-standup-unsoloarchivo.html   Versión todo-en-uno: mismo código con CSS y JS incrustados (370 KB, cero dependencias externas). Basta con descargar ese único archivo y abrirlo; no necesita la carpeta js/ ni styles.css.
 ├── README.md             Este archivo
 ├── test-store.node.js    Prueba de persistencia fuera del navegador (solo desarrollo)
-├── test-carga.node.js    Prueba de carga de los 24 scripts con DOM simulado (solo desarrollo)
+├── test-carga.node.js    Prueba de carga de los 25 scripts con DOM simulado (solo desarrollo)
 └── js/
     ├── data/             Contenido pedagógico (datos, no lógica)
-    │   ├── modulos-a.js … modulos-g.js   Módulos 1–18
+    │   ├── modulos-a.js … modulos-g.js   Módulos 1–20
     │   ├── mechanisms.js   Los 24 mecanismos del humor
     │   ├── sesiones.js     Las 8 sesiones guiadas
-    │   ├── creatividad.js  Los 56 ejercicios de creatividad
+    │   ├── creatividad.js  Los 62 ejercicios de creatividad
     │   └── biblio.js       Bibliografía y transparencia pedagógica
     ├── store.js          Persistencia (localStorage) y capa de datos
     ├── carrera.js        XP, niveles de carrera, logros y misión semanal
     ├── render.js         Motor de tarjetas de ejercicio
-    ├── course.js         Vistas de curso, sesiones, mecanismos, sets y bibliografía
+    ├── course.js         Vistas de curso (por fases), sesiones, mecanismos, sets y bibliografía
+    ├── glosario.js       Glosario del stand-up (40+ términos) con filtro en vivo
     ├── creativity.js     Creatividad diaria: filtros, aleatorio, lista
-    ├── notebook.js       Cuaderno: ideas, chistes, bits, persona, textos, versiones
+    ├── notebook.js       Cuaderno: ideas, chistes, bits, persona, textos, versiones, etiquetas reutilizables y bloques arrastrables
     ├── analysis.js       Analizador de textos: frases, pastillas, métricas, diagnóstico
     ├── setlist.js        Constructor de set lists: catálogo, energía, comprobaciones
     ├── jokeweb.js        Telarañas de chistes (Joke Web) y colisiones
@@ -118,7 +119,7 @@ Requieren Node.js; no son parte de la aplicación y pueden borrarse sin afectarl
 
 ```bash
 node test-store.node.js   # 32 comprobaciones de la capa de persistencia
-node test-carga.node.js   # carga de los 24 scripts en orden con DOM simulado
+node test-carga.node.js   # carga de los 25 scripts en orden con DOM simulado
 ```
 
 Las interacciones puramente de navegador (diálogo de impresión/PDF, descarga del JSON, `confirm()` de borrados, temporizador en tiempo real, layout responsivo) solo pueden verificarse abriendo la aplicación en un navegador; no hay ninguna automatizada para ellas.

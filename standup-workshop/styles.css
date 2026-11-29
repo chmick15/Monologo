@@ -948,3 +948,83 @@ mark { background: var(--accent-soft); color: var(--accent); border-radius: 3px;
 }
 .search-chip:hover { background: var(--accent-soft); }
 body.tema-oscuro mark { background: rgba(177, 132, 232, .28); color: #d9c4f2; }
+
+/* ================= Turno 12: fases, glosario, etiquetas, bloques, lectura ================= */
+
+/* ---------- Lectura (toda la aplicación) ---------- */
+.section-body { font-size: 1.02rem; line-height: 1.68; }
+.page-sub { line-height: 1.62; font-size: .95rem; }
+.page-head { margin-bottom: 1rem; }
+.nb-dl dd, .nb-dl dt { line-height: 1.55; }
+.inset { line-height: 1.6; }
+.hint { line-height: 1.5; }
+
+/* ---------- Curso: fases ---------- */
+.fase { margin: 1.4rem 0 1.8rem; }
+.fase-head { display: flex; align-items: baseline; justify-content: space-between; gap: .8rem; flex-wrap: wrap; }
+.fase-head h3 { margin: 0; color: var(--accent); font-size: 1.08rem; }
+.fase-pct { font-size: .85rem; color: var(--ink-soft); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.fase-desc { font-size: .86rem; color: var(--ink-soft); margin: .15rem 0 .55rem; max-width: 68ch; }
+.fase-bar { height: 10px; margin: .1rem 0 .9rem; }
+.fase-bar > div { transition: width .4s ease; }
+
+/* ---------- Glosario ---------- */
+.gl-lista { margin: 0; }
+.gl-term { border-left: 3px solid var(--accent-line); background: var(--bg-card); border-radius: 0 8px 8px 0; padding: .45rem .8rem; margin: .45rem 0; }
+.gl-term dt { font-weight: 700; color: var(--accent); }
+.gl-term dd { margin: .15rem 0 0; color: var(--ink-soft); line-height: 1.55; }
+.glossary-box { background: var(--bg-inset); border-radius: 10px; padding: .8rem 1rem; margin: 1rem 0; }
+.glossary-box .gl-link { color: var(--accent); font-weight: 600; }
+.glossary-box .gl-link + .gl-link::before { content: ' · '; color: var(--ink-faint); font-weight: 400; }
+
+/* ---------- Etiquetas reutilizables ---------- */
+.filtro-etq { display: flex; flex-wrap: wrap; gap: .35rem; align-items: center; margin: .3rem 0 .7rem; padding: .4rem 0; border-bottom: 1px dashed var(--line); }
+.etq-clear { font-size: .78rem; color: var(--ink-soft); }
+.etq-chip {
+  border: 1px solid var(--accent-line); background: transparent; color: var(--accent);
+  border-radius: 999px; padding: .14rem .65rem; font-size: .78rem; cursor: pointer; font-family: inherit;
+}
+.etq-chip:hover { background: var(--accent-soft); }
+.etq-chip.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+.etq-clear-btn { border-style: dashed; color: var(--ink-soft); border-color: var(--line-strong); }
+.card-etq { margin-top: .4rem; display: flex; flex-wrap: wrap; gap: .3rem; }
+.chip-etq { font-size: .72rem; color: var(--accent); background: var(--accent-soft); border-radius: 999px; padding: .1rem .55rem; }
+
+/* ---------- Bloques arrastrables (editor de textos) ---------- */
+.bloques-list { display: flex; flex-wrap: wrap; gap: .5rem; margin: .5rem 0 1rem; }
+.bloque-chip {
+  display: inline-flex; align-items: center; gap: .45rem; max-width: 100%;
+  background: var(--bg-card); border: 1px solid var(--accent-line); border-radius: 999px;
+  padding: .3rem .8rem; font-size: .82rem; cursor: grab; color: var(--ink-soft);
+  user-select: none; -webkit-user-select: none;
+}
+.bloque-chip:hover { border-color: var(--accent); color: var(--ink); }
+.bloque-chip:active { cursor: grabbing; }
+.bloque-tipo { font-size: .66rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: #fff; background: var(--accent); border-radius: 999px; padding: .08rem .5rem; }
+textarea.drop-hot { outline: 2px dashed var(--accent); outline-offset: -4px; background: var(--accent-soft); }
+
+/* ---------- Analizador de texto: pulido y modo escenario ---------- */
+.an-texto { background: var(--bg-card); border: 1px solid var(--line); border-radius: 10px; padding: 1rem 1.1rem; }
+.an-frase:hover { background: var(--accent-soft); }
+.an-frase.sel { outline: 2px solid var(--accent); background: var(--accent-soft); }
+.an-chip { font-size: .64rem; padding: 1px 8px; }
+.an-tipos { margin: .6rem 0; }
+body.tema-oscuro .an-frase:hover,
+body.tema-oscuro .an-frase.sel { background: rgba(177, 132, 232, .18); }
+body.tema-oscuro .sl-row,
+body.tema-oscuro .sl-row:nth-child(even),
+body.tema-oscuro .jw-web,
+body.tema-oscuro .jw-rama { background: var(--bg-card); border-color: var(--line); }
+body.tema-oscuro .jw-centro { background: var(--accent); color: #171219; }
+body.tema-oscuro .jw-x { color: #e2836f; }
+body.tema-oscuro .an-texto { background: var(--bg-card); border-color: var(--line); }
+body.tema-oscuro .p-diploma-screen .section { border-color: var(--line); }
+
+/* ---------- Modo escenario: glosario, etiquetas y bloques ---------- */
+body.tema-oscuro .gl-term,
+body.tema-oscuro .glossary-box,
+body.tema-oscuro .fase .module-card,
+body.tema-oscuro .bloque-chip { background: var(--bg-card); border-color: var(--line); }
+body.tema-oscuro .chip-etq { background: var(--accent-soft); color: #d9c4f2; }
+body.tema-oscuro .etq-chip { color: #d9c4f2; }
+body.tema-oscuro .etq-chip.on { background: var(--accent); border-color: var(--accent); color: #171219; }

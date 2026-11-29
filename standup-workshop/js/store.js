@@ -295,6 +295,7 @@
       var c = {
         id: UTIL.uid('ch'), premisa: obj.premisa || '', setup: obj.setup || '',
         punchline: obj.punchline || '', tags: obj.tags || '', tecnica: obj.tecnica || '',
+        etiquetas: obj.etiquetas || [],
         estado: obj.estado || 'Idea', notas: obj.notas || '',
         fecha: UTIL.nowISO(), modificado: UTIL.nowISO()
       };
@@ -322,6 +323,7 @@
         id: UTIL.uid('bit'), titulo: obj.titulo || 'Bit sin título', tema: obj.tema || '',
         premisa: obj.premisa || '', texto: obj.texto || '', duracion: obj.duracion || '',
         punchlines: obj.punchlines || '', tags: obj.tags || '', callbacks: obj.callbacks || '',
+        etiquetas: obj.etiquetas || [],
         estado: obj.estado || 'Idea', fecha: UTIL.nowISO(), modificado: UTIL.nowISO()
       };
       store.data.bits.unshift(b);
@@ -347,6 +349,7 @@
       var t = {
         id: UTIL.uid('tx'), titulo: obj.titulo || 'Texto sin título', contenido: obj.contenido || '',
         estado: obj.estado || 'Idea', notas: obj.notas || '', versiones: [],
+        etiquetas: obj.etiquetas || [],
         creado: UTIL.nowISO(), modificado: UTIL.nowISO()
       };
       store.data.textos.unshift(t);

@@ -16,7 +16,9 @@
       '<section class="section"><h3>Nueva telaraña</h3><div class="section-body">' +
       '<form id="jw-nueva"><input class="in" id="jw-tema" placeholder="Tema (ej.: el coche compartido con mi hermano)">' +
       '<button type="submit" class="btn">Crear telaraña</button></form>' +
-      '<div class="inset"><strong>Cómo funciona (4 pasos):</strong> 1) escribe tu tema en el centro; 2) llena las ramas con asociaciones honestas (no graciosas todavía): quién, qué va mal, qué se repite, qué temes, qué te da vergüenza; 3) profundiza cada rama con sus propias asociaciones; 4) colisiona ramas: cruza dos asociaciones y busca el chiste en la zona de impacto.</div></div></section>' +
+      '<div class="inset jw-ejemplo"><strong>Cómo funciona (4 pasos):</strong> 1) escribe tu tema en el centro; 2) llena las ramas con asociaciones <em>honestas</em> (aún no graciosas): quién aparece, qué va mal, qué se repite, qué temes, qué te da vergüenza; 3) profundiza cada rama con sus propias asociaciones en la nota de cada rama; 4) colisiona ramas: cruza dos asociaciones y busca el chiste en la zona de impacto. El chiste casi nunca está en una rama: aparece al estrellar dos contra otra.</div>' +
+      '<div class="inset jw-ejemplo"><strong>Ejemplo trabajado — tema: «el coche compartido con mi hermano».</strong> Ramas honestas: <em>él</em> (llega tarde, pide favores, nunca pone gasolina), <em>yo</em> (taxista gratis, nervioso, pago las reparaciones), <em>el coche</em> (huele a kebab, radio secuestrada, repuesto en el asiento). Colisiono «él llega tarde» × «yo pago las reparaciones» y sale: «Mi hermano y yo compartimos coche: él comparte el coche, yo comparto los gastos, los seguros y la terapeuta.» Fíjate: ninguna rama era graciosa por sí sola; el chiste apareció al cruzar dos verdades aburridas.</div>' +
+      '<button type="button" class="btn btn-ghost" data-jw-demo>Probar con este ejemplo</button></div></section>' +
       '<section class="section"><h3>Mis telarañas (' + lista.length + ')</h3><div class="section-body">' +
       (lista.length ? lista.map(function (w) {
         return '<article class="item-row"><span class="item-main"><a href="#/jokeweb/' + w.id + '">' + UTIL.esc(w.tema) + '</a>' +
@@ -28,6 +30,26 @@
     view.querySelector('#jw-nueva').addEventListener('submit', function (e) {
       e.preventDefault();
       var w = STORE.addJokeweb({ tema: view.querySelector('#jw-tema').value.trim() });
+      window.location.hash = '#/jokeweb/' + w.id;
+      window.dispatchEvent(new HashChangeEvent('hashchange'));
+    });
+    view.querySelector('[data-jw-demo]').addEventListener('click', function () {
+      var w = STORE.addJokeweb({
+        tema: 'El coche compartido con mi hermano',
+        ramas: [
+          { texto: 'Él: llega tarde siempre', sub: 'minutos, excusas, llamadas desde el portal' },
+          { texto: 'Él: pide favores', sub: 'llevar muebles, recoger primos, mudanzas exprés' },
+          { texto: 'Él: nunca pone gasolina', sub: 'deja el depósito en reserva sagrada' },
+          { texto: 'Yo: taxista gratis', sub: 'turnos de conducción, propinas que nunca llegan' },
+          { texto: 'Yo: pago las reparaciones', sub: 'facturas, neumáticos, el taller ya me saluda' },
+          { texto: 'El coche: huele a kebab', sub: 'restos, envoltorios, arqueología urbana' },
+          { texto: 'El coche: radio secuestrada', sub: 'una sola emisora, volumen pactado por él' }
+        ],
+        colisiones: [
+          { a: 0, b: 4, texto: 'Mi hermano dice que compartimos todo: él comparte el coche, yo comparto los gastos, los seguros y la terapeuta.' },
+          { a: 3, b: 5, texto: 'Soy taxista sin tarifa: me pagan en envoltorios de kebab.' }
+        ]
+      });
       window.location.hash = '#/jokeweb/' + w.id;
       window.dispatchEvent(new HashChangeEvent('hashchange'));
     });

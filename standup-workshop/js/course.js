@@ -10,23 +10,43 @@
   }
 
   /* ================= Curso (índice) ================= */
+  var FASES = [
+    { nombre: 'Fase I · Fundamentos', desc: 'De dónde sale el material y cómo se construye un chiste.', desde: 1, hasta: 4 },
+    { nombre: 'Fase II · Escritura', desc: 'Bits, persona escénica, estilo y reescritura.', desde: 5, hasta: 8 },
+    { nombre: 'Fase III · Escena', desc: 'Interpretación, sets, impro, especializaciones y circuito.', desde: 9, hasta: 13 },
+    { nombre: 'Fase IV · Carrera y oficio', desc: 'Ritmo, voz, vivir de esto, show completo y registro propio.', desde: 14, hasta: 99 }
+  ];
+
+  function pctModulo(m) {
+    var secs = m.secciones.length;
+    var leidas = m.secciones.filter(function (s, i) { return STORE.isLeido(m.id + '-sec' + i); }).length;
+    return Math.round((leidas / secs) * 100);
+  }
+
   C.renderCurso = function (view) {
     var mods = window.DATA.modulos;
     var html = '<header class="page-head"><p class="page-kicker">Curso completo</p>' +
       '<h2>' + mods.length + ' módulos, de la materia prima al escenario</h2>' +
       '<p class="page-sub">Estudia cada módulo en modo lectura, haz sus ejercicios con escritura real y evalúa tu resultado. Puedes volver a cualquier ejercicio: se repite sin perder el historial.</p></header>' +
-      '<div class="module-list">' + mods.map(function (m) {
-        var secs = m.secciones.length;
-        var leidas = m.secciones.filter(function (s, i) { return STORE.isLeido(m.id + '-sec' + i); }).length;
-        var pct = Math.round((leidas / secs) * 100);
-        return '<details class="module-card" id="mod-' + m.id + '">' +
-          '<summary><span class="module-num">' + m.num + '</span>' +
-          '<span class="module-titles"><strong>' + UTIL.esc(m.titulo) + '</strong><em>' + UTIL.esc(m.sub) + '</em></span>' +
-          '<span class="module-pct">' + pct + ' %</span></summary>' +
-          '<div class="module-body"><p><strong>Objetivo:</strong> ' + m.objetivo + '</p>' +
-          '<p class="module-meta">' + m.secciones.length + ' secciones de teoría · ' + m.ejercicios.length + ' ejercicios interactivos</p>' +
-          '<a class="btn" href="#/modulo/' + m.id + '">Abrir el módulo</a></div></details>';
-      }).join('') + '</div>';
+      FASES.map(function (f) {
+        var enFase = mods.filter(function (m) { return m.num >= f.desde && m.num <= f.hasta; });
+        if (!enFase.length) return '';
+        var pct = Math.round(enFase.reduce(function (a, m) { return a + pctModulo(m); }, 0) / enFase.length);
+        return '<section class="section fase">' +
+          '<div class="fase-head"><h3>' + f.nombre + '</h3><span class="fase-pct">' + pct + ' %</span></div>' +
+          '<div class="progress-track fase-bar" role="progressbar" aria-valuenow="' + pct + '" aria-valuemin="0" aria-valuemax="100" aria-label="' + f.nombre + '"><div class="progress-fill" style="width:' + pct + '%"></div></div>' +
+          '<p class="muted">' + f.desc + '</p>' +
+          '<div class="module-list">' + enFase.map(function (m) {
+            var pctM = pctModulo(m);
+            return '<details class="module-card" id="mod-' + m.id + '">' +
+              '<summary><span class="module-num">' + m.num + '</span>' +
+              '<span class="module-titles"><strong>' + UTIL.esc(m.titulo) + '</strong><em>' + UTIL.esc(m.sub) + '</em></span>' +
+              '<span class="module-pct">' + pctM + ' %</span></summary>' +
+              '<div class="module-body"><p><strong>Objetivo:</strong> ' + m.objetivo + '</p>' +
+              '<p class="module-meta">' + m.secciones.length + ' secciones de teoría · ' + m.ejercicios.length + ' ejercicios interactivos</p>' +
+              '<a class="btn" href="#/modulo/' + m.id + '">Abrir el módulo</a></div></details>';
+          }).join('') + '</div></section>';
+      }).join('');
     view.innerHTML = html;
   };
 
@@ -43,12 +63,20 @@
         '</section>';
     }).join('');
 
+    var GL = window.GLOSARIO || [];
+    var modBlob = (m.titulo + ' ' + m.sub + ' ' + m.objetivo + ' ' + m.comoUsarlo + ' ' + m.resultado).toLowerCase();
+    m.secciones.forEach(function (s) { modBlob += ' ' + s.t + ' ' + String(s.h || '').replace(/<[^>]+>/g, ' '); });
+    var terminos = GL.filter(function (g) { return modBlob.indexOf(g.t.toLowerCase()) !== -1; });
+    var termHTML = terminos.length ? '<section class="section glossary-box"><h3>T\u00e9rminos de este m\u00f3dulo</h3><div class="section-body"><p class="muted">Definiciones breves en el glosario:</p><p>' +
+      terminos.map(function (g) { return '<a class="gl-link" href="#/glosario">' + UTIL.esc(g.t) + '</a>'; }).join('') + '</p></div></section>' : '';
+
     view.innerHTML =
       head(m.num, m.titulo, m.sub) +
       '<div class="page-intro"><p><strong>Objetivo del módulo:</strong> ' + m.objetivo + '</p>' +
       (m.comoUsarlo ? '<p><strong>Cómo usarlo:</strong> ' + m.comoUsarlo + '</p>' : '') +
       '<button type="button" class="btn btn-ghost" data-mod-done>' + (STORE.isModuloDone(m.id) ? '✓ Módulo estudiado (clic para desmarcar)' : 'Marcar módulo completo') + '</button></div>' +
       secsHTML +
+      termHTML +
       (m.id === 'm03' ? '<section class="section"><h3>Laboratorio de asociaciones de ideas</h3><div class="section-body"><div id="mech-list" class="mech-list"></div></div></section>' : '') +
       '<section class="section exercises-section"><h3>Ejercicios del módulo</h3>' +
       '<div id="mod-exercises" class="exercises"></div></section>' +

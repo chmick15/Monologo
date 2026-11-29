@@ -110,6 +110,7 @@
     'inicio': function (a) { A.renderInicio(view, a); },
     'recorrido': function (a) { PROGRESS.renderRecorrido(view, a); },
     'curso': function (a) { COURSE.renderCurso(view); },
+    'glosario': function (a) { GLOSARIOVIEW.render(view, a); },
     'modulo': function (a, arg) { COURSE.renderModulo(arg, view, a); },
     'sesiones': function (a) { COURSE.renderSesiones(view); },
     'sesion': function (a, arg) { COURSE.renderSesion(arg, view, a); },
@@ -130,7 +131,7 @@
     'ajustes': function (a) { A.renderAjustes(view, a); }
   };
 
-  var NAV_KEYS = ['inicio', 'recorrido', 'curso', 'sesiones', 'creatividad', 'ideas', 'chistes', 'bits', 'personaje', 'textos', 'analisis', 'setlist', 'jokeweb', 'rutas', 'evolucion', 'bibliografia', 'ajustes'];
+  var NAV_KEYS = ['inicio', 'recorrido', 'curso', 'glosario', 'sesiones', 'creatividad', 'ideas', 'chistes', 'bits', 'personaje', 'textos', 'analisis', 'setlist', 'jokeweb', 'rutas', 'evolucion', 'bibliografia', 'ajustes'];
 
   function route() {
     var hash = window.location.hash.replace(/^#\/?/, '') || 'inicio';
@@ -556,6 +557,12 @@
         var blob = String(me.resumen || '') + ' ' + String(me.ejemplo || '').replace(/<[^>]+>/g, ' ');
         if (matchBlob((me.nombre || '') + ' ' + blob, words)) {
           hits.push({ tipo: 'Mecanismo', pagina: '#/modulo/m03', anchor: 'mech-' + me.n, titulo: me.nombre, texto: blob });
+        }
+      });
+      (window.GLOSARIO || []).forEach(function (g) {
+        var blob = g.t + ' ' + g.def;
+        if (matchBlob(blob, words)) {
+          hits.push({ tipo: 'Glosario', pagina: '#/glosario', anchor: '', titulo: g.t, texto: blob });
         }
       });
       var b = D.biblio || {};

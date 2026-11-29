@@ -957,6 +957,86 @@ mark { background: var(--accent-soft); color: var(--accent); border-radius: 3px;
 .search-chip:hover { background: var(--accent-soft); }
 body.tema-oscuro mark { background: rgba(177, 132, 232, .28); color: #d9c4f2; }
 
+/* ================= Turno 12: fases, glosario, etiquetas, bloques, lectura ================= */
+
+/* ---------- Lectura (toda la aplicación) ---------- */
+.section-body { font-size: 1.02rem; line-height: 1.68; }
+.page-sub { line-height: 1.62; font-size: .95rem; }
+.page-head { margin-bottom: 1rem; }
+.nb-dl dd, .nb-dl dt { line-height: 1.55; }
+.inset { line-height: 1.6; }
+.hint { line-height: 1.5; }
+
+/* ---------- Curso: fases ---------- */
+.fase { margin: 1.4rem 0 1.8rem; }
+.fase-head { display: flex; align-items: baseline; justify-content: space-between; gap: .8rem; flex-wrap: wrap; }
+.fase-head h3 { margin: 0; color: var(--accent); font-size: 1.08rem; }
+.fase-pct { font-size: .85rem; color: var(--ink-soft); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.fase-desc { font-size: .86rem; color: var(--ink-soft); margin: .15rem 0 .55rem; max-width: 68ch; }
+.fase-bar { height: 10px; margin: .1rem 0 .9rem; }
+.fase-bar > div { transition: width .4s ease; }
+
+/* ---------- Glosario ---------- */
+.gl-lista { margin: 0; }
+.gl-term { border-left: 3px solid var(--accent-line); background: var(--bg-card); border-radius: 0 8px 8px 0; padding: .45rem .8rem; margin: .45rem 0; }
+.gl-term dt { font-weight: 700; color: var(--accent); }
+.gl-term dd { margin: .15rem 0 0; color: var(--ink-soft); line-height: 1.55; }
+.glossary-box { background: var(--bg-inset); border-radius: 10px; padding: .8rem 1rem; margin: 1rem 0; }
+.glossary-box .gl-link { color: var(--accent); font-weight: 600; }
+.glossary-box .gl-link + .gl-link::before { content: ' · '; color: var(--ink-faint); font-weight: 400; }
+
+/* ---------- Etiquetas reutilizables ---------- */
+.filtro-etq { display: flex; flex-wrap: wrap; gap: .35rem; align-items: center; margin: .3rem 0 .7rem; padding: .4rem 0; border-bottom: 1px dashed var(--line); }
+.etq-clear { font-size: .78rem; color: var(--ink-soft); }
+.etq-chip {
+  border: 1px solid var(--accent-line); background: transparent; color: var(--accent);
+  border-radius: 999px; padding: .14rem .65rem; font-size: .78rem; cursor: pointer; font-family: inherit;
+}
+.etq-chip:hover { background: var(--accent-soft); }
+.etq-chip.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+.etq-clear-btn { border-style: dashed; color: var(--ink-soft); border-color: var(--line-strong); }
+.card-etq { margin-top: .4rem; display: flex; flex-wrap: wrap; gap: .3rem; }
+.chip-etq { font-size: .72rem; color: var(--accent); background: var(--accent-soft); border-radius: 999px; padding: .1rem .55rem; }
+
+/* ---------- Bloques arrastrables (editor de textos) ---------- */
+.bloques-list { display: flex; flex-wrap: wrap; gap: .5rem; margin: .5rem 0 1rem; }
+.bloque-chip {
+  display: inline-flex; align-items: center; gap: .45rem; max-width: 100%;
+  background: var(--bg-card); border: 1px solid var(--accent-line); border-radius: 999px;
+  padding: .3rem .8rem; font-size: .82rem; cursor: grab; color: var(--ink-soft);
+  user-select: none; -webkit-user-select: none;
+}
+.bloque-chip:hover { border-color: var(--accent); color: var(--ink); }
+.bloque-chip:active { cursor: grabbing; }
+.bloque-tipo { font-size: .66rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: #fff; background: var(--accent); border-radius: 999px; padding: .08rem .5rem; }
+textarea.drop-hot { outline: 2px dashed var(--accent); outline-offset: -4px; background: var(--accent-soft); }
+
+/* ---------- Analizador de texto: pulido y modo escenario ---------- */
+.an-texto { background: var(--bg-card); border: 1px solid var(--line); border-radius: 10px; padding: 1rem 1.1rem; }
+.an-frase:hover { background: var(--accent-soft); }
+.an-frase.sel { outline: 2px solid var(--accent); background: var(--accent-soft); }
+.an-chip { font-size: .64rem; padding: 1px 8px; }
+.an-tipos { margin: .6rem 0; }
+body.tema-oscuro .an-frase:hover,
+body.tema-oscuro .an-frase.sel { background: rgba(177, 132, 232, .18); }
+body.tema-oscuro .sl-row,
+body.tema-oscuro .sl-row:nth-child(even),
+body.tema-oscuro .jw-web,
+body.tema-oscuro .jw-rama { background: var(--bg-card); border-color: var(--line); }
+body.tema-oscuro .jw-centro { background: var(--accent); color: #171219; }
+body.tema-oscuro .jw-x { color: #e2836f; }
+body.tema-oscuro .an-texto { background: var(--bg-card); border-color: var(--line); }
+body.tema-oscuro .p-diploma-screen .section { border-color: var(--line); }
+
+/* ---------- Modo escenario: glosario, etiquetas y bloques ---------- */
+body.tema-oscuro .gl-term,
+body.tema-oscuro .glossary-box,
+body.tema-oscuro .fase .module-card,
+body.tema-oscuro .bloque-chip { background: var(--bg-card); border-color: var(--line); }
+body.tema-oscuro .chip-etq { background: var(--accent-soft); color: #d9c4f2; }
+body.tema-oscuro .etq-chip { color: #d9c4f2; }
+body.tema-oscuro .etq-chip.on { background: var(--accent); border-color: var(--accent); color: #171219; }
+
 </style>
 </head>
 <body>
@@ -991,10 +1071,12 @@ body.tema-oscuro mark { background: rgba(177, 132, 232, .28); color: #d9c4f2; }
   <nav id="sidebar" class="sidebar" aria-label="Navegación principal">
     <ul class="nav-list">
       <li><a href="#/inicio" data-nav="inicio">🏠 Inicio</a></li>
+      <li class="nav-sep" aria-hidden="true">Aprender</li>
       <li><a href="#/recorrido" data-nav="recorrido">🧭 Mi recorrido</a></li>
       <li><a href="#/curso" data-nav="curso">📚 Curso</a></li>
       <li><a href="#/sesiones" data-nav="sesiones">🗓 Sesiones</a></li>
       <li><a href="#/creatividad" data-nav="creatividad">🎲 Creatividad diaria</a></li>
+      <li><a href="#/glosario" data-nav="glosario">🔤 Glosario</a></li>
       <li class="nav-sep" aria-hidden="true">Cuaderno</li>
       <li><a href="#/ideas" data-nav="ideas">💡 Banco de ideas</a></li>
       <li><a href="#/chistes" data-nav="chistes">😂 Mis chistes</a></li>
@@ -3360,6 +3442,180 @@ window.DATA.modulos.push(
   resultado: 'El mapa del arco de tu próximo set con material real, una ficha de apertura elegida entre tres, el material organizado en bloques con transiciones escritas y curva de energía revisada, y un cierre elegido por datos del diario de mics. Más un documento nuevo: tu apertura por defecto, guardada y viva.'
 }
 );
+
+window.DATA.modulos.push(
+{
+  id: 'm19',
+  num: '19',
+  titulo: 'Grabación y autoevaluación: la sala de verdad es tu móvil',
+  sub: 'Lo que crees que dijiste, lo que dijiste y lo que el público oyó son tres cosas distintas. Este módulo las pone en la misma mesa.',
+  objetivo: 'Montar un sistema personal de grabación y análisis de mics: grabar siempre, escuchar con método (no con vergüenza), medir risas por minuto y porcentajes, localizar los minutos muertos y convertir cada escucha en reescritura concreta. Basado en el sistema de grabación de Matt Nihill (Do You Talk Funny?) y en los ejercicios de autoevaluación de Standup France.',
+  comoUsarlo: 'Cada ejercicio produce una ficha que alimenta la siguiente: primero el protocolo de grabación, después el análisis de un set concreto, después la métrica y por último la reescritura. Combínalo con el diario de mics (módulo 15) y el analizador de texto de las Herramientas.',
+  secciones: [
+    { t: 'Grabar siempre: el archivo es el maestro', h: `
+      <p>Matt Nihill dedica un capítulo entero a esto: <strong>graba todos tus sets, todos, sin excepción</strong> — incluidos los desastrosos. La memoria del comediante es generosa consigo mismo en las noches buenas y cruel en las malas; la grabación es el único dato objetivo. Un archivo por set, con fecha, sala y minutos, crea con los meses algo más valioso que cualquier consejo: tu <strong>línea base</strong>, el registro de cómo sonabas cuando empezaste.</p>
+      <p>Protocolo mínimo (vale con el móvil):</p>
+      <ul class="compact">
+        <li>Graba <strong>desde la sala</strong> si puedes (una mesita, un amigo, la barra): la referencia es lo que oye el público, no lo que sale del altavoz.</li>
+        <li>Anota en el diario de mics la fecha y el orden de piezas <strong>antes</strong> de subir: después no lo recordarás.</li>
+        <li>Nombra los archivos con fecha y sala. Un archivo llamado <em>audio_003.m4a</em> no se escucha nunca.</li>
+        <li>La noche del mic no se analiza: se graba. El análisis es trabajo de mesa, con tiempo.</li>
+      </ul>` },
+    { t: 'Escuchar con método: risas, sonrisas y silencios', h: `
+      <p>Escuchar tu propio set sin método solo produce vergüenza. Con método produce material. La primera escucha (una sola vez, sin detener) marca tres cosas: <strong>dónde rió la sala</strong> (risa real), <strong>dónde solo sonrió</strong> (complicidad, no risa) y <strong>dónde se oyó silencio con toses</strong> (muerte). No corrijas nada mientras escuchas: solo marca tiempos.</p>
+      <p>En la segunda escucha, para cada marca, anota la causa probable:</p>
+      <ol class="compact">
+        <li><strong>Risa grande:</strong> ¿por qué funcionó? (sorpresa, callback, actitud, atrevimiento) — esto es tu firma, protégela.</li>
+        <li><strong>Sonrisa sin risa:</strong> casi siempre setup demasiado largo o remate enterrado entre palabras. Es material recortable, no malo.</li>
+        <li><strong>Silencio:</strong> ¿faltaba el remate, se entendió la premisa, era el tema equivocado para esa sala? Tres muertes seguidas en el mismo tema = el tema aún no es tuyo.</li>
+        <li><strong>Risas del propio comediante o relleno</strong> («¿sabéis?, ¿no?, o sea»): ruido que come tiempo. Se corta sin piedad.</li>
+      </ol>` },
+    { t: 'Métricas personales: densidad, mejor minuto y minuto muerto', h: `
+      <p>Con dos o tres sets grabados puedes calcular tus números reales, los mismos que usa el diario de mics pero ahora con evidencia: <strong>porcentaje de piezas que funcionan</strong> (risas reales / piezas totales), <strong>risas por minuto</strong> (la densidad de risa que persigue todo el oficio) y el <strong>minuto muerto</strong> — el tramo más largo sin reacción del público. Ese minuto es tu tarea de escritura número uno: no añadas material nuevo, arregla el que ya tienes.</p>
+      <p>Reglas de interpretación honestas:</p>
+      <ul class="compact">
+        <li>Compara contra <strong>ti mismo</strong>, no contra los especiales: un 15 % de piezas grandes en un open mic es un buen número.</li>
+        <li>Una pieza solo es «verificada» cuando ha reaccionado la sala en <strong>dos salas distintas</strong>. Una noche no es un dato.</li>
+        <li>La mejora real entre sets es de 1–2 piezas por ciclo. Si «reescribiste todo», no mediste nada.</li>
+      </ul>` },
+    { t: 'El bucle: grabar, escuchar, reescribir, repetir', h: `
+      <p>El oficio avanza en ciclos: <strong>subir → grabar → escuchar con método → reescribir lo marcado → volver a probar lo reescrito</strong>. Nihill insiste en que el segundo punto — volver a probar — es donde se abandona todo: el material reescrito que no vuelve al escenario es solo literatura. Cada ciclo debería durar una o dos semanas, y cada ciclo debería terminar con una versión nueva en el cuaderno (el editor de textos guarda la versión anterior: úsalo para comparar qué cambió).</p>
+      <p>Señal de madurez: cuando puedas predecir antes de subir qué va a funcionar y qué no, y acertar. Ese momento llega solo con grabaciones acumuladas — nunca antes.</p>` }
+  ],
+  ejercicios: [
+    { id: 'm19-protocolo', titulo: 'A · Tu protocolo de grabación',
+      objetivo: 'Definir y por escrito el sistema con el que grabarás los próximos mics.',
+      duracion: '15 min',
+      consigna: `<p>Decide las reglas fijas de tu sistema: dónde colocas el móvil o quién graba, cómo nombras los archivos, qué anotas antes de subir y qué dejas para la escucha. Un protocolo decidido hoy evita el «no lo grabé» de mañana.</p>`,
+      fields: [
+        { key: 'sistema', label: 'Dónde y cómo grabaré (móvil, amigo, grabadora de la sala)', ph: 'Ej.: móvil en la mesa del fondo, modo avión, grabadora nativa…', tall: true },
+        { key: 'nombrar', label: 'Cómo nombraré cada archivo', ph: 'Ej.: 2026-03-14_barsito_set1.m4a', tall: false },
+        { key: 'antes', label: 'Qué anotaré SIEMPRE antes de subir', ph: 'Ej.: fecha, sala, orden de piezas, objetivo de la noche…', tall: true },
+        { key: 'despues', label: 'Qué dejaré para la escucha (no analizar la misma noche)', ph: '', tall: true }
+      ],
+      criterios: ['\u00bfEl protocolo cabe en una frase por punto?', '\u00bfDepende de ti y no de que la sala colabore?'] },
+    { id: 'm19-escucha', titulo: 'B · Las tres escuchas de un set',
+      objetivo: 'Analizar una grabación real (o imaginada con detalle) en dos pasadas con marcas de tiempo.',
+      duracion: '30\u201340 min',
+      consigna: `<p>Toma un set grabado (si aún no tienes, usa el último que recuerdes pieza por pieza). Primera escucha: marca risas (R), sonrisas (S) y silencios (—) con minutos aproximados. Segunda escucha: para cada marca anota la causa probable y la acción: proteger, recortar, reescribir o retirar.</p>`,
+      fields: [
+        { key: 'marcas', label: 'Mapa del set (minuto + R/S/—)', ph: 'Ej.: 0:30 R grande / 2:10 S / 3:40 — …', tall: true },
+        { key: 'causas', label: 'Causa probable de cada marca', ph: '', tall: true },
+        { key: 'acciones', label: 'Acción por pieza: proteger / recortar / reescribir / retirar', ph: '', tall: true }
+      ],
+      criterios: ['\u00bfHay marcas con minutos concretos, no impresiones?', '\u00bfCada marca tiene una acción asignada?'] },
+    { id: 'm19-metricas', titulo: 'C · Tus números reales',
+      objetivo: 'Calcular porcentaje de éxito, densidad de risa y minuto muerto de un set.',
+      duracion: '20 min',
+      consigna: `<p>Con el mapa del ejercicio B (o del diario de mics), calcula: piezas que rió la sala ÷ piezas totales; risas grandes ÷ minutos de set; y el tramo más largo sin reacción. Compara con tu set anterior, no con nadie más.</p>`,
+      fields: [
+        { key: 'porcentaje', label: 'Porcentaje de piezas que funcionaron', ph: 'Ej.: 7 de 12 = 58 %', tall: false },
+        { key: 'densidad', label: 'Risas grandes por minuto', ph: 'Ej.: 3 risas en 8 min = 0,4/min', tall: false },
+        { key: 'muerto', label: 'Tu minuto muerto (minuto inicio\u2013fin y qué había ahí)', ph: '', tall: true },
+        { key: 'comparar', label: 'Comparado con tu set anterior: qué subió y qué bajó', ph: '', tall: true }
+      ],
+      criterios: ['\u00bfLos números salen de un mapa con marcas, no de la memoria?', '\u00bfEl minuto muerto está localizado en el tiempo?'] },
+    { id: 'm19-reescritura', titulo: 'D · Operación minuto muerto',
+      objetivo: 'Reescribir el tramo sin risas usando una sola herramienta, no cinco.',
+      duracion: '25 min',
+      consigna: `<p>Coge el minuto muerto identificado. Elige UNA operación: recortar el setup a la mitad, adelantar el remate a la primera frase posible, cambiar el orden de las piezas alrededor, o retirar una pieza que frena. Escribe la versión antes y la versión después y compáralas en el editor de textos (guarda versión).</p>`,
+      fields: [
+        { key: 'antes', label: 'Versión actual del tramo', ph: '', tall: true },
+        { key: 'operacion', label: 'La única operación elegida (y por qué esa)', ph: '', tall: true },
+        { key: 'despues', label: 'Versión reescrita', ph: '', tall: true },
+        { key: 'prueba', label: 'Cuándo lo probarás de nuevo (sala y fecha)', ph: '', tall: false }
+      ],
+      criterios: ['\u00bfSe eligió UNA operación y se ejecutó entera?', '\u00bfLa versión nueva es más corta o más directa que la anterior?'] }
+  ],
+  resultado: 'Un protocolo de grabación por escrito, un set analizado con mapa de marcas y causas, tus tres métricas reales calculadas, y el minuto muerto reescrito con una sola operación y fecha de nueva prueba. Más el hábito que queda instalado: cada mic genera una grabación y cada grabación genera una reescritura.'
+},
+{
+  id: 'm20',
+  num: '20',
+  titulo: 'Aprender de los maestros: visión activa de los especiales clásicos',
+  sub: 'Ver comedia como fan ya lo haces. Este módulo enseña a verla como artesano: con ficha, lápiz y preguntas.',
+  objetivo: 'Convertir los especiales clásicos en material de estudio: analizar estructura, persona escénica, mecanismos y callbacks con una ficha de visionado activo, comparar estilos sobre el mismo mecanismo y trasladar lo aprendido a tu propio material. Con los grandes referentes del medio: George Carlin, Richard Pryor, Bill Hicks y Hannah Gadsby.',
+  comoUsarlo: 'Necesita tiempo de visionado real: elige un especial por semana. La ficha del ejercicio A es reutilizable para cualquier especial; los ejercicios se pueden repetir con cada maestro. Regla de oro del módulo: se roba la estructura, nunca el chiste.',
+  secciones: [
+    { t: 'Ver como artesano, no como fan', h: `
+      <p>Hay dos maneras de ver un especial: dejarse llevar (legítimo, es su trabajo) o <strong>ver con la pregunta constante de \u00ab¿cómo lo está haciendo?\u00bb</strong>. La visión activa cambia las preguntas: no «¿es gracioso?» sino «¿por qué ha reído la sala AHORA y no diez segundos antes?», «¿qué me ha contado de sí mismo antes de soltar el primer chiste?», «¿dónde guarda la información que usará el callback final?».</p>
+      <p>Tres ajustes inmediatos para ver como artesano:</p>
+      <ul class="compact">
+        <li><strong>Primera pasada completa</strong> como espectador (sin lápiz). Si no funciona como show, el análisis sobra.</li>
+        <li><strong>Segunda pasada por bloques</strong> de 5\u201310 minutos, con pausa, anotando estructura y mecanismos.</li>
+        <li><strong>Una sola pregunta por pasada</strong> (hoy: solo callbacks; mañana: solo actitudes). Verlo todo a la vez es no ver nada.</li>
+      </ul>` },
+    { t: 'Los especiales de referencia', h: `
+      <p>Cuatro especiales clásicos y fáciles de encontrar, cada uno enseña una lección distinta:</p>
+      <ul class="compact">
+        <li><strong>Richard Pryor \u2014 Live in Concert (1979):</strong> la persona escénica total. Pryor no cuenta chistes: encarna personajes, actúa las escenas (act-out) y convierte su propia vida \u2014 con sus heridas incluidas \u2014 en el material. Míralo para estudiar <strong>act-out y verdad personal</strong>.</li>
+        <li><strong>George Carlin \u2014 Jammin' in New York (1992):</strong> la escritura como arquitectura. Carlin trabajaba cada palabra durante años y montaba los especiales como piezas con tema y variaciones. Míralo para estudiar <strong>premisa y construcción acumulativa</strong>: cómo una lista se convierte en un edificio.</li>
+        <li><strong>Bill Hicks \u2014 Relentless (1992):</strong> la actitud como motor. Hicks mantiene una tensión moral constante (rabia, incomodidad, profecía) y la sala ríe desde el malestar. Míralo para estudiar <strong>actitud sostenida</strong> y el valor de no buscar la aprobación.</li>
+        <li><strong>Hannah Gadsby \u2014 Nanette (2018):</strong> el giro de expectativas a escala de show entero. Gadsby construye chistes aparentemente convencionales y después desmonta el propio mecanismo. Míralo para estudiar <strong>expectativa del público</strong>: qué promete un setup, y qué pasa cuando decides no pagarlo.</li>
+      </ul>
+      <p>No son los únicos ni los «mejores»: son cuatro ventanas distintas sobre el mismo oficio. Añade luego los tuyos \u2014 los comediantes en tu idioma y tu escena cuentan doble.</p>` },
+    { t: 'La ficha de análisis: estructura, persona, mecanismos, eco', h: `
+      <p>La ficha de visionado tiene cuatro apartados, siempre en este orden:</p>
+      <ol class="compact">
+        <li><strong>Estructura:</strong> ¿cómo abre? ¿dónde sitúa el pico? ¿cómo cierra? ¿cuántos bloques temáticos tiene y cómo cosió las transiciones (módulo 18)?</li>
+        <li><strong>Persona escénica:</strong> ¿cómo se define en los primeros dos minutos? ¿cuál es su contradicción central (módulo 07)? ¿qué actitud dominante sostiene?</li>
+        <li><strong>Mecanismos:</strong> marca tres chistes concretos y clasifícalos con el eje de mecanismos (exageración, regla de tres, doble sentido, reverso, act-out, listas…). ¿Qué mecanismo domina el especial?</li>
+        <li><strong>Eco:</strong> localiza dos callbacks. ¿Cuántos minutos separan el original del eco? ¿Qué hizo para que recordaras el original sin que pareciese importante?</li>
+      </ol>
+      <p>Un especial bien analizado con esta ficha rinde más que veinte vistos de corrido.</p>` },
+    { t: 'Robar la estructura, no el chiste', h: `
+      <p>Todo comediante aprende imitando \u2014 y el límite es nítido: <strong>la técnica es herencia común, el chiste es propiedad</strong>. Copiar la estructura de un gran chiste (la escalada, el reverso, el timing) y llenarla con tu verdad es homenaje y escuela; copiar la frase es robo, y en una sala pequeña se descubre en una noche.</p>
+      <p>El test en dos preguntas antes de subir cualquier material nacido del análisis: 1) ¿el chiste cuenta <strong>tu</strong> experiencia o la suya? 2) si el comediante original escuchara tu versión, ¿reconocería la estructura pero no el chiste? Si las dos respuestas son sí, es aprendizaje.</p>` }
+  ],
+  ejercicios: [
+    { id: 'm20-ficha', titulo: 'A · Ficha de visionado activo',
+      objetivo: 'Analizar un especial clásico completo con la ficha de cuatro apartados.',
+      duracion: '90 min (con visionado)',
+      consigna: `<p>Elige un especial (o el fragmento de 15 minutos que conozcas mejor). Dos pasadas: una entera como espectador, otra por bloques con la ficha. Rellena los cuatro apartados con marcas de tiempo concretas.</p>`,
+      fields: [
+        { key: 'especial', label: 'Especial elegido y comediante', ph: '', tall: false },
+        { key: 'estructura', label: 'Estructura: apertura, bloques, pico, cierre (con minutos)', ph: '', tall: true },
+        { key: 'persona', label: 'Persona escénica: definición, contradicción central, actitud', ph: '', tall: true },
+        { key: 'mecanismos', label: 'Tres chistes clasificados por mecanismo', ph: '', tall: true },
+        { key: 'eco', label: 'Dos callbacks: separación en minutos y cómo plantó el original', ph: '', tall: true }
+      ],
+      criterios: ['\u00bfHay marcas de tiempo concretas?', '\u00bfLa segunda pasada fue con una sola pregunta?'] },
+    { id: 'm20-comparar', titulo: 'B · Dos maestros, un mismo mecanismo',
+      objetivo: 'Comparar cómo dos comediantes distintos resuelven el mismo mecanismo.',
+      duracion: '40 min',
+      consigna: `<p>Elige un mecanismo (por ejemplo exageración o act-out) y dos maestros. Encuentra un chiste de cada uno que lo use y compara: qué hace el setup cada uno, dónde está la sorpresa, cuánto tarda. La conclusión debe ser aplicable a tu material.</p>`,
+      fields: [
+        { key: 'mecanismo', label: 'Mecanismo elegido', ph: '', tall: false },
+        { key: 'a', label: 'Comediante A: el chiste y cómo lo construye', ph: '', tall: true },
+        { key: 'b', label: 'Comediante B: el chiste y cómo lo construye', ph: '', tall: true },
+        { key: 'conclusion', label: 'Qué copias (estructura) para tu material', ph: '', tall: true }
+      ],
+      criterios: ['\u00bfLos dos ejemplos son reales y citables (especial y minuto)?', '\u00bfLa conclusión es aplicable a un chiste tuyo concreto?'] },
+    { id: 'm20-homenaje', titulo: 'C · Homenaje estructural',
+      objetivo: 'Escribir un chiste propio usando la estructura exacta de un chiste clásico.',
+      duracion: '25 min',
+      consigna: `<p>Toma un chiste clásico que admires. Desmóntalo en esqueleto (premisa, setup, sorpresa, tag) \u2014 por escrito. Después escribe un chiste tuyo que respete el esqueleto pero hable de TU experiencia. Compara ambos en el editor de textos: si al leer tu versión te acuerdas del original, aún es copia; si te acuerdas de tu historia, es homenaje.</p>`,
+      fields: [
+        { key: 'original', label: 'Chiste clásico y su esqueleto desmontado', ph: 'Premisa: … / Setup: … / Sorpresa: … / Tag: …', tall: true },
+        { key: 'tuyo', label: 'Tu chiste sobre el mismo esqueleto', ph: '', tall: true },
+        { key: 'test', label: 'Test de las dos preguntas: ¿tu experiencia? ¿estructura sí, chiste no?', ph: '', tall: true }
+      ],
+      criterios: ['\u00bfEl esqueleto está escrito aparte, no deducido de memoria?', '\u00bfTu versión pasa las dos preguntas del test?'] },
+    { id: 'm20-ruta', titulo: 'D · Mi ruta de maestros',
+      objetivo: 'Planificar qué tres comediantes estudiarás este mes y con qué pregunta cada uno.',
+      duracion: '15 min',
+      consigna: `<p>Elige tres comediantes (clásicos, actuales o de tu escena local). Para cada uno decide: qué especial o material verás, y la ÚNICA pregunta de análisis que te llevarás (persona, mecanismo, estructura, eco, actitud…). Reparte las visiones por semanas.</p>`,
+      fields: [
+        { key: 's1', label: 'Semana 1: quién, qué material, qué pregunta', ph: '', tall: true },
+        { key: 's2', label: 'Semana 2: quién, qué material, qué pregunta', ph: '', tall: true },
+        { key: 's3', label: 'Semana 3: quién, qué material, qué pregunta', ph: '', tall: true },
+        { key: 'entrega', label: 'Cómo entregarás lo aprendido (ficha, chiste nuevo, reescritura…)', ph: '', tall: true }
+      ],
+      criterios: ['\u00bfCada visionado tiene UNA pregunta?', '\u00bfHay una entrega concreta al final del mes?'] }
+  ],
+  resultado: 'Un especial analizado con la ficha completa (estructura, persona, mecanismos y eco con marcas de tiempo), una comparación de dos maestros sobre el mismo mecanismo, un chiste propio construido como homenaje estructural que pasa el test de las dos preguntas, y una ruta de visionado para el próximo mes. Los maestros dejan de ser ídolos y se convierten en profesores.'
+}
+);
 </script>
 
 <script>
@@ -4301,7 +4557,55 @@ window.DATA.creatividad = [
   ejemplo:'1. Los 7: yo era un notario de pocas palabras; mis frases más largas eran excusas. / 2. Los 12: dije mi primer chiste en clase y aprendí que el aplauso se puede deber. / 3. Los 17: exámenes y teorías propias, todas falsas. / 4. Los 22: me mudé con seis cajas y ninguna sellada. / 5. Los 30: descubrí el gimnasio de pago a distancia. / 6. Hoy: escribo en un cuaderno que no me lee nadie y me parece un progreso. / 7. (la que falta por vivir, y por tanto, la más prometedora). / 8. La octava: espero seguir sin tener que explicar el chiste de la edad uno.',
   variantes:['Las siete edades de una relación (o de un trabajo, o de un grupo de amigos).','Las siete edades contadas por un objeto que te acompañó (el móvil, la bici, el abrigo).','Siete edades en siete chistes de una sola frase, sin contexto: el reto de la densidad.'],
   consejos:['El rasgo dominante debe poder reconocerlo alguien que te conociera en esa edad.','La edad octava es el cierre: su chiste debe mirar hacia delante, no hacia atrás.'],
-  fields:[{key:'edades',label:'Las siete edades (rasgo + frase de humor por edad)',ph:'',tall:true},{key:'octava',label:'La edad octava (la que viene)',ph:'',tall:true}] }
+  fields:[{key:'edades',label:'Las siete edades (rasgo + frase de humor por edad)',ph:'',tall:true},{key:'octava',label:'La edad octava (la que viene)',ph:'',tall:true}] },
+
+{ id:'c57', titulo:'Las tres reescrituras del peor chiste', cat:'Reescritura', nivel:'Intermedio', duracion:'12 min',
+  explicacion:'Todos los manuales coinciden: la reescritura, no la inspiración, es donde sube el nivel. Este ejercicio convierte tu peor chiste (el que nunca funcionó) en material de gimnasio: tres versiones con tres operaciones distintas. El objetivo no es resucitar el chiste, es entrenar las operaciones.',
+  consigna:'Elige tu peor chiste guardado (el que lleva más tiempo en el cajón). Haz tres versiones: (1) MITAD — corta el setup a la mitad de palabras; (2) ADELANTA — el remate pasa a ser la primera frase; (3) CAMBIA EL ARMA — mismo chiste con otro mecanismo (si era exageración, hazlo con doble sentido o reverso). Marca la versión menos mala: la operación que más la mejoró es tu herramienta de reescritura por defecto.',
+  ejemplo:'Chiste peor: «Los gimnasios en enero están llenos de gente que en febrero ya no existe, como los renos de Navidad, es decir, la gente va con ilusión y luego desaparece porque…» (setup eterno).\n1. MITAD: «Enero llena el gimnasio de gente que en febrero desaparece, como los renos de Navidad.»\n2. ADELANTA: «Los renos de Navidad existen menos que la gente del gimnasio en febrero.»\n3. CAMBIA EL ARMA (reverso): «Mi gimnasio es honesto: en enero te cobran por venir, en febrero te cobran por no venir.»\nMarcada la 2: adelantar el remate es mi operación ganadora.',
+  variantes:['Aplícalo a un bit entero, operación por operación (una por pasada, no mezcladas).','Intercambia con otro alumno: reescribe tú su peor chiste y él el tuyo.','La cuarta reescritura prohibida: inténtalo solo si las tres primeras fallaron todas.'],
+  consejos:['Si las tres versiones siguen siendo malas, el problema es la premisa, no la redacción: cámbiala o retírala.','Cronometra cada operación: la reescritura que dura una hora es reescritura disfrazada de procrastinación.'],
+  fields:[{key:'peor',label:'El peor chiste (literal, del cajón)',ph:'',tall:true},{key:'tres',label:'Las tres versiones (MITAD / ADELANTA / CAMBIA EL ARMA)',ph:'',tall:true},{key:'marca',label:'Versión marcada y operación ganadora',ph:'',tall:true}] },
+
+{ id:'c58', titulo:'El callback escondido', cat:'Callbacks', nivel:'Avanzado', duracion:'10 min',
+  explicacion:'El callback (módulo 05) es el remate con mejor rendimiento del stand-up: recompensa la atención y multiplica risas sin material nuevo. Este ejercicio entrena la mirada inversa: en vez de plantar un callback a propósito, buscar callbacks que YA están escondidos en tu material (palabras, frases o imágenes que se repiten sin que lo decidieras).',
+  consigna:'Lee tres de tus piezas seguidas y subraya cada palabra o imagen que se repita entre ellas (aunque sea pequeña: una marca, una enfermedad, un tío, una emoción). Elige la repetición más prometedora y escribe un callback: una frase breve que la resucite al final de la tercera pieza. Regla: el original no debía parecer importante cuando lo dijiste.',
+  ejemplo:'Pieza 1 (mencionada de pasada): «mi tío Pepo, que apuesta en todo». Pieza 3 (trabajo): «…y el jefe preguntó quién se encarga del archivo». Callback final: «Se encargó el tío Pepo. Perdió, como siempre, pero se encargó». — El tío parecía decorativo; ahora paga el cierre.',
+  variantes:['Hazlo con una imagen (no una palabra): el objeto que reaparece.','Plantéalo al revés: escribe el final primero y retroalimenta el original.','Usa una pieza de OTRO alumno como origen (con permiso) y escribe el puente.'],
+  consejos:['Si necesitas explicar el callback, el original no se plantó: cámbialo de pieza.','Cuanto más pequeño parecía el original, más grande paga el eco.'],
+  fields:[{key:'repeticiones',label:'Repeticiones encontradas entre las tres piezas',ph:'',tall:true},{key:'callback',label:'El callback escrito',ph:'',tall:true},{key:'plantado',label:'Dónde vive el original y por qué pasó desapercibido',ph:'',tall:true}] },
+
+{ id:'c59', titulo:'El taladro del one-liner', cat:'Mecanismos', nivel:'Intermedio', duracion:'8 min',
+  explicacion:'El one-liner es la forma más pura de densidad: premisa, giro y remate en una sola frase, sin red de seguridad. Este taladro (en la línea de los ejercicios de escritura comprimida de Standup France) obliga a decir cada idea en el mínimo de palabras posibles, lo que mejora también los chistes largos.',
+  consigna:'Toma cinco verdades aburridas de tu semana (una por fila). Escríbelas primero en 30 palabras, después en 12, después en una sola frase con giro. La versión de una frase es el one-liner; las dos anteriores solo servían de Andamio. Marca el one-liner con mejor giro.',
+  ejemplo:'Verdad (30 palabras): «He comprado un aparato para medir los pasos y ahora camino de noche por el barrio para cerrar el anillo del objetivo diario, lo cual preocupó a un vecino.»\n12 palabras: «Camino de noche para cerrar el anillo; el vecino ya llamó a alguien.»\nOne-liner: «Mi reloj me exige 10.000 pasos; mi vecino ya preparó la denuncia.»',
+  variantes:['El mismo one-liner en versión limpio y versión sucio (registro).','Toma un setup largo de tu cuaderno y redúcelo a one-liner aunque pierda: entrena el corte.','Cinco one-liners sobre el mismo tema: elige por densidad, no por gracia.'],
+  consejos:['La palabra que no paga se va: cada adjetivo tiene que justificarse en un juicio.','El giro debe estar lo más al final posible de la frase.'],
+  fields:[{key:'cinco',label:'Las cinco verdades (30 → 12 → una frase)',ph:'',tall:true},{key:'mejor',label:'El one-liner marcado',ph:'',tall:true}] },
+
+{ id:'c60', titulo:'El título imposible', cat:'Juegos de palabras', nivel:'Principiante', duracion:'7 min',
+  explicacion:'Restricción creativa clásica de los talleres de escritura: obligar a la cabeza a salir de sus caminos con una consigna absurda. Aquí la restricción es el título: escribir un bit que no puede usar ciertas palabras imposibles de evitar en tu tema. La cabeza, al prohibirle la vía fácil, encuentra la menos obvia — y la menos obvia suele ser la más tuya.',
+  consigna:'Elige un tema tuyo. Prohíbete TRES palabras evidentes (las tres primeras que saldrían). Escribe un párrafo de humor sobre el tema sin usarlas. Cuando lo consigas, comprueba: ¿la versión prohibida es mejor que la que habrías escrito libre? En el 80 % de los casos, sí.',
+  ejemplo:'Tema: la mudanza. Prohibidas: «cajas», «muebles», «vecinos».\nResultado: «Me mudé con la elegancia de una asalto: entré y salí tres veces en una tarde y aún así la casa quedó con cara de rehén. El ascensor no olvidará ese día, ni yo su olor.»\nSin la palabra «cajas» apareció «cara de rehén»: la restricción pagó.',
+  variantes:['Prohíbe el verbo principal del tema (no puedes usar «ir» en un bit de viajes).','Prohíbe la emoción obvia (no puedes nombrar el miedo en un bit de miedo).','Versión pareja: dos alumnos se prohíben palabras mutuamente.'],
+  consejos:['Las palabras prohibidas tienen que ser las OBVIAS, no las raras: prohibir lo raro no restringe nada.','Si te atascas, escribe la versión prohibida primero y edítala después: el atasco se dispara al empezar.'],
+  fields:[{key:'tema',label:'Tema y tres palabras prohibidas',ph:'',tall:false},{key:'resultado',label:'El párrafo sin las prohibidas',ph:'',tall:true},{key:'comparar',label:'¿Mejor que la versión libre? ¿Por qué?',ph:'',tall:true}] },
+
+{ id:'c61', titulo:'El eco del local', cat:'Escena', nivel:'Intermedio', duracion:'10 min',
+  explicacion:'Adaptación del principio «hazlo local» de los manuales de mic (y de la apertura del módulo 18): la sala premia lo que reconoce de SU noche. Este ejercicio entrena la generación rápida de material local: obsesiones, detalles y frases del local de turno convertidos en 60 segundos de apertura.',
+  consigna:'Piensa en el último local donde subiste (o uno real que conozcas bien). Lista diez cosas que solo existen allí: la barra, el sonido, el camarero, el tiempo de espera, la pizarra, el aforo. Elige tres y escribe una frase de humor de cada una. Encadena las tres: es tu apertura local de 60 segundos, reutilizable cambiando tres palabras por sala.',
+  ejemplo:'Bar de poesía: «Un local donde el micrófono tiene más miedo que yo: aquí hasta el atril lleva boina.» / Espera: «El cartel decía mic a las 20:30; a las 21:00 el mic seguía siendo una promesa.» / Aforo: «Somos catorce: para el comediante somos públicos, para el camarero somos una mesa.»',
+  variantes:['Hazlo con el transporte que usaste para llegar (el material local empieza antes del local).','Versión inversa: una apertura local que mencionaría tres salas distintas sin nombrarlas.','Guarda las frases en el cuaderno con la etiqueta del local: el eco se reutiliza.'],
+  consejos:['Lo local se agota rápido: una o dos frases bastan, no un monólogo de contexto.','Nada de nombres reales de personas del local en negativo: la escena es pequeña.'],
+  fields:[{key:'inventario',label:'Las diez cosas que solo existen allí',ph:'',tall:true},{key:'tres',label:'Las tres frases encadenadas (apertura de 60 segundos)',ph:'',tall:true}] },
+
+{ id:'c62', titulo:'El catálogo de mis absurdos', cat:'Materia prima', nivel:'Principiante', duracion:'10 min',
+  explicacion:'Cierre natural del repertorio de materia prima (c01–c09, c54): los absurdos propios son los más escasos y los más valiosos, porque nadie más puede contarlos. Este ejercicio inventaría los absurdos que tú produces sin proponértelo: tus rutinas sin sentido, tus supersticiones privadas, tus contradicciones cotidianas. Es el almacén del que salen premisas nuevas.',
+  consigna:'Lista ocho absurdos tuyos (cosas que haces sin razón y sabes que no tienen razón: una superstición, un ritual, un gasto inexplicable, un orden sagrado). Para cada uno: la regla absurda en una frase y la justificación que darías en voz alta con cara seria. La justificación con cara seria es casi siempre el chiste.',
+  ejemplo:'1. No puedo empezar un libro si la página 7 tiene errata. Justificación: «Un libro con errata en la 7 no te va a cuidar después.» / 2. Compro el pan a diario aunque se seque. Justificación: «El pan de ayer es otra persona, y no me fío de él.» / 3. guardo cables de aparatos que ya no tengo. Justificación: «Por si el aparato vuelve, no encontrar su cable sería crueldad innecesaria.»',
+  variantes:['Los absurdos de tu familia, contados como tradiciones nacionales.','El absurdo invertido: algo racional que haces y parecería absurdo si lo explicaras.','Convierte el absurdo más fuerte en premisa de módulo 04 y escribe el chiste completo.'],
+  consejos:['La justificación en voz alta con cara seria ES el mecanismo del chiste: si la escribes, ya tienes el remate.','Etiqueta las entradas con el tema: el catálogo se filtra y reutiliza después.'],
+  fields:[{key:'ocho',label:'Ocho absurdos (regla + justificación con cara seria)',ph:'',tall:true},{key:'fuerte',label:'El absurdo más fuerte convertido en premisa',ph:'',tall:true}] }
 ];
 
 </script>
@@ -4767,6 +5071,7 @@ window.DATA.creatividad = [
       var c = {
         id: UTIL.uid('ch'), premisa: obj.premisa || '', setup: obj.setup || '',
         punchline: obj.punchline || '', tags: obj.tags || '', tecnica: obj.tecnica || '',
+        etiquetas: obj.etiquetas || [],
         estado: obj.estado || 'Idea', notas: obj.notas || '',
         fecha: UTIL.nowISO(), modificado: UTIL.nowISO()
       };
@@ -4794,6 +5099,7 @@ window.DATA.creatividad = [
         id: UTIL.uid('bit'), titulo: obj.titulo || 'Bit sin título', tema: obj.tema || '',
         premisa: obj.premisa || '', texto: obj.texto || '', duracion: obj.duracion || '',
         punchlines: obj.punchlines || '', tags: obj.tags || '', callbacks: obj.callbacks || '',
+        etiquetas: obj.etiquetas || [],
         estado: obj.estado || 'Idea', fecha: UTIL.nowISO(), modificado: UTIL.nowISO()
       };
       store.data.bits.unshift(b);
@@ -4819,6 +5125,7 @@ window.DATA.creatividad = [
       var t = {
         id: UTIL.uid('tx'), titulo: obj.titulo || 'Texto sin título', contenido: obj.contenido || '',
         estado: obj.estado || 'Idea', notas: obj.notas || '', versiones: [],
+        etiquetas: obj.etiquetas || [],
         creado: UTIL.nowISO(), modificado: UTIL.nowISO()
       };
       store.data.textos.unshift(t);
@@ -5172,6 +5479,98 @@ window.DATA.creatividad = [
   window.EVAL_CRITERIOS = { o: 'Originalidad', c: 'Claridad', p: 'Potencial cómico', s: 'Sorpresa', d: 'Desarrollo', pe: 'Personalidad', n: 'Naturalidad oral' };
 })();
 
+</script>
+<script>
+/* Glosario técnico del taller: términos de stand-up con definición breve,
+   agrupados por categoría. Fuente de las definiciones: Judy Carter (The New
+   Comedy Bible), Greg Dean (Step by Step to Stand-Up Comedy), Sally Holloway
+   (The Serious Guide to Joke Writing), Kristof Micholt (Manual de Stand Up),
+   Ross Nihill (Do You Talk Funny) y el curso Referentes del Stand Up
+   (Pugliese/D'Agostino). Redacción original en español. */
+(function () {
+  'use strict';
+
+  var G = [];
+  window.GLOSARIO = [
+    { cat: 'Materia prima', t: 'Materia prima', def: 'Tu vida real como cantera de material: recuerdos, frustraciones, miedos, opiniones. Todo lo que es específicamente tuyo antes de convertirlo en comedia (Carter).' },
+    { cat: 'Materia prima', t: 'Observación', def: 'Nota sobre un comportamiento real que todos repiten y nadie nombra. Base del humor observacional: primero se fija el hecho, después se le busca el ángulo.' },
+    { cat: 'Materia prima', t: 'Raye', def: 'Tu tema personal recurrente: la obsesión que atraviesa tu comedia y hace que el público te reconozca (Valderrama). Se alimenta de tu inventario de materia prima.' },
+    { cat: 'Materia prima', t: 'Ángulo', def: 'El punto de vista específico e inesperado que tomas sobre un tema. Mismo tema, ángulos distintos: la queja, la defensa, la alabanza absurda, el futuro.' },
+    { cat: 'Materia prima', t: 'Opinión', def: 'La postura personal sobre el tema. Sin opinión no hay comedia: solo información. Carter: "deja de contar lo que pasó y di lo que tú piensas".' },
+    { cat: 'Escritura', t: 'Premisa', def: 'La frase seria que arranca un chiste: un hecho más una opinión con tensión. Si la premisa no genera desacuerdo o curiosidad, el chiste no despega (Dean).' },
+    { cat: 'Escritura', t: 'Setup', def: 'Preparación: la parte del chiste que crea una expectativa en el público. Debe contener solo lo necesario: cada palabra extra debilita el remate (Dean).' },
+    { cat: 'Escritura', t: 'Target', def: 'En el método de Dean, lo que el público asume al oír el setup: la interpretación "obvia" que el remate romperá. Escribir el target explícito es la clave para arreglar chistes flojos.' },
+    { cat: 'Escritura', t: 'Remate', def: 'Punchline: la sorpresa que rompe la expectativa del setup en la última palabra posible. Si hay que explicarlo, no funciona.' },
+    { cat: 'Escritura', t: 'Tag', def: 'Remate extra sobre la misma sorpresa: segunda, tercera aportación sobre el mismo chiste sin nuevo setup. Risa gratuita: ya pagaste el setup.' },
+    { cat: 'Escritura', t: 'Topper', def: 'Último remate de una cadena de tags, el más fuerte o el más absurdo. Cerrar en el pico, no después.' },
+    { cat: 'Escritura', t: 'Actitud', def: 'Emoción que atraviesa la premisa (enojado, asustado, enamorado, extrañado...). El curso de Pugliese: tópico → actitud → premisa. La actitud se ve antes que el chiste.' },
+    { cat: 'Escritura', t: 'Mecanismo', def: 'La operación que produce la sorpresa: exageración, ironía, absurdo, autodesprecio, mala fe, analogía... La lista de 24 del módulo 03 es tu caja de herramientas.' },
+    { cat: 'Escritura', t: 'Regla de tres', def: 'Dos elementos normales y el tercero roto con el mecanismo. El cerebro espera el patrón; la risa vive en la ruptura.' },
+    { cat: 'Escritura', t: 'Doble sentido', def: 'Palabra o frase con dos interpretaciones: el setup activa una, el remate revela la otra. Escribir el chiste evitando la palabra del segundo sentido en el setup.' },
+    { cat: 'Escritura', t: 'Reverso', def: 'Cambio de eje: el chiste parece ir hacia A y aterriza en B por una relectura legítima de lo ya dicho (mecanismo del one liner).' },
+    { cat: 'Escritura', t: 'One liner', def: 'Chiste de una sola frase: setup y remate comprimidos. Su escritura entrena la economía: cada palabra sobra o suma.' },
+    { cat: 'Escritura', t: 'Extrapolación', def: 'Llevar una premisa hasta su consecuencia lógica extrema: "si esto sigue así, llegarás a..." El humor está en la lógica impecable del disparate.' },
+    { cat: 'Escritura', t: 'Listas', def: 'Mecanismo en cadena: enumerar elementos que escalan de lo normal a lo absurdo, guardando el mejor para el final.' },
+    { cat: 'Escritura', t: 'Callback', def: 'Referencia a un chiste anterior dentro del mismo set: el público premia la memoria compartida. Se cazan, no se improvisan (Nihill): anota las frases que funcionaron.' },
+    { cat: 'Escena', t: 'Bit', def: 'Bloque de material de 1 a 5 minutos con un tema y varios chistes encadenados. La unidad intermedia entre el chiste suelto y el show.' },
+    { cat: 'Escena', t: 'Set', def: 'Conjunto de bits ordenado para una actuación concreta, con apertura, cuerpo y cierre. Su longitud se mide en minutos reales, no en páginas.' },
+    { cat: 'Escena', t: 'Set list', def: 'El orden de show escrito: qué bit entra después de cuál y por qué (energía, tema, callbacks). Herramienta "Set lists" del taller.' },
+    { cat: 'Escena', t: 'Apertura', def: 'Primer minuto del set: presenta quién eres y gana la confianza del público. Memorizada, ensayada, inamovible hasta que funcione el 90 % de las veces.' },
+    { cat: 'Escena', t: 'Cierre', def: 'Último elemento del set: el material con mejor porcentaje de risa. Se elige por datos del diario de mics, no por simpatía.' },
+    { cat: 'Escena', t: 'Transición', def: 'Frase puente entre dos bits: conecta temas o contrasta energías. Un set sin transiciones es una lista de chistes; con ellas, es un show.' },
+    { cat: 'Escena', t: 'Persona escénica', def: 'La versión de ti que el público ve: coherente, amplificada, con su lógica. No es un personaje falso: eres tú con el volumen subido (Carter, módulo 06).' },
+    { cat: 'Escena', t: 'Act-out', def: 'Interpretar (no narrar) a un personaje del chiste: cambiar de voz y cuerpo un instante. Dean: mostrar la escena en vez de describirla.' },
+    { cat: 'Escena', t: 'Pausa', def: 'Silencio medido antes del remate: crea la expectativa y da al público tiempo para reír después. El ritmo del chiste es música del habla (módulo 15).' },
+    { cat: 'Escena', t: 'Timing', def: 'La colocación exacta de palabras, pausas y respiración. No es rapidez: es precisión.' },
+    { cat: 'Escena', t: 'Crowd work', def: 'Interacción improvisada con el público. Se entrena (módulo 11) y se protege: nunca a costa de humillar a nadie.' },
+    { cat: 'Escena', t: 'Heckler', def: 'Persona del público que interrumpe. Protocolo básico: ignorar la primera, responder corto la segunda, cerrar la tercera. Nunca más de tres frases.' },
+    { cat: 'Carrera', t: 'Open mic', def: 'Micrófono abierto: la escuela del circuito. Sets cortos, público variado, cero exigencia de calidad: el lugar donde el material se prueba (módulo 14).' },
+    { cat: 'Carrera', t: 'MC', def: 'Maestro de ceremonias: presenta a los otros cómicos, calienta al público y sostiene el show entre actuaciones. El primer trabajo pagado del circuito.' },
+    { cat: 'Carrera', t: 'Showcase', def: 'Formato de 5 a 10 minutos ante programadores o salas: vitrina para conseguir fechas. Material de máxima densidad, sin relleno.' },
+    { cat: 'Carrera', t: 'Headliner', def: 'Cabeza de cartel: 45 a 60 minutos de material propio. El objetivo de largo plazo del recorrido de la app (nivel Headliner).' },
+    { cat: 'Carrera', t: 'Diario de mics', def: 'Registro por actuación: qué chistes funcionaron (porcentaje de risa), qué se dijo distinto, qué se repite. La brújula del material (módulo 14).' },
+    { cat: 'Carrera', t: 'Racha', def: 'Días consecutivos de práctica registrada. Nihill: la consistencia diaria supera al talento esporádico; el hábito se protege bajando el listón, no rompiendo la cadena.' },
+    { cat: 'Carrera', t: 'Reescritura', def: 'La escritura real: un chiste se mejora en la cuarta versión, no en la primera. El cuaderno de textos guarda versiones para comparar y restaurar (módulo 08).' },
+    { cat: 'Carrera', t: 'Chuta emocional', def: 'Momento del set donde dejas caer la máscara: una frase honesta sobre por qué te importa ese tema. Eleva la comedia a algo memorable (módulo 12, dosificación).' },
+    { cat: 'Carrera', t: 'Densidad de risa', def: 'Risas por minuto del material. Métrica honesta para decidir qué entra en un showcase: mejor 5 minutos densos que 10 con baches.' }
+  ];
+
+  var V = {};
+
+  V.render = function (view, actions) {
+    var terms = window.GLOSARIO || [];
+    var cats = [];
+    terms.forEach(function (x) { if (cats.indexOf(x.cat) < 0) cats.push(x.cat); });
+
+    view.innerHTML =
+      '<header class="page-head"><p class="page-kicker">Aprender</p><h2>Glosario del stand-up</h2>' +
+      '<p class="page-sub">' + terms.length + ' términos con definición breve y fuente. Vuelve aquí cada vez que un módulo use una palabra nueva: el vocabulario compartido es la mitad de la conversación.</p></header>' +
+      '<section class="section"><div class="section-body"><input id="gl-buscar" class="in" type="search" placeholder="Filtra términos (ej.: remate, callback, premisa…)" autocomplete="off"></div></section>' +
+      cats.map(function (c) {
+        return '<section class="section" data-gl-cat="' + c + '"><h3>' + c + '</h3><div class="section-body"><dl class="gl-lista">' +
+          terms.filter(function (x) { return x.cat === c; }).map(function (x, i) {
+            return '<div class="gl-term" id="gl-' + c.toLowerCase() + '-' + i + '"><dt>' + UTIL.esc(x.t) + '</dt><dd>' + UTIL.esc(x.def) + '</dd></div>';
+          }).join('') + '</dl></div></section>';
+      }).join('');
+
+    var input = view.querySelector('#gl-buscar');
+    input.addEventListener('input', UTIL.debounce(function () {
+      var q = input.value.trim().toLowerCase();
+      var secciones = view.querySelectorAll('[data-gl-cat]');
+      secciones.forEach(function (sec) {
+        var visibles = 0;
+        sec.querySelectorAll('.gl-term').forEach(function (el) {
+          var hit = !q || el.textContent.toLowerCase().indexOf(q) !== -1;
+          el.hidden = !hit;
+          if (hit) visibles++;
+        });
+        sec.hidden = visibles === 0;
+      });
+    }, 150));
+  };
+
+  window.GLOSARIOVIEW = V;
+})();
 </script>
 <script>
 /* Carrera de comediante: XP, niveles, logros, nivel de formación y misión semanal.
@@ -5637,23 +6036,43 @@ window.DATA.creatividad = [
   }
 
   /* ================= Curso (índice) ================= */
+  var FASES = [
+    { nombre: 'Fase I · Fundamentos', desc: 'De dónde sale el material y cómo se construye un chiste.', desde: 1, hasta: 4 },
+    { nombre: 'Fase II · Escritura', desc: 'Bits, persona escénica, estilo y reescritura.', desde: 5, hasta: 8 },
+    { nombre: 'Fase III · Escena', desc: 'Interpretación, sets, impro, especializaciones y circuito.', desde: 9, hasta: 13 },
+    { nombre: 'Fase IV · Carrera y oficio', desc: 'Ritmo, voz, vivir de esto, show completo y registro propio.', desde: 14, hasta: 99 }
+  ];
+
+  function pctModulo(m) {
+    var secs = m.secciones.length;
+    var leidas = m.secciones.filter(function (s, i) { return STORE.isLeido(m.id + '-sec' + i); }).length;
+    return Math.round((leidas / secs) * 100);
+  }
+
   C.renderCurso = function (view) {
     var mods = window.DATA.modulos;
     var html = '<header class="page-head"><p class="page-kicker">Curso completo</p>' +
       '<h2>' + mods.length + ' módulos, de la materia prima al escenario</h2>' +
       '<p class="page-sub">Estudia cada módulo en modo lectura, haz sus ejercicios con escritura real y evalúa tu resultado. Puedes volver a cualquier ejercicio: se repite sin perder el historial.</p></header>' +
-      '<div class="module-list">' + mods.map(function (m) {
-        var secs = m.secciones.length;
-        var leidas = m.secciones.filter(function (s, i) { return STORE.isLeido(m.id + '-sec' + i); }).length;
-        var pct = Math.round((leidas / secs) * 100);
-        return '<details class="module-card" id="mod-' + m.id + '">' +
-          '<summary><span class="module-num">' + m.num + '</span>' +
-          '<span class="module-titles"><strong>' + UTIL.esc(m.titulo) + '</strong><em>' + UTIL.esc(m.sub) + '</em></span>' +
-          '<span class="module-pct">' + pct + ' %</span></summary>' +
-          '<div class="module-body"><p><strong>Objetivo:</strong> ' + m.objetivo + '</p>' +
-          '<p class="module-meta">' + m.secciones.length + ' secciones de teoría · ' + m.ejercicios.length + ' ejercicios interactivos</p>' +
-          '<a class="btn" href="#/modulo/' + m.id + '">Abrir el módulo</a></div></details>';
-      }).join('') + '</div>';
+      FASES.map(function (f) {
+        var enFase = mods.filter(function (m) { return m.num >= f.desde && m.num <= f.hasta; });
+        if (!enFase.length) return '';
+        var pct = Math.round(enFase.reduce(function (a, m) { return a + pctModulo(m); }, 0) / enFase.length);
+        return '<section class="section fase">' +
+          '<div class="fase-head"><h3>' + f.nombre + '</h3><span class="fase-pct">' + pct + ' %</span></div>' +
+          '<div class="progress-track fase-bar" role="progressbar" aria-valuenow="' + pct + '" aria-valuemin="0" aria-valuemax="100" aria-label="' + f.nombre + '"><div class="progress-fill" style="width:' + pct + '%"></div></div>' +
+          '<p class="muted">' + f.desc + '</p>' +
+          '<div class="module-list">' + enFase.map(function (m) {
+            var pctM = pctModulo(m);
+            return '<details class="module-card" id="mod-' + m.id + '">' +
+              '<summary><span class="module-num">' + m.num + '</span>' +
+              '<span class="module-titles"><strong>' + UTIL.esc(m.titulo) + '</strong><em>' + UTIL.esc(m.sub) + '</em></span>' +
+              '<span class="module-pct">' + pctM + ' %</span></summary>' +
+              '<div class="module-body"><p><strong>Objetivo:</strong> ' + m.objetivo + '</p>' +
+              '<p class="module-meta">' + m.secciones.length + ' secciones de teoría · ' + m.ejercicios.length + ' ejercicios interactivos</p>' +
+              '<a class="btn" href="#/modulo/' + m.id + '">Abrir el módulo</a></div></details>';
+          }).join('') + '</div></section>';
+      }).join('');
     view.innerHTML = html;
   };
 
@@ -5670,12 +6089,20 @@ window.DATA.creatividad = [
         '</section>';
     }).join('');
 
+    var GL = window.GLOSARIO || [];
+    var modBlob = (m.titulo + ' ' + m.sub + ' ' + m.objetivo + ' ' + m.comoUsarlo + ' ' + m.resultado).toLowerCase();
+    m.secciones.forEach(function (s) { modBlob += ' ' + s.t + ' ' + String(s.h || '').replace(/<[^>]+>/g, ' '); });
+    var terminos = GL.filter(function (g) { return modBlob.indexOf(g.t.toLowerCase()) !== -1; });
+    var termHTML = terminos.length ? '<section class="section glossary-box"><h3>T\u00e9rminos de este m\u00f3dulo</h3><div class="section-body"><p class="muted">Definiciones breves en el glosario:</p><p>' +
+      terminos.map(function (g) { return '<a class="gl-link" href="#/glosario">' + UTIL.esc(g.t) + '</a>'; }).join('') + '</p></div></section>' : '';
+
     view.innerHTML =
       head(m.num, m.titulo, m.sub) +
       '<div class="page-intro"><p><strong>Objetivo del módulo:</strong> ' + m.objetivo + '</p>' +
       (m.comoUsarlo ? '<p><strong>Cómo usarlo:</strong> ' + m.comoUsarlo + '</p>' : '') +
       '<button type="button" class="btn btn-ghost" data-mod-done>' + (STORE.isModuloDone(m.id) ? '✓ Módulo estudiado (clic para desmarcar)' : 'Marcar módulo completo') + '</button></div>' +
       secsHTML +
+      termHTML +
       (m.id === 'm03' ? '<section class="section"><h3>Laboratorio de asociaciones de ideas</h3><div class="section-body"><div id="mech-list" class="mech-list"></div></div></section>' : '') +
       '<section class="section exercises-section"><h3>Ejercicios del módulo</h3>' +
       '<div id="mod-exercises" class="exercises"></div></section>' +
@@ -6049,6 +6476,94 @@ window.DATA.creatividad = [
     return '<span class="chip ' + cls + '">' + UTIL.esc(estado) + '</span>';
   }
 
+  /* ================= Etiquetas reutilizables ================= */
+  var BLOQUES_ACT = [];
+
+  function etqDe(x) {
+    if (!x) return [];
+    if (Array.isArray(x.etiquetas)) return x.etiquetas.map(function (s) { return String(s).trim(); }).filter(Boolean);
+    if (typeof x.etiquetas === 'string') return x.etiquetas.split(',').map(function (s) { return s.trim(); }).filter(Boolean);
+    return [];
+  }
+
+  function unionEtiquetas() {
+    var vistos = {}, out = [];
+    ['ideas', 'chistes', 'bits', 'textos'].forEach(function (k) {
+      (STORE.data[k] || []).forEach(function (x) {
+        etqDe(x).forEach(function (e) {
+          var clave = e.toLowerCase();
+          if (!vistos[clave]) { vistos[clave] = true; out.push(e); }
+        });
+      });
+    });
+    return out.sort(function (a, b) { return a.localeCompare(b, 'es'); });
+  }
+
+  function pasaFiltro(arr, filtro) {
+    if (!filtro) return arr.slice();
+    var f = filtro.toLowerCase();
+    return arr.filter(function (x) {
+      return etqDe(x).some(function (e) { return e.toLowerCase() === f; });
+    });
+  }
+
+  function chipsEtiquetas(filtro) {
+    var todas = unionEtiquetas();
+    if (!todas.length) return '<span class="muted">A\u00fan no hay etiquetas: se crean al guardar chistes, bits, ideas o textos con el campo Etiquetas.</span>';
+    var html = '<span class="etq-clear">Filtrar por etiqueta:</span> ';
+    html += todas.map(function (e) {
+      var on = filtro && filtro.toLowerCase() === e.toLowerCase();
+      return '<button type="button" class="etq-chip' + (on ? ' on' : '') + '" data-etq="' + UTIL.esc(e) + '">' + UTIL.esc(e) + '</button>';
+    }).join('');
+    if (filtro) html += ' <button type="button" class="etq-chip etq-clear-btn" data-etq="">\u2715 Quitar filtro</button>';
+    return html;
+  }
+
+  function bindFiltroEtq(container, setFiltro, refreshFn) {
+    container.querySelectorAll('.etq-chip').forEach(function (b) {
+      b.addEventListener('click', function () { setFiltro(b.getAttribute('data-etq') || ''); refreshFn(); });
+    });
+  }
+
+  function etqChipsDe(x) {
+    var es = etqDe(x);
+    if (!es.length) return '';
+    return '<div class="card-etq">' + es.map(function (e) {
+      return '<span class="chip-etq">' + UTIL.esc(e) + '</span>';
+    }).join('') + '</div>';
+  }
+
+  function etqInput(id, val) {
+    return '<input id="' + id + '" type="text" list="etq-datalist" placeholder="familia, trabajo, oficina\u2026 (separadas por comas)" value="' + UTIL.esc(val || '') + '">';
+  }
+
+  function etqDatalist() {
+    return '<datalist id="etq-datalist">' + unionEtiquetas().map(function (e) {
+      return '<option value="' + UTIL.esc(e) + '">';
+    }).join('') + '</datalist>';
+  }
+
+  function bloquesHTML() {
+    var items = [];
+    (STORE.data.chistes || []).forEach(function (c) {
+      var txt = (c.setup ? c.setup + '\n' : '') + c.punchline + (c.tags ? '\nTag: ' + c.tags : '');
+      items.push({ tipo: 'Chiste', titulo: c.premisa, txt: txt });
+    });
+    (STORE.data.bits || []).forEach(function (b) {
+      items.push({ tipo: 'Bit', titulo: b.titulo, txt: b.texto });
+    });
+    BLOQUES_ACT = items;
+    if (!items.length) {
+      return '<section class="section"><h3>Bloques del cuaderno</h3><div class="section-body bloques-list">' +
+        '<p class="muted">Guarda chistes o bits en el cuaderno y aparecer\u00e1n aqu\u00ed como bloques reutilizables: arr\u00e1stralos sobre el contenido (o haz clic en ellos) para insertarlos donde tengas el cursor.</p></div></section>';
+    }
+    return '<section class="section"><h3>Bloques del cuaderno</h3>' +
+      '<p class="muted">Arrastra un bloque sobre el texto (o haz clic en \u00e9l) para insertarlo donde tengas el cursor.</p>' +
+      '<div class="bloques-list">' + items.map(function (it, i) {
+        return '<div class="bloque-chip" draggable="true" data-bloque="' + i + '" title="' + UTIL.esc(it.titulo || '') + '">' +
+          '<span class="bloque-tipo">' + it.tipo + '</span> ' + UTIL.esc((it.titulo || it.txt).slice(0, 70)) + '</div>';
+      }).join('') + '</div></section>';
+  }
   /* ================= Banco de ideas ================= */
   N.renderIdeas = function (view, actions) {
     view.innerHTML = '<header class="page-head"><p class="page-kicker">Cuaderno</p><h2>Banco de ideas</h2>' +
@@ -6178,17 +6693,26 @@ window.DATA.creatividad = [
       '<label>Estado' + selectEstados('Idea') + '</label>' +
       '<label>Notas<textarea id="ch-notas" rows="1" placeholder="Cómo sonó al leerlo en voz alta."></textarea></label>' +
       '</div>' +
+      '<div class="form-grid">' +
+      '<label>Etiquetas (reutilizables)' + etqInput('ch-etq', '') + '</label>' +
+      '</div>' +
+      etqDatalist() +
       '<button type="button" class="btn" data-ch-add>Guardar chiste</button></section>' +
-      '<section class="nb-list"><h3>Mis chistes (<span id="ch-count">0</span>)</h3><div id="chistes-list"></div></section>';
+      '<section class="nb-list"><h3>Mis chistes (<span id="ch-count">0</span>)</h3><div id="ch-filtro" class="filtro-etq"></div><div id="chistes-list"></div></section>';
 
     var list = view.querySelector('#chistes-list');
+    var filtroCh = '';
     function refresh() {
-      var cs = STORE.data.chistes;
+      var cs = pasaFiltro(STORE.data.chistes, filtroCh);
+      var hayFiltroCh = !!filtroCh;
+      view.querySelector('#ch-filtro').innerHTML = chipsEtiquetas(filtroCh);
+      bindFiltroEtq(view.querySelector('#ch-filtro'), function (e) { filtroCh = e; }, refresh);
       view.querySelector('#ch-count').textContent = cs.length;
-      if (!cs.length) { list.innerHTML = '<p class="muted">Nada guardado aún. Completa el Módulo 04 y trae tus resultados aquí.</p>'; return; }
+      if (!cs.length) { list.innerHTML = '<p class="muted">' + (hayFiltroCh ? 'Ningún chiste coincide con el filtro de etiquetas.' : 'Nada guardado aún. Completa el Módulo 04 y trae tus resultados aquí.') + '</p>'; return; }
       list.innerHTML = cs.map(function (c) {
         return '<article class="nb-card" data-ch="' + c.id + '">' +
           '<header><h4>' + (UTIL.esc(c.premisa.slice(0, 60)) || 'Chiste') + (c.premisa.length > 60 ? '…' : '') + '</h4><span>' + listaEstados(c.estado) + ' <small class="muted">' + UTIL.fmtDate(c.modificado) + '</small></span></header>' +
+          etqChipsDe(c) +
           '<dl class="nb-dl">' +
           '<div><dt>Premisa</dt><dd>' + UTIL.esc(c.premisa) + '</dd></div>' +
           '<div><dt>Setup</dt><dd>' + UTIL.esc(c.setup) + '</dd></div>' +
@@ -6211,6 +6735,7 @@ window.DATA.creatividad = [
           '<label>Estado' + selectEstados(c.estado) + '</label>' +
           '</div>' +
           '<label>Notas<textarea data-f="notas" rows="2">' + UTIL.esc(c.notas || '') + '</textarea></label>' +
+          '<div class="form-grid"><label>Etiquetas<input data-f="etiquetas" type="text" list="etq-datalist" value="' + UTIL.esc(etqDe(c).join(', ')) + '"></label></div>' +
           '<button type="button" class="btn btn-sm" data-save-edit>Guardar cambios</button>' +
           '<button type="button" class="btn btn-sm btn-ghost" data-cancel-edit>Cancelar</button>' +
           '</div></article>';
@@ -6241,9 +6766,10 @@ window.DATA.creatividad = [
       STORE.addChiste({
         premisa: p, setup: view.querySelector('#ch-setup').value, punchline: pu,
         tags: view.querySelector('#ch-tags').value, tecnica: view.querySelector('#ch-tecnica').value,
-        estado: view.querySelector('.nb-form select').value, notas: view.querySelector('#ch-notas').value
+        estado: view.querySelector('.nb-form select').value, notas: view.querySelector('#ch-notas').value,
+        etiquetas: etqDe({ etiquetas: view.querySelector('#ch-etq').value })
       });
-      ['ch-premisa', 'ch-setup', 'ch-punch', 'ch-tags', 'ch-tecnica', 'ch-notas'].forEach(function (i) { view.querySelector('#' + i).value = ''; });
+      ['ch-premisa', 'ch-setup', 'ch-punch', 'ch-tags', 'ch-tecnica', 'ch-notas', 'ch-etq'].forEach(function (i) { view.querySelector('#' + i).value = ''; });
       refresh();
       UTIL.toast('Chiste guardado.');
       if (window.APP) window.APP.refreshProgress();
@@ -6273,18 +6799,27 @@ window.DATA.creatividad = [
       '<label>Tags<textarea id="bit-tags" rows="2"></textarea></label>' +
       '</div>' +
       '<label>Callbacks<textarea id="bit-callbacks" rows="2" placeholder="Referencias a chistes anteriores."></textarea></label>' +
+      '<div class="form-grid">' +
+      '<label>Etiquetas (reutilizables)' + etqInput('bit-etq', '') + '</label>' +
+      '</div>' +
+      etqDatalist() +
       '<button type="button" class="btn" data-bit-add>Guardar bit</button></section>' +
-      '<section class="nb-list"><h3>Mis bits (<span id="bit-count">0</span>)</h3><div id="bits-list"></div></section>';
+      '<section class="nb-list"><h3>Mis bits (<span id="bit-count">0</span>)</h3><div id="bit-filtro" class="filtro-etq"></div><div id="bits-list"></div></section>';
 
     var list = view.querySelector('#bits-list');
+    var filtroBt = '';
     function refresh() {
-      var bs = STORE.data.bits;
+      var bs = pasaFiltro(STORE.data.bits, filtroBt);
+      var hayFiltroBt = !!filtroBt;
+      view.querySelector('#bit-filtro').innerHTML = chipsEtiquetas(filtroBt);
+      bindFiltroEtq(view.querySelector('#bit-filtro'), function (e) { filtroBt = e; }, refresh);
       view.querySelector('#bit-count').textContent = bs.length;
-      if (!bs.length) { list.innerHTML = '<p class="muted">Ningún bit todavía. Los ejercicios del Módulo 05 son un buen punto de partida.</p>'; return; }
+      if (!bs.length) { list.innerHTML = '<p class="muted">' + (hayFiltroBt ? 'Ningún bit coincide con el filtro de etiquetas.' : 'Ningún bit todavía. Los ejercicios del Módulo 05 son un buen punto de partida.') + '</p>'; return; }
       list.innerHTML = bs.map(function (b) {
         var est = parseFloat(b.duracion) || (UTIL.words(b.texto) ? Math.round((UTIL.words(b.texto) / 140) * 1.3 * 10) / 10 : 0);
         return '<article class="nb-card" data-bit="' + b.id + '">' +
           '<header><h4>' + UTIL.esc(b.titulo) + '</h4><span>' + listaEstados(b.estado) + ' <span class="chip">' + est + ' min est.</span> <small class="muted">' + UTIL.fmtDate(b.modificado) + '</small></span></header>' +
+          etqChipsDe(b) +
           '<dl class="nb-dl">' +
           (b.tema ? '<div><dt>Tema</dt><dd>' + UTIL.esc(b.tema) + '</dd></div>' : '') +
           (b.premisa ? '<div><dt>Premisa</dt><dd>' + UTIL.esc(b.premisa) + '</dd></div>' : '') +
@@ -6311,6 +6846,7 @@ window.DATA.creatividad = [
           '<label>Tags<textarea data-f="tags" rows="2">' + UTIL.esc(b.tags) + '</textarea></label>' +
           '</div>' +
           '<label>Callbacks<textarea data-f="callbacks" rows="2">' + UTIL.esc(b.callbacks) + '</textarea></label>' +
+          '<div class="form-grid"><label>Etiquetas<input data-f="etiquetas" type="text" list="etq-datalist" value="' + UTIL.esc(etqDe(b).join(', ')) + '"></label></div>' +
           '<button type="button" class="btn btn-sm" data-save-edit>Guardar cambios</button>' +
           '<button type="button" class="btn btn-sm btn-ghost" data-cancel-edit>Cancelar</button>' +
           '</div></article>';
@@ -6347,9 +6883,10 @@ window.DATA.creatividad = [
         titulo: tit, tema: view.querySelector('#bit-tema').value, premisa: view.querySelector('#bit-premisa').value,
         texto: txt, duracion: view.querySelector('#bit-duracion').value, punchlines: view.querySelector('#bit-punch').value,
         tags: view.querySelector('#bit-tags').value, callbacks: view.querySelector('#bit-callbacks').value,
+        etiquetas: etqDe({ etiquetas: view.querySelector('#bit-etq').value }),
         estado: view.querySelector('.nb-form select').value
       });
-      ['bit-titulo', 'bit-tema', 'bit-premisa', 'bit-texto', 'bit-duracion', 'bit-punch', 'bit-tags', 'bit-callbacks'].forEach(function (i) { view.querySelector('#' + i).value = ''; });
+      ['bit-titulo', 'bit-tema', 'bit-premisa', 'bit-texto', 'bit-duracion', 'bit-punch', 'bit-tags', 'bit-callbacks', 'bit-etq'].forEach(function (i) { view.querySelector('#' + i).value = ''; });
       refresh();
       UTIL.toast('Bit guardado en la biblioteca.');
       if (window.APP) window.APP.refreshProgress();
@@ -6408,18 +6945,25 @@ window.DATA.creatividad = [
       '<p class="page-sub">Documentos independientes con historial de versiones: cada guardado conserva la versión anterior; puedes compararlas y restaurarlas. Nunca se sobrescribe en silencio.</p></header>' +
       '<section class="nb-form"><h3>Nuevo texto</h3>' +
       '<label>Título<input id="tx-titulo" type="text" placeholder="Mi primer texto de 5 minutos"></label>' +
+      '<label>Etiquetas (reutilizables)' + etqInput('tx-etq', '') + '</label>' +
+      etqDatalist() +
       '<button type="button" class="btn" data-tx-add>Crear texto</button></section>' +
-      '<section class="nb-list"><h3>Mis textos (<span id="tx-count">0</span>)</h3><div id="textos-list"></div></section>';
+      '<section class="nb-list"><h3>Mis textos (<span id="tx-count">0</span>)</h3><div id="tx-filtro" class="filtro-etq"></div><div id="textos-list"></div></section>';
 
     var list = view.querySelector('#textos-list');
+    var filtroTx = '';
     function refresh() {
-      var ts = STORE.data.textos;
+      var ts = pasaFiltro(STORE.data.textos, filtroTx);
+      var hayFiltroTx = !!filtroTx;
+      view.querySelector('#tx-filtro').innerHTML = chipsEtiquetas(filtroTx);
+      bindFiltroEtq(view.querySelector('#tx-filtro'), function (e) { filtroTx = e; }, refresh);
       view.querySelector('#tx-count').textContent = ts.length;
-      if (!ts.length) { list.innerHTML = '<p class="muted">Ningún texto todavía. Crea uno arriba o convierte una idea o un bit en texto.</p>'; return; }
+      if (!ts.length) { list.innerHTML = '<p class="muted">' + (hayFiltroTx ? 'Ningún texto coincide con el filtro de etiquetas.' : 'Ningún texto todavía. Crea uno arriba o convierte una idea o un bit en texto.') + '</p>'; return; }
       list.innerHTML = ts.map(function (t) {
         var min = UTIL.words(t.contenido) ? Math.round((UTIL.words(t.contenido) / 140) * 1.3 * 10) / 10 : 0;
         return '<article class="nb-card"><header><h4><a href="#/texto/' + t.id + '">' + UTIL.esc(t.titulo) + '</a></h4>' +
           '<span>' + listaEstados(t.estado) + ' <span class="chip">' + min + ' min est.</span> <span class="chip">' + t.versiones.length + ' versión(es)</span> <small class="muted">' + UTIL.fmtDate(t.modificado) + '</small></span></header>' +
+          etqChipsDe(t) +
           '<p class="muted">Creado: ' + UTIL.fmtDate(t.creado) + ' · Última modificación: ' + UTIL.fmtDate(t.modificado) + '</p>' +
           '<div class="nb-actions">' +
           '<a class="btn btn-sm" href="#/texto/' + t.id + '">Abrir editor</a>' +
@@ -6440,8 +6984,9 @@ window.DATA.creatividad = [
     view.querySelector('[data-tx-add]').addEventListener('click', function () {
       var tit = view.querySelector('#tx-titulo').value.trim();
       if (!tit) { UTIL.toast('Dale un título al texto.', 'err'); return; }
-      var t = STORE.addTexto({ titulo: tit });
+      var t = STORE.addTexto({ titulo: tit, etiquetas: view.querySelector('#tx-etq').value.split(',').map(function (s) { return s.trim(); }).filter(Boolean) });
       view.querySelector('#tx-titulo').value = '';
+      view.querySelector('#tx-etq').value = '';
       refresh();
       window.location.hash = '#/texto/' + t.id;
     });
@@ -6472,6 +7017,8 @@ window.DATA.creatividad = [
       '<div class="form-grid">' +
       '<label>Título<input id="ed-titulo" type="text" value="' + UTIL.esc(t.titulo) + '"></label>' +
       '<label>Estado' + selectEstados(t.estado) + '</label>' +
+      '<label>Etiquetas (reutilizables)' + etqInput('ed-etq', etqDe(t).join(', ')) + '</label>' +
+      etqDatalist() +
       '</div>' +
       '<label>Contenido (leer en voz alta mientras escribes: es la prueba definitiva)<textarea id="ed-contenido" class="mono" rows="18">' + UTIL.esc(t.contenido) + '</textarea></label>' +
       '<p class="muted" id="ed-stats">' + UTIL.words(t.contenido) + ' palabras · ~' + (UTIL.words(t.contenido) ? Math.round((UTIL.words(t.contenido) / 140) * 1.3 * 10) / 10 : 0) + ' min estimados (140 palabras/min + 30 % por risas)</p>' +
@@ -6480,6 +7027,7 @@ window.DATA.creatividad = [
       '<button type="button" class="btn" data-ed-save>Guardar nueva versión</button>' +
       '<button type="button" class="btn btn-ghost" data-ed-silencioso>Guardar sin crear versión (mismo contenido)</button>' +
       '</div></section>' +
+      bloquesHTML() +
       '<section class="section"><h3>Historial de versiones (<span id="ver-count">' + t.versiones.length + '</span>)</h3>' +
       '<div id="versiones-list">' + (t.versiones.length
         ? t.versiones.map(function (v, i) {
@@ -6496,6 +7044,37 @@ window.DATA.creatividad = [
       '</div></section>';
 
     var contenido = view.querySelector('#ed-contenido');
+    var bloquesWrap = view.querySelectorAll('.bloque-chip');
+    function insertarEnCursor(txt) {
+      if (!txt) return;
+      var ini = contenido.selectionStart != null ? contenido.selectionStart : contenido.value.length;
+      var fin = contenido.selectionEnd != null ? contenido.selectionEnd : ini;
+      var antes = contenido.value.slice(0, ini);
+      var desp = contenido.value.slice(fin);
+      var sep = antes && !/\n$/.test(antes) ? '\n\n' : (antes ? '\n' : '');
+      contenido.value = antes + sep + txt + '\n\n' + desp.replace(/^\n+/, '');
+      contenido.dispatchEvent(new Event('input'));
+      UTIL.toast('Bloque insertado en el texto.');
+    }
+    bloquesWrap.forEach(function (chip) {
+      var it = BLOQUES_ACT[parseInt(chip.getAttribute('data-bloque'), 10)];
+      if (!it) return;
+      chip.addEventListener('click', function () { insertarEnCursor(it.txt); });
+      chip.addEventListener('dragstart', function (ev) {
+        ev.dataTransfer.setData('text/plain', it.txt);
+        ev.dataTransfer.effectAllowed = 'copy';
+      });
+    });
+    ['dragover', 'dragenter'].forEach(function (evn) {
+      contenido.addEventListener(evn, function (ev) { ev.preventDefault(); contenido.classList.add('drop-hot'); });
+    });
+    contenido.addEventListener('dragleave', function () { contenido.classList.remove('drop-hot'); });
+    contenido.addEventListener('drop', function (ev) {
+      ev.preventDefault();
+      contenido.classList.remove('drop-hot');
+      var txt = ev.dataTransfer ? ev.dataTransfer.getData('text/plain') : '';
+      if (txt) insertarEnCursor(txt);
+    });
     contenido.addEventListener('input', UTIL.debounce(function () {
       var w = UTIL.words(contenido.value);
       view.querySelector('#ed-stats').textContent = w + ' palabras · ~' + (w ? Math.round((w / 140) * 1.3 * 10) / 10 : 0) + ' min estimados (140 palabras/min + 30 % por risas)';
@@ -6509,7 +7088,8 @@ window.DATA.creatividad = [
         titulo: nuevoTitulo,
         contenido: contenido.value,
         estado: view.querySelector('.nb-form select').value,
-        notas: view.querySelector('#ed-notas').value
+        notas: view.querySelector('#ed-notas').value,
+        etiquetas: view.querySelector('#ed-etq').value.split(',').map(function (s) { return s.trim(); }).filter(Boolean)
       });
       var despues = STORE.data.textos.find(function (x) { return x.id === id; });
       if (despues.versiones.length > t.versiones.length) {
@@ -6530,7 +7110,8 @@ window.DATA.creatividad = [
       STORE.saveTexto(id, {
         titulo: view.querySelector('#ed-titulo').value.trim(),
         estado: view.querySelector('.nb-form select').value,
-        notas: view.querySelector('#ed-notas').value
+        notas: view.querySelector('#ed-notas').value,
+        etiquetas: view.querySelector('#ed-etq').value.split(',').map(function (s) { return s.trim(); }).filter(Boolean)
       });
       UTIL.toast('Guardado sin nueva versión.');
       N.renderTexto(id, view, actions);
@@ -7098,7 +7679,9 @@ window.DATA.creatividad = [
       '<section class="section"><h3>Nueva telaraña</h3><div class="section-body">' +
       '<form id="jw-nueva"><input class="in" id="jw-tema" placeholder="Tema (ej.: el coche compartido con mi hermano)">' +
       '<button type="submit" class="btn">Crear telaraña</button></form>' +
-      '<div class="inset"><strong>Cómo funciona (4 pasos):</strong> 1) escribe tu tema en el centro; 2) llena las ramas con asociaciones honestas (no graciosas todavía): quién, qué va mal, qué se repite, qué temes, qué te da vergüenza; 3) profundiza cada rama con sus propias asociaciones; 4) colisiona ramas: cruza dos asociaciones y busca el chiste en la zona de impacto.</div></div></section>' +
+      '<div class="inset jw-ejemplo"><strong>Cómo funciona (4 pasos):</strong> 1) escribe tu tema en el centro; 2) llena las ramas con asociaciones <em>honestas</em> (aún no graciosas): quién aparece, qué va mal, qué se repite, qué temes, qué te da vergüenza; 3) profundiza cada rama con sus propias asociaciones en la nota de cada rama; 4) colisiona ramas: cruza dos asociaciones y busca el chiste en la zona de impacto. El chiste casi nunca está en una rama: aparece al estrellar dos contra otra.</div>' +
+      '<div class="inset jw-ejemplo"><strong>Ejemplo trabajado — tema: «el coche compartido con mi hermano».</strong> Ramas honestas: <em>él</em> (llega tarde, pide favores, nunca pone gasolina), <em>yo</em> (taxista gratis, nervioso, pago las reparaciones), <em>el coche</em> (huele a kebab, radio secuestrada, repuesto en el asiento). Colisiono «él llega tarde» × «yo pago las reparaciones» y sale: «Mi hermano y yo compartimos coche: él comparte el coche, yo comparto los gastos, los seguros y la terapeuta.» Fíjate: ninguna rama era graciosa por sí sola; el chiste apareció al cruzar dos verdades aburridas.</div>' +
+      '<button type="button" class="btn btn-ghost" data-jw-demo>Probar con este ejemplo</button></div></section>' +
       '<section class="section"><h3>Mis telarañas (' + lista.length + ')</h3><div class="section-body">' +
       (lista.length ? lista.map(function (w) {
         return '<article class="item-row"><span class="item-main"><a href="#/jokeweb/' + w.id + '">' + UTIL.esc(w.tema) + '</a>' +
@@ -7110,6 +7693,26 @@ window.DATA.creatividad = [
     view.querySelector('#jw-nueva').addEventListener('submit', function (e) {
       e.preventDefault();
       var w = STORE.addJokeweb({ tema: view.querySelector('#jw-tema').value.trim() });
+      window.location.hash = '#/jokeweb/' + w.id;
+      window.dispatchEvent(new HashChangeEvent('hashchange'));
+    });
+    view.querySelector('[data-jw-demo]').addEventListener('click', function () {
+      var w = STORE.addJokeweb({
+        tema: 'El coche compartido con mi hermano',
+        ramas: [
+          { texto: 'Él: llega tarde siempre', sub: 'minutos, excusas, llamadas desde el portal' },
+          { texto: 'Él: pide favores', sub: 'llevar muebles, recoger primos, mudanzas exprés' },
+          { texto: 'Él: nunca pone gasolina', sub: 'deja el depósito en reserva sagrada' },
+          { texto: 'Yo: taxista gratis', sub: 'turnos de conducción, propinas que nunca llegan' },
+          { texto: 'Yo: pago las reparaciones', sub: 'facturas, neumáticos, el taller ya me saluda' },
+          { texto: 'El coche: huele a kebab', sub: 'restos, envoltorios, arqueología urbana' },
+          { texto: 'El coche: radio secuestrada', sub: 'una sola emisora, volumen pactado por él' }
+        ],
+        colisiones: [
+          { a: 0, b: 4, texto: 'Mi hermano dice que compartimos todo: él comparte el coche, yo comparto los gastos, los seguros y la terapeuta.' },
+          { a: 3, b: 5, texto: 'Soy taxista sin tarifa: me pagan en envoltorios de kebab.' }
+        ]
+      });
       window.location.hash = '#/jokeweb/' + w.id;
       window.dispatchEvent(new HashChangeEvent('hashchange'));
     });
@@ -8021,6 +8624,7 @@ window.RUTAS.push(
     'inicio': function (a) { A.renderInicio(view, a); },
     'recorrido': function (a) { PROGRESS.renderRecorrido(view, a); },
     'curso': function (a) { COURSE.renderCurso(view); },
+    'glosario': function (a) { GLOSARIOVIEW.render(view, a); },
     'modulo': function (a, arg) { COURSE.renderModulo(arg, view, a); },
     'sesiones': function (a) { COURSE.renderSesiones(view); },
     'sesion': function (a, arg) { COURSE.renderSesion(arg, view, a); },
@@ -8041,7 +8645,7 @@ window.RUTAS.push(
     'ajustes': function (a) { A.renderAjustes(view, a); }
   };
 
-  var NAV_KEYS = ['inicio', 'recorrido', 'curso', 'sesiones', 'creatividad', 'ideas', 'chistes', 'bits', 'personaje', 'textos', 'analisis', 'setlist', 'jokeweb', 'rutas', 'evolucion', 'bibliografia', 'ajustes'];
+  var NAV_KEYS = ['inicio', 'recorrido', 'curso', 'glosario', 'sesiones', 'creatividad', 'ideas', 'chistes', 'bits', 'personaje', 'textos', 'analisis', 'setlist', 'jokeweb', 'rutas', 'evolucion', 'bibliografia', 'ajustes'];
 
   function route() {
     var hash = window.location.hash.replace(/^#\/?/, '') || 'inicio';
@@ -8467,6 +9071,12 @@ window.RUTAS.push(
         var blob = String(me.resumen || '') + ' ' + String(me.ejemplo || '').replace(/<[^>]+>/g, ' ');
         if (matchBlob((me.nombre || '') + ' ' + blob, words)) {
           hits.push({ tipo: 'Mecanismo', pagina: '#/modulo/m03', anchor: 'mech-' + me.n, titulo: me.nombre, texto: blob });
+        }
+      });
+      (window.GLOSARIO || []).forEach(function (g) {
+        var blob = g.t + ' ' + g.def;
+        if (matchBlob(blob, words)) {
+          hits.push({ tipo: 'Glosario', pagina: '#/glosario', anchor: '', titulo: g.t, texto: blob });
         }
       });
       var b = D.biblio || {};

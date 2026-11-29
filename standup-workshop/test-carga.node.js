@@ -64,7 +64,7 @@ for (const s of scripts) {
   }
 }
 const g = ctx.window;
-const esperados = ["DATA", "MECHANISMS", "UTIL", "STORE", "CARRERA", "RENDER", "COURSE", "CREATIVITY", "NOTEBOOK", "PROGRESS", "EXPORTER", "APP", "TIMER", "RUTAVIEW", "EVAL_CRITERIOS"];
+const esperados = ["DATA", "MECHANISMS", "UTIL", "STORE", "CARRERA", "RENDER", "COURSE", "CREATIVITY", "NOTEBOOK", "PROGRESS", "EXPORTER", "APP", "TIMER", "RUTAVIEW", "EVAL_CRITERIOS", "GLOSARIO", "GLOSARIOVIEW"];
 for (const n of esperados) {
   if (!g[n]) { ok = false; console.log("FALTA global: " + n); }
 }

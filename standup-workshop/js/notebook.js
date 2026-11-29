@@ -17,6 +17,94 @@
     return '<span class="chip ' + cls + '">' + UTIL.esc(estado) + '</span>';
   }
 
+  /* ================= Etiquetas reutilizables ================= */
+  var BLOQUES_ACT = [];
+
+  function etqDe(x) {
+    if (!x) return [];
+    if (Array.isArray(x.etiquetas)) return x.etiquetas.map(function (s) { return String(s).trim(); }).filter(Boolean);
+    if (typeof x.etiquetas === 'string') return x.etiquetas.split(',').map(function (s) { return s.trim(); }).filter(Boolean);
+    return [];
+  }
+
+  function unionEtiquetas() {
+    var vistos = {}, out = [];
+    ['ideas', 'chistes', 'bits', 'textos'].forEach(function (k) {
+      (STORE.data[k] || []).forEach(function (x) {
+        etqDe(x).forEach(function (e) {
+          var clave = e.toLowerCase();
+          if (!vistos[clave]) { vistos[clave] = true; out.push(e); }
+        });
+      });
+    });
+    return out.sort(function (a, b) { return a.localeCompare(b, 'es'); });
+  }
+
+  function pasaFiltro(arr, filtro) {
+    if (!filtro) return arr.slice();
+    var f = filtro.toLowerCase();
+    return arr.filter(function (x) {
+      return etqDe(x).some(function (e) { return e.toLowerCase() === f; });
+    });
+  }
+
+  function chipsEtiquetas(filtro) {
+    var todas = unionEtiquetas();
+    if (!todas.length) return '<span class="muted">A\u00fan no hay etiquetas: se crean al guardar chistes, bits, ideas o textos con el campo Etiquetas.</span>';
+    var html = '<span class="etq-clear">Filtrar por etiqueta:</span> ';
+    html += todas.map(function (e) {
+      var on = filtro && filtro.toLowerCase() === e.toLowerCase();
+      return '<button type="button" class="etq-chip' + (on ? ' on' : '') + '" data-etq="' + UTIL.esc(e) + '">' + UTIL.esc(e) + '</button>';
+    }).join('');
+    if (filtro) html += ' <button type="button" class="etq-chip etq-clear-btn" data-etq="">\u2715 Quitar filtro</button>';
+    return html;
+  }
+
+  function bindFiltroEtq(container, setFiltro, refreshFn) {
+    container.querySelectorAll('.etq-chip').forEach(function (b) {
+      b.addEventListener('click', function () { setFiltro(b.getAttribute('data-etq') || ''); refreshFn(); });
+    });
+  }
+
+  function etqChipsDe(x) {
+    var es = etqDe(x);
+    if (!es.length) return '';
+    return '<div class="card-etq">' + es.map(function (e) {
+      return '<span class="chip-etq">' + UTIL.esc(e) + '</span>';
+    }).join('') + '</div>';
+  }
+
+  function etqInput(id, val) {
+    return '<input id="' + id + '" type="text" list="etq-datalist" placeholder="familia, trabajo, oficina\u2026 (separadas por comas)" value="' + UTIL.esc(val || '') + '">';
+  }
+
+  function etqDatalist() {
+    return '<datalist id="etq-datalist">' + unionEtiquetas().map(function (e) {
+      return '<option value="' + UTIL.esc(e) + '">';
+    }).join('') + '</datalist>';
+  }
+
+  function bloquesHTML() {
+    var items = [];
+    (STORE.data.chistes || []).forEach(function (c) {
+      var txt = (c.setup ? c.setup + '\n' : '') + c.punchline + (c.tags ? '\nTag: ' + c.tags : '');
+      items.push({ tipo: 'Chiste', titulo: c.premisa, txt: txt });
+    });
+    (STORE.data.bits || []).forEach(function (b) {
+      items.push({ tipo: 'Bit', titulo: b.titulo, txt: b.texto });
+    });
+    BLOQUES_ACT = items;
+    if (!items.length) {
+      return '<section class="section"><h3>Bloques del cuaderno</h3><div class="section-body bloques-list">' +
+        '<p class="muted">Guarda chistes o bits en el cuaderno y aparecer\u00e1n aqu\u00ed como bloques reutilizables: arr\u00e1stralos sobre el contenido (o haz clic en ellos) para insertarlos donde tengas el cursor.</p></div></section>';
+    }
+    return '<section class="section"><h3>Bloques del cuaderno</h3>' +
+      '<p class="muted">Arrastra un bloque sobre el texto (o haz clic en \u00e9l) para insertarlo donde tengas el cursor.</p>' +
+      '<div class="bloques-list">' + items.map(function (it, i) {
+        return '<div class="bloque-chip" draggable="true" data-bloque="' + i + '" title="' + UTIL.esc(it.titulo || '') + '">' +
+          '<span class="bloque-tipo">' + it.tipo + '</span> ' + UTIL.esc((it.titulo || it.txt).slice(0, 70)) + '</div>';
+      }).join('') + '</div></section>';
+  }
   /* ================= Banco de ideas ================= */
   N.renderIdeas = function (view, actions) {
     view.innerHTML = '<header class="page-head"><p class="page-kicker">Cuaderno</p><h2>Banco de ideas</h2>' +
@@ -146,17 +234,26 @@
       '<label>Estado' + selectEstados('Idea') + '</label>' +
       '<label>Notas<textarea id="ch-notas" rows="1" placeholder="Cómo sonó al leerlo en voz alta."></textarea></label>' +
       '</div>' +
+      '<div class="form-grid">' +
+      '<label>Etiquetas (reutilizables)' + etqInput('ch-etq', '') + '</label>' +
+      '</div>' +
+      etqDatalist() +
       '<button type="button" class="btn" data-ch-add>Guardar chiste</button></section>' +
-      '<section class="nb-list"><h3>Mis chistes (<span id="ch-count">0</span>)</h3><div id="chistes-list"></div></section>';
+      '<section class="nb-list"><h3>Mis chistes (<span id="ch-count">0</span>)</h3><div id="ch-filtro" class="filtro-etq"></div><div id="chistes-list"></div></section>';
 
     var list = view.querySelector('#chistes-list');
+    var filtroCh = '';
     function refresh() {
-      var cs = STORE.data.chistes;
+      var cs = pasaFiltro(STORE.data.chistes, filtroCh);
+      var hayFiltroCh = !!filtroCh;
+      view.querySelector('#ch-filtro').innerHTML = chipsEtiquetas(filtroCh);
+      bindFiltroEtq(view.querySelector('#ch-filtro'), function (e) { filtroCh = e; }, refresh);
       view.querySelector('#ch-count').textContent = cs.length;
-      if (!cs.length) { list.innerHTML = '<p class="muted">Nada guardado aún. Completa el Módulo 04 y trae tus resultados aquí.</p>'; return; }
+      if (!cs.length) { list.innerHTML = '<p class="muted">' + (hayFiltroCh ? 'Ningún chiste coincide con el filtro de etiquetas.' : 'Nada guardado aún. Completa el Módulo 04 y trae tus resultados aquí.') + '</p>'; return; }
       list.innerHTML = cs.map(function (c) {
         return '<article class="nb-card" data-ch="' + c.id + '">' +
           '<header><h4>' + (UTIL.esc(c.premisa.slice(0, 60)) || 'Chiste') + (c.premisa.length > 60 ? '…' : '') + '</h4><span>' + listaEstados(c.estado) + ' <small class="muted">' + UTIL.fmtDate(c.modificado) + '</small></span></header>' +
+          etqChipsDe(c) +
           '<dl class="nb-dl">' +
           '<div><dt>Premisa</dt><dd>' + UTIL.esc(c.premisa) + '</dd></div>' +
           '<div><dt>Setup</dt><dd>' + UTIL.esc(c.setup) + '</dd></div>' +
@@ -179,6 +276,7 @@
           '<label>Estado' + selectEstados(c.estado) + '</label>' +
           '</div>' +
           '<label>Notas<textarea data-f="notas" rows="2">' + UTIL.esc(c.notas || '') + '</textarea></label>' +
+          '<div class="form-grid"><label>Etiquetas<input data-f="etiquetas" type="text" list="etq-datalist" value="' + UTIL.esc(etqDe(c).join(', ')) + '"></label></div>' +
           '<button type="button" class="btn btn-sm" data-save-edit>Guardar cambios</button>' +
           '<button type="button" class="btn btn-sm btn-ghost" data-cancel-edit>Cancelar</button>' +
           '</div></article>';
@@ -209,9 +307,10 @@
       STORE.addChiste({
         premisa: p, setup: view.querySelector('#ch-setup').value, punchline: pu,
         tags: view.querySelector('#ch-tags').value, tecnica: view.querySelector('#ch-tecnica').value,
-        estado: view.querySelector('.nb-form select').value, notas: view.querySelector('#ch-notas').value
+        estado: view.querySelector('.nb-form select').value, notas: view.querySelector('#ch-notas').value,
+        etiquetas: etqDe({ etiquetas: view.querySelector('#ch-etq').value })
       });
-      ['ch-premisa', 'ch-setup', 'ch-punch', 'ch-tags', 'ch-tecnica', 'ch-notas'].forEach(function (i) { view.querySelector('#' + i).value = ''; });
+      ['ch-premisa', 'ch-setup', 'ch-punch', 'ch-tags', 'ch-tecnica', 'ch-notas', 'ch-etq'].forEach(function (i) { view.querySelector('#' + i).value = ''; });
       refresh();
       UTIL.toast('Chiste guardado.');
       if (window.APP) window.APP.refreshProgress();
@@ -241,18 +340,27 @@
       '<label>Tags<textarea id="bit-tags" rows="2"></textarea></label>' +
       '</div>' +
       '<label>Callbacks<textarea id="bit-callbacks" rows="2" placeholder="Referencias a chistes anteriores."></textarea></label>' +
+      '<div class="form-grid">' +
+      '<label>Etiquetas (reutilizables)' + etqInput('bit-etq', '') + '</label>' +
+      '</div>' +
+      etqDatalist() +
       '<button type="button" class="btn" data-bit-add>Guardar bit</button></section>' +
-      '<section class="nb-list"><h3>Mis bits (<span id="bit-count">0</span>)</h3><div id="bits-list"></div></section>';
+      '<section class="nb-list"><h3>Mis bits (<span id="bit-count">0</span>)</h3><div id="bit-filtro" class="filtro-etq"></div><div id="bits-list"></div></section>';
 
     var list = view.querySelector('#bits-list');
+    var filtroBt = '';
     function refresh() {
-      var bs = STORE.data.bits;
+      var bs = pasaFiltro(STORE.data.bits, filtroBt);
+      var hayFiltroBt = !!filtroBt;
+      view.querySelector('#bit-filtro').innerHTML = chipsEtiquetas(filtroBt);
+      bindFiltroEtq(view.querySelector('#bit-filtro'), function (e) { filtroBt = e; }, refresh);
       view.querySelector('#bit-count').textContent = bs.length;
-      if (!bs.length) { list.innerHTML = '<p class="muted">Ningún bit todavía. Los ejercicios del Módulo 05 son un buen punto de partida.</p>'; return; }
+      if (!bs.length) { list.innerHTML = '<p class="muted">' + (hayFiltroBt ? 'Ningún bit coincide con el filtro de etiquetas.' : 'Ningún bit todavía. Los ejercicios del Módulo 05 son un buen punto de partida.') + '</p>'; return; }
       list.innerHTML = bs.map(function (b) {
         var est = parseFloat(b.duracion) || (UTIL.words(b.texto) ? Math.round((UTIL.words(b.texto) / 140) * 1.3 * 10) / 10 : 0);
         return '<article class="nb-card" data-bit="' + b.id + '">' +
           '<header><h4>' + UTIL.esc(b.titulo) + '</h4><span>' + listaEstados(b.estado) + ' <span class="chip">' + est + ' min est.</span> <small class="muted">' + UTIL.fmtDate(b.modificado) + '</small></span></header>' +
+          etqChipsDe(b) +
           '<dl class="nb-dl">' +
           (b.tema ? '<div><dt>Tema</dt><dd>' + UTIL.esc(b.tema) + '</dd></div>' : '') +
           (b.premisa ? '<div><dt>Premisa</dt><dd>' + UTIL.esc(b.premisa) + '</dd></div>' : '') +
@@ -279,6 +387,7 @@
           '<label>Tags<textarea data-f="tags" rows="2">' + UTIL.esc(b.tags) + '</textarea></label>' +
           '</div>' +
           '<label>Callbacks<textarea data-f="callbacks" rows="2">' + UTIL.esc(b.callbacks) + '</textarea></label>' +
+          '<div class="form-grid"><label>Etiquetas<input data-f="etiquetas" type="text" list="etq-datalist" value="' + UTIL.esc(etqDe(b).join(', ')) + '"></label></div>' +
           '<button type="button" class="btn btn-sm" data-save-edit>Guardar cambios</button>' +
           '<button type="button" class="btn btn-sm btn-ghost" data-cancel-edit>Cancelar</button>' +
           '</div></article>';
@@ -315,9 +424,10 @@
         titulo: tit, tema: view.querySelector('#bit-tema').value, premisa: view.querySelector('#bit-premisa').value,
         texto: txt, duracion: view.querySelector('#bit-duracion').value, punchlines: view.querySelector('#bit-punch').value,
         tags: view.querySelector('#bit-tags').value, callbacks: view.querySelector('#bit-callbacks').value,
+        etiquetas: etqDe({ etiquetas: view.querySelector('#bit-etq').value }),
         estado: view.querySelector('.nb-form select').value
       });
-      ['bit-titulo', 'bit-tema', 'bit-premisa', 'bit-texto', 'bit-duracion', 'bit-punch', 'bit-tags', 'bit-callbacks'].forEach(function (i) { view.querySelector('#' + i).value = ''; });
+      ['bit-titulo', 'bit-tema', 'bit-premisa', 'bit-texto', 'bit-duracion', 'bit-punch', 'bit-tags', 'bit-callbacks', 'bit-etq'].forEach(function (i) { view.querySelector('#' + i).value = ''; });
       refresh();
       UTIL.toast('Bit guardado en la biblioteca.');
       if (window.APP) window.APP.refreshProgress();
@@ -376,18 +486,25 @@
       '<p class="page-sub">Documentos independientes con historial de versiones: cada guardado conserva la versión anterior; puedes compararlas y restaurarlas. Nunca se sobrescribe en silencio.</p></header>' +
       '<section class="nb-form"><h3>Nuevo texto</h3>' +
       '<label>Título<input id="tx-titulo" type="text" placeholder="Mi primer texto de 5 minutos"></label>' +
+      '<label>Etiquetas (reutilizables)' + etqInput('tx-etq', '') + '</label>' +
+      etqDatalist() +
       '<button type="button" class="btn" data-tx-add>Crear texto</button></section>' +
-      '<section class="nb-list"><h3>Mis textos (<span id="tx-count">0</span>)</h3><div id="textos-list"></div></section>';
+      '<section class="nb-list"><h3>Mis textos (<span id="tx-count">0</span>)</h3><div id="tx-filtro" class="filtro-etq"></div><div id="textos-list"></div></section>';
 
     var list = view.querySelector('#textos-list');
+    var filtroTx = '';
     function refresh() {
-      var ts = STORE.data.textos;
+      var ts = pasaFiltro(STORE.data.textos, filtroTx);
+      var hayFiltroTx = !!filtroTx;
+      view.querySelector('#tx-filtro').innerHTML = chipsEtiquetas(filtroTx);
+      bindFiltroEtq(view.querySelector('#tx-filtro'), function (e) { filtroTx = e; }, refresh);
       view.querySelector('#tx-count').textContent = ts.length;
-      if (!ts.length) { list.innerHTML = '<p class="muted">Ningún texto todavía. Crea uno arriba o convierte una idea o un bit en texto.</p>'; return; }
+      if (!ts.length) { list.innerHTML = '<p class="muted">' + (hayFiltroTx ? 'Ningún texto coincide con el filtro de etiquetas.' : 'Ningún texto todavía. Crea uno arriba o convierte una idea o un bit en texto.') + '</p>'; return; }
       list.innerHTML = ts.map(function (t) {
         var min = UTIL.words(t.contenido) ? Math.round((UTIL.words(t.contenido) / 140) * 1.3 * 10) / 10 : 0;
         return '<article class="nb-card"><header><h4><a href="#/texto/' + t.id + '">' + UTIL.esc(t.titulo) + '</a></h4>' +
           '<span>' + listaEstados(t.estado) + ' <span class="chip">' + min + ' min est.</span> <span class="chip">' + t.versiones.length + ' versión(es)</span> <small class="muted">' + UTIL.fmtDate(t.modificado) + '</small></span></header>' +
+          etqChipsDe(t) +
           '<p class="muted">Creado: ' + UTIL.fmtDate(t.creado) + ' · Última modificación: ' + UTIL.fmtDate(t.modificado) + '</p>' +
           '<div class="nb-actions">' +
           '<a class="btn btn-sm" href="#/texto/' + t.id + '">Abrir editor</a>' +
@@ -408,8 +525,9 @@
     view.querySelector('[data-tx-add]').addEventListener('click', function () {
       var tit = view.querySelector('#tx-titulo').value.trim();
       if (!tit) { UTIL.toast('Dale un título al texto.', 'err'); return; }
-      var t = STORE.addTexto({ titulo: tit });
+      var t = STORE.addTexto({ titulo: tit, etiquetas: view.querySelector('#tx-etq').value.split(',').map(function (s) { return s.trim(); }).filter(Boolean) });
       view.querySelector('#tx-titulo').value = '';
+      view.querySelector('#tx-etq').value = '';
       refresh();
       window.location.hash = '#/texto/' + t.id;
     });
@@ -440,6 +558,8 @@
       '<div class="form-grid">' +
       '<label>Título<input id="ed-titulo" type="text" value="' + UTIL.esc(t.titulo) + '"></label>' +
       '<label>Estado' + selectEstados(t.estado) + '</label>' +
+      '<label>Etiquetas (reutilizables)' + etqInput('ed-etq', etqDe(t).join(', ')) + '</label>' +
+      etqDatalist() +
       '</div>' +
       '<label>Contenido (leer en voz alta mientras escribes: es la prueba definitiva)<textarea id="ed-contenido" class="mono" rows="18">' + UTIL.esc(t.contenido) + '</textarea></label>' +
       '<p class="muted" id="ed-stats">' + UTIL.words(t.contenido) + ' palabras · ~' + (UTIL.words(t.contenido) ? Math.round((UTIL.words(t.contenido) / 140) * 1.3 * 10) / 10 : 0) + ' min estimados (140 palabras/min + 30 % por risas)</p>' +
@@ -448,6 +568,7 @@
       '<button type="button" class="btn" data-ed-save>Guardar nueva versión</button>' +
       '<button type="button" class="btn btn-ghost" data-ed-silencioso>Guardar sin crear versión (mismo contenido)</button>' +
       '</div></section>' +
+      bloquesHTML() +
       '<section class="section"><h3>Historial de versiones (<span id="ver-count">' + t.versiones.length + '</span>)</h3>' +
       '<div id="versiones-list">' + (t.versiones.length
         ? t.versiones.map(function (v, i) {
@@ -464,6 +585,37 @@
       '</div></section>';
 
     var contenido = view.querySelector('#ed-contenido');
+    var bloquesWrap = view.querySelectorAll('.bloque-chip');
+    function insertarEnCursor(txt) {
+      if (!txt) return;
+      var ini = contenido.selectionStart != null ? contenido.selectionStart : contenido.value.length;
+      var fin = contenido.selectionEnd != null ? contenido.selectionEnd : ini;
+      var antes = contenido.value.slice(0, ini);
+      var desp = contenido.value.slice(fin);
+      var sep = antes && !/\n$/.test(antes) ? '\n\n' : (antes ? '\n' : '');
+      contenido.value = antes + sep + txt + '\n\n' + desp.replace(/^\n+/, '');
+      contenido.dispatchEvent(new Event('input'));
+      UTIL.toast('Bloque insertado en el texto.');
+    }
+    bloquesWrap.forEach(function (chip) {
+      var it = BLOQUES_ACT[parseInt(chip.getAttribute('data-bloque'), 10)];
+      if (!it) return;
+      chip.addEventListener('click', function () { insertarEnCursor(it.txt); });
+      chip.addEventListener('dragstart', function (ev) {
+        ev.dataTransfer.setData('text/plain', it.txt);
+        ev.dataTransfer.effectAllowed = 'copy';
+      });
+    });
+    ['dragover', 'dragenter'].forEach(function (evn) {
+      contenido.addEventListener(evn, function (ev) { ev.preventDefault(); contenido.classList.add('drop-hot'); });
+    });
+    contenido.addEventListener('dragleave', function () { contenido.classList.remove('drop-hot'); });
+    contenido.addEventListener('drop', function (ev) {
+      ev.preventDefault();
+      contenido.classList.remove('drop-hot');
+      var txt = ev.dataTransfer ? ev.dataTransfer.getData('text/plain') : '';
+      if (txt) insertarEnCursor(txt);
+    });
     contenido.addEventListener('input', UTIL.debounce(function () {
       var w = UTIL.words(contenido.value);
       view.querySelector('#ed-stats').textContent = w + ' palabras · ~' + (w ? Math.round((w / 140) * 1.3 * 10) / 10 : 0) + ' min estimados (140 palabras/min + 30 % por risas)';
@@ -477,7 +629,8 @@
         titulo: nuevoTitulo,
         contenido: contenido.value,
         estado: view.querySelector('.nb-form select').value,
-        notas: view.querySelector('#ed-notas').value
+        notas: view.querySelector('#ed-notas').value,
+        etiquetas: view.querySelector('#ed-etq').value.split(',').map(function (s) { return s.trim(); }).filter(Boolean)
       });
       var despues = STORE.data.textos.find(function (x) { return x.id === id; });
       if (despues.versiones.length > t.versiones.length) {
@@ -498,7 +651,8 @@
       STORE.saveTexto(id, {
         titulo: view.querySelector('#ed-titulo').value.trim(),
         estado: view.querySelector('.nb-form select').value,
-        notas: view.querySelector('#ed-notas').value
+        notas: view.querySelector('#ed-notas').value,
+        etiquetas: view.querySelector('#ed-etq').value.split(',').map(function (s) { return s.trim(); }).filter(Boolean)
       });
       UTIL.toast('Guardado sin nueva versión.');
       N.renderTexto(id, view, actions);
