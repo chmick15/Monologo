@@ -825,6 +825,120 @@ body.mode-study .only-practice { display: block; }
 .chain-day.on { background: #2e7d32; border-color: #2e7d32; color: #fff; font-weight: 700; }
 .chain-stats { font-size: .85rem; color: #555; margin: 8px 0; }
 
+/* ---------- Tema claro (por defecto) y Modo escenario ---------- */
+body.tema-oscuro {
+  --bg: #151119;
+  --bg-card: #1f1826;
+  --bg-inset: #2a2133;
+  --ink: #ece5f2;
+  --ink-soft: #b7adc4;
+  --ink-faint: #877c98;
+  --accent: #b184e8;
+  --accent-soft: #372848;
+  --accent-line: #5c4678;
+  --line: #382f45;
+  --line-strong: #4d4059;
+  --ok: #63bd85;
+  --warn: #d9a45b;
+  --err: #d97b6c;
+  --shadow: 0 1px 3px rgba(0, 0, 0, .45), 0 6px 18px rgba(0, 0, 0, .35);
+}
+body.tema-oscuro input,
+body.tema-oscuro textarea,
+body.tema-oscuro select { background: #241c2d; color: var(--ink); border-color: var(--line-strong); }
+body.tema-oscuro input::placeholder,
+body.tema-oscuro textarea::placeholder { color: var(--ink-faint); }
+body.tema-oscuro .rt-card,
+body.tema-oscuro .sl-row,
+body.tema-oscuro .jw-rama,
+body.tema-oscuro .jw-web,
+body.tema-oscuro .rt-uso,
+body.tema-oscuro .rt-paso,
+body.tema-oscuro .chain-day,
+body.tema-oscuro .mech-ejemplo,
+body.tema-oscuro .mision-paso,
+body.tema-oscuro .prev-answers .prev-card,
+body.tema-oscuro .an-frase,
+body.tema-oscuro .an-tipos .an-tipo,
+body.tema-oscuro .logro { background: var(--bg-card); border-color: var(--line); }
+body.tema-oscuro .jw-centro { background: var(--accent); color: #171219; }
+body.tema-oscuro .btn { color: inherit; }
+body.tema-oscuro .btn:not(.btn-ghost):not(.btn-danger) { background: var(--accent); color: #171219; }
+body.tema-oscuro .btn-ghost { border-color: var(--line-strong); }
+body.tema-oscuro img { filter: brightness(.85); }
+body.tema-oscuro .toast { background: var(--bg-card); color: var(--ink); border: 1px solid var(--line-strong); }
+
+/* ---------- Micrófonos de progreso ---------- */
+.rec-mic { font-size: 1.05rem; filter: grayscale(1); opacity: .35; }
+.rec-mic.on { filter: none; opacity: 1; }
+.nav-list a.active::before { content: '\1F3A4 '; font-size: .8em; }
+.rt-check {
+  background: none; border: 1px solid var(--line-strong); border-radius: 999px;
+  width: 34px; height: 34px; min-width: 34px; font-size: 1.05rem; cursor: pointer;
+  color: var(--ink-faint); line-height: 1;
+}
+.rt-check:hover { border-color: var(--accent); color: var(--accent); }
+.rt-check.on { border-color: var(--accent); background: var(--accent-soft); color: inherit; filter: none; opacity: 1; }
+
+/* ---------- Mi carrera (XP, niveles, logros) ---------- */
+.carrera-linea { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.carrera-emoji { font-size: 1.4rem; }
+.carrera-nivel { font-size: 1.05rem; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.xp-bar { background: var(--bg-inset); border-radius: 999px; height: 12px; overflow: hidden; margin: 6px 0; }
+.xp-fill { background: linear-gradient(90deg, var(--accent), var(--accent-line)); height: 100%; }
+.nivel-global { font-size: .92rem; color: var(--ink-soft); margin: .3rem 0 0; }
+.logros-titulo { margin: 14px 0 8px; font-family: var(--serif); }
+.logros-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 8px; }
+.logro {
+  display: flex; align-items: center; gap: 8px; padding: 8px 10px;
+  border: 1px solid var(--line); border-radius: 10px; background: var(--bg-card);
+  filter: grayscale(1); opacity: .45;
+}
+.logro.on { filter: none; opacity: 1; border-color: var(--accent-line); background: var(--accent-soft); }
+.logro-emoji { font-size: 1.25rem; }
+.logro-txt { display: flex; flex-direction: column; line-height: 1.25; }
+.logro-txt strong { font-size: .85rem; }
+.logro-txt em { font-size: .72rem; color: var(--ink-soft); font-style: normal; }
+
+/* ---------- Escribe hoy: objetivo y misión ---------- */
+.objetivo-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 8px; }
+.objetivo-config { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.objetivo-config label { display: inline-flex; align-items: center; gap: 6px; font-size: .88rem; }
+.objetivo-config input { width: 70px; }
+.mision-paso {
+  display: flex; align-items: flex-start; gap: 8px; padding: 9px 12px;
+  border: 1px solid var(--line); border-radius: 10px; margin-bottom: 6px; background: var(--bg-card);
+}
+.mision-paso.done { border-color: var(--ok); background: color-mix(in srgb, var(--ok) 8%, transparent); }
+.mision-paso input { margin-top: 3px; }
+.mision-paso em { display: block; font-size: .8rem; }
+
+/* ---------- Micro-UX ---------- */
+.view-anim { animation: viewIn .25s ease both; }
+@keyframes viewIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+.chain-day.on, .rt-check.on, .mision-paso input:checked ~ span { animation: pulseOn .3s ease; }
+@keyframes pulseOn {
+  0% { transform: scale(.75); }
+  60% { transform: scale(1.12); }
+  100% { transform: scale(1); }
+}
+
+/* ---------- Diploma (impresión) ---------- */
+.p-diploma {
+  border: 3px double #663399; border-radius: 14px; padding: 42px 36px;
+  text-align: center; margin: 26px 0; background: #fffdf8;
+}
+.p-diploma table { text-align: left; margin: 22px auto; max-width: 560px; }
+.p-dip-kicker { text-transform: uppercase; letter-spacing: .14em; font-size: .75rem; color: #5b554a; margin: 0; }
+.p-dip-titulo { font-family: var(--serif); font-size: 2rem; margin: 14px 0 6px; color: #663399; }
+.p-dip-nombre { font-family: var(--serif); font-size: 1.5rem; font-style: italic; border-bottom: 1px solid #cfc4a9; display: inline-block; padding: 0 26px 6px; margin: 12px 0; }
+.p-dip-texto { max-width: 480px; margin: 0 auto; }
+.p-dip-foot { font-size: .78rem; color: #8a8272; margin-top: 22px; }
+body.tema-oscuro .p-diploma { background: #fffdf8; color: #2e2b26; }
+
 </style>
 </head>
 <body>
@@ -4403,9 +4517,15 @@ window.DATA.creatividad = [
       jokewebs: [],
       cadena: [],
       rutas: {},
+      xp: 0,
+      logros: {},
+      diario: {},
+      mision: { semana: '', pasos: [] },
+      ultimo: null,
+      exportadoPdf: false,
       progreso: { leidos: {}, sesiones: {}, modulos: {} },
       favoritos: {},
-      ajustes: { modo: 'estudio' }
+      ajustes: { modo: 'estudio', tema: 'claro', objetivoTipo: 'min', objetivoCant: 10 }
     };
   }
 
@@ -4424,7 +4544,13 @@ window.DATA.creatividad = [
       if (k === 'persona' && typeof d[k] === 'object' && d[k] && !Array.isArray(d[k])) {
         out.persona = { campos: d[k].campos || {}, notas: d[k].notas || '', actualizado: d[k].actualizado || null };
       } else if (k === 'ajustes' && d[k] && typeof d[k] === 'object') {
-        out.ajustes = { modo: d[k].modo === 'practica' ? 'practica' : 'estudio' };
+        var cant = parseInt(d[k].objetivoCant, 10);
+        out.ajustes = {
+          modo: d[k].modo === 'practica' ? 'practica' : 'estudio',
+          tema: d[k].tema === 'oscuro' ? 'oscuro' : 'claro',
+          objetivoTipo: d[k].objetivoTipo === 'ejercicios' ? 'ejercicios' : 'min',
+          objetivoCant: (cant > 0 && cant <= 500) ? cant : 10
+        };
       } else if (k === 'meta' && d[k] && typeof d[k] === 'object') {
         out.meta = d[k];
       } else {
@@ -4512,6 +4638,16 @@ window.DATA.creatividad = [
       var entry = { fecha: UTIL.nowISO(), campos: campos, eval: evalRes || {}, notas: notas || '' };
       ex.respuestas.push(entry);
       ex.borrador = {};
+      store._xp(15);
+      store.addDiario(0, 1);
+      var ref = window.RENDER && window.RENDER.byId ? window.RENDER.byId(id) : null;
+      store.data.ultimo = {
+        tipo: 'ejercicio',
+        ref: (ref && ref.ctx === 'sesion' ? '#/sesion/' + ref.padre.id : (ref && ref.ctx === 'modulo' ? '#/modulo/' + ref.padre.id : '#/creatividad')),
+        ancla: ref ? 'ex-' + ref.ex.id : '',
+        titulo: ref && ref.ex ? ref.ex.titulo : id,
+        fecha: UTIL.nowISO()
+      };
       store.scheduleSave();
       return entry;
     },
@@ -4554,14 +4690,17 @@ window.DATA.creatividad = [
     isLeido: function (key) { return !!store.data.progreso.leidos[key]; },
     markLeido: function (key, val) {
       if (val === false) delete store.data.progreso.leidos[key];
-      else store.data.progreso.leidos[key] = UTIL.nowISO();
+      else {
+        if (!store.data.progreso.leidos[key]) store._xp(5);
+        store.data.progreso.leidos[key] = UTIL.nowISO();
+      }
       store.scheduleSave();
     },
     isSesionDone: function (sid) { return !!(store.data.progreso.sesiones[sid] && store.data.progreso.sesiones[sid].hecha); },
     toggleSesionDone: function (sid) {
       var s = store.data.progreso.sesiones[sid];
       if (s && s.hecha) { s.hecha = false; s.fecha = null; }
-      else { s = { hecha: true, fecha: UTIL.nowISO() }; }
+      else { s = { hecha: true, fecha: UTIL.nowISO() }; store._xp(15); }
       store.data.progreso.sesiones[sid] = s;
       store.scheduleSave();
       return s.hecha;
@@ -4569,7 +4708,7 @@ window.DATA.creatividad = [
     isModuloDone: function (mid) { return !!store.data.progreso.modulos[mid]; },
     toggleModuloDone: function (mid) {
       if (store.data.progreso.modulos[mid]) delete store.data.progreso.modulos[mid];
-      else store.data.progreso.modulos[mid] = UTIL.nowISO();
+      else { store.data.progreso.modulos[mid] = UTIL.nowISO(); store._xp(20); }
       store.scheduleSave();
     },
 
@@ -4582,6 +4721,7 @@ window.DATA.creatividad = [
         fecha: UTIL.nowISO(), modificado: UTIL.nowISO()
       };
       store.data.ideas.unshift(idea);
+      store._xp(5);
       store.scheduleSave();
       return idea;
     },
@@ -4607,6 +4747,7 @@ window.DATA.creatividad = [
         fecha: UTIL.nowISO(), modificado: UTIL.nowISO()
       };
       store.data.chistes.unshift(c);
+      store._xp(5);
       store.scheduleSave();
       return c;
     },
@@ -4632,6 +4773,7 @@ window.DATA.creatividad = [
         estado: obj.estado || 'Idea', fecha: UTIL.nowISO(), modificado: UTIL.nowISO()
       };
       store.data.bits.unshift(b);
+      store._xp(10);
       store.scheduleSave();
       return b;
     },
@@ -4656,6 +4798,8 @@ window.DATA.creatividad = [
         creado: UTIL.nowISO(), modificado: UTIL.nowISO()
       };
       store.data.textos.unshift(t);
+      store._xp(10);
+      store.setUltimo({ tipo: 'texto', ref: '#/texto/' + t.id, titulo: t.titulo, fecha: UTIL.nowISO() });
       store.scheduleSave();
       return t;
     },
@@ -4664,9 +4808,11 @@ window.DATA.creatividad = [
       if (!t) return null;
       if (campos.contenido !== undefined && campos.contenido !== t.contenido && t.contenido.trim() !== '') {
         t.versiones.push({ fecha: t.modificado, contenido: t.contenido, titulo: t.titulo, estado: t.estado });
+        store._xp(10);
       }
       Object.keys(campos).forEach(function (k) { t[k] = campos[k]; });
       t.modificado = UTIL.nowISO();
+      store.setUltimo({ tipo: 'texto', ref: '#/texto/' + id, titulo: t.titulo, fecha: UTIL.nowISO() });
       store.scheduleSave();
       return t;
     },
@@ -4710,6 +4856,7 @@ window.DATA.creatividad = [
         items: obj.items || [], notas: obj.notas || '', fecha: UTIL.nowISO(), modificado: UTIL.nowISO()
       };
       store.data.sets.unshift(s);
+      store._xp(10);
       store.scheduleSave();
       return s;
     },
@@ -4733,6 +4880,7 @@ window.DATA.creatividad = [
         tipos: obj.tipos || {}, creado: UTIL.nowISO(), modificado: UTIL.nowISO()
       };
       store.data.analisis.unshift(a);
+      store._xp(10);
       store.scheduleSave();
       return a;
     },
@@ -4756,6 +4904,7 @@ window.DATA.creatividad = [
         items: obj.items || [], notas: obj.notas || '', creado: UTIL.nowISO(), modificado: UTIL.nowISO()
       };
       store.data.setlists.unshift(s);
+      store._xp(20);
       store.scheduleSave();
       return s;
     },
@@ -4779,6 +4928,7 @@ window.DATA.creatividad = [
         colisiones: obj.colisiones || [], creado: UTIL.nowISO(), modificado: UTIL.nowISO()
       };
       store.data.jokewebs.unshift(w);
+      store._xp(10);
       store.scheduleSave();
       return w;
     },
@@ -4798,7 +4948,7 @@ window.DATA.creatividad = [
     toggleCadena: function (fecha) {
       var arr = store.data.cadena || (store.data.cadena = []);
       var i = arr.indexOf(fecha);
-      if (i >= 0) arr.splice(i, 1); else arr.push(fecha);
+      if (i >= 0) arr.splice(i, 1); else { arr.push(fecha); store._xp(5); }
       arr.sort();
       store.scheduleSave();
       return i < 0;
@@ -4807,10 +4957,73 @@ window.DATA.creatividad = [
       var r = store.data.rutas || (store.data.rutas = {});
       var arr = r[rutaId] || (r[rutaId] = []);
       var i = arr.indexOf(pasoKey);
-      if (done && i < 0) { arr.push(pasoKey); store.scheduleSave(); }
+      if (done && i < 0) { arr.push(pasoKey); store._xp(15); store.scheduleSave(); }
       if (!done && i >= 0) { arr.splice(i, 1); store.scheduleSave(); }
       return arr;
     },
+
+    /* ---------- Carrera: XP, niveles, logros, diario, misión ---------- */
+    _xp: function (n) {
+      store.data.xp = (store.data.xp || 0) + n;
+      store.scheduleSave();
+      store.checkCarrera();
+    },
+    isoDayLocal: function () {
+      var d = new Date();
+      var p = function (n) { return (n < 10 ? '0' : '') + n; };
+      return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate());
+    },
+    addDiario: function (min, ej) {
+      var k = store.isoDayLocal();
+      var dd = store.data.diario || (store.data.diario = {});
+      var hoy = dd[k] || { min: 0, ej: 0 };
+      hoy.min = (hoy.min || 0) + (min || 0);
+      hoy.ej = (hoy.ej || 0) + (ej || 0);
+      dd[k] = hoy;
+      store.scheduleSave();
+      return hoy;
+    },
+    nivel: function () {
+      if (window.CARRERA) return window.CARRERA.nivelDe(store.data.xp || 0);
+      return { i: 0, nombre: 'Open mic', emoji: '🎤', min: 0, xp: store.data.xp || 0, siguiente: null, pct: 0 };
+    },
+    checkCarrera: function () {
+      if (!window.CARRERA) return;
+      var nuevos = [];
+      try { nuevos = window.CARRERA.evaluar(store) || []; } catch (e) { return; }
+      var self = this;
+      nuevos.forEach(function (id) { store.unlockLogro(id); });
+    },
+    unlockLogro: function (id) {
+      store.data.logros = store.data.logros || {};
+      if (store.data.logros[id]) return false;
+      store.data.logros[id] = UTIL.nowISO();
+      store.data.xp = (store.data.xp || 0) + 20;
+      store.scheduleSave();
+      var def = window.CARRERA && window.CARRERA.logroDe(id);
+      UTIL.toast((def ? def.emoji + ' ' : '🏅 ') + 'Logro desbloqueado: ' + (def ? def.titulo : id) + ' (+20 XP)');
+      return true;
+    },
+    getMision: function () {
+      if (!window.CARRERA) return { semana: '', pasos: [] };
+      var sem = window.CARRERA.semanaActual();
+      var m = store.data.mision || { semana: '', pasos: [] };
+      if (m.semana !== sem || !Array.isArray(m.pasos) || !m.pasos.length) {
+        m = { semana: sem, pasos: window.CARRERA.generarMision(store.data) };
+        store.data.mision = m;
+        store.scheduleSave();
+      }
+      return m;
+    },
+    toggleMisionPaso: function (i) {
+      var m = store.data.mision;
+      if (!m || !m.pasos[i]) return null;
+      m.pasos[i].done = !m.pasos[i].done;
+      if (m.pasos[i].done) store._xp(10);
+      store.scheduleSave();
+      return m.pasos[i];
+    },
+    setUltimo: function (o) { store.data.ultimo = o; store.scheduleSave(); },
 
     /* ---------- Estadísticas ---------- */
     stats: function () {
@@ -4864,7 +5077,10 @@ window.DATA.creatividad = [
         seccionesLeidas: leidos,
         medias: medias,
         serie: serie,
-        favoritos: Object.keys(d.favoritos).length
+        favoritos: Object.keys(d.favoritos).length,
+        xp: d.xp || 0,
+        logros: Object.keys(d.logros || {}).length,
+        hoy: (d.diario || {})[store.isoDayLocal()] || { min: 0, ej: 0 }
       };
     },
 
@@ -4930,6 +5146,144 @@ window.DATA.creatividad = [
 
   window.STORE = store;
   window.EVAL_CRITERIOS = { o: 'Originalidad', c: 'Claridad', p: 'Potencial cómico', s: 'Sorpresa', d: 'Desarrollo', pe: 'Personalidad', n: 'Naturalidad oral' };
+})();
+
+</script>
+<script>
+/* Carrera de comediante: XP, niveles, logros, nivel de formación y misión semanal.
+   Todo se calcula localmente a partir de tus datos (STORE). Sin servidores. */
+(function () {
+  'use strict';
+
+  /* ---------- Niveles de carrera (los del circuito real, ver Módulo 17) ---------- */
+  var NIVELES = [
+    { min: 0, nombre: 'Open mic', emoji: '🎤' },
+    { min: 150, nombre: 'MC', emoji: '🎙️' },
+    { min: 400, nombre: 'Showcase', emoji: '🌟' },
+    { min: 800, nombre: 'Medio cartel', emoji: '🎪' },
+    { min: 1500, nombre: 'Headliner', emoji: '👑' }
+  ];
+
+  function nivelDe(xp) {
+    var i = 0;
+    for (var k = 0; k < NIVELES.length; k++) { if (xp >= NIVELES[k].min) i = k; }
+    var n = NIVELES[i];
+    var sig = NIVELES[i + 1] || null;
+    var pct = sig ? Math.min(100, Math.round(((xp - n.min) / (sig.min - n.min)) * 100)) : 100;
+    return { i: i, nombre: n.nombre, emoji: n.emoji, min: n.min, xp: xp, siguiente: sig, pct: pct };
+  }
+
+  /* ---------- Logros ---------- */
+  var LOGROS = [
+    { id: 'idea-1', emoji: '💡', titulo: 'Primera idea', desc: 'Guarda tu primera idea en el banco', cond: function (st) { return st.ideas >= 1; } },
+    { id: 'idea-10', emoji: '🧠', titulo: 'Diez ideas', desc: 'Diez ideas en el banco: la materia prima no se pierde', cond: function (st) { return st.ideas >= 10; } },
+    { id: 'chiste-1', emoji: '😂', titulo: 'Primer chiste', desc: 'Tu primer chiste con premisa, preparación y remate', cond: function (st) { return st.chistes >= 1; } },
+    { id: 'chiste-10', emoji: '🤣', titulo: 'Arsenal de diez', desc: 'Diez chistes en el banco', cond: function (st) { return st.chistes >= 10; } },
+    { id: 'bit-1', emoji: '🎬', titulo: 'Primer bit', desc: 'Un bit desarrollado en tu biblioteca', cond: function (st) { return st.bits >= 1; } },
+    { id: 'texto-1', emoji: '📝', titulo: 'Primer texto', desc: 'Crea tu primer texto con historial de versiones', cond: function (st) { return st.textos >= 1; } },
+    { id: 'reescritor', emoji: '🔁', titulo: 'Reescritor', desc: 'Un texto con 4 o más versiones guardadas', cond: function () { return (STORE.data.textos || []).some(function (t) { return (t.versiones || []).length >= 4; }); } },
+    { id: 'ej-10', emoji: '✍️', titulo: 'Diez ejercicios', desc: 'Diez ejercicios con respuesta guardada', cond: function (st) { return st.ejercicios >= 10; } },
+    { id: 'ej-30', emoji: '🏋️', titulo: 'Treinta ejercicios', desc: 'Treinta ejercicios trabajados: el músculo crece', cond: function (st) { return st.ejercicios >= 30; } },
+    { id: 'racha-7', emoji: '🔥', titulo: 'Racha de 7', desc: 'Siete días marcados en la cadena de práctica', cond: function (st) { return st.cadenaDias >= 7; } },
+    { id: 'racha-30', emoji: '🌋', titulo: 'Racha de 30', desc: 'Treinta días en la cadena: método Seinfeld consolidado', cond: function (st) { return st.cadenaDias >= 30; } },
+    { id: 'analisis-1', emoji: '🔍', titulo: 'Ojo de analista', desc: 'Tu primer análisis con pastillas estructurales', cond: function (st) { return st.analisis >= 1; } },
+    { id: 'setlist-1', emoji: '📋', titulo: 'Primera set list', desc: 'Ordena un show por primera vez', cond: function (st) { return st.setlists >= 1; } },
+    { id: 'jokeweb-1', emoji: '🕸️', titulo: 'Telarañero', desc: 'Tu primera Joke Web', cond: function (st) { return st.jokewebs >= 1; } },
+    { id: 'modulo-1', emoji: '📚', titulo: 'Primer módulo', desc: 'Marca tu primer módulo como estudiado', cond: function (st) { return st.modulosLeidos >= 1; } },
+    { id: 'sesion-1', emoji: '🎯', titulo: 'Primera sesión', desc: 'Completa tu primera sesión guiada', cond: function (st) { return st.sesionesHechas >= 1; } },
+    { id: 'curso-100', emoji: '🎓', titulo: 'Curso completo', desc: 'Todos los módulos del curso estudiados', cond: function (st) { return st.modulosLeidos >= (window.DATA.modulos || []).length && window.DATA.modulos.length > 0; } },
+    { id: 'pdf-1', emoji: '🖨️', titulo: 'Primer PDF', desc: 'Exporta tu primer documento', cond: function () { return !!STORE.data.exportadoPdf; } },
+    { id: 'ruta-1', emoji: '🧭', titulo: 'En marcha', desc: 'Completa tu primer paso de una ruta', cond: function () { var r = STORE.data.rutas || {}; return Object.keys(r).some(function (k) { return (r[k] || []).length >= 1; }); } },
+    { id: 'ruta-fin', emoji: '🏁', titulo: 'Ruta completada', desc: 'Termina una ruta de aprendizaje entera', cond: function () { var r = STORE.data.rutas || {}; return (window.RUTAS || []).some(function (ruta) { var arr = r[ruta.id] || []; return ruta.pasos.length && ruta.pasos.every(function (p) { return arr.indexOf(p.k) >= 0; }); }); } }
+  ];
+
+  function logroDe(id) {
+    for (var i = 0; i < LOGROS.length; i++) { if (LOGROS[i].id === id) return LOGROS[i]; }
+    return null;
+  }
+
+  function evaluar(store) {
+    var st = store.stats();
+    var ya = store.data.logros || {};
+    return LOGROS.filter(function (l) { return !ya[l.id]; }).filter(function (l) {
+      try { return l.cond(st); } catch (e) { return false; }
+    }).map(function (l) { return l.id; });
+  }
+
+  /* ---------- Nivel global de formación ---------- */
+  function nivelGlobal(st) {
+    var totalMod = (window.DATA.modulos || []).length;
+    var totalEj = window.RENDER && window.RENDER.allExercises ? window.RENDER.allExercises().length : 0;
+    var pctMod = totalMod ? (st.modulosLeidos / totalMod) * 100 : 0;
+    var pctEj = totalEj ? (st.ejercicios / totalEj) * 100 : 0;
+    var pct = Math.round(pctMod * 0.6 + pctEj * 0.4);
+    var nombre = pct >= 75 ? 'Avanzado' : (pct >= 35 ? 'Intermedio' : 'Principiante');
+    return { pct: Math.min(100, pct), nombre: nombre };
+  }
+
+  /* ---------- Misión semanal ---------- */
+  function semanaActual() {
+    var d = new Date();
+    var inicio = new Date(d.getFullYear(), 0, 1);
+    var sem = Math.ceil((((d - inicio) / 86400000) + inicio.getDay() + 1) / 7);
+    return d.getFullYear() + '-S' + (sem < 10 ? '0' : '') + sem;
+  }
+
+  function temasDe(data) {
+    var t = [];
+    (data.ideas || []).forEach(function (x) { if (x.tema) t.push(x.tema); });
+    (data.bits || []).forEach(function (x) { if (x.tema) t.push(x.tema); });
+    (data.chistes || []).forEach(function (x) { if (x.premisa) t.push(x.premisa.slice(0, 60)); });
+    (data.textos || []).forEach(function (x) { if (x.titulo) t.push(x.titulo); });
+    return t;
+  }
+
+  var PLANTILLAS = [
+    { t: function (tema) { return 'Escribe 3 one liners (máx. 15 palabras) sobre «' + tema + '».'; }, pista: 'Mecanismo 21: densidad máxima y el remate en la última palabra.' },
+    { t: function (tema) { return 'Genera 5 premisas sobre «' + tema + '» usando las 8 actitudes del Módulo 02.'; }, pista: 'Cadena tópico → actitud → premisa.' },
+    { t: function (tema) { return 'Rellena una ficha completa del banco de chistes a partir de «' + tema + '».'; }, pista: 'Premisa, preparación, remate y tags.' },
+    { t: function () { return 'Haz un ejercicio del laboratorio de creatividad de la categoría «Cambios de perspectiva».'; }, pista: 'c49–c50: estrategias oblicuas o punto de vista extraterrestre.' },
+    { t: function (tema) { return 'Graba 2 minutos contando «' + tema + '» y anota dónde te reíste (aunque sea tú).'; }, pista: 'El oído no miente: marca los silencios que funcionan.' },
+    { t: function () { return 'Caza la frase estrella de uno de tus textos y anótala para callbacks.'; }, pista: 'La que repetiría un espectador a la salida (ejercicio c48).' },
+    { t: function (tema) { return 'Escribe el reverso de un chiste tuyo sobre «' + tema + '» (mecanismo 24).'; }, pista: 'Cambia el eje: la misma escena, otro punto de vista.' },
+    { t: function () { return 'Tres observaciones sociales que empiecen por «Nadie admite que…».'; }, pista: 'Mecanismo 19: nombrar lo que todos hacen callado.' },
+    { t: function () { return 'Amplía un bit tuyo con un tag nuevo y una versión recortada.'; }, pista: 'Primero corta lo que no trabaja para el remate (Módulo 08).' },
+    { t: function () { return 'Monta o revisa una set list de 5 minutos con curva de energía.'; }, pista: 'Apertura fuerte, cierre marcado.' }
+  ];
+
+  function generarMision(data) {
+    var temas = temasDe(data);
+    var s = semanaActual();
+    var semilla = 0;
+    for (var i = 0; i < s.length; i++) semilla = (semilla * 31 + s.charCodeAt(i)) % 99991;
+    function pick(arr, off) { return arr[(semilla + off * 37) % arr.length]; }
+    var elegidos = [];
+    var k2 = semilla;
+    while (elegidos.length < 3 && elegidos.length < PLANTILLAS.length) {
+      var cand = PLANTILLAS[k2 % PLANTILLAS.length];
+      if (elegidos.indexOf(cand) < 0) elegidos.push(cand);
+      k2 += 53;
+    }
+    return elegidos.map(function (p, j) {
+      var tema = temas.length ? pick(temas, j) : 'tu tema pendiente más urgente';
+      return { t: p.t(tema), pista: p.pista, done: false };
+    });
+  }
+
+  window.CARRERA = {
+    NIVELES: NIVELES,
+    nivelDe: nivelDe,
+    LOGROS: LOGROS,
+    logroDe: logroDe,
+    evaluar: evaluar,
+    nivelGlobal: nivelGlobal,
+    semanaActual: semanaActual,
+    generarMision: generarMision
+  };
+
+  if (window.STORE) {
+    try { window.STORE.checkCarrera(); } catch (e) { /* el store aún no está listo: no pasa nada */ }
+  }
 })();
 
 </script>
@@ -5616,7 +5970,7 @@ window.DATA.creatividad = [
       view.querySelector('#filtro-nivel').addEventListener('change', function (e) { filtros.nivel = e.target.value; renderLista(view); });
       view.querySelector('#filtro-fav').addEventListener('change', function (e) { filtros.soloFav = e.target.checked; renderLista(view); });
 
-      view.querySelector('[data-random]').addEventListener('click', function () {
+      function azarConReloj() {
         var exs = window.DATA.creatividad.filter(pasa);
         if (!exs.length) exs = window.DATA.creatividad;
         var ex = exs[Math.floor(Math.random() * exs.length)];
@@ -5630,10 +5984,20 @@ window.DATA.creatividad = [
           card.scrollIntoView({ behavior: 'smooth', block: 'start' });
           card.classList.add('flash');
           setTimeout(function () { card.classList.remove('flash'); }, 1600);
+          var primerCampo = card.querySelector('[data-fkey]');
+          if (primerCampo) primerCampo.focus();
         }
-      });
+        if (window.TIMER) window.TIMER.start(5 * 60, 'Ejercicio: ' + (ex.titulo || ''));
+      }
+
+      view.querySelector('[data-random]').addEventListener('click', azarConReloj);
 
       renderLista(view);
+
+      if (window.__sorprendeme) {
+        window.__sorprendeme = false;
+        azarConReloj();
+      }
 
       if (window.EXPORTER) window.EXPORTER.mount(actions, { type: 'creatividad', titulo: 'Laboratorio de creatividad — enunciados' });
     }
@@ -6992,7 +7356,7 @@ window.RUTAS.push(
     var filas = r.pasos.map(function (p) {
       var done = ((STORE.data.rutas && STORE.data.rutas[r.id]) || []).indexOf(p.k) >= 0;
       return '<div class="rt-paso' + (done ? ' done' : '') + '">' +
-        '<label class="rt-check"><input type="checkbox" data-rpaso="' + r.id + '|' + p.k + '"' + (done ? ' checked' : '') + '> <span></span></label>' +
+        '<button type="button" class="rt-check' + (done ? ' on' : '') + '" data-rpaso="' + r.id + '|' + p.k + '" aria-pressed="' + (done ? 'true' : 'false') + '" title="' + (done ? 'Paso completado' : 'Marcar paso completado') + '">' + (done ? '\uD83C\uDF99\uFE0F' : '\u25CB') + '</button>' +
         '<div class="rt-paso-body">' +
         '<p class="rt-paso-kicker">' + p.tipo + '</p>' +
         '<h4><a href="' + linkDe(p) + '">' + p.titulo + '</a></h4>' +
@@ -7016,9 +7380,10 @@ window.RUTAS.push(
       '</ul></div></section>';
 
     view.querySelectorAll('[data-rpaso]').forEach(function (box) {
-      box.addEventListener('change', function () {
+      box.addEventListener('click', function () {
         var parts = this.getAttribute('data-rpaso').split('|');
-        STORE.rutaPaso(parts[0], parts[1], this.checked);
+        var arr = (STORE.data.rutas && STORE.data.rutas[parts[0]]) || [];
+        STORE.rutaPaso(parts[0], parts[1], arr.indexOf(parts[1]) < 0);
         V.renderRuta(arg, view, actions);
       });
     });
@@ -7045,6 +7410,7 @@ window.RUTAS.push(
       var pct = Math.round((leidas / m.secciones.length) * 100);
       var hechas = m.ejercicios.filter(function (ex) { return (STORE.getEx(ex.id).respuestas || []).length; }).length;
       return '<article class="rec-row">' +
+        '<span class="rec-mic' + (STORE.isModuloDone(m.id) ? ' on' : '') + '" aria-hidden="true">\uD83C\uDF99\uFE0F</span>' +
         '<span class="rec-titulo"><a href="#/modulo/' + m.id + '">M' + m.num + ' · ' + UTIL.esc(m.titulo) + '</a></span>' +
         '<span class="rec-bar"><span class="progress-track"><span class="progress-fill" style="width:' + pct + '%"></span></span></span>' +
         '<span class="rec-dato">' + leidas + '/' + m.secciones.length + ' secciones · ' + hechas + '/' + m.ejercicios.length + ' ejercicios' + (STORE.isModuloDone(m.id) ? ' · ✓ estudiado' : '') + '</span>' +
@@ -7055,6 +7421,7 @@ window.RUTAS.push(
       var hecha = STORE.isSesionDone(s.id);
       var resp = s.ejercicios.filter(function (ex) { return (STORE.getEx(ex.id).respuestas || []).length; }).length;
       return '<article class="rec-row">' +
+        '<span class="rec-mic' + (hecha ? ' on' : '') + '" aria-hidden="true">\uD83C\uDF99\uFE0F</span>' +
         '<span class="rec-titulo"><a href="#/sesion/' + s.id + '">S' + (i + 1) + ' · ' + UTIL.esc(s.titulo) + '</a></span>' +
         '<span class="rec-bar"><span class="progress-track"><span class="progress-fill" style="width:' + (hecha ? 100 : 0) + '%"></span></span></span>' +
         '<span class="rec-dato">' + (hecha ? '✓ realizada' : 'pendiente') + ' · ' + resp + '/' + s.ejercicios.length + ' ejercicios</span>' +
@@ -7168,13 +7535,40 @@ window.RUTAS.push(
       '<p class="muted">Últimas 5 semanas: toca un día para marcarlo o desmarcarlo. Cadena actual: <strong>' + actual + ' día' + (actual === 1 ? '' : 's') + '</strong> · Récord: <strong>' + record + '</strong> · Total marcado: <strong>' + dias.length + '</strong>. Método de las cruces de Jerry Seinfeld: no rompas la cadena (ver ejercicio m14-habito).</p>';
   }
 
+  function carreraHTML(st) {
+    if (!window.CARRERA) return '';
+    var car = window.CARRERA.nivelDe(st.xp || 0);
+    var desbloqueados = STORE.data.logros || {};
+    var total = window.CARRERA.LOGROS.length;
+    var medallas = window.CARRERA.LOGROS.map(function (l) {
+      var on = !!desbloqueados[l.id];
+      return '<div class="logro' + (on ? ' on' : '') + '" title="' + UTIL.esc(l.desc) + (on ? '' : ' (bloqueado)') + '">' +
+        '<span class="logro-emoji" aria-hidden="true">' + l.emoji + '</span>' +
+        '<span class="logro-txt"><strong>' + UTIL.esc(l.titulo) + '</strong><em>' + UTIL.esc(l.desc) + '</em></span>' +
+        '</div>';
+    }).join('');
+    return '<section class="section"><h3>Mi carrera</h3><div class="section-body">' +
+      '<p class="carrera-nivel"><span class="carrera-emoji">' + car.emoji + '</span> <strong>' + car.nombre + '</strong> · nivel ' + (car.i + 1) + ' de ' + window.CARRERA.NIVELES.length + ' · ' + (st.xp || 0) + ' XP</p>' +
+      (car.siguiente
+        ? '<div class="xp-bar" role="progressbar" aria-valuenow="' + car.pct + '" aria-valuemin="0" aria-valuemax="100"><div class="xp-fill" style="width:' + car.pct + '%"></div></div>' +
+          '<p class="muted">Te faltan ' + (car.siguiente.min - (st.xp || 0)) + ' XP para ' + car.siguiente.emoji + ' ' + car.siguiente.nombre + '.</p>'
+        : '<p class="muted">Nivel máximo de la carrera: has recorrido todo el circuito.</p>') +
+      '<p class="muted">Se gana XP escribiendo: ideas y chistes +5 · bits, textos, versiones y análisis +10 · respuestas de ejercicio +15 · secciones leídas +5 · módulos +20 · sesiones +15 · set lists +20 · pasos de ruta +15 · días de cadena +5 · misiones +10 · logros +20.</p>' +
+      '<h4 class="logros-titulo">Logros (' + Object.keys(desbloqueados).length + ' de ' + total + ')</h4>' +
+      '<div class="logros-grid">' + medallas + '</div>' +
+      '</div></section>';
+  }
+
   P.renderEvolucion = function (view, actions) {
     var st = STORE.stats();
     var pendientes = window.DATA.creatividad.length + 0;
     var totalEj = RENDER.allExercises().length;
+    var nivG = window.CARRERA ? window.CARRERA.nivelGlobal(st) : null;
     view.innerHTML =
       '<header class="page-head"><p class="page-kicker">Seguimiento</p><h2>Mi evolución</h2>' +
-      '<p class="page-sub">Estadísticas locales construidas con tus propias puntuaciones. Ninguna cifra mide tu talento: sirven para detectar áreas de trabajo.</p></header>' +
+      '<p class="page-sub">Estadísticas locales construidas con tus propias puntuaciones. Ninguna cifra mide tu talento: sirven para detectar áreas de trabajo.</p>' +
+      (nivG ? '<p class="nivel-global">Nivel de formación: <strong>' + nivG.nombre + '</strong> · ' + nivG.pct + ' % del programa</p>' : '') + '</header>' +
+      carreraHTML(st) +
       '<section class="section"><h3>Números</h3><div class="stat-grid">' +
       '<div class="stat"><strong>' + st.numRespuestas + '</strong><span>respuestas guardadas</span></div>' +
       '<div class="stat"><strong>' + st.ejercicios + '</strong><span>ejercicios trabajados</span></div>' +
@@ -7195,7 +7589,16 @@ window.RUTAS.push(
       '<li>Sets en preparación: ' + st.sets + '</li>' +
       '</ul></div></section>';
 
-    if (window.EXPORTER) window.EXPORTER.mount(actions, { type: 'progreso', titulo: 'Mi evolución — estadísticas' });
+    if (window.EXPORTER) {
+      window.EXPORTER.mount(actions, { type: 'progreso', titulo: 'Mi evolución — estadísticas' });
+      var dip = document.createElement('button');
+      dip.type = 'button';
+      dip.className = 'btn btn-ghost';
+      dip.textContent = '\uD83C\uDF93 Diploma (PDF)';
+      dip.title = 'Certificado de progreso o de finalización, según tu avance';
+      dip.addEventListener('click', function () { window.EXPORTER.export({ type: 'diploma' }); });
+      actions.appendChild(dip);
+    }
     view.querySelectorAll('[data-cadena]').forEach(function (b) {
       b.addEventListener('click', function () {
         STORE.toggleCadena(this.getAttribute('data-cadena'));
@@ -7419,6 +7822,30 @@ window.RUTAS.push(
         return '<div class="p-card"><h3>' + UTIL.esc(s2.titulo) + ' — ' + total.toFixed(1) + ' min de ' + s2.minutos + '</h3>' +
           '<ol>' + s2.items.map(function (it) { return '<li>' + UTIL.esc(it.titulo) + ' (' + (parseFloat(it.min) || 0) + ' min)</li>'; }).join('') + '</ol></div>';
       }).join('') : '<p class="p-meta">Sin sets todavía.</p>');
+    } else if (spec.type === 'diploma') {
+      var stD = STORE.stats();
+      var totalM = (window.DATA.modulos || []).length;
+      var pctMod = totalM ? Math.round((stD.modulosLeidos / totalM) * 100) : 0;
+      var completo = pctMod >= 100;
+      var nombre = window.prompt('Tu nombre (o nombre artístico) para el diploma:', '');
+      if (nombre === null) return null;
+      var carD = window.CARRERA ? window.CARRERA.nivelDe(stD.xp || 0) : null;
+      html = '<div class="p-diploma">' +
+        '<p class="p-dip-kicker">Taller de Stand-Up · Laboratorio personal de escritura de comedia</p>' +
+        '<h1 class="p-dip-titulo">' + (completo ? 'Diploma de finalización' : 'Certificado de progreso') + '</h1>' +
+        '<p class="p-dip-nombre">' + UTIL.esc(nombre || 'Comediante en formación') + '</p>' +
+        '<p class="p-dip-texto">' + (completo
+          ? 'ha completado el programa completo del Taller de Stand-Up (' + totalM + ' módulos estudiados).'
+          : 'ha completado el ' + pctMod + ' % del programa (módulos estudiados) y sigue en camino.') + '</p>' +
+        '<table><tbody>' +
+        '<tr><th>Fecha</th><td>' + new Date().toLocaleDateString('es-ES', { day: '2-digit', month: 'long', year: 'numeric' }) + '</td></tr>' +
+        (carD ? '<tr><th>Nivel de carrera</th><td>' + carD.emoji + ' ' + carD.nombre + ' (' + (stD.xp || 0) + ' XP)</td></tr>' : '') +
+        '<tr><th>Trabajo registrado</th><td>' + stD.numRespuestas + ' respuestas de ejercicios (' + stD.ejercicios + ' ejercicios trabajados)</td></tr>' +
+        '<tr><th>Sesiones guiadas</th><td>' + stD.sesionesHechas + ' realizadas</td></tr>' +
+        '<tr><th>Cuaderno</th><td>' + stD.ideas + ' ideas · ' + stD.chistes + ' chistes · ' + stD.bits + ' bits · ' + stD.textos + ' textos</td></tr>' +
+        '</tbody></table>' +
+        '<p class="p-dip-foot">Documento generado localmente: refleja el trabajo registrado en este navegador, no una acreditación oficial.</p>' +
+        '</div>';
     }
     return html ? '<div class="print-doc">' + html + pie() + '</div>' : null;
   }
@@ -7426,6 +7853,10 @@ window.RUTAS.push(
   E.export = function (spec) {
     var html = build(spec);
     if (!html) { UTIL.toast('No hay contenido que exportar.', 'err'); return; }
+    if (window.STORE) {
+      STORE.data.exportadoPdf = true;
+      STORE.scheduleSave();
+    }
     root().innerHTML = html;
     root().removeAttribute('aria-hidden');
     setTimeout(function () {
@@ -7476,6 +7907,7 @@ window.RUTAS.push(
   window.TIMER = {
     start: function (seconds, label) {
       timer.total = seconds; timer.rest = seconds; timer.running = true;
+      if (window.STORE) STORE.addDiario(Math.round(seconds / 60), 0);
       clearInterval(timer.t);
       timerWidget().hidden = false;
       timerPaint();
@@ -7533,6 +7965,33 @@ window.RUTAS.push(
     applyMode();
   }
 
+  /* ================= Tema claro / modo escenario ================= */
+  function applyTema() {
+    var tema = STORE.data.ajustes.tema || 'claro';
+    document.body.classList.toggle('tema-oscuro', tema === 'oscuro');
+    var btn = document.getElementById('btn-tema');
+    if (btn) {
+      btn.textContent = tema === 'oscuro' ? '\u2600\uFE0F' : '\uD83C\uDFAD';
+      btn.title = tema === 'oscuro' ? 'Volver al modo claro' : 'Modo escenario (tema oscuro)';
+      btn.setAttribute('aria-pressed', tema === 'oscuro' ? 'true' : 'false');
+    }
+  }
+
+  function initTemaToggle() {
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'btn btn-ghost btn-sm';
+    btn.id = 'btn-tema';
+    btn.addEventListener('click', function () {
+      STORE.data.ajustes.tema = STORE.data.ajustes.tema === 'oscuro' ? 'claro' : 'oscuro';
+      STORE.scheduleSave();
+      applyTema();
+      UTIL.toast(STORE.data.ajustes.tema === 'oscuro' ? 'Modo escenario: luces bajadas.' : 'Modo claro: luces subidas.');
+    });
+    document.querySelector('.topbar-tools').insertBefore(btn, document.getElementById('save-indicator'));
+    applyTema();
+  }
+
   /* ================= Navegación ================= */
   var ROUTES = {
     'inicio': function (a) { A.renderInicio(view, a); },
@@ -7576,6 +8035,13 @@ window.RUTAS.push(
     });
     closeSidebar();
     view.focus({ preventScroll: true });
+    view.classList.remove('view-anim');
+    void view.offsetWidth;
+    view.classList.add('view-anim');
+    if (name === 'texto' && arg) {
+      var ta = view.querySelector('textarea');
+      if (ta) ta.focus();
+    }
   }
 
   function closeSidebar() {
@@ -7615,36 +8081,96 @@ window.RUTAS.push(
     var sinResponder = window.DATA.creatividad.filter(function (ex) { return !(STORE.getEx(ex.id).respuestas || []).length; });
     var recomendado = sinResponder.length ? sinResponder[Math.floor(Math.random() * sinResponder.length)] : window.DATA.creatividad[Math.floor(Math.random() * window.DATA.creatividad.length)];
     var pct = Math.round(((st.modulosLeidos + st.sesionesHechas) / (window.DATA.modulos.length + window.DATA.sesiones.length)) * 100);
+    var car = window.CARRERA ? window.CARRERA.nivelDe(st.xp || 0) : null;
+    var nivG = window.CARRERA ? window.CARRERA.nivelGlobal(st) : { pct: pct, nombre: '' };
+    var aj = STORE.data.ajustes;
+    var cant = aj.objetivoCant || 10;
+    var hecho = aj.objetivoTipo === 'ejercicios' ? (st.hoy.ej || 0) : (st.hoy.min || 0);
+    var pctObj = Math.min(100, Math.round((hecho / cant) * 100));
+    var mision = STORE.getMision();
+    var ultimo = STORE.data.ultimo;
+    var objetivoPista = aj.objetivoTipo === 'ejercicios'
+      ? hecho + ' de ' + cant + ' ejercicio(s) con respuesta hoy'
+      : hecho + ' de ' + cant + ' min con temporizador hoy';
 
     viewEl.innerHTML =
-      '<header class="page-head"><p class="page-kicker">Bienvenida</p>' +
+      '<header class="page-head"><p class="page-kicker">Bienvenida' +
+      (nivG.nombre ? ' \u00b7 Nivel de formaci\u00f3n: <strong>' + nivG.nombre + '</strong> (' + nivG.pct + ' % del programa)' : '') + '</p>' +
       '<h2>Tu laboratorio de escritura de stand-up</h2>' +
-      '<p class="page-sub">Todo funciona en local, sin cuentas ni servidores: lo que escribas se queda en este navegador y sobrevive al reinicio.</p></header>' +
+      (car ? '<p class="page-sub carrera-linea"><span class="carrera-emoji">' + car.emoji + '</span> <strong>' + car.nombre + '</strong> \u00b7 ' + car.xp + ' XP \u00b7 nivel ' + (car.i + 1) + ' de ' + window.CARRERA.NIVELES.length + ' de la carrera. Todo funciona en local, sin cuentas ni servidores: lo que escribas se queda en este navegador y sobrevive al reinicio.</p>'
+           : '<p class="page-sub">Todo funciona en local, sin cuentas ni servidores: lo que escribas se queda en este navegador y sobrevive al reinicio.</p>') + '</header>' +
       '<section class="home-progress"><div class="progress-label"><span>Progreso general del programa</span><span>' + pct + ' %</span></div>' +
       '<div class="progress-track"><div class="progress-fill" style="width:' + pct + '%"></div></div>' +
-      '<p class="muted">' + st.numRespuestas + ' respuestas guardadas · ' + st.ejercicios + ' de ' + totalEj + ' ejercicios trabajados · ' + st.sesionesHechas + '/' + window.DATA.sesiones.length + ' sesiones</p></section>' +
+      '<p class="muted">' + st.numRespuestas + ' respuestas guardadas \u00b7 ' + st.ejercicios + ' de ' + totalEj + ' ejercicios trabajados \u00b7 ' + st.sesionesHechas + '/' + window.DATA.sesiones.length + ' sesiones</p></section>' +
+      '<section class="section escribir-hoy"><h3>\uD83C\uDFA4 Escribe hoy</h3><div class="section-body">' +
+      '<div class="objetivo-row">' +
+      '<div class="objetivo-config no-print">' +
+      '<label>Objetivo diario <select id="obj-tipo"><option value="min"' + (aj.objetivoTipo === 'min' ? ' selected' : '') + '>minutos de escritura</option><option value="ejercicios"' + (aj.objetivoTipo === 'ejercicios' ? ' selected' : '') + '>ejercicios</option></select></label>' +
+      '<label>cantidad <input id="obj-cant" type="number" min="1" max="500" value="' + cant + '"></label>' +
+      '</div>' +
+      '<span class="chip" id="obj-estado">' + objetivoPista + '</span>' +
+      '</div>' +
+      '<div class="progress-track"><div class="progress-fill" style="width:' + pctObj + '%"></div></div>' +
+      '<div class="nb-actions" style="margin-top:10px">' +
+      '<button type="button" class="btn" data-sorprendeme>\uD83C\uDFA4 Sorpr\u00e9ndeme: ejercicio aleatorio + 5 min de reloj</button>' +
+      '<span class="muted">La constancia vale m\u00e1s que la inspiraci\u00f3n: marca tus d\u00edas en la <a href="#/evolucion">cadena de pr\u00e1ctica</a>.</span>' +
+      '</div>' +
+      '</div></section>' +
       '<div class="home-cards">' +
+      (ultimo ? '<article class="home-card"><h3>Contin\u00faa donde lo dejaste</h3>' +
+      '<p><strong>' + UTIL.esc(ultimo.titulo || '') + '</strong><br><span class="muted">' + UTIL.fmtDate(ultimo.fecha) + '</span></p>' +
+      '<a class="btn btn-ghost" href="' + UTIL.esc(ultimo.ref || '#/inicio') + '">Abrir</a></article>' : '') +
       '<article class="home-card"><h3>Continuar</h3>' +
-      '<p>Sesión ' + (idx + 1) + ': <strong>' + UTIL.esc(siguiente.titulo) + '</strong> (' + UTIL.esc(siguiente.duracion) + ')</p>' +
-      '<a class="btn" href="#/sesion/' + siguiente.id + '">Abrir la sesión</a></article>' +
+      '<p>Sesi\u00f3n ' + (idx + 1) + ': <strong>' + UTIL.esc(siguiente.titulo) + '</strong> (' + UTIL.esc(siguiente.duracion) + ')</p>' +
+      '<a class="btn" href="#/sesion/' + siguiente.id + '">Abrir la sesi\u00f3n</a></article>' +
       '<article class="home-card"><h3>Ejercicio recomendado</h3>' +
-      '<p><strong>' + UTIL.esc(recomendado.titulo) + '</strong><br>' + UTIL.esc(recomendado.cat) + ' · ' + UTIL.esc(recomendado.nivel) + ' · ' + UTIL.esc(recomendado.duracion) + '</p>' +
+      '<p><strong>' + UTIL.esc(recomendado.titulo) + '</strong><br>' + UTIL.esc(recomendado.cat) + ' \u00b7 ' + UTIL.esc(recomendado.nivel) + ' \u00b7 ' + UTIL.esc(recomendado.duracion) + '</p>' +
       '<a class="btn btn-ghost" href="#/creatividad">Ir a creatividad</a></article>' +
-      '<article class="home-card"><h3>Acceso rápido al cuaderno</h3>' +
-      '<p>' + st.ideas + ' ideas · ' + st.chistes + ' chistes · ' + st.bits + ' bits<br>' + st.textos + ' textos · ' + st.sets + ' sets</p>' +
+      '<article class="home-card"><h3>Acceso r\u00e1pido al cuaderno</h3>' +
+      '<p>' + st.ideas + ' ideas \u00b7 ' + st.chistes + ' chistes \u00b7 ' + st.bits + ' bits<br>' + st.textos + ' textos \u00b7 ' + st.sets + ' sets</p>' +
       '<a class="btn btn-ghost" href="#/ideas">Abrir banco de ideas</a></article>' +
       '</div>' +
-      '<section class="section"><h3>Por dónde empezar</h3><div class="section-body">' +
-      '<ol><li>Lee <a href="#/recorrido">el recorrido</a> y abre la <strong>Sesión 1</strong>: es el taller completo (90–120 min) y te deja con tu primer texto.</li>' +
+      '<section class="section mision-semanal"><h3>\uD83C\uDFAF Misi\u00f3n semanal \u00b7 ' + UTIL.esc(mision.semana || '') + '</h3><div class="section-body">' +
+      mision.pasos.map(function (p, i) {
+        return '<label class="mision-paso' + (p.done ? ' done' : '') + '"><input type="checkbox" data-mision="' + i + '"' + (p.done ? ' checked' : '') + '> <span><strong>' + UTIL.esc(p.t) + '</strong> <em class="muted">' + UTIL.esc(p.pista || '') + '</em></span></label>';
+      }).join('') +
+      '<p class="muted">Se renuevan cada semana y se generan con tus propios temas. Cada paso completado: +10 XP.</p>' +
+      '</div></section>' +
+      '<section class="section"><h3>Por d\u00f3nde empezar</h3><div class="section-body">' +
+      '<ol><li>Lee <a href="#/recorrido">el recorrido</a> y abre la <strong>Sesi\u00f3n 1</strong>: es el taller completo (90\u2013120 min) y te deja con tu primer texto.</li>' +
       '<li>Si prefieres calentar, haz un <a href="#/creatividad">ejercicio corto de creatividad</a>.</li>' +
-      '<li>Estudia los <a href="#/curso">módulos</a> a tu ritmo; cada teoría viene con ejercicios y ejemplos.</li>' +
+      '<li>Estudia los <a href="#/curso">m\u00f3dulos</a> a tu ritmo; cada teor\u00eda viene con ejercicios y ejemplos.</li>' +
       '<li>Anota absolutamente todo en el <a href="#/ideas">banco de ideas</a>: la materia prima se pierde si no se captura.</li>' +
       '<li>Antes de escribir en serio, exporta una <a href="#/ajustes">copia JSON</a> de seguridad.</li></ol>' +
       '</div></section>';
 
+    viewEl.querySelector('#obj-tipo').value = aj.objetivoTipo;
+    viewEl.querySelector('#obj-cant').value = cant;
+    viewEl.querySelector('#obj-tipo').addEventListener('change', function () {
+      STORE.data.ajustes.objetivoTipo = this.value === 'ejercicios' ? 'ejercicios' : 'min';
+      STORE.scheduleSave();
+      A.renderInicio(viewEl, actionsEl);
+    });
+    viewEl.querySelector('#obj-cant').addEventListener('change', function () {
+      var v = parseInt(this.value, 10);
+      if (v > 0 && v <= 500) { STORE.data.ajustes.objetivoCant = v; STORE.scheduleSave(); }
+      A.renderInicio(viewEl, actionsEl);
+    });
+    var btnS = viewEl.querySelector('[data-sorprendeme]');
+    if (btnS) btnS.addEventListener('click', function () {
+      window.__sorprendeme = true;
+      if (window.location.hash === '#/creatividad') CREATIVITY.render(viewEl, actionsEl);
+      else window.location.hash = '#/creatividad';
+    });
+    viewEl.querySelectorAll('[data-mision]').forEach(function (cb) {
+      cb.addEventListener('change', function () {
+        STORE.toggleMisionPaso(parseInt(this.getAttribute('data-mision'), 10));
+        A.renderInicio(viewEl, actionsEl);
+      });
+    });
+
     EXPORTER.mount(actionsEl, { type: 'progreso', titulo: 'Resumen de progreso' });
   };
-
   /* ================= Ajustes y exportación ================= */
   A.renderAjustes = function (viewEl, actionsEl) {
     viewEl.innerHTML =
@@ -7664,6 +8190,15 @@ window.RUTAS.push(
       '</select></label>' +
       '</div>' +
       '<p class="muted" id="import-info"></p>' +
+      '</div></section>' +
+      '<section class="section"><h3>Apariencia</h3><div class="section-body">' +
+      '<div class="form-grid">' +
+      '<label>Tema<select id="tema-select">' +
+      '<option value="claro"' + (STORE.data.ajustes.tema !== 'oscuro' ? ' selected' : '') + '>Claro (luz de día)</option>' +
+      '<option value="oscuro"' + (STORE.data.ajustes.tema === 'oscuro' ? ' selected' : '') + '>Modo escenario (oscuro)</option>' +
+      '</select></label>' +
+      '</div>' +
+      '<p class="muted">También puedes alternar con el botón 🎭 de la barra superior.</p>' +
       '</div></section>' +
       '<section class="section"><h3>Exportación PDF</h3><div class="section-body"><div class="nb-actions">' +
       '<button type="button" class="btn btn-ghost" data-pdf-cuaderno>PDF: cuaderno completo</button>' +
@@ -7728,6 +8263,12 @@ window.RUTAS.push(
         }
       };
       reader.readAsText(file);
+    });
+
+    viewEl.querySelector('#tema-select').addEventListener('change', function () {
+      STORE.data.ajustes.tema = this.value === 'oscuro' ? 'oscuro' : 'claro';
+      STORE.scheduleSave();
+      applyTema();
     });
 
     viewEl.querySelector('[data-pdf-cuaderno]').addEventListener('click', function () { EXPORTER.export({ type: 'cuaderno' }); });
@@ -7837,6 +8378,7 @@ window.RUTAS.push(
     initSidebar();
     initTimerWidget();
     initModeToggle();
+    initTemaToggle();
     initSearch();
     window.addEventListener('hashchange', route);
     route();

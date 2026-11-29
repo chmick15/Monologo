@@ -134,7 +134,7 @@ window.RUTAS.push(
     var filas = r.pasos.map(function (p) {
       var done = ((STORE.data.rutas && STORE.data.rutas[r.id]) || []).indexOf(p.k) >= 0;
       return '<div class="rt-paso' + (done ? ' done' : '') + '">' +
-        '<label class="rt-check"><input type="checkbox" data-rpaso="' + r.id + '|' + p.k + '"' + (done ? ' checked' : '') + '> <span></span></label>' +
+        '<button type="button" class="rt-check' + (done ? ' on' : '') + '" data-rpaso="' + r.id + '|' + p.k + '" aria-pressed="' + (done ? 'true' : 'false') + '" title="' + (done ? 'Paso completado' : 'Marcar paso completado') + '">' + (done ? '\uD83C\uDF99\uFE0F' : '\u25CB') + '</button>' +
         '<div class="rt-paso-body">' +
         '<p class="rt-paso-kicker">' + p.tipo + '</p>' +
         '<h4><a href="' + linkDe(p) + '">' + p.titulo + '</a></h4>' +
@@ -158,9 +158,10 @@ window.RUTAS.push(
       '</ul></div></section>';
 
     view.querySelectorAll('[data-rpaso]').forEach(function (box) {
-      box.addEventListener('change', function () {
+      box.addEventListener('click', function () {
         var parts = this.getAttribute('data-rpaso').split('|');
-        STORE.rutaPaso(parts[0], parts[1], this.checked);
+        var arr = (STORE.data.rutas && STORE.data.rutas[parts[0]]) || [];
+        STORE.rutaPaso(parts[0], parts[1], arr.indexOf(parts[1]) < 0);
         V.renderRuta(arg, view, actions);
       });
     });

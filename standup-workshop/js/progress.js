@@ -15,6 +15,7 @@
       var pct = Math.round((leidas / m.secciones.length) * 100);
       var hechas = m.ejercicios.filter(function (ex) { return (STORE.getEx(ex.id).respuestas || []).length; }).length;
       return '<article class="rec-row">' +
+        '<span class="rec-mic' + (STORE.isModuloDone(m.id) ? ' on' : '') + '" aria-hidden="true">\uD83C\uDF99\uFE0F</span>' +
         '<span class="rec-titulo"><a href="#/modulo/' + m.id + '">M' + m.num + ' · ' + UTIL.esc(m.titulo) + '</a></span>' +
         '<span class="rec-bar"><span class="progress-track"><span class="progress-fill" style="width:' + pct + '%"></span></span></span>' +
         '<span class="rec-dato">' + leidas + '/' + m.secciones.length + ' secciones · ' + hechas + '/' + m.ejercicios.length + ' ejercicios' + (STORE.isModuloDone(m.id) ? ' · ✓ estudiado' : '') + '</span>' +
@@ -25,6 +26,7 @@
       var hecha = STORE.isSesionDone(s.id);
       var resp = s.ejercicios.filter(function (ex) { return (STORE.getEx(ex.id).respuestas || []).length; }).length;
       return '<article class="rec-row">' +
+        '<span class="rec-mic' + (hecha ? ' on' : '') + '" aria-hidden="true">\uD83C\uDF99\uFE0F</span>' +
         '<span class="rec-titulo"><a href="#/sesion/' + s.id + '">S' + (i + 1) + ' · ' + UTIL.esc(s.titulo) + '</a></span>' +
         '<span class="rec-bar"><span class="progress-track"><span class="progress-fill" style="width:' + (hecha ? 100 : 0) + '%"></span></span></span>' +
         '<span class="rec-dato">' + (hecha ? '✓ realizada' : 'pendiente') + ' · ' + resp + '/' + s.ejercicios.length + ' ejercicios</span>' +
@@ -138,13 +140,40 @@
       '<p class="muted">Últimas 5 semanas: toca un día para marcarlo o desmarcarlo. Cadena actual: <strong>' + actual + ' día' + (actual === 1 ? '' : 's') + '</strong> · Récord: <strong>' + record + '</strong> · Total marcado: <strong>' + dias.length + '</strong>. Método de las cruces de Jerry Seinfeld: no rompas la cadena (ver ejercicio m14-habito).</p>';
   }
 
+  function carreraHTML(st) {
+    if (!window.CARRERA) return '';
+    var car = window.CARRERA.nivelDe(st.xp || 0);
+    var desbloqueados = STORE.data.logros || {};
+    var total = window.CARRERA.LOGROS.length;
+    var medallas = window.CARRERA.LOGROS.map(function (l) {
+      var on = !!desbloqueados[l.id];
+      return '<div class="logro' + (on ? ' on' : '') + '" title="' + UTIL.esc(l.desc) + (on ? '' : ' (bloqueado)') + '">' +
+        '<span class="logro-emoji" aria-hidden="true">' + l.emoji + '</span>' +
+        '<span class="logro-txt"><strong>' + UTIL.esc(l.titulo) + '</strong><em>' + UTIL.esc(l.desc) + '</em></span>' +
+        '</div>';
+    }).join('');
+    return '<section class="section"><h3>Mi carrera</h3><div class="section-body">' +
+      '<p class="carrera-nivel"><span class="carrera-emoji">' + car.emoji + '</span> <strong>' + car.nombre + '</strong> · nivel ' + (car.i + 1) + ' de ' + window.CARRERA.NIVELES.length + ' · ' + (st.xp || 0) + ' XP</p>' +
+      (car.siguiente
+        ? '<div class="xp-bar" role="progressbar" aria-valuenow="' + car.pct + '" aria-valuemin="0" aria-valuemax="100"><div class="xp-fill" style="width:' + car.pct + '%"></div></div>' +
+          '<p class="muted">Te faltan ' + (car.siguiente.min - (st.xp || 0)) + ' XP para ' + car.siguiente.emoji + ' ' + car.siguiente.nombre + '.</p>'
+        : '<p class="muted">Nivel máximo de la carrera: has recorrido todo el circuito.</p>') +
+      '<p class="muted">Se gana XP escribiendo: ideas y chistes +5 · bits, textos, versiones y análisis +10 · respuestas de ejercicio +15 · secciones leídas +5 · módulos +20 · sesiones +15 · set lists +20 · pasos de ruta +15 · días de cadena +5 · misiones +10 · logros +20.</p>' +
+      '<h4 class="logros-titulo">Logros (' + Object.keys(desbloqueados).length + ' de ' + total + ')</h4>' +
+      '<div class="logros-grid">' + medallas + '</div>' +
+      '</div></section>';
+  }
+
   P.renderEvolucion = function (view, actions) {
     var st = STORE.stats();
     var pendientes = window.DATA.creatividad.length + 0;
     var totalEj = RENDER.allExercises().length;
+    var nivG = window.CARRERA ? window.CARRERA.nivelGlobal(st) : null;
     view.innerHTML =
       '<header class="page-head"><p class="page-kicker">Seguimiento</p><h2>Mi evolución</h2>' +
-      '<p class="page-sub">Estadísticas locales construidas con tus propias puntuaciones. Ninguna cifra mide tu talento: sirven para detectar áreas de trabajo.</p></header>' +
+      '<p class="page-sub">Estadísticas locales construidas con tus propias puntuaciones. Ninguna cifra mide tu talento: sirven para detectar áreas de trabajo.</p>' +
+      (nivG ? '<p class="nivel-global">Nivel de formación: <strong>' + nivG.nombre + '</strong> · ' + nivG.pct + ' % del programa</p>' : '') + '</header>' +
+      carreraHTML(st) +
       '<section class="section"><h3>Números</h3><div class="stat-grid">' +
       '<div class="stat"><strong>' + st.numRespuestas + '</strong><span>respuestas guardadas</span></div>' +
       '<div class="stat"><strong>' + st.ejercicios + '</strong><span>ejercicios trabajados</span></div>' +
@@ -165,7 +194,16 @@
       '<li>Sets en preparación: ' + st.sets + '</li>' +
       '</ul></div></section>';
 
-    if (window.EXPORTER) window.EXPORTER.mount(actions, { type: 'progreso', titulo: 'Mi evolución — estadísticas' });
+    if (window.EXPORTER) {
+      window.EXPORTER.mount(actions, { type: 'progreso', titulo: 'Mi evolución — estadísticas' });
+      var dip = document.createElement('button');
+      dip.type = 'button';
+      dip.className = 'btn btn-ghost';
+      dip.textContent = '\uD83C\uDF93 Diploma (PDF)';
+      dip.title = 'Certificado de progreso o de finalización, según tu avance';
+      dip.addEventListener('click', function () { window.EXPORTER.export({ type: 'diploma' }); });
+      actions.appendChild(dip);
+    }
     view.querySelectorAll('[data-cadena]').forEach(function (b) {
       b.addEventListener('click', function () {
         STORE.toggleCadena(this.getAttribute('data-cadena'));

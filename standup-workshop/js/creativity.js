@@ -65,7 +65,7 @@
       view.querySelector('#filtro-nivel').addEventListener('change', function (e) { filtros.nivel = e.target.value; renderLista(view); });
       view.querySelector('#filtro-fav').addEventListener('change', function (e) { filtros.soloFav = e.target.checked; renderLista(view); });
 
-      view.querySelector('[data-random]').addEventListener('click', function () {
+      function azarConReloj() {
         var exs = window.DATA.creatividad.filter(pasa);
         if (!exs.length) exs = window.DATA.creatividad;
         var ex = exs[Math.floor(Math.random() * exs.length)];
@@ -79,10 +79,20 @@
           card.scrollIntoView({ behavior: 'smooth', block: 'start' });
           card.classList.add('flash');
           setTimeout(function () { card.classList.remove('flash'); }, 1600);
+          var primerCampo = card.querySelector('[data-fkey]');
+          if (primerCampo) primerCampo.focus();
         }
-      });
+        if (window.TIMER) window.TIMER.start(5 * 60, 'Ejercicio: ' + (ex.titulo || ''));
+      }
+
+      view.querySelector('[data-random]').addEventListener('click', azarConReloj);
 
       renderLista(view);
+
+      if (window.__sorprendeme) {
+        window.__sorprendeme = false;
+        azarConReloj();
+      }
 
       if (window.EXPORTER) window.EXPORTER.mount(actions, { type: 'creatividad', titulo: 'Laboratorio de creatividad — enunciados' });
     }

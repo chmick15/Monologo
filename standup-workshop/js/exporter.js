@@ -208,6 +208,30 @@
         return '<div class="p-card"><h3>' + UTIL.esc(s2.titulo) + ' — ' + total.toFixed(1) + ' min de ' + s2.minutos + '</h3>' +
           '<ol>' + s2.items.map(function (it) { return '<li>' + UTIL.esc(it.titulo) + ' (' + (parseFloat(it.min) || 0) + ' min)</li>'; }).join('') + '</ol></div>';
       }).join('') : '<p class="p-meta">Sin sets todavía.</p>');
+    } else if (spec.type === 'diploma') {
+      var stD = STORE.stats();
+      var totalM = (window.DATA.modulos || []).length;
+      var pctMod = totalM ? Math.round((stD.modulosLeidos / totalM) * 100) : 0;
+      var completo = pctMod >= 100;
+      var nombre = window.prompt('Tu nombre (o nombre artístico) para el diploma:', '');
+      if (nombre === null) return null;
+      var carD = window.CARRERA ? window.CARRERA.nivelDe(stD.xp || 0) : null;
+      html = '<div class="p-diploma">' +
+        '<p class="p-dip-kicker">Taller de Stand-Up · Laboratorio personal de escritura de comedia</p>' +
+        '<h1 class="p-dip-titulo">' + (completo ? 'Diploma de finalización' : 'Certificado de progreso') + '</h1>' +
+        '<p class="p-dip-nombre">' + UTIL.esc(nombre || 'Comediante en formación') + '</p>' +
+        '<p class="p-dip-texto">' + (completo
+          ? 'ha completado el programa completo del Taller de Stand-Up (' + totalM + ' módulos estudiados).'
+          : 'ha completado el ' + pctMod + ' % del programa (módulos estudiados) y sigue en camino.') + '</p>' +
+        '<table><tbody>' +
+        '<tr><th>Fecha</th><td>' + new Date().toLocaleDateString('es-ES', { day: '2-digit', month: 'long', year: 'numeric' }) + '</td></tr>' +
+        (carD ? '<tr><th>Nivel de carrera</th><td>' + carD.emoji + ' ' + carD.nombre + ' (' + (stD.xp || 0) + ' XP)</td></tr>' : '') +
+        '<tr><th>Trabajo registrado</th><td>' + stD.numRespuestas + ' respuestas de ejercicios (' + stD.ejercicios + ' ejercicios trabajados)</td></tr>' +
+        '<tr><th>Sesiones guiadas</th><td>' + stD.sesionesHechas + ' realizadas</td></tr>' +
+        '<tr><th>Cuaderno</th><td>' + stD.ideas + ' ideas · ' + stD.chistes + ' chistes · ' + stD.bits + ' bits · ' + stD.textos + ' textos</td></tr>' +
+        '</tbody></table>' +
+        '<p class="p-dip-foot">Documento generado localmente: refleja el trabajo registrado en este navegador, no una acreditación oficial.</p>' +
+        '</div>';
     }
     return html ? '<div class="print-doc">' + html + pie() + '</div>' : null;
   }
@@ -215,6 +239,10 @@
   E.export = function (spec) {
     var html = build(spec);
     if (!html) { UTIL.toast('No hay contenido que exportar.', 'err'); return; }
+    if (window.STORE) {
+      STORE.data.exportadoPdf = true;
+      STORE.scheduleSave();
+    }
     root().innerHTML = html;
     root().removeAttribute('aria-hidden');
     setTimeout(function () {

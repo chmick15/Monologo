@@ -68,9 +68,15 @@
       jokewebs: [],
       cadena: [],
       rutas: {},
+      xp: 0,
+      logros: {},
+      diario: {},
+      mision: { semana: '', pasos: [] },
+      ultimo: null,
+      exportadoPdf: false,
       progreso: { leidos: {}, sesiones: {}, modulos: {} },
       favoritos: {},
-      ajustes: { modo: 'estudio' }
+      ajustes: { modo: 'estudio', tema: 'claro', objetivoTipo: 'min', objetivoCant: 10 }
     };
   }
 
@@ -89,7 +95,13 @@
       if (k === 'persona' && typeof d[k] === 'object' && d[k] && !Array.isArray(d[k])) {
         out.persona = { campos: d[k].campos || {}, notas: d[k].notas || '', actualizado: d[k].actualizado || null };
       } else if (k === 'ajustes' && d[k] && typeof d[k] === 'object') {
-        out.ajustes = { modo: d[k].modo === 'practica' ? 'practica' : 'estudio' };
+        var cant = parseInt(d[k].objetivoCant, 10);
+        out.ajustes = {
+          modo: d[k].modo === 'practica' ? 'practica' : 'estudio',
+          tema: d[k].tema === 'oscuro' ? 'oscuro' : 'claro',
+          objetivoTipo: d[k].objetivoTipo === 'ejercicios' ? 'ejercicios' : 'min',
+          objetivoCant: (cant > 0 && cant <= 500) ? cant : 10
+        };
       } else if (k === 'meta' && d[k] && typeof d[k] === 'object') {
         out.meta = d[k];
       } else {
@@ -177,6 +189,16 @@
       var entry = { fecha: UTIL.nowISO(), campos: campos, eval: evalRes || {}, notas: notas || '' };
       ex.respuestas.push(entry);
       ex.borrador = {};
+      store._xp(15);
+      store.addDiario(0, 1);
+      var ref = window.RENDER && window.RENDER.byId ? window.RENDER.byId(id) : null;
+      store.data.ultimo = {
+        tipo: 'ejercicio',
+        ref: (ref && ref.ctx === 'sesion' ? '#/sesion/' + ref.padre.id : (ref && ref.ctx === 'modulo' ? '#/modulo/' + ref.padre.id : '#/creatividad')),
+        ancla: ref ? 'ex-' + ref.ex.id : '',
+        titulo: ref && ref.ex ? ref.ex.titulo : id,
+        fecha: UTIL.nowISO()
+      };
       store.scheduleSave();
       return entry;
     },
@@ -219,14 +241,17 @@
     isLeido: function (key) { return !!store.data.progreso.leidos[key]; },
     markLeido: function (key, val) {
       if (val === false) delete store.data.progreso.leidos[key];
-      else store.data.progreso.leidos[key] = UTIL.nowISO();
+      else {
+        if (!store.data.progreso.leidos[key]) store._xp(5);
+        store.data.progreso.leidos[key] = UTIL.nowISO();
+      }
       store.scheduleSave();
     },
     isSesionDone: function (sid) { return !!(store.data.progreso.sesiones[sid] && store.data.progreso.sesiones[sid].hecha); },
     toggleSesionDone: function (sid) {
       var s = store.data.progreso.sesiones[sid];
       if (s && s.hecha) { s.hecha = false; s.fecha = null; }
-      else { s = { hecha: true, fecha: UTIL.nowISO() }; }
+      else { s = { hecha: true, fecha: UTIL.nowISO() }; store._xp(15); }
       store.data.progreso.sesiones[sid] = s;
       store.scheduleSave();
       return s.hecha;
@@ -234,7 +259,7 @@
     isModuloDone: function (mid) { return !!store.data.progreso.modulos[mid]; },
     toggleModuloDone: function (mid) {
       if (store.data.progreso.modulos[mid]) delete store.data.progreso.modulos[mid];
-      else store.data.progreso.modulos[mid] = UTIL.nowISO();
+      else { store.data.progreso.modulos[mid] = UTIL.nowISO(); store._xp(20); }
       store.scheduleSave();
     },
 
@@ -247,6 +272,7 @@
         fecha: UTIL.nowISO(), modificado: UTIL.nowISO()
       };
       store.data.ideas.unshift(idea);
+      store._xp(5);
       store.scheduleSave();
       return idea;
     },
@@ -272,6 +298,7 @@
         fecha: UTIL.nowISO(), modificado: UTIL.nowISO()
       };
       store.data.chistes.unshift(c);
+      store._xp(5);
       store.scheduleSave();
       return c;
     },
@@ -297,6 +324,7 @@
         estado: obj.estado || 'Idea', fecha: UTIL.nowISO(), modificado: UTIL.nowISO()
       };
       store.data.bits.unshift(b);
+      store._xp(10);
       store.scheduleSave();
       return b;
     },
@@ -321,6 +349,8 @@
         creado: UTIL.nowISO(), modificado: UTIL.nowISO()
       };
       store.data.textos.unshift(t);
+      store._xp(10);
+      store.setUltimo({ tipo: 'texto', ref: '#/texto/' + t.id, titulo: t.titulo, fecha: UTIL.nowISO() });
       store.scheduleSave();
       return t;
     },
@@ -329,9 +359,11 @@
       if (!t) return null;
       if (campos.contenido !== undefined && campos.contenido !== t.contenido && t.contenido.trim() !== '') {
         t.versiones.push({ fecha: t.modificado, contenido: t.contenido, titulo: t.titulo, estado: t.estado });
+        store._xp(10);
       }
       Object.keys(campos).forEach(function (k) { t[k] = campos[k]; });
       t.modificado = UTIL.nowISO();
+      store.setUltimo({ tipo: 'texto', ref: '#/texto/' + id, titulo: t.titulo, fecha: UTIL.nowISO() });
       store.scheduleSave();
       return t;
     },
@@ -375,6 +407,7 @@
         items: obj.items || [], notas: obj.notas || '', fecha: UTIL.nowISO(), modificado: UTIL.nowISO()
       };
       store.data.sets.unshift(s);
+      store._xp(10);
       store.scheduleSave();
       return s;
     },
@@ -398,6 +431,7 @@
         tipos: obj.tipos || {}, creado: UTIL.nowISO(), modificado: UTIL.nowISO()
       };
       store.data.analisis.unshift(a);
+      store._xp(10);
       store.scheduleSave();
       return a;
     },
@@ -421,6 +455,7 @@
         items: obj.items || [], notas: obj.notas || '', creado: UTIL.nowISO(), modificado: UTIL.nowISO()
       };
       store.data.setlists.unshift(s);
+      store._xp(20);
       store.scheduleSave();
       return s;
     },
@@ -444,6 +479,7 @@
         colisiones: obj.colisiones || [], creado: UTIL.nowISO(), modificado: UTIL.nowISO()
       };
       store.data.jokewebs.unshift(w);
+      store._xp(10);
       store.scheduleSave();
       return w;
     },
@@ -463,7 +499,7 @@
     toggleCadena: function (fecha) {
       var arr = store.data.cadena || (store.data.cadena = []);
       var i = arr.indexOf(fecha);
-      if (i >= 0) arr.splice(i, 1); else arr.push(fecha);
+      if (i >= 0) arr.splice(i, 1); else { arr.push(fecha); store._xp(5); }
       arr.sort();
       store.scheduleSave();
       return i < 0;
@@ -472,10 +508,73 @@
       var r = store.data.rutas || (store.data.rutas = {});
       var arr = r[rutaId] || (r[rutaId] = []);
       var i = arr.indexOf(pasoKey);
-      if (done && i < 0) { arr.push(pasoKey); store.scheduleSave(); }
+      if (done && i < 0) { arr.push(pasoKey); store._xp(15); store.scheduleSave(); }
       if (!done && i >= 0) { arr.splice(i, 1); store.scheduleSave(); }
       return arr;
     },
+
+    /* ---------- Carrera: XP, niveles, logros, diario, misión ---------- */
+    _xp: function (n) {
+      store.data.xp = (store.data.xp || 0) + n;
+      store.scheduleSave();
+      store.checkCarrera();
+    },
+    isoDayLocal: function () {
+      var d = new Date();
+      var p = function (n) { return (n < 10 ? '0' : '') + n; };
+      return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate());
+    },
+    addDiario: function (min, ej) {
+      var k = store.isoDayLocal();
+      var dd = store.data.diario || (store.data.diario = {});
+      var hoy = dd[k] || { min: 0, ej: 0 };
+      hoy.min = (hoy.min || 0) + (min || 0);
+      hoy.ej = (hoy.ej || 0) + (ej || 0);
+      dd[k] = hoy;
+      store.scheduleSave();
+      return hoy;
+    },
+    nivel: function () {
+      if (window.CARRERA) return window.CARRERA.nivelDe(store.data.xp || 0);
+      return { i: 0, nombre: 'Open mic', emoji: '🎤', min: 0, xp: store.data.xp || 0, siguiente: null, pct: 0 };
+    },
+    checkCarrera: function () {
+      if (!window.CARRERA) return;
+      var nuevos = [];
+      try { nuevos = window.CARRERA.evaluar(store) || []; } catch (e) { return; }
+      var self = this;
+      nuevos.forEach(function (id) { store.unlockLogro(id); });
+    },
+    unlockLogro: function (id) {
+      store.data.logros = store.data.logros || {};
+      if (store.data.logros[id]) return false;
+      store.data.logros[id] = UTIL.nowISO();
+      store.data.xp = (store.data.xp || 0) + 20;
+      store.scheduleSave();
+      var def = window.CARRERA && window.CARRERA.logroDe(id);
+      UTIL.toast((def ? def.emoji + ' ' : '🏅 ') + 'Logro desbloqueado: ' + (def ? def.titulo : id) + ' (+20 XP)');
+      return true;
+    },
+    getMision: function () {
+      if (!window.CARRERA) return { semana: '', pasos: [] };
+      var sem = window.CARRERA.semanaActual();
+      var m = store.data.mision || { semana: '', pasos: [] };
+      if (m.semana !== sem || !Array.isArray(m.pasos) || !m.pasos.length) {
+        m = { semana: sem, pasos: window.CARRERA.generarMision(store.data) };
+        store.data.mision = m;
+        store.scheduleSave();
+      }
+      return m;
+    },
+    toggleMisionPaso: function (i) {
+      var m = store.data.mision;
+      if (!m || !m.pasos[i]) return null;
+      m.pasos[i].done = !m.pasos[i].done;
+      if (m.pasos[i].done) store._xp(10);
+      store.scheduleSave();
+      return m.pasos[i];
+    },
+    setUltimo: function (o) { store.data.ultimo = o; store.scheduleSave(); },
 
     /* ---------- Estadísticas ---------- */
     stats: function () {
@@ -529,7 +628,10 @@
         seccionesLeidas: leidos,
         medias: medias,
         serie: serie,
-        favoritos: Object.keys(d.favoritos).length
+        favoritos: Object.keys(d.favoritos).length,
+        xp: d.xp || 0,
+        logros: Object.keys(d.logros || {}).length,
+        hoy: (d.diario || {})[store.isoDayLocal()] || { min: 0, ej: 0 }
       };
     },
 

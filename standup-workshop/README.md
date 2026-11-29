@@ -1,6 +1,6 @@
 # Taller de Stand-Up — Laboratorio personal de escritura de comedia
 
-Aplicación web **100 % local, interactiva y en español** para aprender a escribir stand-up desde cero: manual, curso de 18 módulos, programa guiado de 8 sesiones, taller de creatividad (56 ejercicios), cuaderno personal con historial de versiones, herramientas para preparar sets de 2, 5, 10 y 15 minutos y un banco de herramientas de análisis y estructura (analizador de textos con pastillas, constructor de set lists, telarañas de chistes y gráficas de evolución).
+Aplicación web **100 % local, interactiva y en español** para aprender a escribir stand-up desde cero: manual, curso de 18 módulos, programa guiado de 8 sesiones, taller de creatividad (56 ejercicios), cuaderno personal con historial de versiones, herramientas para preparar sets de 2, 5, 10 y 15 minutos y un banco de herramientas de análisis y estructura (analizador de textos con pastillas, constructor de set lists, telarañas de chistes y gráficas de evolución) con gamificación ligera: XP por escribir, niveles de carrera (Open mic → Headliner), 20 logros, nivel de formación calculado, misión semanal y objetivo diario.
 
 Sin cuentas, sin backend, sin APIs externas. Todo lo que escribes se guarda en tu propio navegador.
 
@@ -40,9 +40,10 @@ No se necesita conexión a internet: no hay fuentes, librerías ni recursos exte
 | **Set lists** (Herramientas) | Constructor de set lists con catálogo de tu material (bits, chistes, textos, ideas), duración y energía por elemento, curva de energía SVG, comprobaciones automáticas (apertura floja, cierre sin marcar, total fuera del objetivo) y notas del día. |
 | **Rutas de aprendizaje** | 4 recorridos con progresión e hitos: Desde cero (12 semanas), Primer mic en 30 días, Los hilos de Pugliese (recorrido por colores: tópicos, actitud, premisa, persona escénica, el chiste) y Kit de rescate (1 semana). Cada paso enlaza su módulo o herramienta y se marca al completarse; el progreso se guarda y se muestra en cada ruta. |
 | **Joke Web** (Herramientas) | Telaraña de chistes según Sally Holloway: tema al centro, hasta 10 ramas, colisiones entre ramas convertibles en chistes y envío directo al banco de ideas. |
+| **Mi carrera** (en Mi evolución) | XP, nivel de carrera con barra de progreso, vitrina de 20 logros y diploma/certificado exportable a PDF. |
 | **Mi evolución** | Estadísticas locales y gráficos sencillos (barras por criterio, línea de evolución de la media de autoevaluación, actividad mensual de respuestas evaluadas) y cadena de práctica estilo Seinfeld: rejilla de 35 días marcables con racha, récord y total. |
 | **Bibliografía** | Fuentes reales verificadas y sección «Cómo está construido este curso». |
-| **Ajustes** | Exportar/importar copia JSON, exportar a PDF, documentación de guardado y reinicio con doble confirmación. |
+| **Ajustes** | Tema claro/modo escenario, exportar/importar copia JSON, exportar a PDF, documentación de guardado y reinicio con doble confirmación. |
 
 ### Herramientas transversales
 
@@ -76,7 +77,7 @@ standup-workshop/
 ├── taller-standup-unsoloarchivo.html   Versión todo-en-uno: mismo código con CSS y JS incrustados (370 KB, cero dependencias externas). Basta con descargar ese único archivo y abrirlo; no necesita la carpeta js/ ni styles.css.
 ├── README.md             Este archivo
 ├── test-store.node.js    Prueba de persistencia fuera del navegador (solo desarrollo)
-├── test-carga.node.js    Prueba de carga de los 23 scripts con DOM simulado (solo desarrollo)
+├── test-carga.node.js    Prueba de carga de los 24 scripts con DOM simulado (solo desarrollo)
 └── js/
     ├── data/             Contenido pedagógico (datos, no lógica)
     │   ├── modulos-a.js … modulos-g.js   Módulos 1–18
@@ -85,6 +86,7 @@ standup-workshop/
     │   ├── creatividad.js  Los 56 ejercicios de creatividad
     │   └── biblio.js       Bibliografía y transparencia pedagógica
     ├── store.js          Persistencia (localStorage) y capa de datos
+    ├── carrera.js        XP, niveles de carrera, logros y misión semanal
     ├── render.js         Motor de tarjetas de ejercicio
     ├── course.js         Vistas de curso, sesiones, mecanismos, sets y bibliografía
     ├── creativity.js     Creatividad diaria: filtros, aleatorio, lista
@@ -116,7 +118,7 @@ Requieren Node.js; no son parte de la aplicación y pueden borrarse sin afectarl
 
 ```bash
 node test-store.node.js   # 32 comprobaciones de la capa de persistencia
-node test-carga.node.js   # carga de los 23 scripts en orden con DOM simulado
+node test-carga.node.js   # carga de los 24 scripts en orden con DOM simulado
 ```
 
 Las interacciones puramente de navegador (diálogo de impresión/PDF, descarga del JSON, `confirm()` de borrados, temporizador en tiempo real, layout responsivo) solo pueden verificarse abriendo la aplicación en un navegador; no hay ninguna automatizada para ellas.

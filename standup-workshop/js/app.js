@@ -20,6 +20,7 @@
   window.TIMER = {
     start: function (seconds, label) {
       timer.total = seconds; timer.rest = seconds; timer.running = true;
+      if (window.STORE) STORE.addDiario(Math.round(seconds / 60), 0);
       clearInterval(timer.t);
       timerWidget().hidden = false;
       timerPaint();
@@ -77,6 +78,33 @@
     applyMode();
   }
 
+  /* ================= Tema claro / modo escenario ================= */
+  function applyTema() {
+    var tema = STORE.data.ajustes.tema || 'claro';
+    document.body.classList.toggle('tema-oscuro', tema === 'oscuro');
+    var btn = document.getElementById('btn-tema');
+    if (btn) {
+      btn.textContent = tema === 'oscuro' ? '\u2600\uFE0F' : '\uD83C\uDFAD';
+      btn.title = tema === 'oscuro' ? 'Volver al modo claro' : 'Modo escenario (tema oscuro)';
+      btn.setAttribute('aria-pressed', tema === 'oscuro' ? 'true' : 'false');
+    }
+  }
+
+  function initTemaToggle() {
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'btn btn-ghost btn-sm';
+    btn.id = 'btn-tema';
+    btn.addEventListener('click', function () {
+      STORE.data.ajustes.tema = STORE.data.ajustes.tema === 'oscuro' ? 'claro' : 'oscuro';
+      STORE.scheduleSave();
+      applyTema();
+      UTIL.toast(STORE.data.ajustes.tema === 'oscuro' ? 'Modo escenario: luces bajadas.' : 'Modo claro: luces subidas.');
+    });
+    document.querySelector('.topbar-tools').insertBefore(btn, document.getElementById('save-indicator'));
+    applyTema();
+  }
+
   /* ================= Navegación ================= */
   var ROUTES = {
     'inicio': function (a) { A.renderInicio(view, a); },
@@ -120,6 +148,13 @@
     });
     closeSidebar();
     view.focus({ preventScroll: true });
+    view.classList.remove('view-anim');
+    void view.offsetWidth;
+    view.classList.add('view-anim');
+    if (name === 'texto' && arg) {
+      var ta = view.querySelector('textarea');
+      if (ta) ta.focus();
+    }
   }
 
   function closeSidebar() {
@@ -159,36 +194,96 @@
     var sinResponder = window.DATA.creatividad.filter(function (ex) { return !(STORE.getEx(ex.id).respuestas || []).length; });
     var recomendado = sinResponder.length ? sinResponder[Math.floor(Math.random() * sinResponder.length)] : window.DATA.creatividad[Math.floor(Math.random() * window.DATA.creatividad.length)];
     var pct = Math.round(((st.modulosLeidos + st.sesionesHechas) / (window.DATA.modulos.length + window.DATA.sesiones.length)) * 100);
+    var car = window.CARRERA ? window.CARRERA.nivelDe(st.xp || 0) : null;
+    var nivG = window.CARRERA ? window.CARRERA.nivelGlobal(st) : { pct: pct, nombre: '' };
+    var aj = STORE.data.ajustes;
+    var cant = aj.objetivoCant || 10;
+    var hecho = aj.objetivoTipo === 'ejercicios' ? (st.hoy.ej || 0) : (st.hoy.min || 0);
+    var pctObj = Math.min(100, Math.round((hecho / cant) * 100));
+    var mision = STORE.getMision();
+    var ultimo = STORE.data.ultimo;
+    var objetivoPista = aj.objetivoTipo === 'ejercicios'
+      ? hecho + ' de ' + cant + ' ejercicio(s) con respuesta hoy'
+      : hecho + ' de ' + cant + ' min con temporizador hoy';
 
     viewEl.innerHTML =
-      '<header class="page-head"><p class="page-kicker">Bienvenida</p>' +
+      '<header class="page-head"><p class="page-kicker">Bienvenida' +
+      (nivG.nombre ? ' \u00b7 Nivel de formaci\u00f3n: <strong>' + nivG.nombre + '</strong> (' + nivG.pct + ' % del programa)' : '') + '</p>' +
       '<h2>Tu laboratorio de escritura de stand-up</h2>' +
-      '<p class="page-sub">Todo funciona en local, sin cuentas ni servidores: lo que escribas se queda en este navegador y sobrevive al reinicio.</p></header>' +
+      (car ? '<p class="page-sub carrera-linea"><span class="carrera-emoji">' + car.emoji + '</span> <strong>' + car.nombre + '</strong> \u00b7 ' + car.xp + ' XP \u00b7 nivel ' + (car.i + 1) + ' de ' + window.CARRERA.NIVELES.length + ' de la carrera. Todo funciona en local, sin cuentas ni servidores: lo que escribas se queda en este navegador y sobrevive al reinicio.</p>'
+           : '<p class="page-sub">Todo funciona en local, sin cuentas ni servidores: lo que escribas se queda en este navegador y sobrevive al reinicio.</p>') + '</header>' +
       '<section class="home-progress"><div class="progress-label"><span>Progreso general del programa</span><span>' + pct + ' %</span></div>' +
       '<div class="progress-track"><div class="progress-fill" style="width:' + pct + '%"></div></div>' +
-      '<p class="muted">' + st.numRespuestas + ' respuestas guardadas · ' + st.ejercicios + ' de ' + totalEj + ' ejercicios trabajados · ' + st.sesionesHechas + '/' + window.DATA.sesiones.length + ' sesiones</p></section>' +
+      '<p class="muted">' + st.numRespuestas + ' respuestas guardadas \u00b7 ' + st.ejercicios + ' de ' + totalEj + ' ejercicios trabajados \u00b7 ' + st.sesionesHechas + '/' + window.DATA.sesiones.length + ' sesiones</p></section>' +
+      '<section class="section escribir-hoy"><h3>\uD83C\uDFA4 Escribe hoy</h3><div class="section-body">' +
+      '<div class="objetivo-row">' +
+      '<div class="objetivo-config no-print">' +
+      '<label>Objetivo diario <select id="obj-tipo"><option value="min"' + (aj.objetivoTipo === 'min' ? ' selected' : '') + '>minutos de escritura</option><option value="ejercicios"' + (aj.objetivoTipo === 'ejercicios' ? ' selected' : '') + '>ejercicios</option></select></label>' +
+      '<label>cantidad <input id="obj-cant" type="number" min="1" max="500" value="' + cant + '"></label>' +
+      '</div>' +
+      '<span class="chip" id="obj-estado">' + objetivoPista + '</span>' +
+      '</div>' +
+      '<div class="progress-track"><div class="progress-fill" style="width:' + pctObj + '%"></div></div>' +
+      '<div class="nb-actions" style="margin-top:10px">' +
+      '<button type="button" class="btn" data-sorprendeme>\uD83C\uDFA4 Sorpr\u00e9ndeme: ejercicio aleatorio + 5 min de reloj</button>' +
+      '<span class="muted">La constancia vale m\u00e1s que la inspiraci\u00f3n: marca tus d\u00edas en la <a href="#/evolucion">cadena de pr\u00e1ctica</a>.</span>' +
+      '</div>' +
+      '</div></section>' +
       '<div class="home-cards">' +
+      (ultimo ? '<article class="home-card"><h3>Contin\u00faa donde lo dejaste</h3>' +
+      '<p><strong>' + UTIL.esc(ultimo.titulo || '') + '</strong><br><span class="muted">' + UTIL.fmtDate(ultimo.fecha) + '</span></p>' +
+      '<a class="btn btn-ghost" href="' + UTIL.esc(ultimo.ref || '#/inicio') + '">Abrir</a></article>' : '') +
       '<article class="home-card"><h3>Continuar</h3>' +
-      '<p>Sesión ' + (idx + 1) + ': <strong>' + UTIL.esc(siguiente.titulo) + '</strong> (' + UTIL.esc(siguiente.duracion) + ')</p>' +
-      '<a class="btn" href="#/sesion/' + siguiente.id + '">Abrir la sesión</a></article>' +
+      '<p>Sesi\u00f3n ' + (idx + 1) + ': <strong>' + UTIL.esc(siguiente.titulo) + '</strong> (' + UTIL.esc(siguiente.duracion) + ')</p>' +
+      '<a class="btn" href="#/sesion/' + siguiente.id + '">Abrir la sesi\u00f3n</a></article>' +
       '<article class="home-card"><h3>Ejercicio recomendado</h3>' +
-      '<p><strong>' + UTIL.esc(recomendado.titulo) + '</strong><br>' + UTIL.esc(recomendado.cat) + ' · ' + UTIL.esc(recomendado.nivel) + ' · ' + UTIL.esc(recomendado.duracion) + '</p>' +
+      '<p><strong>' + UTIL.esc(recomendado.titulo) + '</strong><br>' + UTIL.esc(recomendado.cat) + ' \u00b7 ' + UTIL.esc(recomendado.nivel) + ' \u00b7 ' + UTIL.esc(recomendado.duracion) + '</p>' +
       '<a class="btn btn-ghost" href="#/creatividad">Ir a creatividad</a></article>' +
-      '<article class="home-card"><h3>Acceso rápido al cuaderno</h3>' +
-      '<p>' + st.ideas + ' ideas · ' + st.chistes + ' chistes · ' + st.bits + ' bits<br>' + st.textos + ' textos · ' + st.sets + ' sets</p>' +
+      '<article class="home-card"><h3>Acceso r\u00e1pido al cuaderno</h3>' +
+      '<p>' + st.ideas + ' ideas \u00b7 ' + st.chistes + ' chistes \u00b7 ' + st.bits + ' bits<br>' + st.textos + ' textos \u00b7 ' + st.sets + ' sets</p>' +
       '<a class="btn btn-ghost" href="#/ideas">Abrir banco de ideas</a></article>' +
       '</div>' +
-      '<section class="section"><h3>Por dónde empezar</h3><div class="section-body">' +
-      '<ol><li>Lee <a href="#/recorrido">el recorrido</a> y abre la <strong>Sesión 1</strong>: es el taller completo (90–120 min) y te deja con tu primer texto.</li>' +
+      '<section class="section mision-semanal"><h3>\uD83C\uDFAF Misi\u00f3n semanal \u00b7 ' + UTIL.esc(mision.semana || '') + '</h3><div class="section-body">' +
+      mision.pasos.map(function (p, i) {
+        return '<label class="mision-paso' + (p.done ? ' done' : '') + '"><input type="checkbox" data-mision="' + i + '"' + (p.done ? ' checked' : '') + '> <span><strong>' + UTIL.esc(p.t) + '</strong> <em class="muted">' + UTIL.esc(p.pista || '') + '</em></span></label>';
+      }).join('') +
+      '<p class="muted">Se renuevan cada semana y se generan con tus propios temas. Cada paso completado: +10 XP.</p>' +
+      '</div></section>' +
+      '<section class="section"><h3>Por d\u00f3nde empezar</h3><div class="section-body">' +
+      '<ol><li>Lee <a href="#/recorrido">el recorrido</a> y abre la <strong>Sesi\u00f3n 1</strong>: es el taller completo (90\u2013120 min) y te deja con tu primer texto.</li>' +
       '<li>Si prefieres calentar, haz un <a href="#/creatividad">ejercicio corto de creatividad</a>.</li>' +
-      '<li>Estudia los <a href="#/curso">módulos</a> a tu ritmo; cada teoría viene con ejercicios y ejemplos.</li>' +
+      '<li>Estudia los <a href="#/curso">m\u00f3dulos</a> a tu ritmo; cada teor\u00eda viene con ejercicios y ejemplos.</li>' +
       '<li>Anota absolutamente todo en el <a href="#/ideas">banco de ideas</a>: la materia prima se pierde si no se captura.</li>' +
       '<li>Antes de escribir en serio, exporta una <a href="#/ajustes">copia JSON</a> de seguridad.</li></ol>' +
       '</div></section>';
 
+    viewEl.querySelector('#obj-tipo').value = aj.objetivoTipo;
+    viewEl.querySelector('#obj-cant').value = cant;
+    viewEl.querySelector('#obj-tipo').addEventListener('change', function () {
+      STORE.data.ajustes.objetivoTipo = this.value === 'ejercicios' ? 'ejercicios' : 'min';
+      STORE.scheduleSave();
+      A.renderInicio(viewEl, actionsEl);
+    });
+    viewEl.querySelector('#obj-cant').addEventListener('change', function () {
+      var v = parseInt(this.value, 10);
+      if (v > 0 && v <= 500) { STORE.data.ajustes.objetivoCant = v; STORE.scheduleSave(); }
+      A.renderInicio(viewEl, actionsEl);
+    });
+    var btnS = viewEl.querySelector('[data-sorprendeme]');
+    if (btnS) btnS.addEventListener('click', function () {
+      window.__sorprendeme = true;
+      if (window.location.hash === '#/creatividad') CREATIVITY.render(viewEl, actionsEl);
+      else window.location.hash = '#/creatividad';
+    });
+    viewEl.querySelectorAll('[data-mision]').forEach(function (cb) {
+      cb.addEventListener('change', function () {
+        STORE.toggleMisionPaso(parseInt(this.getAttribute('data-mision'), 10));
+        A.renderInicio(viewEl, actionsEl);
+      });
+    });
+
     EXPORTER.mount(actionsEl, { type: 'progreso', titulo: 'Resumen de progreso' });
   };
-
   /* ================= Ajustes y exportación ================= */
   A.renderAjustes = function (viewEl, actionsEl) {
     viewEl.innerHTML =
@@ -208,6 +303,15 @@
       '</select></label>' +
       '</div>' +
       '<p class="muted" id="import-info"></p>' +
+      '</div></section>' +
+      '<section class="section"><h3>Apariencia</h3><div class="section-body">' +
+      '<div class="form-grid">' +
+      '<label>Tema<select id="tema-select">' +
+      '<option value="claro"' + (STORE.data.ajustes.tema !== 'oscuro' ? ' selected' : '') + '>Claro (luz de día)</option>' +
+      '<option value="oscuro"' + (STORE.data.ajustes.tema === 'oscuro' ? ' selected' : '') + '>Modo escenario (oscuro)</option>' +
+      '</select></label>' +
+      '</div>' +
+      '<p class="muted">También puedes alternar con el botón 🎭 de la barra superior.</p>' +
       '</div></section>' +
       '<section class="section"><h3>Exportación PDF</h3><div class="section-body"><div class="nb-actions">' +
       '<button type="button" class="btn btn-ghost" data-pdf-cuaderno>PDF: cuaderno completo</button>' +
@@ -272,6 +376,12 @@
         }
       };
       reader.readAsText(file);
+    });
+
+    viewEl.querySelector('#tema-select').addEventListener('change', function () {
+      STORE.data.ajustes.tema = this.value === 'oscuro' ? 'oscuro' : 'claro';
+      STORE.scheduleSave();
+      applyTema();
     });
 
     viewEl.querySelector('[data-pdf-cuaderno]').addEventListener('click', function () { EXPORTER.export({ type: 'cuaderno' }); });
@@ -381,6 +491,7 @@
     initSidebar();
     initTimerWidget();
     initModeToggle();
+    initTemaToggle();
     initSearch();
     window.addEventListener('hashchange', route);
     route();

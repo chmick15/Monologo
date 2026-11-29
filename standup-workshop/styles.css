@@ -816,3 +816,117 @@ body.mode-study .only-practice { display: block; }
 .chain-day:hover { border-color: #663399; }
 .chain-day.on { background: #2e7d32; border-color: #2e7d32; color: #fff; font-weight: 700; }
 .chain-stats { font-size: .85rem; color: #555; margin: 8px 0; }
+
+/* ---------- Tema claro (por defecto) y Modo escenario ---------- */
+body.tema-oscuro {
+  --bg: #151119;
+  --bg-card: #1f1826;
+  --bg-inset: #2a2133;
+  --ink: #ece5f2;
+  --ink-soft: #b7adc4;
+  --ink-faint: #877c98;
+  --accent: #b184e8;
+  --accent-soft: #372848;
+  --accent-line: #5c4678;
+  --line: #382f45;
+  --line-strong: #4d4059;
+  --ok: #63bd85;
+  --warn: #d9a45b;
+  --err: #d97b6c;
+  --shadow: 0 1px 3px rgba(0, 0, 0, .45), 0 6px 18px rgba(0, 0, 0, .35);
+}
+body.tema-oscuro input,
+body.tema-oscuro textarea,
+body.tema-oscuro select { background: #241c2d; color: var(--ink); border-color: var(--line-strong); }
+body.tema-oscuro input::placeholder,
+body.tema-oscuro textarea::placeholder { color: var(--ink-faint); }
+body.tema-oscuro .rt-card,
+body.tema-oscuro .sl-row,
+body.tema-oscuro .jw-rama,
+body.tema-oscuro .jw-web,
+body.tema-oscuro .rt-uso,
+body.tema-oscuro .rt-paso,
+body.tema-oscuro .chain-day,
+body.tema-oscuro .mech-ejemplo,
+body.tema-oscuro .mision-paso,
+body.tema-oscuro .prev-answers .prev-card,
+body.tema-oscuro .an-frase,
+body.tema-oscuro .an-tipos .an-tipo,
+body.tema-oscuro .logro { background: var(--bg-card); border-color: var(--line); }
+body.tema-oscuro .jw-centro { background: var(--accent); color: #171219; }
+body.tema-oscuro .btn { color: inherit; }
+body.tema-oscuro .btn:not(.btn-ghost):not(.btn-danger) { background: var(--accent); color: #171219; }
+body.tema-oscuro .btn-ghost { border-color: var(--line-strong); }
+body.tema-oscuro img { filter: brightness(.85); }
+body.tema-oscuro .toast { background: var(--bg-card); color: var(--ink); border: 1px solid var(--line-strong); }
+
+/* ---------- Micrófonos de progreso ---------- */
+.rec-mic { font-size: 1.05rem; filter: grayscale(1); opacity: .35; }
+.rec-mic.on { filter: none; opacity: 1; }
+.nav-list a.active::before { content: '\1F3A4 '; font-size: .8em; }
+.rt-check {
+  background: none; border: 1px solid var(--line-strong); border-radius: 999px;
+  width: 34px; height: 34px; min-width: 34px; font-size: 1.05rem; cursor: pointer;
+  color: var(--ink-faint); line-height: 1;
+}
+.rt-check:hover { border-color: var(--accent); color: var(--accent); }
+.rt-check.on { border-color: var(--accent); background: var(--accent-soft); color: inherit; filter: none; opacity: 1; }
+
+/* ---------- Mi carrera (XP, niveles, logros) ---------- */
+.carrera-linea { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.carrera-emoji { font-size: 1.4rem; }
+.carrera-nivel { font-size: 1.05rem; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.xp-bar { background: var(--bg-inset); border-radius: 999px; height: 12px; overflow: hidden; margin: 6px 0; }
+.xp-fill { background: linear-gradient(90deg, var(--accent), var(--accent-line)); height: 100%; }
+.nivel-global { font-size: .92rem; color: var(--ink-soft); margin: .3rem 0 0; }
+.logros-titulo { margin: 14px 0 8px; font-family: var(--serif); }
+.logros-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 8px; }
+.logro {
+  display: flex; align-items: center; gap: 8px; padding: 8px 10px;
+  border: 1px solid var(--line); border-radius: 10px; background: var(--bg-card);
+  filter: grayscale(1); opacity: .45;
+}
+.logro.on { filter: none; opacity: 1; border-color: var(--accent-line); background: var(--accent-soft); }
+.logro-emoji { font-size: 1.25rem; }
+.logro-txt { display: flex; flex-direction: column; line-height: 1.25; }
+.logro-txt strong { font-size: .85rem; }
+.logro-txt em { font-size: .72rem; color: var(--ink-soft); font-style: normal; }
+
+/* ---------- Escribe hoy: objetivo y misión ---------- */
+.objetivo-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 8px; }
+.objetivo-config { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.objetivo-config label { display: inline-flex; align-items: center; gap: 6px; font-size: .88rem; }
+.objetivo-config input { width: 70px; }
+.mision-paso {
+  display: flex; align-items: flex-start; gap: 8px; padding: 9px 12px;
+  border: 1px solid var(--line); border-radius: 10px; margin-bottom: 6px; background: var(--bg-card);
+}
+.mision-paso.done { border-color: var(--ok); background: color-mix(in srgb, var(--ok) 8%, transparent); }
+.mision-paso input { margin-top: 3px; }
+.mision-paso em { display: block; font-size: .8rem; }
+
+/* ---------- Micro-UX ---------- */
+.view-anim { animation: viewIn .25s ease both; }
+@keyframes viewIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+.chain-day.on, .rt-check.on, .mision-paso input:checked ~ span { animation: pulseOn .3s ease; }
+@keyframes pulseOn {
+  0% { transform: scale(.75); }
+  60% { transform: scale(1.12); }
+  100% { transform: scale(1); }
+}
+
+/* ---------- Diploma (impresión) ---------- */
+.p-diploma {
+  border: 3px double #663399; border-radius: 14px; padding: 42px 36px;
+  text-align: center; margin: 26px 0; background: #fffdf8;
+}
+.p-diploma table { text-align: left; margin: 22px auto; max-width: 560px; }
+.p-dip-kicker { text-transform: uppercase; letter-spacing: .14em; font-size: .75rem; color: #5b554a; margin: 0; }
+.p-dip-titulo { font-family: var(--serif); font-size: 2rem; margin: 14px 0 6px; color: #663399; }
+.p-dip-nombre { font-family: var(--serif); font-size: 1.5rem; font-style: italic; border-bottom: 1px solid #cfc4a9; display: inline-block; padding: 0 26px 6px; margin: 12px 0; }
+.p-dip-texto { max-width: 480px; margin: 0 auto; }
+.p-dip-foot { font-size: .78rem; color: #8a8272; margin-top: 22px; }
+body.tema-oscuro .p-diploma { background: #fffdf8; color: #2e2b26; }
