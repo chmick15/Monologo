@@ -405,82 +405,334 @@
     var panel = document.getElementById('search-panel');
     var input = document.getElementById('search-input');
     var results = document.getElementById('search-results');
+    var filtroEl = document.getElementById('search-filtros');
+    var filtro = 'todo';
+    var items = [];
+    var activo = -1;
+    var lastQ = '';
+    var INDICE = null;
 
-    document.getElementById('btn-buscar').addEventListener('click', function () {
-      panel.hidden = !panel.hidden;
-      if (!panel.hidden) input.focus();
-    });
-    document.addEventListener('keydown', function (e) {
-      if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
-        e.preventDefault();
-        panel.hidden = !panel.hidden;
-        if (!panel.hidden) input.focus();
+    function norm(s) {
+      return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    }
+    function normMap(s) {
+      var decomp = String(s || '').toLowerCase().normalize('NFD');
+      var n = '', map = [], i, ch;
+      for (i = 0; i < decomp.length; i++) {
+        ch = decomp.charAt(i);
+        if (ch >= '\u0300' && ch <= '\u036f') continue;
+        n += ch; map.push(i);
       }
-      if (e.key === 'Escape' && !panel.hidden) { panel.hidden = true; }
-    });
-
-    input.addEventListener('input', UTIL.debounce(function () {
-      var q = input.value.trim().toLowerCase();
-      if (q.length < 2) { results.innerHTML = '<p class="muted">Escribe al menos 2 letras.</p>'; return; }
-      var hits = [];
-
-      function check(tipo, pagina, titulo, texto, anchor) {
-        if (texto && String(texto).toLowerCase().indexOf(q) !== -1) {
-          hits.push({ tipo: tipo, pagina: pagina, titulo: titulo, resumen: String(texto).slice(0, 120), anchor: anchor });
+      return { norm: n, map: map };
+    }
+    function palabras(q) {
+      return norm(q).split(/[^a-z0-9]+/).filter(function (w) { return w.length > 0; });
+    }
+    function lev(a, b) {
+      var m = a.length, n = b.length, prev = [], cur = [], i, j;
+      if (!m) return n;
+      if (!n) return m;
+      for (j = 0; j <= n; j++) prev[j] = j;
+      for (i = 1; i <= m; i++) {
+        cur = [i];
+        for (j = 1; j <= n; j++) {
+          cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a.charAt(i - 1) === b.charAt(j - 1) ? 0 : 1));
         }
+        prev = cur;
       }
+      return prev[n];
+    }
+    function hl(text, words) {
+      var nm = normMap(text), ranges = [], start, idx, k, last;
+      words.forEach(function (w) {
+        start = 0;
+        while ((idx = nm.norm.indexOf(w, start)) !== -1) {
+          ranges.push([nm.map[idx], nm.map[idx + w.length - 1] + 1]);
+          start = idx + w.length;
+        }
+      });
+      if (!ranges.length) return UTIL.esc(text);
+      ranges.sort(function (x, y) { return x[0] - y[0]; });
+      var merged = [ranges[0]];
+      for (k = 1; k < ranges.length; k++) {
+        last = merged[merged.length - 1];
+        if (ranges[k][0] <= last[1]) last[1] = Math.max(last[1], ranges[k][1]);
+        else merged.push(ranges[k]);
+      }
+      var out = '', pos = 0;
+      merged.forEach(function (r) {
+        if (r[0] > pos) out += UTIL.esc(text.slice(pos, r[0]));
+        out += '<mark>' + UTIL.esc(text.slice(r[0], r[1])) + '</mark>';
+        pos = r[1];
+      });
+      if (pos < text.length) out += UTIL.esc(text.slice(pos));
+      return out;
+    }
+    function snippet(text, words) {
+      var s = String(text || '').replace(/\s+/g, ' ').trim();
+      if (s.length <= 170) return s;
+      var nm = normMap(s), first = -1, i;
+      for (i = 0; i < words.length && first === -1; i++) first = nm.norm.indexOf(words[i]);
+      var center = first === -1 ? 60 : nm.map[Math.max(0, first)];
+      var from = Math.max(0, center - 50);
+      return (from > 0 ? '…' : '') + s.slice(from, from + 170) + (from + 170 < s.length ? '…' : '');
+    }
+    function flatStrings(o, out) {
+      if (o == null) return out;
+      var t = typeof o;
+      if (t === 'string') { out.push(o); return out; }
+      if (t === 'number' || t === 'boolean') { out.push(String(o)); return out; }
+      if (Array.isArray(o)) { o.forEach(function (x) { flatStrings(x, out); }); return out; }
+      if (t === 'object') {
+        Object.keys(o).forEach(function (k) {
+          if (k === 'fields' || k === 'enlace' || k === 'etiquetaEnlace' || k === 'tipos') return;
+          flatStrings(o[k], out);
+        });
+      }
+      return out;
+    }
+    function blobDe(o, skip) {
+      var parts = [];
+      Object.keys(o || {}).forEach(function (k) {
+        if ((skip || []).indexOf(k) < 0) flatStrings(o[k], parts);
+      });
+      return parts.join(' · ');
+    }
+    function matchBlob(blob, words) {
+      if (!words.length) return false;
+      var nb = norm(blob);
+      for (var i = 0; i < words.length; i++) {
+        if (nb.indexOf(words[i]) === -1) return false;
+      }
+      return true;
+    }
+    function indiceTerminos() {
+      if (INDICE) return INDICE;
+      var src = [], D = window.DATA || {};
+      (D.modulos || []).forEach(function (m) { src.push(m.titulo + ' ' + (m.sub || '')); });
+      (D.creatividad || []).forEach(function (c) { src.push(c.titulo + ' ' + (c.cat || '')); });
+      (window.MECHANISMS || []).forEach(function (m) { src.push(m.nombre || ''); });
+      var set = {}, out = [];
+      norm(src.join(' ')).split(/[^a-z0-9]+/).forEach(function (w) {
+        if (w.length >= 5 && !set[w]) { set[w] = 1; out.push(w); }
+      });
+      INDICE = out;
+      return out;
+    }
+
+    function buscarCurso(words, hits) {
+      var D = window.DATA || {};
+      (D.modulos || []).forEach(function (m) {
+        var blob = blobDe({ titulo: m.titulo, sub: m.sub, objetivo: m.objetivo, comoUsarlo: m.comoUsarlo, secciones: m.secciones, resultado: m.resultado });
+        if (matchBlob(blob, words)) {
+          hits.push({ tipo: 'Módulo ' + (m.num || ''), pagina: '#/modulo/' + m.id, anchor: '', titulo: m.titulo, texto: blob });
+        }
+        (m.ejercicios || []).forEach(function (ex) {
+          var eb = blobDe(ex, ['fields']);
+          if (matchBlob(eb, words)) {
+            hits.push({ tipo: 'Ejercicio de módulo', pagina: '#/modulo/' + m.id, anchor: 'ex-' + ex.id, titulo: ex.titulo, texto: eb });
+          }
+        });
+      });
+      (D.sesiones || []).forEach(function (s) {
+        var blob = blobDe(s, ['id']);
+        if (matchBlob(blob, words)) {
+          hits.push({ tipo: 'Sesión', pagina: '#/sesion/' + s.id, anchor: '', titulo: s.titulo, texto: blob });
+        }
+        (s.ejercicios || []).forEach(function (ex) {
+          var eb = blobDe(ex, ['fields']);
+          if (matchBlob(eb, words)) {
+            hits.push({ tipo: 'Ejercicio de sesión', pagina: '#/sesion/' + s.id, anchor: 'ex-' + ex.id, titulo: ex.titulo, texto: eb });
+          }
+        });
+      });
+      (D.creatividad || []).forEach(function (c) {
+        var blob = blobDe(c, ['fields']);
+        if (matchBlob(blob, words)) {
+          hits.push({ tipo: 'Ejercicio de creatividad', pagina: '#/creatividad', anchor: 'ex-' + c.id, titulo: c.titulo, texto: blob });
+        }
+      });
+      (window.MECHANISMS || []).forEach(function (me) {
+        var blob = String(me.resumen || '') + ' ' + String(me.ejemplo || '').replace(/<[^>]+>/g, ' ');
+        if (matchBlob((me.nombre || '') + ' ' + blob, words)) {
+          hits.push({ tipo: 'Mecanismo', pagina: '#/modulo/m03', anchor: 'mech-' + me.n, titulo: me.nombre, texto: blob });
+        }
+      });
+      var b = D.biblio || {};
+      var otros = (b.standupFrance && b.standupFrance.otros) || [];
+      (b.libros || []).concat(otros).forEach(function (l) {
+        var blob = blobDe(l);
+        if (matchBlob(blob, words)) {
+          hits.push({ tipo: 'Bibliografía', pagina: '#/bibliografia', anchor: '', titulo: (l.autor ? l.autor + ': ' : '') + (l.titulo || l.nombre || ''), texto: blob });
+        }
+      });
+    }
+
+    function buscarMio(words, hits) {
       STORE.data.ideas.forEach(function (it) {
-        check('Idea', '#/ideas', it.titulo, [it.tema, it.idea, it.observacion, it.opinion, it.angulo].join(' '));
+        var blob = [it.titulo, it.tema, it.idea, it.observacion, it.opinion, it.angulo].join(' · ');
+        if (matchBlob(blob, words)) hits.push({ tipo: 'Idea', pagina: '#/ideas', anchor: '', titulo: it.titulo, texto: blob });
       });
       STORE.data.chistes.forEach(function (it) {
-        check('Chiste', '#/chistes', it.premisa.slice(0, 50), [it.premisa, it.setup, it.punchline, it.tags, it.tecnica].join(' '));
+        var blob = [it.premisa, it.setup, it.punchline, it.tags, it.tecnica].join(' · ');
+        if (matchBlob(blob, words)) hits.push({ tipo: 'Chiste', pagina: '#/chistes', anchor: '', titulo: String(it.premisa || '').slice(0, 60), texto: blob });
       });
       STORE.data.bits.forEach(function (it) {
-        check('Bit', '#/bits', it.titulo, [it.tema, it.premisa, it.texto, it.callbacks].join(' '));
+        var blob = [it.tema, it.premisa, it.texto, it.callbacks].join(' · ');
+        if (matchBlob(blob, words)) hits.push({ tipo: 'Bit', pagina: '#/bits', anchor: '', titulo: it.titulo, texto: blob });
       });
       STORE.data.textos.forEach(function (it) {
-        check('Texto', '#/texto/' + it.id, it.titulo, [it.contenido, it.notas].join(' '));
+        var blob = [it.titulo, it.contenido, it.notas].join(' · ');
+        if (matchBlob(blob, words)) hits.push({ tipo: 'Texto', pagina: '#/texto/' + it.id, anchor: '', titulo: it.titulo, texto: blob });
       });
-      if (STORE.data.persona.notas) check('Persona', '#/personaje', 'Ficha de persona escénica', STORE.data.persona.notas);
+      STORE.data.sets.forEach(function (it) {
+        var blob = [it.titulo, it.notas].join(' · ') + ' ' + flatStrings(it.items, []).join(' · ');
+        if (matchBlob(blob, words)) hits.push({ tipo: 'Set', pagina: '#/setlist', anchor: '', titulo: it.titulo, texto: blob });
+      });
+      STORE.data.setlists.forEach(function (it) {
+        var blob = [it.titulo, it.notas].join(' · ') + ' ' + flatStrings(it.items, []).join(' · ');
+        if (matchBlob(blob, words)) hits.push({ tipo: 'Set list', pagina: '#/setlist', anchor: '', titulo: it.titulo, texto: blob });
+      });
+      STORE.data.analisis.forEach(function (it) {
+        var blob = [it.titulo, it.texto].join(' · ');
+        if (matchBlob(blob, words)) hits.push({ tipo: 'Análisis', pagina: '#/analisis', anchor: '', titulo: it.titulo, texto: blob });
+      });
+      STORE.data.jokewebs.forEach(function (it) {
+        var blob = [it.tema].join(' · ') + ' ' + flatStrings(it.ramas, []).join(' · ') + ' ' + flatStrings(it.colisiones, []).join(' · ');
+        if (matchBlob(blob, words)) hits.push({ tipo: 'Joke web', pagina: '#/jokeweb', anchor: '', titulo: it.tema, texto: blob });
+      });
+      if (STORE.data.persona.notas) {
+        if (matchBlob(STORE.data.persona.notas, words)) hits.push({ tipo: 'Persona', pagina: '#/personaje', anchor: '', titulo: 'Ficha de persona escénica', texto: STORE.data.persona.notas });
+      }
       Object.keys(STORE.data.persona.campos || {}).forEach(function (k) {
-        check('Persona', '#/personaje', 'Ficha de persona escénica', STORE.data.persona.campos[k]);
+        var v = STORE.data.persona.campos[k];
+        if (matchBlob(String(v || ''), words)) hits.push({ tipo: 'Persona', pagina: '#/personaje', anchor: '', titulo: 'Ficha de persona escénica', texto: String(v) });
       });
       Object.keys(STORE.data.ejercicios).forEach(function (id) {
         var ex = STORE.data.ejercicios[id];
         (ex.respuestas || []).forEach(function (r, i) {
           var txt = Object.keys(r.campos || {}).map(function (k) { return r.campos[k]; }).join(' ') + ' ' + (r.notas || '');
-          if (String(txt).toLowerCase().indexOf(q) !== -1) {
+          if (matchBlob(txt, words)) {
             var ref = RENDER.byId(id);
             hits.push({
-              tipo: 'Respuesta de ejercicio', pagina: (ref && ref.ctx === 'sesion' ? '#/sesion/' + ref.padre.id : (ref && ref.ctx === 'modulo' ? '#/modulo/' + ref.padre.id : '#/creatividad')),
+              tipo: 'Respuesta de ejercicio',
+              pagina: (ref && ref.ctx === 'sesion' ? '#/sesion/' + ref.padre.id : (ref && ref.ctx === 'modulo' ? '#/modulo/' + ref.padre.id : '#/creatividad')),
+              anchor: ref ? 'ex-' + ref.ex.id : '',
               titulo: (ref ? ref.ex.titulo : id) + ' · respuesta ' + (i + 1),
-              resumen: String(txt).trim().slice(0, 120),
-              anchor: ref ? 'ex-' + id : ''
+              texto: txt
             });
           }
         });
       });
+    }
 
-      results.innerHTML = hits.length
-        ? '<p class="muted">' + hits.length + ' resultado(s) en tu contenido:</p><ul class="search-hits">' + hits.slice(0, 25).map(function (h) {
-          return '<li><a href="' + h.pagina + '" data-hit data-anchor="' + (h.anchor || '') + '"><strong>' + UTIL.esc(h.tipo) + ':</strong> ' + UTIL.esc(h.titulo) + '</a>' +
-            '<span class="hit-resumen">' + UTIL.esc(h.resumen) + '…</span></li>';
-        }).join('') + '</ul>'
-        : '<p class="muted">Sin resultados en tu contenido. Prueba otra palabra.</p>';
-
-      results.querySelectorAll('[data-hit]').forEach(function (a) {
-        a.addEventListener('click', function () {
-          panel.hidden = true;
-          var anchor = a.getAttribute('data-anchor');
-          if (anchor) {
-            setTimeout(function () {
-              var el = document.getElementById(anchor);
-              if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            }, 250);
+    function guardarReciente(q) {
+      var rec = (STORE.data.busquedas || (STORE.data.busquedas = []));
+      rec = rec.filter(function (r) { return r !== q; });
+      STORE.data.busquedas = [q].concat(rec).slice(0, 8);
+      STORE.scheduleSave();
+    }
+    function chipsDe(lista, attr) {
+      return lista.map(function (s) {
+        return '<button type="button" class="search-chip" data-' + attr + '="' + UTIL.esc(s) + '">' + UTIL.esc(s) + '</button>';
+      }).join('');
+    }
+    function abrirHit(a) {
+      panel.hidden = true;
+      guardarReciente(input.value.trim());
+      var anchor = a.getAttribute('data-anchor');
+      if (anchor) {
+        setTimeout(function () {
+          var el = document.getElementById(anchor);
+          if (el && el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 250);
+      }
+    }
+    function renderRecientes() {
+      var rec = STORE.data.busquedas || [];
+      if (!rec.length) {
+        results.innerHTML = '<p class="muted">Escribe al menos 2 letras. Busca en tu contenido y en todo el curso. Atajo: Ctrl/Cmd + K.</p>';
+        return;
+      }
+      results.innerHTML = '<p class="muted">Búsquedas recientes:</p><div class="search-rec">' + chipsDe(rec, 'rec') + '</div>';
+      results.querySelectorAll('[data-rec]').forEach(function (b) {
+        b.addEventListener('click', function () { input.value = b.getAttribute('data-rec'); run(); input.focus(); });
+      });
+    }
+    function run() {
+      var q = input.value.trim();
+      lastQ = q;
+      var words = palabras(q);
+      if (q.length < 2 || !words.length) { items = []; activo = -1; renderRecientes(); return; }
+      var hits = [];
+      if (filtro !== 'curso') buscarMio(words, hits);
+      if (filtro !== 'mio') buscarCurso(words, hits);
+      if (!hits.length) {
+        items = []; activo = -1;
+        var sug = [];
+        indiceTerminos().forEach(function (w) {
+          if (sug.length >= 5) return;
+          for (var i = 0; i < words.length; i++) {
+            if (words[i].length < 4) continue;
+            if (w.slice(0, 4) === words[i].slice(0, 4) || (words[i].length >= 5 && lev(w, words[i]) <= 2)) { sug.push(w); break; }
           }
         });
+        results.innerHTML = '<p class="muted">Sin resultados. Prueba otra palabra.</p>' +
+          (sug.length ? '<p class="muted">Quizás buscabas:</p><div class="search-rec">' + chipsDe(sug, 'sug') + '</div>' : '');
+        results.querySelectorAll('[data-sug]').forEach(function (b) {
+          b.addEventListener('click', function () { input.value = b.getAttribute('data-sug'); run(); input.focus(); });
+        });
+        return;
+      }
+      var ambito = filtro === 'mio' ? ' en tu contenido' : filtro === 'curso' ? ' en el curso' : '';
+      results.innerHTML = '<p class="muted">' + hits.length + ' resultado(s)' + ambito + ':</p>' +
+        '<ul class="search-hits">' + hits.map(function (h) {
+          return '<li><a href="' + h.pagina + '" data-hit data-anchor="' + (h.anchor || '') + '"><strong>' + UTIL.esc(h.tipo) + ':</strong> ' + hl(h.titulo, words) + '</a>' +
+            '<span class="hit-resumen">' + hl(snippet(h.texto, words), words) + '</span></li>';
+        }).join('') + '</ul>';
+      items = Array.prototype.slice.call(results.querySelectorAll('li'));
+      activo = -1;
+      results.querySelectorAll('[data-hit]').forEach(function (a) {
+        a.addEventListener('click', function () { abrirHit(a); });
       });
-    }, 250));
+    }
+
+    function abrirPanel() {
+      panel.hidden = false;
+      if (!input.value.trim()) renderRecientes();
+      input.focus();
+    }
+    document.getElementById('btn-buscar').addEventListener('click', function () {
+      if (panel.hidden) abrirPanel(); else panel.hidden = true;
+    });
+    document.addEventListener('keydown', function (e) {
+      if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
+        e.preventDefault();
+        if (panel.hidden) abrirPanel(); else panel.hidden = true;
+      }
+      if (e.key === 'Escape' && !panel.hidden) { panel.hidden = true; }
+    });
+    input.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        if (!items.length) return;
+        e.preventDefault();
+        activo = e.key === 'ArrowDown' ? (activo + 1) % items.length : (activo <= 0 ? items.length - 1 : activo - 1);
+        items.forEach(function (li, i) { li.classList.toggle('active', i === activo); });
+        if (items[activo].scrollIntoView) items[activo].scrollIntoView({ block: 'nearest' });
+      } else if (e.key === 'Enter') {
+        var li = items[activo >= 0 ? activo : 0];
+        var a = li && li.querySelector('a');
+        if (a) abrirHit(a);
+      }
+    });
+    input.addEventListener('input', UTIL.debounce(run, 250));
+    if (filtroEl) filtroEl.addEventListener('click', function (e) {
+      var b = e.target && e.target.closest ? e.target.closest('[data-sf]') : null;
+      if (!b) return;
+      filtro = b.getAttribute('data-sf');
+      filtroEl.querySelectorAll('.sf-btn').forEach(function (x) { x.classList.toggle('on', x === b); });
+      if (lastQ) run();
+    });
   }
 
   /* ================= Arranque ================= */

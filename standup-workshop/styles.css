@@ -930,3 +930,21 @@ body.tema-oscuro .toast { background: var(--bg-card); color: var(--ink); border:
 .p-dip-texto { max-width: 480px; margin: 0 auto; }
 .p-dip-foot { font-size: .78rem; color: #8a8272; margin-top: 22px; }
 body.tema-oscuro .p-diploma { background: #fffdf8; color: #2e2b26; }
+
+/* ---------- Búsqueda: filtros, resaltado, recientes, teclado ---------- */
+.search-filtros { display: flex; gap: .4rem; margin-top: .5rem; flex-wrap: wrap; }
+.sf-btn {
+  border: 1px solid var(--line-strong); background: var(--bg-card); color: var(--ink-soft);
+  border-radius: 999px; padding: .22rem .8rem; font-size: .8rem; cursor: pointer; font-family: inherit;
+}
+.sf-btn:hover { border-color: var(--accent); color: var(--accent); }
+.sf-btn.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+.search-hits li.active { background: var(--accent-soft); outline: 2px solid var(--accent); }
+mark { background: var(--accent-soft); color: var(--accent); border-radius: 3px; padding: 0 2px; font-weight: 600; }
+.search-rec { display: flex; gap: .4rem; flex-wrap: wrap; margin-top: .3rem; }
+.search-chip {
+  border: 1px dashed var(--accent-line); background: transparent; color: var(--accent);
+  border-radius: 999px; padding: .18rem .7rem; font-size: .8rem; cursor: pointer; font-family: inherit;
+}
+.search-chip:hover { background: var(--accent-soft); }
+body.tema-oscuro mark { background: rgba(177, 132, 232, .28); color: #d9c4f2; }

@@ -76,6 +76,7 @@
       exportadoPdf: false,
       progreso: { leidos: {}, sesiones: {}, modulos: {} },
       favoritos: {},
+      busquedas: [],
       ajustes: { modo: 'estudio', tema: 'claro', objetivoTipo: 'min', objetivoCant: 10 }
     };
   }

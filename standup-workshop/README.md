@@ -49,7 +49,7 @@ No se necesita conexión a internet: no hay fuentes, librerías ni recursos exte
 
 - **Temporizador** de escritura (3, 5, 10, 15 min o personalizado). Nunca borra texto al terminar.
 - **Modo práctica / modo estudio**: en modo práctica se ocultan teoría y ejemplos para escribir sin pistas.
-- **Búsqueda** (Ctrl/Cmd + K) sobre tus ideas, chistes, bits, textos, ficha de personaje y respuestas guardadas.
+- **Búsqueda global** (Ctrl/Cmd + K) sobre tu contenido (ideas, chistes, bits, textos, ficha de personaje, sets, análisis, joke webs y respuestas guardadas) y sobre todo el curso (módulos, sesiones, 82+56 ejercicios, mecanismos y bibliografía), con filtro por ámbito, búsqueda sin acentos y multi-palabra, resaltado, navegación por teclado (↑ ↓ + Enter) y búsquedas recientes.
 - **Exportación PDF** con maqueta editorial A4 independiente de la pantalla (usa «Guardar como PDF» del navegador): módulo, sesión, ejercicio, persona escénica, texto, bit, set, cuaderno completo o resumen de progreso.
 - **Autosave** con indicador de estado (Guardando… / Guardado · hora / Error) y fecha de última actividad.
 - **Historial de ejercicios**: los ejercicios se pueden repetir sin perder las respuestas anteriores (se pueden restaurar o borrar).

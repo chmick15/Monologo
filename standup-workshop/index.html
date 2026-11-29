@@ -25,8 +25,13 @@
 </header>
 
 <div id="search-panel" class="search-panel no-print" hidden>
-  <label class="visually-hidden" for="search-input">Buscar en tu contenido</label>
-  <input id="search-input" type="search" placeholder="Busca en tus ideas, chistes, bits, textos y respuestas…" autocomplete="off">
+  <label class="visually-hidden" for="search-input">Buscar en tu contenido y en el curso</label>
+  <input id="search-input" type="search" placeholder="Busca en tu contenido y en todo el curso (módulos, ejercicios, mecanismos, bibliografía)…" autocomplete="off">
+  <div id="search-filtros" class="search-filtros">
+    <button type="button" class="sf-btn on" data-sf="todo">Todo</button>
+    <button type="button" class="sf-btn" data-sf="mio">Mi contenido</button>
+    <button type="button" class="sf-btn" data-sf="curso">El curso</button>
+  </div>
   <div id="search-results" class="search-results" aria-live="polite"></div>
 </div>
 
