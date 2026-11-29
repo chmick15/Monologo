@@ -1,0 +1,503 @@
+/* Persistencia local: un único objeto de estado en localStorage ("sw:data").
+   Todos los datos del usuario viven aquí. Nunca se sobrescribe silenciosamente
+   un texto anterior: los textos guardan versiones en data.textos[n].versiones. */
+(function () {
+  'use strict';
+
+  var KEY = 'sw:data';
+  var SAVE_DEBOUNCE = 600;
+
+  /* ---------- Utilidades compartidas (window.UTIL) ---------- */
+  var UTIL = {
+    uid: function (prefix) {
+      var s = Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+      return (prefix ? prefix + '-' : '') + s;
+    },
+    nowISO: function () { return new Date().toISOString(); },
+    fmtDate: function (iso) {
+      if (!iso) return '—';
+      try {
+        var d = new Date(iso);
+        if (isNaN(d.getTime())) return String(iso);
+        return d.toLocaleDateString('es-ES', { day: '2-digit', month: 'short', year: 'numeric' }) +
+          ' ' + d.toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' });
+      } catch (e) { return String(iso); }
+    },
+    esc: function (s) {
+      return String(s == null ? '' : s)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    },
+    words: function (s) {
+      var t = String(s || '').trim().replace(/\s+/g, ' ');
+      return t ? t.split(' ').length : 0;
+    },
+    debounce: function (fn, ms) {
+      var t;
+      return function () {
+        var args = arguments, self = this;
+        clearTimeout(t);
+        t = setTimeout(function () { fn.apply(self, args); }, ms);
+      };
+    },
+    toast: function (msg, type) {
+      var el = document.getElementById('toast');
+      if (!el) return;
+      el.textContent = msg;
+      el.className = 'toast show ' + (type === 'err' ? 'err' : 'ok');
+      el.hidden = false;
+      clearTimeout(UTIL._toastT);
+      UTIL._toastT = setTimeout(function () { el.className = 'toast'; el.hidden = true; }, 3200);
+    }
+  };
+  window.UTIL = UTIL;
+
+  /* ---------- Estado por defecto ---------- */
+  function defaultData() {
+    return {
+      meta: { version: 1, creado: UTIL.nowISO(), modificado: UTIL.nowISO() },
+      ejercicios: {},
+      ideas: [],
+      chistes: [],
+      bits: [],
+      textos: [],
+      persona: { campos: {}, notas: '', actualizado: null },
+      sets: [],
+      progreso: { leidos: {}, sesiones: {}, modulos: {} },
+      favoritos: {},
+      ajustes: { modo: 'estudio' }
+    };
+  }
+
+  function looksValid(d) {
+    return d && typeof d === 'object' &&
+      typeof d.ejercicios === 'object' && Array.isArray(d.ideas) &&
+      Array.isArray(d.chistes) && Array.isArray(d.bits) && Array.isArray(d.textos) &&
+      typeof d.progreso === 'object' && typeof d.favoritos === 'object';
+  }
+
+  function deepMergeDefaults(d) {
+    var def = defaultData();
+    var out = def;
+    Object.keys(def).forEach(function (k) {
+      if (d[k] === undefined) return;
+      if (k === 'persona' && typeof d[k] === 'object' && d[k] && !Array.isArray(d[k])) {
+        out.persona = { campos: d[k].campos || {}, notas: d[k].notas || '', actualizado: d[k].actualizado || null };
+      } else if (k === 'ajustes' && d[k] && typeof d[k] === 'object') {
+        out.ajustes = { modo: d[k].modo === 'practica' ? 'practica' : 'estudio' };
+      } else if (k === 'meta' && d[k] && typeof d[k] === 'object') {
+        out.meta = d[k];
+      } else {
+        out[k] = d[k];
+      }
+    });
+    return out;
+  }
+
+  /* ---------- Indicador de guardado ---------- */
+  function setIndicator(state) {
+    var el = document.getElementById('save-indicator');
+    if (!el) return;
+    el.className = 'save-indicator ' + state;
+    if (state === 'saved') {
+      el.textContent = 'Guardado · ' + new Date().toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' });
+    } else if (state === 'saving') {
+      el.textContent = 'Guardando…';
+    } else if (state === 'error') {
+      el.textContent = 'Error al guardar';
+    }
+  }
+
+  /* ---------- API pública (window.STORE) ---------- */
+  var store = {
+    data: null,
+
+    load: function () {
+      try {
+        var raw = localStorage.getItem(KEY);
+        if (!raw) {
+          store.data = defaultData();
+          store.saveNow();
+        } else {
+          var parsed = JSON.parse(raw);
+          if (!looksValid(parsed)) throw new Error('Estructura inesperada');
+          store.data = deepMergeDefaults(parsed);
+        }
+      } catch (e) {
+        store.data = defaultData();
+        setIndicator('error');
+        setTimeout(function () {
+          UTIL.toast('No se pudieron leer los datos guardados; se ha iniciado un cuaderno nuevo.', 'err');
+        }, 400);
+      }
+      return store.data;
+    },
+
+    saveNow: function () {
+      try {
+        store.data.meta.modificado = UTIL.nowISO();
+        localStorage.setItem(KEY, JSON.stringify(store.data));
+        setIndicator('saved');
+        return true;
+      } catch (e) {
+        setIndicator('error');
+        UTIL.toast('No se pudo guardar (¿almacenamiento lleno o restringido?). Exporta una copia JSON.', 'err');
+        return false;
+      }
+    },
+
+    scheduleSave: function () {
+      setIndicator('saving');
+      store._debouncedSave();
+    },
+
+    _debouncedSave: null,
+
+    /* ---------- Ejercicios: respuestas repetibles con historial ---------- */
+    getEx: function (id) {
+      if (!store.data.ejercicios[id]) {
+        store.data.ejercicios[id] = { borrador: {}, respuestas: [], favorito: false, notas: '' };
+      }
+      return store.data.ejercicios[id];
+    },
+
+    setDraft: function (id, campos) {
+      var ex = store.getEx(id);
+      ex.borrador = campos;
+      store.scheduleSave();
+    },
+
+    addAnswer: function (id, campos, evalRes, notas) {
+      var ex = store.getEx(id);
+      var entry = { fecha: UTIL.nowISO(), campos: campos, eval: evalRes || {}, notas: notas || '' };
+      ex.respuestas.push(entry);
+      ex.borrador = {};
+      store.scheduleSave();
+      return entry;
+    },
+
+    deleteAnswer: function (id, idx) {
+      var ex = store.getEx(id);
+      ex.respuestas.splice(idx, 1);
+      store.scheduleSave();
+    },
+
+    restoreAnswer: function (id, idx) {
+      var ex = store.getEx(id);
+      var entry = ex.respuestas[idx];
+      if (!entry) return null;
+      ex.borrador = {
+        campos: JSON.parse(JSON.stringify(entry.campos || {})),
+        eval: entry.eval || {},
+        notas: entry.notas || ''
+      };
+      store.scheduleSave();
+      return ex.borrador;
+    },
+
+    setExNotas: function (id, notas) {
+      var ex = store.getEx(id);
+      ex.notas = notas;
+      store.scheduleSave();
+    },
+
+    /* ---------- Favoritos ---------- */
+    isFav: function (id) { return !!store.data.favoritos[id]; },
+    toggleFav: function (id) {
+      if (store.data.favoritos[id]) delete store.data.favoritos[id];
+      else store.data.favoritos[id] = true;
+      store.scheduleSave();
+      return !!store.data.favoritos[id];
+    },
+
+    /* ---------- Progreso ---------- */
+    isLeido: function (key) { return !!store.data.progreso.leidos[key]; },
+    markLeido: function (key, val) {
+      if (val === false) delete store.data.progreso.leidos[key];
+      else store.data.progreso.leidos[key] = UTIL.nowISO();
+      store.scheduleSave();
+    },
+    isSesionDone: function (sid) { return !!(store.data.progreso.sesiones[sid] && store.data.progreso.sesiones[sid].hecha); },
+    toggleSesionDone: function (sid) {
+      var s = store.data.progreso.sesiones[sid];
+      if (s && s.hecha) { s.hecha = false; s.fecha = null; }
+      else { s = { hecha: true, fecha: UTIL.nowISO() }; }
+      store.data.progreso.sesiones[sid] = s;
+      store.scheduleSave();
+      return s.hecha;
+    },
+    isModuloDone: function (mid) { return !!store.data.progreso.modulos[mid]; },
+    toggleModuloDone: function (mid) {
+      if (store.data.progreso.modulos[mid]) delete store.data.progreso.modulos[mid];
+      else store.data.progreso.modulos[mid] = UTIL.nowISO();
+      store.scheduleSave();
+    },
+
+    /* ---------- Cuaderno: ideas ---------- */
+    addIdea: function (obj) {
+      var idea = {
+        id: UTIL.uid('idea'), titulo: obj.titulo || 'Sin título', tema: obj.tema || '',
+        idea: obj.idea || '', observacion: obj.observacion || '', opinion: obj.opinion || '',
+        angulo: obj.angulo || '', estado: obj.estado || 'Idea', etiquetas: obj.etiquetas || [],
+        fecha: UTIL.nowISO(), modificado: UTIL.nowISO()
+      };
+      store.data.ideas.unshift(idea);
+      store.scheduleSave();
+      return idea;
+    },
+    updateIdea: function (id, campos) {
+      var it = store.data.ideas.find(function (x) { return x.id === id; });
+      if (!it) return null;
+      Object.keys(campos).forEach(function (k) { it[k] = campos[k]; });
+      it.modificado = UTIL.nowISO();
+      store.scheduleSave();
+      return it;
+    },
+    deleteIdea: function (id) {
+      store.data.ideas = store.data.ideas.filter(function (x) { return x.id !== id; });
+      store.scheduleSave();
+    },
+
+    /* ---------- Cuaderno: chistes ---------- */
+    addChiste: function (obj) {
+      var c = {
+        id: UTIL.uid('ch'), premisa: obj.premisa || '', setup: obj.setup || '',
+        punchline: obj.punchline || '', tags: obj.tags || '', tecnica: obj.tecnica || '',
+        estado: obj.estado || 'Idea', notas: obj.notas || '',
+        fecha: UTIL.nowISO(), modificado: UTIL.nowISO()
+      };
+      store.data.chistes.unshift(c);
+      store.scheduleSave();
+      return c;
+    },
+    updateChiste: function (id, campos) {
+      var it = store.data.chistes.find(function (x) { return x.id === id; });
+      if (!it) return null;
+      Object.keys(campos).forEach(function (k) { it[k] = campos[k]; });
+      it.modificado = UTIL.nowISO();
+      store.scheduleSave();
+      return it;
+    },
+    deleteChiste: function (id) {
+      store.data.chistes = store.data.chistes.filter(function (x) { return x.id !== id; });
+      store.scheduleSave();
+    },
+
+    /* ---------- Cuaderno: bits ---------- */
+    addBit: function (obj) {
+      var b = {
+        id: UTIL.uid('bit'), titulo: obj.titulo || 'Bit sin título', tema: obj.tema || '',
+        premisa: obj.premisa || '', texto: obj.texto || '', duracion: obj.duracion || '',
+        punchlines: obj.punchlines || '', tags: obj.tags || '', callbacks: obj.callbacks || '',
+        estado: obj.estado || 'Idea', fecha: UTIL.nowISO(), modificado: UTIL.nowISO()
+      };
+      store.data.bits.unshift(b);
+      store.scheduleSave();
+      return b;
+    },
+    updateBit: function (id, campos) {
+      var it = store.data.bits.find(function (x) { return x.id === id; });
+      if (!it) return null;
+      Object.keys(campos).forEach(function (k) { it[k] = campos[k]; });
+      it.modificado = UTIL.nowISO();
+      store.scheduleSave();
+      return it;
+    },
+    deleteBit: function (id) {
+      store.data.bits = store.data.bits.filter(function (x) { return x.id !== id; });
+      store.scheduleSave();
+    },
+
+    /* ---------- Cuaderno: textos con versiones ---------- */
+    addTexto: function (obj) {
+      var t = {
+        id: UTIL.uid('tx'), titulo: obj.titulo || 'Texto sin título', contenido: obj.contenido || '',
+        estado: obj.estado || 'Idea', notas: obj.notas || '', versiones: [],
+        creado: UTIL.nowISO(), modificado: UTIL.nowISO()
+      };
+      store.data.textos.unshift(t);
+      store.scheduleSave();
+      return t;
+    },
+    saveTexto: function (id, campos) {
+      var t = store.data.textos.find(function (x) { return x.id === id; });
+      if (!t) return null;
+      if (campos.contenido !== undefined && campos.contenido !== t.contenido && t.contenido.trim() !== '') {
+        t.versiones.push({ fecha: t.modificado, contenido: t.contenido, titulo: t.titulo, estado: t.estado });
+      }
+      Object.keys(campos).forEach(function (k) { t[k] = campos[k]; });
+      t.modificado = UTIL.nowISO();
+      store.scheduleSave();
+      return t;
+    },
+    restoreTextoVersion: function (id, idx) {
+      var t = store.data.textos.find(function (x) { return x.id === id; });
+      if (!t || !t.versiones[idx]) return null;
+      var v = t.versiones[idx];
+      var current = { fecha: t.modificado, contenido: t.contenido, titulo: t.titulo, estado: t.estado };
+      t.versiones.push(current);
+      t.contenido = v.contenido;
+      t.titulo = v.titulo;
+      t.estado = v.estado;
+      t.modificado = UTIL.nowISO();
+      store.scheduleSave();
+      return t;
+    },
+    deleteTextoVersion: function (id, idx) {
+      var t = store.data.textos.find(function (x) { return x.id === id; });
+      if (!t) return false;
+      t.versiones.splice(idx, 1);
+      store.scheduleSave();
+      return true;
+    },
+    deleteTexto: function (id) {
+      store.data.textos = store.data.textos.filter(function (x) { return x.id !== id; });
+      store.scheduleSave();
+    },
+
+    /* ---------- Persona escénica ---------- */
+    savePersona: function (campos, notas) {
+      store.data.persona.campos = campos;
+      store.data.persona.notas = notas;
+      store.data.persona.actualizado = UTIL.nowISO();
+      store.scheduleSave();
+    },
+
+    /* ---------- Sets (organizador del Módulo 10) ---------- */
+    addSet: function (obj) {
+      var s = {
+        id: UTIL.uid('set'), titulo: obj.titulo || 'Set sin título', minutos: obj.minutos || 5,
+        items: obj.items || [], notas: obj.notas || '', fecha: UTIL.nowISO(), modificado: UTIL.nowISO()
+      };
+      store.data.sets.unshift(s);
+      store.scheduleSave();
+      return s;
+    },
+    updateSet: function (id, campos) {
+      var it = store.data.sets.find(function (x) { return x.id === id; });
+      if (!it) return null;
+      Object.keys(campos).forEach(function (k) { it[k] = campos[k]; });
+      it.modificado = UTIL.nowISO();
+      store.scheduleSave();
+      return it;
+    },
+    deleteSet: function (id) {
+      store.data.sets = store.data.sets.filter(function (x) { return x.id !== id; });
+      store.scheduleSave();
+    },
+
+    /* ---------- Estadísticas ---------- */
+    stats: function () {
+      var d = store.data;
+      var numRespuestas = 0;
+      var ids = [];
+      var suma = {}, cuenta = {};
+      var criterios = { o: 'Originalidad', c: 'Claridad', p: 'Potencial cómico', s: 'Sorpresa', d: 'Desarrollo', pe: 'Personalidad', n: 'Naturalidad oral' };
+      Object.keys(d.ejercicios).forEach(function (k) {
+        var rs = (d.ejercicios[k] || {}).respuestas || [];
+        if (rs.length) { ids.push(k); numRespuestas += rs.length; }
+        rs.forEach(function (r) {
+          Object.keys(criterios).forEach(function (c) {
+            var v = parseFloat(r.eval && r.eval[c]);
+            if (!isNaN(v) && v >= 1 && v <= 5) {
+              suma[c] = (suma[c] || 0) + v;
+              cuenta[c] = (cuenta[c] || 0) + 1;
+            }
+          });
+        });
+      });
+      var medias = {};
+      Object.keys(criterios).forEach(function (c) {
+        medias[c] = cuenta[c] ? Math.round((suma[c] / cuenta[c]) * 10) / 10 : 0;
+      });
+      var sesionesHechas = Object.keys(d.progreso.sesiones).filter(function (k) { return d.progreso.sesiones[k].hecha; });
+      var leidos = Object.keys(d.progreso.leidos).length;
+      var serie = [];
+      Object.keys(d.ejercicios).forEach(function (k) {
+        (d.ejercicios[k].respuestas || []).forEach(function (r) {
+          var vals = Object.keys(criterios).map(function (c) { return parseFloat(r.eval && r.eval[c]); })
+            .filter(function (v) { return !isNaN(v) && v >= 1 && v <= 5; });
+          if (vals.length) serie.push({ fecha: r.fecha, media: Math.round((vals.reduce(function (a, b) { return a + b; }, 0) / vals.length) * 10) / 10 });
+        });
+      });
+      serie.sort(function (a, b) { return new Date(a.fecha) - new Date(b.fecha); });
+      return {
+        ejercicios: ids.length,
+        numRespuestas: numRespuestas,
+        ideas: d.ideas.length,
+        chistes: d.chistes.length,
+        bits: d.bits.length,
+        textos: d.textos.length,
+        sets: d.sets.length,
+        sesionesHechas: sesionesHechas.length,
+        modulosLeidos: Object.keys(d.progreso.modulos).length,
+        seccionesLeidas: leidos,
+        medias: medias,
+        serie: serie,
+        favoritos: Object.keys(d.favoritos).length
+      };
+    },
+
+    /* ---------- Exportar / importar JSON ---------- */
+    exportJSON: function () {
+      return JSON.stringify(store.data, null, 2);
+    },
+    validateJSON: function (text) {
+      var d;
+      try { d = JSON.parse(text); } catch (e) { return { ok: false, error: 'El archivo no es JSON válido.' }; }
+      if (!looksValid(d)) return { ok: false, error: 'El archivo no tiene la estructura de una copia de este taller.' };
+      if (!d.meta || !d.meta.version) return { ok: false, error: 'Copia sin metadatos de versión; no se puede importar.' };
+      return { ok: true, data: d, resumen: {
+        ideas: (d.ideas || []).length, chistes: (d.chistes || []).length,
+        bits: (d.bits || []).length, textos: (d.textos || []).length,
+        ejercicios: Object.keys(d.ejercicios || {}).length
+      } };
+    },
+    importJSON: function (text, mode) {
+      var v = store.validateJSON(text);
+      if (!v.ok) return v;
+      if (mode === 'replace') {
+        store.data = deepMergeDefaults(v.data);
+      } else {
+        var cur = store.data;
+        var inc = v.data;
+        ['ideas', 'chistes', 'bits', 'textos', 'sets'].forEach(function (k) {
+          var existentes = {};
+          cur[k].forEach(function (x) { existentes[JSON.stringify(x)] = true; });
+          (inc[k] || []).forEach(function (x) {
+            if (!existentes[JSON.stringify(x)]) cur[k].push(x);
+          });
+        });
+        Object.keys(inc.ejercicios || {}).forEach(function (k) {
+          if (!cur.ejercicios[k]) { cur.ejercicios[k] = inc.ejercicios[k]; return; }
+          var dest = cur.ejercicios[k];
+          var firmas = {};
+          (dest.respuestas || []).forEach(function (r) { firmas[JSON.stringify(r)] = true; });
+          ((inc.ejercicios[k] || {}).respuestas || []).forEach(function (r) {
+            if (!firmas[JSON.stringify(r)]) dest.respuestas.push(r);
+          });
+          if (!dest.notas && inc.ejercicios[k].notas) dest.notas = inc.ejercicios[k].notas;
+          if (inc.ejercicios[k].favorito) dest.favorito = true;
+        });
+        ['leidos', 'sesiones', 'modulos'].forEach(function (k) {
+          Object.keys((inc.progreso || {})[k] || {}).forEach(function (x) {
+            cur.progreso[k][x] = inc.progreso[k][x];
+          });
+        });
+        Object.keys(inc.favoritos || {}).forEach(function (x) { cur.favoritos[x] = true; });
+        if (!cur.persona.actualizado && inc.persona && inc.persona.actualizado) cur.persona = inc.persona;
+      }
+      store.saveNow();
+      return v;
+    },
+    resetData: function () {
+      store.data = defaultData();
+      store.saveNow();
+    }
+  };
+
+  store._debouncedSave = UTIL.debounce(function () { store.saveNow(); }, SAVE_DEBOUNCE);
+
+  window.STORE = store;
+  window.EVAL_CRITERIOS = { o: 'Originalidad', c: 'Claridad', p: 'Potencial cómico', s: 'Sorpresa', d: 'Desarrollo', pe: 'Personalidad', n: 'Naturalidad oral' };
+})();

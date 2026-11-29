@@ -1,0 +1,391 @@
+/* Aplicación: enrutado por hash, temporizador, búsqueda, modos, inicio y ajustes. */
+(function () {
+  'use strict';
+
+  var A = {};
+  var view, actions;
+
+  /* ================= Temporizador ================= */
+  var timer = { total: 0, rest: 0, t: null, running: false };
+
+  function timerWidget() { return document.getElementById('timer-widget'); }
+
+  function timerPaint() {
+    var m = Math.floor(timer.rest / 60), s = timer.rest % 60;
+    document.getElementById('timer-time').textContent = (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+    var pct = timer.total ? ((timer.total - timer.rest) / timer.total) * 100 : 0;
+    document.getElementById('timer-bar-fill').style.width = pct + '%';
+  }
+
+  window.TIMER = {
+    start: function (seconds, label) {
+      timer.total = seconds; timer.rest = seconds; timer.running = true;
+      clearInterval(timer.t);
+      timerWidget().hidden = false;
+      timerPaint();
+      document.getElementById('timer-toggle').textContent = 'Pausar';
+      timer.t = setInterval(function () {
+        if (!timer.running) return;
+        timer.rest--;
+        timerPaint();
+        if (timer.rest <= 0) {
+          clearInterval(timer.t);
+          timer.running = false;
+          UTIL.toast('Tiempo terminado. Tu texto sigue intacto: revisa y reescribe cuando quieras.');
+          document.getElementById('timer-time').textContent = '00:00';
+        }
+      }, 1000);
+    }
+  };
+
+  function initTimerWidget() {
+    document.getElementById('timer-toggle').addEventListener('click', function () {
+      timer.running = !timer.running;
+      this.textContent = timer.running ? 'Pausar' : 'Reanudar';
+    });
+    document.getElementById('timer-stop').addEventListener('click', function () {
+      clearInterval(timer.t);
+      timer.running = false;
+      timerWidget().hidden = true;
+      UTIL.toast('Temporizador cerrado. Los campos no se han tocado.');
+    });
+  }
+
+  /* ================= Modos estudio / práctica ================= */
+  function applyMode() {
+    var modo = STORE.data.ajustes.modo;
+    document.body.classList.toggle('mode-practice', modo === 'practica');
+    document.body.classList.toggle('mode-study', modo !== 'practica');
+    var btn = document.getElementById('btn-modo');
+    if (btn) btn.textContent = modo === 'practica' ? '📖 Modo práctica (ver teoría)' : '✏️ Modo práctica';
+  }
+
+  function initModeToggle() {
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'btn btn-ghost btn-sm';
+    btn.id = 'btn-modo';
+    btn.addEventListener('click', function () {
+      STORE.data.ajustes.modo = STORE.data.ajustes.modo === 'practica' ? 'estudio' : 'practica';
+      STORE.scheduleSave();
+      applyMode();
+      UTIL.toast(STORE.data.ajustes.modo === 'practica'
+        ? 'Modo práctica: teoría y ejemplos ocultos, solo enunciado y campos.'
+        : 'Modo estudio: teoría, ejemplos y consejos visibles.');
+    });
+    document.querySelector('.topbar-tools').insertBefore(btn, document.getElementById('save-indicator'));
+    applyMode();
+  }
+
+  /* ================= Navegación ================= */
+  var ROUTES = {
+    'inicio': function (a) { A.renderInicio(view, a); },
+    'recorrido': function (a) { PROGRESS.renderRecorrido(view, a); },
+    'curso': function (a) { COURSE.renderCurso(view); },
+    'modulo': function (a, arg) { COURSE.renderModulo(arg, view, a); },
+    'sesiones': function (a) { COURSE.renderSesiones(view); },
+    'sesion': function (a, arg) { COURSE.renderSesion(arg, view, a); },
+    'creatividad': function (a) { CREATIVITY.render(view, a); },
+    'ideas': function (a) { NOTEBOOK.renderIdeas(view, a); },
+    'chistes': function (a) { NOTEBOOK.renderChistes(view, a); },
+    'bits': function (a) { NOTEBOOK.renderBits(view, a); },
+    'personaje': function (a) { NOTEBOOK.renderPersona(view, a); },
+    'textos': function (a) { NOTEBOOK.renderTextos(view, a); },
+    'texto': function (a, arg) { NOTEBOOK.renderTexto(arg, view, a); },
+    'evolucion': function (a) { PROGRESS.renderEvolucion(view, a); },
+    'bibliografia': function (a) { COURSE.renderBibliografia(view, a); },
+    'ajustes': function (a) { A.renderAjustes(view, a); }
+  };
+
+  var NAV_KEYS = ['inicio', 'recorrido', 'curso', 'sesiones', 'creatividad', 'ideas', 'chistes', 'bits', 'personaje', 'textos', 'evolucion', 'bibliografia', 'ajustes'];
+
+  function route() {
+    var hash = window.location.hash.replace(/^#\/?/, '') || 'inicio';
+    var parts = hash.split('/');
+    var name = parts[0] || 'inicio';
+    var arg = parts[1] || '';
+    var fn = ROUTES[name] || ROUTES['inicio'];
+    actions.innerHTML = '';
+    view.scrollTop = 0;
+    window.scrollTo(0, 0);
+    fn(arg);
+    document.querySelectorAll('[data-nav]').forEach(function (link) {
+      var active = link.getAttribute('data-nav') === name;
+      link.classList.toggle('active', active);
+    });
+    closeSidebar();
+    view.focus({ preventScroll: true });
+  }
+
+  function closeSidebar() {
+    document.getElementById('sidebar').classList.remove('open');
+    document.getElementById('backdrop').hidden = true;
+    document.getElementById('btn-menu').setAttribute('aria-expanded', 'false');
+  }
+
+  function initSidebar() {
+    document.getElementById('btn-menu').addEventListener('click', function () {
+      var sb = document.getElementById('sidebar');
+      var open = !sb.classList.contains('open');
+      sb.classList.toggle('open', open);
+      document.getElementById('backdrop').hidden = !open;
+      this.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    document.getElementById('backdrop').addEventListener('click', closeSidebar);
+  }
+
+  function refreshProgress() {
+    var st = STORE.stats();
+    var pct = Math.round(((st.modulosLeidos + st.sesionesHechas) / 18) * 100);
+    document.getElementById('nav-progress-fill').style.width = pct + '%';
+    document.getElementById('nav-progress-num').textContent = pct + ' %';
+    var track = document.querySelector('.sidebar-progress .progress-track');
+    if (track) track.setAttribute('aria-valuenow', pct);
+  }
+  A.refreshProgress = refreshProgress;
+
+  /* ================= Inicio ================= */
+  A.renderInicio = function (viewEl, actionsEl) {
+    var st = STORE.stats();
+    var totalEj = RENDER.allExercises().length;
+    var siguiente = window.DATA.sesiones.find(function (s) { return !STORE.isSesionDone(s.id); }) || window.DATA.sesiones[0];
+    var idx = window.DATA.sesiones.indexOf(siguiente);
+    var sinResponder = window.DATA.creatividad.filter(function (ex) { return !(STORE.getEx(ex.id).respuestas || []).length; });
+    var recomendado = sinResponder.length ? sinResponder[Math.floor(Math.random() * sinResponder.length)] : window.DATA.creatividad[Math.floor(Math.random() * window.DATA.creatividad.length)];
+    var pct = Math.round(((st.modulosLeidos + st.sesionesHechas) / 18) * 100);
+
+    viewEl.innerHTML =
+      '<header class="page-head"><p class="page-kicker">Bienvenida</p>' +
+      '<h2>Tu laboratorio de escritura de stand-up</h2>' +
+      '<p class="page-sub">Todo funciona en local, sin cuentas ni servidores: lo que escribas se queda en este navegador y sobrevive al reinicio.</p></header>' +
+      '<section class="home-progress"><div class="progress-label"><span>Progreso general del programa</span><span>' + pct + ' %</span></div>' +
+      '<div class="progress-track"><div class="progress-fill" style="width:' + pct + '%"></div></div>' +
+      '<p class="muted">' + st.numRespuestas + ' respuestas guardadas · ' + st.ejercicios + ' de ' + totalEj + ' ejercicios trabajados · ' + st.sesionesHechas + '/8 sesiones</p></section>' +
+      '<div class="home-cards">' +
+      '<article class="home-card"><h3>Continuar</h3>' +
+      '<p>Sesión ' + (idx + 1) + ': <strong>' + UTIL.esc(siguiente.titulo) + '</strong> (' + UTIL.esc(siguiente.duracion) + ')</p>' +
+      '<a class="btn" href="#/sesion/' + siguiente.id + '">Abrir la sesión</a></article>' +
+      '<article class="home-card"><h3>Ejercicio recomendado</h3>' +
+      '<p><strong>' + UTIL.esc(recomendado.titulo) + '</strong><br>' + UTIL.esc(recomendado.cat) + ' · ' + UTIL.esc(recomendado.nivel) + ' · ' + UTIL.esc(recomendado.duracion) + '</p>' +
+      '<a class="btn btn-ghost" href="#/creatividad">Ir a creatividad</a></article>' +
+      '<article class="home-card"><h3>Acceso rápido al cuaderno</h3>' +
+      '<p>' + st.ideas + ' ideas · ' + st.chistes + ' chistes · ' + st.bits + ' bits<br>' + st.textos + ' textos · ' + st.sets + ' sets</p>' +
+      '<a class="btn btn-ghost" href="#/ideas">Abrir banco de ideas</a></article>' +
+      '</div>' +
+      '<section class="section"><h3>Por dónde empezar</h3><div class="section-body">' +
+      '<ol><li>Lee <a href="#/recorrido">el recorrido</a> y abre la <strong>Sesión 1</strong>: es el taller completo (90–120 min) y te deja con tu primer texto.</li>' +
+      '<li>Si prefieres calentar, haz un <a href="#/creatividad">ejercicio corto de creatividad</a>.</li>' +
+      '<li>Estudia los <a href="#/curso">módulos</a> a tu ritmo; cada teoría viene con ejercicios y ejemplos.</li>' +
+      '<li>Anota absolutamente todo en el <a href="#/ideas">banco de ideas</a>: la materia prima se pierde si no se captura.</li>' +
+      '<li>Antes de escribir en serio, exporta una <a href="#/ajustes">copia JSON</a> de seguridad.</li></ol>' +
+      '</div></section>';
+
+    EXPORTER.mount(actionsEl, { type: 'progreso', titulo: 'Resumen de progreso' });
+  };
+
+  /* ================= Ajustes y exportación ================= */
+  A.renderAjustes = function (viewEl, actionsEl) {
+    viewEl.innerHTML =
+      '<header class="page-head"><p class="page-kicker">Datos</p><h2>Ajustes y exportación</h2>' +
+      '<p class="page-sub">Tus datos viven solo en este navegador (clave "sw:data" de localStorage). Exporta copias JSON con regularidad: si borras el historial del navegador, borras el taller.</p></header>' +
+      '<section class="section"><h3>Copias de seguridad JSON</h3><div class="section-body">' +
+      '<p>La copia incluye todo: respuestas de ejercicios, ideas, chistes, bits, textos con sus versiones, persona escénica, sets, progreso y favoritos.</p>' +
+      '<div class="nb-actions">' +
+      '<button type="button" class="btn" data-export-json>⬇ Exportar copia JSON</button>' +
+      '<label class="btn btn-ghost" style="cursor:pointer">⬆ Importar copia JSON' +
+      '<input type="file" id="import-file" accept=".json,application/json" hidden></label>' +
+      '</div>' +
+      '<div class="form-grid" style="margin-top:8px">' +
+      '<label>Modo de importación<select id="import-mode">' +
+      '<option value="merge">Fusionar (añade lo nuevo, evita duplicados)</option>' +
+      '<option value="replace">Reemplazar (borra lo actual)</option>' +
+      '</select></label>' +
+      '</div>' +
+      '<p class="muted" id="import-info"></p>' +
+      '</div></section>' +
+      '<section class="section"><h3>Exportación PDF</h3><div class="section-body"><div class="nb-actions">' +
+      '<button type="button" class="btn btn-ghost" data-pdf-cuaderno>PDF: cuaderno completo</button>' +
+      '<button type="button" class="btn btn-ghost" data-pdf-sets>PDF: mis sets</button>' +
+      '<button type="button" class="btn btn-ghost" data-pdf-creatividad>PDF: enunciados de creatividad</button>' +
+      '</div>' +
+      '<p class="muted">Cada módulo, sesión, ejercicio, texto y tu ficha de personaje tienen su propio botón "Exportar / Guardar como PDF" en la barra superior de su página.</p>' +
+      '</div></section>' +
+      '<section class="section"><h3>Cómo funciona el guardado</h3><div class="section-body">' +
+      '<ul>' +
+      '<li>Guardado automático con retardo de ~0,6 s después de cada cambio; el indicador de la barra superior muestra "Guardando…"/"Guardado".</li>' +
+      '<li>Los borradores de ejercicios también se guardan: si cierras la página a mitad, el borrador reaparece.</li>' +
+      '<li>Los datos sobreviven a recargar la página, cerrar el navegador y reiniciar el equipo (mientras no borres los datos del sitio).</li>' +
+      '<li><strong>Limitación honesta:</strong> si abres la app por file://, algunos navegadores (Chrome/Edge) aíslan localStorage por archivo y pueden borrarlo al vaciar datos de navegación. Para máxima seguridad, sirve la carpeta con <code>python3 -m http.server</code> (ver README) y exporta copias JSON con frecuencia.</li>' +
+      '</ul></div></section>' +
+      '<section class="section zona-peligro"><h3>Zona delicada</h3><div class="section-body">' +
+      '<button type="button" class="btn btn-danger" data-reset>Borrar todos mis datos</button>' +
+      '<p class="muted">Pide doble confirmación. Exporta antes si no estás seguro.</p>' +
+      '</div></section>';
+
+    viewEl.querySelector('[data-export-json]').addEventListener('click', function () {
+      var blob = new Blob([STORE.exportJSON()], { type: 'application/json' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      var fecha = new Date().toISOString().slice(0, 10);
+      a.download = 'taller-standup-copia-' + fecha + '.json';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+      UTIL.toast('Copia JSON descargada.');
+    });
+
+    var fileInput = viewEl.querySelector('#import-file');
+    fileInput.addEventListener('change', function () {
+      var file = fileInput.files[0];
+      if (!file) return;
+      var reader = new FileReader();
+      reader.onload = function () {
+        var texto = String(reader.result);
+        var v = STORE.validateJSON(texto);
+        var info = viewEl.querySelector('#import-info');
+        if (!v.ok) {
+          info.textContent = '❌ ' + v.error;
+          UTIL.toast(v.error, 'err');
+          return;
+        }
+        var modo = viewEl.querySelector('#import-mode').value;
+        var r = v.resumen;
+        var msg = 'Copia válida: ' + r.ideas + ' ideas, ' + r.chistes + ' chistes, ' + r.bits + ' bits, ' + r.textos + ' textos, ' + r.ejercicios + ' ejercicios con datos. ';
+        if (modo === 'replace' && !window.confirm(msg + 'Se REEMPLAZARÁ todo tu contenido actual. ¿Continuar?')) return;
+        if (modo === 'merge' && !window.confirm(msg + 'Se fusionará con tu contenido actual evitando duplicados. ¿Continuar?')) return;
+        var res = STORE.importJSON(texto, modo);
+        if (res.ok) {
+          UTIL.toast('Importación completada.');
+          info.textContent = '✅ Importación completada (' + (modo === 'replace' ? 'reemplazo' : 'fusión') + ').';
+          refreshProgress();
+        } else {
+          UTIL.toast(res.error, 'err');
+          info.textContent = '❌ ' + res.error;
+        }
+      };
+      reader.readAsText(file);
+    });
+
+    viewEl.querySelector('[data-pdf-cuaderno]').addEventListener('click', function () { EXPORTER.export({ type: 'cuaderno' }); });
+    viewEl.querySelector('[data-pdf-sets]').addEventListener('click', function () { EXPORTER.export({ type: 'sets' }); });
+    viewEl.querySelector('[data-pdf-creatividad]').addEventListener('click', function () { EXPORTER.export({ type: 'creatividad' }); });
+
+    viewEl.querySelector('[data-reset]').addEventListener('click', function () {
+      if (!window.confirm('Vas a borrar TODOS tus datos (respuestas, ideas, textos, versiones…). ¿Seguro?')) return;
+      if (!window.confirm('Última confirmación: esta acción no se puede deshacer. ¿Borrar todo?')) return;
+      STORE.resetData();
+      refreshProgress();
+      UTIL.toast('Datos borrados. Cuaderno nuevo.');
+      route();
+    });
+
+    EXPORTER.mount(actionsEl, { type: 'progreso', titulo: 'Ajustes y datos' });
+  };
+
+  /* ================= Búsqueda ================= */
+  function initSearch() {
+    var panel = document.getElementById('search-panel');
+    var input = document.getElementById('search-input');
+    var results = document.getElementById('search-results');
+
+    document.getElementById('btn-buscar').addEventListener('click', function () {
+      panel.hidden = !panel.hidden;
+      if (!panel.hidden) input.focus();
+    });
+    document.addEventListener('keydown', function (e) {
+      if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
+        e.preventDefault();
+        panel.hidden = !panel.hidden;
+        if (!panel.hidden) input.focus();
+      }
+      if (e.key === 'Escape' && !panel.hidden) { panel.hidden = true; }
+    });
+
+    input.addEventListener('input', UTIL.debounce(function () {
+      var q = input.value.trim().toLowerCase();
+      if (q.length < 2) { results.innerHTML = '<p class="muted">Escribe al menos 2 letras.</p>'; return; }
+      var hits = [];
+
+      function check(tipo, pagina, titulo, texto, anchor) {
+        if (texto && String(texto).toLowerCase().indexOf(q) !== -1) {
+          hits.push({ tipo: tipo, pagina: pagina, titulo: titulo, resumen: String(texto).slice(0, 120), anchor: anchor });
+        }
+      }
+      STORE.data.ideas.forEach(function (it) {
+        check('Idea', '#/ideas', it.titulo, [it.tema, it.idea, it.observacion, it.opinion, it.angulo].join(' '));
+      });
+      STORE.data.chistes.forEach(function (it) {
+        check('Chiste', '#/chistes', it.premisa.slice(0, 50), [it.premisa, it.setup, it.punchline, it.tags, it.tecnica].join(' '));
+      });
+      STORE.data.bits.forEach(function (it) {
+        check('Bit', '#/bits', it.titulo, [it.tema, it.premisa, it.texto, it.callbacks].join(' '));
+      });
+      STORE.data.textos.forEach(function (it) {
+        check('Texto', '#/texto/' + it.id, it.titulo, [it.contenido, it.notas].join(' '));
+      });
+      if (STORE.data.persona.notas) check('Persona', '#/personaje', 'Ficha de persona escénica', STORE.data.persona.notas);
+      Object.keys(STORE.data.persona.campos || {}).forEach(function (k) {
+        check('Persona', '#/personaje', 'Ficha de persona escénica', STORE.data.persona.campos[k]);
+      });
+      Object.keys(STORE.data.ejercicios).forEach(function (id) {
+        var ex = STORE.data.ejercicios[id];
+        (ex.respuestas || []).forEach(function (r, i) {
+          var txt = Object.keys(r.campos || {}).map(function (k) { return r.campos[k]; }).join(' ') + ' ' + (r.notas || '');
+          if (String(txt).toLowerCase().indexOf(q) !== -1) {
+            var ref = RENDER.byId(id);
+            hits.push({
+              tipo: 'Respuesta de ejercicio', pagina: (ref && ref.ctx === 'sesion' ? '#/sesion/' + ref.padre.id : (ref && ref.ctx === 'modulo' ? '#/modulo/' + ref.padre.id : '#/creatividad')),
+              titulo: (ref ? ref.ex.titulo : id) + ' · respuesta ' + (i + 1),
+              resumen: String(txt).trim().slice(0, 120),
+              anchor: ref ? 'ex-' + id : ''
+            });
+          }
+        });
+      });
+
+      results.innerHTML = hits.length
+        ? '<p class="muted">' + hits.length + ' resultado(s) en tu contenido:</p><ul class="search-hits">' + hits.slice(0, 25).map(function (h) {
+          return '<li><a href="' + h.pagina + '" data-hit data-anchor="' + (h.anchor || '') + '"><strong>' + UTIL.esc(h.tipo) + ':</strong> ' + UTIL.esc(h.titulo) + '</a>' +
+            '<span class="hit-resumen">' + UTIL.esc(h.resumen) + '…</span></li>';
+        }).join('') + '</ul>'
+        : '<p class="muted">Sin resultados en tu contenido. Prueba otra palabra.</p>';
+
+      results.querySelectorAll('[data-hit]').forEach(function (a) {
+        a.addEventListener('click', function () {
+          panel.hidden = true;
+          var anchor = a.getAttribute('data-anchor');
+          if (anchor) {
+            setTimeout(function () {
+              var el = document.getElementById(anchor);
+              if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 250);
+          }
+        });
+      });
+    }, 250));
+  }
+
+  /* ================= Arranque ================= */
+  A.init = function () {
+    view = document.getElementById('view');
+    actions = document.getElementById('view-actions');
+    STORE.load();
+    initSidebar();
+    initTimerWidget();
+    initModeToggle();
+    initSearch();
+    window.addEventListener('hashchange', route);
+    route();
+    refreshProgress();
+  };
+
+  window.APP = A;
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', A.init);
+  } else {
+    A.init();
+  }
+})();
