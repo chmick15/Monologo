@@ -1,6 +1,6 @@
 # Taller de Stand-Up — Laboratorio personal de escritura de comedia
 
-Aplicación web **100 % local, interactiva y en español** para aprender a escribir stand-up desde cero: manual, curso de 10 módulos, programa guiado de 8 sesiones, taller de creatividad, cuaderno personal con historial de versiones y herramientas para preparar sets de 2, 5, 10 y 15 minutos.
+Aplicación web **100 % local, interactiva y en español** para aprender a escribir stand-up desde cero: manual, curso de 14 módulos, programa guiado de 8 sesiones, taller de creatividad, cuaderno personal con historial de versiones y herramientas para preparar sets de 2, 5, 10 y 15 minutos.
 
 Sin cuentas, sin backend, sin APIs externas. Todo lo que escribes se guarda en tu propio navegador.
 
@@ -31,8 +31,8 @@ No se necesita conexión a internet: no hay fuentes, librerías ni recursos exte
 
 | Sección | Contenido |
 |---|---|
-| **Mi recorrido** | Panorama del programa: progreso de lectura de los 10 módulos y de las 8 sesiones. |
-| **Curso** | 10 módulos completos (M01 materia prima → M10 construcción de set), con teoría en secciones marcables, ejemplos y ejercicios interactivos. El M03 incluye el laboratorio con los 20 mecanismos del humor. |
+| **Mi recorrido** | Panorama del programa: progreso de lectura de los 14 módulos y de las 8 sesiones. |
+| **Curso** | 14 módulos completos (M01 materia prima → M10 construcción de set, M11 improvisación, M12 humor negro, M13 comedia de situación, M14 open mics), con teoría en secciones marcables, ejemplos y ejercicios interactivos. El M03 incluye el laboratorio con los 20 mecanismos del humor. |
 | **Sesiones** | 8 sesiones guiadas progresivas (la primera, de 90–120 min, con 12 ejercicios paso a paso, A–L) con autoevaluación de 5 afirmaciones. |
 | **Creatividad diaria** | 32 ejercicios originales en 16 categorías y 3 niveles, con generador aleatorio, filtros y favoritos. |
 | **Cuaderno personal** | Banco de ideas, banco de chistes, biblioteca de bits, ficha de persona escénica editable y biblioteca de textos con 8 estados, historial de versiones, comparación lado a lado y restauración. |
@@ -72,10 +72,10 @@ standup-workshop/
 ├── taller-standup-unsoloarchivo.html   Versión todo-en-uno: mismo código con CSS y JS incrustados (370 KB, cero dependencias externas). Basta con descargar ese único archivo y abrirlo; no necesita la carpeta js/ ni styles.css.
 ├── README.md             Este archivo
 ├── test-store.node.js    Prueba de persistencia fuera del navegador (solo desarrollo)
-├── test-carga.node.js    Prueba de carga de los 16 scripts con DOM simulado (solo desarrollo)
+├── test-carga.node.js    Prueba de carga de los 17 scripts con DOM simulado (solo desarrollo)
 └── js/
     ├── data/             Contenido pedagógico (datos, no lógica)
-    │   ├── modulos-a.js / modulos-b.js / modulos-c.js / modulos-d.js   Módulos 1–10
+    │   ├── modulos-a.js / modulos-b.js / modulos-c.js / modulos-d.js / modulos-e.js   Módulos 1–14
     │   ├── mechanisms.js   Los 20 mecanismos del humor
     │   ├── sesiones.js     Las 8 sesiones guiadas
     │   ├── creatividad.js  Los 32 ejercicios de creatividad
@@ -108,7 +108,7 @@ Requieren Node.js; no son parte de la aplicación y pueden borrarse sin afectarl
 
 ```bash
 node test-store.node.js   # 32 comprobaciones de la capa de persistencia
-node test-carga.node.js   # carga de los 16 scripts en orden con DOM simulado
+node test-carga.node.js   # carga de los 17 scripts en orden con DOM simulado
 ```
 
 Las interacciones puramente de navegador (diálogo de impresión/PDF, descarga del JSON, `confirm()` de borrados, temporizador en tiempo real, layout responsivo) solo pueden verificarse abriendo la aplicación en un navegador; no hay ninguna automatizada para ellas.

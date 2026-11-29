@@ -34,12 +34,12 @@
     view.innerHTML =
       '<header class="page-head"><p class="page-kicker">Seguimiento</p><h2>Mi recorrido</h2>' +
       '<p class="page-sub">Dónde estás dentro del programa completo. Los porcentajes cuentan secciones marcadas como leídas; los ejercicios cuentan respuestas guardadas.</p></header>' +
-      '<section class="section"><h3>Curso: 10 módulos</h3><div class="section-body">' + modsHTML + '</div></section>' +
-      '<section class="section"><h3>Programa guiado: 8 sesiones</h3><div class="section-body">' + sesHTML + '</div></section>' +
+      '<section class="section"><h3>Curso: ' + window.DATA.modulos.length + ' módulos</h3><div class="section-body">' + modsHTML + '</div></section>' +
+      '<section class="section"><h3>Programa guiado: ' + window.DATA.sesiones.length + ' sesiones</h3><div class="section-body">' + sesHTML + '</div></section>' +
       '<section class="section"><h3>Resumen</h3><div class="section-body"><ul>' +
       '<li>' + st.numRespuestas + ' respuestas de ejercicios guardadas (' + st.ejercicios + ' ejercicios trabajados)</li>' +
       '<li>' + st.seccionesLeidas + ' secciones marcadas como leídas</li>' +
-      '<li>' + st.sesionesHechas + ' de 8 sesiones realizadas · ' + st.modulosLeidos + ' de 10 módulos completos</li>' +
+      '<li>' + st.sesionesHechas + ' de ' + window.DATA.sesiones.length + ' sesiones realizadas · ' + st.modulosLeidos + ' de ' + window.DATA.modulos.length + ' módulos completos</li>' +
       '<li>Cuaderno: ' + st.ideas + ' ideas · ' + st.chistes + ' chistes · ' + st.bits + ' bits · ' + st.textos + ' textos · ' + st.sets + ' sets</li>' +
       '</ul></div></section>';
 

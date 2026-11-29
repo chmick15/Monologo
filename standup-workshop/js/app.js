@@ -136,7 +136,8 @@
 
   function refreshProgress() {
     var st = STORE.stats();
-    var pct = Math.round(((st.modulosLeidos + st.sesionesHechas) / 18) * 100);
+    var total = window.DATA.modulos.length + window.DATA.sesiones.length;
+    var pct = Math.round(((st.modulosLeidos + st.sesionesHechas) / total) * 100);
     document.getElementById('nav-progress-fill').style.width = pct + '%';
     document.getElementById('nav-progress-num').textContent = pct + ' %';
     var track = document.querySelector('.sidebar-progress .progress-track');
@@ -152,7 +153,7 @@
     var idx = window.DATA.sesiones.indexOf(siguiente);
     var sinResponder = window.DATA.creatividad.filter(function (ex) { return !(STORE.getEx(ex.id).respuestas || []).length; });
     var recomendado = sinResponder.length ? sinResponder[Math.floor(Math.random() * sinResponder.length)] : window.DATA.creatividad[Math.floor(Math.random() * window.DATA.creatividad.length)];
-    var pct = Math.round(((st.modulosLeidos + st.sesionesHechas) / 18) * 100);
+    var pct = Math.round(((st.modulosLeidos + st.sesionesHechas) / (window.DATA.modulos.length + window.DATA.sesiones.length)) * 100);
 
     viewEl.innerHTML =
       '<header class="page-head"><p class="page-kicker">Bienvenida</p>' +
@@ -160,7 +161,7 @@
       '<p class="page-sub">Todo funciona en local, sin cuentas ni servidores: lo que escribas se queda en este navegador y sobrevive al reinicio.</p></header>' +
       '<section class="home-progress"><div class="progress-label"><span>Progreso general del programa</span><span>' + pct + ' %</span></div>' +
       '<div class="progress-track"><div class="progress-fill" style="width:' + pct + '%"></div></div>' +
-      '<p class="muted">' + st.numRespuestas + ' respuestas guardadas · ' + st.ejercicios + ' de ' + totalEj + ' ejercicios trabajados · ' + st.sesionesHechas + '/8 sesiones</p></section>' +
+      '<p class="muted">' + st.numRespuestas + ' respuestas guardadas · ' + st.ejercicios + ' de ' + totalEj + ' ejercicios trabajados · ' + st.sesionesHechas + '/' + window.DATA.sesiones.length + ' sesiones</p></section>' +
       '<div class="home-cards">' +
       '<article class="home-card"><h3>Continuar</h3>' +
       '<p>Sesión ' + (idx + 1) + ': <strong>' + UTIL.esc(siguiente.titulo) + '</strong> (' + UTIL.esc(siguiente.duracion) + ')</p>' +

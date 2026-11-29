@@ -13,7 +13,7 @@
   C.renderCurso = function (view) {
     var mods = window.DATA.modulos;
     var html = '<header class="page-head"><p class="page-kicker">Curso completo</p>' +
-      '<h2>Diez módulos, de la materia prima al set</h2>' +
+      '<h2>' + mods.length + ' módulos, de la materia prima al escenario</h2>' +
       '<p class="page-sub">Estudia cada módulo en modo lectura, haz sus ejercicios con escritura real y evalúa tu resultado. Puedes volver a cualquier ejercicio: se repite sin perder el historial.</p></header>' +
       '<div class="module-list">' + mods.map(function (m) {
         var secs = m.secciones.length;
