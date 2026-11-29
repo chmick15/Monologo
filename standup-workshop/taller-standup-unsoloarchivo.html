@@ -1037,6 +1037,42 @@ body.tema-oscuro .chip-etq { background: var(--accent-soft); color: #d9c4f2; }
 body.tema-oscuro .etq-chip { color: #d9c4f2; }
 body.tema-oscuro .etq-chip.on { background: var(--accent); border-color: var(--accent); color: #171219; }
 
+/* ---------- Turno: legibilidad, espaciados y líneas inútiles ---------- */
+p:empty { display: none; }
+.section-body > p:last-child { margin-bottom: .2rem; }
+.section-body li { margin: .25rem 0; line-height: 1.6; }
+.section-body ul { margin: .3rem 0 .5rem; }
+.filtro-etq { margin: .3rem 0 1.1rem; padding: .55rem .2rem .75rem; }
+.inset + .inset { margin-top: .6rem; }
+.muted { line-height: 1.55; }
+.btn { line-height: 1.4; }
+.nb-list h3 { margin-bottom: .7rem; }
+.nb-card p:last-child { margin-bottom: .3rem; }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible,
+textarea:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* ---------- Comparador palabra a palabra ---------- */
+.diff-inline { line-height: 1.9; padding: .7rem .8rem; border-radius: 8px; background: var(--bg-inset); max-height: 26rem; overflow: auto; }
+.diff-words del { background: #fde0dc; text-decoration: line-through; padding: 0 .15em; border-radius: 3px; }
+.diff-words ins { background: #e3f2e1; text-decoration: none; font-weight: 600; padding: 0 .15em; border-radius: 3px; }
+.diff-stats { margin: 0 0 .45rem; }
+body.tema-oscuro .diff-words del { background: rgba(226, 90, 76, .25); }
+body.tema-oscuro .diff-words ins { background: rgba(99, 189, 133, .22); }
+
+/* ---------- Página de estadísticas ---------- */
+.stat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: .6rem; margin: .4rem 0 .8rem; }
+.stat-card { background: var(--bg-card); border: 1px solid var(--line); border-radius: 10px; padding: .7rem .8rem; }
+.stat-num { font-size: 1.4rem; font-weight: 700; color: var(--accent); font-variant-numeric: tabular-nums; }
+.stat-num small.stat-sub { font-size: .8rem; font-weight: 500; color: var(--ink-soft); }
+.stat-lab { font-size: .78rem; color: var(--ink-soft); margin-top: .15rem; }
+.stat-card .barra-row { margin-top: .4rem; }
+
+/* ---------- Selector de varias personas escénicas ---------- */
+.persona-bar { align-items: end; grid-template-columns: 1fr auto auto; gap: .6rem; margin-bottom: .9rem; }
+@media (max-width: 640px) { .persona-bar { grid-template-columns: 1fr; } }
+
+body.tema-oscuro .stat-card { background: var(--bg-card); border-color: var(--line); }
+
 </style>
 </head>
 <body>
@@ -1090,6 +1126,7 @@ body.tema-oscuro .etq-chip.on { background: var(--accent); border-color: var(--a
       <li><a href="#/rutas" data-nav="rutas">🧭 Rutas</a></li>
       <li class="nav-sep" aria-hidden="true">Seguimiento</li>
       <li><a href="#/evolucion" data-nav="evolucion">📈 Mi evolución</a></li>
+      <li><a href="#/estadisticas" data-nav="estadisticas">📊 Estadísticas</a></li>
       <li><a href="#/bibliografia" data-nav="bibliografia">📖 Bibliografía</a></li>
       <li><a href="#/ajustes" data-nav="ajustes">⚙️ Ajustes y exportación</a></li>
     </ul>
@@ -4851,7 +4888,7 @@ window.DATA.creatividad = [
 
   /* ---------- Estado por defecto ---------- */
   function defaultData() {
-    return {
+    var data = {
       meta: { version: 1, creado: UTIL.nowISO(), modificado: UTIL.nowISO() },
       ejercicios: {},
       ideas: [],
@@ -4859,6 +4896,8 @@ window.DATA.creatividad = [
       bits: [],
       textos: [],
       persona: { campos: {}, notas: '', actualizado: null },
+      personas: [],
+      personaActiva: null,
       sets: [],
       analisis: [],
       setlists: [],
@@ -4876,6 +4915,8 @@ window.DATA.creatividad = [
       busquedas: [],
       ajustes: { modo: 'estudio', tema: 'claro', objetivoTipo: 'min', objetivoCant: 10 }
     };
+    migratePersonas(data);
+    return data;
   }
 
   function looksValid(d) {
@@ -4906,8 +4947,24 @@ window.DATA.creatividad = [
         out[k] = d[k];
       }
     });
+    migratePersonas(out);
     return out;
   }
+  function migratePersonas(d) {
+    if (!Array.isArray(d.personas)) d.personas = [];
+    if (!d.personas.length) {
+      d.personas = [{
+        id: 'per-1', nombre: 'Principal',
+        campos: (d.persona && d.persona.campos) || {},
+        notas: (d.persona && d.persona.notas) || '',
+        actualizado: (d.persona && d.persona.actualizado) || null
+      }];
+    }
+    if (!d.personas.some(function (p) { return p.id === d.personaActiva; })) d.personaActiva = d.personas[0].id;
+    var act = d.personas.filter(function (p) { return p.id === d.personaActiva; })[0];
+    d.persona = { campos: act.campos || {}, notas: act.notas || '', actualizado: act.actualizado || null };
+  }
+
 
   /* ---------- Indicador de guardado ---------- */
   function setIndicator(state) {
@@ -5195,9 +5252,50 @@ window.DATA.creatividad = [
 
     /* ---------- Persona escénica ---------- */
     savePersona: function (campos, notas) {
-      store.data.persona.campos = campos;
-      store.data.persona.notas = notas;
-      store.data.persona.actualizado = UTIL.nowISO();
+      var act = store.data.personas.filter(function (p) { return p.id === store.data.personaActiva; })[0] || store.data.personas[0];
+      act.campos = campos;
+      act.notas = notas;
+      act.actualizado = UTIL.nowISO();
+      store.data.persona = { campos: campos, notas: notas, actualizado: act.actualizado };
+      store.scheduleSave();
+    },
+
+    getPersonas: function () {
+      return store.data.personas.slice();
+    },
+
+    personaActivaObj: function () {
+      return store.data.personas.filter(function (p) { return p.id === store.data.personaActiva; })[0] || store.data.personas[0];
+    },
+
+    addPersona: function (nombre) {
+      var p = {
+        id: UTIL.uid('per'), nombre: nombre || ('Persona ' + (store.data.personas.length + 1)),
+        campos: {}, notas: '', actualizado: null
+      };
+      store.data.personas.push(p);
+      store.data.personaActiva = p.id;
+      store.data.persona = { campos: {}, notas: '', actualizado: null };
+      store._xp(5);
+      store.scheduleSave();
+      return p;
+    },
+
+    deletePersona: function (id) {
+      if (store.data.personas.length <= 1) return false;
+      store.data.personas = store.data.personas.filter(function (p) { return p.id !== id; });
+      if (store.data.personaActiva === id) store.data.personaActiva = store.data.personas[0].id;
+      var act = store.personaActivaObj();
+      store.data.persona = { campos: act.campos || {}, notas: act.notas || '', actualizado: act.actualizado || null };
+      store.scheduleSave();
+      return true;
+    },
+
+    setPersonaActiva: function (id) {
+      var act = store.data.personas.filter(function (p) { return p.id === id; })[0];
+      if (!act) return;
+      store.data.personaActiva = id;
+      store.data.persona = { campos: act.campos || {}, notas: act.notas || '', actualizado: act.actualizado || null };
       store.scheduleSave();
     },
 
@@ -5459,7 +5557,7 @@ window.DATA.creatividad = [
       } else {
         var cur = store.data;
         var inc = v.data;
-        ['ideas', 'chistes', 'bits', 'textos', 'sets'].forEach(function (k) {
+        ['ideas', 'chistes', 'bits', 'textos', 'sets', 'setlists', 'analisis', 'jokewebs', 'personas'].forEach(function (k) {
           var existentes = {};
           cur[k].forEach(function (x) { existentes[JSON.stringify(x)] = true; });
           (inc[k] || []).forEach(function (x) {
@@ -5484,6 +5582,7 @@ window.DATA.creatividad = [
         });
         Object.keys(inc.favoritos || {}).forEach(function (x) { cur.favoritos[x] = true; });
         if (!cur.persona.actualizado && inc.persona && inc.persona.actualizado) cur.persona = inc.persona;
+        if (inc.personaActiva && cur.personas.some(function (p) { return p.id === inc.personaActiva; })) store.setPersonaActiva(inc.personaActiva);
       }
       store.saveNow();
       return v;
@@ -5499,6 +5598,7 @@ window.DATA.creatividad = [
   window.STORE = store;
   window.EVAL_CRITERIOS = { o: 'Originalidad', c: 'Claridad', p: 'Potencial cómico', s: 'Sorpresa', d: 'Desarrollo', pe: 'Personalidad', n: 'Naturalidad oral' };
 })();
+
 </script>
 <script>
 /* Glosario técnico del taller: términos de stand-up con definición breve,
@@ -6931,9 +7031,17 @@ window.DATA.creatividad = [
 
   N.renderPersona = function (view, actions) {
     var p = STORE.data.persona.campos || {};
+    var personas = STORE.getPersonas();
+    var bar = '<div class="form-grid persona-bar">' +
+      '<label>Persona escénica activa<select id="per-elegir">' +
+      personas.map(function (per) { return '<option value="' + UTIL.esc(per.id) + '"' + (per.id === STORE.data.personaActiva ? ' selected' : '') + '>' + UTIL.esc(per.nombre) + '</option>'; }).join('') +
+      '</select></label>' +
+      '<button type="button" class="btn btn-sm" data-per-nueva>+ Nueva persona</button>' +
+      '<button type="button" class="btn btn-sm btn-ghost btn-danger" data-per-borrar' + (personas.length <= 1 ? ' disabled' : '') + '>Borrar activa</button>' +
+      '</div>';
     view.innerHTML = '<header class="page-head"><p class="page-kicker">Cuaderno</p><h2>Mi personaje — persona escénica</h2>' +
-      '<p class="page-sub">Tu persona escénica no es una máscara falsa: es la versión amplificada y coherente de tu contradicción central. Edítala cuando evolucione; guarda la versión con fecha.</p></header>' +
-      '<section class="nb-form">' +
+      '<p class="page-sub">Puedes crear varias personas escénicas (tu yo de club, tu yo de open mic, un alter ego) y cambiar entre ellas: cada una guarda su propia ficha y sus notas.</p></header>' +
+      '<section class="nb-form">' + bar +
       PERSONA_CAMPOS.map(function (c) {
         return '<label>' + UTIL.esc(c.label) + '<textarea id="per-' + c.key + '" rows="3" placeholder="Escribe sin censura; nadie lee esto excepto tú.">' + UTIL.esc(p[c.key] || '') + '</textarea></label>';
       }).join('') +
@@ -6953,6 +7061,30 @@ window.DATA.creatividad = [
       STORE.savePersona(campos, view.querySelector('#per-notas').value);
       view.querySelector('#per-fecha').textContent = 'Última actualización: ' + UTIL.fmtDate(STORE.data.persona.actualizado);
       UTIL.toast('Persona escénica guardada.');
+    });
+
+    view.querySelector('#per-elegir').addEventListener('change', function (e) {
+      STORE.setPersonaActiva(e.target.value);
+      N.renderPersona(view, actions);
+      if (window.APP && window.APP.refreshProgress) window.APP.refreshProgress();
+    });
+
+    view.querySelector('[data-per-nueva]').addEventListener('click', function () {
+      var nom = window.prompt('Nombre de la nueva persona escénica (por ejemplo: Alter ego, Yo de club):', '');
+      if (!nom || !nom.trim()) return;
+      STORE.addPersona(nom.trim());
+      N.renderPersona(view, actions);
+      if (window.APP && window.APP.refreshProgress) window.APP.refreshProgress();
+      UTIL.toast('Persona escénica creada y activada.');
+    });
+
+    view.querySelector('[data-per-borrar]').addEventListener('click', function () {
+      var act = STORE.personaActivaObj();
+      if (!window.confirm('¿Eliminar la persona escénica "' + act.nombre + '"? Sus notas se perderán.')) return;
+      STORE.deletePersona(act.id);
+      N.renderPersona(view, actions);
+      if (window.APP && window.APP.refreshProgress) window.APP.refreshProgress();
+      UTIL.toast('Persona escénica eliminada.');
     });
 
     if (window.EXPORTER) window.EXPORTER.mount(actions, { type: 'persona', titulo: 'Mi persona escénica' });
@@ -7014,7 +7146,46 @@ window.DATA.creatividad = [
     if (window.EXPORTER) window.EXPORTER.mount(actions, { type: 'cuaderno-seccion', titulo: 'Biblioteca de textos' });
   };
 
+  function diffPalabras(viejo, nuevo) {
+    var MAX = 2500;
+    var a = String(viejo || '').trim().split(/\s+/).filter(Boolean);
+    var b = String(nuevo || '').trim().split(/\s+/).filter(Boolean);
+    if (!a.length && !b.length) return null;
+    if (a.length > MAX || b.length > MAX) return null;
+    var n = a.length, m = b.length, w = m + 1;
+    var dp = new Int32Array((n + 1) * w);
+    for (var i = n - 1; i >= 0; i--) {
+      for (var j = m - 1; j >= 0; j--) {
+        dp[i * w + j] = a[i] === b[j] ? dp[(i + 1) * w + j + 1] + 1 : Math.max(dp[(i + 1) * w + j], dp[i * w + j + 1]);
+      }
+    }
+    var ops = [], x = 0, y = 0;
+    while (x < n && y < m) {
+      if (a[x] === b[y]) { ops.push(['=', a[x]]); x++; y++; }
+      else if (dp[(x + 1) * w + y] >= dp[x * w + y + 1]) { ops.push(['-', a[x]]); x++; }
+      else { ops.push(['+', b[y]]); y++; }
+    }
+    while (x < n) { ops.push(['-', a[x]]); x++; }
+    while (y < m) { ops.push(['+', b[y]]); y++; }
+    var html = '', k = 0, ins = 0, del = 0;
+    while (k < ops.length) {
+      var op = ops[k][0];
+      if (op === '=') { html += UTIL.esc(ops[k][1]) + ' '; k++; continue; }
+      var buf = [];
+      while (k < ops.length && ops[k][0] === op) { buf.push(ops[k][1]); k++; }
+      if (op === '-') { del++; html += '<del>' + UTIL.esc(buf.join(' ')) + '</del> '; }
+      else { ins++; html += '<ins>' + UTIL.esc(buf.join(' ')) + '</ins> '; }
+    }
+    return { html: html, antes: n, despues: m, ins: ins, del: del };
+  }
+
   function diffLadoALado(viejo, nuevo) {
+    var d = diffPalabras(viejo, nuevo);
+    if (d) {
+      return '<div class="diff diff-words"><p class="diff-stats muted">Palabras: antes ' + d.antes + ' · después ' + d.despues +
+        ' · añadidas ' + d.ins + ' · eliminadas ' + d.del + '</p>' +
+        '<div class="diff-inline mono">' + d.html + '</div></div>';
+    }
     var lineasV = String(viejo || '').split('\n');
     var lineasN = String(nuevo || '').split('\n');
     var max = Math.max(lineasV.length, lineasN.length);
@@ -8257,6 +8428,152 @@ window.RUTAS.push(
 })();
 </script>
 <script>
+/* Estadísticas del taller: producción, oficio, actividad diaria y material por estado. */
+(function () {
+  'use strict';
+
+  function esc(s) { return window.UTIL ? window.UTIL.esc(s) : String(s == null ? '' : s); }
+
+  function statCard(num, lab) {
+    return '<div class="stat-card"><div class="stat-num">' + num + '</div><div class="stat-lab">' + lab + '</div></div>';
+  }
+
+  function etiquetasDe(x) {
+    var e = x && x.etiquetas;
+    if (Array.isArray(e)) return e.filter(Boolean);
+    if (typeof e === 'string' && e.trim()) return e.split(',').map(function (s) { return s.trim(); }).filter(Boolean);
+    return [];
+  }
+
+  function minutosTexto(txt) {
+    var w = window.UTIL ? window.UTIL.words(txt || '') : String(txt || '').split(/\s+/).filter(Boolean).length;
+    return w ? (w / 140) * 1.3 : 0;
+  }
+
+  function chartActividad(diario, dias) {
+    var dias14 = [];
+    var hoy = new Date();
+    for (var i = 13; i >= 0; i--) {
+      var d = new Date(hoy.getFullYear(), hoy.getMonth(), hoy.getDate() - i);
+      var key = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+      dias14.push({ key: key, min: (diario[key] || {}).min || 0, ej: (diario[key] || {}).ej || 0, label: String(d.getDate()) });
+    }
+    var max = Math.max.apply(null, dias14.map(function (x) { return x.min; }).concat([1]));
+    var totalMin = dias14.reduce(function (a, x) { return a + x.min; }, 0);
+    var diasActivos = dias14.filter(function (x) { return x.min > 0; }).length;
+    var mejor = dias14.reduce(function (a, x) { return x.min > a.min ? x : a; }, { min: 0, label: '-' });
+    var W = 700, H = 120, bw = W / 14;
+    var bars = dias14.map(function (x, i) {
+      var h = x.min ? Math.max(4, Math.round((x.min / max) * (H - 24))) : 2;
+      var px = i * bw + 8, py = H - 18 - h;
+      var color = x.min ? 'var(--accent)' : 'var(--line)';
+      return '<rect x="' + px + '" y="' + py + '" width="' + (bw - 14) + '" height="' + h + '" rx="3" fill="' + color + '"><title>' + x.key + ': ' + x.min + ' min · ' + x.ej + ' ejercicios</title></rect>' +
+        (i % 2 === 0 ? '<text x="' + (px + (bw - 14) / 2) + '" y="' + (H - 4) + '" font-size="10" text-anchor="middle" fill="currentColor" opacity=".55">' + x.label + '</text>' : '');
+    }).join('');
+    var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;height:auto" role="img" aria-label="Actividad de los últimos 14 días">' + bars + '</svg>';
+    return { svg: svg, totalMin: totalMin, diasActivos: diasActivos, mejor: mejor };
+  }
+
+  function barraRow(lab, count, max) {
+    var pct = max ? Math.round((count / max) * 100) : 0;
+    return '<div class="barra-row"><span class="barra-label">' + esc(lab) + '</span>' +
+      '<span class="barra-track"><span class="barra-fill" style="width:' + pct + '%"></span></span>' +
+      '<span class="barra-val">' + count + '</span></div>';
+  }
+
+  window.STATS = {
+    render: function (view) {
+      var st = window.STORE.stats();
+      var d = window.STORE.data;
+      var nb = window.NOTEBOOK;
+      var versiones = d.textos.reduce(function (a, t) { return a + t.versiones.length; }, 0);
+      var palabras = d.textos.reduce(function (a, t) { return a + (window.UTIL.words(t.contenido || '') || 0); }, 0) +
+        d.bits.reduce(function (a, b) { return a + (window.UTIL.words(b.contenido || '') || 0); }, 0);
+      var xp = st.xp || 0;
+      var nivel = window.CARRERA ? window.CARRERA.nivelDe(xp) : { nombre: '—', emoji: '' };
+      var numLogros = Object.keys(d.logros || {}).filter(function (k) { return d.logros[k]; }).length;
+      var totalLogros = window.CARRERA ? window.CARRERA.LOGROS.length : 20;
+      var act = chartActividad(d.diario || {}, 14);
+
+      var html = '<header class="page-head"><p class="page-kicker">Seguimiento</p><h2>Estadísticas</h2>' +
+        '<p class="page-sub">Tu taller en números: cuánto escribes, cómo progresas en el oficio y en qué estado está tu material. Los datos salen solo de tu actividad local.</p></header>';
+
+      html += '<section class="section"><h3>Producción</h3><div class="section-body"><div class="stat-grid">' +
+        statCard(st.ideas, 'Ideas en el banco') +
+        statCard(st.chistes, 'Chistes') +
+        statCard(st.bits, 'Bits') +
+        statCard(st.textos + '<small class="stat-sub"> (' + versiones + ' vers.)</small>', 'Textos') +
+        statCard(st.sets, 'Sets') +
+        statCard(st.setlists, 'Set lists') +
+        statCard(st.analisis, 'Análisis de pasajes') +
+        statCard(st.jokewebs, 'Joke webs') +
+        statCard(palabras.toLocaleString('es-ES'), 'Palabras escritas') +
+        '</div></div></section>';
+
+      html += '<section class="section"><h3>Oficio</h3><div class="section-body"><div class="stat-grid">' +
+        statCard(xp, 'XP acumulados') +
+        statCard((nivel.emoji || '') + ' ' + esc(nivel.nombre), 'Nivel de carrera') +
+        statCard(numLogros + ' / ' + totalLogros, 'Logros desbloqueados') +
+        statCard(st.modulosLeidos + ' / ' + (window.DATA.modulos.length), 'Módulos estudiados') +
+        statCard(st.ejercicios, 'Ejercicios trabajados') +
+        statCard(st.numRespuestas, 'Respuestas guardadas') +
+        statCard(st.sesionesHechas.length + ' / ' + (window.DATA.sesiones ? window.DATA.sesiones.length : 8), 'Sesiones hechas') +
+        statCard(st.cadenaDias, 'Días de racha') +
+        '</div></div></section>';
+
+      html += '<section class="section"><h3>Actividad — últimos 14 días</h3><div class="section-body">' +
+        '<p class="muted">' + act.totalMin + ' min en total · ' + act.diasActivos + ' días activos' +
+        (act.mejor.min ? ' · mejor día: ' + act.mejor.key + ' (' + act.mejor.min + ' min)' : '') + '</p>' +
+        act.svg + '</div></section>';
+
+      var porEstado = {};
+      (nb && nb.ESTADOS ? nb.ESTADOS : []).forEach(function (e) { porEstado[e] = 0; });
+      d.chistes.concat(d.bits, d.textos).forEach(function (x) {
+        var e = x.estado || 'Idea';
+        porEstado[e] = (porEstado[e] || 0) + 1;
+      });
+      var maxEst = Math.max.apply(null, Object.keys(porEstado).map(function (k) { return porEstado[k]; }).concat([1]));
+      html += '<section class="section"><h3>Material por estado</h3><div class="section-body">' +
+        Object.keys(porEstado).map(function (k) { return barraRow(k, porEstado[k], maxEst); }).join('') +
+        '</div></section>';
+
+      var conteo = {};
+      d.ideas.concat(d.chistes, d.bits, d.textos).forEach(function (x) {
+        etiquetasDe(x).forEach(function (e) {
+          var k = e.toLowerCase();
+          conteo[k] = (conteo[k] || 0) + 1;
+        });
+      });
+      var top = Object.keys(conteo).sort(function (a, b) { return conteo[b] - conteo[a]; }).slice(0, 8);
+      if (top.length) {
+        var maxEt = conteo[top[0]];
+        html += '<section class="section"><h3>Etiquetas más usadas</h3><div class="section-body">' +
+          top.map(function (k) { return barraRow(k, conteo[k], maxEt); }).join('') +
+          '</div></section>';
+      }
+
+      var durTextos = d.textos.reduce(function (a, t) { return a + minutosTexto(t.contenido); }, 0);
+      var durBits = d.bits.reduce(function (a, b) { return a + minutosTexto(b.contenido); }, 0);
+      var durSets = d.setlists.reduce(function (a, sl) {
+        return a + (sl.items || []).reduce(function (b, it) { return b + (parseFloat(it.duracionMin) || 0); }, 0);
+      }, 0);
+      var totalMin = Math.round((durTextos + durBits + durSets) * 10) / 10;
+      html += '<section class="section"><h3>Tiempo estimado de material</h3><div class="section-body"><div class="stat-grid">' +
+        statCard(Math.round(durTextos * 10) / 10 + ' min', 'Textos') +
+        statCard(Math.round(durBits * 10) / 10 + ' min', 'Bits') +
+        statCard(Math.round(durSets * 10) / 10 + ' min', 'Set lists') +
+        statCard(totalMin + ' min', 'Total estimado') +
+        '</div><p class="muted">Estimación a 140 palabras por minuto, el estándar habitual del stand-up en español.</p></div></section>';
+
+      view.innerHTML = html;
+      if (window.EXPORTER) window.EXPORTER.mount(arguments[1], { type: 'estadisticas', titulo: 'Estadísticas del taller' });
+      if (window.APP && window.APP.refreshProgress) window.APP.refreshProgress();
+    }
+  };
+})();
+
+</script>
+<script>
 /* Exportación PDF: construye una vista editorial A4 en #print-root y llama a window.print().
    Usa la función "Guardar como PDF" del navegador. */
 (function () {
@@ -8351,7 +8668,8 @@ window.RUTAS.push(
       html += ejPrint(ref.ex, true);
     } else if (spec.type === 'persona') {
       var p = STORE.data.persona;
-      html = cabecera('Mi persona escénica', 'Ficha editable');
+      var nomPer = (STORE.personaActivaObj && STORE.personaActivaObj().nombre) || '';
+      html = cabecera('Mi persona escénica' + (nomPer && nomPer !== 'Principal' ? ' — ' + UTIL.esc(nomPer) : ''), 'Ficha editable');
       var fields = [
         ['Cómo quiero que me vean', 'comoMeVen'], ['Cómo soy en realidad', 'comoSoy'],
         ['Qué quiero dominar', 'quieroDominar'], ['Qué me cuesta reconocer', 'meCuesta'],
@@ -8467,6 +8785,25 @@ window.RUTAS.push(
         return '<div class="p-card"><h3>' + UTIL.esc(s2.titulo) + ' — ' + total.toFixed(1) + ' min de ' + s2.minutos + '</h3>' +
           '<ol>' + s2.items.map(function (it) { return '<li>' + UTIL.esc(it.titulo) + ' (' + (parseFloat(it.min) || 0) + ' min)</li>'; }).join('') + '</ol></div>';
       }).join('') : '<p class="p-meta">Sin sets todavía.</p>');
+    } else if (spec.type === 'estadisticas') {
+      var stE = STORE.stats();
+      var dE = STORE.data;
+      var versionesE = dE.textos.reduce(function (a, t) { return a + t.versiones.length; }, 0);
+      html = cabecera('Estadísticas del taller', 'Producción, oficio y actividad');
+      html += '<h2>Producción</h2><table><tbody>' +
+        '<tr><th>Ideas</th><td>' + stE.ideas + '</td></tr>' +
+        '<tr><th>Chistes</th><td>' + stE.chistes + '</td></tr>' +
+        '<tr><th>Bits</th><td>' + stE.bits + '</td></tr>' +
+        '<tr><th>Textos</th><td>' + stE.textos + ' (' + versionesE + ' versiones)</td></tr>' +
+        '<tr><th>Sets / Set lists</th><td>' + stE.sets + ' / ' + stE.setlists + '</td></tr>' +
+        '<tr><th>Análisis / Joke webs</th><td>' + stE.analisis + ' / ' + stE.jokewebs + '</td></tr>' +
+        '</tbody></table>';
+      html += '<h2>Oficio</h2><table><tbody>' +
+        '<tr><th>XP</th><td>' + (stE.xp || 0) + (window.CARRERA ? ' — ' + window.CARRERA.nivelDe(stE.xp || 0).nombre : '') + '</td></tr>' +
+        '<tr><th>Logros</th><td>' + Object.keys(dE.logros || {}).filter(function (k) { return dE.logros[k]; }).length + ' desbloqueados</td></tr>' +
+        '<tr><th>Ejercicios trabajados</th><td>' + stE.ejercicios + ' (' + stE.numRespuestas + ' respuestas)</td></tr>' +
+        '<tr><th>Racha</th><td>' + stE.cadenaDias + ' días</td></tr>' +
+        '</tbody></table>';
     } else if (spec.type === 'diploma') {
       var stD = STORE.stats();
       var totalM = (window.DATA.modulos || []).length;
@@ -8527,6 +8864,7 @@ window.RUTAS.push(
 
   window.EXPORTER = E;
 })();
+
 </script>
 <script>
 /* Aplicación: enrutado por hash, temporizador, búsqueda, modos, inicio y ajustes. */
@@ -8653,6 +8991,7 @@ window.RUTAS.push(
     'textos': function (a) { NOTEBOOK.renderTextos(view, a); },
     'texto': function (a, arg) { NOTEBOOK.renderTexto(arg, view, a); },
     'evolucion': function (a) { PROGRESS.renderEvolucion(view, a); },
+    'estadisticas': function (a) { STATS.render(view, a); },
     'analisis': function (a, arg) { ANALYSIS.render(view, a, arg); },
     'setlist': function (a, arg) { SETLISTS.render(view, a, arg); },
     'jokeweb': function (a, arg) { JOKEWEB.render(view, a, arg); },
@@ -8662,7 +9001,7 @@ window.RUTAS.push(
     'ajustes': function (a) { A.renderAjustes(view, a); }
   };
 
-  var NAV_KEYS = ['inicio', 'recorrido', 'curso', 'glosario', 'sesiones', 'creatividad', 'ideas', 'chistes', 'bits', 'personaje', 'textos', 'analisis', 'setlist', 'jokeweb', 'rutas', 'evolucion', 'bibliografia', 'ajustes'];
+  var NAV_KEYS = ['inicio', 'recorrido', 'curso', 'glosario', 'sesiones', 'creatividad', 'ideas', 'chistes', 'bits', 'personaje', 'textos', 'analisis', 'setlist', 'jokeweb', 'rutas', 'evolucion', 'estadisticas', 'bibliografia', 'ajustes'];
 
   function route() {
     var hash = window.location.hash.replace(/^#\/?/, '') || 'inicio';
@@ -9139,12 +9478,10 @@ window.RUTAS.push(
         var blob = [it.tema].join(' · ') + ' ' + flatStrings(it.ramas, []).join(' · ') + ' ' + flatStrings(it.colisiones, []).join(' · ');
         if (matchBlob(blob, words)) hits.push({ tipo: 'Joke web', pagina: '#/jokeweb', anchor: '', titulo: it.tema, texto: blob });
       });
-      if (STORE.data.persona.notas) {
-        if (matchBlob(STORE.data.persona.notas, words)) hits.push({ tipo: 'Persona', pagina: '#/personaje', anchor: '', titulo: 'Ficha de persona escénica', texto: STORE.data.persona.notas });
-      }
-      Object.keys(STORE.data.persona.campos || {}).forEach(function (k) {
-        var v = STORE.data.persona.campos[k];
-        if (matchBlob(String(v || ''), words)) hits.push({ tipo: 'Persona', pagina: '#/personaje', anchor: '', titulo: 'Ficha de persona escénica', texto: String(v) });
+      (STORE.data.personas || []).forEach(function (per) {
+        var blob = [per.nombre, per.notas].join(' · ');
+        Object.keys(per.campos || {}).forEach(function (k) { blob += ' · ' + String(per.campos[k] || ''); });
+        if (matchBlob(blob, words)) hits.push({ tipo: 'Persona', pagina: '#/personaje', anchor: '', titulo: 'Persona escénica: ' + per.nombre, texto: blob.slice(0, 240) });
       });
       Object.keys(STORE.data.ejercicios).forEach(function (id) {
         var ex = STORE.data.ejercicios[id];
@@ -9296,6 +9633,7 @@ window.RUTAS.push(
     A.init();
   }
 })();
+
 </script>
 </body>
 </html>

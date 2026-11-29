@@ -92,7 +92,8 @@
       html += ejPrint(ref.ex, true);
     } else if (spec.type === 'persona') {
       var p = STORE.data.persona;
-      html = cabecera('Mi persona escénica', 'Ficha editable');
+      var nomPer = (STORE.personaActivaObj && STORE.personaActivaObj().nombre) || '';
+      html = cabecera('Mi persona escénica' + (nomPer && nomPer !== 'Principal' ? ' — ' + UTIL.esc(nomPer) : ''), 'Ficha editable');
       var fields = [
         ['Cómo quiero que me vean', 'comoMeVen'], ['Cómo soy en realidad', 'comoSoy'],
         ['Qué quiero dominar', 'quieroDominar'], ['Qué me cuesta reconocer', 'meCuesta'],
@@ -208,6 +209,25 @@
         return '<div class="p-card"><h3>' + UTIL.esc(s2.titulo) + ' — ' + total.toFixed(1) + ' min de ' + s2.minutos + '</h3>' +
           '<ol>' + s2.items.map(function (it) { return '<li>' + UTIL.esc(it.titulo) + ' (' + (parseFloat(it.min) || 0) + ' min)</li>'; }).join('') + '</ol></div>';
       }).join('') : '<p class="p-meta">Sin sets todavía.</p>');
+    } else if (spec.type === 'estadisticas') {
+      var stE = STORE.stats();
+      var dE = STORE.data;
+      var versionesE = dE.textos.reduce(function (a, t) { return a + t.versiones.length; }, 0);
+      html = cabecera('Estadísticas del taller', 'Producción, oficio y actividad');
+      html += '<h2>Producción</h2><table><tbody>' +
+        '<tr><th>Ideas</th><td>' + stE.ideas + '</td></tr>' +
+        '<tr><th>Chistes</th><td>' + stE.chistes + '</td></tr>' +
+        '<tr><th>Bits</th><td>' + stE.bits + '</td></tr>' +
+        '<tr><th>Textos</th><td>' + stE.textos + ' (' + versionesE + ' versiones)</td></tr>' +
+        '<tr><th>Sets / Set lists</th><td>' + stE.sets + ' / ' + stE.setlists + '</td></tr>' +
+        '<tr><th>Análisis / Joke webs</th><td>' + stE.analisis + ' / ' + stE.jokewebs + '</td></tr>' +
+        '</tbody></table>';
+      html += '<h2>Oficio</h2><table><tbody>' +
+        '<tr><th>XP</th><td>' + (stE.xp || 0) + (window.CARRERA ? ' — ' + window.CARRERA.nivelDe(stE.xp || 0).nombre : '') + '</td></tr>' +
+        '<tr><th>Logros</th><td>' + Object.keys(dE.logros || {}).filter(function (k) { return dE.logros[k]; }).length + ' desbloqueados</td></tr>' +
+        '<tr><th>Ejercicios trabajados</th><td>' + stE.ejercicios + ' (' + stE.numRespuestas + ' respuestas)</td></tr>' +
+        '<tr><th>Racha</th><td>' + stE.cadenaDias + ' días</td></tr>' +
+        '</tbody></table>';
     } else if (spec.type === 'diploma') {
       var stD = STORE.stats();
       var totalM = (window.DATA.modulos || []).length;

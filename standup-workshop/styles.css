@@ -1028,3 +1028,39 @@ body.tema-oscuro .bloque-chip { background: var(--bg-card); border-color: var(--
 body.tema-oscuro .chip-etq { background: var(--accent-soft); color: #d9c4f2; }
 body.tema-oscuro .etq-chip { color: #d9c4f2; }
 body.tema-oscuro .etq-chip.on { background: var(--accent); border-color: var(--accent); color: #171219; }
+
+/* ---------- Turno: legibilidad, espaciados y líneas inútiles ---------- */
+p:empty { display: none; }
+.section-body > p:last-child { margin-bottom: .2rem; }
+.section-body li { margin: .25rem 0; line-height: 1.6; }
+.section-body ul { margin: .3rem 0 .5rem; }
+.filtro-etq { margin: .3rem 0 1.1rem; padding: .55rem .2rem .75rem; }
+.inset + .inset { margin-top: .6rem; }
+.muted { line-height: 1.55; }
+.btn { line-height: 1.4; }
+.nb-list h3 { margin-bottom: .7rem; }
+.nb-card p:last-child { margin-bottom: .3rem; }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible,
+textarea:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* ---------- Comparador palabra a palabra ---------- */
+.diff-inline { line-height: 1.9; padding: .7rem .8rem; border-radius: 8px; background: var(--bg-inset); max-height: 26rem; overflow: auto; }
+.diff-words del { background: #fde0dc; text-decoration: line-through; padding: 0 .15em; border-radius: 3px; }
+.diff-words ins { background: #e3f2e1; text-decoration: none; font-weight: 600; padding: 0 .15em; border-radius: 3px; }
+.diff-stats { margin: 0 0 .45rem; }
+body.tema-oscuro .diff-words del { background: rgba(226, 90, 76, .25); }
+body.tema-oscuro .diff-words ins { background: rgba(99, 189, 133, .22); }
+
+/* ---------- Página de estadísticas ---------- */
+.stat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: .6rem; margin: .4rem 0 .8rem; }
+.stat-card { background: var(--bg-card); border: 1px solid var(--line); border-radius: 10px; padding: .7rem .8rem; }
+.stat-num { font-size: 1.4rem; font-weight: 700; color: var(--accent); font-variant-numeric: tabular-nums; }
+.stat-num small.stat-sub { font-size: .8rem; font-weight: 500; color: var(--ink-soft); }
+.stat-lab { font-size: .78rem; color: var(--ink-soft); margin-top: .15rem; }
+.stat-card .barra-row { margin-top: .4rem; }
+
+/* ---------- Selector de varias personas escénicas ---------- */
+.persona-bar { align-items: end; grid-template-columns: 1fr auto auto; gap: .6rem; margin-bottom: .9rem; }
+@media (max-width: 640px) { .persona-bar { grid-template-columns: 1fr; } }
+
+body.tema-oscuro .stat-card { background: var(--bg-card); border-color: var(--line); }

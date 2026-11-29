@@ -122,6 +122,7 @@
     'textos': function (a) { NOTEBOOK.renderTextos(view, a); },
     'texto': function (a, arg) { NOTEBOOK.renderTexto(arg, view, a); },
     'evolucion': function (a) { PROGRESS.renderEvolucion(view, a); },
+    'estadisticas': function (a) { STATS.render(view, a); },
     'analisis': function (a, arg) { ANALYSIS.render(view, a, arg); },
     'setlist': function (a, arg) { SETLISTS.render(view, a, arg); },
     'jokeweb': function (a, arg) { JOKEWEB.render(view, a, arg); },
@@ -131,7 +132,7 @@
     'ajustes': function (a) { A.renderAjustes(view, a); }
   };
 
-  var NAV_KEYS = ['inicio', 'recorrido', 'curso', 'glosario', 'sesiones', 'creatividad', 'ideas', 'chistes', 'bits', 'personaje', 'textos', 'analisis', 'setlist', 'jokeweb', 'rutas', 'evolucion', 'bibliografia', 'ajustes'];
+  var NAV_KEYS = ['inicio', 'recorrido', 'curso', 'glosario', 'sesiones', 'creatividad', 'ideas', 'chistes', 'bits', 'personaje', 'textos', 'analisis', 'setlist', 'jokeweb', 'rutas', 'evolucion', 'estadisticas', 'bibliografia', 'ajustes'];
 
   function route() {
     var hash = window.location.hash.replace(/^#\/?/, '') || 'inicio';
@@ -608,12 +609,10 @@
         var blob = [it.tema].join(' · ') + ' ' + flatStrings(it.ramas, []).join(' · ') + ' ' + flatStrings(it.colisiones, []).join(' · ');
         if (matchBlob(blob, words)) hits.push({ tipo: 'Joke web', pagina: '#/jokeweb', anchor: '', titulo: it.tema, texto: blob });
       });
-      if (STORE.data.persona.notas) {
-        if (matchBlob(STORE.data.persona.notas, words)) hits.push({ tipo: 'Persona', pagina: '#/personaje', anchor: '', titulo: 'Ficha de persona escénica', texto: STORE.data.persona.notas });
-      }
-      Object.keys(STORE.data.persona.campos || {}).forEach(function (k) {
-        var v = STORE.data.persona.campos[k];
-        if (matchBlob(String(v || ''), words)) hits.push({ tipo: 'Persona', pagina: '#/personaje', anchor: '', titulo: 'Ficha de persona escénica', texto: String(v) });
+      (STORE.data.personas || []).forEach(function (per) {
+        var blob = [per.nombre, per.notas].join(' · ');
+        Object.keys(per.campos || {}).forEach(function (k) { blob += ' · ' + String(per.campos[k] || ''); });
+        if (matchBlob(blob, words)) hits.push({ tipo: 'Persona', pagina: '#/personaje', anchor: '', titulo: 'Persona escénica: ' + per.nombre, texto: blob.slice(0, 240) });
       });
       Object.keys(STORE.data.ejercicios).forEach(function (id) {
         var ex = STORE.data.ejercicios[id];

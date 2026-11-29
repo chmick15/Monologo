@@ -61,7 +61,7 @@
 
   /* ---------- Estado por defecto ---------- */
   function defaultData() {
-    return {
+    var data = {
       meta: { version: 1, creado: UTIL.nowISO(), modificado: UTIL.nowISO() },
       ejercicios: {},
       ideas: [],
@@ -69,6 +69,8 @@
       bits: [],
       textos: [],
       persona: { campos: {}, notas: '', actualizado: null },
+      personas: [],
+      personaActiva: null,
       sets: [],
       analisis: [],
       setlists: [],
@@ -86,6 +88,8 @@
       busquedas: [],
       ajustes: { modo: 'estudio', tema: 'claro', objetivoTipo: 'min', objetivoCant: 10 }
     };
+    migratePersonas(data);
+    return data;
   }
 
   function looksValid(d) {
@@ -116,8 +120,24 @@
         out[k] = d[k];
       }
     });
+    migratePersonas(out);
     return out;
   }
+  function migratePersonas(d) {
+    if (!Array.isArray(d.personas)) d.personas = [];
+    if (!d.personas.length) {
+      d.personas = [{
+        id: 'per-1', nombre: 'Principal',
+        campos: (d.persona && d.persona.campos) || {},
+        notas: (d.persona && d.persona.notas) || '',
+        actualizado: (d.persona && d.persona.actualizado) || null
+      }];
+    }
+    if (!d.personas.some(function (p) { return p.id === d.personaActiva; })) d.personaActiva = d.personas[0].id;
+    var act = d.personas.filter(function (p) { return p.id === d.personaActiva; })[0];
+    d.persona = { campos: act.campos || {}, notas: act.notas || '', actualizado: act.actualizado || null };
+  }
+
 
   /* ---------- Indicador de guardado ---------- */
   function setIndicator(state) {
@@ -405,9 +425,50 @@
 
     /* ---------- Persona escénica ---------- */
     savePersona: function (campos, notas) {
-      store.data.persona.campos = campos;
-      store.data.persona.notas = notas;
-      store.data.persona.actualizado = UTIL.nowISO();
+      var act = store.data.personas.filter(function (p) { return p.id === store.data.personaActiva; })[0] || store.data.personas[0];
+      act.campos = campos;
+      act.notas = notas;
+      act.actualizado = UTIL.nowISO();
+      store.data.persona = { campos: campos, notas: notas, actualizado: act.actualizado };
+      store.scheduleSave();
+    },
+
+    getPersonas: function () {
+      return store.data.personas.slice();
+    },
+
+    personaActivaObj: function () {
+      return store.data.personas.filter(function (p) { return p.id === store.data.personaActiva; })[0] || store.data.personas[0];
+    },
+
+    addPersona: function (nombre) {
+      var p = {
+        id: UTIL.uid('per'), nombre: nombre || ('Persona ' + (store.data.personas.length + 1)),
+        campos: {}, notas: '', actualizado: null
+      };
+      store.data.personas.push(p);
+      store.data.personaActiva = p.id;
+      store.data.persona = { campos: {}, notas: '', actualizado: null };
+      store._xp(5);
+      store.scheduleSave();
+      return p;
+    },
+
+    deletePersona: function (id) {
+      if (store.data.personas.length <= 1) return false;
+      store.data.personas = store.data.personas.filter(function (p) { return p.id !== id; });
+      if (store.data.personaActiva === id) store.data.personaActiva = store.data.personas[0].id;
+      var act = store.personaActivaObj();
+      store.data.persona = { campos: act.campos || {}, notas: act.notas || '', actualizado: act.actualizado || null };
+      store.scheduleSave();
+      return true;
+    },
+
+    setPersonaActiva: function (id) {
+      var act = store.data.personas.filter(function (p) { return p.id === id; })[0];
+      if (!act) return;
+      store.data.personaActiva = id;
+      store.data.persona = { campos: act.campos || {}, notas: act.notas || '', actualizado: act.actualizado || null };
       store.scheduleSave();
     },
 
@@ -669,7 +730,7 @@
       } else {
         var cur = store.data;
         var inc = v.data;
-        ['ideas', 'chistes', 'bits', 'textos', 'sets'].forEach(function (k) {
+        ['ideas', 'chistes', 'bits', 'textos', 'sets', 'setlists', 'analisis', 'jokewebs', 'personas'].forEach(function (k) {
           var existentes = {};
           cur[k].forEach(function (x) { existentes[JSON.stringify(x)] = true; });
           (inc[k] || []).forEach(function (x) {
@@ -694,6 +755,7 @@
         });
         Object.keys(inc.favoritos || {}).forEach(function (x) { cur.favoritos[x] = true; });
         if (!cur.persona.actualizado && inc.persona && inc.persona.actualizado) cur.persona = inc.persona;
+        if (inc.personaActiva && cur.personas.some(function (p) { return p.id === inc.personaActiva; })) store.setPersonaActiva(inc.personaActiva);
       }
       store.saveNow();
       return v;

@@ -453,9 +453,17 @@
 
   N.renderPersona = function (view, actions) {
     var p = STORE.data.persona.campos || {};
+    var personas = STORE.getPersonas();
+    var bar = '<div class="form-grid persona-bar">' +
+      '<label>Persona escénica activa<select id="per-elegir">' +
+      personas.map(function (per) { return '<option value="' + UTIL.esc(per.id) + '"' + (per.id === STORE.data.personaActiva ? ' selected' : '') + '>' + UTIL.esc(per.nombre) + '</option>'; }).join('') +
+      '</select></label>' +
+      '<button type="button" class="btn btn-sm" data-per-nueva>+ Nueva persona</button>' +
+      '<button type="button" class="btn btn-sm btn-ghost btn-danger" data-per-borrar' + (personas.length <= 1 ? ' disabled' : '') + '>Borrar activa</button>' +
+      '</div>';
     view.innerHTML = '<header class="page-head"><p class="page-kicker">Cuaderno</p><h2>Mi personaje — persona escénica</h2>' +
-      '<p class="page-sub">Tu persona escénica no es una máscara falsa: es la versión amplificada y coherente de tu contradicción central. Edítala cuando evolucione; guarda la versión con fecha.</p></header>' +
-      '<section class="nb-form">' +
+      '<p class="page-sub">Puedes crear varias personas escénicas (tu yo de club, tu yo de open mic, un alter ego) y cambiar entre ellas: cada una guarda su propia ficha y sus notas.</p></header>' +
+      '<section class="nb-form">' + bar +
       PERSONA_CAMPOS.map(function (c) {
         return '<label>' + UTIL.esc(c.label) + '<textarea id="per-' + c.key + '" rows="3" placeholder="Escribe sin censura; nadie lee esto excepto tú.">' + UTIL.esc(p[c.key] || '') + '</textarea></label>';
       }).join('') +
@@ -475,6 +483,30 @@
       STORE.savePersona(campos, view.querySelector('#per-notas').value);
       view.querySelector('#per-fecha').textContent = 'Última actualización: ' + UTIL.fmtDate(STORE.data.persona.actualizado);
       UTIL.toast('Persona escénica guardada.');
+    });
+
+    view.querySelector('#per-elegir').addEventListener('change', function (e) {
+      STORE.setPersonaActiva(e.target.value);
+      N.renderPersona(view, actions);
+      if (window.APP && window.APP.refreshProgress) window.APP.refreshProgress();
+    });
+
+    view.querySelector('[data-per-nueva]').addEventListener('click', function () {
+      var nom = window.prompt('Nombre de la nueva persona escénica (por ejemplo: Alter ego, Yo de club):', '');
+      if (!nom || !nom.trim()) return;
+      STORE.addPersona(nom.trim());
+      N.renderPersona(view, actions);
+      if (window.APP && window.APP.refreshProgress) window.APP.refreshProgress();
+      UTIL.toast('Persona escénica creada y activada.');
+    });
+
+    view.querySelector('[data-per-borrar]').addEventListener('click', function () {
+      var act = STORE.personaActivaObj();
+      if (!window.confirm('¿Eliminar la persona escénica "' + act.nombre + '"? Sus notas se perderán.')) return;
+      STORE.deletePersona(act.id);
+      N.renderPersona(view, actions);
+      if (window.APP && window.APP.refreshProgress) window.APP.refreshProgress();
+      UTIL.toast('Persona escénica eliminada.');
     });
 
     if (window.EXPORTER) window.EXPORTER.mount(actions, { type: 'persona', titulo: 'Mi persona escénica' });
@@ -536,7 +568,46 @@
     if (window.EXPORTER) window.EXPORTER.mount(actions, { type: 'cuaderno-seccion', titulo: 'Biblioteca de textos' });
   };
 
+  function diffPalabras(viejo, nuevo) {
+    var MAX = 2500;
+    var a = String(viejo || '').trim().split(/\s+/).filter(Boolean);
+    var b = String(nuevo || '').trim().split(/\s+/).filter(Boolean);
+    if (!a.length && !b.length) return null;
+    if (a.length > MAX || b.length > MAX) return null;
+    var n = a.length, m = b.length, w = m + 1;
+    var dp = new Int32Array((n + 1) * w);
+    for (var i = n - 1; i >= 0; i--) {
+      for (var j = m - 1; j >= 0; j--) {
+        dp[i * w + j] = a[i] === b[j] ? dp[(i + 1) * w + j + 1] + 1 : Math.max(dp[(i + 1) * w + j], dp[i * w + j + 1]);
+      }
+    }
+    var ops = [], x = 0, y = 0;
+    while (x < n && y < m) {
+      if (a[x] === b[y]) { ops.push(['=', a[x]]); x++; y++; }
+      else if (dp[(x + 1) * w + y] >= dp[x * w + y + 1]) { ops.push(['-', a[x]]); x++; }
+      else { ops.push(['+', b[y]]); y++; }
+    }
+    while (x < n) { ops.push(['-', a[x]]); x++; }
+    while (y < m) { ops.push(['+', b[y]]); y++; }
+    var html = '', k = 0, ins = 0, del = 0;
+    while (k < ops.length) {
+      var op = ops[k][0];
+      if (op === '=') { html += UTIL.esc(ops[k][1]) + ' '; k++; continue; }
+      var buf = [];
+      while (k < ops.length && ops[k][0] === op) { buf.push(ops[k][1]); k++; }
+      if (op === '-') { del++; html += '<del>' + UTIL.esc(buf.join(' ')) + '</del> '; }
+      else { ins++; html += '<ins>' + UTIL.esc(buf.join(' ')) + '</ins> '; }
+    }
+    return { html: html, antes: n, despues: m, ins: ins, del: del };
+  }
+
   function diffLadoALado(viejo, nuevo) {
+    var d = diffPalabras(viejo, nuevo);
+    if (d) {
+      return '<div class="diff diff-words"><p class="diff-stats muted">Palabras: antes ' + d.antes + ' · después ' + d.despues +
+        ' · añadidas ' + d.ins + ' · eliminadas ' + d.del + '</p>' +
+        '<div class="diff-inline mono">' + d.html + '</div></div>';
+    }
     var lineasV = String(viejo || '').split('\n');
     var lineasN = String(nuevo || '').split('\n');
     var max = Math.max(lineasV.length, lineasN.length);
