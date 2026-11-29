@@ -129,12 +129,14 @@
     'setlist': function (a, arg) { SETLISTS.render(view, a, arg); },
     'jokeweb': function (a, arg) { JOKEWEB.render(view, a, arg); },
     'rutas': function (a) { RUTAVIEW.render(view, a); },
+    'caminos': function (a) { RUTAVIEW.render(view, a); },
+    'camino': function (a, arg) { RUTAVIEW.renderRuta(arg, view, a); },
     'ruta': function (a, arg) { RUTAVIEW.renderRuta(arg, view, a); },
     'bibliografia': function (a) { COURSE.renderBibliografia(view, a); },
     'ajustes': function (a) { A.renderAjustes(view, a); }
   };
 
-  var NAV_KEYS = ['inicio', 'recorrido', 'curso', 'glosario', 'sesiones', 'creatividad', 'ideas', 'chistes', 'bits', 'personaje', 'textos', 'analisis', 'setlist', 'jokeweb', 'rutas', 'evolucion', 'estadisticas', 'bibliografia', 'ajustes'];
+  var NAV_KEYS = ['inicio', 'recorrido', 'curso', 'glosario', 'sesiones', 'creatividad', 'ideas', 'chistes', 'bits', 'personaje', 'textos', 'analisis', 'setlist', 'jokeweb', 'rutas', 'caminos', 'evolucion', 'estadisticas', 'bibliografia', 'ajustes'];
 
   function route() {
     var hash = window.location.hash.replace(/^#\/?/, '') || 'inicio';
@@ -150,6 +152,11 @@
       var active = link.getAttribute('data-nav') === name;
       link.classList.toggle('active', active);
     });
+    var actLink = document.querySelector('[data-nav].active');
+    if (actLink) {
+      var grp = actLink.closest('details.nav-grupo');
+      if (grp && !grp.open) grp.open = true;
+    }
     closeSidebar();
     view.focus({ preventScroll: true });
     view.classList.remove('view-anim');
@@ -251,7 +258,7 @@
         var done = (STORE.data.rutas && STORE.data.rutas[activa.id]) || [];
         var np = activa.pasos.filter(function (p) { return done.indexOf(p.k) < 0; })[0];
         if (!np) return '';
-        return '<article class="home-card"><h3>' + activa.emoji + ' Tu ruta: ' + UTIL.esc(activa.titulo) + '</h3>' +
+        return '<article class="home-card"><h3>' + activa.emoji + ' Tu camino: ' + UTIL.esc(activa.titulo) + '</h3>' +
           '<p>Siguiente paso: <strong>' + UTIL.esc(np.titulo) + '</strong></p>' +
           '<a class="btn" href="' + (np.tipo === 'Herramienta' ? '#/' + np.ref : '#/modulo/' + np.ref) + '">Ir al paso</a></article>';
       })() +
@@ -265,14 +272,16 @@
       }).join('') +
       '<p class="muted">Se renuevan cada semana y se generan con tus propios temas. Cada paso completado: +10 XP.</p>' +
       '</div></section>' +
-      (window.NANARD ? '<section class="section nav-guia"><h3>\uD83E\uDDBE \u00bfC\u00f3mo se organiza el taller?</h3><div class="section-body"><details class="nav-guia-det"><summary>Cuatro formas de trabajar (y cu\u00e1ndo usar cada una)</summary>' +
-      '<dl class="nav-guia-lista">' +
-      '<dt><a href="#/curso">Curso (m\u00f3dulos \u2192 lecciones \u2192 ejercicios)</a></dt><dd>El programa completo en 20 m\u00f3dulos y 4 fases. Cada m\u00f3dulo tiene lecciones de teor\u00eda y, bajo cada lecci\u00f3n, sus ejercicios asociados enlazados; cada ejercicio indica a qu\u00e9 lecci\u00f3n pertenece. Es el camino para <strong>aprender un tema de fondo</strong>.</dd>' +
-      '<dt><a href="#/rutas">Rutas activas</a></dt><dd>Recorridos guiados compuestos de pasos que apuntan a m\u00f3dulos y herramientas concretas. Puedes <strong>seguir una o varias a la vez</strong> (bot\u00f3n \u00ab+ Seguir esta ruta\u00bb); su progreso aparece en <a href="#/recorrido">Mi recorrido</a> y aqu\u00ed, en la tarjeta \u00abTu ruta\u00bb.</dd>' +
-      '<dt><a href="#/creatividad">Ejercicios libres</a></dt><dd>62 ejercicios cortos de creatividad sin orden obligatorio, con generador aleatorio (o el bot\u00f3n \uD83C\uDFA4 Sorpr\u00e9ndeme de arriba). Es el camino para <strong>calentar o escribir sin plan</strong>.</dd>' +
-      '<dt><a href="#/inicio" title="Usa el buscador (Ctrl/Cmd + K)">Buscador: consulta por tema</a></dt><dd>Si buscas algo concreto (un t\u00e9rmino, un ejercicio, un m\u00f3dulo), pulsa <strong>Ctrl/Cmd + K</strong> y escribe: busca en todo el curso y en tu material, sin acentos y con varias palabras.</dd>' +
+      (window.NANARD ? '<section class=\"section nav-guia\"><h3>\uD83E\uDDBE \u00bfC\u00f3mo se organiza el taller?</h3><div class=\"section-body\">' +
+      '<button type=\"button\" class=\"btn btn-ghost\" data-tour-nanard>🧾 Presentación del taller por Nanard</button>' +
+      '<details class=\"nav-guia-det\"><summary>Cuatro formas de trabajar (y cuándo usar cada una)</summary>' +
+      '<dl class=\"nav-guia-lista\">' +
+      '<dt><a href=\"#/curso\">Aprender con el curso (módulos → lecciones → ejercicios)</a></dt><dd>El programa completo en 20 módulos y 4 fases. Cada módulo se ve en dos partes: primero sus <strong>lecciones teóricas</strong> (lectura) y después sus <strong>ejercicios prácticos</strong>; cada lección enlaza sus ejercicios y cada ejercicio indica su lección. Es el camino para <strong>aprender un tema de fondo</strong>.</dd>' +
+      '<dt><a href=\"#/rutas\">Caminos: seguir uno o varios recorridos</a></dt><dd>Los caminos combinan módulos y herramientas en recorridos con hitos (desde cero, primer mic, por hilos, rescate). Puedes <strong>seguir uno o varios a la vez</strong> con el botón «+ Seguir este camino»; su progreso aparece en <a href=\"#/recorrido\">Mi recorrido</a> y en la tarjeta «Tu camino» de arriba.</dd>' +
+      '<dt><a href=\"#/creatividad\">Ejercicios libres</a></dt><dd>62 ejercicios cortos de creatividad sin orden obligatorio, con generador aleatorio (o el botón 🎤 Sorpréndeme de arriba). Es el camino para <strong>calentar o escribir sin plan</strong>.</dd>' +
+      '<dt>Descubrimiento libre y buscador</dt><dd>Puedes leer el curso, el <a href=\"#/glosario\">glosario</a> o la <a href=\"#/bibliografia\">bibliografía</a> sin seguir ningún orden. Para un punto preciso, pulsa <strong>Ctrl/Cmd + K</strong> y escribe una <strong>frase completa</strong> (secuencia de palabras exacta): busca en tu material y en todo el curso, sin acentos.</dd>' +
       '</dl>' +
-      '<p class="muted">Regla de Nanard: si quieres aprender, curso o ruta; si quieres escribir, ejercicio libre; si quieres buscar, el buscador. Todo lo que escribes acaba en el cuaderno, reutilizable en chistes, bits, textos y set lists.</p>' +
+      '<p class=\"muted\">Regla de Nanard: si quieres aprender, curso o camino; si quieres escribir, ejercicio libre; si quieres consultar, el buscador. Todo lo que escribes acaba en el cuaderno, reutilizable en chistes, bits, textos y set lists.</p>' +
       '</details></div></section>' : '') +
       (function () {
         var sugs = window.NANARD ? window.NANARD.sugerencias() : [];
@@ -281,13 +290,16 @@
           sugs.map(function (s) { return '<li>' + UTIL.esc(s) + '</li>'; }).join('') + '</ul></div></section>';
       })() +
       '<section class="section"><h3>Por d\u00f3nde empezar</h3><div class="section-body">' +
-      '<ol><li>Lee <a href="#/recorrido">el recorrido</a> y elige si sigues el programa guiado o una <a href="#/rutas">ruta activa</a> (puedes seguir varias).</li>' +
+      '<ol><li>Lee <a href="#/recorrido">el recorrido</a> y elige si sigues el programa guiado o un <a href="#/rutas">camino</a> (puedes seguir varios).</li>' +
       '<li>Estudia los <a href="#/curso">m\u00f3dulos</a> a tu ritmo: cada lecci\u00f3n enlaza sus ejercicios asociados, y cada ejercicio indica su lecci\u00f3n.</li>' +
       '<li>Si prefieres calentar, haz un <a href="#/creatividad">ejercicio libre de creatividad</a> o pulsa Sorpr\u00e9ndeme.</li>' +
       '<li>Para consultar un tema concreto (un t\u00e9rmino, un m\u00f3dulo, un ejercicio), usa el <strong>buscador</strong> (Ctrl/Cmd + K).</li>' +
       '<li>Anota absolutamente todo en el <a href="#/ideas">banco de ideas</a>: la materia prima se pierde si no se captura.</li>' +
       '<li>Antes de escribir en serio, exporta una <a href="#/ajustes">copia JSON</a> de seguridad.</li></ol>' +
       '</div></section>';
+
+    var tourBtn = viewEl.querySelector('[data-tour-nanard]');
+    if (tourBtn) tourBtn.addEventListener('click', function () { showTourNanard(); });
 
     viewEl.querySelector('#obj-tipo').value = aj.objetivoTipo;
     viewEl.querySelector('#obj-cant').value = cant;
@@ -632,7 +644,7 @@
       });
       return parts.join(' · ');
     }
-    function matchBlob(blob, words) {
+    function matcher(blob, words) {
       if (!words.length) return false;
       var nb = norm(blob);
       for (var i = 0; i < words.length; i++) {
@@ -640,6 +652,11 @@
       }
       return true;
     }
+    function matchBlob(blob, words) {
+      if (!words.length) return false;
+      return norm(blob).indexOf(words.join(' ')) !== -1;
+    }
+    var matchBlobPalabras = matcher;
     function indiceTerminos() {
       if (INDICE) return INDICE;
       var src = [], D = window.DATA || {};
@@ -654,47 +671,47 @@
       return out;
     }
 
-    function buscarCurso(words, hits) {
+    function buscarCurso(words, hits, matcher) {
       var D = window.DATA || {};
       (D.modulos || []).forEach(function (m) {
         var blob = blobDe({ titulo: m.titulo, sub: m.sub, objetivo: m.objetivo, comoUsarlo: m.comoUsarlo, secciones: m.secciones, resultado: m.resultado });
-        if (matchBlob(blob, words)) {
+        if (matcher(blob, words)) {
           hits.push({ tipo: 'Módulo ' + (UTIL.numModulo(m) || m.num), pagina: '#/modulo/' + (m.slug || m.id), anchor: '', titulo: m.titulo, texto: blob });
         }
         (m.ejercicios || []).forEach(function (ex) {
           var eb = blobDe(ex, ['fields']);
-          if (matchBlob(eb, words)) {
+          if (matcher(eb, words)) {
             hits.push({ tipo: 'Ejercicio de módulo', pagina: '#/modulo/' + m.id, anchor: 'ex-' + ex.id, titulo: ex.titulo, texto: eb });
           }
         });
       });
       (D.sesiones || []).forEach(function (s) {
         var blob = blobDe(s, ['id']);
-        if (matchBlob(blob, words)) {
+        if (matcher(blob, words)) {
           hits.push({ tipo: 'Sesión', pagina: '#/sesion/' + s.id, anchor: '', titulo: s.titulo, texto: blob });
         }
         (s.ejercicios || []).forEach(function (ex) {
           var eb = blobDe(ex, ['fields']);
-          if (matchBlob(eb, words)) {
+          if (matcher(eb, words)) {
             hits.push({ tipo: 'Ejercicio de sesión', pagina: '#/sesion/' + s.id, anchor: 'ex-' + ex.id, titulo: ex.titulo, texto: eb });
           }
         });
       });
       (D.creatividad || []).forEach(function (c) {
         var blob = blobDe(c, ['fields']);
-        if (matchBlob(blob, words)) {
+        if (matcher(blob, words)) {
           hits.push({ tipo: 'Ejercicio de creatividad', pagina: '#/creatividad', anchor: 'ex-' + c.id, titulo: c.titulo, texto: blob });
         }
       });
       (window.MECHANISMS || []).forEach(function (me) {
         var blob = String(me.resumen || '') + ' ' + String(me.ejemplo || '').replace(/<[^>]+>/g, ' ');
-        if (matchBlob((me.nombre || '') + ' ' + blob, words)) {
+        if (matcher((me.nombre || '') + ' ' + blob, words)) {
           hits.push({ tipo: 'Mecanismo', pagina: '#/modulo/m03', anchor: 'mech-' + me.n, titulo: me.nombre, texto: blob });
         }
       });
       (window.GLOSARIO || []).forEach(function (g) {
         var blob = g.t + ' ' + g.def;
-        if (matchBlob(blob, words)) {
+        if (matcher(blob, words)) {
           hits.push({ tipo: 'Glosario', pagina: '#/glosario', anchor: '', titulo: g.t, texto: blob });
         }
       });
@@ -702,55 +719,55 @@
       var otros = (b.standupFrance && b.standupFrance.otros) || [];
       (b.libros || []).concat(otros).forEach(function (l) {
         var blob = blobDe(l);
-        if (matchBlob(blob, words)) {
+        if (matcher(blob, words)) {
           hits.push({ tipo: 'Bibliografía', pagina: '#/bibliografia', anchor: '', titulo: (l.autor ? l.autor + ': ' : '') + (l.titulo || l.nombre || ''), texto: blob });
         }
       });
     }
 
-    function buscarMio(words, hits) {
+    function buscarMio(words, hits, matcher) {
       STORE.data.ideas.forEach(function (it) {
         var blob = [it.titulo, it.tema, it.idea, it.observacion, it.opinion, it.angulo].join(' · ');
-        if (matchBlob(blob, words)) hits.push({ tipo: 'Idea', pagina: '#/ideas', anchor: '', titulo: it.titulo, texto: blob });
+        if (matcher(blob, words)) hits.push({ tipo: 'Idea', pagina: '#/ideas', anchor: '', titulo: it.titulo, texto: blob });
       });
       STORE.data.chistes.forEach(function (it) {
         var blob = [it.premisa, it.setup, it.punchline, it.tags, it.tecnica].join(' · ');
-        if (matchBlob(blob, words)) hits.push({ tipo: 'Chiste', pagina: '#/chistes', anchor: '', titulo: String(it.premisa || '').slice(0, 60), texto: blob });
+        if (matcher(blob, words)) hits.push({ tipo: 'Chiste', pagina: '#/chistes', anchor: '', titulo: String(it.premisa || '').slice(0, 60), texto: blob });
       });
       STORE.data.bits.forEach(function (it) {
         var blob = [it.tema, it.premisa, it.texto, it.callbacks].join(' · ');
-        if (matchBlob(blob, words)) hits.push({ tipo: 'Bit', pagina: '#/bits', anchor: '', titulo: it.titulo, texto: blob });
+        if (matcher(blob, words)) hits.push({ tipo: 'Bit', pagina: '#/bits', anchor: '', titulo: it.titulo, texto: blob });
       });
       STORE.data.textos.forEach(function (it) {
         var blob = [it.titulo, it.contenido, it.notas].join(' · ');
-        if (matchBlob(blob, words)) hits.push({ tipo: 'Texto', pagina: '#/texto/' + it.id, anchor: '', titulo: it.titulo, texto: blob });
+        if (matcher(blob, words)) hits.push({ tipo: 'Texto', pagina: '#/texto/' + it.id, anchor: '', titulo: it.titulo, texto: blob });
       });
       STORE.data.sets.forEach(function (it) {
         var blob = [it.titulo, it.notas].join(' · ') + ' ' + flatStrings(it.items, []).join(' · ');
-        if (matchBlob(blob, words)) hits.push({ tipo: 'Set', pagina: '#/setlist', anchor: '', titulo: it.titulo, texto: blob });
+        if (matcher(blob, words)) hits.push({ tipo: 'Set', pagina: '#/setlist', anchor: '', titulo: it.titulo, texto: blob });
       });
       STORE.data.setlists.forEach(function (it) {
         var blob = [it.titulo, it.notas].join(' · ') + ' ' + flatStrings(it.items, []).join(' · ');
-        if (matchBlob(blob, words)) hits.push({ tipo: 'Set list', pagina: '#/setlist', anchor: '', titulo: it.titulo, texto: blob });
+        if (matcher(blob, words)) hits.push({ tipo: 'Set list', pagina: '#/setlist', anchor: '', titulo: it.titulo, texto: blob });
       });
       STORE.data.analisis.forEach(function (it) {
         var blob = [it.titulo, it.texto].join(' · ');
-        if (matchBlob(blob, words)) hits.push({ tipo: 'Análisis', pagina: '#/analisis', anchor: '', titulo: it.titulo, texto: blob });
+        if (matcher(blob, words)) hits.push({ tipo: 'Análisis', pagina: '#/analisis', anchor: '', titulo: it.titulo, texto: blob });
       });
       STORE.data.jokewebs.forEach(function (it) {
         var blob = [it.tema].join(' · ') + ' ' + flatStrings(it.ramas, []).join(' · ') + ' ' + flatStrings(it.colisiones, []).join(' · ');
-        if (matchBlob(blob, words)) hits.push({ tipo: 'Joke web', pagina: '#/jokeweb', anchor: '', titulo: it.tema, texto: blob });
+        if (matcher(blob, words)) hits.push({ tipo: 'Joke web', pagina: '#/jokeweb', anchor: '', titulo: it.tema, texto: blob });
       });
       (STORE.data.personas || []).forEach(function (per) {
         var blob = [per.nombre, per.notas].join(' · ');
         Object.keys(per.campos || {}).forEach(function (k) { blob += ' · ' + String(per.campos[k] || ''); });
-        if (matchBlob(blob, words)) hits.push({ tipo: 'Persona', pagina: '#/personaje', anchor: '', titulo: 'Persona escénica: ' + per.nombre, texto: blob.slice(0, 240) });
+        if (matcher(blob, words)) hits.push({ tipo: 'Persona', pagina: '#/personaje', anchor: '', titulo: 'Persona escénica: ' + per.nombre, texto: blob.slice(0, 240) });
       });
       Object.keys(STORE.data.ejercicios).forEach(function (id) {
         var ex = STORE.data.ejercicios[id];
         (ex.respuestas || []).forEach(function (r, i) {
           var txt = Object.keys(r.campos || {}).map(function (k) { return r.campos[k]; }).join(' ') + ' ' + (r.notas || '');
-          if (matchBlob(txt, words)) {
+          if (matcher(txt, words)) {
             var ref = RENDER.byId(id);
             hits.push({
               tipo: 'Respuesta de ejercicio',
@@ -803,8 +820,14 @@
       var words = palabras(q);
       if (q.length < 2 || !words.length) { items = []; activo = -1; renderRecientes(); return; }
       var hits = [];
-      if (filtro !== 'curso') buscarMio(words, hits);
-      if (filtro !== 'mio') buscarCurso(words, hits);
+      if (filtro !== 'curso') buscarMio(words, hits, matchBlob);
+      if (filtro !== 'mio') buscarCurso(words, hits, matchBlob);
+      var parcial = false;
+      if (!hits.length && words.length > 1) {
+        if (filtro !== 'curso') buscarMio(words, hits, matchBlobPalabras);
+        if (filtro !== 'mio') buscarCurso(words, hits, matchBlobPalabras);
+        parcial = hits.length > 0;
+      }
       if (!hits.length) {
         items = []; activo = -1;
         var sug = [];
@@ -823,7 +846,7 @@
         return;
       }
       var ambito = filtro === 'mio' ? ' en tu contenido' : filtro === 'curso' ? ' en el curso' : '';
-      results.innerHTML = '<p class="muted">' + hits.length + ' resultado(s)' + ambito + ':</p>' +
+      results.innerHTML = '<p class="muted">' + hits.length + ' resultado(s)' + ambito + (parcial ? ' (coincidencia por palabras: ninguna contiene la frase completa)' : '') + ':</p>' +
         '<ul class="search-hits">' + hits.map(function (h) {
           return '<li><a href="' + h.pagina + '" data-hit data-anchor="' + (h.anchor || '') + '"><strong>' + UTIL.esc(h.tipo) + ':</strong> ' + hl(h.titulo, words) + '</a>' +
             '<span class="hit-resumen">' + hl(snippet(h.texto, words), words) + '</span></li>';
@@ -890,6 +913,32 @@
     if (!STORE.data.perfil.nombre && !hayContenido()) showOnboarding();
   };
 
+  function showTourNanard() {
+    var old = document.getElementById('tour-nanard');
+    if (old) old.remove();
+    var ov = document.createElement('div');
+    ov.id = 'tour-nanard';
+    ov.className = 'onboarding-overlay';
+    var beret = window.NANARD ? NANARD.beretSVG(64) : '';
+    ov.innerHTML =
+      '<div class=\"onboarding-card onboarding-tour\">' +
+      '<div class=\"onb-logo\">' + beret + '</div>' +
+      '<p class=\"page-kicker\">Nanard te presenta el taller</p>' +
+      '<h2>Cómo funciona todo esto</h2>' +
+      '<dl class=\"tour-lista\">' +
+      '<dt>📚 Aprender</dt><dd>El curso: 20 módulos en 4 fases. Cada módulo muestra sus <strong>lecciones teóricas</strong> y sus <strong>ejercicios</strong> (cada lección enlaza los suyos). Los módulos se combinan en <strong>caminos</strong> de aprendizaje; puedes seguir uno o varios a la vez.</dd>' +
+      '<dt>📝 Cuaderno</dt><dd>La jerarquía de tu material: <strong>Idea → Chiste → Bit → Texto</strong>. Cada nivel se alimenta del anterior: en el editor de textos arrastras chistes y bits, eliges la persona escénica que narra y qué rasgos de su personalidad usas.</dd>' +
+      '<dt>🔎 Herramientas</dt><dd><strong>Analizador</strong> (estructura con pastillas de colores; puedes importar textos de tu cuaderno), <strong>Set lists</strong> (orden del show con curva de energía y exportación con textos y remates en negrita), <strong>Joke Web</strong> (telaraña de asociaciones de Sally Holloway) y los <strong>caminos</strong>.</dd>' +
+      '<dt>📈 Seguimiento</dt><dd>Mi recorrido, cadena de práctica, gráficas de evolución, estadísticas, XP con niveles y logros, diploma en PDF.</dd>' +
+      '<dt>🔍 Buscador</dt><dd>Ctrl/Cmd + K: busca <strong>frases completas</strong> en tu material y en todo el curso, sin acentos. Cuanto más exacta la secuencia, mejores resultados.</dd>' +
+      '</dl>' +
+      '<p class=\"muted\">El menú lateral arranca cerrado y se despliega por secciones al entrar en cada parte. Todo se guarda en local: exporta copias en Ajustes.</p>' +
+      '<button type=\"button\" class=\"btn\" id=\"tour-cerrar\">Entendido: a escribir</button>' +
+      '</div>';
+    document.body.appendChild(ov);
+    ov.querySelector('#tour-cerrar').addEventListener('click', function () { ov.remove(); });
+  }
+
   function hayContenido() {
     var d = STORE.data;
     return (d.ideas.length + d.chistes.length + d.bits.length + d.textos.length +
@@ -919,6 +968,7 @@
     function empezar() {
       STORE.guardarPerfil(input.value.trim());
       ov.remove();
+      showTourNanard();
       UTIL.toast('Perfil creado. Bien al taller: empieza por Mi recorrido o pulsa 🎤 Sorpréndeme.');
     }
     ov.querySelector('#onb-empezar').addEventListener('click', empezar);

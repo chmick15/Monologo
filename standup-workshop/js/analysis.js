@@ -26,6 +26,32 @@
     return TIPOS.find(function (t) { return t.key === key; }) || null;
   }
 
+  /* Elementos del cuaderno importables como texto a analizar. */
+  function catalogoCuaderno() {
+    var out = [];
+    (STORE.data.textos || []).forEach(function (t) {
+      out.push({ tipo: 'texto', id: t.id, label: 'Texto · ' + (t.titulo || 'sin título'), texto: t.contenido, href: '#/texto/' + t.id });
+    });
+    (STORE.data.bits || []).forEach(function (b) {
+      out.push({ tipo: 'bit', id: b.id, label: 'Bit · ' + (b.titulo || 'sin título'), texto: b.texto, href: '#/bits' });
+    });
+    (STORE.data.chistes || []).forEach(function (c, i) {
+      var txt = (c.setup ? c.setup + '\n' : '') + (c.punchline || '');
+      out.push({ tipo: 'chiste', id: c.id, label: 'Chiste · ' + String(c.premisa || ('chiste ' + (i + 1))).slice(0, 45), texto: txt, href: '#/chistes' });
+    });
+    (STORE.data.ideas || []).forEach(function (i2) {
+      var txt = [i2.idea, i2.observacion, i2.opinion, i2.angulo].filter(Boolean).join('\n');
+      out.push({ tipo: 'idea', id: i2.id, label: 'Idea · ' + (i2.titulo || 'sin título'), texto: txt, href: '#/ideas' });
+    });
+    return out;
+  }
+  function origenHTML(a) {
+    if (!a.origenTipo || !a.origenId) return '';
+    var c = catalogoCuaderno().filter(function (x) { return x.tipo === a.origenTipo && x.id === a.origenId; })[0];
+    if (!c) return '';
+    return '<div class="an-origen"><span class="muted">Origen (cuaderno):</span> <a class="lej-ej" href="' + c.href + '">' + UTIL.esc(c.label) + '</a></div>';
+  }
+
   /* Divide el texto en frases numeradas (por líneas y puntuación). */
   function frases(texto) {
     var out = [];
@@ -128,6 +154,16 @@
       '<section class="section"><h3>Nuevo análisis</h3><div class="section-body">' +
       '<form id="an-nueva"><input class="in" id="an-titulo" placeholder="Título (ej.: Bit del gimnasio — versión 3)">' +
       '<button type="submit" class="btn">Crear análisis</button></form></div></section>' +
+      '<section class="section"><h3>Analizar un elemento de mi cuaderno</h3><div class="section-body">' +
+      (function () {
+        var cat = catalogoCuaderno();
+        if (!cat.length) return '<p class="muted">Guarda textos, bits, chistes o ideas en el cuaderno y podrás analizarlos aquí con un clic.</p>';
+        return '<div class="an-import"><select id="an-cat" class="in">' +
+          cat.map(function (c, i) { return '<option value="' + i + '">' + UTIL.esc(c.label) + '</option>'; }).join('') +
+          '</select><button type="button" class="btn btn-ghost" id="an-importar">Analizar este elemento</button></div>' +
+          '<p class="muted">Crea un análisis con el texto del elemento y queda enlazado a su origen.</p>';
+      })() +
+      '</div></section>' +
       '<section class="section"><h3>Mis análisis (' + lista.length + ')</h3><div class="section-body">' +
       (lista.length ? lista.map(function (a) {
         return '<article class="item-row"><span class="item-main"><a href="#/analisis/' + a.id + '">' + UTIL.esc(a.titulo) + '</a>' +
@@ -135,6 +171,17 @@
           '<button type="button" class="btn btn-ghost btn-sm" data-del-an="' + a.id + '">Eliminar</button></article>';
       }).join('') : '<p class="muted">Aún no hay análisis. El mejor candidato: el texto de un bit que ya funcione (módulo 05).</p>') +
       '</div></section>';
+
+    var btnImp = view.querySelector('#an-importar');
+    if (btnImp) btnImp.addEventListener('click', function () {
+      var cat = catalogoCuaderno();
+      var c = cat[parseInt(view.querySelector('#an-cat').value, 10)];
+      if (!c || !String(c.texto || '').trim()) { UTIL.toast('Ese elemento no tiene texto todavía.', 'err'); return; }
+      var a = STORE.addAnalisis({ titulo: 'Análisis: ' + (c.label.split('·')[1] || c.label).trim() });
+      STORE.updateAnalisis(a.id, { texto: c.texto, origenTipo: c.tipo, origenId: c.id });
+      window.location.hash = '#/analisis/' + a.id;
+      window.dispatchEvent(new HashChangeEvent('hashchange'));
+    });
 
     view.querySelector('#an-nueva').addEventListener('submit', function (e) {
       e.preventDefault();
@@ -159,7 +206,8 @@
 
     var html =
       '<header class="page-head"><p class="page-kicker">Analizador de textos</p><h2>' + UTIL.esc(a.titulo) + '</h2>' +
-      '<p class="page-sub">Haz clic en una frase y asígnale un tipo. Las pastillas de color muestran la estructura; el panel de métricas se recalcula al guardar.</p></header>' +
+      '<p class="page-sub">Haz clic en una frase y asígnale un tipo. Las pastillas de color muestran la estructura; el panel de métricas se recalcula al guardar.</p>' +
+      origenHTML(a) + '</header>' +
       '<section class="section"><h3>Texto</h3><div class="section-body">';
     if (modoEdicion || !a.texto.trim()) {
       html += '<textarea id="an-texto" class="in" rows="10" placeholder="Pega aquí tu texto (chiste, bit, monólogo)…">' + UTIL.esc(a.texto) + '</textarea>' +
@@ -169,7 +217,17 @@
       html += textoAnotadoHTML(a) +
         '<div><button type="button" class="btn btn-ghost" id="an-editar">✏️ Editar texto</button></div>';
     }
-    html += '</div></section>';
+    html += '</div></section>' +
+      '<section class="section"><h3>Importar del cuaderno</h3><div class="section-body">' +
+      (function () {
+        var cat = catalogoCuaderno();
+        if (!cat.length) return '<p class="muted">Aún no hay elementos con texto en el cuaderno.</p>';
+        return '<div class="an-import"><select id="an-cat-edit" class="in">' +
+          cat.map(function (c, i) { return '<option value="' + i + '">' + UTIL.esc(c.label) + '</option>'; }).join('') +
+          '</select><button type="button" class="btn btn-ghost" id="an-importar-edit">Cargar este texto (reemplaza el actual)</button></div>' +
+          '<p class="muted">Si el número de frases cambia, revisa las etiquetas: los tipos guardados quedan por posición.</p>';
+      })() +
+      '</div></section>';
 
     if (a.texto.trim() && !modoEdicion) {
       html += '<section class="section"><h3>Etiquetar la frase seleccionada</h3><div class="section-body">' +
@@ -223,6 +281,17 @@
         view.querySelectorAll('.stat-grid').forEach(function () {});
       });
     });
+    var btnImpEd = view.querySelector('#an-importar-edit');
+    if (btnImpEd) btnImpEd.addEventListener('click', function () {
+      var cat = catalogoCuaderno();
+      var c = cat[parseInt(view.querySelector('#an-cat-edit').value, 10)];
+      if (!c || !String(c.texto || '').trim()) { UTIL.toast('Ese elemento no tiene texto todavía.', 'err'); return; }
+      STORE.updateAnalisis(a.id, { texto: c.texto, origenTipo: c.tipo, origenId: c.id });
+      view.dataset.anEditar = '';
+      A.render(view, actions, a.id);
+      UTIL.toast('Texto cargado del cuaderno: revisa las etiquetas si cambió el número de frases.');
+    });
+
     var btnEditar = view.querySelector('#an-editar');
     if (btnEditar) btnEditar.addEventListener('click', function () {
       view.dataset.anEditar = a.id;

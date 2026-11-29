@@ -537,6 +537,7 @@
     { key: 'defectoSuperpoder', label: 'Mi defecto convertido en superpoder cómico' },
     { key: 'actitud', label: 'Mi actitud dominante en escena (nervios, arrogancia, ternura, rabia…)' }
   ];
+  N.PERSONA_CAMPOS = PERSONA_CAMPOS;
 
   N.renderPersona = function (view, actions) {
     var p = STORE.data.persona.campos || {};
@@ -761,6 +762,9 @@
       '<button type="button" class="btn" data-ed-save>Guardar nueva versión</button>' +
       '<button type="button" class="btn btn-ghost" data-ed-silencioso>Guardar sin crear versión (mismo contenido)</button>' +
       '</div></section>' +
+      '<section class="section persona-rasgos"><h3>Personalidad de la persona escénica</h3><div class="section-body" id="rasgos-wrap">' +
+      '<p class="muted">Elige qué tomar de la personalidad de la persona escénica asignada arriba: sus rasgos (los de «Mi personaje») aparecen aquí para marcar los que alimentan ESTE texto. La selección se guarda con el texto y puedes insertarlos como notas escénicas.</p>' +
+      '<div id="rasgos-lista"></div></div></section>' +
       '<section class="section estr-seccion"><h3>Estructura del texto (aprendizaje)</h3><div class="section-body">' +
       '<p class="muted">Marca el rol de cada párrafo: <strong>Preparación</strong> crea la expectativa, <strong>Remate</strong> la rompe (se guardará en negrita), <strong>Acting</strong> es lo que haces en escena y <strong>Nota escénica</strong> recuerda cómo moverte. Guarda la estructura y pulsa «Ver versión final» para leerlo como lo dirás en el escenario.</p>' +
       '<div id="estr-lista">' + estructHTML(t) + '</div>' +
@@ -872,6 +876,49 @@
       UTIL.toast('Guardado sin nueva versión.');
       N.renderTexto(id, view, actions);
     });
+
+    (function () {
+      var rasgosLista = view.querySelector('#rasgos-lista');
+      function rasgosMarcados() {
+        return Array.prototype.slice.call(rasgosLista.querySelectorAll('[data-rasgo]:checked')).map(function (x) { return x.getAttribute('data-rasgo'); });
+      }
+      function renderRasgos() {
+        var pid = view.querySelector('#ed-persona').value;
+        var p = (STORE.getPersonas() || []).filter(function (x) { return x.id === pid; })[0];
+        if (!p) {
+          rasgosLista.innerHTML = '<p class="muted">Sin persona escénica asignada: elige una arriba (o créala en «Mi personaje») y sus rasgos aparecerán aquí para elegir cuáles usar en este texto.</p>';
+          return;
+        }
+        var sel = t.personaRasgos || [];
+        rasgosLista.innerHTML = PERSONA_CAMPOS.map(function (c) {
+          var v = (p.campos || {})[c.key] || '';
+          return '<label class="rasgo-fila"><input type="checkbox" data-rasgo="' + c.key + '"' + (sel.indexOf(c.key) >= 0 ? ' checked' : '') + (v ? '' : ' disabled') + '> <span><strong>' + UTIL.esc(c.label) + '</strong>' + (v ? '<em>' + UTIL.esc(v) + '</em>' : '<em class="muted">(sin rellenar en Mi personaje)</em>') + '</span></label>';
+        }).join('') +
+          '<div class="nb-actions"><button type="button" class="btn btn-sm" id="rasgos-insertar">Insertar los rasgos marcados en el texto</button><span class="muted">La selección se guarda sola al marcar cada rasgo.</span></div>';
+        rasgosLista.querySelectorAll('[data-rasgo]').forEach(function (cb) {
+          cb.addEventListener('change', function () { STORE.saveTexto(id, { personaRasgos: rasgosMarcados() }); });
+        });
+        var ins = rasgosLista.querySelector('#rasgos-insertar');
+        if (ins) ins.addEventListener('click', function () {
+          var pid2 = view.querySelector('#ed-persona').value;
+          var p2 = (STORE.getPersonas() || []).filter(function (x) { return x.id === pid2; })[0];
+          var marcados = rasgosMarcados();
+          if (!p2 || !marcados.length) { UTIL.toast('Marca al menos un rasgo rellenado de la persona escénica.', 'err'); return; }
+          var lineas = marcados.map(function (k) {
+            var c = PERSONA_CAMPOS.filter(function (x) { return x.key === k; })[0];
+            return '🎭 ' + p2.nombre + ' — ' + c.label + ': ' + ((p2.campos || {})[k] || '');
+          }).join('\n');
+          insertarEnCursor(lineas);
+          UTIL.toast('Rasgos de «' + p2.nombre + '» insertados en el texto.');
+        });
+      }
+      renderRasgos();
+      view.querySelector('#ed-persona').addEventListener('change', function () {
+        STORE.saveTexto(id, { personaId: this.value, personaRasgos: [] });
+        t = STORE.data.textos.find(function (x) { return x.id === id; });
+        renderRasgos();
+      });
+    })();
 
     view.querySelector('[data-est-guardar]').addEventListener('click', function () {
       var vals = [];

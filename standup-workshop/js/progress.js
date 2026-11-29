@@ -51,7 +51,7 @@
           return (window.RUTAS || []).find(function (r) { return r.id === id; });
         }).filter(Boolean);
         if (!activas.length) {
-          return '<section class="section"><h3>Mis rutas</h3><div class="section-body"><p class="muted">No estás siguiendo ninguna ruta todavía. El curso de arriba es el programa completo; las <a href="#/rutas">rutas</a> son recorridos guiados (desde cero, primer mic, por hilos, rescate) que puedes seguir una o varias a la vez.</p></div></section>';
+          return '<section class="section"><h3>Mis rutas</h3><div class="section-body"><p class="muted">No estás siguiendo ningún camino todavía. El curso de arriba es el programa completo; los <a href="#/rutas">caminos</a> son recorridos guiados (desde cero, primer mic, por hilos, rescate) que puedes seguir uno o varios a la vez.</p></div></section>';
         }
         function pctDe(r) {
           var done = (STORE.data.rutas && STORE.data.rutas[r.id]) || [];
@@ -62,7 +62,7 @@
           var done = (STORE.data.rutas && STORE.data.rutas[r.id]) || [];
           return r.pasos.filter(function (p) { return done.indexOf(p.k) < 0; })[0] || null;
         }
-        return '<section class="section"><h3>Mis rutas activas (' + activas.length + ')</h3><div class="section-body">' +
+        return '<section class="section"><h3>Mis caminos activos (' + activas.length + ')</h3><div class="section-body">' +
           activas.map(function (r) {
             var pr = pctDe(r);
             var np = sigDe(r);
@@ -70,7 +70,7 @@
               '<a href="#/ruta/' + r.id + '"><strong>' + r.emoji + ' ' + UTIL.esc(r.titulo) + '</strong></a>' +
               '<span class="chip">' + pr.done + '/' + pr.total + ' pasos · ' + pr.pct + ' %</span></div>' +
               '<div class="rt-bar" role="progressbar" aria-valuenow="' + pr.pct + '" aria-valuemin="0" aria-valuemax="100"><div class="rt-bar-in" style="width:' + pr.pct + '%"></div></div>' +
-              (np ? '<p class="muted">Siguiente paso: <a href="' + (np.tipo === 'Herramienta' ? '#/' + np.ref : '#/modulo/' + np.ref) + '">' + UTIL.esc(np.titulo) + '</a></p>' : '<p class="muted">¡Ruta completa!</p>') +
+              (np ? '<p class="muted">Siguiente paso: <a href="' + (np.tipo === 'Herramienta' ? '#/' + np.ref : '#/modulo/' + np.ref) + '">' + UTIL.esc(np.titulo) + '</a></p>' : '<p class="muted">¡Camino completo!</p>') +
               '</div>';
           }).join('') + '</div></section>';
       })() +

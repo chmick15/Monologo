@@ -27,7 +27,7 @@
     var mods = window.DATA.modulos;
     var html = '<header class="page-head"><p class="page-kicker">Curso completo</p>' +
       '<h2>' + mods.length + ' módulos, de la materia prima al escenario</h2>' +
-      '<p class="page-sub">Estudia cada módulo en modo lectura, haz sus ejercicios con escritura real y evalúa tu resultado. Puedes volver a cualquier ejercicio: se repite sin perder el historial.</p></header>' +
+      '<p class="page-sub">Cada módulo = lecciones teóricas + ejercicios prácticos (cada lección enlaza sus ejercicios y cada ejercicio señala su lección). Los módulos se combinan en los caminos de aprendizaje. Puedes volver a cualquier ejercicio: se repite sin perder el historial.</p></header>' +
       FASES.map(function (f) {
         var enFase = mods.filter(function (m) { return m.num >= f.desde && m.num <= f.hasta; });
         if (!enFase.length) return '';
@@ -80,7 +80,7 @@
     var rutasMod = (window.RUTAVIEW && typeof window.RUTAVIEW.rutasDeModulo === 'function')
       ? window.RUTAVIEW.rutasDeModulo(m.id) : [];
     var rutasHTML = rutasMod.length
-      ? '<div class="mod-rutas"><span class="muted">Módulo incluido en las rutas:</span> ' +
+      ? '<div class="mod-rutas"><span class="muted">Módulo incluido en los caminos:</span> ' +
         rutasMod.map(function (r) { return '<a class="lej-ej mod-ruta-chip" href="#/ruta/' + r.id + '">' + r.emoji + ' ' + UTIL.esc(r.titulo) + '</a>'; }).join('') + '</div>'
       : '';
 
@@ -90,10 +90,12 @@
       (m.comoUsarlo ? '<p><strong>Cómo usarlo:</strong> ' + m.comoUsarlo + '</p>' : '') +
       rutasHTML +
       '<button type="button" class="btn btn-ghost" data-mod-done>' + (STORE.isModuloDone(m.id) ? '✓ Módulo estudiado (clic para desmarcar)' : 'Marcar módulo completo') + '</button></div>' +
-      secsHTML +
+      '<section class="teoria-bloque"><h3 class="teoria-titulo">Parte teórica · Lecciones (' + m.secciones.length + ')</h3>' +
+      '<p class="muted">Lee cada lección y márcala como leída; bajo cada una tienes sus ejercicios asociados. Lecciones + ejercicios = este módulo.</p>' +
+      secsHTML + '</section>' +
       termHTML +
       (m.id === 'm03' ? '<section class="section"><h3>Laboratorio de asociaciones de ideas</h3><div class="section-body"><div id="mech-list" class="mech-list"></div></div></section>' : '') +
-      '<section class="section exercises-section"><h3>Ejercicios del módulo</h3>' +
+      '<section class="section exercises-section"><h3>Parte práctica · Ejercicios del módulo</h3>' +
       '<div id="mod-exercises" class="exercises"></div></section>' +
       (m.resultado ? '<section class="section resultado"><h3>Resultado esperado</h3><div class="section-body">' + m.resultado + '</div></section>' : '');
 

@@ -32,6 +32,66 @@
     return out;
   }
 
+  function personaDe(pid) {
+    if (!pid) return null;
+    return (STORE.getPersonas() || []).filter(function (x) { return x.id === pid; })[0] || null;
+  }
+  function lineasDe(s) {
+    return String(s || '').split('\n').map(function (x) { return x.trim(); }).filter(Boolean);
+  }
+  function parrafosDe(txt) {
+    var ps = String(txt || '').split('\n\s*\n').map(function (s) { return s.trim(); }).filter(Boolean);
+    if (ps.length <= 1) ps = String(txt || '').split('\n').map(function (s) { return s.trim(); }).filter(Boolean);
+    return ps;
+  }
+  /* Contenido real del elemento del cuaderno, para previsualizar y exportar. */
+  function contenidoDe(refType, refId) {
+    if (refType === 'bit') {
+      var b = STORE.data.bits.find(function (x) { return x.id === refId; });
+      return b ? { setup: '', parrafos: parrafosDe(b.texto), remates: lineasDe(b.punchlines), roles: null, personaId: b.personaId, href: '#/bits' } : null;
+    }
+    if (refType === 'chiste') {
+      var c = STORE.data.chistes.find(function (x) { return x.id === refId; });
+      return c ? { setup: c.setup || '', parrafos: [], remates: [c.punchline].concat(lineasDe(c.tags)).filter(Boolean), roles: null, personaId: c.personaId, href: '#/chistes' } : null;
+    }
+    if (refType === 'texto') {
+      var t = STORE.data.textos.find(function (x) { return x.id === refId; });
+      if (!t) return null;
+      return { setup: '', parrafos: parrafosDe(t.contenido), remates: [], roles: t.estructura || null, personaId: t.personaId, href: '#/texto/' + t.id };
+    }
+    if (refType === 'idea') {
+      var i2 = STORE.data.ideas.find(function (x) { return x.id === refId; });
+      return i2 ? { setup: '', parrafos: [i2.idea, i2.observacion, i2.opinion, i2.angulo].filter(Boolean), remates: [], roles: null, personaId: '', href: '#/ideas' } : null;
+    }
+    return null;
+  }
+  /* Cuerpo con remates en negrita (texto de escenario). */
+  function cuerpoHTML(c) {
+    var out = '';
+    if (c.setup) out += '<p>' + UTIL.esc(c.setup) + '</p>';
+    (c.parrafos || []).forEach(function (p, i) {
+      var rol = c.roles ? c.roles[i] : '';
+      if (rol === 'Remate') out += '<p class="estr-remate"><strong>' + UTIL.esc(p) + '</strong></p>';
+      else out += '<p>' + UTIL.esc(p) + '</p>';
+    });
+    (c.remates || []).forEach(function (r) { out += '<p class="estr-remate"><strong>' + UTIL.esc(r) + '</strong></p>'; });
+    return out;
+  }
+  /* Vista previa y ajustes específicos de este set (no tocan el original). */
+  function previewHTML(it, i) {
+    var c = it.refId ? contenidoDe(it.refType, it.refId) : null;
+    var per = c && c.personaId ? personaDe(c.personaId) : null;
+    var body = '';
+    if (c) {
+      body += (per ? '<p class="sl-prev-persona">🎭 ' + UTIL.esc(per.nombre) + '</p>' : '');
+      body += '<div class="sl-preview-texto">' + (cuerpoHTML(c) || '<p class="muted">(sin contenido escrito todavía)</p>') + '</div>';
+    } else {
+      body += '<p class="muted">Elemento libre o sin contenido enlazado: usa la nota de abajo para tus ajustes de este set.</p>';
+    }
+    body += '<label class="sl-nota">Nota para este set (no modifica el elemento original)<textarea class="sl-nota-ta" data-i="' + i + '" rows="2" placeholder="Versión corta, entradilla distinta, recordatorio de actuación...">' + UTIL.esc(it.nota || '') + '</textarea></label>';
+    return '<details class="sl-preview"><summary>Ver contenido y ajustar para este set</summary><div class="sl-preview-body">' + body + '</div></details>';
+  }
+
   function totalMin(items) {
     return Math.round(items.reduce(function (a, it) { return a + (parseFloat(it.duracionMin) || 0); }, 0) * 10) / 10;
   }
@@ -133,7 +193,7 @@
       '<section class="section"><h3>Elementos (' + sl.items.length + ')</h3><div class="section-body">';
 
     html += sl.items.length ? sl.items.map(function (it, i) {
-      return '<div class="sl-row" data-i="' + i + '" draggable="true">' +
+      return '<div class="sl-item"><div class="sl-row" data-i="' + i + '" draggable="true">' +
         '<span class="sl-orden" title="Arrastra la fila para reordenar">' + (i + 1) + '</span>' +
         '<span class="sl-titulo">' + UTIL.esc(it.titulo || '(sin título)') + ' <span class="muted">(' + it.refType + ')</span></span>' +
         '<label class="sl-mini">min <input class="in sl-min" data-i="' + i + '" type="number" step="0.5" min="0" value="' + (it.duracionMin || 0) + '"></label>' +
@@ -145,7 +205,8 @@
         '<button type="button" class="btn btn-ghost btn-sm" data-subir="' + i + '" ' + (i === 0 ? 'disabled' : '') + '>↑</button>' +
         '<button type="button" class="btn btn-ghost btn-sm" data-bajar="' + i + '" ' + (i === sl.items.length - 1 ? 'disabled' : '') + '>↓</button>' +
         '<button type="button" class="btn btn-ghost btn-sm" data-quitar="' + i + '">✕</button>' +
-        '</span></div>';
+        '</span></div>' +
+        previewHTML(it, i) + '</div>';
     }).join('') : '<p class="muted">Sin elementos todavía. Añádelos desde tu cuaderno abajo.</p>';
 
     html += '<p><strong>Total: ' + total + ' min</strong> de un objetivo de ' + sl.objetivoMin + ' min</p>' +
@@ -238,22 +299,27 @@
     view.querySelectorAll('.sl-min').forEach(function (inp) {
       inp.addEventListener('change', function () {
         var i = parseInt(inp.getAttribute('data-i'), 10);
-        sl.items[i].duracionMin = parseFloat(inp.value) || 0;
-        STORE.updateSetlist(sl.id, { items: sl.items });
+        persistir(function (s) { s.items[i].duracionMin = parseFloat(inp.value) || 0; });
       });
     });
     view.querySelectorAll('.sl-ene').forEach(function (sel) {
       sel.addEventListener('change', function () {
         var i = parseInt(sel.getAttribute('data-i'), 10);
-        sl.items[i].energia = parseInt(sel.value, 10) || 3;
-        STORE.updateSetlist(sl.id, { items: sl.items });
+        persistir(function (s) { s.items[i].energia = parseInt(sel.value, 10) || 3; });
       });
     });
     view.querySelectorAll('.sl-cierre').forEach(function (chk) {
       chk.addEventListener('change', function () {
         var i = parseInt(chk.getAttribute('data-i'), 10);
-        sl.items[i].cierre = chk.checked;
+        persistir(function (s) { s.items[i].cierre = chk.checked; });
+      });
+    });
+    view.querySelectorAll('.sl-nota-ta').forEach(function (ta) {
+      ta.addEventListener('change', function () {
+        var i = parseInt(ta.getAttribute('data-i'), 10);
+        sl.items[i].nota = ta.value;
         STORE.updateSetlist(sl.id, { items: sl.items });
+        UTIL.toast('Nota del elemento guardada para este set.');
       });
     });
     view.querySelector('#sl-guardar-notas').addEventListener('click', function () {
@@ -268,10 +334,26 @@
       return '<tr><td>' + (i + 1) + '</td><td>' + UTIL.esc(it.titulo) + '</td><td>' + (it.refType) + '</td><td>' +
         (it.duracionMin || '—') + '</td><td>' + (it.energia || '—') + '/5</td><td>' + (it.cierre ? 'CIERRE' : '') + '</td></tr>';
     }).join('');
+    var textos = sl.items.map(function (it, i) {
+      var c = it.refId ? contenidoDe(it.refType, it.refId) : null;
+      if (!c) return '';
+      var per = c.personaId ? personaDe(c.personaId) : null;
+      return '<h3>' + (i + 1) + '. ' + UTIL.esc(it.titulo) + (per ? ' — con ' + UTIL.esc(per.nombre) : '') + '</h3>' +
+        cuerpoHTML(c) +
+        (it.nota ? '<p><em>Nota de este set: ' + UTIL.esc(it.nota) + '</em></p>' : '');
+    }).filter(Boolean).join('');
     return '<h2>Orden del show</h2><table><thead><tr><th>#</th><th>Elemento</th><th>Tipo</th><th>Min</th><th>Energía</th><th>Cierre</th></tr></thead><tbody>' +
       filas + '</tbody></table>' +
       '<p><strong>Total: ' + total + ' min de ' + sl.objetivoMin + ' min objetivo</strong></p>' +
       '<h2>Comprobaciones</h2>' + comprobacionesHTML(sl) +
+      (textos ? '<h2>Textos para el mic (remates en negrita)</h2>' + textos : '') +
+      '<h2>Consejos de aprendizaje</h2><ul class="compact">' +
+      '<li>Apertura sólida: el primer minuto decide si te escuchan.</li>' +
+      '<li>Marca las pausas en el texto: la risa necesita sitio para nacer.</li>' +
+      '<li>Deja hueco para los callbacks: son remates gratis si el material anterior aterrizó.</li>' +
+      '<li>Léelo en voz alta con el temporizador antes de subir: ~140 palabras = 1 minuto.</li>' +
+      '<li>Después del mic, rellena las notas del día con hechos, no adjetivos.</li>' +
+      '</ul>' +
       (sl.notas ? '<h2>Notas del día</h2><div>' + UTIL.esc(sl.notas) + '</div>' : '');
   };
 

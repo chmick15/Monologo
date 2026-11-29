@@ -18,7 +18,7 @@
       'Regla de la casa: quince minutos al día valen más que tres horas el domingo. Empieza por "Escribe hoy" y no pienses demasiado.',
       'Si no sabes qué escribir, pulsa 🎤 Sorpréndeme. El músculo se entrena con temas incómodos, no con los que te quedan bien.',
       'Tu cuaderno no es un diario íntimo: es un taller. Escribir mal hoy es el precio del material bueno de dentro de un mes.',
-      'Aquí abajo tienes «¿Cómo se organiza el taller?»: cuatro formas de trabajar (curso, rutas, ejercicios libres y buscador) y cuándo usar cada una.'
+      'Aquí abajo tienes «¿Cómo se organiza el taller?»: cuatro formas de trabajar (curso, caminos, ejercicios libres y buscador), la presentación completa en el botón «Presentación del taller», y cuándo usar cada una.'
     ],
     recorrido: [
       'Esta página es tu mapa: cada fila es un módulo o una sesión. La barra muestra las secciones leídas; el texto de la derecha, los ejercicios con respuesta guardada.',
@@ -71,8 +71,8 @@
       'Ejemplo de colisión: "él llega tarde" × "yo pago las reparaciones" → "compartimos coche: él comparte el coche, yo comparto los gastos y la terapeuta". Cruza dos verdades secas y deja que chispee.'
     ],
     rutas: [
-      'Las rutas son recorridos alternativos al curso: desde cero, primer micrófono, salvar un bloqueo… elige la que se parezca a tu semana, no a tu ego.',
-      'Puedes seguir varias rutas a la vez con «+ Seguir esta ruta»: sus barras de progreso aparecen arriba y en Mi recorrido. El botón cambia a «Siguiendo» cuando ya la sigues.'
+      'Los caminos son recorridos alternativos al curso: desde cero, primer micrófono, salvar un bloqueo… elige el que se parezca a tu semana, no a tu ego.',
+      'Puedes seguir varios caminos a la vez con «+ Seguir este camino»: sus barras de progreso aparecen arriba y en Mi recorrido. El botón cambia a «Siguiendo» cuando ya lo sigues.'
     ],
     evolucion: [
       'La media de autoevaluación es tu percepción, no un veredicto. Mírala por tendencia: si sube 0,2 en un mes, vas bien de verdad.',

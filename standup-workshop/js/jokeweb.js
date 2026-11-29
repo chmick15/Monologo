@@ -78,12 +78,12 @@
   };
 
   function canvasHTML(w) {
-    var Wd = 640, Hd = 340, cx = Wd / 2, cy = Hd / 2;
+    var Wd = 760, Hd = 400, cx = Wd / 2, cy = Hd / 2;
     var n = w.ramas.length;
-    var rx = 245, ry = 118;
+    var rx = 295, ry = 148;
     var pts = w.ramas.map(function (r, i) {
       var ang = (2 * Math.PI * i) / Math.max(n, 1) - Math.PI / 2;
-      return { x: cx + rx * Math.cos(ang), y: cy + ry * Math.sin(ang), t: (r.texto || 'rama ' + (i + 1)).slice(0, 28) };
+      return { x: cx + rx * Math.cos(ang), y: cy + ry * Math.sin(ang), t: (r.texto || 'rama ' + (i + 1)).slice(0, 30) };
     });
     var lineas = pts.map(function (p) {
       var dx = cx - p.x, dy = cy - p.y, len = Math.sqrt(dx * dx + dy * dy) || 1;
@@ -91,8 +91,8 @@
       return '<line x1="' + p.x.toFixed(1) + '" y1="' + p.y.toFixed(1) + '" x2="' + ex.toFixed(1) + '" y2="' + ey.toFixed(1) + '" stroke="#94a0b0" stroke-width="1.4" marker-end="url(#jw-arrow)"/>';
     }).join('');
     var nodos = pts.map(function (p, i) {
-      return '<g><circle cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="9" style="fill:var(--accent)"/>' +
-        '<text x="' + p.x.toFixed(1) + '" y="' + (p.y - 15).toFixed(1) + '" text-anchor="middle" font-size="11" fill="currentColor">' + UTIL.esc(p.t) + '</text></g>';
+      return '<g><title>' + UTIL.esc((w.ramas[i] || {}).texto || '') + '</title><circle cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="10" style="fill:var(--accent)"/>' +
+        '<text x="' + p.x.toFixed(1) + '" y="' + (p.y - 18).toFixed(1) + '" text-anchor="middle" font-size="13" font-weight="600" fill="currentColor">' + UTIL.esc(p.t) + '</text></g>';
     }).join('');
     return '<svg class="jw-canvas" viewBox="0 0 ' + Wd + ' ' + Hd + '" role="img" aria-label="Telaraña: tema en el centro y ramas alrededor">' +
       '<defs><marker id="jw-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#94a0b0"/></marker></defs>' +
@@ -115,10 +115,12 @@
       '<div class="jw-web">' +
       '<div class="jw-centro">' + UTIL.esc(w.tema) + '</div>' +
       (w.ramas.length ? w.ramas.map(function (r, i) {
-        return '<div class="jw-rama" data-i="' + i + '">' +
+        return '<div class="jw-rama" data-i="' + i + '" draggable="true">' +
+          '<div class="jw-rama-head"><span class="jw-rama-num">' + (i + 1) + '</span>' +
+          '<span class="jw-rama-drag" title="Arrastra la tarjeta para reordenar">☰</span>' +
+          '<button type="button" class="btn btn-ghost btn-sm jw-rama-del" data-borrar-rama="' + i + '" title="Eliminar rama">✕</button></div>' +
           '<input class="in jw-texto" data-i="' + i + '" value="' + UTIL.esc(r.texto) + '" placeholder="Asociación ' + (i + 1) + '">' +
-          '<textarea class="in jw-sub" data-i="' + i + '" rows="2" placeholder="Profundiza (opcional): quiénes, qué va mal, qué se repite…">' + UTIL.esc(r.sub || '') + '</textarea>' +
-          '<button type="button" class="btn btn-ghost btn-sm" data-borrar-rama="' + i + '">✕ rama</button>' +
+          '<textarea class="in jw-sub" data-i="' + i + '" rows="3" placeholder="Profundiza (opcional): quiénes aparecen, qué va mal, qué se repite, qué te da vergüenza…">' + UTIL.esc(r.sub || '') + '</textarea>' +
           '</div>';
       }).join('') : '<p class="muted">Sin ramas todavía.</p>') +
       '</div>' +
@@ -142,11 +144,12 @@
       '</div>' +
       '<label class="jw-campo">El chiste (o la observación todavía no graciosa) que nace del cruce<textarea id="jw-col-texto" class="in" rows="3" placeholder="Imagina la escena y escríbela tal cual; el remate se pule después…"></textarea></label>' +
       '<button type="button" class="btn" id="jw-add-col" ' + (w.ramas.length < 2 ? 'disabled' : '') + '>Guardar colisión</button>' +
-      (w.colisiones.length ? '<ul class="compact">' + w.colisiones.map(function (c, i) {
-        return '<li><strong>' + UTIL.esc((w.ramas[c.a] || {}).texto || '?') + ' ✕ ' + UTIL.esc((w.ramas[c.b] || {}).texto || '?') + ':</strong> ' +
-          UTIL.esc(c.texto) + ' <button type="button" class="btn btn-ghost btn-sm" data-col-idea="' + i + '">→ idea</button>' +
-          ' <button type="button" class="btn btn-ghost btn-sm" data-col-borrar="' + i + '">✕</button></li>';
-      }).join('') + '</ul>' : '<p class="muted">Sin colisiones todavía.</p>') +
+      (w.colisiones.length ? '<div class="jw-colisiones">' + w.colisiones.map(function (c, i) {
+        return '<div class="jw-colision"><header><span class="jw-col-cruce">' + UTIL.esc((w.ramas[c.a] || {}).texto || '?') + ' ✕ ' + UTIL.esc((w.ramas[c.b] || {}).texto || '?') + '</span>' +
+          '<span class="jw-col-btns"><button type="button" class="btn btn-ghost btn-sm" data-col-idea="' + i + '" title="Enviar al banco de ideas">→ idea</button>' +
+          '<button type="button" class="btn btn-ghost btn-sm" data-col-borrar="' + i + '" title="Eliminar colisión">✕</button></span></header>' +
+          '<p class="jw-col-texto">' + UTIL.esc(c.texto) + '</p></div>';
+      }).join('') + '</div>' : '<p class="muted">Sin colisiones todavía.</p>') +
       '</div></section>';
 
     view.innerHTML = html;
@@ -202,6 +205,32 @@
         recargar();
       });
     });
+    (function () {
+      var origen = null;
+      view.querySelectorAll('.jw-rama').forEach(function (r) {
+        r.addEventListener('dragstart', function (e) {
+          origen = parseInt(r.getAttribute('data-i'), 10);
+          r.classList.add('jw-drag');
+          e.dataTransfer.effectAllowed = 'move';
+          try { e.dataTransfer.setData('text/plain', String(origen)); } catch (err) { }
+        });
+        r.addEventListener('dragend', function () { r.classList.remove('jw-drag'); });
+        r.addEventListener('dragover', function (e) { e.preventDefault(); e.dataTransfer.dropEffect = 'move'; r.classList.add('jw-over'); });
+        r.addEventListener('dragleave', function () { r.classList.remove('jw-over'); });
+        r.addEventListener('drop', function (e) {
+          e.preventDefault();
+          r.classList.remove('jw-over');
+          var d = parseInt(r.getAttribute('data-i'), 10);
+          if (isNaN(origen) || isNaN(d) || origen === d) return;
+          var arr = w.ramas.slice();
+          var mov = arr.splice(origen, 1)[0];
+          arr.splice(d, 0, mov);
+          persistir({ ramas: arr });
+          recargar();
+        });
+      });
+    })();
+
     view.querySelectorAll('[data-col-idea]').forEach(function (btn) {
       btn.addEventListener('click', function () {
         var c = w.colisiones[parseInt(btn.getAttribute('data-col-idea'), 10)];

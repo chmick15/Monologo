@@ -11,7 +11,7 @@ window.RUTAS.push(
   {
     id: 'desde-cero',
     emoji: '🧭',
-    titulo: 'Ruta desde cero',
+    titulo: 'Camino desde cero',
     duracion: '12 semanas · 3–5 h/semana',
     sub: 'El recorrido completo por los 18 módulos, con hito semanal.',
     paraQuien: 'Para quien empieza sin prisa y quiere una base sólida: cada semana cierra con algo escrito y revisado.',
@@ -33,7 +33,7 @@ window.RUTAS.push(
   {
     id: 'primer-mic',
     emoji: '🎤',
-    titulo: 'Ruta: primer mic en 30 días',
+    titulo: 'Camino: primer mic en 30 días',
     duracion: '4 semanas · 20 min/día',
     sub: 'El mínimo viable para subirse a un open mic con material propio (método Nihill: historia primero, hábito de dos minutos).',
     paraQuien: 'Para quien ya tiene una fecha (o la quiere tener) y necesita priorizar sin abandonar el rigor.',
@@ -51,7 +51,7 @@ window.RUTAS.push(
   {
     id: 'hilos',
     emoji: '🎨',
-    titulo: 'Ruta por hilos temáticos (colores)',
+    titulo: 'Camino por hilos temáticos (colores)',
     duracion: ' Flexible · un hilo por vez',
     sub: 'Los recorridos por color del método Pugliese/D\'Agostino aplicados a este taller: cada hilo desarrolla UN eje de punta a punta, sin mezclar conceptos.',
     paraQuien: 'Para quien ya recorrió el curso una vez y quiere profundizar por eje, o para quien siente que un solo eje le freina.',
@@ -74,7 +74,7 @@ window.RUTAS.push(
   {
     id: 'rescate',
     emoji: '🛠️',
-    titulo: 'Ruta de rescate: material estancado',
+    titulo: 'Camino de rescate: material estancado',
     duracion: '1 semana · para cuando nada funciona',
     sub: 'Diagnóstico antes que talento: usa las herramientas para encontrar POR QUÉ un material no ríe, y reparalo con método.',
     paraQuien: 'Para quien tiene material probado que cae, o un set que ya no crece.',
@@ -111,7 +111,7 @@ window.RUTAS.push(
   function btnSeguir(r) {
     var on = esActiva(r.id);
     return '<button type="button" class="btn btn-sm' + (on ? '' : ' btn-ghost') + ' rt-seguir" data-seguir-ruta="' + r.id + '">' +
-      (on ? '\u2713 Siguiendo (dejar de seguir)' : '+ Seguir esta ruta') + '</button>';
+      (on ? '\u2713 Siguiendo (dejar de seguir)' : '+ Seguir este camino') + '</button>';
   }
 
   function siguientePaso(r) {
@@ -126,7 +126,7 @@ window.RUTAS.push(
       '<div class="rt-activa-head"><a href="#/ruta/' + r.id + '"><strong>' + r.emoji + ' ' + r.titulo + '</strong></a>' +
       '<span class="chip">' + pr.pct + ' %</span>' + btnSeguir(r) + '</div>' +
       '<div class="rt-bar" role="progressbar" aria-valuenow="' + pr.pct + '" aria-valuemin="0" aria-valuemax="100"><div class="rt-bar-in" style="width:' + pr.pct + '%"></div></div>' +
-      (np ? '<p class="muted">Siguiente paso: <a href="' + linkDe(np) + '">' + UTIL.esc(np.titulo) + '</a></p>' : '<p class="muted">\u00a1Ruta completa!</p>') +
+      (np ? '<p class="muted">Siguiente paso: <a href="' + linkDe(np) + '">' + UTIL.esc(np.titulo) + '</a></p>' : '<p class="muted">\u00a1Camino completo!</p>') +
       '</div>';
   }
 
@@ -151,15 +151,15 @@ window.RUTAS.push(
     var activas = STORE.rutasActivas().map(function (id) {
       return window.RUTAS.find(function (r) { return r.id === id; });
     }).filter(Boolean);
-    var misRutas = activas.length
-      ? '<section class="section rt-activas"><h3>Mis rutas activas (' + activas.length + ')</h3><div class="section-body">' +
+    var misCaminos = activas.length
+      ? '<section class="section rt-activas"><h3>Mis caminos activos (' + activas.length + ')</h3><div class="section-body">' +
         '<p class="muted">Puedes seguir varias a la vez: cada una avanza a su ritmo y su progreso aparece en <a href="#/recorrido">Mi recorrido</a>.</p>' +
         activas.map(tarjetaActiva).join('') + '</div></section>'
       : '';
     view.innerHTML =
-      '<header class="page-head"><p class="page-kicker">Herramientas</p><h2>Rutas de aprendizaje</h2>' +
-      '<p class="page-sub">El mismo taller, cuatro maneras de recorrerlo: por módulo, por objetivo, por hilo temático (los "colores" del método de Pugliese y D\'Agostino) o por necesidad. Cada ruta marca hitos verificables: al cerrar un paso, ya tienes algo hecho.</p></header>' +
-      misRutas +
+      '<header class="page-head"><p class="page-kicker">Aprender</p><h2>Caminos de aprendizaje</h2>' +
+      '<p class="page-sub">El mismo taller, cuatro maneras de recorrerlo: por módulo, por objetivo, por hilo temático (los "colores" del método de Pugliese y D\'Agostino) o por necesidad. Cada camino marca hitos verificables: al cerrar un paso, ya tienes algo hecho.</p></header>' +
+      misCaminos +
       '<div class="card-grid">' + cards + '</div>' +
       '<section class="section"><h3>La cadena de práctica</h3><div class="section-body">' +
       '<p>Cualquier ruta se sostiene sobre lo mismo: no romper la cadena. Marca tus días de práctica (aunque sean los dos minutos de Nihill) en <a href="#/evolucion">Mi evolución</a>; la cadena se dibuja sola.</p>' +
@@ -170,7 +170,7 @@ window.RUTAS.push(
         var id = this.getAttribute('data-seguir-ruta');
         var on = STORE.rutasActivas().indexOf(id) < 0;
         STORE.seguirRuta(id, on);
-        UTIL.toast(on ? 'Ruta añadida a tus rutas activas.' : 'Ruta quitada de tus rutas activas.');
+        UTIL.toast(on ? 'Camino añadido a tus caminos activos.' : 'Camino quitado de tus caminos activos.');
         V.render(view, actions);
       });
     });
@@ -179,7 +179,7 @@ window.RUTAS.push(
   V.renderRuta = function (arg, view, actions) {
     var r = window.RUTAS.find(function (x) { return x.id === arg; });
     if (!r) {
-      view.innerHTML = '<header class="page-head"><h2>Ruta no encontrada</h2><p class="page-sub"><a href="#/rutas">Volver a las rutas</a></p></header>';
+      view.innerHTML = '<header class="page-head"><h2>Camino no encontrado</h2><p class="page-sub"><a href="#/rutas">Volver a los caminos</a></p></header>';
       return;
     }
     var pr = progreso(r.id, r.pasos);
@@ -195,13 +195,13 @@ window.RUTAS.push(
         '</div></div>';
     }).join('');
     view.innerHTML =
-      '<header class="page-head"><p class="page-kicker"><a href="#/rutas">← Rutas de aprendizaje</a></p>' +
+      '<header class="page-head"><p class="page-kicker"><a href="#/rutas">← Caminos</a></p>' +
       '<h2>' + r.emoji + ' ' + r.titulo + '</h2>' +
       '<p class="page-sub">' + r.sub + ' <em>' + r.duracion + '</em>. ' + r.paraQuien + '</p></header>' +
       '<section class="section"><h3>Progreso: ' + pr.done + ' de ' + pr.total + '</h3><div class="section-body">' +
       '<div class="rt-bar big" role="progressbar" aria-valuenow="' + pr.pct + '" aria-valuemin="0" aria-valuemax="100"><div class="rt-bar-in" style="width:' + pr.pct + '%"></div></div>' +
-      '<div class="nb-actions rt-head-actions">' + btnSeguir(r) + (siguientePaso(r) ? '<span class="muted">Siguiente paso: ' + UTIL.esc(siguientePaso(r).titulo) + '</span>' : '<span class="muted">\u00a1Ruta completa, bravo!</span>') + '</div>' +
-      (esActiva(r.id) ? '' : '<p class="muted">Esta ruta no está en tus rutas activas: puedes consultarla igualmente, o seguir para verla en Mi recorrido.</p>') +
+      '<div class="nb-actions rt-head-actions">' + btnSeguir(r) + (siguientePaso(r) ? '<span class="muted">Siguiente paso: ' + UTIL.esc(siguientePaso(r).titulo) + '</span>' : '<span class="muted">\u00a1Camino completo, bravo!</span>') + '</div>' +
+      (esActiva(r.id) ? '' : '<p class="muted">Este camino no está en tus caminos activos: puedes consultarlo igualmente, o seguirlo para verlo en Mi recorrido.</p>') +
       '</div></section>' +
       '<div class="rt-lista">' + filas + '</div>' +
       '<section class="section"><h3>Cómo usar esta ruta</h3><div class="section-body">' +
@@ -225,7 +225,7 @@ window.RUTAS.push(
         var id = this.getAttribute('data-seguir-ruta');
         var on = STORE.rutasActivas().indexOf(id) < 0;
         STORE.seguirRuta(id, on);
-        UTIL.toast(on ? 'Ruta añadida a tus rutas activas.' : 'Ruta quitada de tus rutas activas.');
+        UTIL.toast(on ? 'Camino añadido a tus caminos activos.' : 'Camino quitado de tus caminos activos.');
         V.renderRuta(arg, view, actions);
       });
     });

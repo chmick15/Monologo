@@ -1335,3 +1335,72 @@ body.tema-oscuro .vista-final { background: var(--bg-card, rgba(255, 255, 255, .
 body.tema-oscuro .lej-ej { background: rgba(255, 255, 255, .04); color: var(--ink); }
 body.tema-oscuro .rt-activa { background: var(--bg-card, rgba(255, 255, 255, .03)); }
 body.tema-oscuro .nav-guia-lista dd { color: var(--ink); }
+
+/* ===== Turno 17: jerarquia Idea-Chiste-Bit-Texto, caminos, herramientas ===== */
+
+/* Rasgos de persona escenica en el editor de textos */
+.rasgo-fila { display: flex; gap: 10px; align-items: flex-start; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; margin-bottom: 6px; background: var(--bg-card, #fff); }
+.rasgo-fila input { margin-top: 4px; flex: none; }
+.rasgo-fila span { display: flex; flex-direction: column; gap: 2px; }
+.rasgo-fila em { font-style: normal; color: var(--ink-soft); font-size: .88rem; line-height: 1.45; }
+.rasgo-fila em.muted { font-style: italic; }
+body.tema-oscuro .rasgo-fila { background: var(--bg-card, rgba(255,255,255,.03)); border-color: var(--line); }
+
+/* Parte teorica destacada en el modulo */
+.teoria-titulo { margin-top: 1.2rem; }
+.teoria-bloque > .muted { margin: 2px 0 10px; }
+
+/* Analizador: importar del cuaderno + origen */
+.an-import { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 6px; }
+.an-import select { flex: 1 1 280px; }
+.an-origen { margin-top: 6px; display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+
+/* Set list: filas con vista previa y nota por set */
+.sl-item { border: 1px solid var(--line); border-radius: 12px; margin-bottom: 10px; background: var(--bg-card, #fff); overflow: hidden; }
+.sl-item .sl-row { border: 0; border-radius: 0; margin-bottom: 0; }
+.sl-preview { border-top: 1px dashed var(--line); background: var(--bg-inset, #faf9fc); }
+.sl-preview summary { cursor: pointer; padding: 7px 12px; font-size: .82rem; color: var(--ink-soft); font-weight: 600; }
+.sl-preview[open] summary { border-bottom: 1px dashed var(--line); }
+.sl-preview-body { padding: 10px 12px; }
+.sl-preview-texto { background: var(--bg-card, #fff); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; margin-bottom: 8px; }
+.sl-preview-texto p { margin: 0 0 6px; line-height: 1.55; }
+.sl-preview-texto p:last-child { margin-bottom: 0; }
+.sl-prev-persona { margin: 0 0 6px; font-weight: 700; font-size: .88rem; }
+.sl-nota { display: flex; flex-direction: column; gap: 4px; font-size: .84rem; font-weight: 600; color: var(--ink-soft); }
+.sl-nota textarea { font-weight: 400; }
+body.tema-oscuro .sl-item { background: var(--bg-card); border-color: var(--line); }
+body.tema-oscuro .sl-preview { background: rgba(255, 255, 255, .02); }
+body.tema-oscuro .sl-preview-texto { background: var(--bg-inset, rgba(255,255,255,.04)); }
+
+/* Joke Web: post-its legibles y colisiones como tarjetas */
+.jw-rama { width: 250px; cursor: grab; }
+.jw-rama.jw-drag { opacity: .45; }
+.jw-rama.jw-over { outline: 2px solid var(--accent); outline-offset: 2px; }
+.jw-rama-head { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+.jw-rama-num { display: inline-flex; align-items: center; justify-content: center; min-width: 22px; height: 22px; border-radius: 999px; background: var(--accent); color: #fff; font-size: .75rem; font-weight: 800; }
+.jw-rama-drag { color: var(--ink-soft); font-size: .95rem; cursor: grab; }
+.jw-rama-del { margin-left: auto; }
+.jw-rama .jw-sub { font-size: .88rem; line-height: 1.5; }
+.jw-rama .jw-texto { font-weight: 600; }
+.jw-colisiones { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; margin-top: 10px; }
+.jw-colision { background: #fffbe8; border: 1px solid #eadf9f; border-left: 4px solid #d9a800; border-radius: 10px; padding: 10px 12px; box-shadow: 0 1px 4px rgba(120, 90, 0, .08); }
+.jw-colision header { display: flex; gap: 8px; align-items: flex-start; justify-content: space-between; margin-bottom: 6px; }
+.jw-col-cruce { font-weight: 700; font-size: .85rem; line-height: 1.4; }
+.jw-col-btns { display: flex; gap: 4px; flex: none; }
+.jw-col-texto { margin: 0; font-size: .95rem; line-height: 1.6; color: var(--ink); }
+body.tema-oscuro .jw-colision { background: rgba(217, 168, 0, .08); border-color: rgba(217, 168, 0, .35); }
+body.tema-oscuro .jw-col-cruce { color: var(--ink); }
+body.tema-oscuro .jw-rama-drag { color: var(--ink-soft); }
+.jw-canvas { max-width: 760px; }
+
+/* Presentacion del taller por Nanard (tour) */
+.tour-lista { margin: 10px 0; display: flex; flex-direction: column; gap: 10px; }
+.tour-lista dt { font-weight: 700; }
+.tour-lista dd { margin: 2px 0 0 0; line-height: 1.55; color: var(--ink); }
+.onboarding-tour { max-width: 620px; max-height: 84vh; overflow-y: auto; }
+.onboarding-tour .btn { margin-top: 8px; }
+
+/* Tablas legibles en modo oscuro */
+body.tema-oscuro table.data th { background: rgba(255, 255, 255, .05); color: var(--ink); }
+body.tema-oscuro table.data td { color: var(--ink); }
+body.tema-oscuro table.data th, body.tema-oscuro table.data td { border-color: var(--line-strong); }
