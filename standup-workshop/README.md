@@ -1,0 +1,114 @@
+# Taller de Stand-Up — Laboratorio personal de escritura de comedia
+
+Aplicación web **100 % local, interactiva y en español** para aprender a escribir stand-up desde cero: manual, curso de 10 módulos, programa guiado de 8 sesiones, taller de creatividad, cuaderno personal con historial de versiones y herramientas para preparar sets de 2, 5, 10 y 15 minutos.
+
+Sin cuentas, sin backend, sin APIs externas. Todo lo que escribes se guarda en tu propio navegador.
+
+---
+
+## Cómo ejecutarla
+
+### Opción recomendada (con cualquier navegador)
+
+1. Descarga o copia la carpeta `standup-workshop/` completa.
+2. Abre una terminal en esa carpeta y lanza un servidor estático mínimo:
+
+   ```bash
+   python3 -m http.server 8080
+   ```
+
+3. Abre `http://localhost:8080` en el navegador.
+
+### Opción directa (doble clic en `index.html`)
+
+Abrir el archivo con `file://` también funciona: la aplicación usa JavaScript clásico (sin módulos ES) precisamente para ello. **Advertencia honesta:** algunos navegadores restringen `localStorage` en contextos `file://` (sobre todo Chrome con ciertas configuraciones, y modo incógnito/privado). Si al abrir la app el indicador de guardado muestra «Error al guardar» o los datos no persisten tras cerrar el navegador, usa la opción del servidor local de arriba. Firefox y Safari suelen funcionar bien con `file://`; Chromium depende de la versión y de la configuración.
+
+No se necesita conexión a internet: no hay fuentes, librerías ni recursos externos.
+
+---
+
+## Qué incluye
+
+| Sección | Contenido |
+|---|---|
+| **Mi recorrido** | Panorama del programa: progreso de lectura de los 10 módulos y de las 8 sesiones. |
+| **Curso** | 10 módulos completos (M01 materia prima → M10 construcción de set), con teoría en secciones marcables, ejemplos y ejercicios interactivos. El M03 incluye el laboratorio con los 20 mecanismos del humor. |
+| **Sesiones** | 8 sesiones guiadas progresivas (la primera, de 90–120 min, con 12 ejercicios paso a paso, A–L) con autoevaluación de 5 afirmaciones. |
+| **Creatividad diaria** | 32 ejercicios originales en 16 categorías y 3 niveles, con generador aleatorio, filtros y favoritos. |
+| **Cuaderno personal** | Banco de ideas, banco de chistes, biblioteca de bits, ficha de persona escénica editable y biblioteca de textos con 8 estados, historial de versiones, comparación lado a lado y restauración. |
+| **Mi evolución** | Estadísticas locales y gráficos sencillos (barras por criterio, línea de evolución de la media de autoevaluación). |
+| **Bibliografía** | Fuentes reales verificadas y sección «Cómo está construido este curso». |
+| **Ajustes** | Exportar/importar copia JSON, exportar a PDF, documentación de guardado y reinicio con doble confirmación. |
+
+### Herramientas transversales
+
+- **Temporizador** de escritura (3, 5, 10, 15 min o personalizado). Nunca borra texto al terminar.
+- **Modo práctica / modo estudio**: en modo práctica se ocultan teoría y ejemplos para escribir sin pistas.
+- **Búsqueda** (Ctrl/Cmd + K) sobre tus ideas, chistes, bits, textos, ficha de personaje y respuestas guardadas.
+- **Exportación PDF** con maqueta editorial A4 independiente de la pantalla (usa «Guardar como PDF» del navegador): módulo, sesión, ejercicio, persona escénica, texto, bit, set, cuaderno completo o resumen de progreso.
+- **Autosave** con indicador de estado (Guardando… / Guardado · hora / Error) y fecha de última actividad.
+- **Historial de ejercicios**: los ejercicios se pueden repetir sin perder las respuestas anteriores (se pueden restaurar o borrar).
+
+---
+
+## Datos y persistencia
+
+- Todo se guarda en **una sola clave** de `localStorage`: `sw:data`. No hay datos remotos ni de terceros.
+- Guardado automático tras cada cambio (con retardo breve para agrupar escrituras) e indicador visible en la barra superior.
+- Los datos sobreviven a recargas y cierres del navegador **siempre que el navegador permita localStorage en el origen usado** (ver advertencia `file://` más arriba).
+- **Copia de seguridad**: Ajustes → «Exportar copia de seguridad» descarga un JSON con todos tus datos y progreso.
+- **Importación**: validación del archivo, elección entre *fusionar* (sin duplicados, se conservan los elementos nuevos actuales) o *reemplazar* (con confirmación), y confirmaciones antes de sobrescribir nada.
+- **Reinicio**: borrar todo pide doble confirmación y solo afecta a la clave `sw:data`.
+- Límite práctico: `localStorage` suele estar entre 5 y 10 MB, más que suficiente para años de texto; si algún día te acercas, exporta una copia y usa «Reemplazar» tras liberar espacio. La app avisa con un toast si el guardado falla.
+
+---
+
+## Estructura del proyecto
+
+```
+standup-workshop/
+├── index.html            Estructura de la aplicación (shell)
+├── styles.css            Presentación: sistema de diseño + estilos de impresión A4
+├── taller-standup-unsoloarchivo.html   Versión todo-en-uno: mismo código con CSS y JS incrustados (370 KB, cero dependencias externas). Basta con descargar ese único archivo y abrirlo; no necesita la carpeta js/ ni styles.css.
+├── README.md             Este archivo
+├── test-store.node.js    Prueba de persistencia fuera del navegador (solo desarrollo)
+├── test-carga.node.js    Prueba de carga de los 16 scripts con DOM simulado (solo desarrollo)
+└── js/
+    ├── data/             Contenido pedagógico (datos, no lógica)
+    │   ├── modulos-a.js / modulos-b.js / modulos-c.js / modulos-d.js   Módulos 1–10
+    │   ├── mechanisms.js   Los 20 mecanismos del humor
+    │   ├── sesiones.js     Las 8 sesiones guiadas
+    │   ├── creatividad.js  Los 32 ejercicios de creatividad
+    │   └── biblio.js       Bibliografía y transparencia pedagógica
+    ├── store.js          Persistencia (localStorage) y capa de datos
+    ├── render.js         Motor de tarjetas de ejercicio
+    ├── course.js         Vistas de curso, sesiones, mecanismos, sets y bibliografía
+    ├── creativity.js     Creatividad diaria: filtros, aleatorio, lista
+    ├── notebook.js       Cuaderno: ideas, chistes, bits, persona, textos, versiones
+    ├── progress.js       Recorrido y evolución (gráficos)
+    ├── exporter.js       Maqueta editorial para PDF/imprimir
+    └── app.js            Router, temporizador, búsqueda, modos, inicio, ajustes
+```
+
+Separación de responsabilidades: **contenido** (`js/data/`), **presentación** (`styles.css`, `index.html`), **lógica de vistas** (`render/course/creativity/notebook/progress/exporter`), **persistencia** (`store.js`) y **orquestación** (`app.js`).
+
+---
+
+## Fuentes y transparencia
+
+El contenido se basa en los enfoques documentados de Judy Carter (*The New Comedy Bible*), Greg Dean (*Step by Step to Stand-Up Comedy*), Gene Perret (*The New Comedy Writing Step by Step*) y Steve Kaplan (*The Hidden Tools of Comedy*), y usa las páginas de ejercicios de Standup France como inspiración pedagógica (enlaces concretos en la sección Bibliografía de la app).
+
+No se reproducen textos protegidos de esos libros ni de esos sitios: los ejercicios son originales o adaptaciones propias, los ejemplos son ficticios y la sección «Cómo está construido este curso» dentro de la aplicación distingue cada capa. No es un curso oficial de ninguno de esos autores o sitios.
+
+---
+
+## Pruebas de desarrollo (opcionales)
+
+Requieren Node.js; no son parte de la aplicación y pueden borrarse sin afectarla:
+
+```bash
+node test-store.node.js   # 32 comprobaciones de la capa de persistencia
+node test-carga.node.js   # carga de los 16 scripts en orden con DOM simulado
+```
+
+Las interacciones puramente de navegador (diálogo de impresión/PDF, descarga del JSON, `confirm()` de borrados, temporizador en tiempo real, layout responsivo) solo pueden verificarse abriendo la aplicación en un navegador; no hay ninguna automatizada para ellas.

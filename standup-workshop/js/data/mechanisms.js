@@ -1,0 +1,196 @@
+/* ============================================================
+   MÓDULO 03 — Mecanismos del humor
+   20 técnicas prácticas de escritura. Ejemplos originales de
+   este curso. No son "teorías del humor": son herramientas.
+   ============================================================ */
+window.MECHANISMS = window.MECHANISMS || [];
+
+function mech(n, nombre, resumen, explicacion, ejemplo, descomposicion, variaciones, ejercicio, error) {
+  window.MECHANISMS.push({ n, nombre, resumen, explicacion, ejemplo, descomposicion, variaciones, ejercicio, error });
+}
+
+/* ---------- Grupo 1: la sorpresa ---------- */
+
+mech(1, 'Incongruencia',
+  'Dos realidades que no deberían convivir aparecen juntas.',
+  'La incongruencia coloca lado a lado dos elementos de universos distintos (un registro solemne con un tema nimio, un objeto cotidiano con un comportamiento humano). El público detecta el choque y ríe para resolverlo. Es la base de casi todos los demás mecanismos: casi cualquier técnica es una forma dirigida de provocar incongruencia.',
+  '«Mi abuela tiene 91 años y una colonia de WhatsApp: la administran tres tíos suyos que solo coinciden en bodas.»',
+  'Universo A: la tercera edad, con su ritmo lento y sus rituales. Universo B: la gestión frenética de grupos de mensajería. La mezcla funciona porque ambos mundos son reconocibles y ninguno "pertenecería" al otro.',
+  'Aplícala mezclando: profesiones antiguas con tecnología moderna; lenguaje legal con comidas; jerga adolescente con gente mayor; ritmo religioso con trámites administrativos.',
+  'Toma un titular de periódico y cuenta la misma noticia como si ocurriera en un pueblo pequeño donde todos se conocen.',
+  'Forzar la incongruencia sin que ninguno de los dos mundos sea reconocible: si el público no conoce los dos universos, no puede medir la distancia entre ellos. Elegir dos cosas raras en lugar de dos cosas conocidas y opuestas.');
+
+mech(2, 'Expectativa y sorpresa (ruptura de expectativas)',
+  'El texto construye una predicción; el remate la rompe por la tangente.',
+  'El motor del chiste clásico: la preparación hace que el público complete mentalmente un patrón (principio de cierre), y el remate entrega algo distinto pero con sentido. La risa llega cuando el cerebro reencuadra todo lo anterior en un instante. Greg Dean modela este proceso con las "suposiciones" que el público hace al escuchar la preparación.',
+  '«Mi médico me dijo que para dormir mejor contara ovejas. Me quedó claro: era la última vez que le contaba mis problemas a un vecino ganadero.»',
+  'La preparación activa la suposición "contar ovejas = truco de dormir". El remate revela un segundo significado de "contar ovejas" (personas reales, propietarias de ovejas) que convierte el consejo médico en un drama rural.',
+  'Cambia el lugar donde escondes la sorpresa: al final de una frase larga, al final de una lista, después de una pausa. Mide si la expectativa es fuerte: si nadie "cae" en la suposición, no hay chiste.',
+  'Escribe tres frases que empiecen igual y acaben distinto de lo que dicta el patrón ("Cuando llego a casa, lo primero que hago es… / …ver que nadie más ha hecho la colada").',
+  'Romper la expectativa con algo que no encaja en absoluto: la sorpresa debe tener lógica a posteriori. Lo aleatorio no hace reír dos veces.');
+
+mech(3, 'Contradicción',
+  'Dos afirmaciones o comportamientos incompatibles en el mismo sujeto.',
+  'A diferencia de la incongruencia (entre mundos), la contradicción ocurre dentro de una misma persona o sistema: dice una cosa y hace otra, se cree X y demuestra Y. Funciona porque el personaje queda atrapado en su propia trampa. Es el mecanismo favorito para retratar familiares, instituciones y a uno mismo.',
+  '«Predico desconexión digital desde una cuenta que gestiono para predicar desconexión digital.»',
+  'El mensaje (desconexión) contradice el canal (conexión constante). Además hay una contradicción de segundo nivel: ser influencer de la antigüedad digital requiere ser influencer.',
+  'Contradice intenciones con resultados, palabras con hechos, teoría con práctica, discurso público con mensaje privado.',
+  'Escribe tres retratos de una sola frase: persona + creencia + comportamiento opuesto.',
+  'Contradecir sin que ninguna de las dos partes sea creíble: la gracia necesita que ambas verdades sean plausibles por separado.');
+
+mech(4, 'Exageración (hipérbole)',
+  'Ampliar un rasgo real hasta que la desproporción sea visible.',
+  'La hipérbole no miente: destroza la escala. Tomas algo verdadero y pequeño y lo multiplicas hasta que la lógica interna se mantiene pero el tamaño no. La clave es la <strong>coherencia interna</strong>: dentro del mundo exagerado, todo debe funcionar. Steve Kaplan lo describe como el territorio donde el personaje cómico persigue su objetivo con desmesura.',
+  '«En mi casa el invierno se mide en mantas. Hoy hacía una temperatura de "tres mantas y el gato con permiso para quedarse".»',
+  'La unidad de medida real (grados) se sustituye por una absurda pero precisa (mantas + un gato negociador). La exageración funciona porque todos han vivido ese frío: solo se ha cambiado el instrumento de medición.',
+  'Exagera cantidad, tiempo, tamaño, emoción, protocolo, castigo. Comprueba siempre: ¿qué se rompería si siguiera exagerando? Ese límite absurdo es tu remate.',
+  'Toma un problema cotidiano y describe su solución como un plan militar o una misión espacial.',
+  'Exagerar el tema entero en lugar de un rasgo: si todo es enorme, nada lo es. Elige un solo atributo y estíralo.');
+
+mech(5, 'Subestimación (litote)',
+  'Describir algo enorme con una calma o precisión ridículamente pequeñas.',
+  'El inverso de la hipérbole. Frente a una catástrofe o una emoción gigante, el narrador responde con lenguaje de nota de la compra. El contraste entre el tamaño del hecho y la frialdad del relato genera la risa, y además retrata un personaje (imperturbable, negado o cínicamente pragmático).',
+  '«La reunión duró tres horas. Se tomaron cero decisiones. Uno de los asistentes aprendió a silenciar su micro y ya lo cuenta como un logro personal.»',
+  'Tres horas y ninguna decisión: la proporción está rota a la baja. El "logro personal" añade una segunda capa: convertir una derrota colectiva en un pequeño éxito individual.',
+  'Resume un acontecimiento dramático como un trámite; celebra un detalle nimio de un desastre; mide lo importante con unidades de nada.',
+  'Describe el peor día de trabajo de tu vida con tono de recibo.',
+  'Confundir subestimación con indiferencia: el público debe percibir que debajo hay emoción contenida, no ausencia de tema.');
+
+/* ---------- Grupo 2: los giros de sentido ---------- */
+
+mech(6, 'Inversión',
+  'Cambiar quién tiene el poder, el papel o la dirección de la acción.',
+  'En lugar de cambiar el contenido, cambias la estructura: el alumno castiga al profesor, el perro pasea al dueño, el cliente entrevista a la empresa. Basta invertir una relación para que todos los detalles del mundo real se relean de forma nueva.',
+  '«Fui a quejarme al gimnasio. El gimnasio me dio la bienvenida, me felicitó por seguir pagando y me propuso un plan de mantenimiento de la cuota.»',
+  'La relación esperada (yo exijo, ellos responden) se invierte: el gimnasio actúa como una relación tóxica que solo valora los pagos, no la asistencia.',
+  'Invierte el punto de vista (víctima↔responsable), la dirección del tiempo (empezar por el final), el rol (quien enseña, aprende) o la consecuencia (premiar el error).',
+  'Toma un servicio que uses a diario y escribe cómo sería si él te cobrara a ti por usarlo.',
+  'Invertir solo el vocabulario sin invertir la estructura: si el poder real no cambia, no hay inversión, hay cambio de palabras.');
+
+mech(7, 'Ironía',
+  'Decir lo contrario de lo que se piensa, confiando en que se note.',
+  'La ironía exige un pacto con el público: ambos saben que lo dicho no es literal. Su fuerza está en la precisión: cuanto mejor se finge el entusiasmo, más afilada es la crítica. Es un mecanismo de tono, no de contenido: la misma frase puede ser literal o irónica según el contexto que la rodea.',
+  '«Me encanta el correo corporativo. Ayer alguien respondió "¡gracias a todos!" a una cadena de 47 mensajes. Gracias a todos, sí: al spam también.»',
+  'La primera frase finge admiración. El ejemplo posterior revela la realidad (ruido, cadena infinita) y el remate extiende la "gratitud" hasta el absurdo lógico.',
+  'Elogia formalmente lo que irrita; agradece lo que molesta como si fuera un privilegio; describe un desastre como una mejora del servicio.',
+  'Escribe tres "elogios" a cosas de tu vida diaria que te desesperan.',
+  'Ir demasiado lejos en la imitación del entusiasmo: si el público no detecta la capa irónica, lees como si te lo creyeras de verdad.');
+
+mech(8, 'Doble sentido',
+  'Una palabra o frase con dos significados válidos; el remate activa el inesperado.',
+  'Trabajas con palabras polisémicas, homófonas o frases hechas que se pueden tomar literalmente. La preparación activa el significado obvio y el remate activa el segundo. Es un mecanismo compacto y portátil, ideal para etiquetas (tags).',
+  '«Mi padre dice que su generación no necesitaba apps para descansar. Tenía el sofá. Y una esposa que no lo dejaba usarlo.»',
+  '"Descansar" tiene dos vías: descansar de trabajar y descansar de convivir. El remate activa la segunda y desmonta la nostalgia del padre.',
+  'Busca palabras con doble vida (banco, punta, gato, plantilla, soporte, baja, copia) y frases hechas que se puedan tomar al pie de la letra.',
+  'Haz una lista de 10 frases hechas y escribe para cada una su versión literal.',
+  'Forzar el doble sentido con una palabra que no lo tiene de verdad: si hay que explicarlo, no existe.');
+
+mech(9, 'Literalidad',
+  'Tomar al pie de la letra lo que todo el mundo entiende por metáfora o cortesía.',
+  'Prima hermana del doble sentido: aquí el personaje (tú u otro) trata una expresión figurada como si fuera un manual de instrucciones. Funciona especialmente con lenguaje burocrático, publicitario y de cortesía social, que está lleno de frases que literalmente no significan nada.',
+  '«En el aviso ponía "se ruega puntualidad". Se ruega. Nadie ruega. Yo llegaría puntual a una boda si me lo suplicaran de rodillas.»',
+  'La expresión ritual ("se ruega") se interpreta como una petición literal y emotiva, y se compara con un escenario donde sí funcionaría la súplica.',
+  'Literaliza frases de cortesía, avisos legales, eslóganes, horarios comerciales y promesas políticas.',
+  'Toma cinco avisos públicos ("gracias por su comprensión", "llamada grabada por calidad") y complétalos literalmente.',
+  'Elegir expresiones tan gastadas que el público ya no las percibe: primero hay que reactivar que exista una frase, para luego romperla.');
+
+mech(10, 'Falsa lógica',
+  'Un razonamiento impecable en su forma y desastroso en su contenido.',
+  'Construyes un silogismo o una cadena de causas donde cada paso parece sólido pero el punto de partida o el enlace son ilegales. La comicidad viene de la coherencia: el personaje no es tonto, es demasiado lógico con premisas equivocadas. Es el mecanismo central de la "opinión desproporcionada" y del "abogado del diablo".',
+  '«No uso listas de la compra porque la espontaneidad es la única defensa real contra el supermercado.»',
+  'El razonamiento tiene forma de principio filosófico (la espontaneidad como estrategia) pero se aplica a un campo absurdo (la compra semanal como campo de batalla).',
+  'Aplica la lógica de un campo a otro; defiende la conveniencia de lo perjudicial; deduce conclusiones enormes de datos mínimos.',
+  'Escribe un "reglamento doméstico" de cinco artículos donde cada norma se justifique con una lógica impecable y disparatada.',
+  'Romper la lógica en medio del razonamiento: cada paso debe ser defendible por sí solo, aunque el conjunto sea una locura.');
+
+mech(11, 'Analogía',
+  'Comparar dos áreas distintas usando la estructura de una como mapa de la otra.',
+  'Tomas el vocabulario y las reglas de un mundo (el deporte, el derecho, la biología) y los aplicas literalmente a otro (una relación, un trabajo, el uso del móvil). La analogía revela verdades ocultas del tema porque obliga a describirlo con otras palabras.',
+  '«Mi grupo de amigos funciona como una asociación de vecinos: hay junta directiva, hay cuotas morosas y hay un señor que quiere cambiar el nombre de la terraza común.»',
+  'La estructura de la comunidad de vecinos (cargos, deuda, debates frívolos) se traslada a la amistad adulta, y cada término iluminado ("cuotas morosas" = respuestas tardías) genera una risa reconocible.',
+  'Mapea: parejas↔contratos, oficinas↔documentales de naturaleza, familias↔dictaduras benevolentes, apps↔religiones.',
+  'Explica tu trabajo con la metáfora de un ecosistema animal: qué eres tú, qué son los demás.',
+  'Usar analogías que el público no puede completar: ambos mundos deben ser de dominio común o el mapa no se lee.');
+
+mech(12, 'Asociación de ideas',
+  'Un salto lateral: de un elemento pasas a otro por sonido, imagen o circunstancia.',
+  'Es el mecanismo generador por excelencia (el "laboratorio" de este módulo lo entrena): parte de una palabra o imagen y permite que la mente encadene conexiones libres. En el texto final, la asociación aparece disimulada: parece un desvío espontáneo del pensamiento, pero está calibrada.',
+  '«Me compré una planta para el salón por decoro. Ahora es un dependiente: la riego, la giro hacia el sol y me culpo cuando se pone triste.»',
+  'La asociación salta de "planta de salón" a "compañero de piso exigente": una relación doméstica que comparte rutinas y culpa con la planta.',
+  'Asocia por forma (dos objetos parecidos), por nombre (dos palabras que suenan igual), por hábito (dos rutinas gemelas) o por emoción (dos miedos hermanos).',
+  'Escribe diez líneas que empiecen con "me compré X por Y. Ahora es Z".',
+  'Encadenar asociaciones sin regreso al tema: cada desvío debe volver cargado de material, no perderse.');
+
+/* ---------- Grupo 3: ritmo y estructura ---------- */
+
+mech(13, 'Repetición',
+  'Volver a una frase, gesto o idea con un contexto nuevo.',
+  'La repetición funciona por reconocimiento: la primera vez establece el patrón, las siguientes lo pagan. Cuanto más pases de moda la frase, más fuerte vuelve. Es también la base del callback (módulo 04) y de la "run" (serie de remates sobre lo mismo).',
+  '«Mi vecino toca la batería los domingos a las ocho. El primer domingo me levanté. El segundo, puse plantas en la ventana. Hoy, domingo cuatro, toco yo: le di un plástico y ya tenemos un dúo.»',
+  'La estructura de tres repeticiones con escalada de respuesta: queja, negociación, rendición (y colaboración). La repetición marca el paso del tiempo y convierte una molestia en un bit.',
+  'Repite una frase de cortesía, un error propio, una promesa incumplida o un detalle físico; cambia solo el contexto.',
+  'Escribe un texto de seis frases donde la misma frase aparezca tres veces con significados distintos.',
+  'Repetir sin variación: cada retorno debe traer información nueva o un giro, si no es pura redundancia.');
+
+mech(14, 'Regla de tres',
+  'Dos elementos que crean el patrón, un tercero que lo rompe.',
+  'El cerebro espera la secuencia tras dos ejemplos (A, A, → A). La regla de tres entrega A, A, B: el tercero debe ser de otra familia pero del mismo tamaño rítmico. Es la estructura de chiste más compacta y enseña mucho sobre economía del lenguaje. Ver el ejercicio completo en el módulo 04.',
+  '«Para preparar una mudanza necesitas tres cosas: cajas, cinta y la revelación de que posees demasiado.»',
+  'Los dos primeros elementos pertenecen a la lista material esperada; el tercero es existencial. La sorpresa funciona porque el tamaño rítmico se mantiene (una frase corta) pero la familia cambia.',
+  'Tres adjetivos, tres pasos, tres quejas, tres candidatos: rompe siempre el último.',
+  'Escribe diez "listas de tres" sobre temas distintos de tu inventario.',
+  'Hacer el tercer elemento demasiado largo: rompe el ritmo y el público pierde el patrón antes del golpe.');
+
+mech(15, 'Escalada',
+  'Cada paso agrava o agranda el anterior de forma lógica pero desmedida.',
+  'A partir de un hecho banal, cada frase añade una consecuencia mayor. La lógica interna sigue funcionando (cada paso se deduce del anterior) pero la magnitud se dispara. Es el motor de los bits narrativos y del ejercicio "La escalada" del módulo 05.',
+  '«Empecé silenciando un chat. Luego silencié la conversación de la oficina. Después silencié la palabra "reunión". Hoy silencio personas al pasar por la calle.»',
+  'Cada eslabón agrava el aislamiento digital con lógica impecable, hasta cruzar al mundo físico donde ya no tiene sentido: ahí está el remate.',
+  'Escalona por cantidad, por gravedad, por estupidez o por solemnidad; mantén siempre la deducción paso a paso.',
+  'Toma un hábito pequeño tuyo y escribe su versión extrema en cinco pasos.',
+  'Saltar dos pasos de golpe: el público debe poder seguir el razonamiento en cada eslabón.');
+
+mech(16, 'Absurdo',
+  'Aceptar una premisa imposible y desarrollarla con total seriedad.',
+  'El absurdo no es el caos: es un mundo con reglas distintas aplicadas con rigor. Se establece una premisa imposible ("las paredes escuchan", "el transporte público cobra por pensar") y se deducen todas sus consecuencias con lógica seria. El contraste entre el rigor del método y la locura del punto de partida genera la risa.',
+  '«Si el mobiliario urbano cobrara por uso, los bancos de parque serían un negocio: pagarías por sentarte y te cobrarían extra por el descanso extendido.»',
+  'La premisa imposible (mobiliario con tarifas) se desarrolla con vocabulario de negocio ("negocio", "extra", "servicio extendido") que le da consistencia.',
+  'Declara la regla absurda y deduce tres consecuencias serias; aplica lógica empresarial a lo doméstico o física de laboratorio a lo emocional.',
+  'Escribe el "manual de usuario" de un objeto de tu casa como si tuviera conciencia y opiniones.',
+  'Romper las reglas del propio mundo absurdo: dentro del universo inventado, todo debe ser coherente, o se cae el efecto.');
+
+mech(17, 'Especificidad',
+  'Sustituir las categorías genéricas por nombres, números y marcas concretas.',
+  'No es un "mecanismo" de sorpresa, sino un multiplicador de todos los demás: los detalles concretos ("el aspirador Roomba 606", "las 3:47 de la madrugada") dan autoridad, generan imagen y activan recuerdos del público. La genericidad ("un aparato", "una noche") mata el chiste por falta de carne.',
+  '«A las 3:47 de la madrugada, mi nevera hizo un ruido de margarita industrial. No la revisé: hay cosas que uno prefiere no oficializar.»',
+  'La hora exacta y el sonido descrito ("margarita industrial") crean una escena visual precisa; el verbo "oficializar" convierte la evasión en un acto administrativo.',
+  'Sustituye: "mucho tiempo"→ número exacto; "un amigo" → nombre y oficio; "un sitio" → lugar concreto; "algo raro" → descripción sensorial.',
+  'Toma tres frases tuyas y reemplaza cada palabra genérica por un detalle concreto.',
+  'Acumular detalles sin función: cada especificación debe trabajar para el chiste, no decorarlo.');
+
+mech(18, 'Contraste',
+  'Colocar dos extremos juntos para que se midan.',
+  'A diferencia de la incongruencia (dos universos), el contraste opera sobre la misma línea: grande/pequeño, antes/después, lo que prometen/lo que llega, yo a los 20/yo hoy. El público ríe de la distancia medida en un solo golpe.',
+  '«De adolescente quería cambiar el mundo. Ahora cambio las pilas del mando y lo celebro con una pausa.»',
+  'El contraste escala la ambición (cambiar el mundo) contra la gestión doméstica mínima (pilas del mando) y añade un detalle de rito (la pausa) que subraya la pequeña victoria.',
+  'Contrasta: promesas y resultados, planes y realidad, versiones tuyas en distintos momentos, fotos y espejos.',
+  'Escribe tres pares "yo ideal / yo real" sobre temas distintos de tu inventario.',
+  'Contrastar cosas que no se parecen en nada: los dos polos deben compartir estructura para que la distancia se mida.');
+
+mech(19, 'Observación social',
+  'Señalar un comportamiento colectivo que todos viven y nadie nombra.',
+  'Es el mecanismo del humor "de costumbres": no inventas nada, solo dices en voz alta algo que el público hacía callado. Su fuerza está en el "¡cómo no lo había pensado!": la sorpresa no viene de la ficción, sino de la nominación. Requiere precisión quirúrgica: si generalizas de más, deja de ser reconocible.',
+  '«Nadie sabe cerrar un grupo de WhatsApp de una fiesta. Existe, funciona, nadie sabe quién lo creó y en dos semanas se convierte en un museo de vídeos que nadie mira.»',
+  'El comportamiento universal (grupos que no mueren) se describe con precisión de museólogo: nadie lo creó, nadie lo mira, todos lo alimentan. La nominación exacta genera el reconocimiento.',
+  'Observa rituales no escritos: colas, ascensores, saludos, fotos de comida, disculpas por llegar tarde, disculpas por pedir.',
+  'Escribe tres observaciones sociales que empiecen por "Nadie admite que…" o "Todos hacemos…".',
+  'Describir el comportamiento sin la postura: sin tu juicio o tu vínculo personal, es un reportaje, no comedia.');
+
+mech(20, 'Autodesprecio',
+  'Señalar tus propios defectos antes de que lo haga el público.',
+  'Es la forma más directa de complicidad: confesar una debilidad con precisión técnica. Funciona porque desarma al público y te autoriza a juzgar todo lo demás. Es también un mecanismo delicado: debe ser exacto y digno, nunca una humillación ni una simple pelea de agravios.',
+  '«Tengo un talento raro: sé exactamente cuánto dinero tengo, pero nunca en el momento útil.»',
+  'La confesión es concreta (una habilidad inútil y muy reconocible) y se remata con la consecuencia práctica (el saber llega tarde). No hay autocompasión: hay precisión.',
+  'Confiesa habilidades inútiles, miedos pequeños, hábitos ridículos, contradicciones domésticas. Evita los agravios genéricos ("soy un desastre").',
+  'Escribe tres frases "Tengo el talento raro de…" y remata cada una con su consecuencia práctica.',
+  'Caer en la lástima o en el autoboicot: el autodesprecio cómico exige autoestima; ríete de ti, no te lastimes.');

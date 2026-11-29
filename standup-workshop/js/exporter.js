@@ -1,0 +1,232 @@
+/* Exportación PDF: construye una vista editorial A4 en #print-root y llama a window.print().
+   Usa la función "Guardar como PDF" del navegador. */
+(function () {
+  'use strict';
+
+  var E = {};
+  var root = function () { return document.getElementById('print-root'); };
+
+  function cabecera(titulo, sub) {
+    return '<h1>' + UTIL.esc(titulo) + '</h1>' +
+      '<p class="p-meta">' + (sub ? UTIL.esc(sub) + ' · ' : '') +
+      'Taller de Stand-Up · ' + new Date().toLocaleDateString('es-ES', { day: '2-digit', month: 'long', year: 'numeric' }) + '</p>';
+  }
+  function pie() {
+    return '<p class="p-footer">Generado localmente por el Taller de Stand-Up. Tu texto permanece en tu navegador.</p>';
+  }
+  function bloque(label, contenidoHTML) {
+    if (!contenidoHTML) return '';
+    return '<div class="p-block"><span class="p-label">' + label + '</span><div>' + contenidoHTML + '</div></div>';
+  }
+  function lineasRespuesta() {
+    return '<div class="p-notes" aria-hidden="true"></div>';
+  }
+  function ejPrint(ex, conRespuestas) {
+    var out = '<h3>' + UTIL.esc(ex.titulo) + '</h3>';
+    if (ex.objetivo) out += '<p><strong>Objetivo:</strong> ' + ex.objetivo + '</p>';
+    if (ex.explicacion) out += bloque('Explicación', ex.explicacion);
+    if (ex.consigna) out += bloque('Consigna', ex.consigna);
+    if (ex.pasos) out += '<ol>' + ex.pasos.map(function (p) { return '<li>' + p + '</li>'; }).join('') + '</ol>';
+    if (ex.ejemplo) out += bloque('Ejemplos', '<ul>' + ex.ejemplo.map(function (e) {
+      return '<li><strong>' + UTIL.esc(e.label) + ':</strong> ' + e.text + '</li>';
+    }).join('') + '</ul>');
+    if (ex.variantes) out += bloque('Variantes', '<ul>' + ex.variantes.map(function (v) { return '<li>' + v + '</li>'; }).join('') + '</ul>');
+    if (ex.consejos) out += bloque('Consejos', '<ul>' + ex.consejos.map(function (c) { return '<li>' + c + '</li>'; }).join('') + '</ul>');
+    if (ex.criterios) out += bloque('Criterios', '<ul>' + ex.criterios.map(function (c) { return '<li>' + c + '</li>'; }).join('') + '</ul>');
+    if (ex.fields) {
+      out += '<table><thead><tr><th style="width:30%">Campo</th><th>Tu respuesta</th></tr></thead><tbody>' +
+        ex.fields.map(function (f) {
+          return '<tr><td>' + UTIL.esc(f.label) + '</td><td>' + lineasRespuesta() + '</td></tr>';
+        }).join('') + '</tbody></table>';
+    }
+    if (conRespuestas) {
+      var exStore = STORE.getEx(ex.id);
+      var rs = exStore.respuestas || [];
+      if (rs.length) {
+        out += '<h4>Tus respuestas guardadas</h4>' + rs.map(function (r) {
+          var camposTxt = Object.keys(r.campos || {}).filter(function (k) { return (r.campos[k] || '').trim(); })
+            .map(function (k) { return '<p><strong>' + UTIL.esc(k) + ':</strong></p><div class="p-answer">' + UTIL.esc(r.campos[k]) + '</div>'; }).join('');
+          var evalTxt = Object.keys(r.eval || {}).filter(function (c) { return r.eval[c]; })
+            .map(function (c) { return window.EVAL_CRITERIOS[c] + ' ' + r.eval[c] + '/5'; }).join(' · ');
+          return '<div class="p-card"><p class="p-meta">' + UTIL.fmtDate(r.fecha) + (evalTxt ? ' · ' + evalTxt : '') + '</p>' + camposTxt +
+            (r.notas ? '<p><em>Notas: ' + UTIL.esc(r.notas) + '</em></p>' : '') + '</div>';
+        }).join('');
+      }
+      if (exStore.notas) out += bloque('Observaciones del ejercicio', UTIL.esc(exStore.notas));
+    }
+    return '<div class="p-card">' + out + '</div>';
+  }
+
+  function build(spec) {
+    var html = '';
+    if (spec.type === 'modulo') {
+      var m = window.DATA.modulos.find(function (x) { return x.id === spec.id; });
+      if (!m) return null;
+      html = cabecera('Módulo ' + m.num + ' — ' + m.titulo, m.sub);
+      html += bloque('Objetivo', m.objetivo);
+      if (m.comoUsarlo) html += bloque('Cómo usarlo', m.comoUsarlo);
+      m.secciones.forEach(function (s) {
+        html += '<h2>' + s.t + '</h2><div>' + s.h + '</div>';
+      });
+      if (m.id === 'm03') {
+        html += '<h2>Laboratorio de asociaciones de ideas</h2>' + (window.MECHANISMS || []).map(function (me) {
+          return '<h3>' + me.n + '. ' + UTIL.esc(me.nombre) + '</h3><p>' + me.resumen + '</p><p>' + me.explicacion + '</p><p><em>' + me.ejemplo + '</em></p>';
+        }).join('');
+      }
+      html += '<h2>Ejercicios</h2>' + m.ejercicios.map(function (ex) { return ejPrint(ex, true); }).join('');
+      if (m.resultado) html += bloque('Resultado esperado', m.resultado);
+    } else if (spec.type === 'sesion') {
+      var s = window.DATA.sesiones.find(function (x) { return x.id === spec.id; });
+      if (!s) return null;
+      html = cabecera('Sesión — ' + s.titulo, s.duracion);
+      html += bloque('Objetivos', '<ul>' + s.objetivos.map(function (o) { return '<li>' + o + '</li>'; }).join('') + '</ul>');
+      (s.teoria || []).forEach(function (t) { html += '<h2>' + t.t + '</h2><div>' + t.h + '</div>'; });
+      html += '<h2>Ejercicios</h2>' + s.ejercicios.map(function (ex) { return ejPrint(ex, true); }).join('');
+      if (s.resultado) html += bloque('Resultado esperado', s.resultado);
+      if (s.autoeval) html += bloque('Autoevaluación (1–5)', '<ol>' + s.autoeval.map(function (f) { return '<li>' + f + ' ____</li>'; }).join('') + '</ol>');
+      if (s.siguiente) html += bloque('Siguientes pasos', s.siguiente);
+    } else if (spec.type === 'ejercicio') {
+      var ref = RENDER.byId(spec.id);
+      if (!ref) return null;
+      html = cabecera('Ejercicio — ' + ref.ex.titulo, (ref.padre ? ref.padre.titulo : 'Creatividad diaria'));
+      html += ejPrint(ref.ex, true);
+    } else if (spec.type === 'persona') {
+      var p = STORE.data.persona;
+      html = cabecera('Mi persona escénica', 'Ficha editable');
+      var fields = [
+        ['Cómo quiero que me vean', 'comoMeVen'], ['Cómo soy en realidad', 'comoSoy'],
+        ['Qué quiero dominar', 'quieroDominar'], ['Qué me cuesta reconocer', 'meCuesta'],
+        ['Qué critico de los demás (y hago yo)', 'critico'], ['De qué me siento superior', 'superior'],
+        ['De qué me siento inseguro', 'inseguro'], ['Contradicción central', 'contradiccionCentral'],
+        ['Defecto como superpoder', 'defectoSuperpoder'], ['Actitud dominante', 'actitud']
+      ];
+      html += '<table><tbody>' + fields.map(function (f) {
+        return '<tr><th>' + f[0] + '</th><td>' + UTIL.esc((p.campos || {})[f[1]] || '') + '</td></tr>';
+      }).join('') + '</tbody></table>';
+      if (p.notas) html += bloque('Notas', UTIL.esc(p.notas));
+      if (p.actualizado) html += '<p class="p-meta">Última actualización: ' + UTIL.fmtDate(p.actualizado) + '</p>';
+    } else if (spec.type === 'texto') {
+      var t = STORE.data.textos.find(function (x) { return x.id === spec.id; });
+      if (!t) return null;
+      html = cabecera(t.titulo, 'Texto · estado: ' + t.estado);
+      html += '<p class="p-meta">Creado: ' + UTIL.fmtDate(t.creado) + ' · Modificado: ' + UTIL.fmtDate(t.modificado) + ' · ' + UTIL.words(t.contenido) + ' palabras</p>';
+      html += '<div class="p-answer">' + UTIL.esc(t.contenido) + '</div>';
+      if (t.notas) html += bloque('Notas', UTIL.esc(t.notas));
+    } else if (spec.type === 'cuaderno-seccion') {
+      html = cabecera(spec.titulo, 'Cuaderno personal');
+      if (spec.titulo === 'Banco de ideas') {
+        html += (STORE.data.ideas.length ? STORE.data.ideas.map(function (it) {
+          return '<div class="p-card"><h3>' + UTIL.esc(it.titulo) + ' (' + UTIL.esc(it.estado) + ')</h3>' +
+            '<p>' + UTIL.esc(it.tema) + '</p>' + bloque('Idea', UTIL.esc(it.idea)) +
+            bloque('Observación', UTIL.esc(it.observacion)) + bloque('Opinión', UTIL.esc(it.opinion)) +
+            bloque('Ángulo', UTIL.esc(it.angulo)) + '</div>';
+        }).join('') : '<p class="p-meta">Sin ideas guardadas todavía.</p>');
+      } else if (spec.titulo === 'Banco de chistes') {
+        html += (STORE.data.chistes.length ? STORE.data.chistes.map(function (c) {
+          return '<div class="p-card"><h3>' + UTIL.esc(c.premisa.slice(0, 70)) + '</h3>' +
+            '<p><strong>Premisa:</strong> ' + UTIL.esc(c.premisa) + '</p>' +
+            '<p><strong>Setup:</strong> ' + UTIL.esc(c.setup) + '</p>' +
+            '<p><strong>Punchline:</strong> ' + UTIL.esc(c.punchline) + '</p>' +
+            (c.tags ? '<p><strong>Tags:</strong> ' + UTIL.esc(c.tags) + '</p>' : '') +
+            (c.tecnica ? '<p><strong>Técnica:</strong> ' + UTIL.esc(c.tecnica) + '</p>' : '') + '</div>';
+        }).join('') : '<p class="p-meta">Sin chistes guardados todavía.</p>');
+      } else if (spec.titulo === 'Biblioteca de bits') {
+        html += (STORE.data.bits.length ? STORE.data.bits.map(function (b) {
+          return '<div class="p-card"><h3>' + UTIL.esc(b.titulo) + ' (' + UTIL.esc(b.estado) + ')</h3>' +
+            (b.premisa ? '<p><strong>Premisa:</strong> ' + UTIL.esc(b.premisa) + '</p>' : '') +
+            '<div class="p-answer">' + UTIL.esc(b.texto) + '</div>' +
+            (b.callbacks ? '<p><strong>Callbacks:</strong> ' + UTIL.esc(b.callbacks) + '</p>' : '') + '</div>';
+        }).join('') : '<p class="p-meta">Sin bits guardados todavía.</p>');
+      } else if (spec.titulo === 'Biblioteca de textos') {
+        html += (STORE.data.textos.length ? STORE.data.textos.map(function (t2) {
+          return '<div class="p-card"><h3>' + UTIL.esc(t2.titulo) + ' (' + UTIL.esc(t2.estado) + ')</h3>' +
+            '<div class="p-answer">' + UTIL.esc(t2.contenido) + '</div></div>';
+        }).join('') : '<p class="p-meta">Sin textos guardados todavía.</p>');
+      }
+    } else if (spec.type === 'cuaderno') {
+      html = cabecera('Mi cuaderno completo', 'Ideas, chistes, bits, persona y textos');
+      html += '<h2>Persona escénica</h2>';
+      var pc = STORE.data.persona.campos || {};
+      html += Object.keys(pc).filter(function (k) { return pc[k]; }).map(function (k) {
+        return bloque(k, UTIL.esc(pc[k]));
+      }).join('') || '<p class="p-meta">Ficha sin completar.</p>';
+      ['ideas', 'chistes', 'bits'].forEach(function (k) {
+        html += '<h2>' + k.charAt(0).toUpperCase() + k.slice(1) + '</h2>';
+        html += STORE.data[k].map(function (x) {
+          var lineas = Object.keys(x).filter(function (kk) {
+            return typeof x[kk] === 'string' && x[kk].trim() && ['id', 'estado'].indexOf(kk) === -1;
+          }).map(function (kk) { return '<p><strong>' + kk + ':</strong> ' + UTIL.esc(x[kk]) + '</p>'; }).join('');
+          return '<div class="p-card">' + lineas + '</div>';
+        }).join('') || '<p class="p-meta">Vacío.</p>';
+      });
+      html += '<h2>Textos</h2>' + (STORE.data.textos.map(function (t3) {
+        return '<div class="p-card"><h3>' + UTIL.esc(t3.titulo) + ' (' + UTIL.esc(t3.estado) + ')</h3>' +
+          '<div class="p-answer">' + UTIL.esc(t3.contenido) + '</div></div>';
+      }).join('') || '<p class="p-meta">Sin textos.</p>');
+    } else if (spec.type === 'progreso') {
+      var st = STORE.stats();
+      html = cabecera('Mi progreso', 'Resumen local');
+      html += '<table><tbody>' +
+        '<tr><th>Respuestas de ejercicios</th><td>' + st.numRespuestas + ' (' + st.ejercicios + ' ejercicios trabajados)</td></tr>' +
+        '<tr><th>Sesiones realizadas</th><td>' + st.sesionesHechas + ' de 8</td></tr>' +
+        '<tr><th>Módulos completos</th><td>' + st.modulosLeidos + ' de 10</td></tr>' +
+        '<tr><th>Cuaderno</th><td>' + st.ideas + ' ideas · ' + st.chistes + ' chistes · ' + st.bits + ' bits · ' + st.textos + ' textos · ' + st.sets + ' sets</td></tr>' +
+        '<tr><th>Favoritos</th><td>' + st.favoritos + '</td></tr>' +
+        '</tbody></table>';
+      html += '<h2>Media por criterio</h2><table><tbody>' + Object.keys(window.EVAL_CRITERIOS).map(function (c) {
+        return '<tr><th>' + window.EVAL_CRITERIOS[c] + '</th><td>' + (st.medias[c] || '—') + ' / 5</td></tr>';
+      }).join('') + '</tbody></table>';
+      html += '<p class="p-meta">Estas cifras reflejan tu propia autoevaluación, no una medida objetiva de talento.</p>';
+    } else if (spec.type === 'creatividad') {
+      html = cabecera('Laboratorio de creatividad — enunciados', '32 ejercicios');
+      html += window.DATA.creatividad.map(function (ex) { return ejPrint(ex, false); }).join('');
+    } else if (spec.type === 'bibliografia') {
+      var b = window.DATA.biblio;
+      html = cabecera('Bibliografía y transparencia pedagógica', '');
+      html += '<h2>Libros de referencia</h2>' + b.libros.map(function (l) {
+        return '<p><strong>' + UTIL.esc(l.autor) + ' — ' + UTIL.esc(l.titulo) + '</strong><br>' + l.aportacion + '<br><em>' + l.enlace + '</em></p>';
+      }).join('');
+      html += '<h2>Standup France (inspiración, no copia)</h2><ul>' + b.standupFrance.fuentes.map(function (f) {
+        return '<li>' + UTIL.esc(f.titulo) + ' — ' + f.url + '</li>';
+      }).join('') + '</ul>';
+      html += '<h2>Cómo está construido este curso</h2><p>' + b.comoEstaConstruido.intro + '</p>' +
+        b.comoEstaConstruido.capas.map(function (c) { return '<h3>' + c.t + '</h3><p>' + c.h + '</p>'; }).join('');
+    } else if (spec.type === 'sets') {
+      html = cabecera('Mis sets', 'Organizador del Módulo 10');
+      html += (STORE.data.sets.length ? STORE.data.sets.map(function (s2) {
+        var total = s2.items.reduce(function (a, it) { return a + (parseFloat(it.min) || 0); }, 0);
+        return '<div class="p-card"><h3>' + UTIL.esc(s2.titulo) + ' — ' + total.toFixed(1) + ' min de ' + s2.minutos + '</h3>' +
+          '<ol>' + s2.items.map(function (it) { return '<li>' + UTIL.esc(it.titulo) + ' (' + (parseFloat(it.min) || 0) + ' min)</li>'; }).join('') + '</ol></div>';
+      }).join('') : '<p class="p-meta">Sin sets todavía.</p>');
+    }
+    return html ? '<div class="print-doc">' + html + pie() + '</div>' : null;
+  }
+
+  E.export = function (spec) {
+    var html = build(spec);
+    if (!html) { UTIL.toast('No hay contenido que exportar.', 'err'); return; }
+    root().innerHTML = html;
+    root().removeAttribute('aria-hidden');
+    setTimeout(function () {
+      window.print();
+      setTimeout(function () { root().setAttribute('aria-hidden', 'true'); }, 300);
+    }, 80);
+  };
+
+  E.exportEjercicio = function (exId) {
+    E.export({ type: 'ejercicio', id: exId });
+  };
+
+  E.mount = function (actionsEl, spec) {
+    if (!actionsEl) return;
+    actionsEl.innerHTML = '';
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'btn btn-print';
+    btn.textContent = '⎙ Exportar / Guardar como PDF';
+    btn.addEventListener('click', function () { E.export(spec); });
+    actionsEl.appendChild(btn);
+  };
+
+  window.EXPORTER = E;
+})();

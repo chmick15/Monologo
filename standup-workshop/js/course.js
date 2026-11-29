@@ -1,0 +1,299 @@
+/* Vistas del curso: módulos, mecanismos, sesiones y bibliografía. */
+(function () {
+  'use strict';
+
+  var C = {};
+
+  function head(num, titulo, sub) {
+    return '<header class="page-head"><p class="page-kicker">Curso · Módulo ' + num + '</p>' +
+      '<h2>' + titulo + '</h2>' + (sub ? '<p class="page-sub">' + sub + '</p>' : '') + '</header>';
+  }
+
+  /* ================= Curso (índice) ================= */
+  C.renderCurso = function (view) {
+    var mods = window.DATA.modulos;
+    var html = '<header class="page-head"><p class="page-kicker">Curso completo</p>' +
+      '<h2>Diez módulos, de la materia prima al set</h2>' +
+      '<p class="page-sub">Estudia cada módulo en modo lectura, haz sus ejercicios con escritura real y evalúa tu resultado. Puedes volver a cualquier ejercicio: se repite sin perder el historial.</p></header>' +
+      '<div class="module-list">' + mods.map(function (m) {
+        var secs = m.secciones.length;
+        var leidas = m.secciones.filter(function (s, i) { return STORE.isLeido(m.id + '-sec' + i); }).length;
+        var pct = Math.round((leidas / secs) * 100);
+        return '<details class="module-card" id="mod-' + m.id + '">' +
+          '<summary><span class="module-num">' + m.num + '</span>' +
+          '<span class="module-titles"><strong>' + UTIL.esc(m.titulo) + '</strong><em>' + UTIL.esc(m.sub) + '</em></span>' +
+          '<span class="module-pct">' + pct + ' %</span></summary>' +
+          '<div class="module-body"><p><strong>Objetivo:</strong> ' + m.objetivo + '</p>' +
+          '<p class="module-meta">' + m.secciones.length + ' secciones de teoría · ' + m.ejercicios.length + ' ejercicios interactivos</p>' +
+          '<a class="btn" href="#/modulo/' + m.id + '">Abrir el módulo</a></div></details>';
+      }).join('') + '</div>';
+    view.innerHTML = html;
+  };
+
+  /* ================= Módulo ================= */
+  C.renderModulo = function (id, view, actions) {
+    var m = window.DATA.modulos.find(function (x) { return x.id === id; });
+    if (!m) { view.innerHTML = '<p class="muted">Módulo no encontrado.</p>'; return; }
+
+    var secsHTML = m.secciones.map(function (s, i) {
+      var key = m.id + '-sec' + i;
+      return '<section class="section theory only-study" data-sec="' + key + '">' +
+        '<h3>' + s.t + '</h3><div class="section-body">' + s.h + '</div>' +
+        '<label class="leido-check"><input type="checkbox" data-leido="' + key + '" ' + (STORE.isLeido(key) ? 'checked' : '') + '> Marcar sección como leída</label>' +
+        '</section>';
+    }).join('');
+
+    view.innerHTML =
+      head(m.num, m.titulo, m.sub) +
+      '<div class="page-intro"><p><strong>Objetivo del módulo:</strong> ' + m.objetivo + '</p>' +
+      (m.comoUsarlo ? '<p><strong>Cómo usarlo:</strong> ' + m.comoUsarlo + '</p>' : '') +
+      '<button type="button" class="btn btn-ghost" data-mod-done>' + (STORE.isModuloDone(m.id) ? '✓ Módulo estudiado (clic para desmarcar)' : 'Marcar módulo completo') + '</button></div>' +
+      secsHTML +
+      (m.id === 'm03' ? '<section class="section"><h3>Laboratorio de asociaciones de ideas</h3><div class="section-body"><div id="mech-list" class="mech-list"></div></div></section>' : '') +
+      '<section class="section exercises-section"><h3>Ejercicios del módulo</h3>' +
+      '<div id="mod-exercises" class="exercises"></div></section>' +
+      (m.resultado ? '<section class="section resultado"><h3>Resultado esperado</h3><div class="section-body">' + m.resultado + '</div></section>' : '');
+
+    var botones = view.querySelectorAll('[data-leido]');
+    botones.forEach(function (cb) {
+      cb.addEventListener('change', function () {
+        STORE.markLeido(cb.getAttribute('data-leido'), cb.checked);
+        if (window.APP) window.APP.refreshProgress();
+      });
+    });
+    var modDone = view.querySelector('[data-mod-done]');
+    modDone.addEventListener('click', function () {
+      STORE.toggleModuloDone(m.id);
+      modDone.textContent = STORE.isModuloDone(m.id) ? '✓ Módulo estudiado (clic para desmarcar)' : 'Marcar módulo completo';
+      if (window.APP) window.APP.refreshProgress();
+    });
+
+    if (m.id === 'm03') renderMechanisms(view.querySelector('#mech-list'));
+    RENDER.renderInto(view.querySelector('#mod-exercises'), m.ejercicios, { meta: false });
+    if (m.id === 'm10') mountSets(view);
+
+    if (window.EXPORTER) window.EXPORTER.mount(actions, { type: 'modulo', id: m.id, titulo: 'Módulo ' + m.num + ' — ' + m.titulo });
+  };
+
+  function renderMechanisms(container) {
+    if (!container) return;
+    var html = '<p class="muted">Cada mecanismo es una herramienta de escritura, no una teoría. Despliega, estudia el ejemplo descompuesto y prueba el mini-ejercicio.</p>' +
+      (window.MECHANISMS || []).map(function (me) {
+        return '<details class="mech" id="mech-' + me.n + '"><summary><span class="mech-num">' + me.n + '</span> ' + UTIL.esc(me.nombre) + '</summary>' +
+          '<div class="mech-body">' +
+          '<p class="mech-resumen">' + me.resumen + '</p>' +
+          '<h5>Explicación</h5><p>' + me.explicacion + '</p>' +
+          '<h5>Ejemplo</h5><p class="mech-ejemplo">' + me.ejemplo + '</p>' +
+          '<h5>Descomposición</h5><p>' + me.descomposicion + '</p>' +
+          '<h5>Variaciones</h5><p>' + me.variaciones + '</p>' +
+          '<h5>Mini-ejercicio</h5><p>' + me.ejercicio + '</p>' +
+          '<h5>Error frecuente</h5><p class="mech-error">' + me.error + '</p>' +
+          '</div></details>';
+      }).join('');
+    container.innerHTML = html;
+  }
+
+  /* ================= Organizador de sets (Módulo 10) ================= */
+  function estimarMinutos(texto) {
+    var palabras = UTIL.words(texto);
+    return Math.round((palabras / 140) * 1.3 * 10) / 10;
+  }
+
+  function mountSets(view) {
+    var host = view.querySelector('#mod-exercises');
+    var box = document.createElement('section');
+    box.className = 'sets-organizer';
+    box.innerHTML = '<h3>Organizador de sets</h3>' +
+      '<p class="muted">Estimación orientativa: ~140 palabras/minuto y un +30 % por risas, pausas e improvisación. El tiempo real lo decide el público.</p>' +
+      '<div class="set-form"><h4>Nuevo set</h4>' +
+      '<div class="form-grid">' +
+      '<label>Título <input id="set-titulo" type="text" placeholder="Mi primer set de 5"></label>' +
+      '<label>Duración objetivo (min) <input id="set-min" type="number" min="1" max="60" value="5"></label>' +
+      '</div>' +
+      '<button type="button" class="btn" data-set-create>Crear set</button></div>' +
+      '<div id="sets-list" class="sets-list"></div>';
+    host.parentNode.insertBefore(box, host.nextSibling);
+
+    var list = box.querySelector('#sets-list');
+    function refresh() {
+      var sets = STORE.data.sets;
+      if (!sets.length) { list.innerHTML = '<p class="muted">Aún no hay sets. Crea uno para organizar tus bits.</p>'; return; }
+      list.innerHTML = sets.map(function (s) {
+        var total = s.items.reduce(function (a, it) { return a + (parseFloat(it.min) || 0); }, 0);
+        var items = s.items.map(function (it, i) {
+          return '<li><span class="set-item-titulo">' + UTIL.esc(it.titulo) + '</span>' +
+            '<span class="set-item-min">' + (parseFloat(it.min) || 0) + ' min</span>' +
+            '<button type="button" class="btn btn-sm btn-ghost btn-danger" data-item-del="' + i + '">Quitar</button></li>';
+        }).join('');
+        var bits = STORE.data.bits.map(function (b) { return '<option value="' + b.id + '">' + UTIL.esc(b.titulo) + '</option>'; }).join('');
+        return '<article class="set-card" data-set="' + s.id + '">' +
+          '<header><h4>' + UTIL.esc(s.titulo) + '</h4><span class="set-total">' + total.toFixed(1) + ' min de ' + s.minutos + ' objetivo</span></header>' +
+          '<div class="progress-track"><div class="progress-fill" style="width:' + Math.min(100, Math.round(total / (parseFloat(s.minutos) || 5) * 100)) + '%"></div></div>' +
+          '<ol class="set-items">' + (items || '<li class="muted">Sin elementos todavía.</li>') + '</ol>' +
+          '<div class="set-add"><select id="add-bit-' + s.id + '">' + bits + '</select>' +
+          '<button type="button" class="btn btn-sm" data-bit-add>Añadir bit (duración estimada por su texto)</button>' +
+          '<label class="set-custom">Elemento manual <input type="text" id="add-tit-' + s.id + '" placeholder="Apertura, callback…"></label>' +
+          '<label class="set-custom">Min <input type="number" step="0.5" min="0" id="add-min-' + s.id + '" placeholder="1.5"></label>' +
+          '<button type="button" class="btn btn-sm btn-ghost" data-manual-add>Añadir</button></div>' +
+          '<div class="set-actions"><button type="button" class="btn btn-sm btn-ghost btn-danger" data-set-del>Eliminar set</button></div>' +
+          '<p class="muted">Recuerda: la estimación es orientativa; las risas, pausas e improvisación modifican el tiempo real.</p>' +
+          '</article>';
+      }).join('');
+
+      list.querySelectorAll('.set-card').forEach(function (card) {
+        var sid = card.getAttribute('data-set');
+        var set = STORE.data.sets.find(function (x) { return x.id === sid; });
+        card.querySelectorAll('[data-item-del]').forEach(function (b) {
+          b.addEventListener('click', function () {
+            set.items.splice(parseInt(b.getAttribute('data-item-del'), 10), 1);
+            STORE.updateSet(sid, { items: set.items });
+            refresh();
+          });
+        });
+        var addBit = card.querySelector('[data-bit-add]');
+        addBit.addEventListener('click', function () {
+          var sel = card.querySelector('#add-bit-' + sid);
+          var bit = STORE.data.bits.find(function (b) { return b.id === sel.value; });
+          if (!bit) { UTIL.toast('Aún no hay bits en tu biblioteca.', 'err'); return; }
+          var min = parseFloat(bit.duracion) || estimarMinutos(bit.texto) || 1;
+          set.items.push({ titulo: bit.titulo, min: Math.round(min * 10) / 10 });
+          STORE.updateSet(sid, { items: set.items });
+          refresh();
+        });
+        var addMan = card.querySelector('[data-manual-add]');
+        addMan.addEventListener('click', function () {
+          var tit = card.querySelector('#add-tit-' + sid).value.trim();
+          var min = parseFloat(card.querySelector('#add-min-' + sid).value) || 0;
+          if (!tit || min <= 0) { UTIL.toast('Indica título y minutos del elemento.', 'err'); return; }
+          set.items.push({ titulo: tit, min: min });
+          STORE.updateSet(sid, { items: set.items });
+          refresh();
+        });
+        card.querySelector('[data-set-del]').addEventListener('click', function () {
+          if (window.confirm('¿Eliminar este set?')) { STORE.deleteSet(sid); refresh(); }
+        });
+      });
+    }
+
+    box.querySelector('[data-set-create]').addEventListener('click', function () {
+      var titulo = box.querySelector('#set-titulo').value.trim() || 'Set sin título';
+      var minutos = parseInt(box.querySelector('#set-min').value, 10) || 5;
+      STORE.addSet({ titulo: titulo, minutos: minutos, items: [] });
+      box.querySelector('#set-titulo').value = '';
+      refresh();
+      UTIL.toast('Set creado.');
+    });
+
+    refresh();
+  }
+
+  /* ================= Sesiones ================= */
+  C.renderSesiones = function (view) {
+    view.innerHTML = '<header class="page-head"><p class="page-kicker">Programa guiado</p>' +
+      '<h2>Ocho sesiones progresivas</h2>' +
+      '<p class="page-sub">Un recorrido secuencial de descubrir material a preparar tu primera actuación. La sesión 1 es el taller completo (90–120 min); las demás son de consolidación.</p></header>' +
+      '<div class="session-list">' + window.DATA.sesiones.map(function (s, i) {
+        var hecha = STORE.isSesionDone(s.id);
+        return '<details class="module-card session-card"><summary>' +
+          '<span class="module-num">' + (i + 1) + '</span>' +
+          '<span class="module-titles"><strong>' + UTIL.esc(s.titulo) + '</strong><em>' + UTIL.esc(s.duracion) + ' · ' + s.ejercicios.length + ' ejercicios</em></span>' +
+          '<span class="module-pct">' + (hecha ? '✓' : 'Pendiente') + '</span></summary>' +
+          '<div class="module-body"><p>' + s.objetivos.map(function (o) { return '• ' + o; }).join('<br>') + '</p>' +
+          '<a class="btn" href="#/sesion/' + s.id + '">Abrir la sesión</a></div></details>';
+      }).join('') + '</div>';
+  };
+
+  C.renderSesion = function (id, view, actions) {
+    var s = window.DATA.sesiones.find(function (x) { return x.id === id; });
+    if (!s) { view.innerHTML = '<p class="muted">Sesión no encontrada.</p>'; return; }
+
+    var teoriaHTML = (s.teoria || []).map(function (t) {
+      return '<section class="section theory only-study"><h3>' + t.t + '</h3><div class="section-body">' + t.h + '</div></section>';
+    }).join('');
+
+    var autoevalHTML = (s.autoeval || []).map(function (frase, i) {
+      return '<div class="autoeval-item" data-autoeval="' + i + '">' +
+        '<p>' + frase + '</p><div class="eval-stars" data-crit-current="s' + i + '">' +
+        [1, 2, 3, 4, 5].map(function (v) {
+          var val = sEval(id)[i];
+          return '<button type="button" class="star' + (val >= v ? ' on' : '') + '" data-val="' + v + '" aria-label="' + v + ' de 5">' + (val >= v ? '★' : '☆') + '</button>';
+        }).join('') + '</div></div>';
+    }).join('');
+
+    view.innerHTML =
+      '<header class="page-head"><p class="page-kicker">Sesión guiada</p><h2>' + UTIL.esc(s.titulo) + '</h2>' +
+      '<p class="page-sub">' + UTIL.esc(s.duracion) + '</p></header>' +
+      '<div class="page-intro"><h3>Objetivos</h3><ul>' + s.objetivos.map(function (o) { return '<li>' + o + '</li>'; }).join('') + '</ul>' +
+      '<button type="button" class="btn btn-ghost" data-ses-done>' + (STORE.isSesionDone(s.id) ? '✓ Sesión realizada (clic para desmarcar)' : 'Marcar sesión como realizada') + '</button></div>' +
+      teoriaHTML +
+      '<section class="section exercises-section"><h3>Ejercicios de la sesión</h3><div id="ses-exercises" class="exercises"></div></section>' +
+      (s.resultado ? '<section class="section resultado"><h3>Resultado esperado</h3><div class="section-body">' + s.resultado + '</div></section>' : '') +
+      (s.autoeval && s.autoeval.length ? '<section class="section autoeval"><h3>Autoevaluación de la sesión</h3><p class="muted">Valora cada afirmación del 1 (nada) al 5 (totalmente). Solo es una brújula, no una nota.</p>' + autoevalHTML + '</section>' : '') +
+      (s.siguiente ? '<section class="section siguiente"><h3>Conclusión y siguientes pasos</h3><div class="section-body">' + s.siguiente + '</div></section>' : '');
+
+    RENDER.renderInto(view.querySelector('#ses-exercises'), s.ejercicios, { meta: false });
+
+    var done = view.querySelector('[data-ses-done]');
+    done.addEventListener('click', function () {
+      var hecha = STORE.toggleSesionDone(s.id);
+      done.textContent = hecha ? '✓ Sesión realizada (clic para desmarcar)' : 'Marcar sesión como realizada';
+      if (window.APP) window.APP.refreshProgress();
+    });
+
+    view.querySelectorAll('.autoeval-item').forEach(function (item) {
+      var i = parseInt(item.getAttribute('data-autoeval'), 10);
+      item.querySelectorAll('.star').forEach(function (st) {
+        st.addEventListener('click', function () {
+          var val = parseInt(st.getAttribute('data-val'), 10);
+          item.querySelectorAll('.star').forEach(function (s2) {
+            var v2 = parseInt(s2.getAttribute('data-val'), 10);
+            s2.classList.toggle('on', v2 <= val);
+            s2.textContent = v2 <= val ? '★' : '☆';
+          });
+          var ev = sEval(id);
+          ev[i] = val;
+          STORE.data.progreso.sesiones[s.id].autoeval = ev;
+          STORE.scheduleSave();
+        });
+      });
+    });
+
+    if (window.EXPORTER) window.EXPORTER.mount(actions, { type: 'sesion', id: s.id, titulo: 'Sesión — ' + s.titulo });
+  };
+
+  function sEval(sid) {
+    var st = STORE.data.progreso.sesiones[sid] || { hecha: false, fecha: null };
+    if (!st.autoeval) st.autoeval = [];
+    STORE.data.progreso.sesiones[sid] = st;
+    return st.autoeval;
+  }
+
+  /* ================= Bibliografía ================= */
+  C.renderBibliografia = function (view, actions) {
+    var b = window.DATA.biblio;
+    view.innerHTML =
+      '<header class="page-head"><p class="page-kicker">Fuentes</p><h2>Bibliografía y transparencia pedagógica</h2>' +
+      '<p class="page-sub">Qué libros y páginas inspiraron este taller, y qué parte de cada contenido es original.</p></header>' +
+      '<section class="section"><h3>Libros de referencia</h3><div class="section-body">' +
+      b.libros.map(function (l) {
+        return '<article class="libro"><h4>' + UTIL.esc(l.autor) + ' — <em>' + UTIL.esc(l.titulo) + '</em></h4>' +
+          '<p>' + l.aportacion + '</p>' +
+          '<p><a href="' + l.enlace + '" target="_blank" rel="noopener noreferrer">' + UTIL.esc(l.etiquetaEnlace) + ' ↗</a></p></article>';
+      }).join('') + '</div></section>' +
+      '<section class="section"><h3>Standup France — inspiración pedagógica</h3><div class="section-body"><p>' + b.standupFrance.intro + '</p>' +
+      '<ul class="fuente-list">' + b.standupFrance.fuentes.map(function (f) {
+        return '<li><a href="' + f.url + '" target="_blank" rel="noopener noreferrer">' + UTIL.esc(f.titulo) + ' ↗</a>' +
+          (f.inspira ? '<span class="muted"> — inspiró: ' + f.inspira.join(', ') + '</span>' : '') + '</li>';
+      }).join('') + '</ul>' +
+      '<ul class="fuente-list">' + b.standupFrance.otros.map(function (o) {
+        return '<li>' + o.tema + '<span class="muted"> — ' + o.nota + '</span></li>';
+      }).join('') + '</ul></div></section>' +
+      '<section class="section"><h3>Cómo está construido este curso</h3><div class="section-body"><p>' + b.comoEstaConstruido.intro + '</p>' +
+      b.comoEstaConstruido.capas.map(function (c) { return '<h4>' + c.t + '</h4><p>' + c.h + '</p>'; }).join('') +
+      '<p class="aviso">' + b.comoEstaConstruido.advertencia + '</p></div></section>';
+
+    if (window.EXPORTER) window.EXPORTER.mount(actions, { type: 'bibliografia', titulo: 'Bibliografía y transparencia' });
+  };
+
+  window.COURSE = C;
+})();

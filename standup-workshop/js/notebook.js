@@ -1,0 +1,534 @@
+/* Cuaderno personal: banco de ideas, chistes, bits, persona escénica y textos con versiones. */
+(function () {
+  'use strict';
+
+  var N = {};
+  var ESTADOS = ['Idea', 'En desarrollo', 'Primera versión', 'En reescritura', 'Ensayado', 'Probado en público', 'Validado', 'Archivado'];
+  N.ESTADOS = ESTADOS;
+
+  function selectEstados(sel) {
+    return '<select>' + ESTADOS.map(function (e) {
+      return '<option' + (e === sel ? ' selected' : '') + '>' + e + '</option>';
+    }).join('') + '</select>';
+  }
+
+  function listaEstados(estado) {
+    var cls = { 'Archivado': 'st-archivado', 'Validado': 'st-validado', 'Probado en público': 'st-probado' }[estado] || '';
+    return '<span class="chip ' + cls + '">' + UTIL.esc(estado) + '</span>';
+  }
+
+  /* ================= Banco de ideas ================= */
+  N.renderIdeas = function (view, actions) {
+    view.innerHTML = '<header class="page-head"><p class="page-kicker">Cuaderno</p><h2>Banco de ideas</h2>' +
+      '<p class="page-sub">Captura temas, observaciones, opiniones y ángulos. Una idea bien anotada hoy es un bit dentro de tres meses.</p></header>' +
+      '<section class="nb-form"><h3>Nueva idea</h3>' +
+      '<div class="form-grid">' +
+      '<label>Título<input id="idea-titulo" type="text" placeholder="Mi madre y los cupones"></label>' +
+      '<label>Tema<input id="idea-tema" type="text" placeholder="Familia, dinero, vecinos…"></label>' +
+      '</div>' +
+      '<label>Idea original<textarea id="idea-idea" rows="3" placeholder="Describe la idea tal como se te ha ocurrido."></textarea></label>' +
+      '<div class="form-grid">' +
+      '<label>Observación<textarea id="idea-obs" rows="2" placeholder="Qué he visto exactamente."></textarea></label>' +
+      '<label>Opinión<textarea id="idea-opinion" rows="2" placeholder="Qué pienso de eso, sin rodeos."></textarea></label>' +
+      '</div>' +
+      '<label>Ángulo<textarea id="idea-angulo" rows="2" placeholder="Desde qué perspectiva lo contaría."></textarea></label>' +
+      '<div class="form-grid">' +
+      '<label>Estado' + selectEstados('Idea') + '</label>' +
+      '<label>Etiquetas (separadas por coma)<input id="idea-etiquetas" type="text" placeholder="familia, dinero"></label>' +
+      '</div>' +
+      '<button type="button" class="btn" data-idea-add>Guardar idea</button></section>' +
+      '<section class="nb-list"><h3>Mis ideas (<span id="idea-count">0</span>)</h3><div id="ideas-list"></div></section>';
+
+    var list = view.querySelector('#ideas-list');
+    function refresh() {
+      var ideas = STORE.data.ideas;
+      view.querySelector('#idea-count').textContent = ideas.length;
+      if (!ideas.length) { list.innerHTML = '<p class="muted">Todavía no hay ideas. La sección de arriba es tu capturador.</p>'; return; }
+      list.innerHTML = ideas.map(function (it) {
+        return '<article class="nb-card" data-idea="' + it.id + '">' +
+          '<header><h4>' + UTIL.esc(it.titulo) + '</h4><span>' + listaEstados(it.estado) + ' <small class="muted">' + UTIL.fmtDate(it.modificado) + '</small></span></header>' +
+          '<dl class="nb-dl">' +
+          (it.tema ? '<div><dt>Tema</dt><dd>' + UTIL.esc(it.tema) + '</dd></div>' : '') +
+          (it.idea ? '<div><dt>Idea</dt><dd>' + UTIL.esc(it.idea) + '</dd></div>' : '') +
+          (it.observacion ? '<div><dt>Observación</dt><dd>' + UTIL.esc(it.observacion) + '</dd></div>' : '') +
+          (it.opinion ? '<div><dt>Opinión</dt><dd>' + UTIL.esc(it.opinion) + '</dd></div>' : '') +
+          (it.angulo ? '<div><dt>Ángulo</dt><dd>' + UTIL.esc(it.angulo) + '</dd></div>' : '') +
+          (it.etiquetas && it.etiquetas.length ? '<div><dt>Etiquetas</dt><dd>' + it.etiquetas.map(UTIL.esc).join(', ') + '</dd></div>' : '') +
+          '</dl>' +
+          '<div class="nb-actions">' +
+          '<button type="button" class="btn btn-sm btn-ghost" data-edit>Editar</button>' +
+          '<button type="button" class="btn btn-sm btn-ghost" data-a-texto>Crear texto a partir de esta idea</button>' +
+          '<button type="button" class="btn btn-sm btn-ghost btn-danger" data-del>Eliminar</button>' +
+          '</div>' +
+          '<div class="edit-zone" hidden>' +
+          '<div class="form-grid">' +
+          '<label>Título<input data-f="titulo" type="text" value="' + UTIL.esc(it.titulo) + '"></label>' +
+          '<label>Tema<input data-f="tema" type="text" value="' + UTIL.esc(it.tema) + '"></label>' +
+          '</div>' +
+          '<label>Idea<textarea data-f="idea" rows="3">' + UTIL.esc(it.idea) + '</textarea></label>' +
+          '<div class="form-grid">' +
+          '<label>Observación<textarea data-f="observacion" rows="2">' + UTIL.esc(it.observacion) + '</textarea></label>' +
+          '<label>Opinión<textarea data-f="opinion" rows="2">' + UTIL.esc(it.opinion) + '</textarea></label>' +
+          '</div>' +
+          '<label>Ángulo<textarea data-f="angulo" rows="2">' + UTIL.esc(it.angulo) + '</textarea></label>' +
+          '<div class="form-grid">' +
+          '<label>Estado' + selectEstados(it.estado) + '</label>' +
+          '<label>Etiquetas<input data-f="etiquetas" type="text" value="' + UTIL.esc((it.etiquetas || []).join(', ')) + '"></label>' +
+          '</div>' +
+          '<button type="button" class="btn btn-sm" data-save-edit>Guardar cambios</button>' +
+          '<button type="button" class="btn btn-sm btn-ghost" data-cancel-edit>Cancelar</button>' +
+          '</div></article>';
+      }).join('');
+
+      list.querySelectorAll('.nb-card').forEach(function (card) {
+        var id = card.getAttribute('data-idea');
+        var editZone = card.querySelector('.edit-zone');
+        card.querySelector('[data-edit]').addEventListener('click', function () { editZone.hidden = !editZone.hidden; });
+        card.querySelector('[data-cancel-edit]').addEventListener('click', function () { editZone.hidden = true; });
+        card.querySelector('[data-save-edit]').addEventListener('click', function () {
+          var campos = {};
+          card.querySelectorAll('[data-f]').forEach(function (el) {
+            campos[el.getAttribute('data-f')] = el.value;
+          });
+          campos.etiquetas = campos.etiquetas.split(',').map(function (s) { return s.trim(); }).filter(Boolean);
+          if (!campos.titulo.trim()) { UTIL.toast('El título no puede estar vacío.', 'err'); return; }
+          STORE.updateIdea(id, campos);
+          refresh();
+          UTIL.toast('Idea actualizada.');
+        });
+        card.querySelector('[data-del]').addEventListener('click', function () {
+          if (window.confirm('¿Eliminar esta idea definitivamente?')) { STORE.deleteIdea(id); refresh(); UTIL.toast('Idea eliminada.'); }
+        });
+        card.querySelector('[data-a-texto]').addEventListener('click', function () {
+          var it = STORE.data.ideas.find(function (x) { return x.id === id; });
+          var t = STORE.addTexto({ titulo: it.titulo, contenido: (it.idea || it.observacion || '') + '\n\n' + (it.opinion ? 'Mi opinión: ' + it.opinion + '\n' : '') });
+          window.location.hash = '#/texto/' + t.id;
+        });
+      });
+    }
+
+    view.querySelector('[data-idea-add]').addEventListener('click', function () {
+      var titulo = view.querySelector('#idea-titulo').value.trim();
+      if (!titulo) { UTIL.toast('Ponle al menos un título a la idea.', 'err'); return; }
+      STORE.addIdea({
+        titulo: titulo,
+        tema: view.querySelector('#idea-tema').value,
+        idea: view.querySelector('#idea-idea').value,
+        observacion: view.querySelector('#idea-obs').value,
+        opinion: view.querySelector('#idea-opinion').value,
+        angulo: view.querySelector('#idea-angulo').value,
+        estado: view.querySelector('.nb-form select').value,
+        etiquetas: view.querySelector('#idea-etiquetas').value.split(',').map(function (s) { return s.trim(); }).filter(Boolean)
+      });
+      ['idea-titulo', 'idea-tema', 'idea-idea', 'idea-obs', 'idea-opinion', 'idea-angulo', 'idea-etiquetas'].forEach(function (i) { view.querySelector('#' + i).value = ''; });
+      refresh();
+      UTIL.toast('Idea guardada en el banco.');
+      if (window.APP) window.APP.refreshProgress();
+    });
+
+    refresh();
+    if (window.EXPORTER) window.EXPORTER.mount(actions, { type: 'cuaderno-seccion', titulo: 'Banco de ideas' });
+  };
+
+  /* ================= Banco de chistes ================= */
+  N.renderChistes = function (view, actions) {
+    view.innerHTML = '<header class="page-head"><p class="page-kicker">Cuaderno</p><h2>Mis chistes</h2>' +
+      '<p class="page-sub">Estructura cada chiste: premisa, preparación (setup), remate (punchline) y tags. La técnica elegida queda anotada para reutilizarla.</p></header>' +
+      '<section class="nb-form"><h3>Nuevo chiste</h3>' +
+      '<label>Premisa<textarea id="ch-premisa" rows="2" placeholder="La idea seria que arranca el chiste."></textarea></label>' +
+      '<label>Preparación (setup)<textarea id="ch-setup" rows="2" placeholder="Lo que el público oye primero y crea una expectativa."></textarea></label>' +
+      '<label>Remate (punchline)<textarea id="ch-punch" rows="2" placeholder="La sorpresa que rompe la expectativa."></textarea></label>' +
+      '<div class="form-grid">' +
+      '<label>Tags (remates extra)<textarea id="ch-tags" rows="2" placeholder="Segundo y tercer remate sobre la misma sorpresa."></textarea></label>' +
+      '<label>Técnica utilizada<input id="ch-tecnica" type="text" placeholder="Exageración, regla de tres, doble sentido…"></label>' +
+      '</div>' +
+      '<div class="form-grid">' +
+      '<label>Estado' + selectEstados('Idea') + '</label>' +
+      '<label>Notas<textarea id="ch-notas" rows="1" placeholder="Cómo sonó al leerlo en voz alta."></textarea></label>' +
+      '</div>' +
+      '<button type="button" class="btn" data-ch-add>Guardar chiste</button></section>' +
+      '<section class="nb-list"><h3>Mis chistes (<span id="ch-count">0</span>)</h3><div id="chistes-list"></div></section>';
+
+    var list = view.querySelector('#chistes-list');
+    function refresh() {
+      var cs = STORE.data.chistes;
+      view.querySelector('#ch-count').textContent = cs.length;
+      if (!cs.length) { list.innerHTML = '<p class="muted">Nada guardado aún. Completa el Módulo 04 y trae tus resultados aquí.</p>'; return; }
+      list.innerHTML = cs.map(function (c) {
+        return '<article class="nb-card" data-ch="' + c.id + '">' +
+          '<header><h4>' + (UTIL.esc(c.premisa.slice(0, 60)) || 'Chiste') + (c.premisa.length > 60 ? '…' : '') + '</h4><span>' + listaEstados(c.estado) + ' <small class="muted">' + UTIL.fmtDate(c.modificado) + '</small></span></header>' +
+          '<dl class="nb-dl">' +
+          '<div><dt>Premisa</dt><dd>' + UTIL.esc(c.premisa) + '</dd></div>' +
+          '<div><dt>Setup</dt><dd>' + UTIL.esc(c.setup) + '</dd></div>' +
+          '<div><dt>Punchline</dt><dd><strong>' + UTIL.esc(c.punchline) + '</strong></dd></div>' +
+          (c.tags ? '<div><dt>Tags</dt><dd>' + UTIL.esc(c.tags) + '</dd></div>' : '') +
+          (c.tecnica ? '<div><dt>Técnica</dt><dd>' + UTIL.esc(c.tecnica) + '</dd></div>' : '') +
+          (c.notas ? '<div><dt>Notas</dt><dd>' + UTIL.esc(c.notas) + '</dd></div>' : '') +
+          '</dl>' +
+          '<div class="nb-actions">' +
+          '<button type="button" class="btn btn-sm btn-ghost" data-edit>Editar</button>' +
+          '<button type="button" class="btn btn-sm btn-ghost btn-danger" data-del>Eliminar</button>' +
+          '</div>' +
+          '<div class="edit-zone" hidden>' +
+          '<label>Premisa<textarea data-f="premisa" rows="2">' + UTIL.esc(c.premisa) + '</textarea></label>' +
+          '<label>Setup<textarea data-f="setup" rows="2">' + UTIL.esc(c.setup) + '</textarea></label>' +
+          '<label>Punchline<textarea data-f="punchline" rows="2">' + UTIL.esc(c.punchline) + '</textarea></label>' +
+          '<label>Tags<textarea data-f="tags" rows="2">' + UTIL.esc(c.tags) + '</textarea></label>' +
+          '<div class="form-grid">' +
+          '<label>Técnica<input data-f="tecnica" type="text" value="' + UTIL.esc(c.tecnica) + '"></label>' +
+          '<label>Estado' + selectEstados(c.estado) + '</label>' +
+          '</div>' +
+          '<label>Notas<textarea data-f="notas" rows="2">' + UTIL.esc(c.notas || '') + '</textarea></label>' +
+          '<button type="button" class="btn btn-sm" data-save-edit>Guardar cambios</button>' +
+          '<button type="button" class="btn btn-sm btn-ghost" data-cancel-edit>Cancelar</button>' +
+          '</div></article>';
+      }).join('');
+
+      list.querySelectorAll('.nb-card').forEach(function (card) {
+        var id = card.getAttribute('data-ch');
+        var editZone = card.querySelector('.edit-zone');
+        card.querySelector('[data-edit]').addEventListener('click', function () { editZone.hidden = !editZone.hidden; });
+        card.querySelector('[data-cancel-edit]').addEventListener('click', function () { editZone.hidden = true; });
+        card.querySelector('[data-save-edit]').addEventListener('click', function () {
+          var campos = {};
+          card.querySelectorAll('[data-f]').forEach(function (el) { campos[el.getAttribute('data-f')] = el.value; });
+          STORE.updateChiste(id, campos);
+          refresh();
+          UTIL.toast('Chiste actualizado.');
+        });
+        card.querySelector('[data-del]').addEventListener('click', function () {
+          if (window.confirm('¿Eliminar este chiste definitivamente?')) { STORE.deleteChiste(id); refresh(); }
+        });
+      });
+    }
+
+    view.querySelector('[data-ch-add]').addEventListener('click', function () {
+      var p = view.querySelector('#ch-premisa').value.trim();
+      var pu = view.querySelector('#ch-punch').value.trim();
+      if (!p || !pu) { UTIL.toast('Un chiste necesita al menos premisa y remate.', 'err'); return; }
+      STORE.addChiste({
+        premisa: p, setup: view.querySelector('#ch-setup').value, punchline: pu,
+        tags: view.querySelector('#ch-tags').value, tecnica: view.querySelector('#ch-tecnica').value,
+        estado: view.querySelector('.nb-form select').value, notas: view.querySelector('#ch-notas').value
+      });
+      ['ch-premisa', 'ch-setup', 'ch-punch', 'ch-tags', 'ch-tecnica', 'ch-notas'].forEach(function (i) { view.querySelector('#' + i).value = ''; });
+      refresh();
+      UTIL.toast('Chiste guardado.');
+      if (window.APP) window.APP.refreshProgress();
+    });
+
+    refresh();
+    if (window.EXPORTER) window.EXPORTER.mount(actions, { type: 'cuaderno-seccion', titulo: 'Banco de chistes' });
+  };
+
+  /* ================= Biblioteca de bits ================= */
+  N.renderBits = function (view, actions) {
+    view.innerHTML = '<header class="page-head"><p class="page-kicker">Cuaderno</p><h2>Mis bits</h2>' +
+      '<p class="page-sub">Un bit es una secuencia desarrollada, no una frase suelta. Guarda aquí tus historias con premisa, escalada y remates.</p></header>' +
+      '<section class="nb-form"><h3>Nuevo bit</h3>' +
+      '<div class="form-grid">' +
+      '<label>Título<input id="bit-titulo" type="text" placeholder="La mudanza"></label>' +
+      '<label>Tema central<input id="bit-tema" type="text" placeholder="Mudanzas, desapego…"></label>' +
+      '</div>' +
+      '<label>Premisa<textarea id="bit-premisa" rows="2"></textarea></label>' +
+      '<label>Texto completo<textarea id="bit-texto" rows="8" class="mono" placeholder="Escribe el bit tal como lo dirías en escena."></textarea></label>' +
+      '<div class="form-grid">' +
+      '<label>Duración estimada (min)<input id="bit-duracion" type="number" step="0.5" min="0" placeholder="Se calcula por palabras"></label>' +
+      '<label>Estado' + selectEstados('Idea') + '</label>' +
+      '</div>' +
+      '<div class="form-grid">' +
+      '<label>Punchlines<textarea id="bit-punch" rows="2" placeholder="Lista de remates del bit."></textarea></label>' +
+      '<label>Tags<textarea id="bit-tags" rows="2"></textarea></label>' +
+      '</div>' +
+      '<label>Callbacks<textarea id="bit-callbacks" rows="2" placeholder="Referencias a chistes anteriores."></textarea></label>' +
+      '<button type="button" class="btn" data-bit-add>Guardar bit</button></section>' +
+      '<section class="nb-list"><h3>Mis bits (<span id="bit-count">0</span>)</h3><div id="bits-list"></div></section>';
+
+    var list = view.querySelector('#bits-list');
+    function refresh() {
+      var bs = STORE.data.bits;
+      view.querySelector('#bit-count').textContent = bs.length;
+      if (!bs.length) { list.innerHTML = '<p class="muted">Ningún bit todavía. Los ejercicios del Módulo 05 son un buen punto de partida.</p>'; return; }
+      list.innerHTML = bs.map(function (b) {
+        var est = parseFloat(b.duracion) || (UTIL.words(b.texto) ? Math.round((UTIL.words(b.texto) / 140) * 1.3 * 10) / 10 : 0);
+        return '<article class="nb-card" data-bit="' + b.id + '">' +
+          '<header><h4>' + UTIL.esc(b.titulo) + '</h4><span>' + listaEstados(b.estado) + ' <span class="chip">' + est + ' min est.</span> <small class="muted">' + UTIL.fmtDate(b.modificado) + '</small></span></header>' +
+          '<dl class="nb-dl">' +
+          (b.tema ? '<div><dt>Tema</dt><dd>' + UTIL.esc(b.tema) + '</dd></div>' : '') +
+          (b.premisa ? '<div><dt>Premisa</dt><dd>' + UTIL.esc(b.premisa) + '</dd></div>' : '') +
+          '</dl>' +
+          '<pre class="bit-texto mono">' + UTIL.esc(b.texto) + '</pre>' +
+          '<div class="nb-actions">' +
+          '<button type="button" class="btn btn-sm btn-ghost" data-edit>Editar</button>' +
+          '<button type="button" class="btn btn-sm btn-ghost" data-a-texto>Abrir como texto</button>' +
+          '<button type="button" class="btn btn-sm btn-ghost btn-danger" data-del>Eliminar</button>' +
+          '</div>' +
+          '<div class="edit-zone" hidden>' +
+          '<div class="form-grid">' +
+          '<label>Título<input data-f="titulo" type="text" value="' + UTIL.esc(b.titulo) + '"></label>' +
+          '<label>Tema<input data-f="tema" type="text" value="' + UTIL.esc(b.tema) + '"></label>' +
+          '</div>' +
+          '<label>Premisa<textarea data-f="premisa" rows="2">' + UTIL.esc(b.premisa) + '</textarea></label>' +
+          '<label>Texto completo<textarea data-f="texto" rows="8" class="mono">' + UTIL.esc(b.texto) + '</textarea></label>' +
+          '<div class="form-grid">' +
+          '<label>Duración (min)<input data-f="duracion" type="number" step="0.5" min="0" value="' + UTIL.esc(b.duracion) + '"></label>' +
+          '<label>Estado' + selectEstados(b.estado) + '</label>' +
+          '</div>' +
+          '<div class="form-grid">' +
+          '<label>Punchlines<textarea data-f="punchlines" rows="2">' + UTIL.esc(b.punchlines) + '</textarea></label>' +
+          '<label>Tags<textarea data-f="tags" rows="2">' + UTIL.esc(b.tags) + '</textarea></label>' +
+          '</div>' +
+          '<label>Callbacks<textarea data-f="callbacks" rows="2">' + UTIL.esc(b.callbacks) + '</textarea></label>' +
+          '<button type="button" class="btn btn-sm" data-save-edit>Guardar cambios</button>' +
+          '<button type="button" class="btn btn-sm btn-ghost" data-cancel-edit>Cancelar</button>' +
+          '</div></article>';
+      }).join('');
+
+      list.querySelectorAll('.nb-card').forEach(function (card) {
+        var id = card.getAttribute('data-bit');
+        var editZone = card.querySelector('.edit-zone');
+        card.querySelector('[data-edit]').addEventListener('click', function () { editZone.hidden = !editZone.hidden; });
+        card.querySelector('[data-cancel-edit]').addEventListener('click', function () { editZone.hidden = true; });
+        card.querySelector('[data-save-edit]').addEventListener('click', function () {
+          var campos = {};
+          card.querySelectorAll('[data-f]').forEach(function (el) { campos[el.getAttribute('data-f')] = el.value; });
+          STORE.updateBit(id, campos);
+          refresh();
+          UTIL.toast('Bit actualizado.');
+        });
+        card.querySelector('[data-del]').addEventListener('click', function () {
+          if (window.confirm('¿Eliminar este bit definitivamente?')) { STORE.deleteBit(id); refresh(); }
+        });
+        card.querySelector('[data-a-texto]').addEventListener('click', function () {
+          var b = STORE.data.bits.find(function (x) { return x.id === id; });
+          var t = STORE.addTexto({ titulo: b.titulo, contenido: b.texto, estado: b.estado });
+          window.location.hash = '#/texto/' + t.id;
+        });
+      });
+    }
+
+    view.querySelector('[data-bit-add]').addEventListener('click', function () {
+      var tit = view.querySelector('#bit-titulo').value.trim();
+      var txt = view.querySelector('#bit-texto').value.trim();
+      if (!tit || !txt) { UTIL.toast('Un bit necesita título y texto.', 'err'); return; }
+      STORE.addBit({
+        titulo: tit, tema: view.querySelector('#bit-tema').value, premisa: view.querySelector('#bit-premisa').value,
+        texto: txt, duracion: view.querySelector('#bit-duracion').value, punchlines: view.querySelector('#bit-punch').value,
+        tags: view.querySelector('#bit-tags').value, callbacks: view.querySelector('#bit-callbacks').value,
+        estado: view.querySelector('.nb-form select').value
+      });
+      ['bit-titulo', 'bit-tema', 'bit-premisa', 'bit-texto', 'bit-duracion', 'bit-punch', 'bit-tags', 'bit-callbacks'].forEach(function (i) { view.querySelector('#' + i).value = ''; });
+      refresh();
+      UTIL.toast('Bit guardado en la biblioteca.');
+      if (window.APP) window.APP.refreshProgress();
+    });
+
+    refresh();
+    if (window.EXPORTER) window.EXPORTER.mount(actions, { type: 'cuaderno-seccion', titulo: 'Biblioteca de bits' });
+  };
+
+  /* ================= Persona escénica ================= */
+  var PERSONA_CAMPOS = [
+    { key: 'comoMeVen', label: 'Cómo quiero que me vean en el escenario' },
+    { key: 'comoSoy', label: 'Cómo soy en realidad (según mi gente)' },
+    { key: 'quieroDominar', label: 'Qué quiero dominar o que me teman respetar' },
+    { key: 'meCuesta', label: 'Qué me cuesta reconocer de mí' },
+    { key: 'critico', label: 'Qué critico de los demás (y también hago yo)' },
+    { key: 'superior', label: 'De qué me siento superior' },
+    { key: 'inseguro', label: 'De qué me siento inseguro' },
+    { key: 'contradiccionCentral', label: 'Mi contradicción central (imagen exterior / realidad interior)' },
+    { key: 'defectoSuperpoder', label: 'Mi defecto convertido en superpoder cómico' },
+    { key: 'actitud', label: 'Mi actitud dominante en escena (nervios, arrogancia, ternura, rabia…)' }
+  ];
+
+  N.renderPersona = function (view, actions) {
+    var p = STORE.data.persona.campos || {};
+    view.innerHTML = '<header class="page-head"><p class="page-kicker">Cuaderno</p><h2>Mi personaje — persona escénica</h2>' +
+      '<p class="page-sub">Tu persona escénica no es una máscara falsa: es la versión amplificada y coherente de tu contradicción central. Edítala cuando evolucione; guarda la versión con fecha.</p></header>' +
+      '<section class="nb-form">' +
+      PERSONA_CAMPOS.map(function (c) {
+        return '<label>' + UTIL.esc(c.label) + '<textarea id="per-' + c.key + '" rows="3" placeholder="Escribe sin censura; nadie lee esto excepto tú.">' + UTIL.esc(p[c.key] || '') + '</textarea></label>';
+      }).join('') +
+      '<label>Notas generales<textarea id="per-notas" rows="4">' + UTIL.esc(STORE.data.persona.notas || '') + '</textarea></label>' +
+      '<button type="button" class="btn" data-per-save>Guardar persona escénica</button>' +
+      '<p class="muted" id="per-fecha">' + (STORE.data.persona.actualizado ? 'Última actualización: ' + UTIL.fmtDate(STORE.data.persona.actualizado) : 'Aún no has guardado tu ficha.') + '</p>' +
+      '</section>' +
+      '<section class="section"><h3>Consejos para trabajar esta ficha</h3><div class="section-body">' +
+      '<ul><li>No la completes de un tirón: los módulos 06 y 07 te darán material real.</li>' +
+      '<li>La columna "realidad interior" es la más valiosa; el público se ríe de la verdad.</li>' +
+      '<li>Si una contradicción te da algo de vergüenza, probablemente sea tu mejor material.</li>' +
+      '<li>Revisa la ficha después de cada open mic: el escenario siempre añade información.</li></ul></div></section>';
+
+    view.querySelector('[data-per-save]').addEventListener('click', function () {
+      var campos = {};
+      PERSONA_CAMPOS.forEach(function (c) { campos[c.key] = view.querySelector('#per-' + c.key).value; });
+      STORE.savePersona(campos, view.querySelector('#per-notas').value);
+      view.querySelector('#per-fecha').textContent = 'Última actualización: ' + UTIL.fmtDate(STORE.data.persona.actualizado);
+      UTIL.toast('Persona escénica guardada.');
+    });
+
+    if (window.EXPORTER) window.EXPORTER.mount(actions, { type: 'persona', titulo: 'Mi persona escénica' });
+  };
+
+  /* ================= Biblioteca de textos ================= */
+  N.renderTextos = function (view, actions) {
+    view.innerHTML = '<header class="page-head"><p class="page-kicker">Cuaderno</p><h2>Mis textos</h2>' +
+      '<p class="page-sub">Documentos independientes con historial de versiones: cada guardado conserva la versión anterior; puedes compararlas y restaurarlas. Nunca se sobrescribe en silencio.</p></header>' +
+      '<section class="nb-form"><h3>Nuevo texto</h3>' +
+      '<label>Título<input id="tx-titulo" type="text" placeholder="Mi primer texto de 5 minutos"></label>' +
+      '<button type="button" class="btn" data-tx-add>Crear texto</button></section>' +
+      '<section class="nb-list"><h3>Mis textos (<span id="tx-count">0</span>)</h3><div id="textos-list"></div></section>';
+
+    var list = view.querySelector('#textos-list');
+    function refresh() {
+      var ts = STORE.data.textos;
+      view.querySelector('#tx-count').textContent = ts.length;
+      if (!ts.length) { list.innerHTML = '<p class="muted">Ningún texto todavía. Crea uno arriba o convierte una idea o un bit en texto.</p>'; return; }
+      list.innerHTML = ts.map(function (t) {
+        var min = UTIL.words(t.contenido) ? Math.round((UTIL.words(t.contenido) / 140) * 1.3 * 10) / 10 : 0;
+        return '<article class="nb-card"><header><h4><a href="#/texto/' + t.id + '">' + UTIL.esc(t.titulo) + '</a></h4>' +
+          '<span>' + listaEstados(t.estado) + ' <span class="chip">' + min + ' min est.</span> <span class="chip">' + t.versiones.length + ' versión(es)</span> <small class="muted">' + UTIL.fmtDate(t.modificado) + '</small></span></header>' +
+          '<p class="muted">Creado: ' + UTIL.fmtDate(t.creado) + ' · Última modificación: ' + UTIL.fmtDate(t.modificado) + '</p>' +
+          '<div class="nb-actions">' +
+          '<a class="btn btn-sm" href="#/texto/' + t.id + '">Abrir editor</a>' +
+          '<button type="button" class="btn btn-sm btn-ghost btn-danger" data-del="' + t.id + '">Eliminar</button>' +
+          '</div></article>';
+      }).join('');
+      list.querySelectorAll('[data-del]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          if (window.confirm('¿Eliminar este texto y todas sus versiones? Esta acción no se puede deshacer.')) {
+            STORE.deleteTexto(b.getAttribute('data-del'));
+            refresh();
+            UTIL.toast('Texto eliminado.');
+          }
+        });
+      });
+    }
+
+    view.querySelector('[data-tx-add]').addEventListener('click', function () {
+      var tit = view.querySelector('#tx-titulo').value.trim();
+      if (!tit) { UTIL.toast('Dale un título al texto.', 'err'); return; }
+      var t = STORE.addTexto({ titulo: tit });
+      view.querySelector('#tx-titulo').value = '';
+      refresh();
+      window.location.hash = '#/texto/' + t.id;
+    });
+
+    refresh();
+    if (window.EXPORTER) window.EXPORTER.mount(actions, { type: 'cuaderno-seccion', titulo: 'Biblioteca de textos' });
+  };
+
+  function diffLadoALado(viejo, nuevo) {
+    var lineasV = String(viejo || '').split('\n');
+    var lineasN = String(nuevo || '').split('\n');
+    var max = Math.max(lineasV.length, lineasN.length);
+    var out = '<div class="diff"><div class="diff-col"><h5>Versión anterior</h5><div class="diff-old mono">';
+    for (var i = 0; i < max; i++) out += (lineasV[i] || '') + '\n';
+    out += '</div></div><div class="diff-col"><h5>Versión actual</h5><div class="diff-new mono">';
+    for (var j = 0; j < max; j++) out += (lineasN[j] || '') + '\n';
+    out += '</div></div></div>';
+    return out;
+  }
+
+  N.renderTexto = function (id, view, actions) {
+    var t = STORE.data.textos.find(function (x) { return x.id === id; });
+    if (!t) { view.innerHTML = '<p class="muted">Texto no encontrado. <a href="#/textos">Volver a la biblioteca</a>.</p>'; return; }
+
+    view.innerHTML = '<header class="page-head"><p class="page-kicker">Editor de textos</p><h2>' + UTIL.esc(t.titulo) + '</h2>' +
+      '<p class="page-sub">Creado: ' + UTIL.fmtDate(t.creado) + ' · Modificado: ' + UTIL.fmtDate(t.modificado) + '</p></header>' +
+      '<section class="nb-form">' +
+      '<div class="form-grid">' +
+      '<label>Título<input id="ed-titulo" type="text" value="' + UTIL.esc(t.titulo) + '"></label>' +
+      '<label>Estado' + selectEstados(t.estado) + '</label>' +
+      '</div>' +
+      '<label>Contenido (leer en voz alta mientras escribes: es la prueba definitiva)<textarea id="ed-contenido" class="mono" rows="18">' + UTIL.esc(t.contenido) + '</textarea></label>' +
+      '<p class="muted" id="ed-stats">' + UTIL.words(t.contenido) + ' palabras · ~' + (UTIL.words(t.contenido) ? Math.round((UTIL.words(t.contenido) / 140) * 1.3 * 10) / 10 : 0) + ' min estimados (140 palabras/min + 30 % por risas)</p>' +
+      '<label>Notas<textarea id="ed-notas" rows="3">' + UTIL.esc(t.notas || '') + '</textarea></label>' +
+      '<div class="nb-actions">' +
+      '<button type="button" class="btn" data-ed-save>Guardar nueva versión</button>' +
+      '<button type="button" class="btn btn-ghost" data-ed-silencioso>Guardar sin crear versión (mismo contenido)</button>' +
+      '</div></section>' +
+      '<section class="section"><h3>Historial de versiones (<span id="ver-count">' + t.versiones.length + '</span>)</h3>' +
+      '<div id="versiones-list">' + (t.versiones.length
+        ? t.versiones.map(function (v, i) {
+          return '<article class="version-item" data-ver="' + i + '"><header>' +
+            '<strong>Versión de ' + UTIL.fmtDate(v.fecha) + '</strong>' +
+            '<span>' + UTIL.words(v.contenido) + ' palabras</span></header>' +
+            '<div class="nb-actions">' +
+            '<button type="button" class="btn btn-sm btn-ghost" data-ver-comparar>Comparar con la actual</button>' +
+            '<button type="button" class="btn btn-sm btn-ghost" data-ver-restaurar>Restaurar esta versión</button>' +
+            '<button type="button" class="btn btn-sm btn-ghost btn-danger" data-ver-eliminar>Eliminar versión</button>' +
+            '</div><div class="diff-zone" hidden></div></article>';
+        }).join('')
+        : '<p class="muted">Aún no hay versiones anteriores. Cuando guardes un cambio de contenido, la versión previa se archivará aquí automáticamente.</p>') +
+      '</div></section>';
+
+    var contenido = view.querySelector('#ed-contenido');
+    contenido.addEventListener('input', UTIL.debounce(function () {
+      var w = UTIL.words(contenido.value);
+      view.querySelector('#ed-stats').textContent = w + ' palabras · ~' + (w ? Math.round((w / 140) * 1.3 * 10) / 10 : 0) + ' min estimados (140 palabras/min + 30 % por risas)';
+    }, 400));
+
+    view.querySelector('[data-ed-save]').addEventListener('click', function () {
+      var nuevoTitulo = view.querySelector('#ed-titulo').value.trim();
+      if (!nuevoTitulo) { UTIL.toast('El título no puede estar vacío.', 'err'); return; }
+      var antes = t.contenido;
+      STORE.saveTexto(id, {
+        titulo: nuevoTitulo,
+        contenido: contenido.value,
+        estado: view.querySelector('.nb-form select').value,
+        notas: view.querySelector('#ed-notas').value
+      });
+      var despues = STORE.data.textos.find(function (x) { return x.id === id; });
+      if (despues.versiones.length > t.versiones.length) {
+        UTIL.toast('Versión guardada. La anterior queda archivada en el historial.');
+      } else {
+        UTIL.toast('Guardado (el contenido no había cambiado).');
+      }
+      N.renderTexto(id, view, actions);
+    });
+
+    view.querySelector('[data-ed-silencioso]').addEventListener('click', function () {
+      var actual = STORE.data.textos.find(function (x) { return x.id === id; });
+      var val = contenido.value;
+      if (val !== actual.contenido) {
+        UTIL.toast('El contenido ha cambiado: usa "Guardar nueva versión" para no perderlo.', 'err');
+        return;
+      }
+      STORE.saveTexto(id, {
+        titulo: view.querySelector('#ed-titulo').value.trim(),
+        estado: view.querySelector('.nb-form select').value,
+        notas: view.querySelector('#ed-notas').value
+      });
+      UTIL.toast('Guardado sin nueva versión.');
+      N.renderTexto(id, view, actions);
+    });
+
+    view.querySelectorAll('.version-item').forEach(function (item) {
+      var i = parseInt(item.getAttribute('data-ver'), 10);
+      var zone = item.querySelector('.diff-zone');
+      item.querySelector('[data-ver-comparar]').addEventListener('click', function () {
+        if (!zone.hidden) { zone.hidden = true; return; }
+        zone.innerHTML = diffLadoALado(t.versiones[i].contenido, contenido.value);
+        zone.hidden = false;
+      });
+      item.querySelector('[data-ver-restaurar]').addEventListener('click', function () {
+        if (window.confirm('Se restaurará esta versión y la actual se archivará también en el historial. ¿Continuar?')) {
+          STORE.restoreTextoVersion(id, i);
+          UTIL.toast('Versión restaurada; la anterior queda archivada.');
+          N.renderTexto(id, view, actions);
+        }
+      });
+      item.querySelector('[data-ver-eliminar]').addEventListener('click', function () {
+        if (window.confirm('¿Eliminar definitivamente esta versión del historial?')) {
+          STORE.deleteTextoVersion(id, i);
+          N.renderTexto(id, view, actions);
+        }
+      });
+    });
+
+    if (window.EXPORTER) window.EXPORTER.mount(actions, { type: 'texto', id: id, titulo: t.titulo });
+  };
+
+  window.NOTEBOOK = N;
+})();

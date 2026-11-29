@@ -1,0 +1,113 @@
+/* Seguimiento: Mi recorrido (progreso del programa) y Mi evolución (gráficos locales). */
+(function () {
+  'use strict';
+
+  var P = {};
+
+  /* ================= Mi recorrido ================= */
+  P.renderRecorrido = function (view, actions) {
+    var mods = window.DATA.modulos;
+    var ses = window.DATA.sesiones;
+    var st = STORE.stats();
+
+    var modsHTML = mods.map(function (m) {
+      var leidas = m.secciones.filter(function (s, i) { return STORE.isLeido(m.id + '-sec' + i); }).length;
+      var pct = Math.round((leidas / m.secciones.length) * 100);
+      var hechas = m.ejercicios.filter(function (ex) { return (STORE.getEx(ex.id).respuestas || []).length; }).length;
+      return '<article class="rec-row">' +
+        '<span class="rec-titulo"><a href="#/modulo/' + m.id + '">M' + m.num + ' · ' + UTIL.esc(m.titulo) + '</a></span>' +
+        '<span class="rec-bar"><span class="progress-track"><span class="progress-fill" style="width:' + pct + '%"></span></span></span>' +
+        '<span class="rec-dato">' + leidas + '/' + m.secciones.length + ' secciones · ' + hechas + '/' + m.ejercicios.length + ' ejercicios' + (STORE.isModuloDone(m.id) ? ' · ✓ estudiado' : '') + '</span>' +
+        '</article>';
+    }).join('');
+
+    var sesHTML = ses.map(function (s, i) {
+      var hecha = STORE.isSesionDone(s.id);
+      var resp = s.ejercicios.filter(function (ex) { return (STORE.getEx(ex.id).respuestas || []).length; }).length;
+      return '<article class="rec-row">' +
+        '<span class="rec-titulo"><a href="#/sesion/' + s.id + '">S' + (i + 1) + ' · ' + UTIL.esc(s.titulo) + '</a></span>' +
+        '<span class="rec-bar"><span class="progress-track"><span class="progress-fill" style="width:' + (hecha ? 100 : 0) + '%"></span></span></span>' +
+        '<span class="rec-dato">' + (hecha ? '✓ realizada' : 'pendiente') + ' · ' + resp + '/' + s.ejercicios.length + ' ejercicios</span>' +
+        '</article>';
+    }).join('');
+
+    view.innerHTML =
+      '<header class="page-head"><p class="page-kicker">Seguimiento</p><h2>Mi recorrido</h2>' +
+      '<p class="page-sub">Dónde estás dentro del programa completo. Los porcentajes cuentan secciones marcadas como leídas; los ejercicios cuentan respuestas guardadas.</p></header>' +
+      '<section class="section"><h3>Curso: 10 módulos</h3><div class="section-body">' + modsHTML + '</div></section>' +
+      '<section class="section"><h3>Programa guiado: 8 sesiones</h3><div class="section-body">' + sesHTML + '</div></section>' +
+      '<section class="section"><h3>Resumen</h3><div class="section-body"><ul>' +
+      '<li>' + st.numRespuestas + ' respuestas de ejercicios guardadas (' + st.ejercicios + ' ejercicios trabajados)</li>' +
+      '<li>' + st.seccionesLeidas + ' secciones marcadas como leídas</li>' +
+      '<li>' + st.sesionesHechas + ' de 8 sesiones realizadas · ' + st.modulosLeidos + ' de 10 módulos completos</li>' +
+      '<li>Cuaderno: ' + st.ideas + ' ideas · ' + st.chistes + ' chistes · ' + st.bits + ' bits · ' + st.textos + ' textos · ' + st.sets + ' sets</li>' +
+      '</ul></div></section>';
+
+    if (window.EXPORTER) window.EXPORTER.mount(actions, { type: 'progreso', titulo: 'Mi recorrido — resumen de progreso' });
+  };
+
+  /* ================= Mi evolución ================= */
+  function chartLinea(serie) {
+    if (serie.length < 2) {
+      return '<p class="muted">Con una o ninguna respuesta evaluada todavía no hay curva. Sigue haciendo ejercicios y puntuando tus respuestas: aquí verás tu tendencia.</p>';
+    }
+    var w = 560, h = 180, pad = 28;
+    var pts = serie.slice(-40);
+    var step = (w - pad * 2) / (pts.length - 1);
+    var path = pts.map(function (p, i) {
+      var x = pad + i * step;
+      var y = h - pad - ((p.media - 1) / 4) * (h - pad * 2);
+      return (i ? 'L' : 'M') + x.toFixed(1) + ',' + y.toFixed(1);
+    }).join(' ');
+    var labels = '<line x1="' + pad + '" y1="' + (h - pad) + '" x2="' + (w - pad) + '" y2="' + (h - pad) + '" stroke="#ccc"/>' +
+      '<line x1="' + pad + '" y1="' + pad + '" x2="' + pad + '" y2="' + (h - pad) + '" stroke="#ccc"/>' +
+      '<text x="' + (pad - 6) + '" y="' + (pad + 4) + '" text-anchor="end" font-size="10">5</text>' +
+      '<text x="' + (pad - 6) + '" y="' + (h - pad + 4) + '" text-anchor="end" font-size="10">1</text>';
+    return '<svg class="chart" viewBox="0 0 ' + w + ' ' + h + '" role="img" aria-label="Evolución de tu media de autoevaluación">' + labels +
+      '<path d="' + path + '" fill="none" stroke="#663399" stroke-width="2.5"/></svg>' +
+      '<p class="muted">Media de autoevaluación por respuesta guardada (últimas ' + pts.length + '). Es tu propia percepción, no una medida objetiva.</p>';
+  }
+
+  function chartBarras(medias) {
+    var keys = Object.keys(window.EVAL_CRITERIOS);
+    var vals = keys.map(function (k) { return medias[k] || 0; });
+    var maxV = Math.max.apply(null, vals.concat([1]));
+    return '<div class="barras">' + keys.map(function (k, i) {
+      var pct = Math.round((vals[i] / 5) * 100);
+      return '<div class="barra-row"><span class="barra-label">' + window.EVAL_CRITERIOS[k] + '</span>' +
+        '<span class="barra-track"><span class="barra-fill" style="width:' + pct + '%"></span></span>' +
+        '<span class="barra-val">' + (vals[i] ? vals[i].toFixed(1) : '—') + '</span></div>';
+    }).join('') + '</div>' +
+      '<p class="muted">Media por criterio en todas tus respuestas evaluadas. Los criterios más bajos son tus áreas de trabajo, no un veredicto.</p>';
+  }
+
+  P.renderEvolucion = function (view, actions) {
+    var st = STORE.stats();
+    var pendientes = window.DATA.creatividad.length + 0;
+    var totalEj = RENDER.allExercises().length;
+    view.innerHTML =
+      '<header class="page-head"><p class="page-kicker">Seguimiento</p><h2>Mi evolución</h2>' +
+      '<p class="page-sub">Estadísticas locales construidas con tus propias puntuaciones. Ninguna cifra mide tu talento: sirven para detectar áreas de trabajo.</p></header>' +
+      '<section class="section"><h3>Números</h3><div class="stat-grid">' +
+      '<div class="stat"><strong>' + st.numRespuestas + '</strong><span>respuestas guardadas</span></div>' +
+      '<div class="stat"><strong>' + st.ejercicios + '</strong><span>ejercicios trabajados</span></div>' +
+      '<div class="stat"><strong>' + (totalEj - st.ejercicios) + '</strong><span>ejercicios pendientes</span></div>' +
+      '<div class="stat"><strong>' + st.sesionesHechas + '/8</strong><span>sesiones realizadas</span></div>' +
+      '<div class="stat"><strong>' + st.textos + '</strong><span>textos creados</span></div>' +
+      '<div class="stat"><strong>' + st.bits + '</strong><span>bits desarrollados</span></div>' +
+      '<div class="stat"><strong>' + st.ideas + '</strong><span>ideas en el banco</span></div>' +
+      '<div class="stat"><strong>' + st.favoritos + '</strong><span>favoritos marcados</span></div>' +
+      '</div></section>' +
+      '<section class="section"><h3>Autoevaluación media por criterio</h3><div class="section-body">' + chartBarras(st.medias) + '</div></section>' +
+      '<section class="section"><h3>Curva de evolución</h3><div class="section-body">' + chartLinea(st.serie) + '</div></section>' +
+      '<section class="section"><h3>Última actividad</h3><div class="section-body"><ul>' +
+      '<li>Última modificación de tu cuaderno: ' + UTIL.fmtDate(STORE.data.meta.modificado) + '</li>' +
+      '<li>Módulos completos: ' + st.modulosLeidos + ' de 10</li>' +
+      '<li>Sets en preparación: ' + st.sets + '</li>' +
+      '</ul></div></section>';
+
+    if (window.EXPORTER) window.EXPORTER.mount(actions, { type: 'progreso', titulo: 'Mi evolución — estadísticas' });
+  };
+
+  window.PROGRESS = P;
+})();
