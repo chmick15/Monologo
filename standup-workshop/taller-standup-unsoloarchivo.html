@@ -1293,6 +1293,57 @@ body.tema-oscuro .vista-final { background: var(--bg-card, rgba(255, 255, 255, .
   .estr-fila .estr-txt { grid-column: 1 / -1; }
 }
 
+/* ===== Turno 16: coherencia lecciones ↔ ejercicios, rutas activas, guía de navegación ===== */
+.lej-ejercicios { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.lej-ejercicios .muted { font-size: .85rem; }
+.lej-ej {
+  display: inline-block;
+  padding: 2px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: .82rem;
+  color: var(--ink);
+  text-decoration: none;
+  background: var(--bg-soft, rgba(0, 0, 0, .03));
+}
+.lej-ej:hover { border-color: var(--accent); color: var(--accent); }
+.ex-leccion { margin: 2px 0 8px; font-size: .88rem; }
+.ex-leccion a { color: var(--accent); text-decoration: none; border-bottom: 1px dotted var(--accent); }
+.mod-rutas { margin: 4px 0 8px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.mod-ruta-chip { border-color: var(--accent); }
+
+.rt-activa {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin-bottom: 12px;
+  background: var(--bg-card, transparent);
+}
+.rt-activa-head { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 8px; }
+.rt-activa-head a { text-decoration: none; }
+.rt-activa-head .rt-seguir { margin-left: auto; }
+.rt-activa .rt-bar { margin-bottom: 6px; }
+.rt-card { display: flex; flex-direction: column; }
+.rt-card-link { color: inherit; text-decoration: none; display: block; }
+.rt-card .rt-seguir { margin-top: auto; align-self: flex-start; }
+.rt-head-actions { margin-top: 10px; align-items: center; }
+
+.nav-guia-det summary {
+  cursor: pointer;
+  font-weight: 600;
+  padding: 6px 0;
+  color: var(--ink);
+}
+.nav-guia-det summary:hover { color: var(--accent); }
+.nav-guia-lista { margin: 10px 0 0; }
+.nav-guia-lista dt { font-weight: 700; margin-top: 10px; }
+.nav-guia-lista dt a { color: var(--accent); text-decoration: none; }
+.nav-guia-lista dd { margin: 2px 0 0 0; line-height: 1.55; color: var(--ink); }
+
+body.tema-oscuro .lej-ej { background: rgba(255, 255, 255, .04); color: var(--ink); }
+body.tema-oscuro .rt-activa { background: var(--bg-card, rgba(255, 255, 255, .03)); }
+body.tema-oscuro .nav-guia-lista dd { color: var(--ink); }
+
   </style>
 </head>
 <body>
@@ -5064,6 +5115,130 @@ window.DATA.creatividad = [
 })();
 
 </script>
+
+<script>
+/* ============================================================
+   COHERENCIA LECCIONES ↔ EJERCICIOS
+   Mapa de asociación entre cada ejercicio y la(s) lección(es)
+   (secciones de teoría) de su módulo que lo practican.
+   Índices = posición de la sección dentro de m.secciones.
+   Lo consume course.js para mostrar, dentro de cada lección,
+   sus ejercicios asociados, y en cada ejercicio su lección.
+   ============================================================ */
+window.EJ_SECCION = {
+  /* m01 · Materia prima */
+  'm01-inv': [6],
+  'm01-temas': [1],
+  'm01-detalle': [5],
+  'm01-mina': [2, 6],
+  'm01-raye': [7],
+  /* m02 · Mirada cómica */
+  'm02-cinco': [0],
+  'm02-twiste': [0],
+  'm02-perspectiva': [0],
+  'm02-abogado': [1],
+  'm02-mundo': [3, 4],
+  'm02-desproporcion': [3],
+  'm02-actitudes': [2, 4],
+  /* m03 · Mecanismos */
+  'm03-lab': [2],
+  /* m04 · Construcción de chistes */
+  'm04-maquina': [0],
+  'm04-chute': [0, 2],
+  'm04-hiperbole': [0],
+  'm04-retournement': [0],
+  'm04-regla3': [0],
+  /* m05 · Storytelling y bits */
+  'm05-cinco': [1],
+  'm05-escalada': [1],
+  'm05-survanne': [1],
+  'm05-transiciones': [2],
+  'm05-callbacks': [3],
+  /* m06 · Persona escénica */
+  'm06-autorretrato': [0, 1],
+  'm06-contradiccion': [1],
+  'm06-superpoder': [2],
+  'm06-tres': [0],
+  'm06-raye': [3],
+  'm06-nosoy': [2],
+  /* m07 · Estilo */
+  'm07-tres': [0],
+  'm07-tecnicas': [1],
+  'm07-obsesiones': [1],
+  'm07-manifiesto': [0],
+  'm07-rasgos': [1],
+  /* m08 · Reescritura */
+  'm08-tres': [1],
+  'm08-30': [1],
+  'm08-peor': [1],
+  'm08-sketch': [1],
+  'm08-ensayo': [2, 3],
+  /* m09 · Interpretación */
+  'm09-actitud': [0],
+  'm09-voz': [0],
+  'm09-movimiento': [0],
+  'm09-silencios': [0, 1],
+  'm09-diferida': [1],
+  'm09-emocional': [1],
+  /* m10 · Sets */
+  'm10-set2': [3],
+  'm10-set5': [1, 3],
+  'm10-set10': [2, 3],
+  'm10-set15': [1, 3],
+  /* m11 · Improvisación */
+  'm11-siy': [1],
+  'm11-publico': [2],
+  'm11-tags': [3],
+  'm11-error': [4],
+  /* m12 · Humor negro */
+  'm12-distancia': [2],
+  'm12-blanco': [1],
+  'm12-linea': [3],
+  'm12-roast': [5],
+  /* m13 · Comedia de situación */
+  'm13-situacion': [0],
+  'm13-sketch': [1],
+  'm13-personaje': [2],
+  'm13-dialogo': [3],
+  /* m14 · Open mics */
+  'm14-plan': [0, 1],
+  'm14-diario': [2],
+  'm14-set5': [3],
+  'm14-red': [0, 4],
+  'm14-habito': [5],
+  /* m15 · Ritmo */
+  'm15-anatomia': [1],
+  'm15-beat': [0],
+  'm15-tres': [3],
+  'm15-dieta': [4],
+  /* m16 · Voz, cuerpo y silencio */
+  'm16-cuerpo': [0],
+  'm16-grabacion': [1],
+  'm16-silencios': [2],
+  /* m17 · Vivir del stand-up */
+  'm17-pitch': [0],
+  'm17-mc': [1],
+  'm17-publico': [2],
+  'm17-evento': [3],
+  'm17-produccion': [4],
+  /* m18 · Estructura del show */
+  'm18-arco': [0],
+  'm18-opener': [1],
+  'm18-cierre': [2],
+  'm18-bloques': [3],
+  /* m19 · Grabación */
+  'm19-protocolo': [0],
+  'm19-escucha': [1],
+  'm19-metricas': [2],
+  'm19-reescritura': [3],
+  /* m20 · Maestros */
+  'm20-ruta': [1],
+  'm20-ficha': [2],
+  'm20-comparar': [1, 2],
+  'm20-homenaje': [3]
+};
+
+</script>
 <script>
 /* Persistencia local: un único objeto de estado en localStorage ("sw:data").
    Todos los datos del usuario viven aquí. Nunca se sobrescribe silenciosamente
@@ -5539,6 +5714,21 @@ window.DATA.creatividad = [
     deleteTexto: function (id) {
       store.data.textos = store.data.textos.filter(function (x) { return x.id !== id; });
       store.scheduleSave();
+    },
+
+    /* ---------- Rutas activas: seguir una o varias ---------- */
+    seguirRuta: function (id, on) {
+      if (!Array.isArray(store.data.rutasActivas)) store.data.rutasActivas = [];
+      var arr = store.data.rutasActivas;
+      var i = arr.indexOf(id);
+      if (on && i < 0) { arr.push(id); store._xp(10); }
+      if (!on && i >= 0) arr.splice(i, 1);
+      store.scheduleSave();
+      return arr.slice();
+    },
+    rutasActivas: function () {
+      if (!Array.isArray(store.data.rutasActivas)) store.data.rutasActivas = [];
+      return store.data.rutasActivas;
     },
 
     /* ---------- Reutilización de material entre elementos ---------- */
@@ -6433,10 +6623,17 @@ window.DATA.creatividad = [
     var m = window.DATA.modulos.find(function (x) { return x.id === id; });
     if (!m) { view.innerHTML = '<p class="muted">Módulo no encontrado.</p>'; return; }
 
+    var EJSEC = window.EJ_SECCION || {};
     var secsHTML = m.secciones.map(function (s, i) {
       var key = m.id + '-sec' + i;
-      return '<section class="section theory only-study" data-sec="' + key + '">' +
+      var ejs = m.ejercicios.filter(function (e) { return (EJSEC[e.id] || []).indexOf(i) >= 0; });
+      var ejsHTML = ejs.length
+        ? '<div class="lej-ejercicios"><span class="muted">Ejercicios de esta lección:</span> ' +
+          ejs.map(function (e) { return '<a class="lej-ej" href="#ex-' + UTIL.esc(e.id) + '">' + UTIL.esc(e.titulo) + '</a>'; }).join('') + '</div>'
+        : '';
+      return '<section class="section theory only-study" data-sec="' + key + '" id="sec-' + key + '">' +
         '<h3>' + s.t + '</h3><div class="section-body">' + s.h + '</div>' +
+        ejsHTML +
         '<label class="leido-check"><input type="checkbox" data-leido="' + key + '" ' + (STORE.isLeido(key) ? 'checked' : '') + '> Marcar sección como leída</label>' +
         '</section>';
     }).join('');
@@ -6448,10 +6645,18 @@ window.DATA.creatividad = [
     var termHTML = terminos.length ? '<section class="section glossary-box"><h3>T\u00e9rminos de este m\u00f3dulo</h3><div class="section-body"><p class="muted">Definiciones breves en el glosario:</p><p>' +
       terminos.map(function (g) { return '<a class="gl-link" href="#/glosario">' + UTIL.esc(g.t) + '</a>'; }).join('') + '</p></div></section>' : '';
 
+    var rutasMod = (window.RUTAVIEW && typeof window.RUTAVIEW.rutasDeModulo === 'function')
+      ? window.RUTAVIEW.rutasDeModulo(m.id) : [];
+    var rutasHTML = rutasMod.length
+      ? '<div class="mod-rutas"><span class="muted">Módulo incluido en las rutas:</span> ' +
+        rutasMod.map(function (r) { return '<a class="lej-ej mod-ruta-chip" href="#/ruta/' + r.id + '">' + r.emoji + ' ' + UTIL.esc(r.titulo) + '</a>'; }).join('') + '</div>'
+      : '';
+
     view.innerHTML =
       head('Fase ' + (parseInt(m.num, 10) >= 14 ? 'IV' : parseInt(m.num, 10) >= 9 ? 'III' : parseInt(m.num, 10) >= 5 ? 'II' : 'I') + ' · Módulo ' + UTIL.numModulo(m) + ' (n.º ' + parseInt(m.num, 10) + ')', m.titulo, m.sub) +
       '<div class="page-intro"><p><strong>Objetivo del módulo:</strong> ' + m.objetivo + '</p>' +
       (m.comoUsarlo ? '<p><strong>Cómo usarlo:</strong> ' + m.comoUsarlo + '</p>' : '') +
+      rutasHTML +
       '<button type="button" class="btn btn-ghost" data-mod-done>' + (STORE.isModuloDone(m.id) ? '✓ Módulo estudiado (clic para desmarcar)' : 'Marcar módulo completo') + '</button></div>' +
       secsHTML +
       termHTML +
@@ -6476,6 +6681,21 @@ window.DATA.creatividad = [
 
     if (m.id === 'm03') renderMechanisms(view.querySelector('#mech-list'));
     RENDER.renderInto(view.querySelector('#mod-exercises'), m.ejercicios, { meta: false });
+    m.ejercicios.forEach(function (e) {
+      var idxs = (EJSEC[e.id] || []);
+      if (!idxs.length) return;
+      var card = view.querySelector('#ex-' + e.id);
+      if (!card) return;
+      var primera = m.secciones[idxs[0]];
+      var extras = idxs.slice(1).map(function (j) { return m.secciones[j] ? m.secciones[j].t : ''; }).filter(Boolean);
+      var p = document.createElement('p');
+      p.className = 'ex-leccion';
+      p.innerHTML = '<span class="muted">Lección' + (idxs.length > 1 ? 'es' : '') + ' asociada' + (idxs.length > 1 ? 's' : '') + ':</span> ' +
+        '<a href="#sec-' + m.id + '-sec' + idxs[0] + '">' + primera.t + '</a>' +
+        (extras.length ? ' <span class="muted">+ ' + extras.map(UTIL.esc).join(' · ') + '</span>' : '');
+      var headEl = card.querySelector('.ex-head');
+      if (headEl) headEl.insertAdjacentElement('afterend', p);
+    });
     if (m.id === 'm10') mountSets(view);
 
     if (window.EXPORTER) window.EXPORTER.mount(actions, { type: 'modulo', id: m.id, titulo: 'Módulo ' + UTIL.numModulo(m) + ' — ' + m.titulo + ' (n.º ' + parseInt(m.num, 10) + ')' });
@@ -8702,24 +8922,76 @@ window.RUTAS.push(
     return '#/' + (p.tipo === 'Herramienta' ? p.ref : 'modulo/' + p.ref);
   }
 
+  function esActiva(id) {
+    return STORE.rutasActivas().indexOf(id) >= 0;
+  }
+
+  function btnSeguir(r) {
+    var on = esActiva(r.id);
+    return '<button type="button" class="btn btn-sm' + (on ? '' : ' btn-ghost') + ' rt-seguir" data-seguir-ruta="' + r.id + '">' +
+      (on ? '\u2713 Siguiendo (dejar de seguir)' : '+ Seguir esta ruta') + '</button>';
+  }
+
+  function siguientePaso(r) {
+    var done = (STORE.data.rutas && STORE.data.rutas[r.id]) || [];
+    return r.pasos.filter(function (x) { return done.indexOf(x.k) < 0; })[0] || null;
+  }
+
+  function tarjetaActiva(r) {
+    var pr = progreso(r.id, r.pasos);
+    var np = siguientePaso(r);
+    return '<div class="rt-activa">' +
+      '<div class="rt-activa-head"><a href="#/ruta/' + r.id + '"><strong>' + r.emoji + ' ' + r.titulo + '</strong></a>' +
+      '<span class="chip">' + pr.pct + ' %</span>' + btnSeguir(r) + '</div>' +
+      '<div class="rt-bar" role="progressbar" aria-valuenow="' + pr.pct + '" aria-valuemin="0" aria-valuemax="100"><div class="rt-bar-in" style="width:' + pr.pct + '%"></div></div>' +
+      (np ? '<p class="muted">Siguiente paso: <a href="' + linkDe(np) + '">' + UTIL.esc(np.titulo) + '</a></p>' : '<p class="muted">\u00a1Ruta completa!</p>') +
+      '</div>';
+  }
+
+  function rutasDeModulo(mid) {
+    return (window.RUTAS || []).filter(function (r) {
+      return r.pasos.some(function (p) { return p.tipo !== 'Herramienta' && p.ref === mid; });
+    });
+  }
+
   V.render = function (view, actions) {
     var cards = window.RUTAS.map(function (r) {
       var pr = progreso(r.id, r.pasos);
-      return '<a class="card rt-card" href="#/ruta/' + r.id + '">' +
+      return '<div class="card rt-card">' +
+        '<a class="rt-card-link" href="#/ruta/' + r.id + '">' +
         '<div class="rt-card-head"><span class="rt-emoji">' + r.emoji + '</span>' +
         '<div><h3>' + r.titulo + '</h3><p class="muted">' + r.duracion + '</p></div></div>' +
         '<p>' + r.sub + '</p>' +
         '<div class="rt-bar" role="progressbar" aria-valuenow="' + pr.pct + '" aria-valuemin="0" aria-valuemax="100"><div class="rt-bar-in" style="width:' + pr.pct + '%"></div></div>' +
-        '<p class="muted">' + pr.done + ' de ' + pr.total + ' pasos completados' + (pr.pct === 100 ? ' · ¡ruta completa!' : '') + '</p>' +
-        '</a>';
+        '<p class="muted">' + pr.done + ' de ' + pr.total + ' pasos completados' + (pr.pct === 100 ? ' \u00b7 \u00a1ruta completa!' : '') + '</p>' +
+        '</a>' + btnSeguir(r) + '</div>';
     }).join('');
+    var activas = STORE.rutasActivas().map(function (id) {
+      return window.RUTAS.find(function (r) { return r.id === id; });
+    }).filter(Boolean);
+    var misRutas = activas.length
+      ? '<section class="section rt-activas"><h3>Mis rutas activas (' + activas.length + ')</h3><div class="section-body">' +
+        '<p class="muted">Puedes seguir varias a la vez: cada una avanza a su ritmo y su progreso aparece en <a href="#/recorrido">Mi recorrido</a>.</p>' +
+        activas.map(tarjetaActiva).join('') + '</div></section>'
+      : '';
     view.innerHTML =
       '<header class="page-head"><p class="page-kicker">Herramientas</p><h2>Rutas de aprendizaje</h2>' +
       '<p class="page-sub">El mismo taller, cuatro maneras de recorrerlo: por módulo, por objetivo, por hilo temático (los "colores" del método de Pugliese y D\'Agostino) o por necesidad. Cada ruta marca hitos verificables: al cerrar un paso, ya tienes algo hecho.</p></header>' +
+      misRutas +
       '<div class="card-grid">' + cards + '</div>' +
       '<section class="section"><h3>La cadena de práctica</h3><div class="section-body">' +
       '<p>Cualquier ruta se sostiene sobre lo mismo: no romper la cadena. Marca tus días de práctica (aunque sean los dos minutos de Nihill) en <a href="#/evolucion">Mi evolución</a>; la cadena se dibuja sola.</p>' +
       '</div></section>';
+
+    view.querySelectorAll('[data-seguir-ruta]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var id = this.getAttribute('data-seguir-ruta');
+        var on = STORE.rutasActivas().indexOf(id) < 0;
+        STORE.seguirRuta(id, on);
+        UTIL.toast(on ? 'Ruta añadida a tus rutas activas.' : 'Ruta quitada de tus rutas activas.');
+        V.render(view, actions);
+      });
+    });
   };
 
   V.renderRuta = function (arg, view, actions) {
@@ -8746,6 +9018,8 @@ window.RUTAS.push(
       '<p class="page-sub">' + r.sub + ' <em>' + r.duracion + '</em>. ' + r.paraQuien + '</p></header>' +
       '<section class="section"><h3>Progreso: ' + pr.done + ' de ' + pr.total + '</h3><div class="section-body">' +
       '<div class="rt-bar big" role="progressbar" aria-valuenow="' + pr.pct + '" aria-valuemin="0" aria-valuemax="100"><div class="rt-bar-in" style="width:' + pr.pct + '%"></div></div>' +
+      '<div class="nb-actions rt-head-actions">' + btnSeguir(r) + (siguientePaso(r) ? '<span class="muted">Siguiente paso: ' + UTIL.esc(siguientePaso(r).titulo) + '</span>' : '<span class="muted">\u00a1Ruta completa, bravo!</span>') + '</div>' +
+      (esActiva(r.id) ? '' : '<p class="muted">Esta ruta no está en tus rutas activas: puedes consultarla igualmente, o seguir para verla en Mi recorrido.</p>') +
       '</div></section>' +
       '<div class="rt-lista">' + filas + '</div>' +
       '<section class="section"><h3>Cómo usar esta ruta</h3><div class="section-body">' +
@@ -8763,7 +9037,19 @@ window.RUTAS.push(
         V.renderRuta(arg, view, actions);
       });
     });
+
+    view.querySelectorAll('[data-seguir-ruta]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var id = this.getAttribute('data-seguir-ruta');
+        var on = STORE.rutasActivas().indexOf(id) < 0;
+        STORE.seguirRuta(id, on);
+        UTIL.toast(on ? 'Ruta añadida a tus rutas activas.' : 'Ruta quitada de tus rutas activas.');
+        V.renderRuta(arg, view, actions);
+      });
+    });
   };
+
+  V.rutasDeModulo = rutasDeModulo;
 
   window.RUTAVIEW = V;
 })();
@@ -8818,6 +9104,34 @@ window.RUTAS.push(
       (window.NANARD ? window.NANARD.box('Cada fila es un módulo (o una sesión). El micrófono se enciende al completarlo, la barra cuenta secciones leídas y el texto de la derecha distingue secciones de ejercicios: leer no es practicar, haz ambos.') : '') +
       '<section class="section"><h3>Curso: ' + window.DATA.modulos.length + ' módulos</h3><div class="section-body">' + cabecera + modsHTML + '</div></section>' +
       '<section class="section"><h3>Programa guiado: ' + window.DATA.sesiones.length + ' sesiones</h3><div class="section-body">' + cabecera + sesHTML + '</div></section>' +
+      (function () {
+        var activas = (STORE.rutasActivas ? STORE.rutasActivas() : []).map(function (id) {
+          return (window.RUTAS || []).find(function (r) { return r.id === id; });
+        }).filter(Boolean);
+        if (!activas.length) {
+          return '<section class="section"><h3>Mis rutas</h3><div class="section-body"><p class="muted">No estás siguiendo ninguna ruta todavía. El curso de arriba es el programa completo; las <a href="#/rutas">rutas</a> son recorridos guiados (desde cero, primer mic, por hilos, rescate) que puedes seguir una o varias a la vez.</p></div></section>';
+        }
+        function pctDe(r) {
+          var done = (STORE.data.rutas && STORE.data.rutas[r.id]) || [];
+          var n = r.pasos.filter(function (p) { return done.indexOf(p.k) >= 0; }).length;
+          return { done: n, total: r.pasos.length, pct: Math.round((n / r.pasos.length) * 100) };
+        }
+        function sigDe(r) {
+          var done = (STORE.data.rutas && STORE.data.rutas[r.id]) || [];
+          return r.pasos.filter(function (p) { return done.indexOf(p.k) < 0; })[0] || null;
+        }
+        return '<section class="section"><h3>Mis rutas activas (' + activas.length + ')</h3><div class="section-body">' +
+          activas.map(function (r) {
+            var pr = pctDe(r);
+            var np = sigDe(r);
+            return '<div class="rt-activa"><div class="rt-activa-head">' +
+              '<a href="#/ruta/' + r.id + '"><strong>' + r.emoji + ' ' + UTIL.esc(r.titulo) + '</strong></a>' +
+              '<span class="chip">' + pr.done + '/' + pr.total + ' pasos · ' + pr.pct + ' %</span></div>' +
+              '<div class="rt-bar" role="progressbar" aria-valuenow="' + pr.pct + '" aria-valuemin="0" aria-valuemax="100"><div class="rt-bar-in" style="width:' + pr.pct + '%"></div></div>' +
+              (np ? '<p class="muted">Siguiente paso: <a href="' + (np.tipo === 'Herramienta' ? '#/' + np.ref : '#/modulo/' + np.ref) + '">' + UTIL.esc(np.titulo) + '</a></p>' : '<p class="muted">¡Ruta completa!</p>') +
+              '</div>';
+          }).join('') + '</div></section>';
+      })() +
       '<section class="section"><h3>Resumen</h3><div class="section-body"><ul>' +
       '<li>' + st.numRespuestas + ' respuestas de ejercicios guardadas (' + st.ejercicios + ' ejercicios trabajados)</li>' +
       '<li>' + st.seccionesLeidas + ' secciones marcadas como leídas</li>' +
@@ -9455,7 +9769,8 @@ window.RUTAS.push(
     inicio: [
       'Regla de la casa: quince minutos al día valen más que tres horas el domingo. Empieza por "Escribe hoy" y no pienses demasiado.',
       'Si no sabes qué escribir, pulsa 🎤 Sorpréndeme. El músculo se entrena con temas incómodos, no con los que te quedan bien.',
-      'Tu cuaderno no es un diario íntimo: es un taller. Escribir mal hoy es el precio del material bueno de dentro de un mes.'
+      'Tu cuaderno no es un diario íntimo: es un taller. Escribir mal hoy es el precio del material bueno de dentro de un mes.',
+      'Aquí abajo tienes «¿Cómo se organiza el taller?»: cuatro formas de trabajar (curso, rutas, ejercicios libres y buscador) y cuándo usar cada una.'
     ],
     recorrido: [
       'Esta página es tu mapa: cada fila es un módulo o una sesión. La barra muestra las secciones leídas; el texto de la derecha, los ejercicios con respuesta guardada.',
@@ -9464,7 +9779,8 @@ window.RUTAS.push(
     ],
     curso: [
       'El curso tiene 4 fases: primero tu material (quién eres), después la técnica, luego la escena y al final el show. Mira tu porcentaje de fase arriba de cada bloque.',
-      'Los ejercicios se pueden repetir: cada respuesta se guarda con fecha y puedes volver a comparar. Nadie evalúa esto excepto tú.'
+      'Los ejercicios se pueden repetir: cada respuesta se guarda con fecha y puedes volver a comparar. Nadie evalúa esto excepto tú.',
+      'Cada lección (sección de teoría) lista sus ejercicios asociados con enlaces, y cada ejercicio indica su lección: lee una lección y practica sus ejercicios antes de pasar a la siguiente.'
     ],
     glosario: [
       'Busca cualquier palabra técnica aquí antes de asumir que la sabes: "premisa", "actitud", "remate"… el vocabulario exacto te ahorra meses de confusión.'
@@ -9507,7 +9823,8 @@ window.RUTAS.push(
       'Ejemplo de colisión: "él llega tarde" × "yo pago las reparaciones" → "compartimos coche: él comparte el coche, yo comparto los gastos y la terapeuta". Cruza dos verdades secas y deja que chispee.'
     ],
     rutas: [
-      'Las rutas son recorridos alternativos al curso: desde cero, primer micrófono, salvar un bloqueo… elige la que se parezca a tu semana, no a tu ego.'
+      'Las rutas son recorridos alternativos al curso: desde cero, primer micrófono, salvar un bloqueo… elige la que se parezca a tu semana, no a tu ego.',
+      'Puedes seguir varias rutas a la vez con «+ Seguir esta ruta»: sus barras de progreso aparecen arriba y en Mi recorrido. El botón cambia a «Siguiendo» cuando ya la sigues.'
     ],
     evolucion: [
       'La media de autoevaluación es tu percepción, no un veredicto. Mírala por tendencia: si sube 0,2 en un mes, vas bien de verdad.',
@@ -9918,6 +10235,18 @@ window.RUTAS.push(
       '<article class="home-card"><h3>Ejercicio recomendado</h3>' +
       '<p><strong>' + UTIL.esc(recomendado.titulo) + '</strong><br>' + UTIL.esc(recomendado.cat) + ' \u00b7 ' + UTIL.esc(recomendado.nivel) + ' \u00b7 ' + UTIL.esc(recomendado.duracion) + '</p>' +
       '<a class="btn btn-ghost" href="#/creatividad">Ir a creatividad</a></article>' +
+      (function () {
+        var activa = (STORE.rutasActivas ? STORE.rutasActivas() : []).map(function (id2) {
+          return (window.RUTAS || []).find(function (r) { return r.id === id2; });
+        }).filter(Boolean)[0];
+        if (!activa) return '';
+        var done = (STORE.data.rutas && STORE.data.rutas[activa.id]) || [];
+        var np = activa.pasos.filter(function (p) { return done.indexOf(p.k) < 0; })[0];
+        if (!np) return '';
+        return '<article class="home-card"><h3>' + activa.emoji + ' Tu ruta: ' + UTIL.esc(activa.titulo) + '</h3>' +
+          '<p>Siguiente paso: <strong>' + UTIL.esc(np.titulo) + '</strong></p>' +
+          '<a class="btn" href="' + (np.tipo === 'Herramienta' ? '#/' + np.ref : '#/modulo/' + np.ref) + '">Ir al paso</a></article>';
+      })() +
       '<article class="home-card"><h3>Acceso r\u00e1pido al cuaderno</h3>' +
       '<p>' + st.ideas + ' ideas \u00b7 ' + st.chistes + ' chistes \u00b7 ' + st.bits + ' bits<br>' + st.textos + ' textos \u00b7 ' + st.sets + ' sets</p>' +
       '<a class="btn btn-ghost" href="#/ideas">Abrir banco de ideas</a></article>' +
@@ -9928,6 +10257,15 @@ window.RUTAS.push(
       }).join('') +
       '<p class="muted">Se renuevan cada semana y se generan con tus propios temas. Cada paso completado: +10 XP.</p>' +
       '</div></section>' +
+      (window.NANARD ? '<section class="section nav-guia"><h3>\uD83E\uDDBE \u00bfC\u00f3mo se organiza el taller?</h3><div class="section-body"><details class="nav-guia-det"><summary>Cuatro formas de trabajar (y cu\u00e1ndo usar cada una)</summary>' +
+      '<dl class="nav-guia-lista">' +
+      '<dt><a href="#/curso">Curso (m\u00f3dulos \u2192 lecciones \u2192 ejercicios)</a></dt><dd>El programa completo en 20 m\u00f3dulos y 4 fases. Cada m\u00f3dulo tiene lecciones de teor\u00eda y, bajo cada lecci\u00f3n, sus ejercicios asociados enlazados; cada ejercicio indica a qu\u00e9 lecci\u00f3n pertenece. Es el camino para <strong>aprender un tema de fondo</strong>.</dd>' +
+      '<dt><a href="#/rutas">Rutas activas</a></dt><dd>Recorridos guiados compuestos de pasos que apuntan a m\u00f3dulos y herramientas concretas. Puedes <strong>seguir una o varias a la vez</strong> (bot\u00f3n \u00ab+ Seguir esta ruta\u00bb); su progreso aparece en <a href="#/recorrido">Mi recorrido</a> y aqu\u00ed, en la tarjeta \u00abTu ruta\u00bb.</dd>' +
+      '<dt><a href="#/creatividad">Ejercicios libres</a></dt><dd>62 ejercicios cortos de creatividad sin orden obligatorio, con generador aleatorio (o el bot\u00f3n \uD83C\uDFA4 Sorpr\u00e9ndeme de arriba). Es el camino para <strong>calentar o escribir sin plan</strong>.</dd>' +
+      '<dt><a href="#/inicio" title="Usa el buscador (Ctrl/Cmd + K)">Buscador: consulta por tema</a></dt><dd>Si buscas algo concreto (un t\u00e9rmino, un ejercicio, un m\u00f3dulo), pulsa <strong>Ctrl/Cmd + K</strong> y escribe: busca en todo el curso y en tu material, sin acentos y con varias palabras.</dd>' +
+      '</dl>' +
+      '<p class="muted">Regla de Nanard: si quieres aprender, curso o ruta; si quieres escribir, ejercicio libre; si quieres buscar, el buscador. Todo lo que escribes acaba en el cuaderno, reutilizable en chistes, bits, textos y set lists.</p>' +
+      '</details></div></section>' : '') +
       (function () {
         var sugs = window.NANARD ? window.NANARD.sugerencias() : [];
         if (!sugs.length) return '';
@@ -9935,9 +10273,10 @@ window.RUTAS.push(
           sugs.map(function (s) { return '<li>' + UTIL.esc(s) + '</li>'; }).join('') + '</ul></div></section>';
       })() +
       '<section class="section"><h3>Por d\u00f3nde empezar</h3><div class="section-body">' +
-      '<ol><li>Lee <a href="#/recorrido">el recorrido</a> y abre la <strong>Sesi\u00f3n 1</strong>: es el taller completo (90\u2013120 min) y te deja con tu primer texto.</li>' +
-      '<li>Si prefieres calentar, haz un <a href="#/creatividad">ejercicio corto de creatividad</a>.</li>' +
-      '<li>Estudia los <a href="#/curso">m\u00f3dulos</a> a tu ritmo; cada teor\u00eda viene con ejercicios y ejemplos.</li>' +
+      '<ol><li>Lee <a href="#/recorrido">el recorrido</a> y elige si sigues el programa guiado o una <a href="#/rutas">ruta activa</a> (puedes seguir varias).</li>' +
+      '<li>Estudia los <a href="#/curso">m\u00f3dulos</a> a tu ritmo: cada lecci\u00f3n enlaza sus ejercicios asociados, y cada ejercicio indica su lecci\u00f3n.</li>' +
+      '<li>Si prefieres calentar, haz un <a href="#/creatividad">ejercicio libre de creatividad</a> o pulsa Sorpr\u00e9ndeme.</li>' +
+      '<li>Para consultar un tema concreto (un t\u00e9rmino, un m\u00f3dulo, un ejercicio), usa el <strong>buscador</strong> (Ctrl/Cmd + K).</li>' +
       '<li>Anota absolutamente todo en el <a href="#/ideas">banco de ideas</a>: la materia prima se pierde si no se captura.</li>' +
       '<li>Antes de escribir en serio, exporta una <a href="#/ajustes">copia JSON</a> de seguridad.</li></ol>' +
       '</div></section>';

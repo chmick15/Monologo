@@ -17,7 +17,8 @@
     inicio: [
       'Regla de la casa: quince minutos al día valen más que tres horas el domingo. Empieza por "Escribe hoy" y no pienses demasiado.',
       'Si no sabes qué escribir, pulsa 🎤 Sorpréndeme. El músculo se entrena con temas incómodos, no con los que te quedan bien.',
-      'Tu cuaderno no es un diario íntimo: es un taller. Escribir mal hoy es el precio del material bueno de dentro de un mes.'
+      'Tu cuaderno no es un diario íntimo: es un taller. Escribir mal hoy es el precio del material bueno de dentro de un mes.',
+      'Aquí abajo tienes «¿Cómo se organiza el taller?»: cuatro formas de trabajar (curso, rutas, ejercicios libres y buscador) y cuándo usar cada una.'
     ],
     recorrido: [
       'Esta página es tu mapa: cada fila es un módulo o una sesión. La barra muestra las secciones leídas; el texto de la derecha, los ejercicios con respuesta guardada.',
@@ -26,7 +27,8 @@
     ],
     curso: [
       'El curso tiene 4 fases: primero tu material (quién eres), después la técnica, luego la escena y al final el show. Mira tu porcentaje de fase arriba de cada bloque.',
-      'Los ejercicios se pueden repetir: cada respuesta se guarda con fecha y puedes volver a comparar. Nadie evalúa esto excepto tú.'
+      'Los ejercicios se pueden repetir: cada respuesta se guarda con fecha y puedes volver a comparar. Nadie evalúa esto excepto tú.',
+      'Cada lección (sección de teoría) lista sus ejercicios asociados con enlaces, y cada ejercicio indica su lección: lee una lección y practica sus ejercicios antes de pasar a la siguiente.'
     ],
     glosario: [
       'Busca cualquier palabra técnica aquí antes de asumir que la sabes: "premisa", "actitud", "remate"… el vocabulario exacto te ahorra meses de confusión.'
@@ -69,7 +71,8 @@
       'Ejemplo de colisión: "él llega tarde" × "yo pago las reparaciones" → "compartimos coche: él comparte el coche, yo comparto los gastos y la terapeuta". Cruza dos verdades secas y deja que chispee.'
     ],
     rutas: [
-      'Las rutas son recorridos alternativos al curso: desde cero, primer micrófono, salvar un bloqueo… elige la que se parezca a tu semana, no a tu ego.'
+      'Las rutas son recorridos alternativos al curso: desde cero, primer micrófono, salvar un bloqueo… elige la que se parezca a tu semana, no a tu ego.',
+      'Puedes seguir varias rutas a la vez con «+ Seguir esta ruta»: sus barras de progreso aparecen arriba y en Mi recorrido. El botón cambia a «Siguiendo» cuando ya la sigues.'
     ],
     evolucion: [
       'La media de autoevaluación es tu percepción, no un veredicto. Mírala por tendencia: si sube 0,2 en un mes, vas bien de verdad.',

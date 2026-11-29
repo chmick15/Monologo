@@ -104,24 +104,76 @@ window.RUTAS.push(
     return '#/' + (p.tipo === 'Herramienta' ? p.ref : 'modulo/' + p.ref);
   }
 
+  function esActiva(id) {
+    return STORE.rutasActivas().indexOf(id) >= 0;
+  }
+
+  function btnSeguir(r) {
+    var on = esActiva(r.id);
+    return '<button type="button" class="btn btn-sm' + (on ? '' : ' btn-ghost') + ' rt-seguir" data-seguir-ruta="' + r.id + '">' +
+      (on ? '\u2713 Siguiendo (dejar de seguir)' : '+ Seguir esta ruta') + '</button>';
+  }
+
+  function siguientePaso(r) {
+    var done = (STORE.data.rutas && STORE.data.rutas[r.id]) || [];
+    return r.pasos.filter(function (x) { return done.indexOf(x.k) < 0; })[0] || null;
+  }
+
+  function tarjetaActiva(r) {
+    var pr = progreso(r.id, r.pasos);
+    var np = siguientePaso(r);
+    return '<div class="rt-activa">' +
+      '<div class="rt-activa-head"><a href="#/ruta/' + r.id + '"><strong>' + r.emoji + ' ' + r.titulo + '</strong></a>' +
+      '<span class="chip">' + pr.pct + ' %</span>' + btnSeguir(r) + '</div>' +
+      '<div class="rt-bar" role="progressbar" aria-valuenow="' + pr.pct + '" aria-valuemin="0" aria-valuemax="100"><div class="rt-bar-in" style="width:' + pr.pct + '%"></div></div>' +
+      (np ? '<p class="muted">Siguiente paso: <a href="' + linkDe(np) + '">' + UTIL.esc(np.titulo) + '</a></p>' : '<p class="muted">\u00a1Ruta completa!</p>') +
+      '</div>';
+  }
+
+  function rutasDeModulo(mid) {
+    return (window.RUTAS || []).filter(function (r) {
+      return r.pasos.some(function (p) { return p.tipo !== 'Herramienta' && p.ref === mid; });
+    });
+  }
+
   V.render = function (view, actions) {
     var cards = window.RUTAS.map(function (r) {
       var pr = progreso(r.id, r.pasos);
-      return '<a class="card rt-card" href="#/ruta/' + r.id + '">' +
+      return '<div class="card rt-card">' +
+        '<a class="rt-card-link" href="#/ruta/' + r.id + '">' +
         '<div class="rt-card-head"><span class="rt-emoji">' + r.emoji + '</span>' +
         '<div><h3>' + r.titulo + '</h3><p class="muted">' + r.duracion + '</p></div></div>' +
         '<p>' + r.sub + '</p>' +
         '<div class="rt-bar" role="progressbar" aria-valuenow="' + pr.pct + '" aria-valuemin="0" aria-valuemax="100"><div class="rt-bar-in" style="width:' + pr.pct + '%"></div></div>' +
-        '<p class="muted">' + pr.done + ' de ' + pr.total + ' pasos completados' + (pr.pct === 100 ? ' · ¡ruta completa!' : '') + '</p>' +
-        '</a>';
+        '<p class="muted">' + pr.done + ' de ' + pr.total + ' pasos completados' + (pr.pct === 100 ? ' \u00b7 \u00a1ruta completa!' : '') + '</p>' +
+        '</a>' + btnSeguir(r) + '</div>';
     }).join('');
+    var activas = STORE.rutasActivas().map(function (id) {
+      return window.RUTAS.find(function (r) { return r.id === id; });
+    }).filter(Boolean);
+    var misRutas = activas.length
+      ? '<section class="section rt-activas"><h3>Mis rutas activas (' + activas.length + ')</h3><div class="section-body">' +
+        '<p class="muted">Puedes seguir varias a la vez: cada una avanza a su ritmo y su progreso aparece en <a href="#/recorrido">Mi recorrido</a>.</p>' +
+        activas.map(tarjetaActiva).join('') + '</div></section>'
+      : '';
     view.innerHTML =
       '<header class="page-head"><p class="page-kicker">Herramientas</p><h2>Rutas de aprendizaje</h2>' +
       '<p class="page-sub">El mismo taller, cuatro maneras de recorrerlo: por módulo, por objetivo, por hilo temático (los "colores" del método de Pugliese y D\'Agostino) o por necesidad. Cada ruta marca hitos verificables: al cerrar un paso, ya tienes algo hecho.</p></header>' +
+      misRutas +
       '<div class="card-grid">' + cards + '</div>' +
       '<section class="section"><h3>La cadena de práctica</h3><div class="section-body">' +
       '<p>Cualquier ruta se sostiene sobre lo mismo: no romper la cadena. Marca tus días de práctica (aunque sean los dos minutos de Nihill) en <a href="#/evolucion">Mi evolución</a>; la cadena se dibuja sola.</p>' +
       '</div></section>';
+
+    view.querySelectorAll('[data-seguir-ruta]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var id = this.getAttribute('data-seguir-ruta');
+        var on = STORE.rutasActivas().indexOf(id) < 0;
+        STORE.seguirRuta(id, on);
+        UTIL.toast(on ? 'Ruta añadida a tus rutas activas.' : 'Ruta quitada de tus rutas activas.');
+        V.render(view, actions);
+      });
+    });
   };
 
   V.renderRuta = function (arg, view, actions) {
@@ -148,6 +200,8 @@ window.RUTAS.push(
       '<p class="page-sub">' + r.sub + ' <em>' + r.duracion + '</em>. ' + r.paraQuien + '</p></header>' +
       '<section class="section"><h3>Progreso: ' + pr.done + ' de ' + pr.total + '</h3><div class="section-body">' +
       '<div class="rt-bar big" role="progressbar" aria-valuenow="' + pr.pct + '" aria-valuemin="0" aria-valuemax="100"><div class="rt-bar-in" style="width:' + pr.pct + '%"></div></div>' +
+      '<div class="nb-actions rt-head-actions">' + btnSeguir(r) + (siguientePaso(r) ? '<span class="muted">Siguiente paso: ' + UTIL.esc(siguientePaso(r).titulo) + '</span>' : '<span class="muted">\u00a1Ruta completa, bravo!</span>') + '</div>' +
+      (esActiva(r.id) ? '' : '<p class="muted">Esta ruta no está en tus rutas activas: puedes consultarla igualmente, o seguir para verla en Mi recorrido.</p>') +
       '</div></section>' +
       '<div class="rt-lista">' + filas + '</div>' +
       '<section class="section"><h3>Cómo usar esta ruta</h3><div class="section-body">' +
@@ -165,7 +219,19 @@ window.RUTAS.push(
         V.renderRuta(arg, view, actions);
       });
     });
+
+    view.querySelectorAll('[data-seguir-ruta]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var id = this.getAttribute('data-seguir-ruta');
+        var on = STORE.rutasActivas().indexOf(id) < 0;
+        STORE.seguirRuta(id, on);
+        UTIL.toast(on ? 'Ruta añadida a tus rutas activas.' : 'Ruta quitada de tus rutas activas.');
+        V.renderRuta(arg, view, actions);
+      });
+    });
   };
+
+  V.rutasDeModulo = rutasDeModulo;
 
   window.RUTAVIEW = V;
 })();

@@ -55,10 +55,17 @@
     var m = window.DATA.modulos.find(function (x) { return x.id === id; });
     if (!m) { view.innerHTML = '<p class="muted">Módulo no encontrado.</p>'; return; }
 
+    var EJSEC = window.EJ_SECCION || {};
     var secsHTML = m.secciones.map(function (s, i) {
       var key = m.id + '-sec' + i;
-      return '<section class="section theory only-study" data-sec="' + key + '">' +
+      var ejs = m.ejercicios.filter(function (e) { return (EJSEC[e.id] || []).indexOf(i) >= 0; });
+      var ejsHTML = ejs.length
+        ? '<div class="lej-ejercicios"><span class="muted">Ejercicios de esta lección:</span> ' +
+          ejs.map(function (e) { return '<a class="lej-ej" href="#ex-' + UTIL.esc(e.id) + '">' + UTIL.esc(e.titulo) + '</a>'; }).join('') + '</div>'
+        : '';
+      return '<section class="section theory only-study" data-sec="' + key + '" id="sec-' + key + '">' +
         '<h3>' + s.t + '</h3><div class="section-body">' + s.h + '</div>' +
+        ejsHTML +
         '<label class="leido-check"><input type="checkbox" data-leido="' + key + '" ' + (STORE.isLeido(key) ? 'checked' : '') + '> Marcar sección como leída</label>' +
         '</section>';
     }).join('');
@@ -70,10 +77,18 @@
     var termHTML = terminos.length ? '<section class="section glossary-box"><h3>T\u00e9rminos de este m\u00f3dulo</h3><div class="section-body"><p class="muted">Definiciones breves en el glosario:</p><p>' +
       terminos.map(function (g) { return '<a class="gl-link" href="#/glosario">' + UTIL.esc(g.t) + '</a>'; }).join('') + '</p></div></section>' : '';
 
+    var rutasMod = (window.RUTAVIEW && typeof window.RUTAVIEW.rutasDeModulo === 'function')
+      ? window.RUTAVIEW.rutasDeModulo(m.id) : [];
+    var rutasHTML = rutasMod.length
+      ? '<div class="mod-rutas"><span class="muted">Módulo incluido en las rutas:</span> ' +
+        rutasMod.map(function (r) { return '<a class="lej-ej mod-ruta-chip" href="#/ruta/' + r.id + '">' + r.emoji + ' ' + UTIL.esc(r.titulo) + '</a>'; }).join('') + '</div>'
+      : '';
+
     view.innerHTML =
       head('Fase ' + (parseInt(m.num, 10) >= 14 ? 'IV' : parseInt(m.num, 10) >= 9 ? 'III' : parseInt(m.num, 10) >= 5 ? 'II' : 'I') + ' · Módulo ' + UTIL.numModulo(m) + ' (n.º ' + parseInt(m.num, 10) + ')', m.titulo, m.sub) +
       '<div class="page-intro"><p><strong>Objetivo del módulo:</strong> ' + m.objetivo + '</p>' +
       (m.comoUsarlo ? '<p><strong>Cómo usarlo:</strong> ' + m.comoUsarlo + '</p>' : '') +
+      rutasHTML +
       '<button type="button" class="btn btn-ghost" data-mod-done>' + (STORE.isModuloDone(m.id) ? '✓ Módulo estudiado (clic para desmarcar)' : 'Marcar módulo completo') + '</button></div>' +
       secsHTML +
       termHTML +
@@ -98,6 +113,21 @@
 
     if (m.id === 'm03') renderMechanisms(view.querySelector('#mech-list'));
     RENDER.renderInto(view.querySelector('#mod-exercises'), m.ejercicios, { meta: false });
+    m.ejercicios.forEach(function (e) {
+      var idxs = (EJSEC[e.id] || []);
+      if (!idxs.length) return;
+      var card = view.querySelector('#ex-' + e.id);
+      if (!card) return;
+      var primera = m.secciones[idxs[0]];
+      var extras = idxs.slice(1).map(function (j) { return m.secciones[j] ? m.secciones[j].t : ''; }).filter(Boolean);
+      var p = document.createElement('p');
+      p.className = 'ex-leccion';
+      p.innerHTML = '<span class="muted">Lección' + (idxs.length > 1 ? 'es' : '') + ' asociada' + (idxs.length > 1 ? 's' : '') + ':</span> ' +
+        '<a href="#sec-' + m.id + '-sec' + idxs[0] + '">' + primera.t + '</a>' +
+        (extras.length ? ' <span class="muted">+ ' + extras.map(UTIL.esc).join(' · ') + '</span>' : '');
+      var headEl = card.querySelector('.ex-head');
+      if (headEl) headEl.insertAdjacentElement('afterend', p);
+    });
     if (m.id === 'm10') mountSets(view);
 
     if (window.EXPORTER) window.EXPORTER.mount(actions, { type: 'modulo', id: m.id, titulo: 'Módulo ' + UTIL.numModulo(m) + ' — ' + m.titulo + ' (n.º ' + parseInt(m.num, 10) + ')' });

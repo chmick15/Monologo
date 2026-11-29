@@ -243,6 +243,18 @@
       '<article class="home-card"><h3>Ejercicio recomendado</h3>' +
       '<p><strong>' + UTIL.esc(recomendado.titulo) + '</strong><br>' + UTIL.esc(recomendado.cat) + ' \u00b7 ' + UTIL.esc(recomendado.nivel) + ' \u00b7 ' + UTIL.esc(recomendado.duracion) + '</p>' +
       '<a class="btn btn-ghost" href="#/creatividad">Ir a creatividad</a></article>' +
+      (function () {
+        var activa = (STORE.rutasActivas ? STORE.rutasActivas() : []).map(function (id2) {
+          return (window.RUTAS || []).find(function (r) { return r.id === id2; });
+        }).filter(Boolean)[0];
+        if (!activa) return '';
+        var done = (STORE.data.rutas && STORE.data.rutas[activa.id]) || [];
+        var np = activa.pasos.filter(function (p) { return done.indexOf(p.k) < 0; })[0];
+        if (!np) return '';
+        return '<article class="home-card"><h3>' + activa.emoji + ' Tu ruta: ' + UTIL.esc(activa.titulo) + '</h3>' +
+          '<p>Siguiente paso: <strong>' + UTIL.esc(np.titulo) + '</strong></p>' +
+          '<a class="btn" href="' + (np.tipo === 'Herramienta' ? '#/' + np.ref : '#/modulo/' + np.ref) + '">Ir al paso</a></article>';
+      })() +
       '<article class="home-card"><h3>Acceso r\u00e1pido al cuaderno</h3>' +
       '<p>' + st.ideas + ' ideas \u00b7 ' + st.chistes + ' chistes \u00b7 ' + st.bits + ' bits<br>' + st.textos + ' textos \u00b7 ' + st.sets + ' sets</p>' +
       '<a class="btn btn-ghost" href="#/ideas">Abrir banco de ideas</a></article>' +
@@ -253,6 +265,15 @@
       }).join('') +
       '<p class="muted">Se renuevan cada semana y se generan con tus propios temas. Cada paso completado: +10 XP.</p>' +
       '</div></section>' +
+      (window.NANARD ? '<section class="section nav-guia"><h3>\uD83E\uDDBE \u00bfC\u00f3mo se organiza el taller?</h3><div class="section-body"><details class="nav-guia-det"><summary>Cuatro formas de trabajar (y cu\u00e1ndo usar cada una)</summary>' +
+      '<dl class="nav-guia-lista">' +
+      '<dt><a href="#/curso">Curso (m\u00f3dulos \u2192 lecciones \u2192 ejercicios)</a></dt><dd>El programa completo en 20 m\u00f3dulos y 4 fases. Cada m\u00f3dulo tiene lecciones de teor\u00eda y, bajo cada lecci\u00f3n, sus ejercicios asociados enlazados; cada ejercicio indica a qu\u00e9 lecci\u00f3n pertenece. Es el camino para <strong>aprender un tema de fondo</strong>.</dd>' +
+      '<dt><a href="#/rutas">Rutas activas</a></dt><dd>Recorridos guiados compuestos de pasos que apuntan a m\u00f3dulos y herramientas concretas. Puedes <strong>seguir una o varias a la vez</strong> (bot\u00f3n \u00ab+ Seguir esta ruta\u00bb); su progreso aparece en <a href="#/recorrido">Mi recorrido</a> y aqu\u00ed, en la tarjeta \u00abTu ruta\u00bb.</dd>' +
+      '<dt><a href="#/creatividad">Ejercicios libres</a></dt><dd>62 ejercicios cortos de creatividad sin orden obligatorio, con generador aleatorio (o el bot\u00f3n \uD83C\uDFA4 Sorpr\u00e9ndeme de arriba). Es el camino para <strong>calentar o escribir sin plan</strong>.</dd>' +
+      '<dt><a href="#/inicio" title="Usa el buscador (Ctrl/Cmd + K)">Buscador: consulta por tema</a></dt><dd>Si buscas algo concreto (un t\u00e9rmino, un ejercicio, un m\u00f3dulo), pulsa <strong>Ctrl/Cmd + K</strong> y escribe: busca en todo el curso y en tu material, sin acentos y con varias palabras.</dd>' +
+      '</dl>' +
+      '<p class="muted">Regla de Nanard: si quieres aprender, curso o ruta; si quieres escribir, ejercicio libre; si quieres buscar, el buscador. Todo lo que escribes acaba en el cuaderno, reutilizable en chistes, bits, textos y set lists.</p>' +
+      '</details></div></section>' : '') +
       (function () {
         var sugs = window.NANARD ? window.NANARD.sugerencias() : [];
         if (!sugs.length) return '';
@@ -260,9 +281,10 @@
           sugs.map(function (s) { return '<li>' + UTIL.esc(s) + '</li>'; }).join('') + '</ul></div></section>';
       })() +
       '<section class="section"><h3>Por d\u00f3nde empezar</h3><div class="section-body">' +
-      '<ol><li>Lee <a href="#/recorrido">el recorrido</a> y abre la <strong>Sesi\u00f3n 1</strong>: es el taller completo (90\u2013120 min) y te deja con tu primer texto.</li>' +
-      '<li>Si prefieres calentar, haz un <a href="#/creatividad">ejercicio corto de creatividad</a>.</li>' +
-      '<li>Estudia los <a href="#/curso">m\u00f3dulos</a> a tu ritmo; cada teor\u00eda viene con ejercicios y ejemplos.</li>' +
+      '<ol><li>Lee <a href="#/recorrido">el recorrido</a> y elige si sigues el programa guiado o una <a href="#/rutas">ruta activa</a> (puedes seguir varias).</li>' +
+      '<li>Estudia los <a href="#/curso">m\u00f3dulos</a> a tu ritmo: cada lecci\u00f3n enlaza sus ejercicios asociados, y cada ejercicio indica su lecci\u00f3n.</li>' +
+      '<li>Si prefieres calentar, haz un <a href="#/creatividad">ejercicio libre de creatividad</a> o pulsa Sorpr\u00e9ndeme.</li>' +
+      '<li>Para consultar un tema concreto (un t\u00e9rmino, un m\u00f3dulo, un ejercicio), usa el <strong>buscador</strong> (Ctrl/Cmd + K).</li>' +
       '<li>Anota absolutamente todo en el <a href="#/ideas">banco de ideas</a>: la materia prima se pierde si no se captura.</li>' +
       '<li>Antes de escribir en serio, exporta una <a href="#/ajustes">copia JSON</a> de seguridad.</li></ol>' +
       '</div></section>';

@@ -474,6 +474,21 @@
       store.scheduleSave();
     },
 
+    /* ---------- Rutas activas: seguir una o varias ---------- */
+    seguirRuta: function (id, on) {
+      if (!Array.isArray(store.data.rutasActivas)) store.data.rutasActivas = [];
+      var arr = store.data.rutasActivas;
+      var i = arr.indexOf(id);
+      if (on && i < 0) { arr.push(id); store._xp(10); }
+      if (!on && i >= 0) arr.splice(i, 1);
+      store.scheduleSave();
+      return arr.slice();
+    },
+    rutasActivas: function () {
+      if (!Array.isArray(store.data.rutasActivas)) store.data.rutasActivas = [];
+      return store.data.rutasActivas;
+    },
+
     /* ---------- Reutilización de material entre elementos ---------- */
     usoDe: function (tipo, id) {
       var d = store.data, out = { enChistes: 0, enBits: 0, enSetlists: 0, enTextos: 0 };

@@ -46,6 +46,34 @@
       (window.NANARD ? window.NANARD.box('Cada fila es un módulo (o una sesión). El micrófono se enciende al completarlo, la barra cuenta secciones leídas y el texto de la derecha distingue secciones de ejercicios: leer no es practicar, haz ambos.') : '') +
       '<section class="section"><h3>Curso: ' + window.DATA.modulos.length + ' módulos</h3><div class="section-body">' + cabecera + modsHTML + '</div></section>' +
       '<section class="section"><h3>Programa guiado: ' + window.DATA.sesiones.length + ' sesiones</h3><div class="section-body">' + cabecera + sesHTML + '</div></section>' +
+      (function () {
+        var activas = (STORE.rutasActivas ? STORE.rutasActivas() : []).map(function (id) {
+          return (window.RUTAS || []).find(function (r) { return r.id === id; });
+        }).filter(Boolean);
+        if (!activas.length) {
+          return '<section class="section"><h3>Mis rutas</h3><div class="section-body"><p class="muted">No estás siguiendo ninguna ruta todavía. El curso de arriba es el programa completo; las <a href="#/rutas">rutas</a> son recorridos guiados (desde cero, primer mic, por hilos, rescate) que puedes seguir una o varias a la vez.</p></div></section>';
+        }
+        function pctDe(r) {
+          var done = (STORE.data.rutas && STORE.data.rutas[r.id]) || [];
+          var n = r.pasos.filter(function (p) { return done.indexOf(p.k) >= 0; }).length;
+          return { done: n, total: r.pasos.length, pct: Math.round((n / r.pasos.length) * 100) };
+        }
+        function sigDe(r) {
+          var done = (STORE.data.rutas && STORE.data.rutas[r.id]) || [];
+          return r.pasos.filter(function (p) { return done.indexOf(p.k) < 0; })[0] || null;
+        }
+        return '<section class="section"><h3>Mis rutas activas (' + activas.length + ')</h3><div class="section-body">' +
+          activas.map(function (r) {
+            var pr = pctDe(r);
+            var np = sigDe(r);
+            return '<div class="rt-activa"><div class="rt-activa-head">' +
+              '<a href="#/ruta/' + r.id + '"><strong>' + r.emoji + ' ' + UTIL.esc(r.titulo) + '</strong></a>' +
+              '<span class="chip">' + pr.done + '/' + pr.total + ' pasos · ' + pr.pct + ' %</span></div>' +
+              '<div class="rt-bar" role="progressbar" aria-valuenow="' + pr.pct + '" aria-valuemin="0" aria-valuemax="100"><div class="rt-bar-in" style="width:' + pr.pct + '%"></div></div>' +
+              (np ? '<p class="muted">Siguiente paso: <a href="' + (np.tipo === 'Herramienta' ? '#/' + np.ref : '#/modulo/' + np.ref) + '">' + UTIL.esc(np.titulo) + '</a></p>' : '<p class="muted">¡Ruta completa!</p>') +
+              '</div>';
+          }).join('') + '</div></section>';
+      })() +
       '<section class="section"><h3>Resumen</h3><div class="section-body"><ul>' +
       '<li>' + st.numRespuestas + ' respuestas de ejercicios guardadas (' + st.ejercicios + ' ejercicios trabajados)</li>' +
       '<li>' + st.seccionesLeidas + ' secciones marcadas como leídas</li>' +
