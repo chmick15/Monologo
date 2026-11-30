@@ -1202,6 +1202,33 @@
   N.ejemploApertura = ejemploApertura;
   N.ejemploCierre = ejemploCierre;
   N.ejemploPremisa = ejemploPremisa;
+  function estadoEscalada(prev, actual) {
+    return actual > prev ? 'sube' : (actual === prev ? 'igual' : 'baja');
+  }
+  function escaladaHTML(slots, conAviso) {
+    if (!slots || !slots.length) return '<p class="muted">A\u00f1ade chistes a la escalera (paso 1) y aqu\u00ed se ve la escalada de remates con TUS chistes.</p>';
+    var rows = slots.map(function (sl, i) {
+      var c = chisteDeSlot(sl);
+      var rem = (c && c.punchline) || (String(sl.texto || '').split('\n').filter(Boolean).pop() || sl.label);
+      var est = i === 0 ? 'arranque' : estadoEscalada(slots[i - 1].tension, sl.tension);
+      var consejo = est === 'arranque' ? 'Arranque: empieza suave.' : est === 'sube' ? 'Sube: la tensi\u00f3n crece.' : est === 'igual' ? 'Mismo nivel: sube un punto, o es tu remate final.' : 'Baja: el remate m\u00e1s fuerte se queda para el final.';
+      var bar = '';
+      for (var t = 1; t <= 5; t++) bar += '<span class="bit-esc-bar' + (t <= sl.tension ? ' on' : '') + '"></span>';
+      return '<div class="bit-esc-row"><span class="bit-esc-num">' + (i + 1) + '</span>' +
+        '<span class="bit-esc-bars" title="Tensi\u00f3n ' + sl.tension + ' de 5">' + bar + '</span>' +
+        '<span class="bit-esc-lab">' + UTIL.esc(sl.label) + '</span>' +
+        '<span class="bit-esc-rem">\u00ab' + UTIL.esc(recorte(rem, 70)) + '\u00bb</span>' +
+        '<span class="bit-esc-est' + (est === 'baja' ? ' baja' : (est === 'igual' ? ' igual' : '')) + '">' + consejo + '</span></div>';
+    }).join('');
+    var cab = conAviso ? '<h4 class="bit-esc-t">La escalada de remates, con TUS chistes</h4>' : '';
+    if (!conAviso) return cab + '<div class="bit-esc-lista">' + rows + '</div>';
+    var maxT = Math.max.apply(null, slots.map(function (sl) { return sl.tension; }));
+    var aviso = slots[slots.length - 1].tension < maxT
+      ? window.NANARD.box('\u26a0\ufe0f Tu remate con tensi\u00f3n ' + maxT + ' no est\u00e1 al final: el cierre paga el mejor remate. Reordena con \u00abOrdenar por tensi\u00f3n\u00bb o revisa las tensiones.')
+      : window.NANARD.box('Escalada vista con TUS chistes: cada fila es un chiste con su tensi\u00f3n y su remate. Si una fila baja o se queda igual, sube su tensi\u00f3n o c\u00f3rtala; el \u00faltimo remate es el que el p\u00fablico se lleva.');
+    return cab + '<div class="bit-esc-lista">' + rows + '</div>' + aviso;
+  }
+  N.escaladaHTML = escaladaHTML;
 
   N.renderBits = function (view, actions) {
     view.classList.add('nb-flex');
@@ -1239,7 +1266,9 @@
       '<label>Transiciones (el puente entre chistes)' + nanardTip('Recoge el remate anterior y abre la escena siguiente sin explicar el chiste.', 'Y no solo guarda cupones: también discute con el buzón.') + '<textarea id="bit-transiciones" rows="2"></textarea></label>' +
       '<label>Notas (mise en situation, ritmo, objetos…)' + nanardTip('Dónde estás, qué objeto tienes en la mano, a qué ritmo vas: la puesta en escena también se escribe.', 'De pie junto a una silla como si fuera la puerta de casa.') + '<textarea id="bit-notas" rows="2"></textarea></label>' +
       '</fieldset>' +
-      '<fieldset class="origen-box sub"><legend>4 · Escalada de remates y cierre</legend>' +
+      '<fieldset class="origen-box sub"><legend>4 · La escalada de tus chistes y el cierre</legend>' +
+      '<div id="bit-escalada-res"></div>' +
+      window.NANARD.box('La escalada de arriba se actualiza con los chistes que a\u00f1ades en el paso 1: cada fila muestra su remate y su tensi\u00f3n, y el remate m\u00e1s fuerte se queda al final. Las transiciones se escriben all\u00ed mismo, en cada puente: recogen el remate anterior y abren la escena siguiente sin explicar el chiste. Aqu\u00ed solo cierras el bit: duraci\u00f3n, tags, callbacks (eco de un chiste anterior) y la frase de cierre universal.') +
       '<div class="form-grid">' +
       '<label>Duración estimada (min)' + nanardTip('Vacío = se calcula por palabras (~140/min + 30 % de risas).') + '<input id="bit-duracion" type="number" step="0.5" min="0"></label>' +
       '<label>Punchlines' + nanardTip('El remate más fuerte va al final: el bloque debe escalar.') + '<textarea id="bit-punch" rows="2"></textarea></label>' +
@@ -1298,6 +1327,7 @@
             '</div></div>';
         }).join('') + '</div>' +
         '<div class="bit-builder-actions"><button type="button" class="btn btn-ghost btn-sm" data-bit-sort>Ordenar por tensi\u00f3n (escalada)</button></div>' +
+        '<div id="bit-escalada-bit"></div>' +
         ejerciciosBitHTML(slots, ejerciciosBit, terminosDeSlots(slots));
       if (slots.length > 1) {
         html += '<div class="bit-puentes">' + slots.slice(0, -1).map(function (sl, i) {
@@ -1312,6 +1342,7 @@
         '<span class="muted">El texto se monta en el paso 3 y ah\u00ed lo afinas: transiciones, notas, cierre.</span></div>' +
         '<div id="bit-montado-msg"></div>';
       builder.innerHTML = html;
+      refrescarEscalada();
     }
     function textoBitCompuesto() {
       var partes = [];
@@ -1333,6 +1364,12 @@
         var w = UTIL.words(texto);
         st.textContent = 'Texto del bit actualizado: ' + w + ' palabras \u00b7 ~' + (w ? Math.round((w / 140) * 1.3 * 10) / 10 : 0) + ' min estimados.';
       }
+    }
+    function refrescarEscalada() {
+      var inB = view.querySelector('#bit-escalada-bit');
+      if (inB) inB.innerHTML = escaladaHTML(slots, true);
+      var res = view.querySelector('#bit-escalada-res');
+      if (res) res.innerHTML = escaladaHTML(slots, false);
     }
     function chequeoEscalada() {
       if (slots.length < 2) return '';
@@ -1378,7 +1415,7 @@
     });
     builder.addEventListener('change', function (ev) {
       var sel = ev.target.closest('select[data-ten]');
-      if (sel) { slots[parseInt(sel.getAttribute('data-ten'), 10)].tension = parseInt(sel.value, 10); }
+      if (sel) { slots[parseInt(sel.getAttribute('data-ten'), 10)].tension = parseInt(sel.value, 10); refrescarEscalada(); }
     });
     builder.addEventListener('input', function (ev) {
       var ta = ev.target.closest('textarea[data-puente]');
@@ -1394,6 +1431,7 @@
       }
       if (ta || ej) actualizarTextoBit();
     });
+    refrescarEscalada();
     var filtroBt = '';
     var filtroQBt = '';
     var filtroEstadoBt = '';
