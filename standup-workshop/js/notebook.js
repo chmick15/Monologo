@@ -1748,31 +1748,6 @@
   N.estructuraDesdeTexto = estructuraDesdeTexto;
   N.paresDeItem = paresDeItem;
 
-  function estructHTML(t) {
-    var ps = parrafosDe(t.contenido);
-    var est = rolesPorParrafo(t);
-    if (!ps.length) return '<p class="muted">Escribe el contenido arriba y la estructura aparecerá aquí, párrafo a párrafo.</p>';
-    return ps.map(function (p, i) {
-      return '<div class="estr-fila"><span class="estr-num">' + (i + 1) + '</span>' +
-        '<select data-est-i="' + i + '" aria-label="Rol del párrafo">' + ROLES.map(function (r) {
-          return '<option value="' + r + '"' + (est[i] === r ? ' selected' : '') + '>' + (r || 'Sin marcar') + '</option>';
-        }).join('') + '</select>' +
-        '<span class="estr-txt">' + UTIL.esc(p.slice(0, 160)) + (p.length > 160 ? '…' : '') + '</span></div>';
-    }).join('');
-  }
-
-  function vistaFinalHTML(t) {
-    var ps = parrafosDe(t.contenido);
-    var est = rolesPorParrafo(t);
-    return ps.map(function (p, i) {
-      var rol = est[i] || '';
-      if (rol === 'Remate' || rol === 'Tag') return '<p class="estr-remate"><strong>' + UTIL.esc(p) + '</strong></p>';
-      if (rol === 'Acting' || rol === 'Act-out') return '<p class="estr-acting">(' + UTIL.esc(p) + ')</p>';
-      if (rol === 'Nota escénica') return '<p class="estr-nota">[' + UTIL.esc(p) + ']</p>';
-      return '<p>' + UTIL.esc(p) + '</p>';
-    }).join('');
-  }
-
   function diffPalabras(viejo, nuevo) {
     var MAX = 2500;
     var a = String(viejo || '').trim().split(/\s+/).filter(Boolean);
@@ -1863,15 +1838,20 @@
   function composicionHTML(t) {
     var ps = parrafosDe(t.contenido);
     var est = rolesPorParrafo(t);
-    if (!ps.length) return '<p class="muted">Escribe el contenido y aqu\u00ed ver\u00e1s su composici\u00f3n, p\u00e1rrafo a p\u00e1rrafo, con la tipograf\u00eda de cada rol.</p>';
+    if (!ps.length) return '<p class="muted">Escribe el contenido y aquí verás su composición, párrafo a párrafo: elige la pastilla de cada uno en su desplegable.</p>';
     return '<div class="comp-texto">' + ps.map(function (pp, i) {
       var rol = est[i] || '';
-      var clsChip = rol === 'Remate' ? ' comp-remate' : rol === 'Acting' ? ' comp-acting' : rol === 'Nota esc\u00e9nica' ? ' comp-nota' : rol ? ' comp-prep' : ' comp-nada';
-      var clsP = rol === 'Remate' ? ' comp-p-remate' : rol === 'Acting' ? ' comp-p-acting' : rol === 'Nota esc\u00e9nica' ? ' comp-p-nota' : '';
+      var clsChip = rol === 'Remate' ? ' comp-remate' : rol === 'Acting' ? ' comp-acting' : rol === 'Nota escénica' ? ' comp-nota' : rol ? ' comp-prep' : ' comp-nada';
+      var clsP = rol === 'Remate' ? ' comp-p-remate' : rol === 'Acting' ? ' comp-p-acting' : rol === 'Nota escénica' ? ' comp-p-nota' : '';
       var col = rolColor(rol);
       var chipSt = col ? ' style="background:' + col + '"' : '';
       var pSt = col ? ' style="border-left-color:' + col + '"' : '';
-      return '<p class="comp-p' + clsP + '"' + pSt + '><span class="comp-chip pastilla-chip' + clsChip + '"' + chipSt + '>' + (rol || 'sin marcar') + '</span><span>' + UTIL.esc(pp) + '</span></p>';
+      var sel = '<select class="comp-select" data-est-i="' + i + '" aria-label="Pastilla del párrafo ' + (i + 1) + '">' + ROLES.map(function (r) {
+        return '<option value="' + r + '"' + (rol === r ? ' selected' : '') + '>' + (r || 'Sin marcar') + '</option>';
+      }).join('') + '</select>';
+      return '<div class="comp-p' + clsP + '"' + pSt + '><div class="comp-cab"><span class="estr-num">' + (i + 1) + '</span>' +
+        '<span class="comp-chip pastilla-chip' + clsChip + '"' + chipSt + '>' + (rol || 'sin marcar') + '</span>' + sel + '</div>' +
+        '<span class="comp-txt">' + UTIL.esc(pp) + '</span></div>';
     }).join('') + '</div>';
   }
 
@@ -1908,7 +1888,7 @@
       etqDatalist() +
       '</div>' +
       '<label>Contenido (leer en voz alta mientras escribes: es la prueba definitiva)<span class="hl-wrap"><pre id="ed-hl" class="hl-back mono" aria-hidden="true"></pre><textarea id="ed-contenido" class="mono" rows="18">' + UTIL.esc(t.contenido) + '</textarea></span></label>' +
-      '<div class="an-toolbar no-print" id="ed-pastillas"><span class="muted">Selecciona un trozo de texto y elige su pastilla (Nanard te sugiere una):</span>' +
+      '<div class="an-toolbar no-print" id="ed-pastillas"><span class="muted">Colócate en un párrafo del texto y pulsa su pastilla (Nanard te sugiere una); también puedes cambiarla en «Cómo está construido el texto»:</span>' +
       '<div class="an-pastillas">' + (window.ANALYSIS ? window.ANALYSIS.TIPOS : []).map(function (tp) {
         return '<button type="button" class="pastilla an-pick" data-anpick="' + tp.key + '" style="background:' + tp.color + '">' + UTIL.esc(tp.nombre) + '</button>';
       }).join('') + '</div>' +
@@ -2026,6 +2006,7 @@
     }, 400));
 
     (function () {
+      var parrafoActivo = -1;
       function parrafoDeSeleccion() {
         var pos = contenido.selectionStart != null ? contenido.selectionStart : 0;
         var hasta = contenido.value.slice(0, pos);
@@ -2071,8 +2052,12 @@
         view.querySelectorAll('.an-pick').forEach(function (b) { b.classList.toggle('sug', b.getAttribute('data-anpick') === key); });
         if (sug) sug.innerHTML = t ? 'Nanard sugiere <span class="pastilla" style="background:' + t.color + '">' + UTIL.esc(t.nombre) + '</span> para este párrafo (' + window.ANALYSIS.LEYENDA[key] + ')' : '';
       }
-      contenido.addEventListener('mouseup', pintarSugerencia);
-      contenido.addEventListener('keyup', pintarSugerencia);
+      function recordActivo() { parrafoActivo = parrafoDeSeleccion(); }
+      contenido.addEventListener('mouseup', function () { recordActivo(); pintarSugerencia(); });
+      contenido.addEventListener('keyup', function () { recordActivo(); pintarSugerencia(); });
+      contenido.addEventListener('focus', recordActivo);
+      contenido.addEventListener('click', recordActivo);
+      contenido.addEventListener('input', recordActivo);
       view.querySelectorAll('[data-anpick]').forEach(function (b) {
         b.addEventListener('click', function () {
           var key = b.getAttribute('data-anpick');
@@ -2081,7 +2066,8 @@
           var rolNombre = { setup: 'Preparación', actout: 'Acting', pausa: 'Nota escénica' }[key] || t2.nombre;
           var t2 = STORE.data.textos.find(function (x) { return x.id === id; });
           var est = rolesPorParrafo(t2);
-          var i = parrafoDeSeleccion();
+          var i = parrafoActivo >= 0 ? parrafoActivo : parrafoDeSeleccion();
+          parrafoActivo = i;
           if (i < 0) { UTIL.toast('Coloca el cursor dentro de un párrafo para marcarlo.', 'err'); return; }
           var ya = est[i] === rolNombre;
           anclarRol(t2, i, ya ? '' : rolNombre);

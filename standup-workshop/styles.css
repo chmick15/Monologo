@@ -1742,11 +1742,15 @@ body.tema-oscuro .etq-chip.etq-add.on { color: #10130d; font-weight: 600; }
 .bit-check-prev { flex-basis: 100%; }
 
 .comp-texto { display: grid; gap: .45rem; margin-top: .6rem; }
+.comp-cab { display: flex; align-items: center; gap: .45rem; flex-wrap: wrap; margin-bottom: .3rem; }
+.comp-cab .estr-num { font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
+.comp-select { width: auto; max-width: 13rem; margin: 0; font-size: .72rem; padding: .12rem .3rem; }
+.comp-txt { display: block; color: var(--ink); line-height: 1.55; }
 .comp-p { margin: 0; padding: .45rem .6rem; border-radius: 8px; background: var(--bg-card); border: 1px solid var(--line); }
 .comp-p-remate { border-left: 4px solid #c62828; }
-.comp-p-remate span:last-child { font-weight: 700; }
+.comp-p-remate .comp-txt { font-weight: 700; }
 .comp-p-acting { border-left: 4px solid #b8860b; }
-.comp-p-acting span:last-child { font-style: italic; }
+.comp-p-acting .comp-txt { font-style: italic; }
 .comp-p-nota { border-left: 4px solid #7a7a7a; opacity: .75; }
 .comp-chip { display: inline-block; font-size: .68rem; font-weight: 600; border-radius: 999px; padding: .05rem .5rem; margin-right: .5rem; vertical-align: middle; background: var(--line); }
 .comp-remate { background: #c62828; color: #fff; }
