@@ -114,6 +114,17 @@ window.RUTAS.push(
       (on ? '\u2713 Siguiendo (dejar de seguir)' : '+ Seguir este camino') + '</button>';
   }
 
+  function estadoModuloHTML(p) {
+    if (p.tipo === 'Herramienta') return '';
+    var m = (window.DATA.modulos || []).filter(function (x) { return x.id === p.ref; })[0];
+    if (!m) return '';
+    var leidas = m.secciones.filter(function (sx, i2) { return STORE.isLeido(m.id + '-sec' + i2); }).length;
+    var ejs = m.ejercicios.filter(function (e) { return (STORE.getEx(e.id).respuestas || []).length; }).length;
+    return '<p class="rt-mod-estado"><span class="chip' + (STORE.isModuloDone(m.id) ? ' chip-mod-ok' : '') + '">Lecciones ' + leidas + '/' + m.secciones.length + '</span> ' +
+      '<span class="chip">Ejercicios ' + ejs + '/' + m.ejercicios.length + '</span>' +
+      (STORE.isModuloDone(m.id) ? ' <span class="chip chip-mod-ok">\u2713 m\u00f3dulo validado</span>' : '') + '</p>';
+  }
+
   function siguientePaso(r) {
     var done = (STORE.data.rutas && STORE.data.rutas[r.id]) || [];
     return r.pasos.filter(function (x) { return done.indexOf(x.k) < 0; })[0] || null;
@@ -137,7 +148,11 @@ window.RUTAS.push(
   }
 
   V.render = function (view, actions) {
-    var cards = window.RUTAS.map(function (r) {
+    var activas = STORE.rutasActivas().map(function (id) {
+      return window.RUTAS.find(function (r) { return r.id === id; });
+    }).filter(Boolean);
+    var idsActivas = activas.map(function (r) { return r.id; });
+    function cardDe(r) {
       var pr = progreso(r.id, r.pasos);
       return '<div class="card rt-card">' +
         '<a class="rt-card-link" href="#/ruta/' + r.id + '">' +
@@ -145,22 +160,31 @@ window.RUTAS.push(
         '<div><h3>' + r.titulo + '</h3><p class="muted">' + r.duracion + '</p></div></div>' +
         '<p>' + r.sub + '</p>' +
         '<div class="rt-bar" role="progressbar" aria-valuenow="' + pr.pct + '" aria-valuemin="0" aria-valuemax="100"><div class="rt-bar-in" style="width:' + pr.pct + '%"></div></div>' +
-        '<p class="muted">' + pr.done + ' de ' + pr.total + ' pasos completados' + (pr.pct === 100 ? ' \u00b7 \u00a1ruta completa!' : '') + '</p>' +
+        '<p class="muted">' + pr.done + ' de ' + pr.total + ' pasos completados' + (pr.pct === 100 ? ' \u00b7 \u00a1camino completo!' : '') + '</p>' +
         '</a>' + btnSeguir(r) + '</div>';
-    }).join('');
-    var activas = STORE.rutasActivas().map(function (id) {
-      return window.RUTAS.find(function (r) { return r.id === id; });
-    }).filter(Boolean);
+    }
+    var resto = window.RUTAS.filter(function (r) { return idsActivas.indexOf(r.id) < 0; });
+    var terminados = resto.filter(function (r) { return progreso(r.id, r.pasos).pct === 100; });
+    var empezados = resto.filter(function (r) { var pr = progreso(r.id, r.pasos); return pr.pct > 0 && pr.pct < 100; });
+    var nuevos = resto.filter(function (r) { return progreso(r.id, r.pasos).pct === 0; });
+    function grupo(titulo, lista, desc) {
+      if (!lista.length) return '';
+      return '<section class="section rt-grupo"><h3>' + titulo + '</h3><p class="muted">' + desc + '</p>' +
+        '<div class="card-grid">' + lista.map(cardDe).join('') + '</div></section>';
+    }
     var misCaminos = activas.length
       ? '<section class="section rt-activas"><h3>Mis caminos activos (' + activas.length + ')</h3><div class="section-body">' +
-        '<p class="muted">Puedes seguir varias a la vez: cada una avanza a su ritmo y su progreso aparece en <a href="#/recorrido">Mi recorrido</a>.</p>' +
+        '<p class="muted">Puedes seguir varias a la vez: el progreso se actualiza aquí y cada camino tiene su propia sección en el menú lateral.</p>' +
         activas.map(tarjetaActiva).join('') + '</div></section>'
       : '';
     view.innerHTML =
       '<header class="page-head"><p class="page-kicker">Aprender</p><h2>Caminos de aprendizaje</h2>' +
       '<p class="page-sub">El mismo taller, cuatro maneras de recorrerlo: por módulo, por objetivo, por hilo temático (los "colores" del método de Pugliese y D\'Agostino) o por necesidad. Cada camino marca hitos verificables: al cerrar un paso, ya tienes algo hecho.</p></header>' +
       misCaminos +
-      '<div class="card-grid">' + cards + '</div>' +
+      grupo('Empezados (a medias)', empezados, 'Ya les diste pasos: retómalos donde los dejaste.') +
+      grupo('Terminados', terminados, 'Camino completo: puedes repetirlos como repaso o dejar de seguirlos.') +
+      grupo('Para empezar', nuevos, 'Sin ningún paso hecho: elige uno y sigue su primera semana.') +
+      '<div class="card-grid" id="rt-resto" hidden></div>' +
       '<section class="section"><h3>La cadena de práctica</h3><div class="section-body">' +
       '<p>Cualquier ruta se sostiene sobre lo mismo: no romper la cadena. Marca tus días de práctica (aunque sean los dos minutos de Nihill) en <a href="#/evolucion">Mi evolución</a>; la cadena se dibuja sola.</p>' +
       '</div></section>';
@@ -170,7 +194,14 @@ window.RUTAS.push(
         var id = this.getAttribute('data-seguir-ruta');
         var on = STORE.rutasActivas().indexOf(id) < 0;
         STORE.seguirRuta(id, on);
-        UTIL.toast(on ? 'Camino añadido a tus caminos activos.' : 'Camino quitado de tus caminos activos.');
+        if (on) {
+          var primera = window.RUTAS.filter(function (x) { return x.id === id; })[0];
+          var p0 = primera && primera.pasos && primera.pasos[0];
+          UTIL.toast('\uD83E\uDDBE Nanard: camino añadido. Ya tienes su sección en el menú con todos sus pasos.' + (p0 ? ' Primera parada: ' + p0.titulo + '.' : ''));
+        } else {
+          UTIL.toast('Camino quitado de tus caminos activos.');
+        }
+        if (window.APP && window.APP.injectNavCaminos) window.APP.injectNavCaminos();
         V.render(view, actions);
       });
     });
@@ -192,6 +223,7 @@ window.RUTAS.push(
         '<h4><a href="' + linkDe(p) + '">' + p.titulo + '</a></h4>' +
         '<p>' + p.accion + '</p>' +
         '<p class="rt-hito"><strong>Hito:</strong> ' + p.hito + '</p>' +
+        estadoModuloHTML(p) +
         '</div></div>';
     }).join('');
     view.innerHTML =
@@ -201,7 +233,7 @@ window.RUTAS.push(
       '<section class="section"><h3>Progreso: ' + pr.done + ' de ' + pr.total + '</h3><div class="section-body">' +
       '<div class="rt-bar big" role="progressbar" aria-valuenow="' + pr.pct + '" aria-valuemin="0" aria-valuemax="100"><div class="rt-bar-in" style="width:' + pr.pct + '%"></div></div>' +
       '<div class="nb-actions rt-head-actions">' + btnSeguir(r) + (siguientePaso(r) ? '<span class="muted">Siguiente paso: ' + UTIL.esc(siguientePaso(r).titulo) + '</span>' : '<span class="muted">\u00a1Camino completo, bravo!</span>') + '</div>' +
-      (esActiva(r.id) ? '' : '<p class="muted">Este camino no está en tus caminos activos: puedes consultarlo igualmente, o seguirlo para verlo en Mi recorrido.</p>') +
+      (esActiva(r.id) ? '' : '<p class="muted">Este camino no está en tus caminos activos: puedes consultarlo igualmente, o seguirlo para verlo en el men\u00fa.</p>') +
       '</div></section>' +
       '<div class="rt-lista">' + filas + '</div>' +
       '<section class="section"><h3>Cómo usar esta ruta</h3><div class="section-body">' +
@@ -225,7 +257,14 @@ window.RUTAS.push(
         var id = this.getAttribute('data-seguir-ruta');
         var on = STORE.rutasActivas().indexOf(id) < 0;
         STORE.seguirRuta(id, on);
-        UTIL.toast(on ? 'Camino añadido a tus caminos activos.' : 'Camino quitado de tus caminos activos.');
+        if (on) {
+          var primera = window.RUTAS.filter(function (x) { return x.id === id; })[0];
+          var p0 = primera && primera.pasos && primera.pasos[0];
+          UTIL.toast('\uD83E\uDDBE Nanard: camino añadido. Ya tienes su sección en el menú con todos sus pasos.' + (p0 ? ' Primera parada: ' + p0.titulo + '.' : ''));
+        } else {
+          UTIL.toast('Camino quitado de tus caminos activos.');
+        }
+        if (window.APP && window.APP.injectNavCaminos) window.APP.injectNavCaminos();
         V.renderRuta(arg, view, actions);
       });
     });

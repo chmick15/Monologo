@@ -110,11 +110,11 @@
   /* ================= Navegación ================= */
   var ROUTES = {
     'inicio': function (a) { A.renderInicio(view, a); },
-    'recorrido': function (a) { PROGRESS.renderRecorrido(view, a); },
+    'recorrido': function (a) { COURSE.renderCurso(view); },
     'curso': function (a) { COURSE.renderCurso(view); },
     'glosario': function (a) { GLOSARIOVIEW.render(view, a); },
     'modulo': function (a, arg) { var mm = window.DATA.modulos.find(function (x) { return x.id === arg || x.slug === arg; }); COURSE.renderModulo(mm ? mm.id : arg, view, a); },
-    'sesiones': function (a) { PROGRESS.renderRecorrido(view, a); },
+    'sesiones': function (a) { COURSE.renderCurso(view); },
     'sesion': function (a, arg) { COURSE.renderSesion(arg, view, a); },
     'creatividad': function (a) { CREATIVITY.render(view, a); },
     'ideas': function (a) { NOTEBOOK.renderIdeas(view, a); },
@@ -255,7 +255,7 @@
       ['5 min de notas: qué frase aterrizó, cuál sobra.']
     ], aviso: '30 minutos es el bloque mínimo para un bit de verdad. Si llevas días sin escribir, empieza aquí y no por leer teoría.' },
     60: { plan: [
-      ['Haz una <a href="#/recorrido">sesión guiada</a> completa (o dos lecciones + ejercicios de tu módulo).'],
+      ['Haz una <a href="#/curso">sesión guiada</a> completa (o dos lecciones + ejercicios de tu módulo).'],
       ['Analiza lo que salió con el <a href="#/analisis">analizador de textos</a> (15 min).'],
       ['Cierra exportando una copia y marca tu día en la <a href="#/evolucion">cadena de práctica</a>.']
     ], aviso: 'Una hora es una sesión completa de taller: entra con agua y sal con material guardado. Nanard revisa tu cuaderno al final.' }
@@ -274,7 +274,6 @@
     var cant = aj.objetivoCant || 10;
     var hecho = aj.objetivoTipo === 'ejercicios' ? (st.hoy.ej || 0) : (st.hoy.min || 0);
     var pctObj = Math.min(100, Math.round((hecho / cant) * 100));
-    var mision = STORE.getMision();
     var ultimo = STORE.data.ultimo;
 
     viewEl.innerHTML =
@@ -288,11 +287,26 @@
       '<section class="section home-presentacion"><h3>\uD83E\uDDBE Presentación del taller</h3><div class="section-body">' +
       '<p>Nanard, tu compañero de taller (el del béret caqui), te presenta en dos minutos cómo funciona todo esto:</p>' +
       '<div class="nb-actions"><button type="button" class="btn" data-tour-nanard>\uD83E\uDDFE Ver la presentación de la aplicación</button>' +
-      '<a class="btn btn-ghost" href="#/recorrido">Explorar el taller por mi cuenta</a></div>' +
+      '<a class="btn btn-ghost" href="#/curso">Hojea los cursos por mi cuenta</a></div>' +
       '<p class="muted">El taller tiene cuatro partes: <strong>Aprender</strong> (caminos y curso con lecciones y ejercicios), <strong>Cuaderno</strong> (ideas → chistes → bits → textos, con personas escénicas), <strong>Herramientas</strong> (analizador, set lists, Joke Web) y <strong>Seguimiento</strong> (evolución, estadísticas, carrera). Tu perfil y tu contraseña local se crean al llegar por primera vez o en Ajustes.</p>' +
       '</div></section>' +
 
-      /* 2) Propuesta para empezar a escribir, según el tiempo disponible */
+      /* 2) Sumario del taller (guía de páginas), arriba para orientar */
+      (window.NANARD ? '<section class="section nav-guia"><h3>📁 Sumario del taller: qué hay en cada parte</h3><div class="section-body">' +
+      '<button type="button" class="btn btn-ghost" data-tour-nanard>🧾 Presentación guiada por Nanard</button>' +
+      '<details class="nav-guia-det"><summary>Abrir el sumario de páginas</summary>' +
+      '<dl class="nav-guia-lista">' +
+      '<dt><a href="#/rutas">Caminos (primera parada)</a></dt><dd>Recorridos con hitos: desde cero, primer mic, hilos de Pugliese, rescate. Sigue uno o varios a la vez; al seguir uno, su nombre aparece en el menú con sus pasos y Nanard te avisa.</dd>' +
+      '<dt><a href="#/curso">Cursos: módulos + sesiones</a></dt><dd>Cada módulo = <strong>lecciones teóricas</strong> (desplegables, con sus ejercicios para hacer ahí mismo) + <strong>ejercicios prácticos</strong>. Arriba hay un <strong>buscador de temas</strong> para consultar cualquier sujeto; las sesiones guiadas viven aquí también.</dd>' +
+      '<dt><a href="#/creatividad">Creatividad diaria</a></dt><dd>Ejercicios cortos en cards con buscador y filtros (pendientes, hechos, favoritos) para calentar o escribir sin plan.</dd>' +
+      '<dt><a href="#/ideas">Cuaderno: ideas → chistes → bits → textos</a></dt><dd>La jerarquía de tu material. Cada nivel se alimenta del anterior y las etiquetas son reutilizables en todo el cuaderno.</dd>' +
+      '<dt><a href="#/analisis">Herramientas</a></dt><dd>Analizador de textos, set lists con curva de energía y Joke Web (telaraña de Sally Holloway).</dd>' +
+      '<dt><a href="#/evolucion">Seguimiento</a></dt><dd>Mi evolución, estadísticas, XP con niveles y logros, bibliografía.</dd>' +
+      '</dl>' +
+      '<p class="muted">Regla de Nanard: para aprender, caminos o cursos; para escribir, un plan de tiempo aquí abajo o un ejercicio libre; para consultar, el buscador de temas de Cursos (o Ctrl/Cmd + K, frases completas).</p>' +
+      '</details></div></section>' : '') +
+
+      /* 3) Propuesta para empezar a escribir, según el tiempo disponible */
       '<section class="section escribir-hoy"><h3>\uD83C\uDFA4 ¿Cuánto tiempo tienes ahora mismo?</h3><div class="section-body">' +
       '<div class="tiempos-row no-print">' +
       [5, 10, 20, 30, 60].map(function (mm) {
@@ -340,31 +354,8 @@
       '<a class="btn btn-ghost" href="#/ideas">Abrir el cuaderno</a></article>' +
       '</div>' +
 
-      /* 4) Misión semanal */
-      '<section class="section mision-semanal"><h3>\uD83C\uDFAF Misión semanal \u00b7 ' + UTIL.esc(mision.semana || '') + '</h3><div class="section-body">' +
-      mision.pasos.map(function (p, i) {
-        return '<label class="mision-paso' + (p.done ? ' done' : '') + '"><input type="checkbox" data-mision="' + i + '"' + (p.done ? ' checked' : '') + '> <span><strong>' + UTIL.esc(p.t) + '</strong> <em class="muted">' + UTIL.esc(p.pista || '') + '</em></span></label>';
-      }).join('') +
-      '<p class="muted">Se renuevan cada semana y se generan con tus propios temas. Cada paso completado: +10 XP.</p>' +
-      '</div></section>' +
 
-      /* 5) Sumario del taller (guía de páginas) */
-      (window.NANARD ? '<section class="section nav-guia"><h3>\uD83D\uDCC2 Sumario del taller: qué hay en cada parte</h3><div class="section-body">' +
-      '<button type="button" class="btn btn-ghost" data-tour-nanard>\uD83E\uDDFE Presentación guiada por Nanard</button>' +
-      '<details class="nav-guia-det"><summary>Abrir el sumario de páginas</summary>' +
-      '<dl class="nav-guia-lista">' +
-      '<dt><a href="#/rutas">Caminos (primera parada)</a></dt><dd>Recorridos con hitos: desde cero, primer mic, hilos de Pugliese, rescate. Sigue uno o varios a la vez; al seguir uno, su nombre aparece en el menú con sus pasos.</dd>' +
-      '<dt><a href="#/curso">Curso (módulos)</a></dt><dd>Cada módulo = <strong>lecciones teóricas</strong> (desplegables, se validan al estudiarlas) + <strong>ejercicios prácticos</strong>. Al validar todas las lecciones, el módulo queda validado.</dd>' +
-      '<dt><a href="#/recorrido">Explorar y consultar</a></dt><dd>Consulta libre de módulos y sesiones con <strong>buscador de temas</strong>: escribe un tema (vecinos, familia, trabajo…) y salta directo.</dd>' +
-      '<dt><a href="#/creatividad">Creatividad diaria</a></dt><dd>Ejercicios cortos con filtros (pendientes, hechos, favoritos) para calentar o escribir sin plan.</dd>' +
-      '<dt><a href="#/ideas">Cuaderno: ideas → chistes → bits → textos</a></dt><dd>La jerarquía de tu material. Cada nivel se alimenta del anterior y las etiquetas son reutilizables en todo el cuaderno.</dd>' +
-      '<dt><a href="#/analisis">Herramientas</a></dt><dd>Analizador de textos, set lists con curva de energía y Joke Web (telaraña de Sally Holloway).</dd>' +
-      '<dt><a href="#/evolucion">Seguimiento</a></dt><dd>Mi evolución, estadísticas, XP con niveles y logros, bibliografía.</dd>' +
-      '</dl>' +
-      '<p class="muted">Regla de Nanard: para aprender, caminos o curso; para escribir, un plan de tiempo arriba o un ejercicio libre; para consultar, el buscador (Ctrl/Cmd + K, frases completas).</p>' +
-      '</details></div></section>' : '') +
-
-      /* 6) Sugerencias de Nanard sobre el material */
+      /* 4) Sugerencias de Nanard sobre el material */
       (function () {
         var sugs = window.NANARD ? window.NANARD.sugerencias() : [];
         if (!sugs.length) return '';
@@ -408,12 +399,6 @@
       window.__sorprendeme = true;
       if (window.location.hash === '#/creatividad') CREATIVITY.render(viewEl, actionsEl);
       else window.location.hash = '#/creatividad';
-    });
-    viewEl.querySelectorAll('[data-mision]').forEach(function (cb) {
-      cb.addEventListener('change', function () {
-        STORE.toggleMisionPaso(parseInt(this.getAttribute('data-mision'), 10));
-        A.renderInicio(viewEl, actionsEl);
-      });
     });
 
     EXPORTER.mount(actionsEl, { type: 'progreso', titulo: 'Resumen de progreso' });
@@ -1004,6 +989,11 @@
     window.addEventListener('hashchange', route);
     route();
     refreshProgress();
+    var splash = document.getElementById('splash');
+    if (splash) {
+      splash.classList.add('splash-out');
+      setTimeout(function () { if (splash.parentNode) splash.parentNode.removeChild(splash); }, 450);
+    }
     if (window.NANARD && window.NANARD.init) window.NANARD.init();
     if (STORE.data.perfil.passHash) { showLock(); return; }
     if (!STORE.data.perfil.nombre && !hayContenido()) showOnboarding();
@@ -1061,7 +1051,7 @@
       '<dt>📚 Aprender</dt><dd>El curso: 20 módulos en 4 fases. Cada módulo muestra sus <strong>lecciones teóricas</strong> y sus <strong>ejercicios</strong> (cada lección enlaza los suyos). Los módulos se combinan en <strong>caminos</strong> de aprendizaje; puedes seguir uno o varios a la vez.</dd>' +
       '<dt>📝 Cuaderno</dt><dd>La jerarquía de tu material: <strong>Idea → Chiste → Bit → Texto</strong>. Cada nivel se alimenta del anterior: en el editor de textos arrastras chistes y bits, eliges la persona escénica que narra y qué rasgos de su personalidad usas.</dd>' +
       '<dt>🔎 Herramientas</dt><dd><strong>Analizador</strong> (estructura con pastillas de colores; puedes importar textos de tu cuaderno), <strong>Set lists</strong> (orden del show con curva de energía y exportación con textos y remates en negrita), <strong>Joke Web</strong> (telaraña de asociaciones de Sally Holloway) y los <strong>caminos</strong>.</dd>' +
-      '<dt>📈 Seguimiento</dt><dd>Mi recorrido, cadena de práctica, gráficas de evolución, estadísticas, XP con niveles y logros, diploma en PDF.</dd>' +
+      '<dt>📈 Seguimiento</dt><dd>Cadena de práctica, gráficas de evolución, estadísticas, XP con niveles y logros, diploma en PDF.</dd>' +
       '<dt>🔍 Buscador</dt><dd>Ctrl/Cmd + K: busca <strong>frases completas</strong> en tu material y en todo el curso, sin acentos. Cuanto más exacta la secuencia, mejores resultados.</dd>' +
       '</dl>' +
       '<p class=\"muted\">El menú lateral arranca cerrado y se despliega por secciones al entrar en cada parte. Todo se guarda en local: exporta copias en Ajustes.</p>' +

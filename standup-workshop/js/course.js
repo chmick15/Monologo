@@ -23,11 +23,26 @@
     return Math.round((leidas / secs) * 100);
   }
 
+  function normTxt(t) {
+    return String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  }
+
+  function blobModulo(m) {
+    var t = m.titulo + ' ' + m.sub + ' ' + m.objetivo + ' ' + m.comoUsarlo + ' ' + m.resultado;
+    m.secciones.forEach(function (s) { t += ' ' + s.t + ' ' + String(s.h || '').replace(/<[^>]+>/g, ' '); });
+    return normTxt(t);
+  }
+
   C.renderCurso = function (view) {
     var mods = window.DATA.modulos;
-    var html = '<header class="page-head"><p class="page-kicker">Curso completo</p>' +
-      '<h2>' + mods.length + ' módulos, de la materia prima al escenario</h2>' +
-      '<p class="page-sub">Cada módulo = lecciones teóricas + ejercicios prácticos (cada lección enlaza sus ejercicios y cada ejercicio señala su lección). Los módulos se combinan en los caminos de aprendizaje. Puedes volver a cualquier ejercicio: se repite sin perder el historial.</p></header>' +
+    var ses = window.DATA.sesiones;
+    var html = '<header class="page-head"><p class="page-kicker">Aprender · Cursos</p>' +
+      '<h2>' + mods.length + ' módulos y ' + ses.length + ' sesiones, de la materia prima al escenario</h2>' +
+      '<p class="page-sub">Cada módulo = lecciones teóricas + ejercicios prácticos (cada lección trae sus ejercicios para hacer ahí mismo y cada ejercicio señala su lección). Los módulos se combinan en los caminos de aprendizaje.</p></header>' +
+      '<section class="section curso-buscar"><h3>Buscador de temas y sujetos</h3><div class="section-body">' +
+      '<input id="curso-q" class="in" type="search" placeholder="Tema o sujeto: vecinos, familia, trabajo, miedo, impro…" aria-label="Buscar tema en los cursos">' +
+      '<p class="muted" id="curso-q-info">Escribe un tema y se quedan solo los módulos y sesiones que lo tratan (sin acentos, en títulos y contenido). También tienes el buscador global con Ctrl/Cmd + K.</p>' +
+      '</div></section>' +
       FASES.map(function (f) {
         var enFase = mods.filter(function (m) { return m.num >= f.desde && m.num <= f.hasta; });
         if (!enFase.length) return '';
@@ -46,8 +61,47 @@
               '<p class="module-meta">' + m.secciones.length + ' secciones de teoría · ' + m.ejercicios.length + ' ejercicios interactivos</p>' +
               '<a class="btn" href="#/modulo/' + (m.slug || m.id) + '">Abrir el módulo</a></div></details>';
           }).join('') + '</div></section>';
-      }).join('');
+      }).join('') +
+      '<section class="section" id="curso-sesiones"><h3>Sesiones guiadas (' + ses.length + ')</h3>' +
+      '<p class="muted">Recorridos secuenciales con teoría, ejercicios y autoevaluación. La sesión 1 es el taller completo (90–120 min); las demás son de consolidación.</p>' +
+      '<div class="session-list">' + ses.map(function (s, i) {
+        var hecha = STORE.isSesionDone(s.id);
+        return '<details class="module-card session-card" data-ses-id="' + s.id + '"><summary>' +
+          '<span class="module-num">' + (i + 1) + '</span>' +
+          '<span class="module-titles"><strong>' + UTIL.esc(s.titulo) + '</strong><em>' + UTIL.esc(s.duracion) + ' · ' + s.ejercicios.length + ' ejercicios</em></span>' +
+          '<span class="module-pct">' + (hecha ? '✓' : 'Pendiente') + '</span></summary>' +
+          '<div class="module-body"><p>' + s.objetivos.map(function (o) { return '• ' + o; }).join('<br>') + '</p>' +
+          '<a class="btn" href="#/sesion/' + s.id + '">Abrir la sesión</a></div></details>';
+      }).join('') + '</div></section>';
     view.innerHTML = html;
+
+    var input = view.querySelector('#curso-q');
+    function filtrar() {
+      var q = normTxt(input.value.trim());
+      var visibles = 0;
+      mods.forEach(function (m) {
+        var hit = !q || blobModulo(m).indexOf(q) !== -1;
+        var card = view.querySelector('#mod-' + m.id);
+        if (card) { card.hidden = !hit; if (hit) visibles++; }
+      });
+      view.querySelectorAll('.section.fase').forEach(function (sec) {
+        var abiertas = Array.prototype.filter.call(sec.querySelectorAll('.module-card'), function (c) { return !c.hidden; }).length;
+        sec.hidden = q ? abiertas === 0 : false;
+      });
+      var visSes = 0;
+      ses.forEach(function (s) {
+        var blob = normTxt(s.titulo + ' ' + (s.descripcion || '') + ' ' + (s.objetivo || '') + ' ' + (s.resultado || ''));
+        (s.ejercicios || []).forEach(function (ex) { blob += ' ' + normTxt(ex.titulo || ''); });
+        (s.teoria || []).forEach(function (t) { blob += ' ' + normTxt(t.t + ' ' + String(t.h || '').replace(/<[^>]+>/g, ' ')); });
+        var card = view.querySelector('[data-ses-id="' + s.id + '"]');
+        if (card) { card.hidden = q && blob.indexOf(q) === -1; if (!card.hidden) visSes++; }
+      });
+      view.querySelector('#curso-sesiones').hidden = q ? visSes === 0 : false;
+      view.querySelector('#curso-q-info').textContent = q
+        ? 'Resultados para «' + input.value.trim() + '»: ' + visibles + ' módulo(s) y ' + visSes + ' sesión(es).'
+        : 'Escribe un tema y se quedan solo los módulos y sesiones que lo tratan (sin acentos, en títulos y contenido). También tienes el buscador global con Ctrl/Cmd + K.';
+    }
+    input.addEventListener('input', UTIL.debounce(filtrar, 150));
   };
 
   /* ================= Módulo ================= */
@@ -58,6 +112,25 @@
     return 'Tiempo que te pido para este módulo: unos ' + total + ' min (' + minLecc + ' de lecciones + ' + minEj + ' de ejercicios). ' +
       'Si tienes menos, haz una lección y UN ejercicio. No cierres el taller sin haber escrito al menos tres frases: leer solo no escribe el monólogo por ti.';
   }
+  function abrirTermPopup(g) {
+    var viejo = document.getElementById('term-popup');
+    if (viejo) viejo.remove();
+    var ov = document.createElement('div');
+    ov.id = 'term-popup';
+    ov.className = 'term-popup-overlay';
+    ov.innerHTML = '<div class="term-popup-card" role="dialog" aria-modal="true" aria-label="' + UTIL.esc(g.t) + '">' +
+      '<p class="page-kicker">Término del módulo</p>' +
+      '<h3>' + UTIL.esc(g.t) + '</h3>' +
+      '<p class="term-def">' + UTIL.esc(g.def) + '</p>' +
+      '<p class="muted">Categoría: ' + UTIL.esc(g.cat) + ' · también está en el <a href="#/glosario" data-term-ir>glosario completo</a>.</p>' +
+      '<div class="nb-actions"><button type="button" class="btn" data-term-cerrar>Cerrar y volver al contenido</button></div>' +
+      '</div>';
+    document.body.appendChild(ov);
+    ov.querySelector('[data-term-cerrar]').addEventListener('click', function () { ov.remove(); });
+    ov.querySelector('[data-term-ir]').addEventListener('click', function () { ov.remove(); });
+    ov.addEventListener('click', function (e) { if (e.target === ov) ov.remove(); });
+  }
+
   C.renderModulo = function (id, view, actions) {
     var m = window.DATA.modulos.find(function (x) { return x.id === id; });
     if (!m) { view.innerHTML = '<p class="muted">Módulo no encontrado.</p>'; return; }
@@ -70,8 +143,11 @@
       var key = m.id + '-sec' + i;
       var ejs = m.ejercicios.filter(function (e) { return (EJSEC[e.id] || []).indexOf(i) >= 0; });
       var ejsHTML = ejs.length
-        ? '<div class="lej-ejercicios"><span class="muted">Ejercicios de esta lección:</span> ' +
-          ejs.map(function (e) { return '<a class="lej-ej" href="#ex-' + UTIL.esc(e.id) + '">' + UTIL.esc(e.titulo) + '</a>'; }).join('') + '</div>'
+        ? '<div class="lej-ejercicios"><span class="muted">Ejercicios de esta lección (despliega y hazlos aquí mismo, sin salir de la lección):</span>' +
+          ejs.map(function (e) {
+            return '<details class="lej-ej-inline"><summary>🎤 ' + UTIL.esc(e.titulo) + '<span class="lej-ej-hint">desplegar y hacer aquí</span></summary>' +
+              '<div class="lej-ej-body" data-ej-inline="' + UTIL.esc(e.id) + '"></div></details>';
+          }).join('') + '</div>'
         : '';
       var leida = STORE.isLeido(key);
       return '<details class="section theory leccion' + (leida ? ' leccion-ok' : '') + '" data-sec="' + key + '" id="sec-' + key + '"' + (i === primeraPend ? ' open' : '') + '>' +
@@ -87,14 +163,17 @@
     var modBlob = (m.titulo + ' ' + m.sub + ' ' + m.objetivo + ' ' + m.comoUsarlo + ' ' + m.resultado).toLowerCase();
     m.secciones.forEach(function (s) { modBlob += ' ' + s.t + ' ' + String(s.h || '').replace(/<[^>]+>/g, ' '); });
     var terminos = GL.filter(function (g) { return modBlob.indexOf(g.t.toLowerCase()) !== -1; });
-    var termHTML = terminos.length ? '<section class="section glossary-box"><h3>T\u00e9rminos de este m\u00f3dulo</h3><div class="section-body"><p class="muted">Definiciones breves en el glosario:</p><p>' +
-      terminos.map(function (g) { return '<a class="gl-link" href="#/glosario">' + UTIL.esc(g.t) + '</a>'; }).join('') + '</p></div></section>' : '';
+    var termHTML = terminos.length ? '<section class="section glossary-box"><h3>T\u00e9rminos de este m\u00f3dulo</h3><div class="section-body"><p class="muted">Cada noci\u00f3n aparte: haz clic para leer su definici\u00f3n sin salir del m\u00f3dulo.</p><div class="term-nubes">' +
+      terminos.map(function (g, i) { return '<button type="button" class="term-pastilla" data-term="' + i + '">' + UTIL.esc(g.t) + '</button>'; }).join('') + '</div></div></section>' : '';
 
     var rutasMod = (window.RUTAVIEW && typeof window.RUTAVIEW.rutasDeModulo === 'function')
       ? window.RUTAVIEW.rutasDeModulo(m.id) : [];
     var rutasHTML = rutasMod.length
       ? '<div class="mod-rutas"><span class="muted">Módulo incluido en los caminos:</span> ' +
-        rutasMod.map(function (r) { return '<a class="lej-ej mod-ruta-chip" href="#/ruta/' + r.id + '">' + r.emoji + ' ' + UTIL.esc(r.titulo) + '</a>'; }).join('') + '</div>'
+        rutasMod.map(function (r) {
+          var enCurso = (window.STORE.rutasActivas ? STORE.rutasActivas().indexOf(r.id) >= 0 : false);
+          return '<a class="lej-ej mod-ruta-chip' + (enCurso ? ' mod-ruta-on" title="Estás siguiendo este camino: vuelve al sumario para ver tu avance"' : '"') + ' href="#/ruta/' + r.id + '">' + r.emoji + ' ' + UTIL.esc(r.titulo) + (enCurso ? ' · en curso' : '') + '</a>';
+        }).join('') + '</div>'
       : '';
 
     view.innerHTML =
@@ -128,7 +207,7 @@
       if (badge && vals === m.secciones.length) {
         badge.className = 'chip chip-mod-ok';
         badge.textContent = '\u2713 Módulo validado: todas las lecciones estudiadas';
-        UTIL.toast('Módulo validado. Ahora los ejercicios: sin escribir no hay módulo.');
+        UTIL.toast('Módulo validado: todas las lecciones estudiadas. Haz sus ejercicios (despliega cada lección o baja a la parte práctica) y vuelve al sumario de tu camino para ver qué te queda.');
       }
     }
     botones.forEach(function (cb) {
@@ -152,7 +231,20 @@
     });
 
     if (m.id === 'm03') renderMechanisms(view.querySelector('#mech-list'));
-    RENDER.renderInto(view.querySelector('#mod-exercises'), m.ejercicios, { meta: false });
+    RENDER.renderInto(view.querySelector('#mod-exercises'), m.ejercicios, { meta: false, colapsable: true });
+    view.querySelectorAll('[data-ej-inline]').forEach(function (host) {
+      var ex = m.ejercicios.filter(function (e) { return e.id === host.getAttribute('data-ej-inline'); })[0];
+      if (!ex) return;
+      host.appendChild(RENDER.exCard(ex, { meta: false }));
+      var card = host.querySelector('.exercise');
+      if (card) card.id = 'exi-' + ex.id;
+    });
+    view.querySelectorAll('.term-pastilla').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var g = terminos[parseInt(b.getAttribute('data-term'), 10)];
+        if (g) abrirTermPopup(g);
+      });
+    });
     m.ejercicios.forEach(function (e) {
       var idxs = (EJSEC[e.id] || []);
       if (!idxs.length) return;

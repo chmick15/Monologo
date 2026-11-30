@@ -40,6 +40,18 @@
     return TIPOS.find(function (t) { return t.key === key; }) || null;
   }
 
+  function sugerirTipo(frase, i, total) {
+    var f = String(frase || '').trim();
+    var palabras = f ? f.split(/\s+/).length : 0;
+    if (i === total - 1 && palabras <= 12) return 'callback';
+    if (/[¿?]/.test(f)) return 'desvio';
+    if (palabras <= 8 && i > 0) return 'remate';
+    if (palabras > 25) return 'contexto';
+    if (i === 0) return 'observacion';
+    if (/(^\(|\bdijo\b|\bgrita\b|\bresponde\b)/i.test(f)) return 'actout';
+    return 'setup';
+  }
+
   /* Elementos del cuaderno importables como texto a analizar. */
   function catalogoCuaderno() {
     var out = [];
@@ -258,6 +270,7 @@
     if (a.texto.trim() && !modoEdicion) {
       html += '<section class="section"><h3>Etiquetar la frase seleccionada</h3><div class="section-body">' +
         '<p class="muted" id="an-sel-info">Frase seleccionada: ninguna</p>' +
+        '<div id="an-sel-sug"></div>' +
         '<div class="an-tipos">' + TIPOS.map(function (t) {
           return '<button type="button" class="btn btn-ghost btn-sm an-tipo" data-tipo="' + t.key + '" data-color="' + t.color + '">' + t.nombre + '</button>';
         }).join('') +
@@ -275,11 +288,21 @@
 
     function refrescarSelInfo() {
       var info = view.querySelector('#an-sel-info');
+      var sug = view.querySelector('#an-sel-sug');
+      view.querySelectorAll('.an-tipo').forEach(function (b) { b.classList.remove('an-tipo-sug'); });
+      if (sug) sug.innerHTML = '';
       if (info) info.textContent = seleccion != null
         ? 'Frase seleccionada: n.º ' + (seleccion + 1) + ' — «' + UTIL.esc(frases(a.texto)[seleccion] || '').slice(0, 60) + '…»'
         : 'Frase seleccionada: ninguna';
+      if (seleccion == null || !sug) return;
+      var fs = frases(a.texto);
+      var key = sugerirTipo(fs[seleccion] || '', seleccion, fs.length);
+      var t = tipoInfo(key);
+      if (!t) return;
+      var btn = view.querySelector('.an-tipo[data-tipo="' + key + '"]');
+      if (btn) btn.classList.add('an-tipo-sug');
+      sug.innerHTML = window.NANARD.box('Te propongo la pastilla <strong>' + t.nombre + '</strong> para esta frase. ' + LEYENDA[key] + ' No es una regla: etiqueta con lo que oigas en escena.') ;
     }
-
     view.querySelectorAll('.an-frase').forEach(function (el) {
       el.addEventListener('click', function () {
         view.querySelectorAll('.an-frase.sel').forEach(function (x) { x.classList.remove('sel'); });

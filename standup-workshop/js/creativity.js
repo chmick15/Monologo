@@ -3,7 +3,7 @@
 (function () {
   'use strict';
 
-  var filtros = { cat: '', nivel: '', estado: '' };
+  var filtros = { cat: '', nivel: '', estado: '', q: '' };
 
   function categorias() {
     var set = [];
@@ -35,7 +35,15 @@
     if (filtros.estado === 'hechas' && !hechas) return false;
     if (filtros.estado === 'pendientes' && hechas) return false;
     if (filtros.estado === 'favoritos' && !STORE.isFav(ex.id)) return false;
+    if (filtros.q) {
+      var blob = normTxt((ex.titulo || '') + ' ' + (ex.objetivo || '') + ' ' + (ex.consigna || ''));
+      if (blob.indexOf(filtros.q) === -1) return false;
+    }
     return true;
+  }
+
+  function normTxt(t) {
+    return String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
   }
 
   function renderLista(view) {
@@ -49,9 +57,9 @@
     }
     var head = document.createElement('p');
     head.className = 'muted';
-    head.textContent = exs.length + ' ejercicio(s) mostrados · ' + pend + ' pendiente(s) de hacer.';
+    head.textContent = exs.length + ' ejercicio(s) mostrados · ' + pend + ' pendiente(s) de hacer. Despliega cada card para hacerlo aquí mismo.';
     cont.appendChild(head);
-    RENDER.renderInto(cont, exs, { meta: true });
+    RENDER.renderInto(cont, exs, { meta: true, colapsable: true });
   }
 
   window.CREATIVITY = {
@@ -67,6 +75,7 @@
         (window.NANARD ? window.NANARD.box('Te quedan ' + pendTotal + ' ejercicios de creatividad por hacer. ' + (rec && rec.titulo ? 'Mi recomendación de hoy: «' + rec.titulo + '». Diez minutos bastan para que vuelvas a ver chistes donde antes solo veías problemas.' : '')) : '') +
         '<div class="crea-toolbar no-print">' +
         '<button type="button" class="btn" data-random>🎲 Ejercicio aleatorio</button>' +
+        '<label class="crea-buscar">Buscar <input id="crea-q" type="search" placeholder="tema, palabra del enunciado…" autocomplete="off"></label>' +
         '<label>Categoría <select id="filtro-cat"><option value="">Todas</option>' +
         cats.map(function (c) { return '<option value="' + UTIL.esc(c) + '">' + UTIL.esc(c) + '</option>'; }).join('') +
         '</select></label>' +
@@ -88,11 +97,16 @@
       view.querySelector('#filtro-nivel').addEventListener('change', function (e) { filtros.nivel = e.target.value; renderLista(view); });
       view.querySelector('#filtro-estado').addEventListener('change', function (e) { filtros.estado = e.target.value; renderLista(view); });
 
+      view.querySelector('#crea-q').addEventListener('input', UTIL.debounce(function (e) {
+        filtros.q = normTxt(e.target.value.trim());
+        renderLista(view);
+      }, 150));
+
       function azarConReloj() {
         var exs = window.DATA.creatividad.filter(pasa);
         if (!exs.length) exs = window.DATA.creatividad;
         var ex = exs[Math.floor(Math.random() * exs.length)];
-        filtros = { cat: ex.cat, nivel: '', estado: '' };
+        filtros = { cat: ex.cat, nivel: '', estado: '', q: '' };
         view.querySelector('#filtro-cat').value = filtros.cat;
         view.querySelector('#filtro-nivel').value = '';
         view.querySelector('#filtro-estado').value = '';
@@ -116,8 +130,6 @@
         window.__sorprendeme = false;
         azarConReloj();
       }
-
-      if (window.EXPORTER) window.EXPORTER.mount(actions, { type: 'creatividad', titulo: 'Laboratorio de creatividad — enunciados' });
     }
   };
 })();

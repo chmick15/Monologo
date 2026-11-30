@@ -1,125 +1,8 @@
-/* Seguimiento: Mi recorrido (progreso del programa) y Mi evolución (gráficos locales). */
+/* Seguimiento: Mi evolución (gráficas locales). La consulta libre vive en Cursos. */
 (function () {
   'use strict';
 
   var P = {};
-
-  /* ================= Explorar y consultar (consulta libre + buscador de temas) ================= */
-  function normTxt(t) {
-    return String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-  }
-
-  P.renderRecorrido = function (view, actions) {
-    var mods = window.DATA.modulos;
-    var ses = window.DATA.sesiones;
-    var st = STORE.stats();
-
-    view.innerHTML =
-      '<header class="page-head"><p class="page-kicker">Consulta libre</p><h2>Explorar y consultar</h2>' +
-      '<p class="page-sub">Todo el taller para hojear sin orden obligatorio: busca un tema o un sujeto, salta al módulo o a la sesión que lo trata, y consulta tu progreso. Los porcentajes cuentan lecciones estudiadas; los ejercicios, respuestas guardadas.</p></header>' +
-      (window.NANARD ? window.NANARD.box('Esta página es tu sala de lectura libre. Escribe un tema en el buscador (vecinos, familia, miedo escénico, improvisación…) o un sujeto que te interese: te llevo directo. Leer sin practicar no escribe el monólogo: cuando algo te interese, haz su ejercicio.') : '') +
-      '<section class="section explore-buscar"><h3>Buscador de temas y sujetos</h3><div class="section-body">' +
-      '<input id="tema-q" class="in" type="search" placeholder="Tema o sujeto: vecinos, familia, trabajo, miedo, impro…" aria-label="Buscar tema">' +
-      '<p class="muted" id="tema-q-info"></p>' +
-      '</div></section>' +
-      '<section class="section"><h3>Curso: ' + mods.length + ' módulos (consulta libre)</h3><div class="section-body" id="explorar-mods"></div></section>' +
-      '<section class="section"><h3>Sesiones guiadas (' + ses.length + ')</h3><div class="section-body" id="explorar-ses"></div></section>' +
-      (function () {
-        var activas = (STORE.rutasActivas ? STORE.rutasActivas() : []).map(function (id) {
-          return (window.RUTAS || []).find(function (r) { return r.id === id; });
-        }).filter(Boolean);
-        if (!activas.length) {
-          return '<section class="section"><h3>Mis caminos activos</h3><div class="section-body"><p class="muted">No estás siguiendo ningún camino todavía. Los <a href="#/rutas">caminos</a> son recorridos guiados que puedes seguir uno o varios a la vez.</p></div></section>';
-        }
-        function pctDe(r) {
-          var done = (STORE.data.rutas && STORE.data.rutas[r.id]) || [];
-          var n = r.pasos.filter(function (p) { return done.indexOf(p.k) >= 0; }).length;
-          return { done: n, total: r.pasos.length, pct: Math.round((n / r.pasos.length) * 100) };
-        }
-        function sigDe(r) {
-          var done = (STORE.data.rutas && STORE.data.rutas[r.id]) || [];
-          return r.pasos.filter(function (p) { return done.indexOf(p.k) < 0; })[0] || null;
-        }
-        return '<section class="section"><h3>Mis caminos activos (' + activas.length + ')</h3><div class="section-body">' +
-          activas.map(function (r) {
-            var pr = pctDe(r);
-            var np = sigDe(r);
-            return '<div class="rt-activa"><div class="rt-activa-head">' +
-              '<a href="#/ruta/' + r.id + '"><strong>' + r.emoji + ' ' + UTIL.esc(r.titulo) + '</strong></a>' +
-              '<span class="chip">' + pr.done + '/' + pr.total + ' pasos \u00b7 ' + pr.pct + ' %</span></div>' +
-              '<div class="rt-bar" role="progressbar" aria-valuenow="' + pr.pct + '" aria-valuemin="0" aria-valuemax="100"><div class="rt-bar-in" style="width:' + pr.pct + '%"></div></div>' +
-              (np ? '<p class="muted">Siguiente paso: <a href="' + (np.tipo === 'Herramienta' ? '#/' + np.ref : '#/modulo/' + np.ref) + '">' + UTIL.esc(np.titulo) + '</a></p>' : '<p class="muted">\u00a1Camino completo!</p>') +
-              '</div>';
-          }).join('') + '</div></section>';
-      })() +
-      '<section class="section"><h3>Resumen</h3><div class="section-body"><ul>' +
-      '<li>' + st.numRespuestas + ' respuestas de ejercicios guardadas (' + st.ejercicios + ' ejercicios trabajados)</li>' +
-      '<li>' + st.seccionesLeidas + ' lecciones estudiadas</li>' +
-      '<li>' + st.sesionesHechas + ' de ' + ses.length + ' sesiones realizadas \u00b7 ' + st.modulosLeidos + ' de ' + mods.length + ' módulos completos</li>' +
-      '<li>Cuaderno: ' + st.ideas + ' ideas \u00b7 ' + st.chistes + ' chistes \u00b7 ' + st.bits + ' bits \u00b7 ' + st.textos + ' textos \u00b7 ' + st.sets + ' sets</li>' +
-      '</ul></div></section>';
-
-    var cabecera = '<div class="rec-row rec-head" aria-hidden="true">' +
-      '<span class="rec-mic">Estado</span>' +
-      '<span class="rec-titulo">Módulo / sesión</span>' +
-      '<span class="rec-bar">Lecciones estudiadas</span>' +
-      '<span class="rec-dato">Detalle: lecciones y ejercicios con respuesta guardada</span>' +
-      '</div>';
-
-    function listaMods(q) {
-      var visible = q ? mods.filter(function (m) {
-        var blob = normTxt(m.titulo + ' ' + m.sub + ' ' + m.objetivo + ' ' + m.comoUsarlo + ' ' + m.resultado);
-        m.secciones.forEach(function (sx) { blob += ' ' + normTxt(sx.t + ' ' + String(sx.h || '').replace(/<[^>]+>/g, ' ')); });
-        return blob.indexOf(q) !== -1;
-      }) : mods;
-      if (!visible.length) return '<p class="muted">Ningún módulo trata «' + q + '». Prueba con otra palabra (sin acentos).</p>';
-      return cabecera + visible.map(function (m) {
-        var leidas = m.secciones.filter(function (sx, i) { return STORE.isLeido(m.id + '-sec' + i); }).length;
-        var pct = Math.round((leidas / m.secciones.length) * 100);
-        var hechas = m.ejercicios.filter(function (ex) { return (STORE.getEx(ex.id).respuestas || []).length; }).length;
-        return '<article class="rec-row">' +
-          '<span class="rec-mic' + (STORE.isModuloDone(m.id) ? ' on' : '') + '" aria-hidden="true">\uD83C\uDF99\uFE0F</span>' +
-          '<span class="rec-titulo"><a href="#/modulo/' + (m.slug || m.id) + '" title="Módulo ' + parseInt(m.num, 10) + '">' + UTIL.numModulo(m) + ' \u00b7 ' + UTIL.esc(m.titulo) + '</a></span>' +
-          '<span class="rec-bar"><span class="progress-track"><span class="progress-fill" style="width:' + pct + '%"></span></span></span>' +
-          '<span class="rec-dato">' + leidas + '/' + m.secciones.length + ' lecciones \u00b7 ' + hechas + '/' + m.ejercicios.length + ' ejercicios' + (STORE.isModuloDone(m.id) ? ' \u00b7 \u2713 validado' : '') + '</span>' +
-          '</article>';
-      }).join('');
-    }
-
-    function listaSes(q) {
-      var visible = q ? ses.filter(function (sx) {
-        var blob = normTxt(sx.titulo + ' ' + (sx.descripcion || '') + ' ' + (sx.objetivo || ''));
-        (sx.ejercicios || []).forEach(function (ex) { blob += ' ' + normTxt(ex.titulo || ''); });
-        return blob.indexOf(q) !== -1;
-      }) : ses;
-      if (!visible.length) return '<p class="muted">Ninguna sesión coincide con «' + q + '».</p>';
-      return cabecera + visible.map(function (sx, j) {
-        var i = ses.indexOf(sx);
-        var hecha = STORE.isSesionDone(sx.id);
-        var resp = sx.ejercicios.filter(function (ex) { return (STORE.getEx(ex.id).respuestas || []).length; }).length;
-        return '<article class="rec-row">' +
-          '<span class="rec-mic' + (hecha ? ' on' : '') + '" aria-hidden="true">\uD83C\uDF99\uFE0F</span>' +
-          '<span class="rec-titulo"><a href="#/sesion/' + sx.id + '">S' + (i + 1) + ' \u00b7 ' + UTIL.esc(sx.titulo) + '</a></span>' +
-          '<span class="rec-bar"><span class="progress-track"><span class="progress-fill" style="width:' + (hecha ? 100 : 0) + '%"></span></span></span>' +
-          '<span class="rec-dato">' + (hecha ? '\u2713 realizada' : 'pendiente') + ' \u00b7 ' + resp + '/' + sx.ejercicios.length + ' ejercicios</span>' +
-          '</article>';
-      }).join('');
-    }
-
-    var input = view.querySelector('#tema-q');
-    function refrescar() {
-      var q = normTxt(input.value.trim());
-      view.querySelector('#explorar-mods').innerHTML = listaMods(q);
-      view.querySelector('#explorar-ses').innerHTML = listaSes(q);
-      view.querySelector('#tema-q-info').textContent = q
-        ? 'Resultados para «' + input.value.trim() + '» (sin acentos, en títulos y contenido).'
-        : 'Escribe para filtrar módulos y sesiones por tema. También tienes el buscador global con Ctrl/Cmd + K.';
-    }
-    input.addEventListener('input', refrescar);
-    refrescar();
-
-    if (window.EXPORTER) window.EXPORTER.mount(actions, { type: 'progreso', titulo: 'Explorar y consultar — resumen' });
-  };
 
   /* ================= Mi evolución ================= */
   function chartLinea(serie) {
@@ -231,7 +114,7 @@
         ? '<div class="xp-bar" role="progressbar" aria-valuenow="' + car.pct + '" aria-valuemin="0" aria-valuemax="100"><div class="xp-fill" style="width:' + car.pct + '%"></div></div>' +
           '<p class="muted">Te faltan ' + (car.siguiente.min - (st.xp || 0)) + ' XP para ' + car.siguiente.emoji + ' ' + car.siguiente.nombre + '.</p>'
         : '<p class="muted">Nivel máximo de la carrera: has recorrido todo el circuito.</p>') +
-      '<p class="muted">Se gana XP escribiendo: ideas y chistes +5 · bits, textos, versiones y análisis +10 · respuestas de ejercicio +15 · secciones leídas +5 · módulos +20 · sesiones +15 · set lists +20 · pasos de ruta +15 · días de cadena +5 · misiones +10 · logros +20.</p>' +
+      '<p class="muted">Se gana XP escribiendo: ideas y chistes +5 · bits, textos, versiones y análisis +10 · respuestas de ejercicio +15 · secciones leídas +5 · módulos +20 · sesiones +15 · set lists +20 · pasos de ruta +15 · días de cadena +5 · logros +20.</p>' +
       '<h4 class="logros-titulo">Logros (' + Object.keys(desbloqueados).length + ' de ' + total + ')</h4>' +
       '<div class="logros-grid">' + medallas + '</div>' +
       '</div></section>';

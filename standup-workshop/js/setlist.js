@@ -191,6 +191,28 @@
     });
   }
 
+  function visionCategoriasHTML(sl) {
+    if (!sl.items.length) return '<p class="muted">Añade elementos y verás aquí el reparto por categorías.</p>';
+    var CATS = [
+      { key: 'bit', nombre: 'Bits' },
+      { key: 'chiste', nombre: 'Chistes' },
+      { key: 'texto', nombre: 'Textos' },
+      { key: 'idea', nombre: 'Ideas' },
+      { key: 'libre', nombre: 'Líneas libres' }
+    ];
+    return '<div class="sl-cats">' + CATS.map(function (cat) {
+      var pos = [], mins = 0;
+      sl.items.forEach(function (it, k) {
+        if (it.refType !== cat.key) return;
+        pos.push('#' + (k + 1));
+        mins += parseFloat(it.duracionMin) || 0;
+      });
+      if (!pos.length) return '';
+      return '<div class="sl-cat"><h4>' + cat.nombre + ' (' + pos.length + (mins ? ' · ' + mins + ' min' : '') + ')</h4>' +
+        '<p class="muted">Posición en el show: ' + pos.join(', ') + '</p></div>';
+    }).join('') + '</div>';
+  }
+
   function renderEditor(view, actions, sl) {
     var cat = catalogo();
     var total = totalMin(sl.items);
@@ -224,6 +246,7 @@
       '<input class="in" id="sl-libre" placeholder="O una línea libre (ej.: entradilla de bienvenida)">' +
       '<button type="button" class="btn btn-ghost" id="sl-add-libre">Añadir libre</button>' +
       '</div></div></section>' +
+      '<section class="section"><h3>Visión por categorías</h3><div class="section-body">' + visionCategoriasHTML(sl) + '</div></section>' +
       '<section class="section"><h3>Curva de energía</h3><div class="section-body">' + curvaEnergiaHTML(sl.items) + '</div></section>' +
       '<section class="section"><h3>Comprobaciones</h3><div class="section-body">' + comprobacionesHTML(sl) + '</div></section>' +
       '<section class="section"><h3>Notas del día (sala, público, aprendizajes)</h3><div class="section-body">' +

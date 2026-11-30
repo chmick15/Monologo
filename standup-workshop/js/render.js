@@ -302,7 +302,17 @@
 
   R.renderInto = function (container, exercises, ctx) {
     exercises.forEach(function (ex) {
-      container.appendChild(R.exCard(ex, ctx));
+      var card = R.exCard(ex, ctx);
+      if (ctx && ctx.colapsable) {
+        var det = document.createElement('details');
+        det.className = 'ex-collapse';
+        det.innerHTML = '<summary><span class="ex-sum-num">' + (ex.duracion ? UTIL.esc(ex.duracion) + ' · ' : '') + UTIL.esc(ex.titulo || 'Ejercicio') + '</span>' +
+          '<span class="ex-sum-hint">desplegar para hacer</span></summary><div class="ex-collapse-body"></div>';
+        det.querySelector('.ex-collapse-body').appendChild(card);
+        container.appendChild(det);
+      } else {
+        container.appendChild(card);
+      }
     });
   };
 

@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Taller de Nanard — Laboratorio personal de escritura de comedia</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 46'%3E%3Cpath d='M7 34 C3 20 15 8 32 8 C49 8 61 20 57 34 Z' fill='%236b7a4f'/%3E%3Crect x='4' y='32' width='56' height='7' rx='3.5' fill='%2357643f'/%3E%3Ccircle cx='32' cy='7' r='3.2' fill='%234a5535'/%3E%3C/svg%3E">
 <meta name="description" content="Aplicación local para aprender a escribir stand-up comedy desde cero: teoría, ejercicios interactivos, cuaderno de escritura y seguimiento de tu evolución.">
 <style>/* ============================================================
    Taller de Stand-Up — estilos
@@ -1623,9 +1624,143 @@ details.how-to > summary {
 }
 body.tema-oscuro .nb-form-crear { background: var(--bg-card); }
 body.tema-oscuro .origen-box { background: var(--bg-inset); }
+
+/* ---------- Turno 19: splash, popups de terminos, ejercicios colapsables, toolbars ---------- */
+.splash {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg);
+  transition: opacity .45s ease;
+}
+.splash-out { opacity: 0; pointer-events: none; }
+.splash-card { text-align: center; }
+.splash-logo { display: block; margin: 0 auto .8rem; }
+.splash-titulo { font-family: var(--serif); font-size: 1.9rem; margin: 0 0 .3rem; }
+.splash-sub { color: var(--ink-soft); margin: 0; }
+
+.term-popup-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 150;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(30, 24, 12, .45);
+  padding: 1rem;
+}
+.term-popup-card {
+  background: var(--bg-card);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  max-width: 520px;
+  width: 100%;
+  max-height: 80vh;
+  overflow: auto;
+  padding: 1rem 1.2rem;
+}
+.term-popup-card h3 { margin: .2rem 0 .5rem; }
+.term-def { color: var(--ink); margin: 0 0 .8rem; }
+body.tema-oscuro .term-popup-card { background: var(--bg-card); }
+
+.term-nubes { display: flex; flex-wrap: wrap; gap: 10px; margin: .5rem 0 1rem; }
+.term-pastilla {
+  border: 1px solid var(--accent-line);
+  background: var(--accent-soft);
+  color: var(--ink);
+  border-radius: 999px;
+  padding: .25rem .7rem;
+  font-size: .9rem;
+  cursor: pointer;
+}
+.term-pastilla:hover { border-color: var(--accent); }
+
+.gl-hl { background: #ffe9a8; color: inherit; border-radius: 3px; padding: 0 .1em; }
+body.tema-oscuro .gl-hl { background: #6b5416; color: #ffe9a8; }
+
+.nb-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .6rem;
+  align-items: center;
+  margin: .4rem 0 .9rem;
+}
+.nb-toolbar .nb-buscar,
+.nb-toolbar .nb-estado { display: inline-flex; align-items: center; gap: .4rem; margin: 0; }
+.nb-toolbar .nb-buscar input { min-width: 180px; }
+.nb-toolbar .filtro-etq { display: inline-flex; flex-wrap: wrap; gap: .35rem; align-items: center; }
+
+.lej-ej-inline { margin: .5rem 0 .2rem; }
+.lej-ej-inline > summary {
+  cursor: pointer;
+  padding: .35rem .5rem;
+  border-radius: var(--radius);
+  background: var(--bg-inset);
+}
+.lej-ej-inline > summary:hover { background: var(--accent-soft); }
+.lej-ej-hint { color: var(--ink-faint); font-size: .85rem; margin-left: .4rem; }
+.lej-ej-body { padding: .5rem 0 0; }
+
+.ex-collapse { margin: .5rem 0; border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg-card); }
+.ex-collapse > summary {
+  cursor: pointer;
+  list-style: none;
+  padding: .55rem .8rem;
+  display: flex;
+  justify-content: space-between;
+  gap: .8rem;
+  align-items: baseline;
+}
+.ex-collapse > summary::-webkit-details-marker { display: none; }
+.ex-collapse > summary:hover { background: var(--bg-inset); }
+.ex-collapse .ex-sum-hint { color: var(--ink-faint); font-size: .85rem; white-space: nowrap; }
+.ex-collapse .ex-collapse-body { padding: 0 .8rem .8rem; }
+.ex-collapse .ex-head { display: none; }
+body.tema-oscuro .ex-collapse { background: var(--bg-card); }
+body.tema-oscuro .ex-collapse > summary:hover { background: var(--bg-inset); }
+
+.curso-buscar { display: flex; align-items: center; gap: .5rem; margin: .4rem 0 .9rem; }
+.curso-buscar input { min-width: 240px; }
+
+.rt-grupo { margin: 1rem 0 .4rem; }
+.rt-grupo > h3 { margin: 0 0 .4rem; }
+.rt-mod-estado { display: flex; flex-wrap: wrap; gap: .35rem; margin: .3rem 0; }
+.rt-mod-estado .chip { font-size: .8rem; }
+
+.mod-ruta-on { outline: 2px solid var(--accent-line); border-radius: var(--radius); }
+
+.bit-src { margin: .4rem 0; border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg-card); }
+.bit-src > summary { cursor: pointer; padding: .45rem .7rem; }
+.bit-src > summary:hover { background: var(--bg-inset); }
+.bit-src-body { padding: .4rem .7rem .7rem; }
+
+.crea-buscar { display: inline-flex; align-items: center; gap: .4rem; margin: .3rem 0; }
+.crea-buscar input { min-width: 180px; }
+
+.sl-cats { display: grid; gap: .6rem; }
+.sl-cat { border: 1px solid var(--line); border-radius: var(--radius); padding: .5rem .8rem; background: var(--bg-card); }
+.sl-cat h4 { margin: 0 0 .2rem; }
+.sl-cat p { margin: 0; }
+
+.an-tipo-sug {
+  outline: 2px solid var(--accent);
+  background: var(--accent-soft) !important;
+}
 </style>
 </head>
 <body>
+<div id="splash" class="splash" aria-hidden="true">
+  <div class="splash-card">
+    <div class="splash-logo"><svg width="96" height="70" viewBox="0 0 64 46" role="img" aria-label="Béret de Nanard"><path d="M7 34 C3 20 15 8 32 8 C49 8 61 20 57 34 Z" fill="#6b7a4f"/><path d="M7 34 C3 20 15 8 32 8 C22 12 12 22 10 34 Z" fill="#7d8b5a"/><rect x="4" y="32" width="56" height="7" rx="3.5" fill="#57643f"/><circle cx="32" cy="7" r="3.2" fill="#4a5535"/></svg></div>
+    <p class="splash-titulo">Taller de <strong>Nanard</strong></p>
+    <p class="splash-sub">Preparando el taller: módulos, cuaderno y herramientas…</p>
+  </div>
+</div>
+
 <div id="print-root" class="print-root" aria-hidden="true"></div>
 
 <header class="topbar no-print">
@@ -1660,8 +1795,7 @@ body.tema-oscuro .origen-box { background: var(--bg-inset); }
       <li><details class="nav-grupo"><summary class="nav-sep">Aprender</summary>
         <ul>
           <li><a href="#/rutas" data-nav="rutas">🎤 Caminos</a></li>
-          <li><a href="#/curso" data-nav="curso">📚 Curso</a></li>
-          <li><a href="#/recorrido" data-nav="recorrido">🔍 Explorar y consultar</a></li>
+          <li><a href="#/curso" data-nav="curso">📚 Cursos</a></li>
           <li><a href="#/creatividad" data-nav="creatividad">🎲 Creatividad diaria</a></li>
           <li><a href="#/glosario" data-nav="glosario">🔤 Glosario</a></li>
         </ul>
@@ -6826,7 +6960,17 @@ window.EJ_SECCION = {
 
   R.renderInto = function (container, exercises, ctx) {
     exercises.forEach(function (ex) {
-      container.appendChild(R.exCard(ex, ctx));
+      var card = R.exCard(ex, ctx);
+      if (ctx && ctx.colapsable) {
+        var det = document.createElement('details');
+        det.className = 'ex-collapse';
+        det.innerHTML = '<summary><span class="ex-sum-num">' + (ex.duracion ? UTIL.esc(ex.duracion) + ' · ' : '') + UTIL.esc(ex.titulo || 'Ejercicio') + '</span>' +
+          '<span class="ex-sum-hint">desplegar para hacer</span></summary><div class="ex-collapse-body"></div>';
+        det.querySelector('.ex-collapse-body').appendChild(card);
+        container.appendChild(det);
+      } else {
+        container.appendChild(card);
+      }
     });
   };
 
@@ -6858,11 +7002,26 @@ window.EJ_SECCION = {
     return Math.round((leidas / secs) * 100);
   }
 
+  function normTxt(t) {
+    return String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  }
+
+  function blobModulo(m) {
+    var t = m.titulo + ' ' + m.sub + ' ' + m.objetivo + ' ' + m.comoUsarlo + ' ' + m.resultado;
+    m.secciones.forEach(function (s) { t += ' ' + s.t + ' ' + String(s.h || '').replace(/<[^>]+>/g, ' '); });
+    return normTxt(t);
+  }
+
   C.renderCurso = function (view) {
     var mods = window.DATA.modulos;
-    var html = '<header class="page-head"><p class="page-kicker">Curso completo</p>' +
-      '<h2>' + mods.length + ' módulos, de la materia prima al escenario</h2>' +
-      '<p class="page-sub">Cada módulo = lecciones teóricas + ejercicios prácticos (cada lección enlaza sus ejercicios y cada ejercicio señala su lección). Los módulos se combinan en los caminos de aprendizaje. Puedes volver a cualquier ejercicio: se repite sin perder el historial.</p></header>' +
+    var ses = window.DATA.sesiones;
+    var html = '<header class="page-head"><p class="page-kicker">Aprender · Cursos</p>' +
+      '<h2>' + mods.length + ' módulos y ' + ses.length + ' sesiones, de la materia prima al escenario</h2>' +
+      '<p class="page-sub">Cada módulo = lecciones teóricas + ejercicios prácticos (cada lección trae sus ejercicios para hacer ahí mismo y cada ejercicio señala su lección). Los módulos se combinan en los caminos de aprendizaje.</p></header>' +
+      '<section class="section curso-buscar"><h3>Buscador de temas y sujetos</h3><div class="section-body">' +
+      '<input id="curso-q" class="in" type="search" placeholder="Tema o sujeto: vecinos, familia, trabajo, miedo, impro…" aria-label="Buscar tema en los cursos">' +
+      '<p class="muted" id="curso-q-info">Escribe un tema y se quedan solo los módulos y sesiones que lo tratan (sin acentos, en títulos y contenido). También tienes el buscador global con Ctrl/Cmd + K.</p>' +
+      '</div></section>' +
       FASES.map(function (f) {
         var enFase = mods.filter(function (m) { return m.num >= f.desde && m.num <= f.hasta; });
         if (!enFase.length) return '';
@@ -6881,8 +7040,47 @@ window.EJ_SECCION = {
               '<p class="module-meta">' + m.secciones.length + ' secciones de teoría · ' + m.ejercicios.length + ' ejercicios interactivos</p>' +
               '<a class="btn" href="#/modulo/' + (m.slug || m.id) + '">Abrir el módulo</a></div></details>';
           }).join('') + '</div></section>';
-      }).join('');
+      }).join('') +
+      '<section class="section" id="curso-sesiones"><h3>Sesiones guiadas (' + ses.length + ')</h3>' +
+      '<p class="muted">Recorridos secuenciales con teoría, ejercicios y autoevaluación. La sesión 1 es el taller completo (90–120 min); las demás son de consolidación.</p>' +
+      '<div class="session-list">' + ses.map(function (s, i) {
+        var hecha = STORE.isSesionDone(s.id);
+        return '<details class="module-card session-card" data-ses-id="' + s.id + '"><summary>' +
+          '<span class="module-num">' + (i + 1) + '</span>' +
+          '<span class="module-titles"><strong>' + UTIL.esc(s.titulo) + '</strong><em>' + UTIL.esc(s.duracion) + ' · ' + s.ejercicios.length + ' ejercicios</em></span>' +
+          '<span class="module-pct">' + (hecha ? '✓' : 'Pendiente') + '</span></summary>' +
+          '<div class="module-body"><p>' + s.objetivos.map(function (o) { return '• ' + o; }).join('<br>') + '</p>' +
+          '<a class="btn" href="#/sesion/' + s.id + '">Abrir la sesión</a></div></details>';
+      }).join('') + '</div></section>';
     view.innerHTML = html;
+
+    var input = view.querySelector('#curso-q');
+    function filtrar() {
+      var q = normTxt(input.value.trim());
+      var visibles = 0;
+      mods.forEach(function (m) {
+        var hit = !q || blobModulo(m).indexOf(q) !== -1;
+        var card = view.querySelector('#mod-' + m.id);
+        if (card) { card.hidden = !hit; if (hit) visibles++; }
+      });
+      view.querySelectorAll('.section.fase').forEach(function (sec) {
+        var abiertas = Array.prototype.filter.call(sec.querySelectorAll('.module-card'), function (c) { return !c.hidden; }).length;
+        sec.hidden = q ? abiertas === 0 : false;
+      });
+      var visSes = 0;
+      ses.forEach(function (s) {
+        var blob = normTxt(s.titulo + ' ' + (s.descripcion || '') + ' ' + (s.objetivo || '') + ' ' + (s.resultado || ''));
+        (s.ejercicios || []).forEach(function (ex) { blob += ' ' + normTxt(ex.titulo || ''); });
+        (s.teoria || []).forEach(function (t) { blob += ' ' + normTxt(t.t + ' ' + String(t.h || '').replace(/<[^>]+>/g, ' ')); });
+        var card = view.querySelector('[data-ses-id="' + s.id + '"]');
+        if (card) { card.hidden = q && blob.indexOf(q) === -1; if (!card.hidden) visSes++; }
+      });
+      view.querySelector('#curso-sesiones').hidden = q ? visSes === 0 : false;
+      view.querySelector('#curso-q-info').textContent = q
+        ? 'Resultados para «' + input.value.trim() + '»: ' + visibles + ' módulo(s) y ' + visSes + ' sesión(es).'
+        : 'Escribe un tema y se quedan solo los módulos y sesiones que lo tratan (sin acentos, en títulos y contenido). También tienes el buscador global con Ctrl/Cmd + K.';
+    }
+    input.addEventListener('input', UTIL.debounce(filtrar, 150));
   };
 
   /* ================= Módulo ================= */
@@ -6893,6 +7091,25 @@ window.EJ_SECCION = {
     return 'Tiempo que te pido para este módulo: unos ' + total + ' min (' + minLecc + ' de lecciones + ' + minEj + ' de ejercicios). ' +
       'Si tienes menos, haz una lección y UN ejercicio. No cierres el taller sin haber escrito al menos tres frases: leer solo no escribe el monólogo por ti.';
   }
+  function abrirTermPopup(g) {
+    var viejo = document.getElementById('term-popup');
+    if (viejo) viejo.remove();
+    var ov = document.createElement('div');
+    ov.id = 'term-popup';
+    ov.className = 'term-popup-overlay';
+    ov.innerHTML = '<div class="term-popup-card" role="dialog" aria-modal="true" aria-label="' + UTIL.esc(g.t) + '">' +
+      '<p class="page-kicker">Término del módulo</p>' +
+      '<h3>' + UTIL.esc(g.t) + '</h3>' +
+      '<p class="term-def">' + UTIL.esc(g.def) + '</p>' +
+      '<p class="muted">Categoría: ' + UTIL.esc(g.cat) + ' · también está en el <a href="#/glosario" data-term-ir>glosario completo</a>.</p>' +
+      '<div class="nb-actions"><button type="button" class="btn" data-term-cerrar>Cerrar y volver al contenido</button></div>' +
+      '</div>';
+    document.body.appendChild(ov);
+    ov.querySelector('[data-term-cerrar]').addEventListener('click', function () { ov.remove(); });
+    ov.querySelector('[data-term-ir]').addEventListener('click', function () { ov.remove(); });
+    ov.addEventListener('click', function (e) { if (e.target === ov) ov.remove(); });
+  }
+
   C.renderModulo = function (id, view, actions) {
     var m = window.DATA.modulos.find(function (x) { return x.id === id; });
     if (!m) { view.innerHTML = '<p class="muted">Módulo no encontrado.</p>'; return; }
@@ -6905,8 +7122,11 @@ window.EJ_SECCION = {
       var key = m.id + '-sec' + i;
       var ejs = m.ejercicios.filter(function (e) { return (EJSEC[e.id] || []).indexOf(i) >= 0; });
       var ejsHTML = ejs.length
-        ? '<div class="lej-ejercicios"><span class="muted">Ejercicios de esta lección:</span> ' +
-          ejs.map(function (e) { return '<a class="lej-ej" href="#ex-' + UTIL.esc(e.id) + '">' + UTIL.esc(e.titulo) + '</a>'; }).join('') + '</div>'
+        ? '<div class="lej-ejercicios"><span class="muted">Ejercicios de esta lección (despliega y hazlos aquí mismo, sin salir de la lección):</span>' +
+          ejs.map(function (e) {
+            return '<details class="lej-ej-inline"><summary>🎤 ' + UTIL.esc(e.titulo) + '<span class="lej-ej-hint">desplegar y hacer aquí</span></summary>' +
+              '<div class="lej-ej-body" data-ej-inline="' + UTIL.esc(e.id) + '"></div></details>';
+          }).join('') + '</div>'
         : '';
       var leida = STORE.isLeido(key);
       return '<details class="section theory leccion' + (leida ? ' leccion-ok' : '') + '" data-sec="' + key + '" id="sec-' + key + '"' + (i === primeraPend ? ' open' : '') + '>' +
@@ -6922,14 +7142,17 @@ window.EJ_SECCION = {
     var modBlob = (m.titulo + ' ' + m.sub + ' ' + m.objetivo + ' ' + m.comoUsarlo + ' ' + m.resultado).toLowerCase();
     m.secciones.forEach(function (s) { modBlob += ' ' + s.t + ' ' + String(s.h || '').replace(/<[^>]+>/g, ' '); });
     var terminos = GL.filter(function (g) { return modBlob.indexOf(g.t.toLowerCase()) !== -1; });
-    var termHTML = terminos.length ? '<section class="section glossary-box"><h3>T\u00e9rminos de este m\u00f3dulo</h3><div class="section-body"><p class="muted">Definiciones breves en el glosario:</p><p>' +
-      terminos.map(function (g) { return '<a class="gl-link" href="#/glosario">' + UTIL.esc(g.t) + '</a>'; }).join('') + '</p></div></section>' : '';
+    var termHTML = terminos.length ? '<section class="section glossary-box"><h3>T\u00e9rminos de este m\u00f3dulo</h3><div class="section-body"><p class="muted">Cada noci\u00f3n aparte: haz clic para leer su definici\u00f3n sin salir del m\u00f3dulo.</p><div class="term-nubes">' +
+      terminos.map(function (g, i) { return '<button type="button" class="term-pastilla" data-term="' + i + '">' + UTIL.esc(g.t) + '</button>'; }).join('') + '</div></div></section>' : '';
 
     var rutasMod = (window.RUTAVIEW && typeof window.RUTAVIEW.rutasDeModulo === 'function')
       ? window.RUTAVIEW.rutasDeModulo(m.id) : [];
     var rutasHTML = rutasMod.length
       ? '<div class="mod-rutas"><span class="muted">Módulo incluido en los caminos:</span> ' +
-        rutasMod.map(function (r) { return '<a class="lej-ej mod-ruta-chip" href="#/ruta/' + r.id + '">' + r.emoji + ' ' + UTIL.esc(r.titulo) + '</a>'; }).join('') + '</div>'
+        rutasMod.map(function (r) {
+          var enCurso = (window.STORE.rutasActivas ? STORE.rutasActivas().indexOf(r.id) >= 0 : false);
+          return '<a class="lej-ej mod-ruta-chip' + (enCurso ? ' mod-ruta-on" title="Estás siguiendo este camino: vuelve al sumario para ver tu avance"' : '"') + ' href="#/ruta/' + r.id + '">' + r.emoji + ' ' + UTIL.esc(r.titulo) + (enCurso ? ' · en curso' : '') + '</a>';
+        }).join('') + '</div>'
       : '';
 
     view.innerHTML =
@@ -6963,7 +7186,7 @@ window.EJ_SECCION = {
       if (badge && vals === m.secciones.length) {
         badge.className = 'chip chip-mod-ok';
         badge.textContent = '\u2713 Módulo validado: todas las lecciones estudiadas';
-        UTIL.toast('Módulo validado. Ahora los ejercicios: sin escribir no hay módulo.');
+        UTIL.toast('Módulo validado: todas las lecciones estudiadas. Haz sus ejercicios (despliega cada lección o baja a la parte práctica) y vuelve al sumario de tu camino para ver qué te queda.');
       }
     }
     botones.forEach(function (cb) {
@@ -6987,7 +7210,20 @@ window.EJ_SECCION = {
     });
 
     if (m.id === 'm03') renderMechanisms(view.querySelector('#mech-list'));
-    RENDER.renderInto(view.querySelector('#mod-exercises'), m.ejercicios, { meta: false });
+    RENDER.renderInto(view.querySelector('#mod-exercises'), m.ejercicios, { meta: false, colapsable: true });
+    view.querySelectorAll('[data-ej-inline]').forEach(function (host) {
+      var ex = m.ejercicios.filter(function (e) { return e.id === host.getAttribute('data-ej-inline'); })[0];
+      if (!ex) return;
+      host.appendChild(RENDER.exCard(ex, { meta: false }));
+      var card = host.querySelector('.exercise');
+      if (card) card.id = 'exi-' + ex.id;
+    });
+    view.querySelectorAll('.term-pastilla').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var g = terminos[parseInt(b.getAttribute('data-term'), 10)];
+        if (g) abrirTermPopup(g);
+      });
+    });
     m.ejercicios.forEach(function (e) {
       var idxs = (EJSEC[e.id] || []);
       if (!idxs.length) return;
@@ -7303,16 +7539,31 @@ window.EJ_SECCION = {
           }).join('') + '</dl></div></section>';
       }).join('');
 
+    function resaltar(texto, q) {
+      if (!q) return UTIL.esc(texto);
+      var e = UTIL.esc(texto);
+      var qe = q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      try {
+        return e.replace(new RegExp('(' + qe + ')', 'gi'), '<mark class="gl-hl">$1</mark>');
+      } catch (err) { return e; }
+    }
+
     var input = view.querySelector('#gl-buscar');
     input.addEventListener('input', UTIL.debounce(function () {
       var q = input.value.trim().toLowerCase();
       var secciones = view.querySelectorAll('[data-gl-cat]');
       secciones.forEach(function (sec) {
         var visibles = 0;
-        sec.querySelectorAll('.gl-term').forEach(function (el) {
+        sec.querySelectorAll('.gl-term').forEach(function (el, i) {
+          var cat = sec.getAttribute('data-gl-cat');
+          var idx = terms.map(function (x) { return x.cat; }).indexOf(cat);
+          var x = terms.filter(function (t2) { return t2.cat === cat; })[i];
           var hit = !q || el.textContent.toLowerCase().indexOf(q) !== -1;
           el.hidden = !hit;
-          if (hit) visibles++;
+          if (hit) {
+            visibles++;
+            if (q) el.innerHTML = '<dt>' + resaltar(x.t, q) + '</dt><dd>' + resaltar(x.def, q) + '</dd>';
+          }
         });
         sec.hidden = visibles === 0;
       });
@@ -7327,7 +7578,7 @@ window.EJ_SECCION = {
 (function () {
   'use strict';
 
-  var filtros = { cat: '', nivel: '', estado: '' };
+  var filtros = { cat: '', nivel: '', estado: '', q: '' };
 
   function categorias() {
     var set = [];
@@ -7359,7 +7610,15 @@ window.EJ_SECCION = {
     if (filtros.estado === 'hechas' && !hechas) return false;
     if (filtros.estado === 'pendientes' && hechas) return false;
     if (filtros.estado === 'favoritos' && !STORE.isFav(ex.id)) return false;
+    if (filtros.q) {
+      var blob = normTxt((ex.titulo || '') + ' ' + (ex.objetivo || '') + ' ' + (ex.consigna || ''));
+      if (blob.indexOf(filtros.q) === -1) return false;
+    }
     return true;
+  }
+
+  function normTxt(t) {
+    return String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
   }
 
   function renderLista(view) {
@@ -7373,9 +7632,9 @@ window.EJ_SECCION = {
     }
     var head = document.createElement('p');
     head.className = 'muted';
-    head.textContent = exs.length + ' ejercicio(s) mostrados · ' + pend + ' pendiente(s) de hacer.';
+    head.textContent = exs.length + ' ejercicio(s) mostrados · ' + pend + ' pendiente(s) de hacer. Despliega cada card para hacerlo aquí mismo.';
     cont.appendChild(head);
-    RENDER.renderInto(cont, exs, { meta: true });
+    RENDER.renderInto(cont, exs, { meta: true, colapsable: true });
   }
 
   window.CREATIVITY = {
@@ -7391,6 +7650,7 @@ window.EJ_SECCION = {
         (window.NANARD ? window.NANARD.box('Te quedan ' + pendTotal + ' ejercicios de creatividad por hacer. ' + (rec && rec.titulo ? 'Mi recomendación de hoy: «' + rec.titulo + '». Diez minutos bastan para que vuelvas a ver chistes donde antes solo veías problemas.' : '')) : '') +
         '<div class="crea-toolbar no-print">' +
         '<button type="button" class="btn" data-random>🎲 Ejercicio aleatorio</button>' +
+        '<label class="crea-buscar">Buscar <input id="crea-q" type="search" placeholder="tema, palabra del enunciado…" autocomplete="off"></label>' +
         '<label>Categoría <select id="filtro-cat"><option value="">Todas</option>' +
         cats.map(function (c) { return '<option value="' + UTIL.esc(c) + '">' + UTIL.esc(c) + '</option>'; }).join('') +
         '</select></label>' +
@@ -7412,11 +7672,16 @@ window.EJ_SECCION = {
       view.querySelector('#filtro-nivel').addEventListener('change', function (e) { filtros.nivel = e.target.value; renderLista(view); });
       view.querySelector('#filtro-estado').addEventListener('change', function (e) { filtros.estado = e.target.value; renderLista(view); });
 
+      view.querySelector('#crea-q').addEventListener('input', UTIL.debounce(function (e) {
+        filtros.q = normTxt(e.target.value.trim());
+        renderLista(view);
+      }, 150));
+
       function azarConReloj() {
         var exs = window.DATA.creatividad.filter(pasa);
         if (!exs.length) exs = window.DATA.creatividad;
         var ex = exs[Math.floor(Math.random() * exs.length)];
-        filtros = { cat: ex.cat, nivel: '', estado: '' };
+        filtros = { cat: ex.cat, nivel: '', estado: '', q: '' };
         view.querySelector('#filtro-cat').value = filtros.cat;
         view.querySelector('#filtro-nivel').value = '';
         view.querySelector('#filtro-estado').value = '';
@@ -7440,8 +7705,6 @@ window.EJ_SECCION = {
         window.__sorprendeme = false;
         azarConReloj();
       }
-
-      if (window.EXPORTER) window.EXPORTER.mount(actions, { type: 'creatividad', titulo: 'Laboratorio de creatividad — enunciados' });
     }
   };
 })();
@@ -7458,6 +7721,10 @@ window.EJ_SECCION = {
     return '<select>' + ESTADOS.map(function (e) {
       return '<option' + (e === sel ? ' selected' : '') + '>' + e + '</option>';
     }).join('') + '</select>';
+  }
+
+  function normTxt(t) {
+    return String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
   }
 
   function listaEstados(estado) {
@@ -7645,7 +7912,19 @@ window.EJ_SECCION = {
     }).filter(Boolean).join('');
     return '<div class="persona-info"><h4>' + UTIL.esc(p.nombre) + '</h4>' +
       (rasgos ? '<ul class="persona-rasgos">' + rasgos + '</ul>' : '<p class="muted">Esta persona aún no tiene rasgos: rellena su ficha en la sección Persona del cuaderno.</p>') +
-      window.NANARD.box('Cuenta este material con la voz de ' + UTIL.esc(p.nombre) + ': su actitud dominante es el motor y su contradicción central es la mina de humor. Si el remate no suena a él o a ella, aún no es suyo.') +
+      window.NANARD.box('Cuenta este material con la voz de ' + UTIL.esc(p.nombre) + ': su actitud dominante es el motor y su contradicción central es la mina de humor. Si el remate no suena a él o a ella, aún no es suyo. Acting-out (Dean): cuando esta persona aparezca en el chiste, interprétala un instante —cambia de voz y de cuerpo—, paga el remate y vuelve a ti.') +
+      '</div>';
+  }
+
+  function ideaInfoHTML(it) {
+    return '<div class="persona-info"><h4>' + UTIL.esc(it.titulo) + '</h4><dl class="nb-dl">' +
+      (it.tema ? '<div><dt>Tema</dt><dd>' + UTIL.esc(it.tema) + '</dd></div>' : '') +
+      (it.idea ? '<div><dt>Idea</dt><dd>' + UTIL.esc(it.idea) + '</dd></div>' : '') +
+      (it.observacion ? '<div><dt>Observación</dt><dd>' + UTIL.esc(it.observacion) + '</dd></div>' : '') +
+      (it.opinion ? '<div><dt>Opinión</dt><dd>' + UTIL.esc(it.opinion) + '</dd></div>' : '') +
+      (it.angulo ? '<div><dt>Ángulo</dt><dd>' + UTIL.esc(it.angulo) + '</dd></div>' : '') +
+      '</dl>' +
+      window.NANARD.box('De esta idea al chiste, pregunta a pregunta: 1) ¿qué opinas de verdad? → premisa. 2) ¿cómo cuentas la escena para crear expectativa? → setup. 3) ¿qué sorpresa rompe esa expectativa? → remate. 4) ¿qué segunda sorpresa cabe? → tag.') +
       '</div>';
   }
 
@@ -7760,9 +8039,19 @@ window.EJ_SECCION = {
     view.innerHTML = '<header class="page-head"><p class="page-kicker">Cuaderno</p><h2>Banco de ideas</h2>' +
       '<p class="page-sub">Captura temas, observaciones, opiniones y ángulos. Una idea bien anotada hoy es un bit dentro de tres meses.</p></header>' +
       '<section class="nb-list"><h3>Mis ideas (<span id="idea-count">0</span>)</h3>' +
+      '<div class="nb-toolbar no-print"><label class="nb-buscar">Buscar <input id="idea-q" type="search" placeholder="título, tema, observación…" autocomplete="off"></label>' +
+      '<label class="nb-estado">Estado <select id="idea-f-estado"><option value="">Todos</option>' +
+      ESTADOS.map(function (e) { return '<option>' + e + '</option>'; }).join('') +
+      '</select></label><div id="idea-filtro" class="filtro-etq"></div></div>' +
       '<details class="nb-form-crear nb-gestion"><summary>Gestionar etiquetas del cuaderno (renombrar o eliminar)</summary><div id="idea-gestion"></div></details>' +
       '<div id="ideas-list"></div></section>' +
       '<section class="nb-form"><details class="nb-form-crear"><summary>+ Añadir una idea nueva</summary>' +
+      '<details class="nb-ejemplos"><summary>¿Cómo se escribe una buena idea? Ver ejemplos</summary><div class="section-body"><ul class="compact">' +
+      '<li><strong>Observación (hecho real):</strong> «Mi madre guarda los cupones de la lotería en un tarro de galletas marcado «té»».</li>' +
+      '<li><strong>Opinión con tensión:</strong> «No ahorra: compite, y su contrincante es el azar».</li>' +
+      '<li><strong>Ángulo inesperado:</strong> «Contarlo como una retransmisión deportiva de la liga de cupones».</li>' +
+      '<li>Regla (Carter): materia prima = hecho real + tu postura. Sin opinión, solo hay información.</li>' +
+      '</ul></div></details>' +
       '<div class="form-grid">' +
       '<label>Título<input id="idea-titulo" type="text" placeholder="Mi madre y los cupones"></label>' +
       '<label>Tema<input id="idea-tema" type="text" placeholder="Familia, dinero, vecinos…"></label>' +
@@ -7780,12 +8069,24 @@ window.EJ_SECCION = {
       '<button type="button" class="btn" data-idea-add>Guardar idea</button></details></section>';
 
     var list = view.querySelector('#ideas-list');
+    var filtroIdea = '';
+    var filtroQIdea = '';
+    var filtroEstadoIdea = '';
     function refresh() {
-      var ideas = STORE.data.ideas;
+      var ideas = pasaFiltro(STORE.data.ideas, filtroIdea).filter(function (it) {
+        if (filtroEstadoIdea && it.estado !== filtroEstadoIdea) return false;
+        if (filtroQIdea) {
+          var blob = normTxt([it.titulo, it.tema, it.idea, it.observacion, it.opinion, it.angulo].join(' '));
+          if (blob.indexOf(filtroQIdea) === -1) return false;
+        }
+        return true;
+      });
       view.querySelector('#idea-count').textContent = ideas.length;
       view.querySelector('#idea-gestion').innerHTML = gestionEtqHTML();
       bindGestionEtq(view, refresh);
-      if (!ideas.length) { list.innerHTML = '<p class="muted">Todavía no hay ideas. Usa «+ Añadir una idea nueva» de abajo: es tu capturador.</p>'; return; }
+      view.querySelector('#idea-filtro').innerHTML = chipsEtiquetas(filtroIdea);
+      bindFiltroEtq(view.querySelector('#idea-filtro'), function (e) { filtroIdea = e; }, refresh);
+      if (!ideas.length) { list.innerHTML = '<p class="muted">' + ((filtroIdea || filtroQIdea || filtroEstadoIdea) ? 'Ninguna idea coincide con la búsqueda o el filtro.' : 'Todavía no hay ideas. Usa «+ Añadir una idea nueva» de abajo: es tu capturador.') + '</p>'; return; }
       list.innerHTML = ideas.map(function (it) {
         return '<article class="nb-card" data-tipo="idea" data-id="' + it.id + '" data-idea="' + it.id + '">' +
           '<header><h4>' + UTIL.esc(it.titulo) + '</h4><span>' + listaEstados(it.estado) + ' <small class="muted">' + UTIL.fmtDate(it.modificado) + '</small></span></header>' +
@@ -7870,6 +8171,15 @@ window.EJ_SECCION = {
       if (window.APP) window.APP.refreshProgress();
     });
 
+    view.querySelector('#idea-q').addEventListener('input', UTIL.debounce(function (e) {
+      filtroQIdea = normTxt(e.target.value.trim());
+      refresh();
+    }, 150));
+    view.querySelector('#idea-f-estado').addEventListener('change', function (e) {
+      filtroEstadoIdea = e.target.value;
+      refresh();
+    });
+    bindSugerenciasEtq(view);
     refresh();
     if (window.EXPORTER) window.EXPORTER.mount(actions, { type: 'cuaderno-seccion', titulo: 'Banco de ideas' });
   };
@@ -7900,7 +8210,12 @@ window.EJ_SECCION = {
     view.classList.add('nb-flex');
     view.innerHTML = '<header class="page-head"><p class="page-kicker">Cuaderno</p><h2>Mis chistes</h2>' +
       '<p class="page-sub">Estructura cada chiste: premisa, preparación (setup), remate (punchline) y tags. La técnica elegida queda anotada para reutilizarla.</p></header>' +
-      '<section class="nb-list"><h3>Mis chistes (<span id="ch-count">0</span>)</h3><div id="ch-filtro" class="filtro-etq"></div><div id="chistes-list"></div></section>' +
+      '<section class="nb-list"><h3>Mis chistes (<span id="ch-count">0</span>)</h3>' +
+      '<div class="nb-toolbar no-print"><label class="nb-buscar">Buscar <input id="ch-q" type="search" placeholder="premisa, remate, técnica…" autocomplete="off"></label>' +
+      '<label class="nb-estado">Estado <select id="ch-f-estado"><option value="">Todos</option>' +
+      ESTADOS.map(function (e) { return '<option>' + e + '</option>'; }).join('') +
+      '</select></label><div id="ch-filtro" class="filtro-etq"></div></div>' +
+      '<div id="chistes-list"></div></section>' +
       '<section class="nb-form"><details class="nb-form-crear"><summary>+ Añadir un chiste</summary>' +
       '<h3 class="nb-crear-titulo">Nuevo chiste</h3>' +
       window.NANARD.box('Un chiste es una idea que ha evolucionado. Elige primero su origen: si nace de una idea de tu banco, verás qué te falta para completar la evolución idea → chiste.') +
@@ -7910,7 +8225,7 @@ window.EJ_SECCION = {
       '<label><input type="radio" name="ch-origen-tipo" value="nueva"> De una idea nueva (se guarda también en el banco)</label>' +
       '<label><input type="radio" name="ch-origen-tipo" value="libre" checked> Chiste libre</label>' +
       '</div>' +
-      '<div id="ch-origen-existente" hidden><label>Idea origen' + selectOrigenIdeas('ch-origen', '') + '</label><div id="ch-evolucion" hidden></div></div>' +
+      '<div id="ch-origen-existente" hidden><label>Idea origen' + selectOrigenIdeas('ch-origen', '') + '</label><div id="ch-idea-info"></div><div id="ch-evolucion" hidden></div></div>' +
       '<div id="ch-origen-nueva" hidden>' +
       '<div class="form-grid"><label>Título de la idea<input id="ch-idea-titulo" type="text" placeholder="Si lo dejas vacío se usa la premisa"></label>' +
       '<label>Tema<input id="ch-idea-tema" type="text" placeholder="Familia, trabajo, dinero…"></label></div>' +
@@ -7918,9 +8233,9 @@ window.EJ_SECCION = {
       '<label>Observación<textarea id="ch-idea-obs" rows="2"></textarea></label>' +
       '<label>Opinión<textarea id="ch-idea-opinion" rows="2"></textarea></label>' +
       '</div></fieldset>' +
-      '<label>Premisa<textarea id="ch-premisa" rows="2" placeholder="La idea seria que arranca el chiste."></textarea></label>' +
-      '<label>Preparación (setup)<textarea id="ch-setup" rows="2" placeholder="Lo que el público oye primero y crea una expectativa."></textarea></label>' +
-      '<label>Remate (punchline)<textarea id="ch-punch" rows="2" placeholder="La sorpresa que rompe la expectativa."></textarea></label>' +
+      '<label>Premisa<textarea id="ch-premisa" rows="2" placeholder="Pregunta 1: ¿qué opinas de verdad de esto? La premisa es la idea seria con tensión."></textarea></label>' +
+      '<label>Preparación (setup)<textarea id="ch-setup" rows="2" placeholder="Pregunta 2: ¿cómo cuentas la escena para crear expectativa? Solo lo necesario."></textarea></label>' +
+      '<label>Remate (punchline)<textarea id="ch-punch" rows="2" placeholder="Pregunta 3: ¿qué sorpresa rompe esa expectativa? Va al final, en la última palabra."></textarea></label>' +
       '<div class="form-grid">' +
       '<label>Tags (remates extra)<textarea id="ch-tags" rows="2" placeholder="Segundo y tercer remate sobre la misma sorpresa."></textarea></label>' +
       '<label>Técnica utilizada<input id="ch-tecnica" type="text" list="tecnicas-dl" placeholder="Elige de la lista o escribe la tuya"></label>' +
@@ -7932,19 +8247,30 @@ window.EJ_SECCION = {
       '<div class="form-grid">' +
       '<label>Persona escénica que lo dice' + selectPersonas('ch-persona', '') + '</label>' +
       '<label>Etiquetas (reutilizables)' + etqInput('ch-etq', '') + '</label>' +
-      '</div>' + sugerenciasEtq('ch-etq') + etqDatalist() +
+      '</div>' +
+      '<div id="ch-persona-info"></div>' +
+      sugerenciasEtq('ch-etq') + etqDatalist() +
       '<button type="button" class="btn" data-ch-add>Guardar chiste</button>' +
       '</details></section>';
 
     var list = view.querySelector('#chistes-list');
     var filtroCh = '';
+    var filtroQCh = '';
+    var filtroEstadoCh = '';
     function refresh() {
-      var cs = pasaFiltro(STORE.data.chistes, filtroCh);
-      var hayFiltroCh = !!filtroCh;
+      var cs = pasaFiltro(STORE.data.chistes, filtroCh).filter(function (c) {
+        if (filtroEstadoCh && c.estado !== filtroEstadoCh) return false;
+        if (filtroQCh) {
+          var blob = normTxt([c.premisa, c.setup, c.punchline, c.tags, c.tecnica, c.notas].join(' '));
+          if (blob.indexOf(filtroQCh) === -1) return false;
+        }
+        return true;
+      });
+      var hayFiltroCh = !!filtroCh || !!filtroQCh || !!filtroEstadoCh;
       view.querySelector('#ch-filtro').innerHTML = chipsEtiquetas(filtroCh);
       bindFiltroEtq(view.querySelector('#ch-filtro'), function (e) { filtroCh = e; }, refresh);
       view.querySelector('#ch-count').textContent = cs.length;
-      if (!cs.length) { list.innerHTML = '<p class="muted">' + (hayFiltroCh ? 'Ningún chiste coincide con el filtro de etiquetas.' : 'Nada guardado aún. Abre «+ Añadir un chiste» abajo, o trae aquí los resultados del módulo de mecanismos.') + '</p>'; return; }
+      if (!cs.length) { list.innerHTML = '<p class="muted">' + (hayFiltroCh ? 'Ningún chiste coincide con la búsqueda o el filtro.' : 'Nada guardado aún. Abre «+ Añadir un chiste» abajo, o trae aquí los resultados del módulo de mecanismos.') + '</p>'; return; }
       list.innerHTML = cs.map(function (c) {
         return '<article class="nb-card" data-tipo="chiste" data-id="' + c.id + '" data-ch="' + c.id + '">' +
           '<header><h4>' + (UTIL.esc(c.premisa.slice(0, 60)) || 'Chiste') + (c.premisa.length > 60 ? '…' : '') + '</h4><span>' + listaEstados(c.estado) + ' <small class="muted">' + UTIL.fmtDate(c.modificado) + '</small></span></header>' +
@@ -8010,21 +8336,33 @@ window.EJ_SECCION = {
     view.querySelector('#ch-origen').addEventListener('change', function (e) {
       var id = e.target.value;
       var ev = view.querySelector('#ch-evolucion');
-      if (!id) { ev.hidden = true; return; }
+      if (!id) { ev.hidden = true; view.querySelector('#ch-idea-info').innerHTML = ''; return; }
       var it = STORE.data.ideas.filter(function (x) { return x.id === id; })[0];
       if (!it) return;
       var pr = view.querySelector('#ch-premisa');
       if (!pr.value.trim()) pr.value = it.opinion || it.idea || '';
       var etq = view.querySelector('#ch-etq');
       if (!etq.value.trim() && (it.etiquetas || []).length) etq.value = it.etiquetas.join(', ');
+      view.querySelector('#ch-idea-info').innerHTML = ideaInfoHTML(it);
       ev.hidden = false;
       refrescarEvolucion(view);
     });
     ['ch-premisa', 'ch-setup', 'ch-punch', 'ch-tags', 'ch-tecnica'].forEach(function (i) {
       view.querySelector('#' + i).addEventListener('input', function () { refrescarEvolucion(view); });
     });
+    view.querySelector('#ch-q').addEventListener('input', UTIL.debounce(function (e) {
+      filtroQCh = normTxt(e.target.value.trim());
+      refresh();
+    }, 150));
+    view.querySelector('#ch-f-estado').addEventListener('change', function (e) {
+      filtroEstadoCh = e.target.value;
+      refresh();
+    });
     bindSugerenciasEtq(view);
 
+    view.querySelector('#ch-persona').addEventListener('change', function (e) {
+      view.querySelector('#ch-persona-info').innerHTML = e.target.value ? personaInfoHTML(e.target.value) : '';
+    });
     view.querySelector('[data-ch-add]').addEventListener('click', function () {
       var p = view.querySelector('#ch-premisa').value.trim();
       var s = view.querySelector('#ch-setup').value.trim();
@@ -8072,11 +8410,39 @@ window.EJ_SECCION = {
   };
 
   /* ================= Biblioteca de bits ================= */
+  function bitFuentesHTML() {
+    var cs = STORE.data.chistes || [];
+    if (!cs.length) return '<p class="muted">Aún no tienes chistes: crea alguno en Mis chistes y podrás importarlo aquí.</p>';
+    return cs.map(function (c) {
+      return '<details class="bit-src"><summary>' + UTIL.esc((c.premisa || 'Chiste').slice(0, 70)) + '</summary>' +
+        '<div class="bit-src-body">' +
+        '<dl class="nb-dl">' +
+        (c.premisa ? '<div><dt>Premisa</dt><dd>' + UTIL.esc(c.premisa) + '</dd></div>' : '') +
+        (c.setup ? '<div><dt>Setup</dt><dd>' + UTIL.esc(c.setup) + '</dd></div>' : '') +
+        (c.punchline ? '<div><dt>Punchline</dt><dd><strong>' + UTIL.esc(c.punchline) + '</strong></dd></div>' : '') +
+        (c.tags ? '<div><dt>Tags</dt><dd>' + UTIL.esc(c.tags) + '</dd></div>' : '') +
+        '</dl>' +
+        '<div class="radio-row">' +
+        '<label class="check-label"><input type="checkbox" class="bi-premisa" checked> Premisa</label>' +
+        '<label class="check-label"><input type="checkbox" class="bi-setup" checked> Setup + remate como texto</label>' +
+        '<label class="check-label"><input type="checkbox" class="bi-punch" checked> Punchlines</label>' +
+        '<label class="check-label"><input type="checkbox" class="bi-tags" checked> Tags</label>' +
+        '</div>' +
+        '<button type="button" class="btn btn-sm" data-bit-src-copy="' + c.id + '">Copiar al formulario del bit</button>' +
+        '</div></details>';
+    }).join('');
+  }
+
   N.renderBits = function (view, actions) {
     view.classList.add('nb-flex');
     view.innerHTML = '<header class="page-head"><p class="page-kicker">Cuaderno</p><h2>Mis bits</h2>' +
       '<p class="page-sub">Un bit es una secuencia desarrollada, no una frase suelta. Guarda aquí tus historias con premisa, escalada y remates.</p></header>' +
-      '<section class="nb-list"><h3>Mis bits (<span id="bit-count">0</span>)</h3><div id="bit-filtro" class="filtro-etq"></div><div id="bits-list"></div></section>' +
+      '<section class="nb-list"><h3>Mis bits (<span id="bit-count">0</span>)</h3>' +
+      '<div class="nb-toolbar no-print"><label class="nb-buscar">Buscar <input id="bit-q" type="search" placeholder="título, texto, callbacks…" autocomplete="off"></label>' +
+      '<label class="nb-estado">Estado <select id="bit-f-estado"><option value="">Todos</option>' +
+      ESTADOS.map(function (e) { return '<option>' + e + '</option>'; }).join('') +
+      '</select></label><div id="bit-filtro" class="filtro-etq"></div></div>' +
+      '<div id="bits-list"></div></section>' +
       '<section class="nb-form"><details class="nb-form-crear"><summary>+ Añadir un bit</summary>' +
       '<h3 class="nb-crear-titulo">Nuevo bit</h3>' +
       '<div class="form-grid">' +
@@ -8094,11 +8460,15 @@ window.EJ_SECCION = {
       '<label>Tags<textarea id="bit-tags" rows="2"></textarea></label>' +
       '</div>' +
       '<label>Callbacks<textarea id="bit-callbacks" rows="2" placeholder="Referencias a chistes anteriores."></textarea></label>' +
+      '<fieldset class="origen-box"><legend>1 · Elige los chistes que quieres importar</legend>' +
+      bitFuentesHTML() +
+      '</fieldset>' +
+      '<p class="muted" id="bit-import-res"></p>' +
+      window.NANARD.box('2 · Construye el conjunto: cada remate debe acumular tensión para el siguiente. Ejemplo (mudanzas): setup «mi madre no tira nada» → remate «al final me mudé de madre». Tag: «todo llegó en la caja de frágil». Callback: cierra el show volviendo a la caja de frágil. Consejo: si un remate no suma, córtalo sin piedad — un bit no es una suma de chistes, es una escalera.') +
       '<div class="form-grid">' +
-      '<label>Se alimenta del chiste (opcional)' + selectOrigenChistes('bit-origen', '') + '</label>' +
       '<label>Persona escénica que lo cuenta' + selectPersonas('bit-persona', '') + '</label>' +
+      '<input type="hidden" id="bit-origen">' +
       '</div>' +
-      '<div id="bit-import" hidden></div>' +
       '<div id="bit-persona-info"></div>' +
       '<div class="form-grid">' +
       '<label>Etiquetas (reutilizables)' + etqInput('bit-etq', '') + '</label>' +
@@ -8107,13 +8477,22 @@ window.EJ_SECCION = {
 
     var list = view.querySelector('#bits-list');
     var filtroBt = '';
+    var filtroQBt = '';
+    var filtroEstadoBt = '';
     function refresh() {
-      var bs = pasaFiltro(STORE.data.bits, filtroBt);
-      var hayFiltroBt = !!filtroBt;
+      var bs = pasaFiltro(STORE.data.bits, filtroBt).filter(function (b) {
+        if (filtroEstadoBt && b.estado !== filtroEstadoBt) return false;
+        if (filtroQBt) {
+          var blob = normTxt([b.titulo, b.tema, b.premisa, b.texto, b.punchlines, b.tags, b.callbacks].join(' '));
+          if (blob.indexOf(filtroQBt) === -1) return false;
+        }
+        return true;
+      });
+      var hayFiltroBt = !!filtroBt || !!filtroQBt || !!filtroEstadoBt;
       view.querySelector('#bit-filtro').innerHTML = chipsEtiquetas(filtroBt);
       bindFiltroEtq(view.querySelector('#bit-filtro'), function (e) { filtroBt = e; }, refresh);
       view.querySelector('#bit-count').textContent = bs.length;
-      if (!bs.length) { list.innerHTML = '<p class="muted">' + (hayFiltroBt ? 'Ningún bit coincide con el filtro de etiquetas.' : 'Ningún bit todavía. Abre «+ Añadir un bit» abajo, o parte de un chiste tuyo.') + '</p>'; return; }
+      if (!bs.length) { list.innerHTML = '<p class="muted">' + (hayFiltroBt ? 'Ningún bit coincide con la búsqueda o el filtro.' : 'Ningún bit todavía. Abre «+ Añadir un bit» abajo, o importa chistes y trabájalos en conjunto.') + '</p>'; return; }
       list.innerHTML = bs.map(function (b) {
         var est = parseFloat(b.duracion) || (UTIL.words(b.texto) ? Math.round((UTIL.words(b.texto) / 140) * 1.3 * 10) / 10 : 0);
         return '<article class="nb-card" data-tipo="bit" data-id="' + b.id + '" data-bit="' + b.id + '">' +
@@ -8176,33 +8555,23 @@ window.EJ_SECCION = {
       bindEtqItem(list, refresh);
     }
 
-    view.querySelector('#bit-origen').addEventListener('change', function (e) {
-      var id = e.target.value;
-      var panel = view.querySelector('#bit-import');
-      var c = STORE.data.chistes.filter(function (x) { return x.id === id; })[0];
-      if (!id || !c) { panel.hidden = true; panel.innerHTML = ''; return; }
-      panel.hidden = false;
-      panel.innerHTML = '<h4>Tomar del chiste (copia editable: el chiste original no se toca)</h4>' +
-        '<div class="radio-row">' +
-        '<label class="check-label"><input type="checkbox" id="bi-premisa" checked> Premisa</label>' +
-        '<label class="check-label"><input type="checkbox" id="bi-setup" checked> Setup + remate como texto</label>' +
-        '<label class="check-label"><input type="checkbox" id="bi-punch" checked> Punchlines</label>' +
-        '<label class="check-label"><input type="checkbox" id="bi-tags" checked> Tags</label>' +
-        '</div>' +
-        '<button type="button" class="btn btn-sm" data-bit-importar>Copiar al formulario del bit</button>' +
-        '<p class="muted" id="bit-import-res"></p>';
-      panel.querySelector('[data-bit-importar]').addEventListener('click', function () {
+    view.querySelectorAll('[data-bit-src-copy]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var c = STORE.data.chistes.filter(function (x) { return x.id === b.getAttribute('data-bit-src-copy'); })[0];
+        if (!c) return;
+        var det = b.closest('.bit-src');
         var toks = [];
-        if (panel.querySelector('#bi-premisa').checked) { view.querySelector('#bit-premisa').value = c.premisa || ''; toks.push('premisa'); }
-        if (panel.querySelector('#bi-setup').checked) {
+        if (det.querySelector('.bi-premisa').checked) { view.querySelector('#bit-premisa').value = c.premisa || ''; toks.push('premisa'); }
+        if (det.querySelector('.bi-setup').checked) {
           var txt = [c.setup, c.punchline, c.tags ? 'Tag: ' + c.tags : ''].filter(Boolean).join('\n\n');
           if (txt) view.querySelector('#bit-texto').value = txt;
           toks.push('setup y remate');
         }
-        if (panel.querySelector('#bi-punch').checked) { view.querySelector('#bit-punch').value = c.punchline || ''; toks.push('punchlines'); }
-        if (panel.querySelector('#bi-tags').checked) { view.querySelector('#bit-tags').value = c.tags || ''; toks.push('tags'); }
+        if (det.querySelector('.bi-punch').checked) { view.querySelector('#bit-punch').value = c.punchline || ''; toks.push('punchlines'); }
+        if (det.querySelector('.bi-tags').checked) { view.querySelector('#bit-tags').value = c.tags || ''; toks.push('tags'); }
         if (!toks.length) { view.querySelector('#bit-import-res').textContent = 'Marca al menos una casilla.'; return; }
-        view.querySelector('#bit-import-res').textContent = 'Copiado al formulario del bit: ' + toks.join(', ') + '. Edítalo aquí sin miedo: el chiste y la idea originales no cambian.';
+        if (!view.querySelector('#bit-origen').value) view.querySelector('#bit-origen').value = c.id;
+        view.querySelector('#bit-import-res').textContent = 'Copiado: ' + toks.join(', ') + '. Edítalo aquí sin miedo: el chiste original no cambia. Siguiente paso: título, tema y «Guardar bit».';
         UTIL.toast('Chiste copiado al bit (el original no cambia).');
       });
     });
@@ -8211,6 +8580,14 @@ window.EJ_SECCION = {
     });
     bindSugerenciasEtq(view);
 
+    view.querySelector('#bit-q').addEventListener('input', UTIL.debounce(function (e) {
+      filtroQBt = normTxt(e.target.value.trim());
+      refresh();
+    }, 150));
+    view.querySelector('#bit-f-estado').addEventListener('change', function (e) {
+      filtroEstadoBt = e.target.value;
+      refresh();
+    });
     view.querySelector('[data-bit-add]').addEventListener('click', function () {
       var tit = view.querySelector('#bit-titulo').value.trim();
       var txt = view.querySelector('#bit-texto').value.trim();
@@ -8224,8 +8601,8 @@ window.EJ_SECCION = {
         origenChiste: view.querySelector('#bit-origen').value, personaId: view.querySelector('#bit-persona').value
       });
       ['bit-titulo', 'bit-tema', 'bit-premisa', 'bit-texto', 'bit-duracion', 'bit-punch', 'bit-tags', 'bit-callbacks', 'bit-etq'].forEach(function (i) { view.querySelector('#' + i).value = ''; });
-      view.querySelector('#bit-import').hidden = true;
-      view.querySelector('#bit-import').innerHTML = '';
+      view.querySelector('#bit-import-res').textContent = '';
+      view.querySelector('#bit-origen').value = '';
       view.querySelector('#bit-persona-info').innerHTML = '';
       refresh();
       UTIL.toast('Bit guardado en la biblioteca.');
@@ -8326,9 +8703,15 @@ window.EJ_SECCION = {
     view.classList.add('nb-flex');
     view.innerHTML = '<header class="page-head"><p class="page-kicker">Cuaderno</p><h2>Mis textos</h2>' +
       '<p class="page-sub">Documentos independientes con historial de versiones: cada guardado conserva la versión anterior; puedes compararlas y restaurarlas. Nunca se sobrescribe en silencio.</p></header>' +
-      '<section class="nb-list"><h3>Mis textos (<span id="tx-count">0</span>)</h3><div id="tx-filtro" class="filtro-etq"></div><div id="textos-list"></div></section>' +
+      '<section class="nb-list"><h3>Mis textos (<span id="tx-count">0</span>)</h3>' +
+      '<div class="nb-toolbar no-print"><label class="nb-buscar">Buscar <input id="tx-q" type="search" placeholder="título, contenido…" autocomplete="off"></label>' +
+      '<label class="nb-estado">Estado <select id="tx-f-estado"><option value="">Todos</option>' +
+      ESTADOS.map(function (e) { return '<option>' + e + '</option>'; }).join('') +
+      '</select></label><div id="tx-filtro" class="filtro-etq"></div></div>' +
+      '<div id="textos-list"></div></section>' +
       '<section class="nb-form"><details class="nb-form-crear"><summary>+ Añadir un texto</summary>' +
       '<h3 class="nb-crear-titulo">Nuevo texto</h3>' +
+      window.NANARD.box('Un texto es un conjunto de bits con hilo conductor. Estructura sugerida: 1) Apertura — tu mejor bit corto o la promesa del show. 2) Desarrollo — encadena los bits por tema o por persona: que cada remate prepare el siguiente. 3) Remate acumulado — guarda el más fuerte para el final. 4) Callback final — retoma un remate anterior: el público premia la memoria compartida. Después marca los roles de cada párrafo en el editor (Preparación, Remate, Acting) y revisa la vista final.') +
       '<label>Título<input id="tx-titulo" type="text" placeholder="Mi primer texto de 5 minutos"></label>' +
       '<details class="nb-form-crear tx-componer"><summary>Componer a partir de mis bits (copia única)</summary><div id="tx-bits">' + bitsChecksHTML() + '</div>' +
       '<p class="muted">Se crea un texto nuevo con el contenido de los bits unidos: los bits originales no se modifican y quedan registrados como material usado del texto.</p></details>' +
@@ -8338,13 +8721,22 @@ window.EJ_SECCION = {
 
     var list = view.querySelector('#textos-list');
     var filtroTx = '';
+    var filtroQTx = '';
+    var filtroEstadoTx = '';
     function refresh() {
-      var ts = pasaFiltro(STORE.data.textos, filtroTx);
-      var hayFiltroTx = !!filtroTx;
+      var ts = pasaFiltro(STORE.data.textos, filtroTx).filter(function (t) {
+        if (filtroEstadoTx && t.estado !== filtroEstadoTx) return false;
+        if (filtroQTx) {
+          var blob = normTxt([t.titulo, t.contenido].join(' '));
+          if (blob.indexOf(filtroQTx) === -1) return false;
+        }
+        return true;
+      });
+      var hayFiltroTx = !!filtroTx || !!filtroQTx || !!filtroEstadoTx;
       view.querySelector('#tx-filtro').innerHTML = chipsEtiquetas(filtroTx);
       bindFiltroEtq(view.querySelector('#tx-filtro'), function (e) { filtroTx = e; }, refresh);
       view.querySelector('#tx-count').textContent = ts.length;
-      if (!ts.length) { list.innerHTML = '<p class="muted">' + (hayFiltroTx ? 'Ningún texto coincide con el filtro de etiquetas.' : 'Ningún texto todavía. Abre «+ Añadir un texto» abajo, o convierte una idea o un bit en texto.') + '</p>'; return; }
+      if (!ts.length) { list.innerHTML = '<p class="muted">' + (hayFiltroTx ? 'Ningún texto coincide con la búsqueda o el filtro.' : 'Ningún texto todavía. Abre «+ Añadir un texto» abajo, o convierte una idea o un bit en texto.') + '</p>'; return; }
       list.innerHTML = ts.map(function (t) {
         var min = UTIL.words(t.contenido) ? Math.round((UTIL.words(t.contenido) / 140) * 1.3 * 10) / 10 : 0;
         return '<article class="nb-card" data-tipo="texto" data-id="' + t.id + '"><header><h4><a href="#/texto/' + t.id + '">' + UTIL.esc(t.titulo) + '</a></h4>' +
@@ -8370,6 +8762,14 @@ window.EJ_SECCION = {
     }
 
     bindSugerenciasEtq(view);
+    view.querySelector('#tx-q').addEventListener('input', UTIL.debounce(function (e) {
+      filtroQTx = normTxt(e.target.value.trim());
+      refresh();
+    }, 150));
+    view.querySelector('#tx-f-estado').addEventListener('change', function (e) {
+      filtroEstadoTx = e.target.value;
+      refresh();
+    });
     view.querySelector('[data-tx-add]').addEventListener('click', function () {
       var tit = view.querySelector('#tx-titulo').value.trim();
       if (!tit) { UTIL.toast('Dale un título al texto.', 'err'); return; }
@@ -8750,6 +9150,18 @@ window.EJ_SECCION = {
     return TIPOS.find(function (t) { return t.key === key; }) || null;
   }
 
+  function sugerirTipo(frase, i, total) {
+    var f = String(frase || '').trim();
+    var palabras = f ? f.split(/\s+/).length : 0;
+    if (i === total - 1 && palabras <= 12) return 'callback';
+    if (/[¿?]/.test(f)) return 'desvio';
+    if (palabras <= 8 && i > 0) return 'remate';
+    if (palabras > 25) return 'contexto';
+    if (i === 0) return 'observacion';
+    if (/(^\(|\bdijo\b|\bgrita\b|\bresponde\b)/i.test(f)) return 'actout';
+    return 'setup';
+  }
+
   /* Elementos del cuaderno importables como texto a analizar. */
   function catalogoCuaderno() {
     var out = [];
@@ -8968,6 +9380,7 @@ window.EJ_SECCION = {
     if (a.texto.trim() && !modoEdicion) {
       html += '<section class="section"><h3>Etiquetar la frase seleccionada</h3><div class="section-body">' +
         '<p class="muted" id="an-sel-info">Frase seleccionada: ninguna</p>' +
+        '<div id="an-sel-sug"></div>' +
         '<div class="an-tipos">' + TIPOS.map(function (t) {
           return '<button type="button" class="btn btn-ghost btn-sm an-tipo" data-tipo="' + t.key + '" data-color="' + t.color + '">' + t.nombre + '</button>';
         }).join('') +
@@ -8985,11 +9398,21 @@ window.EJ_SECCION = {
 
     function refrescarSelInfo() {
       var info = view.querySelector('#an-sel-info');
+      var sug = view.querySelector('#an-sel-sug');
+      view.querySelectorAll('.an-tipo').forEach(function (b) { b.classList.remove('an-tipo-sug'); });
+      if (sug) sug.innerHTML = '';
       if (info) info.textContent = seleccion != null
         ? 'Frase seleccionada: n.º ' + (seleccion + 1) + ' — «' + UTIL.esc(frases(a.texto)[seleccion] || '').slice(0, 60) + '…»'
         : 'Frase seleccionada: ninguna';
+      if (seleccion == null || !sug) return;
+      var fs = frases(a.texto);
+      var key = sugerirTipo(fs[seleccion] || '', seleccion, fs.length);
+      var t = tipoInfo(key);
+      if (!t) return;
+      var btn = view.querySelector('.an-tipo[data-tipo="' + key + '"]');
+      if (btn) btn.classList.add('an-tipo-sug');
+      sug.innerHTML = window.NANARD.box('Te propongo la pastilla <strong>' + t.nombre + '</strong> para esta frase. ' + LEYENDA[key] + ' No es una regla: etiqueta con lo que oigas en escena.') ;
     }
-
     view.querySelectorAll('.an-frase').forEach(function (el) {
       el.addEventListener('click', function () {
         view.querySelectorAll('.an-frase.sel').forEach(function (x) { x.classList.remove('sel'); });
@@ -9256,6 +9679,28 @@ window.EJ_SECCION = {
     });
   }
 
+  function visionCategoriasHTML(sl) {
+    if (!sl.items.length) return '<p class="muted">Añade elementos y verás aquí el reparto por categorías.</p>';
+    var CATS = [
+      { key: 'bit', nombre: 'Bits' },
+      { key: 'chiste', nombre: 'Chistes' },
+      { key: 'texto', nombre: 'Textos' },
+      { key: 'idea', nombre: 'Ideas' },
+      { key: 'libre', nombre: 'Líneas libres' }
+    ];
+    return '<div class="sl-cats">' + CATS.map(function (cat) {
+      var pos = [], mins = 0;
+      sl.items.forEach(function (it, k) {
+        if (it.refType !== cat.key) return;
+        pos.push('#' + (k + 1));
+        mins += parseFloat(it.duracionMin) || 0;
+      });
+      if (!pos.length) return '';
+      return '<div class="sl-cat"><h4>' + cat.nombre + ' (' + pos.length + (mins ? ' · ' + mins + ' min' : '') + ')</h4>' +
+        '<p class="muted">Posición en el show: ' + pos.join(', ') + '</p></div>';
+    }).join('') + '</div>';
+  }
+
   function renderEditor(view, actions, sl) {
     var cat = catalogo();
     var total = totalMin(sl.items);
@@ -9289,6 +9734,7 @@ window.EJ_SECCION = {
       '<input class="in" id="sl-libre" placeholder="O una línea libre (ej.: entradilla de bienvenida)">' +
       '<button type="button" class="btn btn-ghost" id="sl-add-libre">Añadir libre</button>' +
       '</div></div></section>' +
+      '<section class="section"><h3>Visión por categorías</h3><div class="section-body">' + visionCategoriasHTML(sl) + '</div></section>' +
       '<section class="section"><h3>Curva de energía</h3><div class="section-body">' + curvaEnergiaHTML(sl.items) + '</div></section>' +
       '<section class="section"><h3>Comprobaciones</h3><div class="section-body">' + comprobacionesHTML(sl) + '</div></section>' +
       '<section class="section"><h3>Notas del día (sala, público, aprendizajes)</h3><div class="section-body">' +
@@ -9826,6 +10272,17 @@ window.RUTAS.push(
       (on ? '\u2713 Siguiendo (dejar de seguir)' : '+ Seguir este camino') + '</button>';
   }
 
+  function estadoModuloHTML(p) {
+    if (p.tipo === 'Herramienta') return '';
+    var m = (window.DATA.modulos || []).filter(function (x) { return x.id === p.ref; })[0];
+    if (!m) return '';
+    var leidas = m.secciones.filter(function (sx, i2) { return STORE.isLeido(m.id + '-sec' + i2); }).length;
+    var ejs = m.ejercicios.filter(function (e) { return (STORE.getEx(e.id).respuestas || []).length; }).length;
+    return '<p class="rt-mod-estado"><span class="chip' + (STORE.isModuloDone(m.id) ? ' chip-mod-ok' : '') + '">Lecciones ' + leidas + '/' + m.secciones.length + '</span> ' +
+      '<span class="chip">Ejercicios ' + ejs + '/' + m.ejercicios.length + '</span>' +
+      (STORE.isModuloDone(m.id) ? ' <span class="chip chip-mod-ok">\u2713 m\u00f3dulo validado</span>' : '') + '</p>';
+  }
+
   function siguientePaso(r) {
     var done = (STORE.data.rutas && STORE.data.rutas[r.id]) || [];
     return r.pasos.filter(function (x) { return done.indexOf(x.k) < 0; })[0] || null;
@@ -9849,7 +10306,11 @@ window.RUTAS.push(
   }
 
   V.render = function (view, actions) {
-    var cards = window.RUTAS.map(function (r) {
+    var activas = STORE.rutasActivas().map(function (id) {
+      return window.RUTAS.find(function (r) { return r.id === id; });
+    }).filter(Boolean);
+    var idsActivas = activas.map(function (r) { return r.id; });
+    function cardDe(r) {
       var pr = progreso(r.id, r.pasos);
       return '<div class="card rt-card">' +
         '<a class="rt-card-link" href="#/ruta/' + r.id + '">' +
@@ -9857,22 +10318,31 @@ window.RUTAS.push(
         '<div><h3>' + r.titulo + '</h3><p class="muted">' + r.duracion + '</p></div></div>' +
         '<p>' + r.sub + '</p>' +
         '<div class="rt-bar" role="progressbar" aria-valuenow="' + pr.pct + '" aria-valuemin="0" aria-valuemax="100"><div class="rt-bar-in" style="width:' + pr.pct + '%"></div></div>' +
-        '<p class="muted">' + pr.done + ' de ' + pr.total + ' pasos completados' + (pr.pct === 100 ? ' \u00b7 \u00a1ruta completa!' : '') + '</p>' +
+        '<p class="muted">' + pr.done + ' de ' + pr.total + ' pasos completados' + (pr.pct === 100 ? ' \u00b7 \u00a1camino completo!' : '') + '</p>' +
         '</a>' + btnSeguir(r) + '</div>';
-    }).join('');
-    var activas = STORE.rutasActivas().map(function (id) {
-      return window.RUTAS.find(function (r) { return r.id === id; });
-    }).filter(Boolean);
+    }
+    var resto = window.RUTAS.filter(function (r) { return idsActivas.indexOf(r.id) < 0; });
+    var terminados = resto.filter(function (r) { return progreso(r.id, r.pasos).pct === 100; });
+    var empezados = resto.filter(function (r) { var pr = progreso(r.id, r.pasos); return pr.pct > 0 && pr.pct < 100; });
+    var nuevos = resto.filter(function (r) { return progreso(r.id, r.pasos).pct === 0; });
+    function grupo(titulo, lista, desc) {
+      if (!lista.length) return '';
+      return '<section class="section rt-grupo"><h3>' + titulo + '</h3><p class="muted">' + desc + '</p>' +
+        '<div class="card-grid">' + lista.map(cardDe).join('') + '</div></section>';
+    }
     var misCaminos = activas.length
       ? '<section class="section rt-activas"><h3>Mis caminos activos (' + activas.length + ')</h3><div class="section-body">' +
-        '<p class="muted">Puedes seguir varias a la vez: cada una avanza a su ritmo y su progreso aparece en <a href="#/recorrido">Mi recorrido</a>.</p>' +
+        '<p class="muted">Puedes seguir varias a la vez: el progreso se actualiza aquí y cada camino tiene su propia sección en el menú lateral.</p>' +
         activas.map(tarjetaActiva).join('') + '</div></section>'
       : '';
     view.innerHTML =
       '<header class="page-head"><p class="page-kicker">Aprender</p><h2>Caminos de aprendizaje</h2>' +
       '<p class="page-sub">El mismo taller, cuatro maneras de recorrerlo: por módulo, por objetivo, por hilo temático (los "colores" del método de Pugliese y D\'Agostino) o por necesidad. Cada camino marca hitos verificables: al cerrar un paso, ya tienes algo hecho.</p></header>' +
       misCaminos +
-      '<div class="card-grid">' + cards + '</div>' +
+      grupo('Empezados (a medias)', empezados, 'Ya les diste pasos: retómalos donde los dejaste.') +
+      grupo('Terminados', terminados, 'Camino completo: puedes repetirlos como repaso o dejar de seguirlos.') +
+      grupo('Para empezar', nuevos, 'Sin ningún paso hecho: elige uno y sigue su primera semana.') +
+      '<div class="card-grid" id="rt-resto" hidden></div>' +
       '<section class="section"><h3>La cadena de práctica</h3><div class="section-body">' +
       '<p>Cualquier ruta se sostiene sobre lo mismo: no romper la cadena. Marca tus días de práctica (aunque sean los dos minutos de Nihill) en <a href="#/evolucion">Mi evolución</a>; la cadena se dibuja sola.</p>' +
       '</div></section>';
@@ -9882,7 +10352,14 @@ window.RUTAS.push(
         var id = this.getAttribute('data-seguir-ruta');
         var on = STORE.rutasActivas().indexOf(id) < 0;
         STORE.seguirRuta(id, on);
-        UTIL.toast(on ? 'Camino añadido a tus caminos activos.' : 'Camino quitado de tus caminos activos.');
+        if (on) {
+          var primera = window.RUTAS.filter(function (x) { return x.id === id; })[0];
+          var p0 = primera && primera.pasos && primera.pasos[0];
+          UTIL.toast('\uD83E\uDDBE Nanard: camino añadido. Ya tienes su sección en el menú con todos sus pasos.' + (p0 ? ' Primera parada: ' + p0.titulo + '.' : ''));
+        } else {
+          UTIL.toast('Camino quitado de tus caminos activos.');
+        }
+        if (window.APP && window.APP.injectNavCaminos) window.APP.injectNavCaminos();
         V.render(view, actions);
       });
     });
@@ -9904,6 +10381,7 @@ window.RUTAS.push(
         '<h4><a href="' + linkDe(p) + '">' + p.titulo + '</a></h4>' +
         '<p>' + p.accion + '</p>' +
         '<p class="rt-hito"><strong>Hito:</strong> ' + p.hito + '</p>' +
+        estadoModuloHTML(p) +
         '</div></div>';
     }).join('');
     view.innerHTML =
@@ -9913,7 +10391,7 @@ window.RUTAS.push(
       '<section class="section"><h3>Progreso: ' + pr.done + ' de ' + pr.total + '</h3><div class="section-body">' +
       '<div class="rt-bar big" role="progressbar" aria-valuenow="' + pr.pct + '" aria-valuemin="0" aria-valuemax="100"><div class="rt-bar-in" style="width:' + pr.pct + '%"></div></div>' +
       '<div class="nb-actions rt-head-actions">' + btnSeguir(r) + (siguientePaso(r) ? '<span class="muted">Siguiente paso: ' + UTIL.esc(siguientePaso(r).titulo) + '</span>' : '<span class="muted">\u00a1Camino completo, bravo!</span>') + '</div>' +
-      (esActiva(r.id) ? '' : '<p class="muted">Este camino no está en tus caminos activos: puedes consultarlo igualmente, o seguirlo para verlo en Mi recorrido.</p>') +
+      (esActiva(r.id) ? '' : '<p class="muted">Este camino no está en tus caminos activos: puedes consultarlo igualmente, o seguirlo para verlo en el men\u00fa.</p>') +
       '</div></section>' +
       '<div class="rt-lista">' + filas + '</div>' +
       '<section class="section"><h3>Cómo usar esta ruta</h3><div class="section-body">' +
@@ -9937,7 +10415,14 @@ window.RUTAS.push(
         var id = this.getAttribute('data-seguir-ruta');
         var on = STORE.rutasActivas().indexOf(id) < 0;
         STORE.seguirRuta(id, on);
-        UTIL.toast(on ? 'Camino añadido a tus caminos activos.' : 'Camino quitado de tus caminos activos.');
+        if (on) {
+          var primera = window.RUTAS.filter(function (x) { return x.id === id; })[0];
+          var p0 = primera && primera.pasos && primera.pasos[0];
+          UTIL.toast('\uD83E\uDDBE Nanard: camino añadido. Ya tienes su sección en el menú con todos sus pasos.' + (p0 ? ' Primera parada: ' + p0.titulo + '.' : ''));
+        } else {
+          UTIL.toast('Camino quitado de tus caminos activos.');
+        }
+        if (window.APP && window.APP.injectNavCaminos) window.APP.injectNavCaminos();
         V.renderRuta(arg, view, actions);
       });
     });
@@ -9948,128 +10433,11 @@ window.RUTAS.push(
   window.RUTAVIEW = V;
 })();
 </script>
-<script>/* Seguimiento: Mi recorrido (progreso del programa) y Mi evolución (gráficos locales). */
+<script>/* Seguimiento: Mi evolución (gráficas locales). La consulta libre vive en Cursos. */
 (function () {
   'use strict';
 
   var P = {};
-
-  /* ================= Explorar y consultar (consulta libre + buscador de temas) ================= */
-  function normTxt(t) {
-    return String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-  }
-
-  P.renderRecorrido = function (view, actions) {
-    var mods = window.DATA.modulos;
-    var ses = window.DATA.sesiones;
-    var st = STORE.stats();
-
-    view.innerHTML =
-      '<header class="page-head"><p class="page-kicker">Consulta libre</p><h2>Explorar y consultar</h2>' +
-      '<p class="page-sub">Todo el taller para hojear sin orden obligatorio: busca un tema o un sujeto, salta al módulo o a la sesión que lo trata, y consulta tu progreso. Los porcentajes cuentan lecciones estudiadas; los ejercicios, respuestas guardadas.</p></header>' +
-      (window.NANARD ? window.NANARD.box('Esta página es tu sala de lectura libre. Escribe un tema en el buscador (vecinos, familia, miedo escénico, improvisación…) o un sujeto que te interese: te llevo directo. Leer sin practicar no escribe el monólogo: cuando algo te interese, haz su ejercicio.') : '') +
-      '<section class="section explore-buscar"><h3>Buscador de temas y sujetos</h3><div class="section-body">' +
-      '<input id="tema-q" class="in" type="search" placeholder="Tema o sujeto: vecinos, familia, trabajo, miedo, impro…" aria-label="Buscar tema">' +
-      '<p class="muted" id="tema-q-info"></p>' +
-      '</div></section>' +
-      '<section class="section"><h3>Curso: ' + mods.length + ' módulos (consulta libre)</h3><div class="section-body" id="explorar-mods"></div></section>' +
-      '<section class="section"><h3>Sesiones guiadas (' + ses.length + ')</h3><div class="section-body" id="explorar-ses"></div></section>' +
-      (function () {
-        var activas = (STORE.rutasActivas ? STORE.rutasActivas() : []).map(function (id) {
-          return (window.RUTAS || []).find(function (r) { return r.id === id; });
-        }).filter(Boolean);
-        if (!activas.length) {
-          return '<section class="section"><h3>Mis caminos activos</h3><div class="section-body"><p class="muted">No estás siguiendo ningún camino todavía. Los <a href="#/rutas">caminos</a> son recorridos guiados que puedes seguir uno o varios a la vez.</p></div></section>';
-        }
-        function pctDe(r) {
-          var done = (STORE.data.rutas && STORE.data.rutas[r.id]) || [];
-          var n = r.pasos.filter(function (p) { return done.indexOf(p.k) >= 0; }).length;
-          return { done: n, total: r.pasos.length, pct: Math.round((n / r.pasos.length) * 100) };
-        }
-        function sigDe(r) {
-          var done = (STORE.data.rutas && STORE.data.rutas[r.id]) || [];
-          return r.pasos.filter(function (p) { return done.indexOf(p.k) < 0; })[0] || null;
-        }
-        return '<section class="section"><h3>Mis caminos activos (' + activas.length + ')</h3><div class="section-body">' +
-          activas.map(function (r) {
-            var pr = pctDe(r);
-            var np = sigDe(r);
-            return '<div class="rt-activa"><div class="rt-activa-head">' +
-              '<a href="#/ruta/' + r.id + '"><strong>' + r.emoji + ' ' + UTIL.esc(r.titulo) + '</strong></a>' +
-              '<span class="chip">' + pr.done + '/' + pr.total + ' pasos \u00b7 ' + pr.pct + ' %</span></div>' +
-              '<div class="rt-bar" role="progressbar" aria-valuenow="' + pr.pct + '" aria-valuemin="0" aria-valuemax="100"><div class="rt-bar-in" style="width:' + pr.pct + '%"></div></div>' +
-              (np ? '<p class="muted">Siguiente paso: <a href="' + (np.tipo === 'Herramienta' ? '#/' + np.ref : '#/modulo/' + np.ref) + '">' + UTIL.esc(np.titulo) + '</a></p>' : '<p class="muted">\u00a1Camino completo!</p>') +
-              '</div>';
-          }).join('') + '</div></section>';
-      })() +
-      '<section class="section"><h3>Resumen</h3><div class="section-body"><ul>' +
-      '<li>' + st.numRespuestas + ' respuestas de ejercicios guardadas (' + st.ejercicios + ' ejercicios trabajados)</li>' +
-      '<li>' + st.seccionesLeidas + ' lecciones estudiadas</li>' +
-      '<li>' + st.sesionesHechas + ' de ' + ses.length + ' sesiones realizadas \u00b7 ' + st.modulosLeidos + ' de ' + mods.length + ' módulos completos</li>' +
-      '<li>Cuaderno: ' + st.ideas + ' ideas \u00b7 ' + st.chistes + ' chistes \u00b7 ' + st.bits + ' bits \u00b7 ' + st.textos + ' textos \u00b7 ' + st.sets + ' sets</li>' +
-      '</ul></div></section>';
-
-    var cabecera = '<div class="rec-row rec-head" aria-hidden="true">' +
-      '<span class="rec-mic">Estado</span>' +
-      '<span class="rec-titulo">Módulo / sesión</span>' +
-      '<span class="rec-bar">Lecciones estudiadas</span>' +
-      '<span class="rec-dato">Detalle: lecciones y ejercicios con respuesta guardada</span>' +
-      '</div>';
-
-    function listaMods(q) {
-      var visible = q ? mods.filter(function (m) {
-        var blob = normTxt(m.titulo + ' ' + m.sub + ' ' + m.objetivo + ' ' + m.comoUsarlo + ' ' + m.resultado);
-        m.secciones.forEach(function (sx) { blob += ' ' + normTxt(sx.t + ' ' + String(sx.h || '').replace(/<[^>]+>/g, ' ')); });
-        return blob.indexOf(q) !== -1;
-      }) : mods;
-      if (!visible.length) return '<p class="muted">Ningún módulo trata «' + q + '». Prueba con otra palabra (sin acentos).</p>';
-      return cabecera + visible.map(function (m) {
-        var leidas = m.secciones.filter(function (sx, i) { return STORE.isLeido(m.id + '-sec' + i); }).length;
-        var pct = Math.round((leidas / m.secciones.length) * 100);
-        var hechas = m.ejercicios.filter(function (ex) { return (STORE.getEx(ex.id).respuestas || []).length; }).length;
-        return '<article class="rec-row">' +
-          '<span class="rec-mic' + (STORE.isModuloDone(m.id) ? ' on' : '') + '" aria-hidden="true">\uD83C\uDF99\uFE0F</span>' +
-          '<span class="rec-titulo"><a href="#/modulo/' + (m.slug || m.id) + '" title="Módulo ' + parseInt(m.num, 10) + '">' + UTIL.numModulo(m) + ' \u00b7 ' + UTIL.esc(m.titulo) + '</a></span>' +
-          '<span class="rec-bar"><span class="progress-track"><span class="progress-fill" style="width:' + pct + '%"></span></span></span>' +
-          '<span class="rec-dato">' + leidas + '/' + m.secciones.length + ' lecciones \u00b7 ' + hechas + '/' + m.ejercicios.length + ' ejercicios' + (STORE.isModuloDone(m.id) ? ' \u00b7 \u2713 validado' : '') + '</span>' +
-          '</article>';
-      }).join('');
-    }
-
-    function listaSes(q) {
-      var visible = q ? ses.filter(function (sx) {
-        var blob = normTxt(sx.titulo + ' ' + (sx.descripcion || '') + ' ' + (sx.objetivo || ''));
-        (sx.ejercicios || []).forEach(function (ex) { blob += ' ' + normTxt(ex.titulo || ''); });
-        return blob.indexOf(q) !== -1;
-      }) : ses;
-      if (!visible.length) return '<p class="muted">Ninguna sesión coincide con «' + q + '».</p>';
-      return cabecera + visible.map(function (sx, j) {
-        var i = ses.indexOf(sx);
-        var hecha = STORE.isSesionDone(sx.id);
-        var resp = sx.ejercicios.filter(function (ex) { return (STORE.getEx(ex.id).respuestas || []).length; }).length;
-        return '<article class="rec-row">' +
-          '<span class="rec-mic' + (hecha ? ' on' : '') + '" aria-hidden="true">\uD83C\uDF99\uFE0F</span>' +
-          '<span class="rec-titulo"><a href="#/sesion/' + sx.id + '">S' + (i + 1) + ' \u00b7 ' + UTIL.esc(sx.titulo) + '</a></span>' +
-          '<span class="rec-bar"><span class="progress-track"><span class="progress-fill" style="width:' + (hecha ? 100 : 0) + '%"></span></span></span>' +
-          '<span class="rec-dato">' + (hecha ? '\u2713 realizada' : 'pendiente') + ' \u00b7 ' + resp + '/' + sx.ejercicios.length + ' ejercicios</span>' +
-          '</article>';
-      }).join('');
-    }
-
-    var input = view.querySelector('#tema-q');
-    function refrescar() {
-      var q = normTxt(input.value.trim());
-      view.querySelector('#explorar-mods').innerHTML = listaMods(q);
-      view.querySelector('#explorar-ses').innerHTML = listaSes(q);
-      view.querySelector('#tema-q-info').textContent = q
-        ? 'Resultados para «' + input.value.trim() + '» (sin acentos, en títulos y contenido).'
-        : 'Escribe para filtrar módulos y sesiones por tema. También tienes el buscador global con Ctrl/Cmd + K.';
-    }
-    input.addEventListener('input', refrescar);
-    refrescar();
-
-    if (window.EXPORTER) window.EXPORTER.mount(actions, { type: 'progreso', titulo: 'Explorar y consultar — resumen' });
-  };
 
   /* ================= Mi evolución ================= */
   function chartLinea(serie) {
@@ -10181,7 +10549,7 @@ window.RUTAS.push(
         ? '<div class="xp-bar" role="progressbar" aria-valuenow="' + car.pct + '" aria-valuemin="0" aria-valuemax="100"><div class="xp-fill" style="width:' + car.pct + '%"></div></div>' +
           '<p class="muted">Te faltan ' + (car.siguiente.min - (st.xp || 0)) + ' XP para ' + car.siguiente.emoji + ' ' + car.siguiente.nombre + '.</p>'
         : '<p class="muted">Nivel máximo de la carrera: has recorrido todo el circuito.</p>') +
-      '<p class="muted">Se gana XP escribiendo: ideas y chistes +5 · bits, textos, versiones y análisis +10 · respuestas de ejercicio +15 · secciones leídas +5 · módulos +20 · sesiones +15 · set lists +20 · pasos de ruta +15 · días de cadena +5 · misiones +10 · logros +20.</p>' +
+      '<p class="muted">Se gana XP escribiendo: ideas y chistes +5 · bits, textos, versiones y análisis +10 · respuestas de ejercicio +15 · secciones leídas +5 · módulos +20 · sesiones +15 · set lists +20 · pasos de ruta +15 · días de cadena +5 · logros +20.</p>' +
       '<h4 class="logros-titulo">Logros (' + Object.keys(desbloqueados).length + ' de ' + total + ')</h4>' +
       '<div class="logros-grid">' + medallas + '</div>' +
       '</div></section>';
@@ -11023,11 +11391,11 @@ window.RUTAS.push(
   /* ================= Navegación ================= */
   var ROUTES = {
     'inicio': function (a) { A.renderInicio(view, a); },
-    'recorrido': function (a) { PROGRESS.renderRecorrido(view, a); },
+    'recorrido': function (a) { COURSE.renderCurso(view); },
     'curso': function (a) { COURSE.renderCurso(view); },
     'glosario': function (a) { GLOSARIOVIEW.render(view, a); },
     'modulo': function (a, arg) { var mm = window.DATA.modulos.find(function (x) { return x.id === arg || x.slug === arg; }); COURSE.renderModulo(mm ? mm.id : arg, view, a); },
-    'sesiones': function (a) { PROGRESS.renderRecorrido(view, a); },
+    'sesiones': function (a) { COURSE.renderCurso(view); },
     'sesion': function (a, arg) { COURSE.renderSesion(arg, view, a); },
     'creatividad': function (a) { CREATIVITY.render(view, a); },
     'ideas': function (a) { NOTEBOOK.renderIdeas(view, a); },
@@ -11168,7 +11536,7 @@ window.RUTAS.push(
       ['5 min de notas: qué frase aterrizó, cuál sobra.']
     ], aviso: '30 minutos es el bloque mínimo para un bit de verdad. Si llevas días sin escribir, empieza aquí y no por leer teoría.' },
     60: { plan: [
-      ['Haz una <a href="#/recorrido">sesión guiada</a> completa (o dos lecciones + ejercicios de tu módulo).'],
+      ['Haz una <a href="#/curso">sesión guiada</a> completa (o dos lecciones + ejercicios de tu módulo).'],
       ['Analiza lo que salió con el <a href="#/analisis">analizador de textos</a> (15 min).'],
       ['Cierra exportando una copia y marca tu día en la <a href="#/evolucion">cadena de práctica</a>.']
     ], aviso: 'Una hora es una sesión completa de taller: entra con agua y sal con material guardado. Nanard revisa tu cuaderno al final.' }
@@ -11187,7 +11555,6 @@ window.RUTAS.push(
     var cant = aj.objetivoCant || 10;
     var hecho = aj.objetivoTipo === 'ejercicios' ? (st.hoy.ej || 0) : (st.hoy.min || 0);
     var pctObj = Math.min(100, Math.round((hecho / cant) * 100));
-    var mision = STORE.getMision();
     var ultimo = STORE.data.ultimo;
 
     viewEl.innerHTML =
@@ -11201,11 +11568,26 @@ window.RUTAS.push(
       '<section class="section home-presentacion"><h3>\uD83E\uDDBE Presentación del taller</h3><div class="section-body">' +
       '<p>Nanard, tu compañero de taller (el del béret caqui), te presenta en dos minutos cómo funciona todo esto:</p>' +
       '<div class="nb-actions"><button type="button" class="btn" data-tour-nanard>\uD83E\uDDFE Ver la presentación de la aplicación</button>' +
-      '<a class="btn btn-ghost" href="#/recorrido">Explorar el taller por mi cuenta</a></div>' +
+      '<a class="btn btn-ghost" href="#/curso">Hojea los cursos por mi cuenta</a></div>' +
       '<p class="muted">El taller tiene cuatro partes: <strong>Aprender</strong> (caminos y curso con lecciones y ejercicios), <strong>Cuaderno</strong> (ideas → chistes → bits → textos, con personas escénicas), <strong>Herramientas</strong> (analizador, set lists, Joke Web) y <strong>Seguimiento</strong> (evolución, estadísticas, carrera). Tu perfil y tu contraseña local se crean al llegar por primera vez o en Ajustes.</p>' +
       '</div></section>' +
 
-      /* 2) Propuesta para empezar a escribir, según el tiempo disponible */
+      /* 2) Sumario del taller (guía de páginas), arriba para orientar */
+      (window.NANARD ? '<section class="section nav-guia"><h3>📁 Sumario del taller: qué hay en cada parte</h3><div class="section-body">' +
+      '<button type="button" class="btn btn-ghost" data-tour-nanard>🧾 Presentación guiada por Nanard</button>' +
+      '<details class="nav-guia-det"><summary>Abrir el sumario de páginas</summary>' +
+      '<dl class="nav-guia-lista">' +
+      '<dt><a href="#/rutas">Caminos (primera parada)</a></dt><dd>Recorridos con hitos: desde cero, primer mic, hilos de Pugliese, rescate. Sigue uno o varios a la vez; al seguir uno, su nombre aparece en el menú con sus pasos y Nanard te avisa.</dd>' +
+      '<dt><a href="#/curso">Cursos: módulos + sesiones</a></dt><dd>Cada módulo = <strong>lecciones teóricas</strong> (desplegables, con sus ejercicios para hacer ahí mismo) + <strong>ejercicios prácticos</strong>. Arriba hay un <strong>buscador de temas</strong> para consultar cualquier sujeto; las sesiones guiadas viven aquí también.</dd>' +
+      '<dt><a href="#/creatividad">Creatividad diaria</a></dt><dd>Ejercicios cortos en cards con buscador y filtros (pendientes, hechos, favoritos) para calentar o escribir sin plan.</dd>' +
+      '<dt><a href="#/ideas">Cuaderno: ideas → chistes → bits → textos</a></dt><dd>La jerarquía de tu material. Cada nivel se alimenta del anterior y las etiquetas son reutilizables en todo el cuaderno.</dd>' +
+      '<dt><a href="#/analisis">Herramientas</a></dt><dd>Analizador de textos, set lists con curva de energía y Joke Web (telaraña de Sally Holloway).</dd>' +
+      '<dt><a href="#/evolucion">Seguimiento</a></dt><dd>Mi evolución, estadísticas, XP con niveles y logros, bibliografía.</dd>' +
+      '</dl>' +
+      '<p class="muted">Regla de Nanard: para aprender, caminos o cursos; para escribir, un plan de tiempo aquí abajo o un ejercicio libre; para consultar, el buscador de temas de Cursos (o Ctrl/Cmd + K, frases completas).</p>' +
+      '</details></div></section>' : '') +
+
+      /* 3) Propuesta para empezar a escribir, según el tiempo disponible */
       '<section class="section escribir-hoy"><h3>\uD83C\uDFA4 ¿Cuánto tiempo tienes ahora mismo?</h3><div class="section-body">' +
       '<div class="tiempos-row no-print">' +
       [5, 10, 20, 30, 60].map(function (mm) {
@@ -11253,31 +11635,8 @@ window.RUTAS.push(
       '<a class="btn btn-ghost" href="#/ideas">Abrir el cuaderno</a></article>' +
       '</div>' +
 
-      /* 4) Misión semanal */
-      '<section class="section mision-semanal"><h3>\uD83C\uDFAF Misión semanal \u00b7 ' + UTIL.esc(mision.semana || '') + '</h3><div class="section-body">' +
-      mision.pasos.map(function (p, i) {
-        return '<label class="mision-paso' + (p.done ? ' done' : '') + '"><input type="checkbox" data-mision="' + i + '"' + (p.done ? ' checked' : '') + '> <span><strong>' + UTIL.esc(p.t) + '</strong> <em class="muted">' + UTIL.esc(p.pista || '') + '</em></span></label>';
-      }).join('') +
-      '<p class="muted">Se renuevan cada semana y se generan con tus propios temas. Cada paso completado: +10 XP.</p>' +
-      '</div></section>' +
 
-      /* 5) Sumario del taller (guía de páginas) */
-      (window.NANARD ? '<section class="section nav-guia"><h3>\uD83D\uDCC2 Sumario del taller: qué hay en cada parte</h3><div class="section-body">' +
-      '<button type="button" class="btn btn-ghost" data-tour-nanard>\uD83E\uDDFE Presentación guiada por Nanard</button>' +
-      '<details class="nav-guia-det"><summary>Abrir el sumario de páginas</summary>' +
-      '<dl class="nav-guia-lista">' +
-      '<dt><a href="#/rutas">Caminos (primera parada)</a></dt><dd>Recorridos con hitos: desde cero, primer mic, hilos de Pugliese, rescate. Sigue uno o varios a la vez; al seguir uno, su nombre aparece en el menú con sus pasos.</dd>' +
-      '<dt><a href="#/curso">Curso (módulos)</a></dt><dd>Cada módulo = <strong>lecciones teóricas</strong> (desplegables, se validan al estudiarlas) + <strong>ejercicios prácticos</strong>. Al validar todas las lecciones, el módulo queda validado.</dd>' +
-      '<dt><a href="#/recorrido">Explorar y consultar</a></dt><dd>Consulta libre de módulos y sesiones con <strong>buscador de temas</strong>: escribe un tema (vecinos, familia, trabajo…) y salta directo.</dd>' +
-      '<dt><a href="#/creatividad">Creatividad diaria</a></dt><dd>Ejercicios cortos con filtros (pendientes, hechos, favoritos) para calentar o escribir sin plan.</dd>' +
-      '<dt><a href="#/ideas">Cuaderno: ideas → chistes → bits → textos</a></dt><dd>La jerarquía de tu material. Cada nivel se alimenta del anterior y las etiquetas son reutilizables en todo el cuaderno.</dd>' +
-      '<dt><a href="#/analisis">Herramientas</a></dt><dd>Analizador de textos, set lists con curva de energía y Joke Web (telaraña de Sally Holloway).</dd>' +
-      '<dt><a href="#/evolucion">Seguimiento</a></dt><dd>Mi evolución, estadísticas, XP con niveles y logros, bibliografía.</dd>' +
-      '</dl>' +
-      '<p class="muted">Regla de Nanard: para aprender, caminos o curso; para escribir, un plan de tiempo arriba o un ejercicio libre; para consultar, el buscador (Ctrl/Cmd + K, frases completas).</p>' +
-      '</details></div></section>' : '') +
-
-      /* 6) Sugerencias de Nanard sobre el material */
+      /* 4) Sugerencias de Nanard sobre el material */
       (function () {
         var sugs = window.NANARD ? window.NANARD.sugerencias() : [];
         if (!sugs.length) return '';
@@ -11321,12 +11680,6 @@ window.RUTAS.push(
       window.__sorprendeme = true;
       if (window.location.hash === '#/creatividad') CREATIVITY.render(viewEl, actionsEl);
       else window.location.hash = '#/creatividad';
-    });
-    viewEl.querySelectorAll('[data-mision]').forEach(function (cb) {
-      cb.addEventListener('change', function () {
-        STORE.toggleMisionPaso(parseInt(this.getAttribute('data-mision'), 10));
-        A.renderInicio(viewEl, actionsEl);
-      });
     });
 
     EXPORTER.mount(actionsEl, { type: 'progreso', titulo: 'Resumen de progreso' });
@@ -11917,6 +12270,11 @@ window.RUTAS.push(
     window.addEventListener('hashchange', route);
     route();
     refreshProgress();
+    var splash = document.getElementById('splash');
+    if (splash) {
+      splash.classList.add('splash-out');
+      setTimeout(function () { if (splash.parentNode) splash.parentNode.removeChild(splash); }, 450);
+    }
     if (window.NANARD && window.NANARD.init) window.NANARD.init();
     if (STORE.data.perfil.passHash) { showLock(); return; }
     if (!STORE.data.perfil.nombre && !hayContenido()) showOnboarding();
@@ -11974,7 +12332,7 @@ window.RUTAS.push(
       '<dt>📚 Aprender</dt><dd>El curso: 20 módulos en 4 fases. Cada módulo muestra sus <strong>lecciones teóricas</strong> y sus <strong>ejercicios</strong> (cada lección enlaza los suyos). Los módulos se combinan en <strong>caminos</strong> de aprendizaje; puedes seguir uno o varios a la vez.</dd>' +
       '<dt>📝 Cuaderno</dt><dd>La jerarquía de tu material: <strong>Idea → Chiste → Bit → Texto</strong>. Cada nivel se alimenta del anterior: en el editor de textos arrastras chistes y bits, eliges la persona escénica que narra y qué rasgos de su personalidad usas.</dd>' +
       '<dt>🔎 Herramientas</dt><dd><strong>Analizador</strong> (estructura con pastillas de colores; puedes importar textos de tu cuaderno), <strong>Set lists</strong> (orden del show con curva de energía y exportación con textos y remates en negrita), <strong>Joke Web</strong> (telaraña de asociaciones de Sally Holloway) y los <strong>caminos</strong>.</dd>' +
-      '<dt>📈 Seguimiento</dt><dd>Mi recorrido, cadena de práctica, gráficas de evolución, estadísticas, XP con niveles y logros, diploma en PDF.</dd>' +
+      '<dt>📈 Seguimiento</dt><dd>Cadena de práctica, gráficas de evolución, estadísticas, XP con niveles y logros, diploma en PDF.</dd>' +
       '<dt>🔍 Buscador</dt><dd>Ctrl/Cmd + K: busca <strong>frases completas</strong> en tu material y en todo el curso, sin acentos. Cuanto más exacta la secuencia, mejores resultados.</dd>' +
       '</dl>' +
       '<p class=\"muted\">El menú lateral arranca cerrado y se despliega por secciones al entrar en cada parte. Todo se guarda en local: exporta copias en Ajustes.</p>' +
