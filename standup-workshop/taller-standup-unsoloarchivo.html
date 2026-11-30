@@ -1863,6 +1863,19 @@ body.tema-oscuro .helper-card { background: var(--bg-inset); }
 body.tema-oscuro .ed-dirty { background: #4a3b12; border-color: #a08420; color: #ffe9a8; }
 body.tema-oscuro .sl-nueva-version { background: #3a3012; border-color: #a08420; color: #ffe9a8; }
 body.tema-oscuro .nav-paso-tick { color: #7ed491; }
+
+/* ---------- Turno 22: barras de nivel y onboarding crear/cargar ---------- */
+.nivel-bar { height: 10px; border-radius: 999px; background: var(--bg-inset); border: 1px solid var(--line); overflow: hidden; max-width: 520px; margin: .5rem 0 .2rem; }
+.nivel-bar-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent-line)); border-radius: 999px; }
+.nivel-bar-leyenda { margin: .15rem 0 .4rem; font-size: .82rem; }
+.home-presentacion .nav-guia-det summary { font-weight: 600; }
+.home-presentacion .nav-guia-det { margin-top: .6rem; }
+.onb-eleccion { display: grid; gap: .6rem; margin: .9rem 0; }
+.onb-fichero { display: inline-flex; align-items: center; }
+.onb-volver { margin-top: .6rem; }
+body.tema-oscuro .nivel-bar { border-color: var(--line-strong); }
+.onb-saltar { margin-top: .8rem; }
+.onb-saltar a { color: var(--muted); }
 </style>
 </head>
 <body>
@@ -12362,6 +12375,20 @@ window.RUTAS.push(
   };
   A.PLANES_TIEMPO = PLANES_TIEMPO;
 
+  /* Barras de progreso del nivel: formacion completa y carrera (XP). */
+  function barraNivelHTML(car, nivG) {
+    var out = '';
+    if (nivG && nivG.nombre) {
+      out += '<div class="nivel-bar nivel-bar-form" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + nivG.pct + '"><div class="nivel-bar-fill" style="width:' + nivG.pct + '%"></div></div>' +
+        '<p class="muted nivel-bar-leyenda">Nivel de formación: <strong>' + UTIL.esc(nivG.nombre) + '</strong> · ' + nivG.pct + ' % del programa completado.</p>';
+    }
+    if (car && car.siguiente) {
+      out += '<div class="nivel-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + car.pct + '"><div class="nivel-bar-fill" style="width:' + car.pct + '%"></div></div>' +
+        '<p class="muted nivel-bar-leyenda">' + car.emoji + ' <strong>' + UTIL.esc(car.nombre) + '</strong>: ' + car.pct + ' % del camino hacia ' + UTIL.esc(car.siguiente.nombre) + ' (' + car.siguiente.min + ' XP · te faltan ' + (car.siguiente.min - car.xp) + ').</p>';
+    }
+    return out;
+  }
+
   A.renderInicio = function (viewEl, actionsEl) {
     var st = STORE.stats();
     var totalEj = RENDER.allExercises().length;
@@ -12378,10 +12405,11 @@ window.RUTAS.push(
 
     viewEl.innerHTML =
       '<header class="page-head"><p class="page-kicker">Bienvenida' +
-      (nivG.nombre ? ' \u00b7 Nivel de formación: <strong>' + nivG.nombre + '</strong> (' + nivG.pct + ' % del programa)' : '') + '</p>' +
+      (nivG.nombre ? ' \u00b7 Nivel de formación: <strong>' + nivG.nombre + '</strong>' : '') + '</p>' +
       '<h2>Tu laboratorio de escritura de stand-up</h2>' +
       (car ? '<p class="page-sub carrera-linea"><span class="carrera-emoji">' + car.emoji + '</span> <strong>' + car.nombre + '</strong> \u00b7 ' + car.xp + ' XP \u00b7 nivel ' + (car.i + 1) + ' de ' + window.CARRERA.NIVELES.length + ' de la carrera. Todo funciona en local, sin servidores: lo que escribas se queda en este navegador.</p>'
-           : '<p class="page-sub">Todo funciona en local, sin servidores: lo que escribas se queda en este navegador y sobrevive al reinicio.</p>') + '</header>' +
+           : '<p class="page-sub">Todo funciona en local, sin servidores: lo que escribas se queda en este navegador y sobrevive al reinicio.</p>') +
+      barraNivelHTML(car, nivG) + '</header>' +
 
       /* 1) Presentación de la aplicación y sus funcionalidades */
       '<section class="section home-presentacion"><h3>\uD83E\uDDBE Presentación del taller</h3><div class="section-body">' +
@@ -12389,13 +12417,10 @@ window.RUTAS.push(
       '<div class="nb-actions"><button type="button" class="btn" data-tour-nanard>\uD83E\uDDFE Ver la presentación de la aplicación</button>' +
       '<a class="btn btn-ghost" href="#/curso">Hojea los cursos por mi cuenta</a></div>' +
       '<p class="muted">El taller tiene cuatro partes: <strong>Aprender</strong> (caminos y curso con lecciones y ejercicios), <strong>Cuaderno</strong> (ideas → chistes → bits → textos, con personas escénicas), <strong>Herramientas</strong> (analizador, set lists, Joke Web) y <strong>Seguimiento</strong> (evolución, estadísticas, carrera). Tu perfil y tu contraseña local se crean al llegar por primera vez o en Ajustes.</p>' +
-      '</div></section>' +
 
-      /* 2) Sumario del taller (guía de páginas), arriba para orientar */
-      (window.NANARD ? '<section class="section nav-guia"><h3>📁 Sumario del taller: qué hay en cada parte</h3><div class="section-body">' +
-      '<button type="button" class="btn btn-ghost" data-tour-nanard>🧾 Presentación guiada por Nanard</button>' +
-      '<details class="nav-guia-det"><summary>Abrir el sumario de páginas</summary>' +
-      '<dl class="nav-guia-lista">' +
+      /* Sumario del taller dentro de la presentacion (sin duplicar seccion) */
+      (window.NANARD ? '<details class="nav-guia-det"><summary>📁 Sumario del taller: qué hay en cada parte</summary>' +
+            '<dl class="nav-guia-lista">' +
       '<dt><a href="#/rutas">Caminos (primera parada)</a></dt><dd>Recorridos con hitos: desde cero, primer mic, hilos de Pugliese, rescate. Sigue uno o varios a la vez; al seguir uno, su nombre aparece en el menú con sus pasos y Nanard te avisa.</dd>' +
       '<dt><a href="#/curso">Cursos: módulos + sesiones</a></dt><dd>Cada módulo = <strong>lecciones teóricas</strong> (desplegables, con sus ejercicios para hacer ahí mismo) + <strong>ejercicios prácticos</strong>. Arriba hay un <strong>buscador de temas</strong> para consultar cualquier sujeto; las sesiones guiadas viven aquí también.</dd>' +
       '<dt><a href="#/creatividad">Creatividad diaria</a></dt><dd>Ejercicios cortos en cards con buscador y filtros (pendientes, hechos, favoritos) para calentar o escribir sin plan.</dd>' +
@@ -13096,7 +13121,7 @@ window.RUTAS.push(
     }
     if (window.NANARD && window.NANARD.init) window.NANARD.init();
     if (STORE.data.perfil.passHash) { showLock(); return; }
-    if (!STORE.data.perfil.nombre && !hayContenido()) showOnboarding();
+    if (!STORE.data.perfil.nombre && !hayContenido() && !STORE.data.perfil.vistoOnboarding) showOnboarding();
   };
 
   function showLock() {
@@ -13163,8 +13188,13 @@ window.RUTAS.push(
 
   function hayContenido() {
     var d = STORE.data;
-    return (d.ideas.length + d.chistes.length + d.bits.length + d.textos.length +
-      Object.keys(d.ejercicios).length) > 0;
+    var conRespuestas = Object.keys(d.ejercicios).some(function (k) {
+      var e = d.ejercicios[k] || {};
+      return (e.respuestas && e.respuestas.length) ||
+        (e.borrador && Object.keys(e.borrador).length);
+    });
+    return (d.ideas.length + d.chistes.length + d.bits.length + d.textos.length) > 0 ||
+      conRespuestas;
   }
 
   function showOnboarding() {
@@ -13180,14 +13210,43 @@ window.RUTAS.push(
       '<p class="page-kicker">Bienvenida o bienvenido al</p>' +
       '<h2>Taller de Nanard</h2>' +
       '<p class="onb-txt">Un laboratorio local para escribir stand-up: 20 módulos, 8 sesiones guiadas, 90 ejercicios y un cuaderno con historial de versiones. Todo se guarda solo en este navegador.</p>' +
+      '<div class="onb-eleccion" id="onb-eleccion">' +
+      '<button type="button" class="btn" id="onb-crear">✍ Crear un perfil nuevo</button>' +
+      '<button type="button" class="btn btn-ghost" id="onb-cargar">⬆ Abrir un perfil .nrd guardado</button>' +
+      '</div>' +
+      '<div id="onb-crear-form" hidden>' +
       '<label>¿Cómo te llama el escenario?<input id="onb-nombre" type="text" placeholder="Tu nombre o nombre artístico" maxlength="60"></label>' +
       '<label>Contraseña local (opcional)<input id="onb-pass" type="password" placeholder="Deja vacío si no quieres candado en este navegador"></label>' +
       '<p class="muted">La contraseña vive solo en este navegador (se guarda como hash local, nunca en claro) y pide el taller al abrirlo. Si la olvidas podrás quitar el candado sin perder tu material. Puedes dejarlo todo vacío y cambiarlo después en Ajustes.</p>' +
       '<button type="button" class="btn" id="onb-empezar">Empezar a escribir</button>' +
+      '</div>' +
+      '<div id="onb-cargar-form" hidden>' +
+      '<label class="btn btn-ghost onb-fichero">Elegir tu archivo .nrd<input type="file" id="onb-nrd" accept=".nrd,.json,application/json" hidden></label>' +
+      '<label>Frase contraseña (solo si el archivo va cifrado)<input id="onb-nrd-pass" type="password"></label>' +
+      '<p class="muted" id="onb-nrd-info">Un perfil .nrd lleva tu nombre, tu material y tu progreso dentro; lo generas con «Exportar perfil .nrd» en Ajustes del navegador donde ya trabajes.</p>' +
+      '</div>' +
+      '<p class="muted onb-volver" hidden><a href="#" id="onb-volver">← Volver a la elección</a></p><p class="muted onb-saltar"><a href="#" id="onb-saltar">Explorar el taller sin perfil por ahora</a></p>' +
       '</div>';
     document.body.appendChild(ov);
+    var eleccion = ov.querySelector('#onb-eleccion');
+    var volver = ov.querySelector('.onb-volver');
+    function ver(bloque) {
+      eleccion.hidden = true;
+      ov.querySelector('#onb-crear-form').hidden = bloque !== 'crear';
+      ov.querySelector('#onb-cargar-form').hidden = bloque !== 'cargar';
+      volver.hidden = false;
+      if (bloque === 'crear') ov.querySelector('#onb-nombre').focus();
+    }
+    ov.querySelector('#onb-crear').addEventListener('click', function () { ver('crear'); });
+    ov.querySelector('#onb-cargar').addEventListener('click', function () { ver('cargar'); });
+    volver.querySelector('#onb-volver').addEventListener('click', function (e) {
+      e.preventDefault();
+      eleccion.hidden = false;
+      ov.querySelector('#onb-crear-form').hidden = true;
+      ov.querySelector('#onb-cargar-form').hidden = true;
+      volver.hidden = true;
+    });
     var input = ov.querySelector('#onb-nombre');
-    input.focus();
     function empezar() {
       STORE.guardarPerfil(input.value.trim());
       var pass = ov.querySelector('#onb-pass').value;
@@ -13198,6 +13257,33 @@ window.RUTAS.push(
     }
     ov.querySelector('#onb-empezar').addEventListener('click', empezar);
     input.addEventListener('keydown', function (e) { if (e.key === 'Enter') empezar(); });
+    ov.querySelector('#onb-saltar').addEventListener('click', function (e) {
+      e.preventDefault();
+      STORE.data.perfil.vistoOnboarding = true;
+      STORE.scheduleSave();
+      ov.remove();
+      UTIL.toast('Explorando sin perfil: podrás crearlo cuando quieras en Ajustes.');
+    });
+    var nrdInput = ov.querySelector('#onb-nrd');
+    nrdInput.addEventListener('change', function () {
+      var file = nrdInput.files[0];
+      if (!file) return;
+      var reader = new FileReader();
+      reader.onload = function () {
+        var info = ov.querySelector('#onb-nrd-info');
+        var frase = ov.querySelector('#onb-nrd-pass').value;
+        var r = STORE.importNRD(String(reader.result), frase);
+        if (!r.ok) { info.textContent = '❌ ' + r.error; UTIL.toast(r.error, 'err'); return; }
+        if (!window.confirm('Abrir este perfil reemplaza el contenido de este navegador. ¿Continuar?')) return;
+        var res = STORE.importJSON(r.json, 'replace');
+        if (!res.ok) { info.textContent = '❌ ' + res.error; UTIL.toast(res.error, 'err'); return; }
+        ov.remove();
+        UTIL.toast('Perfil cargado: hola de nuevo' + (r.nombre ? ', ' + r.nombre : '') + '.');
+        window.location.reload();
+      };
+      reader.readAsText(file);
+      nrdInput.value = '';
+    });
   }
 
   window.APP = A;

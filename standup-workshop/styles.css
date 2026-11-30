@@ -1855,3 +1855,16 @@ body.tema-oscuro .helper-card { background: var(--bg-inset); }
 body.tema-oscuro .ed-dirty { background: #4a3b12; border-color: #a08420; color: #ffe9a8; }
 body.tema-oscuro .sl-nueva-version { background: #3a3012; border-color: #a08420; color: #ffe9a8; }
 body.tema-oscuro .nav-paso-tick { color: #7ed491; }
+
+/* ---------- Turno 22: barras de nivel y onboarding crear/cargar ---------- */
+.nivel-bar { height: 10px; border-radius: 999px; background: var(--bg-inset); border: 1px solid var(--line); overflow: hidden; max-width: 520px; margin: .5rem 0 .2rem; }
+.nivel-bar-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent-line)); border-radius: 999px; }
+.nivel-bar-leyenda { margin: .15rem 0 .4rem; font-size: .82rem; }
+.home-presentacion .nav-guia-det summary { font-weight: 600; }
+.home-presentacion .nav-guia-det { margin-top: .6rem; }
+.onb-eleccion { display: grid; gap: .6rem; margin: .9rem 0; }
+.onb-fichero { display: inline-flex; align-items: center; }
+.onb-volver { margin-top: .6rem; }
+body.tema-oscuro .nivel-bar { border-color: var(--line-strong); }
+.onb-saltar { margin-top: .8rem; }
+.onb-saltar a { color: var(--muted); }
