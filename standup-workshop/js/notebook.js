@@ -548,6 +548,25 @@
     }
     return pares;
   }
+  function anclajeImportado(txtIns, pares) {
+    var ps = String(txtIns || '').split(/\n\s*\n/).map(function (x) { return x.trim(); }).filter(Boolean);
+    var mapa = { setup: 'Preparación', actout: 'Acting', pausa: 'Nota escénica' };
+    return ps.map(function (pp, i) {
+      var np = normParrafo(pp);
+      var rol = '';
+      for (var k = 0; k < (pares || []).length; k++) {
+        var nt = normParrafo(pares[k].txt);
+        if (nt && (np === nt || np.indexOf(nt) !== -1 || nt.indexOf(np) !== -1)) { rol = pares[k].rol; break; }
+      }
+      if (!rol && window.ANALYSIS && window.ANALYSIS.sugerirTipo) {
+        var key = window.ANALYSIS.sugerirTipo(pp, i, ps.length);
+        rol = key ? (mapa[key] || ((window.ANALYSIS.TIPOS.filter(function (x) { return x.key === key; })[0] || {}).nombre || '')) : '';
+      }
+      return rol ? { t: pp, r: rol } : null;
+    }).filter(Boolean);
+  }
+  N.anclajeImportado = anclajeImportado;
+
   function materialChipsHTML() {
     var items = materialItems();
     if (!items.length) return '<p class="muted">A\u00fan no hay material en el cuaderno (ideas, chistes, bits): aparecer\u00e1n aqu\u00ed para insertarlos con un clic donde tengas el cursor.</p>';
@@ -1968,17 +1987,19 @@
         chip.addEventListener('click', function () {
           var it = materialItems()[parseInt(chip.getAttribute('data-mat'), 10)];
           if (!it) return;
-          insertarEnCursor(it.txt);
+          var txtIns = it.txt;
+          if (it.tipoId !== 'bit') {
+            txtIns = String(txtIns || '').split('\n').map(function (l) { return l.trim(); }).filter(Boolean).join('\n\n');
+          }
+          insertarEnCursor(txtIns);
           STORE.registrarUsoTexto(id, it.tipoId, it.oid);
           var t2 = STORE.data.textos.find(function (x) { return x.id === id; });
           if (!t2) return;
           var pares = paresDeItem(it);
-          if (pares.length) {
-            var anchos = estructuraDesdeTexto(it.txt, pares);
-            if (anchos.length) {
-              t2.estructuraAnclada = (t2.estructuraAnclada || []).concat(anchos);
-              STORE.saveTexto(t2.id, { estructuraAnclada: t2.estructuraAnclada, estructura: rolesPorParrafo(t2) });
-            }
+          var anchos = anclajeImportado(txtIns, pares);
+          if (anchos.length) {
+            t2.estructuraAnclada = (t2.estructuraAnclada || []).concat(anchos);
+            STORE.saveTexto(t2.id, { estructuraAnclada: t2.estructuraAnclada, estructura: rolesPorParrafo(t2) });
           }
           refrescarConstruido();
           pintaHl();
@@ -2006,32 +2027,42 @@
     }, 400));
 
     (function () {
-      var parrafoActivo = -1;
-      function parrafoDeSeleccion() {
-        var pos = contenido.selectionStart != null ? contenido.selectionStart : 0;
-        var hasta = contenido.value.slice(0, pos);
-        var ps = contenido.value.split(/\n\s*\n/).map(function (s) { return s.trim(); }).filter(Boolean);
-        if (ps.length <= 1) ps = contenido.value.split('\n').map(function (s) { return s.trim(); }).filter(Boolean);
-        var idx = -1, acumulado = 0, separadores = [];
-        var rest = contenido.value;
-        var lista = [];
-        var rest2 = contenido.value;
-        var trozos = rest2.split('\n');
-        var contador = 0, ultimo = -1, dentro = false, blob = '';
-        var parrafos = [];
-        var buf = [];
-        trozos.forEach(function (l) {
-          if (l.trim()) { buf.push(l); } else if (buf.length) { parrafos.push(buf.join('\n')); buf = []; }
+      var parrafosActivos = [];
+      function spanosDe(valor) {
+        var spans = [], acum = 0, dentro = false, comienzo = 0;
+        var total = String(valor || '').length;
+        String(valor || '').split('\n').forEach(function (l) {
+          var ini = acum; acum += l.length + 1;
+          if (l.trim()) { if (!dentro) { dentro = true; comienzo = ini; } }
+          else if (dentro) { dentro = false; spans.push([comienzo, ini]); }
         });
-        if (buf.length) parrafos.push(buf.join('\n'));
-        var pos2 = 0;
-        for (var i = 0; i < parrafos.length; i++) {
-          var at = contenido.value.indexOf(parrafos[i], pos2);
-          if (at < 0) break;
-          if (pos >= at && pos <= at + parrafos[i].length) return i;
-          pos2 = at + parrafos[i].length;
+        if (dentro) spans.push([comienzo, total]);
+        return spans;
+      }
+      function parrafosDeSeleccion() {
+        var ini = contenido.selectionStart != null ? contenido.selectionStart : 0;
+        var fin = contenido.selectionEnd != null ? contenido.selectionEnd : ini;
+        if (fin < ini) { var tmp = ini; ini = fin; fin = tmp; }
+        var spans = spanosDe(contenido.value);
+        var res = [];
+        if (ini === fin) {
+          spans.forEach(function (sp, i) { if (ini >= sp[0] && ini <= sp[1]) res.push(i); });
+        } else {
+          spans.forEach(function (sp, i) { if (sp[0] < fin && sp[1] > ini) res.push(i); });
         }
-        return -1;
+        if (!res.length && spans.length) {
+          var mejor = -1, dista = Infinity;
+          spans.forEach(function (sp, i) {
+            var d = ini <= sp[0] ? sp[0] - ini : (ini >= sp[1] ? ini - sp[1] : 0);
+            if (d < dista) { dista = d; mejor = i; }
+          });
+          if (mejor >= 0) res.push(mejor);
+        }
+        return res;
+      }
+      function parrafoDeSeleccion() {
+        var sel = parrafosDeSeleccion();
+        return sel.length ? sel[0] : -1;
       }
       function textoParrafo(i) {
         var ps = String(contenido.value || '').split(/\n\s*\n/).map(function (s) { return s.trim(); }).filter(Boolean);
@@ -2052,7 +2083,7 @@
         view.querySelectorAll('.an-pick').forEach(function (b) { b.classList.toggle('sug', b.getAttribute('data-anpick') === key); });
         if (sug) sug.innerHTML = t ? 'Nanard sugiere <span class="pastilla" style="background:' + t.color + '">' + UTIL.esc(t.nombre) + '</span> para este párrafo (' + window.ANALYSIS.LEYENDA[key] + ')' : '';
       }
-      function recordActivo() { parrafoActivo = parrafoDeSeleccion(); }
+      function recordActivo() { parrafosActivos = parrafosDeSeleccion(); }
       contenido.addEventListener('mouseup', function () { recordActivo(); pintarSugerencia(); });
       contenido.addEventListener('keyup', function () { recordActivo(); pintarSugerencia(); });
       contenido.addEventListener('focus', recordActivo);
@@ -2066,11 +2097,10 @@
           var rolNombre = { setup: 'Preparación', actout: 'Acting', pausa: 'Nota escénica' }[key] || t2.nombre;
           var t2 = STORE.data.textos.find(function (x) { return x.id === id; });
           var est = rolesPorParrafo(t2);
-          var i = parrafoActivo >= 0 ? parrafoActivo : parrafoDeSeleccion();
-          parrafoActivo = i;
-          if (i < 0) { UTIL.toast('Coloca el cursor dentro de un párrafo para marcarlo.', 'err'); return; }
-          var ya = est[i] === rolNombre;
-          anclarRol(t2, i, ya ? '' : rolNombre);
+          var sel = parrafosActivos.length ? parrafosActivos : parrafosDeSeleccion();
+          if (!sel.length) { UTIL.toast('Coloca el cursor dentro de un párrafo para marcarlo.', 'err'); return; }
+          var ya = sel.every(function (i) { return est[i] === rolNombre; });
+          sel.forEach(function (i) { anclarRol(t2, i, ya ? '' : rolNombre); });
           pintarSugerencia();
           refrescarConstruido();
           pintaHl();
