@@ -6,7 +6,8 @@
 <title>Taller de Nanard — Laboratorio personal de escritura de comedia</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 46'%3E%3Cpath d='M7 34 C3 20 15 8 32 8 C49 8 61 20 57 34 Z' fill='%236b7a4f'/%3E%3Crect x='4' y='32' width='56' height='7' rx='3.5' fill='%2357643f'/%3E%3Ccircle cx='32' cy='7' r='3.2' fill='%234a5535'/%3E%3C/svg%3E">
 <meta name="description" content="Aplicación local para aprender a escribir stand-up comedy desde cero: teoría, ejercicios interactivos, cuaderno de escritura y seguimiento de tu evolución.">
-<style>/* ============================================================
+<style>
+/* ============================================================
    Taller de Stand-Up — estilos
    Paleta: crema / gris carbón / púrpura #663399 / beige
    Mobile-first. Sin scroll horizontal.
@@ -1750,11 +1751,15 @@ body.tema-oscuro .etq-chip.etq-add.on { color: #10130d; font-weight: 600; }
 .bit-check-prev { flex-basis: 100%; }
 
 .comp-texto { display: grid; gap: .45rem; margin-top: .6rem; }
+.comp-cab { display: flex; align-items: center; gap: .45rem; flex-wrap: wrap; margin-bottom: .3rem; }
+.comp-cab .estr-num { font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
+.comp-select { width: auto; max-width: 13rem; margin: 0; font-size: .72rem; padding: .12rem .3rem; }
+.comp-txt { display: block; color: var(--ink); line-height: 1.55; }
 .comp-p { margin: 0; padding: .45rem .6rem; border-radius: 8px; background: var(--bg-card); border: 1px solid var(--line); }
 .comp-p-remate { border-left: 4px solid #c62828; }
-.comp-p-remate span:last-child { font-weight: 700; }
+.comp-p-remate .comp-txt { font-weight: 700; }
 .comp-p-acting { border-left: 4px solid #b8860b; }
-.comp-p-acting span:last-child { font-style: italic; }
+.comp-p-acting .comp-txt { font-style: italic; }
 .comp-p-nota { border-left: 4px solid #7a7a7a; opacity: .75; }
 .comp-chip { display: inline-block; font-size: .68rem; font-weight: 600; border-radius: 999px; padding: .05rem .5rem; margin-right: .5rem; vertical-align: middle; background: var(--line); }
 .comp-remate { background: #c62828; color: #fff; }
@@ -2000,6 +2005,7 @@ body.tema-oscuro .bt-tab { background: var(--bg-inset); }
 body.tema-oscuro .bit-builder { background: rgba(255, 255, 255, .03); border-color: var(--line-strong); }
 body.tema-oscuro .bit-slot, body.tema-oscuro .bit-puente { background: var(--bg-card); }
 body.tema-oscuro .bit-slot-ten { color: var(--ink-soft); }
+
 </style>
 </head>
 <body>
@@ -2111,7 +2117,8 @@ body.tema-oscuro .bit-slot-ten { color: var(--ink-soft); }
   <p class="timer-note">Tu texto no se borra al terminar.</p>
 </div>
 
-<script>/* ============================================================
+<script>
+/* ============================================================
    DATOS PEDAGÓGICOS — Módulos 01 y 02
    Contenido original inspirado en los enfoques de Judy Carter,
    Greg Dean, Gene Perret y Steve Kaplan (ver bibliografía).
@@ -2378,8 +2385,10 @@ Realidad: tengo una caja de cables «por si acaso» que me he mudado a tres piso
   resultado: 'Un catálogo personal de ángulos: cinco por cada tema trabajado, tu "mundo en una frase", las ocho premisas de actitud sobre un tópico y al menos dos textos argumentales (opinión desproporcionada y abogado del diablo) que ya se pueden empezar a recortar en chistes.'
 }
 );
+
 </script>
-<script>/* ============================================================
+<script>
+/* ============================================================
    MÓDULO 03 — Mecanismos del humor
    24 técnicas prácticas de escritura. Ejemplos originales de
    este curso. No son "teorías del humor": son herramientas.
@@ -2611,8 +2620,10 @@ mech(24, 'Reverso (cambio de eje)',
   'Reescribe una escena tuya desde el punto de vista del objeto, del otro, del testigo silencioso. Prueba el reverso intrafrase: declara algo y niega su premisa en la misma línea.',
   'Toma tres anécdotas tuyas y cuenta cada una desde el punto de vista del elemento que no tenía voz.',
   'El reverso sin inversión real: si el punto de vista nuevo acaba pensando igual que el original, no hay reverso, hay una frase más larga.');
+
 </script>
-<script>/* ============================================================
+<script>
+/* ============================================================
    DATOS PEDAGÓGICOS — Módulos 03, 04 y 05
    ============================================================ */
 window.DATA = window.DATA || {};
@@ -2908,8 +2919,10 @@ window.DATA.modulos.push(
   resultado: 'Una anécdota estructurada en cinco etapas, una cadena de escalada, una survanne completa y un par de temas conectados con seis transiciones. Tienes los ladrillos de tu primer set de 5 minutos.'
 }
 );
+
 </script>
-<script>/* ============================================================
+<script>
+/* ============================================================
    DATOS PEDAGÓGICOS — Módulos 06 y 07
    ============================================================ */
 window.DATA = window.DATA || {};
@@ -3121,8 +3134,10 @@ window.DATA.modulos.push(
   resultado: 'Un autoanálisis de estilo: tres estilos probados sobre un tema, técnicas dominantes detectadas, cinco temas recurrentes, un manifiesto personal y un plan de firmas (conservar/romper). Rehazlo cada trimestre.'
 }
 );
+
 </script>
-<script>/* ============================================================
+<script>
+/* ============================================================
    DATOS PEDAGÓGICOS — Módulos 08, 09 y 10
    ============================================================ */
 window.DATA = window.DATA || {};
@@ -3438,8 +3453,10 @@ window.DATA.modulos.push(
   resultado: 'Un set de 2 minutos cronometrado, uno de 5 con plan B, uno de 10 con callbacks y el mapa honesto de 15 minutos. Más el hábito definitivo: probar en público y reescribir después.'
 }
 );
+
 </script>
-<script>/* ============================================================
+<script>
+/* ============================================================
    DATOS PEDAGÓGICOS — Módulos 11 a 14 (extensión)
    Improvisación, humor negro, comedia de situación y circuito
    en vivo (open mics). Contenido original inspirado en los
@@ -3956,8 +3973,10 @@ window.DATA.modulos.push(
   resultado: 'Un plan de mic con fecha real, la plantilla de diario instalada como hábito, una página de 5 minutos cronometrada y un mapa vivo de tu circuito con calendario. Más el cambio de régimen: el material se escribe en casa, pero se termina en la sala — y cada mic devuelve al cuaderno más material del que se llevó.'
 }
 );
+
 </script>
-<script>/* ============================================================
+<script>
+/* ============================================================
    DATOS PEDAGÓGICOS — Módulos 15, 16 y 17
    m15: ritmo y música del chiste (On Jokes, de Jimmy Carr,
    Amanda Baker y Abi Grant; Standup France).
@@ -4309,8 +4328,10 @@ window.DATA.modulos.push(
   resultado: 'Un kit de MC completo y cronometrado, un protocolo de interacción con plan B probado con personas reales, tres chistes adaptados a un evento con blanco justificado, el dossier completo de un unipersonal (material, sala, presupuesto, título y contrato) y el pitch de tu humor en tres formatos. Más un cambio de criterio: el nivel profesional se sube con material verificado, no con material nuevo.'
 }
 );
+
 </script>
-<script>/* ============================================================
+<script>
+/* ============================================================
    DATOS PEDAGÓGICOS — Módulo 18
    m18: estructura del show (Mastering Stand-Up, de Stephen
    Rosenfield; Manual de Stand Up II, de Kristof Micholt;
@@ -4605,8 +4626,10 @@ window.DATA.modulos.push(
   resultado: 'Un especial analizado con la ficha completa (estructura, persona, mecanismos y eco con marcas de tiempo), una comparación de dos maestros sobre el mismo mecanismo, un chiste propio construido como homenaje estructural que pasa el test de las dos preguntas, y una ruta de visionado para el próximo mes. Los maestros dejan de ser ídolos y se convierten en profesores.'
 }
 );
+
 </script>
-<script>/* ============================================================
+<script>
+/* ============================================================
    PROGRAMA GUIADO — 8 sesiones
    La sesión 1 está desarrollada a fondo (90–120 min).
    Las demás son compactas pero completas y remiten a los módulos.
@@ -5071,8 +5094,10 @@ window.DATA.sesiones = [
   siguiente: 'Actúa. Anota justo después. Reescribe. Y vuelve a empezar: la sesión 1, un mes después, con mejor material.'
 }
 ];
+
 </script>
-<script>/* ============================================================
+<script>
+/* ============================================================
    LABORATORIO DE CREATIVIDAD DIARIA
    56 ejercicios originales · 20 categorías · 3 niveles
    ============================================================ */
@@ -5592,8 +5617,10 @@ window.DATA.creatividad = [
   consejos:['La justificación en voz alta con cara seria ES el mecanismo del chiste: si la escribes, ya tienes el remate.','Etiqueta las entradas con el tema: el catálogo se filtra y reutiliza después.'],
   fields:[{key:'ocho',label:'Ocho absurdos (regla + justificación con cara seria)',ph:'',tall:true},{key:'fuerte',label:'El absurdo más fuerte convertido en premisa',ph:'',tall:true}] }
 ];
+
 </script>
-<script>(function () {
+<script>
+(function () {
   window.DATA = window.DATA || {};
   window.DATA.biblio = {
     libros: [
@@ -5754,8 +5781,10 @@ window.DATA.creatividad = [
     }
   };
 })();
+
 </script>
-<script>/* ============================================================
+<script>
+/* ============================================================
    COHERENCIA LECCIONES ↔ EJERCICIOS
    Mapa de asociación entre cada ejercicio y la(s) lección(es)
    (secciones de teoría) de su módulo que lo practican.
@@ -5875,8 +5904,10 @@ window.EJ_SECCION = {
   'm20-comparar': [1, 2],
   'm20-homenaje': [3]
 };
+
 </script>
-<script>/* Persistencia local: un único objeto de estado en localStorage ("sw:data").
+<script>
+/* Persistencia local: un único objeto de estado en localStorage ("sw:data").
    Todos los datos del usuario viven aquí. Nunca se sobrescribe silenciosamente
    un texto anterior: los textos guardan versiones en data.textos[n].versiones. */
 (function () {
@@ -6776,8 +6807,10 @@ window.EJ_SECCION = {
   window.STORE = store;
   window.EVAL_CRITERIOS = { o: 'Originalidad', c: 'Claridad', p: 'Potencial cómico', s: 'Sorpresa', d: 'Desarrollo', pe: 'Personalidad', n: 'Naturalidad oral' };
 })();
+
 </script>
-<script>/* Carrera de comediante: XP, niveles, logros, nivel de formación y misión semanal.
+<script>
+/* Carrera de comediante: XP, niveles, logros, nivel de formación y misión semanal.
    Todo se calcula localmente a partir de tus datos (STORE). Sin servidores. */
 (function () {
   'use strict';
@@ -6911,8 +6944,10 @@ window.EJ_SECCION = {
     try { window.STORE.checkCarrera(); } catch (e) { /* el store aún no está listo: no pasa nada */ }
   }
 })();
+
 </script>
-<script>/* Motor de tarjetas de ejercicio, usado por curso, sesiones y creatividad.
+<script>
+/* Motor de tarjetas de ejercicio, usado por curso, sesiones y creatividad.
    Crea DOM real (no innerHTML con datos del usuario sin escapar). */
 (function () {
   'use strict';
@@ -7249,8 +7284,10 @@ window.EJ_SECCION = {
 
   window.RENDER = R;
 })();
+
 </script>
-<script>/* Vistas del curso: módulos, mecanismos, sesiones y bibliografía. */
+<script>
+/* Vistas del curso: módulos, mecanismos, sesiones y bibliografía. */
 (function () {
   'use strict';
 
@@ -7746,8 +7783,10 @@ window.EJ_SECCION = {
 
   window.COURSE = C;
 })();
+
 </script>
-<script>/* Glosario técnico del taller: términos de stand-up con definición breve,
+<script>
+/* Glosario técnico del taller: términos de stand-up con definición breve,
    agrupados por categoría. Fuente de las definiciones: Judy Carter (The New
    Comedy Bible), Greg Dean (Step by Step to Stand-Up Comedy), Sally Holloway
    (The Serious Guide to Joke Writing), Kristof Micholt (Manual de Stand Up),
@@ -7852,8 +7891,10 @@ window.EJ_SECCION = {
 
   window.GLOSARIOVIEW = V;
 })();
+
 </script>
-<script>/* Laboratorio de creatividad diaria: filtros (incluido estado hecho/pendiente),
+<script>
+/* Laboratorio de creatividad diaria: filtros (incluido estado hecho/pendiente),
    generador aleatorio y tarjetas. */
 (function () {
   'use strict';
@@ -7988,8 +8029,10 @@ window.EJ_SECCION = {
     }
   };
 })();
+
 </script>
-<script>/* Cuaderno personal: banco de ideas, chistes, bits, persona escénica y textos con versiones. */
+<script>
+/* Cuaderno personal: banco de ideas, chistes, bits, persona escénica y textos con versiones. */
 (function () {
   'use strict';
 
@@ -9739,31 +9782,6 @@ window.EJ_SECCION = {
   N.estructuraDesdeTexto = estructuraDesdeTexto;
   N.paresDeItem = paresDeItem;
 
-  function estructHTML(t) {
-    var ps = parrafosDe(t.contenido);
-    var est = rolesPorParrafo(t);
-    if (!ps.length) return '<p class="muted">Escribe el contenido arriba y la estructura aparecerá aquí, párrafo a párrafo.</p>';
-    return ps.map(function (p, i) {
-      return '<div class="estr-fila"><span class="estr-num">' + (i + 1) + '</span>' +
-        '<select data-est-i="' + i + '" aria-label="Rol del párrafo">' + ROLES.map(function (r) {
-          return '<option value="' + r + '"' + (est[i] === r ? ' selected' : '') + '>' + (r || 'Sin marcar') + '</option>';
-        }).join('') + '</select>' +
-        '<span class="estr-txt">' + UTIL.esc(p.slice(0, 160)) + (p.length > 160 ? '…' : '') + '</span></div>';
-    }).join('');
-  }
-
-  function vistaFinalHTML(t) {
-    var ps = parrafosDe(t.contenido);
-    var est = rolesPorParrafo(t);
-    return ps.map(function (p, i) {
-      var rol = est[i] || '';
-      if (rol === 'Remate' || rol === 'Tag') return '<p class="estr-remate"><strong>' + UTIL.esc(p) + '</strong></p>';
-      if (rol === 'Acting' || rol === 'Act-out') return '<p class="estr-acting">(' + UTIL.esc(p) + ')</p>';
-      if (rol === 'Nota escénica') return '<p class="estr-nota">[' + UTIL.esc(p) + ']</p>';
-      return '<p>' + UTIL.esc(p) + '</p>';
-    }).join('');
-  }
-
   function diffPalabras(viejo, nuevo) {
     var MAX = 2500;
     var a = String(viejo || '').trim().split(/\s+/).filter(Boolean);
@@ -9854,15 +9872,20 @@ window.EJ_SECCION = {
   function composicionHTML(t) {
     var ps = parrafosDe(t.contenido);
     var est = rolesPorParrafo(t);
-    if (!ps.length) return '<p class="muted">Escribe el contenido y aqu\u00ed ver\u00e1s su composici\u00f3n, p\u00e1rrafo a p\u00e1rrafo, con la tipograf\u00eda de cada rol.</p>';
+    if (!ps.length) return '<p class="muted">Escribe el contenido y aquí verás su composición, párrafo a párrafo: elige la pastilla de cada uno en su desplegable.</p>';
     return '<div class="comp-texto">' + ps.map(function (pp, i) {
       var rol = est[i] || '';
-      var clsChip = rol === 'Remate' ? ' comp-remate' : rol === 'Acting' ? ' comp-acting' : rol === 'Nota esc\u00e9nica' ? ' comp-nota' : rol ? ' comp-prep' : ' comp-nada';
-      var clsP = rol === 'Remate' ? ' comp-p-remate' : rol === 'Acting' ? ' comp-p-acting' : rol === 'Nota esc\u00e9nica' ? ' comp-p-nota' : '';
+      var clsChip = rol === 'Remate' ? ' comp-remate' : rol === 'Acting' ? ' comp-acting' : rol === 'Nota escénica' ? ' comp-nota' : rol ? ' comp-prep' : ' comp-nada';
+      var clsP = rol === 'Remate' ? ' comp-p-remate' : rol === 'Acting' ? ' comp-p-acting' : rol === 'Nota escénica' ? ' comp-p-nota' : '';
       var col = rolColor(rol);
       var chipSt = col ? ' style="background:' + col + '"' : '';
       var pSt = col ? ' style="border-left-color:' + col + '"' : '';
-      return '<p class="comp-p' + clsP + '"' + pSt + '><span class="comp-chip pastilla-chip' + clsChip + '"' + chipSt + '>' + (rol || 'sin marcar') + '</span><span>' + UTIL.esc(pp) + '</span></p>';
+      var sel = '<select class="comp-select" data-est-i="' + i + '" aria-label="Pastilla del párrafo ' + (i + 1) + '">' + ROLES.map(function (r) {
+        return '<option value="' + r + '"' + (rol === r ? ' selected' : '') + '>' + (r || 'Sin marcar') + '</option>';
+      }).join('') + '</select>';
+      return '<div class="comp-p' + clsP + '"' + pSt + '><div class="comp-cab"><span class="estr-num">' + (i + 1) + '</span>' +
+        '<span class="comp-chip pastilla-chip' + clsChip + '"' + chipSt + '>' + (rol || 'sin marcar') + '</span>' + sel + '</div>' +
+        '<span class="comp-txt">' + UTIL.esc(pp) + '</span></div>';
     }).join('') + '</div>';
   }
 
@@ -9899,7 +9922,7 @@ window.EJ_SECCION = {
       etqDatalist() +
       '</div>' +
       '<label>Contenido (leer en voz alta mientras escribes: es la prueba definitiva)<span class="hl-wrap"><pre id="ed-hl" class="hl-back mono" aria-hidden="true"></pre><textarea id="ed-contenido" class="mono" rows="18">' + UTIL.esc(t.contenido) + '</textarea></span></label>' +
-      '<div class="an-toolbar no-print" id="ed-pastillas"><span class="muted">Selecciona un trozo de texto y elige su pastilla (Nanard te sugiere una):</span>' +
+      '<div class="an-toolbar no-print" id="ed-pastillas"><span class="muted">Colócate en un párrafo del texto y pulsa su pastilla (Nanard te sugiere una); también puedes cambiarla en «Cómo está construido el texto»:</span>' +
       '<div class="an-pastillas">' + (window.ANALYSIS ? window.ANALYSIS.TIPOS : []).map(function (tp) {
         return '<button type="button" class="pastilla an-pick" data-anpick="' + tp.key + '" style="background:' + tp.color + '">' + UTIL.esc(tp.nombre) + '</button>';
       }).join('') + '</div>' +
@@ -10017,6 +10040,7 @@ window.EJ_SECCION = {
     }, 400));
 
     (function () {
+      var parrafoActivo = -1;
       function parrafoDeSeleccion() {
         var pos = contenido.selectionStart != null ? contenido.selectionStart : 0;
         var hasta = contenido.value.slice(0, pos);
@@ -10062,8 +10086,12 @@ window.EJ_SECCION = {
         view.querySelectorAll('.an-pick').forEach(function (b) { b.classList.toggle('sug', b.getAttribute('data-anpick') === key); });
         if (sug) sug.innerHTML = t ? 'Nanard sugiere <span class="pastilla" style="background:' + t.color + '">' + UTIL.esc(t.nombre) + '</span> para este párrafo (' + window.ANALYSIS.LEYENDA[key] + ')' : '';
       }
-      contenido.addEventListener('mouseup', pintarSugerencia);
-      contenido.addEventListener('keyup', pintarSugerencia);
+      function recordActivo() { parrafoActivo = parrafoDeSeleccion(); }
+      contenido.addEventListener('mouseup', function () { recordActivo(); pintarSugerencia(); });
+      contenido.addEventListener('keyup', function () { recordActivo(); pintarSugerencia(); });
+      contenido.addEventListener('focus', recordActivo);
+      contenido.addEventListener('click', recordActivo);
+      contenido.addEventListener('input', recordActivo);
       view.querySelectorAll('[data-anpick]').forEach(function (b) {
         b.addEventListener('click', function () {
           var key = b.getAttribute('data-anpick');
@@ -10072,7 +10100,8 @@ window.EJ_SECCION = {
           var rolNombre = { setup: 'Preparación', actout: 'Acting', pausa: 'Nota escénica' }[key] || t2.nombre;
           var t2 = STORE.data.textos.find(function (x) { return x.id === id; });
           var est = rolesPorParrafo(t2);
-          var i = parrafoDeSeleccion();
+          var i = parrafoActivo >= 0 ? parrafoActivo : parrafoDeSeleccion();
+          parrafoActivo = i;
           if (i < 0) { UTIL.toast('Coloca el cursor dentro de un párrafo para marcarlo.', 'err'); return; }
           var ya = est[i] === rolNombre;
           anclarRol(t2, i, ya ? '' : rolNombre);
@@ -10202,8 +10231,10 @@ window.EJ_SECCION = {
 
   window.NOTEBOOK = N;
 })();
+
 </script>
-<script>/* Analizador de textos: etiqueta fragmentos con pastillas estructurales
+<script>
+/* Analizador de textos: etiqueta fragmentos con pastillas estructurales
    (observación, contexto, premisa, setup, desvío, remate, tag, act-out,
    pausa, callback, chuta emocional) y calcula métricas del texto.
    Persistencia: STORE.data.analisis[{ id, titulo, texto, tipos }] donde
@@ -10622,8 +10653,10 @@ window.EJ_SECCION = {
   A.metricas = metricas;
   window.ANALYSIS = A;
 })();
+
 </script>
-<script>/* Joke Web: herramienta interactiva basada en el método de Sally Holloway
+<script>
+/* Joke Web: herramienta interactiva basada en el método de Sally Holloway
    (The Serious Guide to Joke Writing, 2010). Telaña de asociaciones sobre
    un tema, colisiones entre ramas (el "Hadron Joke Collider") y envío de
    resultados al banco de ideas. Redacción original en español.
@@ -10874,8 +10907,10 @@ window.EJ_SECCION = {
 
   window.JOKEWEB = J;
 })();
+
 </script>
-<script>/* ============================================================
+<script>
+/* ============================================================
    RUTAS DE APRENDIZAJE — parcours alternativos con progresión
    Inspirado en los recorridos por módulo / por orden / por color
    del curso "El Libro del Stand Up — Nivel 1" de Martín Pugliese
@@ -11188,8 +11223,10 @@ window.RUTAS.push(
 
   window.RUTAVIEW = V;
 })();
+
 </script>
-<script>/* Seguimiento: Mi evolución (gráficas locales). La consulta libre vive en Cursos. */
+<script>
+/* Seguimiento: Mi evolución (gráficas locales). La consulta libre vive en Cursos. */
 (function () {
   'use strict';
 
@@ -11455,8 +11492,10 @@ window.RUTAS.push(
 
   window.PROGRESS = P;
 })();
+
 </script>
-<script>/* Estadísticas del taller: producción, oficio, actividad diaria y material por estado. */
+<script>
+/* Estadísticas del taller: producción, oficio, actividad diaria y material por estado. */
 (function () {
   'use strict';
 
@@ -11594,8 +11633,10 @@ window.RUTAS.push(
     }
   };
 })();
+
 </script>
-<script>/* Exportación PDF: construye una vista editorial A4 en #print-root y llama a window.print().
+<script>
+/* Exportación PDF: construye una vista editorial A4 en #print-root y llama a window.print().
    Usa la función "Guardar como PDF" del navegador. */
 (function () {
   'use strict';
@@ -11917,8 +11958,10 @@ window.RUTAS.push(
 
   window.EXPORTER = E;
 })();
+
 </script>
-<script>/* Nanard: compañero de taller. Consejos contextuales por página, panel flotante
+<script>
+/* Nanard: compañero de taller. Consejos contextuales por página, panel flotante
    y caja de consejo reutilizable (.nanard-tip) para insertar en páginas concretas.
    Personalidad: veterano del stand-up, directo y cálido, tutea. */
 (function () {
@@ -12151,8 +12194,10 @@ window.RUTAS.push(
     }
   };
 })();
+
 </script>
-<script>/* Aplicación: enrutado por hash, temporizador, búsqueda, modos, inicio y ajustes. */
+<script>
+/* Aplicación: enrutado por hash, temporizador, búsqueda, modos, inicio y ajustes. */
 (function () {
   'use strict';
 
@@ -13363,6 +13408,7 @@ window.RUTAS.push(
     A.init();
   }
 })();
+
 </script>
 </body>
 </html>
