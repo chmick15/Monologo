@@ -130,7 +130,10 @@
         UTIL.toast('\uD83E\uDDBE Nanard: el analizador vive ahora dentro de Mis textos. Abre o crea un texto, selecciona lo que quieras y elige la pastilla.');
         window.location.hash = '#/textos';
       },
-    'setlist': function (a, arg) { SETLISTS.render(view, a, arg); },
+    'setlist': function () {
+        UTIL.toast('\uD83E\uDDBE Nanard: las set lists se retiran del taller. Tu material ordenado vive ahora en Mis bits (escalera + puentes) y en Mis textos.');
+        window.location.hash = '#/bits';
+      },
     'jokeweb': function (a, arg) { JOKEWEB.render(view, a, arg); },
     'rutas': function (a) { RUTAVIEW.render(view, a); },
     'caminos': function (a) { RUTAVIEW.render(view, a); },
@@ -140,7 +143,7 @@
     'ajustes': function (a) { A.renderAjustes(view, a); }
   };
 
-  var NAV_KEYS = ['inicio', 'recorrido', 'curso', 'glosario', 'sesiones', 'creatividad', 'ideas', 'chistes', 'bits', 'personaje', 'textos', 'analisis', 'setlist', 'jokeweb', 'rutas', 'caminos', 'evolucion', 'estadisticas', 'respuestas', 'bibliografia', 'ajustes'];
+  var NAV_KEYS = ['inicio', 'recorrido', 'curso', 'glosario', 'sesiones', 'creatividad', 'ideas', 'chistes', 'bits', 'personaje', 'textos', 'analisis', 'jokeweb', 'rutas', 'caminos', 'evolucion', 'estadisticas', 'respuestas', 'bibliografia', 'ajustes'];
 
   function route() {
     var hash = window.location.hash.replace(/^#\/?/, '') || 'inicio';
@@ -326,7 +329,7 @@
       '<p>Nanard, tu compañero de taller (el del béret caqui), te presenta en dos minutos cómo funciona todo esto:</p>' +
       '<div class="nb-actions"><button type="button" class="btn" data-tour-nanard>\uD83E\uDDFE Ver la presentación de la aplicación</button>' +
       '<a class="btn btn-ghost" href="#/curso">Hojea los cursos por mi cuenta</a></div>' +
-      '<p class="muted">El taller tiene cuatro partes: <strong>Aprender</strong> (caminos y curso con lecciones y ejercicios), <strong>Cuaderno</strong> (personas, ideas → chistes → bits, con etiquetas reutilizables), <strong>Herramientas</strong> (editor de textos, analizador, set lists, Joke Web) y <strong>Seguimiento</strong> (evolución, estadísticas, carrera). Tu perfil y tu contraseña local se crean al llegar por primera vez o en Ajustes.</p>' +
+      '<p class="muted">El taller tiene cuatro partes: <strong>Aprender</strong> (caminos y curso con lecciones y ejercicios), <strong>Cuaderno</strong> (personas, ideas → chistes → bits, con etiquetas reutilizables), <strong>Herramientas</strong> (editor de textos, analizador, Joke Web) y <strong>Seguimiento</strong> (evolución, estadísticas, carrera). Tu perfil y tu contraseña local se crean al llegar por primera vez o en Ajustes.</p>' +
 
       /* Sumario del taller dentro de la presentacion (sin duplicar seccion) */
       (window.NANARD ? '<details class="nav-guia-det"><summary>📁 Sumario del taller: qué hay en cada parte</summary>' +
@@ -335,7 +338,7 @@
       '<dt><a href="#/curso">Cursos: módulos + sesiones</a></dt><dd>Cada módulo = <strong>lecciones teóricas</strong> (desplegables, con sus ejercicios para hacer ahí mismo) + <strong>ejercicios prácticos</strong>. Arriba hay un <strong>buscador de temas</strong> para consultar cualquier sujeto; las sesiones guiadas viven aquí también.</dd>' +
       '<dt><a href="#/creatividad">Creatividad diaria</a></dt><dd>Ejercicios cortos en cards con buscador y filtros (pendientes, hechos, favoritos) para calentar o escribir sin plan.</dd>' +
       '<dt><a href="#/ideas">Cuaderno: ideas → chistes → bits</a></dt><dd>La jerarquía de tu material. Cada nivel se alimenta del anterior y las etiquetas son reutilizables en todo el cuaderno.</dd>' +
-      '<dt><a href="#/analisis">Herramientas</a></dt><dd>Mis textos (editor con pastillas), analizador de textos, set lists con curva de energía y Joke Web (telaraña de Sally Holloway).</dd>' +
+      '<dt><a href="#/analisis">Herramientas</a></dt><dd>Mis textos (editor con pastillas ancladas al texto), analizador de textos y Joke Web (telaraña de Sally Holloway).</dd>' +
       '<dt><a href="#/evolucion">Seguimiento</a></dt><dd>Mi evolución, estadísticas, XP con niveles y logros, bibliografía.</dd>' +
       '</dl>' +
       '<p class="muted">Regla de Nanard: para aprender, caminos o cursos; para escribir, un plan de tiempo aquí abajo o un ejercicio libre; para consultar, el buscador de temas de Cursos (o Ctrl/Cmd + K, frases completas).</p>' +
@@ -816,14 +819,6 @@
         var blob = [it.titulo, it.contenido, it.notas].join(' · ');
         if (matcher(blob, words)) hits.push({ tipo: 'Texto', pagina: '#/texto/' + it.id, anchor: '', titulo: it.titulo, texto: blob });
       });
-      STORE.data.sets.forEach(function (it) {
-        var blob = [it.titulo, it.notas].join(' · ') + ' ' + flatStrings(it.items, []).join(' · ');
-        if (matcher(blob, words)) hits.push({ tipo: 'Set', pagina: '#/setlist', anchor: '', titulo: it.titulo, texto: blob });
-      });
-      STORE.data.setlists.forEach(function (it) {
-        var blob = [it.titulo, it.notas].join(' · ') + ' ' + flatStrings(it.items, []).join(' · ');
-        if (matcher(blob, words)) hits.push({ tipo: 'Set list', pagina: '#/setlist', anchor: '', titulo: it.titulo, texto: blob });
-      });
       STORE.data.analisis.forEach(function (it) {
         var blob = [it.titulo, it.texto].join(' · ');
         if (matcher(blob, words)) hits.push({ tipo: 'Análisis', pagina: '#/analisis', anchor: '', titulo: it.titulo, texto: blob });
@@ -1045,7 +1040,7 @@
       '<dl class=\"tour-lista\">' +
       '<dt>📚 Aprender</dt><dd>El curso: 20 módulos en 4 fases. Cada módulo muestra sus <strong>lecciones teóricas</strong> y sus <strong>ejercicios</strong> (cada lección enlaza los suyos). Los módulos se combinan en <strong>caminos</strong> de aprendizaje; puedes seguir uno o varios a la vez.</dd>' +
       '<dt>📝 Cuaderno</dt><dd>La jerarquía de tu material: <strong>Idea → Chiste → Bit → Texto</strong>. Cada nivel se alimenta del anterior: en el editor de textos arrastras chistes y bits, eliges la persona escénica que narra y qué rasgos de su personalidad usas.</dd>' +
-      '<dt>🔎 Herramientas</dt><dd><strong>Analizador</strong> (estructura con pastillas de colores; puedes importar textos de tu cuaderno), <strong>Set lists</strong> (orden del show con curva de energía y exportación con textos y remates en negrita), <strong>Joke Web</strong> (telaraña de asociaciones de Sally Holloway) y los <strong>caminos</strong>.</dd>' +
+      '<dt>🔎 Herramientas</dt><dd><strong>Analizador</strong> (estructura con pastillas de colores; puedes importar textos de tu cuaderno), <strong>Joke Web</strong> (telaraña de asociaciones de Sally Holloway) y los <strong>caminos</strong>.</dd>' +
       '<dt>📈 Seguimiento</dt><dd>Cadena de práctica, gráficas de evolución, estadísticas, XP con niveles y logros, diploma en PDF.</dd>' +
       '<dt>🔍 Buscador</dt><dd>Ctrl/Cmd + K: busca <strong>frases completas</strong> en tu material y en todo el curso, sin acentos. Cuanto más exacta la secuencia, mejores resultados.</dd>' +
       '</dl>' +
