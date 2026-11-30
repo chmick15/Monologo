@@ -8503,6 +8503,42 @@ window.EJ_SECCION = {
     });
     return items;
   }
+  function paresDeItem(it) {
+    var pares = [];
+    if (!it) return pares;
+    if (it.tipoId === 'idea') {
+      var i2 = STORE.data.ideas.filter(function (x) { return x.id === it.oid; })[0];
+      if (!i2) return pares;
+      if (i2.idea || i2.observacion) pares.push({ txt: i2.idea || i2.observacion, rol: 'Observación' });
+      if (i2.opinion) pares.push({ txt: i2.opinion, rol: 'Premisa' });
+    } else if (it.tipoId === 'chiste') {
+      var c = STORE.data.chistes.filter(function (x) { return x.id === it.oid; })[0];
+      if (!c) return pares;
+      if (c.punchline) pares.push({ txt: c.punchline, rol: 'Remate' });
+      if (c.tags) pares.push({ txt: 'Tag: ' + c.tags, rol: 'Tag' });
+      if (c.premisa) pares.push({ txt: c.premisa, rol: 'Premisa' });
+      if (c.setup) pares.push({ txt: c.setup, rol: 'Preparación' });
+    } else if (it.tipoId === 'bit') {
+      var b = STORE.data.bits.filter(function (x) { return x.id === it.oid; })[0];
+      if (!b) return pares;
+      var oc = STORE.data.chistes.filter(function (x) { return x.id === b.origenChiste; })[0];
+      if (oc) {
+        if (oc.punchline) pares.push({ txt: oc.punchline, rol: 'Remate' });
+        if (oc.tags) pares.push({ txt: 'Tag: ' + oc.tags, rol: 'Tag' });
+        if (oc.premisa) pares.push({ txt: oc.premisa, rol: 'Premisa' });
+        if (oc.setup) pares.push({ txt: oc.setup, rol: 'Preparación' });
+      }
+      String(b.punchlines || '').split('\n').forEach(function (l) {
+        l = l.trim();
+        if (l) pares.push({ txt: l, rol: 'Remate' });
+      });
+      String(b.tags || '').split('\n').forEach(function (l) {
+        l = l.trim();
+        if (l) pares.push({ txt: l, rol: 'Tag' });
+      });
+    }
+    return pares;
+  }
   function materialChipsHTML() {
     var items = materialItems();
     if (!items.length) return '<p class="muted">A\u00fan no hay material en el cuaderno (ideas, chistes, bits): aparecer\u00e1n aqu\u00ed para insertarlos con un clic donde tengas el cursor.</p>';
@@ -9701,6 +9737,7 @@ window.EJ_SECCION = {
   N.normParrafo = normParrafo;
   N.estructuraDesdePartes = estructuraDesdePartes;
   N.estructuraDesdeTexto = estructuraDesdeTexto;
+  N.paresDeItem = paresDeItem;
 
   function estructHTML(t) {
     var ps = parrafosDe(t.contenido);
@@ -9921,6 +9958,20 @@ window.EJ_SECCION = {
       var wrap = view.querySelector('#comp-wrap');
       if (wrap) wrap.innerHTML = estructuraNanardHTML(t2) + composicionHTML(t2);
     }
+    (function () {
+      var wrap = view.querySelector('#comp-wrap');
+      if (!wrap) return;
+      wrap.addEventListener('change', function (ev) {
+        var sel = ev.target && ev.target.closest ? ev.target.closest('[data-est-i]') : null;
+        if (!sel) return;
+        var t2 = STORE.data.textos.find(function (x) { return x.id === id; });
+        if (!t2) return;
+        anclarRol(t2, parseInt(sel.getAttribute('data-est-i'), 10), sel.value);
+        refrescarConstruido();
+        pintaHl();
+        UTIL.toast(sel.value ? 'Pastilla puesta: ' + sel.value : 'Pastilla quitada.');
+      });
+    })();
     function bindMaterial() {
       var wrap = view.querySelector('#tx-material-lista');
       if (!wrap) return;
@@ -9930,6 +9981,18 @@ window.EJ_SECCION = {
           if (!it) return;
           insertarEnCursor(it.txt);
           STORE.registrarUsoTexto(id, it.tipoId, it.oid);
+          var t2 = STORE.data.textos.find(function (x) { return x.id === id; });
+          if (!t2) return;
+          var pares = paresDeItem(it);
+          if (pares.length) {
+            var anchos = estructuraDesdeTexto(it.txt, pares);
+            if (anchos.length) {
+              t2.estructuraAnclada = (t2.estructuraAnclada || []).concat(anchos);
+              STORE.saveTexto(t2.id, { estructuraAnclada: t2.estructuraAnclada, estructura: rolesPorParrafo(t2) });
+            }
+          }
+          refrescarConstruido();
+          pintaHl();
         });
       });
     }
