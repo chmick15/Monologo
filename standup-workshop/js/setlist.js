@@ -63,7 +63,7 @@
   function catalogo() {
     var out = [];
     STORE.data.bits.forEach(function (b) {
-      out.push({ refType: 'bit', refId: b.id, label: 'Bit · ' + (b.titulo || 'sin título'), duracionSugerida: parseFloat(b.duracion) || null });
+      out.push({ refType: 'bit', refId: b.id, label: 'Bloque · ' + (b.titulo || 'sin título'), duracionSugerida: parseFloat(b.duracion) || null });
     });
     STORE.data.chistes.forEach(function (c, i) {
       var p = c.punchline || c.setup || ('chiste ' + (i + 1));

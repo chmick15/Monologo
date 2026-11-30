@@ -273,7 +273,7 @@
       ['Guarda el resultado en el cuaderno con etiquetas.']
     ], aviso: '20 minutos: una lección y un ejercicio, no más. Los módulos se validan con constancia, no con maratones.' },
     30: { plan: [
-      ['Escribe o reescribe un bit durante 15 min (uno de la <a href="#/bits">biblioteca</a> o uno nuevo).'],
+      ['Escribe o reescribe un bloque durante 15 min (uno de la <a href="#/bits">biblioteca</a> o uno nuevo).'],
       ['Léelo en voz alta con el temporizador: 10 min.'],
       ['5 min de notas: qué frase aterrizó, cuál sobra.']
     ], aviso: '30 minutos es el bloque mínimo para un bit de verdad. Si llevas días sin escribir, empieza aquí y no por leer teoría.' },
@@ -326,7 +326,7 @@
       '<p>Nanard, tu compañero de taller (el del béret caqui), te presenta en dos minutos cómo funciona todo esto:</p>' +
       '<div class="nb-actions"><button type="button" class="btn" data-tour-nanard>\uD83E\uDDFE Ver la presentación de la aplicación</button>' +
       '<a class="btn btn-ghost" href="#/curso">Hojea los cursos por mi cuenta</a></div>' +
-      '<p class="muted">El taller tiene cuatro partes: <strong>Aprender</strong> (caminos y curso con lecciones y ejercicios), <strong>Cuaderno</strong> (ideas → chistes → bits → textos, con personas escénicas), <strong>Herramientas</strong> (analizador, set lists, Joke Web) y <strong>Seguimiento</strong> (evolución, estadísticas, carrera). Tu perfil y tu contraseña local se crean al llegar por primera vez o en Ajustes.</p>' +
+      '<p class="muted">El taller tiene cuatro partes: <strong>Aprender</strong> (caminos y curso con lecciones y ejercicios), <strong>Cuaderno</strong> (ideas → chistes → bloques → textos, con personas escénicas), <strong>Herramientas</strong> (analizador, set lists, Joke Web) y <strong>Seguimiento</strong> (evolución, estadísticas, carrera). Tu perfil y tu contraseña local se crean al llegar por primera vez o en Ajustes.</p>' +
 
       /* Sumario del taller dentro de la presentacion (sin duplicar seccion) */
       (window.NANARD ? '<details class="nav-guia-det"><summary>📁 Sumario del taller: qué hay en cada parte</summary>' +
@@ -334,7 +334,7 @@
       '<dt><a href="#/rutas">Caminos (primera parada)</a></dt><dd>Recorridos con hitos: desde cero, primer mic, hilos de Pugliese, rescate. Sigue uno o varios a la vez; al seguir uno, su nombre aparece en el menú con sus pasos y Nanard te avisa.</dd>' +
       '<dt><a href="#/curso">Cursos: módulos + sesiones</a></dt><dd>Cada módulo = <strong>lecciones teóricas</strong> (desplegables, con sus ejercicios para hacer ahí mismo) + <strong>ejercicios prácticos</strong>. Arriba hay un <strong>buscador de temas</strong> para consultar cualquier sujeto; las sesiones guiadas viven aquí también.</dd>' +
       '<dt><a href="#/creatividad">Creatividad diaria</a></dt><dd>Ejercicios cortos en cards con buscador y filtros (pendientes, hechos, favoritos) para calentar o escribir sin plan.</dd>' +
-      '<dt><a href="#/ideas">Cuaderno: ideas → chistes → bits → textos</a></dt><dd>La jerarquía de tu material. Cada nivel se alimenta del anterior y las etiquetas son reutilizables en todo el cuaderno.</dd>' +
+      '<dt><a href="#/ideas">Cuaderno: ideas → chistes → bloques → textos</a></dt><dd>La jerarquía de tu material. Cada nivel se alimenta del anterior y las etiquetas son reutilizables en todo el cuaderno.</dd>' +
       '<dt><a href="#/analisis">Herramientas</a></dt><dd>Analizador de textos, set lists con curva de energía y Joke Web (telaraña de Sally Holloway).</dd>' +
       '<dt><a href="#/evolucion">Seguimiento</a></dt><dd>Mi evolución, estadísticas, XP con niveles y logros, bibliografía.</dd>' +
       '</dl>' +
@@ -385,7 +385,7 @@
       '<p><strong>' + UTIL.esc(recomendado.titulo) + '</strong><br>' + UTIL.esc(recomendado.cat) + ' \u00b7 ' + UTIL.esc(recomendado.nivel) + ' \u00b7 ' + UTIL.esc(recomendado.duracion) + '</p>' +
       '<a class="btn btn-ghost" href="#/creatividad">Ir a creatividad</a></article>' +
       '<article class="home-card"><h3>Acceso rápido al cuaderno</h3>' +
-      '<p>' + st.ideas + ' ideas \u00b7 ' + st.chistes + ' chistes \u00b7 ' + st.bits + ' bits<br>' + st.textos + ' textos \u00b7 ' + st.sets + ' sets</p>' +
+      '<p>' + st.ideas + ' ideas \u00b7 ' + st.chistes + ' chistes \u00b7 ' + st.bits + ' bloques<br>' + st.textos + ' textos \u00b7 ' + st.sets + ' sets</p>' +
       '<a class="btn btn-ghost" href="#/ideas">Abrir el cuaderno</a></article>' +
       '</div>' +
 
@@ -584,7 +584,7 @@
         return;
       }
       var r = v.resumen;
-      var msg = 'Copia válida: ' + r.ideas + ' ideas, ' + r.chistes + ' chistes, ' + r.bits + ' bits, ' + r.textos + ' textos, ' + r.ejercicios + ' ejercicios con datos. ';
+      var msg = 'Copia válida: ' + r.ideas + ' ideas, ' + r.chistes + ' chistes, ' + r.bits + ' bloques, ' + r.textos + ' textos, ' + r.ejercicios + ' ejercicios con datos. ';
       if (modo === 'replace' && !window.confirm(msg + 'Se REEMPLAZARÁ todo tu contenido actual. ¿Continuar?')) return;
       if (modo === 'merge' && !window.confirm(msg + 'Se fusionará con tu contenido actual evitando duplicados. ¿Continuar?')) return;
       var res = STORE.importJSON(jsonTexto, modo);
@@ -810,7 +810,7 @@
       });
       STORE.data.bits.forEach(function (it) {
         var blob = [it.tema, it.premisa, it.texto, it.callbacks].join(' · ');
-        if (matcher(blob, words)) hits.push({ tipo: 'Bit', pagina: '#/bits', anchor: '', titulo: it.titulo, texto: blob });
+        if (matcher(blob, words)) hits.push({ tipo: 'Bloque', pagina: '#/bits', anchor: '', titulo: it.titulo, texto: blob });
       });
       STORE.data.textos.forEach(function (it) {
         var blob = [it.titulo, it.contenido, it.notas].join(' · ');
@@ -1044,7 +1044,7 @@
       '<h2>Cómo funciona todo esto</h2>' +
       '<dl class=\"tour-lista\">' +
       '<dt>📚 Aprender</dt><dd>El curso: 20 módulos en 4 fases. Cada módulo muestra sus <strong>lecciones teóricas</strong> y sus <strong>ejercicios</strong> (cada lección enlaza los suyos). Los módulos se combinan en <strong>caminos</strong> de aprendizaje; puedes seguir uno o varios a la vez.</dd>' +
-      '<dt>📝 Cuaderno</dt><dd>La jerarquía de tu material: <strong>Idea → Chiste → Bit → Texto</strong>. Cada nivel se alimenta del anterior: en el editor de textos arrastras chistes y bits, eliges la persona escénica que narra y qué rasgos de su personalidad usas.</dd>' +
+      '<dt>📝 Cuaderno</dt><dd>La jerarquía de tu material: <strong>Idea → Chiste → Bloque → Texto</strong>. Cada nivel se alimenta del anterior: en el editor de textos arrastras chistes y bloques, eliges la persona escénica que narra y qué rasgos de su personalidad usas.</dd>' +
       '<dt>🔎 Herramientas</dt><dd><strong>Analizador</strong> (estructura con pastillas de colores; puedes importar textos de tu cuaderno), <strong>Set lists</strong> (orden del show con curva de energía y exportación con textos y remates en negrita), <strong>Joke Web</strong> (telaraña de asociaciones de Sally Holloway) y los <strong>caminos</strong>.</dd>' +
       '<dt>📈 Seguimiento</dt><dd>Cadena de práctica, gráficas de evolución, estadísticas, XP con niveles y logros, diploma en PDF.</dd>' +
       '<dt>🔍 Buscador</dt><dd>Ctrl/Cmd + K: busca <strong>frases completas</strong> en tu material y en todo el curso, sin acentos. Cuanto más exacta la secuencia, mejores resultados.</dd>' +
@@ -1167,6 +1167,30 @@
       nrdInput.value = '';
     });
   }
+
+  /* Infobulles: repositionnees au bord de la question, jamais coupees par le bord de l'ecran */
+  A.positionarTips = function (tip) {
+    var txt = tip.querySelector('.nanard-tip-txt');
+    if (!txt) return;
+    txt.style.left = '0px';
+    txt.style.right = 'auto';
+    var r = txt.getBoundingClientRect();
+    var vw = document.documentElement.clientWidth;
+    var ancla = tip.getBoundingClientRect();
+    var exceso = r.right - (vw - 8);
+    if (exceso > 0) {
+      var nuevo = Math.max(8 - ancla.left, -exceso);
+      txt.style.left = nuevo + 'px';
+    }
+  };
+  document.addEventListener('mouseover', function (e) {
+    var t = e.target && e.target.closest ? e.target.closest('.nanard-tip') : null;
+    if (t) A.positionarTips(t);
+  });
+  document.addEventListener('focusin', function (e) {
+    var t = e.target && e.target.closest ? e.target.closest('.nanard-tip') : null;
+    if (t) A.positionarTips(t);
+  });
 
   window.APP = A;
 

@@ -430,7 +430,7 @@ body.mode-study .only-practice { display: block; }
 .siguiente { border-left: 3px solid var(--accent); }
 
 /* ---------- Formularios ---------- */
-.form-grid { display: grid; grid-template-columns: 1fr; gap: .7rem; margin: .6rem 0; }
+.form-grid { display: grid; grid-template-columns: 1fr; gap: .8rem; margin: .8rem 0; }
 @media (min-width: 640px) {
   .form-grid { grid-template-columns: 1fr 1fr; }
   .form-grid label.full { grid-column: 1 / -1; }
@@ -609,6 +609,7 @@ body.mode-study .only-practice { display: block; }
 }
 @media (min-width: 720px) { .nb-form { padding: 1.3rem 1.5rem; } }
 .nb-form h3 { font-family: var(--serif); font-size: 1.15rem; margin: 0 0 .6rem; }
+.nb-form > label { margin: .85rem 0; }
 .nb-list h3 { font-family: var(--serif); font-size: 1.15rem; margin: 0 0 .8rem; }
 .nb-list > div { display: flex; flex-direction: column; gap: .9rem; }
 .nb-card {
@@ -1507,6 +1508,13 @@ details.nb-gestion > summary { color: var(--ink-soft); font-weight: 600; }
   background: var(--bg-inset);
 }
 .origen-box legend { font-weight: 700; font-size: .9rem; padding: 0 .4rem; }
+fieldset.origen-box { min-width: 0; max-width: 100%; }
+fieldset.origen-box.sub { margin: 1rem 0; }
+fieldset.origen-box.sub > legend { font-size: .84rem; }
+.form-grid > * { min-width: 0; }
+.form-grid input, .form-grid select, .form-grid textarea, .nb-form input, .nb-form select, .nb-form textarea { max-width: 100%; min-width: 0; }
+.form-grid select { width: 100%; }
+.bit-checks { grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr)); }
 .radio-row { display: flex; flex-wrap: wrap; gap: .4rem 1.1rem; margin: .3rem 0 .6rem; }
 .radio-row label, .check-label { display: inline-flex; align-items: center; gap: .35rem; }
 
@@ -1876,6 +1884,7 @@ body.tema-oscuro .topbar-user { color: var(--ink); }
 .topbar-user { font-weight: 700; font-size: .85rem; white-space: nowrap; }
 
 .nanard-tip { position: relative; display: inline-flex; align-items: center; margin-left: .35rem; cursor: help; vertical-align: middle; }
+.form-grid label, .nb-form label, .an-toolbar, .page-head { position: relative; }
 .nanard-tip .beret-svg { width: 18px; height: 13px; flex: 0 0 auto; opacity: .85; }
 .nanard-tip:hover .beret-svg, .nanard-tip:focus .beret-svg { opacity: 1; }
 .nanard-tip-txt {
@@ -1921,7 +1930,9 @@ body.tema-oscuro .rt-sum-chip.done { background: #1d3a28; border-color: #4caf7d;
 
 /* ---------- Turno 24: toolbar en fila, tooltips cortos, tarjetas de persona, material del editor ---------- */
 .nb-list > .nb-toolbar { flex-direction: row; }
-.nanard-tip-txt { width: min(76vw, 260px); padding: .5rem .6rem; left: 0; top: calc(100% + 4px); }
+.nanard-tip-txt { width: max-content; max-width: min(92vw, 340px); padding: .5rem .65rem; left: 0; top: calc(100% + 4px); }
+.nanard-tip-txt .tip-info { margin-top: 0; }
+.nanard-tip-txt .tip-ej { margin-bottom: 0; }
 .nanard-tip-txt p { margin: 0 0 .25rem; }
 .nanard-tip-txt .tip-info { font-weight: 500; }
 .nanard-tip-txt .tip-ej { font-style: italic; color: var(--muted); margin: 0; }
@@ -1942,3 +1953,19 @@ body.tema-oscuro .per-card { background: var(--bg-inset); }
 .tx-material { margin: .5rem 0; }
 .tx-material > summary { cursor: pointer; font-weight: 600; }
 .tx-material .section-body { padding-top: .4rem; }
+
+/* ---------- Turno 25: infobulles a cote de la question, espacement, mis bloques, contenido colore ---------- */
+.hl-wrap { position: relative; display: block; width: 100%; }
+.hl-wrap textarea { position: relative; z-index: 1; background: transparent; overflow-wrap: break-word; }
+.hl-wrap .hl-back {
+  position: absolute; inset: 0; z-index: 0; margin: 0;
+  padding: .5rem .7rem; border: 1px solid transparent; border-radius: 8px;
+  font-family: inherit; font-size: inherit; line-height: 1.55;
+  white-space: pre-wrap; overflow-wrap: break-word; overflow: hidden;
+  pointer-events: none; color: transparent; scrollbar-gutter: stable;
+}
+.hl-back mark { color: transparent; padding: 0; border-radius: 3px; }
+body.tema-oscuro .hl-wrap textarea { background: transparent; }
+.comp-p { border-left: 4px solid var(--line); padding-left: .5rem; }
+.comp-chip.pastilla-chip { color: #fff; }
+.nb-dl .bloque-extra { border-top: 1px dashed var(--line); padding-top: .3rem; }

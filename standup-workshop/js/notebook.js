@@ -734,7 +734,7 @@
       '<section class="nb-form nb-form-top"><details class="nb-form-crear"><summary>+ Añadir un chiste</summary>' +
       '<h3 class="nb-crear-titulo">Nuevo chiste</h3>' +
       window.NANARD.box('Un chiste es una idea que ha evolucionado. Elige primero su origen: si nace de una idea de tu banco, verás qué te falta para completar la evolución idea → chiste.') +
-      '<fieldset class="origen-box"><legend>¿De dónde viene este chiste?</legend>' +
+      '<fieldset class="origen-box"><legend>0 · ¿De dónde viene este chiste?</legend>' +
       '<div class="radio-row">' +
       '<label><input type="radio" name="ch-origen-tipo" value="existente"> De una idea de mi banco</label>' +
       '<label><input type="radio" name="ch-origen-tipo" value="nueva"> De una idea nueva (se guarda también en el banco)</label>' +
@@ -748,22 +748,30 @@
       '<label>Observación' + nanardTip('Qué viste exactamente: quién, dónde, qué hizo.', 'Mi madre, en la cocina, guardando un cupón caducado.') + '<textarea id="ch-idea-obs" rows="2"></textarea></label>' +
       '<label>Opinión' + nanardTip('Lo que piensas de verdad, con tensión. De aquí sale la premisa.') + '<textarea id="ch-idea-opinion" rows="2"></textarea></label>' +
       '</div></fieldset>' +
-      '<div class="form-grid"><label>Persona escénica que lo dice (elige primero: influye en todo)' + selectPersonas('ch-persona', '') + '</label></div>' +
+      '<fieldset class="origen-box sub"><legend>1 \u00b7 La persona esc\u00e9nica que lo dice</legend>' +
+      '<div class="form-grid"><label>Persona esc\u00e9nica que lo dice' + nanardTip('Elige primero: su actitud decide C\u00d3MO se cuenta el setup y el remate.', 'Actitud ir\u00f3nica: cuenta la escena sin opinar hasta el remate.') + selectPersonas('ch-persona', '') + '</label></div>' +
       '<div id="ch-persona-info"></div>' +
-      '<label>Premisa' + nanardTip('¿Qué opinas de verdad? Es la idea seria con tensión.', 'Guardar cosas caducadas es negarse a despedirse.') + '<textarea id="ch-premisa" rows="2"></textarea></label>' +
-      '<label>Preparación (setup)' + nanardTip('Cuenta la escena creando expectativa; cada palabra extra adelanta el remate.', 'Mi madre guarda cupones de 1998. Los tiene ordenados por año.') + '<textarea id="ch-setup" rows="2"></textarea></label>' +
-      '<label>Remate (punchline)' + nanardTip('La sorpresa que rompe la expectativa; su palabra va al final.', '…y el día que ganó, el cupón estaba caducado.') + '<textarea id="ch-punch" rows="2"></textarea></label>' +
+      '</fieldset>' +
+      '<fieldset class="origen-box sub"><legend>2 \u00b7 De la idea al chiste</legend>' +
+      '<label>Premisa' + nanardTip('Tu opini\u00f3n con tensi\u00f3n, sacada de la Opini\u00f3n de la idea. No es el chiste: es lo que defiendes.', 'Guardar cosas caducadas es negarse a despedirse.') + '<textarea id="ch-premisa" rows="2"></textarea></label>' +
+      '<label>Preparaci\u00f3n (setup)' + nanardTip('Cuenta la escena de la Observaci\u00f3n creando expectativa; cada palabra extra adelanta el remate.', 'Mi madre guarda cupones de 1998. Los tiene ordenados por a\u00f1o.') + '<textarea id="ch-setup" rows="2"></textarea></label>' +
+      '<label>Remate (punchline)' + nanardTip('La sorpresa que rompe la expectativa; su palabra va al final.', '\u2026y el d\u00eda que gan\u00f3, el cup\u00f3n estaba caducado.') + '<textarea id="ch-punch" rows="2"></textarea></label>' +
+      '</fieldset>' +
+      '<fieldset class="origen-box sub"><legend>3 \u00b7 Remates extra y t\u00e9cnica</legend>' +
       '<div class="form-grid">' +
-      '<label>Tags (remates extra)' + nanardTip('Más remates sobre la MISMA sorpresa: aprieta, no cambies de tema.', 'Y siguió guardándolo. «Por si acaso».') + '<textarea id="ch-tags" rows="2"></textarea></label>' +
-      '<label>Técnica utilizada<input id="ch-tecnica" type="text" list="tecnicas-dl" placeholder="Elige de la lista o escribe la tuya"></label>' +
+      '<label>Tags (remates extra)' + nanardTip('M\u00e1s remates sobre la MISMA sorpresa: aprieta, no cambies de tema.', 'Y sigui\u00f3 guard\u00e1ndolo. \u00abPor si acaso\u00bb.') + '<textarea id="ch-tags" rows="2"></textarea></label>' +
+      '<label>T\u00e9cnica utilizada<input id="ch-tecnica" type="text" list="tecnicas-dl" placeholder="Elige de la lista o escribe la tuya"></label>' +
       '</div>' + tecnicaDatalist() + tecnicaPickerHTML('ch-tecnica', 'ch-tec-help') +
+      '</fieldset>' +
+      '<fieldset class="origen-box sub"><legend>4 \u00b7 Estado, notas y etiquetas</legend>' +
       '<div class="form-grid">' +
       '<label>Estado' + selectEstadosId('ch-estado', 'En desarrollo') + '</label>' +
-      '<label>Notas' + nanardTip('Léelo en voz alta y anota dónde te trabas: ahí trabas al público también.') + '<textarea id="ch-notas" rows="1"></textarea></label>' +
+      '<label>Notas' + nanardTip('L\u00e9elo en voz alta y anota d\u00f3nde te trabas: ah\u00ed trabas al p\u00fablico tambi\u00e9n.') + '<textarea id="ch-notas" rows="1"></textarea></label>' +
       '</div>' +
       '<div class="form-grid"><label>Etiquetas (reutilizables)' + etqInput('ch-etq', '') + '</label></div>' +
       sugerenciasEtq('ch-etq') + etqDatalist() +
       '<button type="button" class="btn" data-ch-add>Guardar chiste</button>' +
+      '</fieldset>' +
       '</details></section>' +
       '<div id="chistes-list"></div></section>';
 
@@ -969,53 +977,65 @@
         '<label class="check-label"><input type="checkbox" class="bi-punch" checked> Punchlines</label>' +
         '<label class="check-label"><input type="checkbox" class="bi-tags" checked> Tags</label>' +
         '</div>' +
-        '<button type="button" class="btn btn-sm" data-bit-src-copy="' + c.id + '">Copiar al formulario del bit</button>' +
+        '<button type="button" class="btn btn-sm" data-bit-src-copy="' + c.id + '">Copiar al formulario del bloque</button>' +
         '</div></details>';
     }).join('');
   }
 
   N.renderBits = function (view, actions) {
     view.classList.add('nb-flex');
-    view.innerHTML = '<header class="page-head"><p class="page-kicker">Cuaderno</p><h2>Mis bits</h2>' +
-      '<p class="page-sub">Un bit es una secuencia desarrollada, no una frase suelta. Guarda aquí tus historias con premisa, escalada y remates.</p></header>' +
-      '<section class="nb-list"><h3>Mis bits (<span id="bit-count">0</span>)</h3>' +
+    view.innerHTML = '<header class="page-head"><p class="page-kicker">Cuaderno</p><h2>Mis bloques</h2>' +
+      '<p class="page-sub">Un bloque es una suite de chistes que funcionan bien juntos: mismo hilo conductor, escalada de remates y transiciones trabajadas. Escribe la idea, conviértela en chistes, asócialos en bloques.</p></header>' +
+      '<section class="nb-list"><h3>Mis bloques (<span id="bit-count">0</span>)</h3>' +
       '<div class="nb-toolbar no-print"><label class="nb-buscar">Buscar <input id="bit-q" type="search" placeholder="título, texto, callbacks…" autocomplete="off"></label>' +
       '<label class="nb-estado">Estado <select id="bit-f-estado"><option value="">Todos</option>' +
       ESTADOS.map(function (e) { return '<option>' + e + '</option>'; }).join('') +
       '</select></label><div id="bit-filtro" class="filtro-etq"></div></div>' +
-      '<section class="nb-form nb-form-top"><details class="nb-form-crear"><summary>+ Añadir un bit</summary>' +
-      '<h3 class="nb-crear-titulo">Nuevo bit</h3>' +
-      window.NANARD.box('Un bit es un chiste desarrollado: una premisa que aguanta varios remates que escalan (Dean: apertura, construcci\u00f3n, remate, tags). Primero decide qu\u00e9 chistes importas (paso 1, abajo); despu\u00e9s te gu\u00edo con preguntas para construir el conjunto y crear los enlaces entre chistes (paso 2).') +
-      '<fieldset class="origen-box"><legend>0 · Elige la persona escénica que cuenta el bit</legend>' +
+      '<section class="nb-form nb-form-top"><details class="nb-form-crear"><summary>+ Añadir un bloque</summary>' +
+      '<h3 class="nb-crear-titulo">Nuevo bloque</h3>' +
+      window.NANARD.box('Un bloque es una suite de chistes que funcionan bien juntos: mismo hilo conductor, cada remate prepara el siguiente y las transiciones se trabajan tanto como los remates. Camino: importa chistes (1), dales hilo conductor (2), escribe el texto con sus transiciones (3) y remata el conjunto (4).') +
+      '<fieldset class="origen-box"><legend>0 · La persona escénica que cuenta el bloque</legend>' +
       '<div class="form-grid"><label>Persona escénica' + selectPersonas('bit-persona', '') + '</label></div>' +
       '<div id="bit-persona-info"></div>' +
       '</fieldset>' +
-      '<fieldset class="origen-box"><legend>1 · Elige los chistes que quieres importar</legend>' +
+      '<fieldset class="origen-box"><legend>1 · Importa los chistes: toma de cada uno premisa, setup, remate y tags</legend>' +
       bitFuentesHTML() +
       '</fieldset>' +
       '<p class="muted" id="bit-import-res"></p>' +
+      '<fieldset class="origen-box sub"><legend>2 · El hilo conductor</legend>' +
       '<div class="form-grid">' +
       '<label>Título<input id="bit-titulo" type="text" placeholder="La mudanza"></label>' +
       '<label>Tema central<input id="bit-tema" type="text" placeholder="Mudanzas, desapego…"></label>' +
       '</div>' +
-      '<label>Premisa' + nanardTip('La opinión única que une todos los chistes del bit.', 'Mi familia no tira nada: somos un museo con puertas.') + '<textarea id="bit-premisa" rows="2"></textarea></label>' +
+      '<label>Premisa (el hilo que une todos los chistes)' + nanardTip('La opinión única que une todos los chistes del bloque: si un chiste no la sirve, sobra.', 'Mi familia no tira nada: somos un museo con puertas.') + '<textarea id="bit-premisa" rows="2"></textarea></label>' +
+      '</fieldset>' +
+      '<fieldset class="origen-box sub"><legend>3 · El texto del bloque y las transiciones</legend>' +
       '<label>Texto completo' + nanardTip('Escríbelo tal como lo dirías en escena: apertura, construcción, remates.') + '<textarea id="bit-texto" rows="8" class="mono"></textarea></label>' +
+      window.NANARD.box('Trabaja las transiciones: son lo que convierte una suma de chistes en un bloque. Puente = recoger el remate anterior y abrir la escena siguiente. Ej.: tras «…el cupón estaba caducado», puente: «y no solo guarda cupones: también discute con el buzón». Si un remate no suma, córtalo sin piedad: un bloque es una escalera, no una lista.') +
+      '<label>Transiciones (el puente entre chistes)' + nanardTip('Recoge el remate anterior y abre la escena siguiente sin explicar el chiste.', 'Y no solo guarda cupones: también discute con el buzón.') + '<textarea id="bit-transiciones" rows="2"></textarea></label>' +
+      '<label>Notas (mise en situation, ritmo, objetos…)' + nanardTip('Dónde estás, qué objeto tienes en la mano, a qué ritmo vas: la puesta en escena también se escribe.', 'De pie junto a una silla como si fuera la puerta de casa.') + '<textarea id="bit-notas" rows="2"></textarea></label>' +
+      '</fieldset>' +
+      '<fieldset class="origen-box sub"><legend>4 · Escalada de remates y cierre</legend>' +
       '<div class="form-grid">' +
       '<label>Duración estimada (min)' + nanardTip('Vacío = se calcula por palabras (~140/min + 30 % de risas).') + '<input id="bit-duracion" type="number" step="0.5" min="0"></label>' +
-      '<label>Estado' + selectEstadosId('bit-estado', 'Idea') + '</label>' +
+      '<label>Punchlines' + nanardTip('El remate más fuerte va al final: el bloque debe escalar.') + '<textarea id="bit-punch" rows="2"></textarea></label>' +
       '</div>' +
       '<div class="form-grid">' +
-      '<label>Punchlines' + nanardTip('El remate más fuerte va al final: el bit debe escalar.') + '<textarea id="bit-punch" rows="2"></textarea></label>' +
       '<label>Tags' + nanardTip('Remates extra tras el principal, sin cambiar de tema.') + '<textarea id="bit-tags" rows="2"></textarea></label>' +
-      '</div>' +
       '<label>Callbacks' + nanardTip('Eco de un chiste anterior al cierre: el público premia la memoria compartida.', '«…igual que los cupones: por si acaso».') + '<textarea id="bit-callbacks" rows="2"></textarea></label>' +
+      '</div>' +
       '<label>Frase de cierre general' + nanardTip('La frase que cierra y hace universal: tu opinión sin explicar el chiste.', 'En esta casa tirar es un trámite, nunca un acto.') + '<textarea id="bit-cierre" rows="2"></textarea></label>' +
-      window.NANARD.box('2 · Construye el conjunto: cada remate debe acumular tensión para el siguiente. Ejemplo (mudanzas): setup «mi madre no tira nada» → remate «al final me mudé de madre». Tag: «todo llegó en la caja de frágil». Callback: cierra el show volviendo a la caja de frágil. Consejo: si un remate no suma, córtalo sin piedad — un bit no es una suma de chistes, es una escalera.') +
-      '<div class="form-grid"><input type="hidden" id="bit-origen">' +
+      '</fieldset>' +
+      '<fieldset class="origen-box sub"><legend>5 · Guardar el bloque</legend>' +
+      window.NANARD.box('Último chequeo: ¿el remate más fuerte está al final? ¿Cada transición recoge el remate anterior? Si las dos respuestas son sí, el bloque aguanta un escenario.') +
+      '<div class="form-grid">' +
+      '<label>Estado' + selectEstadosId('bit-estado', 'Idea') + '</label>' +
       '<label>Etiquetas (reutilizables)' + etqInput('bit-etq', '') + '</label></div>' +
       sugerenciasEtq('bit-etq') + etqDatalist() +
-      window.NANARD.box('Último chequeo antes de guardar: ¿el remate más fuerte está al final? ¿Cada tag sube la tensión? ¿La frase de cierre funciona sola, fuera del bit? Si las cinco preguntas tienen respuesta, el bit aguanta un escenario.') +
-      '<button type="button" class="btn" data-bit-add>Guardar bit</button></details></section>' +
+      '<input type="hidden" id="bit-origen">' +
+      '<button type="button" class="btn" data-bit-add>Guardar bloque</button>' +
+      '</fieldset>' +
+      '</details></section>' +
       '<div id="bits-list"></div></section>';
 
     var list = view.querySelector('#bits-list');
@@ -1035,7 +1055,7 @@
       view.querySelector('#bit-filtro').innerHTML = chipsEtiquetas(filtroBt);
       bindFiltroEtq(view.querySelector('#bit-filtro'), function (e) { filtroBt = e; }, refresh);
       view.querySelector('#bit-count').textContent = bs.length;
-      if (!bs.length) { list.innerHTML = '<p class="muted">' + (hayFiltroBt ? 'Ningún bit coincide con la búsqueda o el filtro.' : 'Ningún bit todavía. Abre «+ Añadir un bit» arriba, o importa chistes y trabájalos en conjunto.') + '</p>'; return; }
+      if (!bs.length) { list.innerHTML = '<p class="muted">' + (hayFiltroBt ? 'Ningún bloque coincide con la búsqueda o el filtro.' : 'Ningún bloque todavía. Abre «+ Añadir un bloque» arriba, o importa chistes y trabájalos en conjunto.') + '</p>'; return; }
       list.innerHTML = bs.map(function (b) {
         var est = parseFloat(b.duracion) || (UTIL.words(b.texto) ? Math.round((UTIL.words(b.texto) / 140) * 1.3 * 10) / 10 : 0);
         return '<details class="nb-card" data-tipo="bit" data-id="' + b.id + '" data-bit="' + b.id + '">' +
@@ -1045,7 +1065,9 @@
           '<dl class="nb-dl">' +
           (b.tema ? '<div><dt>Tema</dt><dd>' + UTIL.esc(b.tema) + '</dd></div>' : '') +
           (b.premisa ? '<div><dt>Premisa</dt><dd>' + UTIL.esc(b.premisa) + '</dd></div>' : '') +
+          (b.transiciones ? '<div><dt>Transiciones</dt><dd>' + UTIL.esc(b.transiciones) + '</dd></div>' : '') +
           (b.cierre ? '<div><dt>Cierre general</dt><dd>' + UTIL.esc(b.cierre) + '</dd></div>' : '') +
+          (b.notas ? '<div><dt>Notas</dt><dd>' + UTIL.esc(b.notas) + '</dd></div>' : '') +
           '</dl>' +
           '<pre class="bit-texto mono">' + UTIL.esc(b.texto) + '</pre>' +
           '<div class="nb-actions">' +
@@ -1060,6 +1082,8 @@
           '</div>' +
           '<label>Premisa' + nanardTip('La opinión única que une los chistes del bit.', 'Mi familia no tira nada: somos un museo con puertas.') + '<textarea data-f="premisa" rows="2">' + UTIL.esc(b.premisa) + '</textarea></label>' +
           '<label>Texto completo' + nanardTip('Tal como lo dirías en escena: apertura, construcción, remates.') + '<textarea data-f="texto" rows="8" class="mono">' + UTIL.esc(b.texto) + '</textarea></label>' +
+          '<label>Transiciones (el puente entre chistes)' + nanardTip('Recoge el remate anterior y abre la escena siguiente sin explicar el chiste.', 'Y no solo guarda cupones: también discute con el buzón.') + '<textarea data-f="transiciones" rows="2">' + UTIL.esc(b.transiciones || '') + '</textarea></label>' +
+          '<label>Notas' + nanardTip('Dónde estás, qué objeto tienes en la mano, a qué ritmo vas: la puesta en escena también se escribe.', 'De pie junto a una silla como si fuera la puerta de casa.') + '<textarea data-f="notas" rows="2">' + UTIL.esc(b.notas || '') + '</textarea></label>' +
           '<div class="form-grid">' +
           '<label>Duración (min)<input data-f="duracion" type="number" step="0.5" min="0" value="' + UTIL.esc(b.duracion) + '"></label>' +
           '<label>Estado' + selectEstados(b.estado) + '</label>' +
@@ -1088,10 +1112,10 @@
           card.querySelectorAll('[data-f]').forEach(function (el) { campos[el.getAttribute('data-f')] = el.value; });
           STORE.updateBit(id, campos);
           refresh();
-          UTIL.toast('Bit actualizado.');
+          UTIL.toast('Bloque actualizado.');
         });
         card.querySelector('[data-del]').addEventListener('click', function () {
-          if (window.confirm('¿Eliminar este bit definitivamente?')) { STORE.deleteBit(id); refresh(); }
+          if (window.confirm('¿Eliminar este bloque definitivamente?')) { STORE.deleteBit(id); refresh(); }
         });
         card.querySelector('[data-a-texto]').addEventListener('click', function () {
           var b = STORE.data.bits.find(function (x) { return x.id === id; });
@@ -1142,23 +1166,23 @@
     view.querySelector('[data-bit-add]').addEventListener('click', function () {
       var tit = view.querySelector('#bit-titulo').value.trim();
       var txt = view.querySelector('#bit-texto').value.trim();
-      if (!tit || !txt) { UTIL.toast('Un bit necesita título y texto.', 'err'); return; }
+      if (!tit || !txt) { UTIL.toast('Un bloque necesita título y texto.', 'err'); return; }
       STORE.addBit({
         titulo: tit, tema: view.querySelector('#bit-tema').value, premisa: view.querySelector('#bit-premisa').value,
         texto: txt, duracion: view.querySelector('#bit-duracion').value, punchlines: view.querySelector('#bit-punch').value,
         tags: view.querySelector('#bit-tags').value, callbacks: view.querySelector('#bit-callbacks').value,
-        cierre: view.querySelector('#bit-cierre').value,
+        cierre: view.querySelector('#bit-cierre').value, transiciones: view.querySelector('#bit-transiciones').value, notas: view.querySelector('#bit-notas').value,
         etiquetas: etqDe({ etiquetas: view.querySelector('#bit-etq').value }),
         estado: view.querySelector('#bit-estado').value,
         origenChiste: view.querySelector('#bit-origen').value, personaId: view.querySelector('#bit-persona').value
       });
-      ['bit-titulo', 'bit-tema', 'bit-premisa', 'bit-texto', 'bit-duracion', 'bit-punch', 'bit-tags', 'bit-callbacks', 'bit-cierre', 'bit-etq'].forEach(function (i) { view.querySelector('#' + i).value = ''; });
+      ['bit-titulo', 'bit-tema', 'bit-premisa', 'bit-texto', 'bit-duracion', 'bit-punch', 'bit-tags', 'bit-callbacks', 'bit-cierre', 'bit-transiciones', 'bit-notas', 'bit-etq'].forEach(function (i) { view.querySelector('#' + i).value = ''; });
       view.querySelector('#bit-import-res').textContent = '';
       view.querySelector('#bit-origen').value = '';
       view.querySelector('#bit-persona-info').innerHTML = '';
       refresh();
       window.scrollTo(0, 0);
-      UTIL.toast('Bit guardado en la biblioteca. Lo tienes arriba de la lista.');
+      UTIL.toast('Bloque guardado en la biblioteca. Lo tienes arriba de la lista.');
       if (window.APP) window.APP.refreshProgress();
     });
 
@@ -1278,7 +1302,7 @@
   /* ================= Biblioteca de textos ================= */
   function bitsChecksHTML() {
     var bs = STORE.data.bits || [];
-    if (!bs.length) return '<p class="muted">A\u00fan no tienes bits: crea alguno en Mis bits para poder componer textos a partir de ellos.</p>';
+    if (!bs.length) return '<p class="muted">A\u00fan no tienes bloques: crea alguno en Mis bloques para poder componer textos a partir de ellos.</p>';
     return '<div class="bit-checks">' + bs.map(function (b) {
       var min = UTIL.words(b.texto) ? Math.round((UTIL.words(b.texto) / 140) * 1.3 * 10) / 10 : 0;
       var per = personaNombre(b.personaId);
@@ -1293,7 +1317,7 @@
         (b.premisa ? '<span><strong>Narración:</strong> ' + UTIL.esc(String(b.premisa).slice(0, 140)) + '</span>' : '') +
         (b.punchlines ? '<span><strong>Remate:</strong> ' + UTIL.esc(String(b.punchlines).split('\n')[0].slice(0, 120)) + '</span>' : '') +
         (b.callbacks ? '<span><strong>Callbacks:</strong> ' + UTIL.esc(String(b.callbacks).slice(0, 100)) + '</span>' : '') +
-        ' <a href="#/bits">Editar este bit en Mis bits</a>' +
+        ' <a href="#/bits">Editar este bloque en Mis bloques</a>' +
         '</span></details>' +
         '</label>';
     }).join('') + '</div>';
@@ -1514,6 +1538,38 @@
     return out;
   }
 
+  function rolColor(rol) {
+    if (!rol || !window.ANALYSIS) return '';
+    var key = { 'Preparaci\u00f3n': 'setup', 'Acting': 'actout', 'Nota esc\u00e9nica': 'pausa' }[rol];
+    var tp = window.ANALYSIS.TIPOS.filter(function (x) { return key ? x.key === key : x.nombre === rol; })[0];
+    return tp ? tp.color : '';
+  }
+  function rgba(hex, a) {
+    var m = /^#([0-9a-f]{6})$/i.exec(hex || '');
+    if (!m) return hex;
+    var v = parseInt(m[1], 16);
+    return 'rgba(' + ((v >> 16) & 255) + ',' + ((v >> 8) & 255) + ',' + (v & 255) + ',' + a + ')';
+  }
+  function hlHTML(texto, est) {
+    var trozos = String(texto || '').split('\n');
+    if (!trozos.length || (trozos.length === 1 && !trozos[0])) return '';
+    var parrafos = [], porLinea = [], enPar = false, actual = -1;
+    trozos.forEach(function (l) {
+      if (l.trim()) {
+        if (!enPar) { actual = parrafos.length; parrafos.push(l); enPar = true; }
+        else parrafos[actual] += '\n' + l;
+        porLinea.push(actual);
+      } else { enPar = false; porLinea.push(-1); }
+    });
+    return trozos.map(function (l, k) {
+      var pi = porLinea[k];
+      if (pi < 0) return '';
+      var col = rolColor((est || [])[pi] || '');
+      if (!col) return UTIL.esc(l);
+      return '<mark style="background:' + rgba(col, 0.2) + '; box-shadow: inset 3px 0 0 ' + col + '">' + UTIL.esc(l) + '</mark>';
+    }).join('\n');
+  }
+
   function composicionHTML(t) {
     var ps = parrafosDe(t.contenido);
     var est = t.estructura || [];
@@ -1522,7 +1578,10 @@
       var rol = est[i] || '';
       var clsChip = rol === 'Remate' ? ' comp-remate' : rol === 'Acting' ? ' comp-acting' : rol === 'Nota esc\u00e9nica' ? ' comp-nota' : rol ? ' comp-prep' : ' comp-nada';
       var clsP = rol === 'Remate' ? ' comp-p-remate' : rol === 'Acting' ? ' comp-p-acting' : rol === 'Nota esc\u00e9nica' ? ' comp-p-nota' : '';
-      return '<p class="comp-p' + clsP + '"><span class="comp-chip' + clsChip + '">' + (rol || 'sin marcar') + '</span><span>' + UTIL.esc(pp) + '</span></p>';
+      var col = rolColor(rol);
+      var chipSt = col ? ' style="background:' + col + '"' : '';
+      var pSt = col ? ' style="border-left-color:' + col + '"' : '';
+      return '<p class="comp-p' + clsP + '"' + pSt + '><span class="comp-chip pastilla-chip' + clsChip + '"' + chipSt + '>' + (rol || 'sin marcar') + '</span><span>' + UTIL.esc(pp) + '</span></p>';
     }).join('') + '</div>';
   }
 
@@ -1558,7 +1617,7 @@
       '<label>Persona escénica que narra' + selectPersonas('ed-persona', t.personaId) + '</label>' +
       etqDatalist() +
       '</div>' +
-      '<label>Contenido (leer en voz alta mientras escribes: es la prueba definitiva)<textarea id="ed-contenido" class="mono" rows="18">' + UTIL.esc(t.contenido) + '</textarea></label>' +
+      '<label>Contenido (leer en voz alta mientras escribes: es la prueba definitiva)<span class="hl-wrap"><pre id="ed-hl" class="hl-back mono" aria-hidden="true"></pre><textarea id="ed-contenido" class="mono" rows="18">' + UTIL.esc(t.contenido) + '</textarea></span></label>' +
       '<div class="an-toolbar no-print" id="ed-pastillas"><span class="muted">Selecciona un trozo de texto y elige su pastilla (Nanard te sugiere una):</span>' +
       '<div class="an-pastillas">' + (window.ANALYSIS ? window.ANALYSIS.TIPOS : []).map(function (tp) {
         return '<button type="button" class="pastilla an-pick" data-anpick="' + tp.key + '" style="background:' + tp.color + '">' + UTIL.esc(tp.nombre) + '</button>';
@@ -1597,6 +1656,22 @@
       '</div></section>';
 
     var contenido = view.querySelector('#ed-contenido');
+    var hlBack = view.querySelector('#ed-hl');
+    function estructuraActual() {
+      var t2 = STORE.data.textos.find(function (x) { return x.id === id; });
+      return t2 ? (t2.estructura || []) : [];
+    }
+    function pintaHl() {
+      if (!hlBack) return;
+      hlBack.innerHTML = hlHTML(contenido.value, estructuraActual());
+      hlBack.scrollTop = contenido.scrollTop;
+      hlBack.scrollLeft = contenido.scrollLeft;
+    }
+    pintaHl();
+    contenido.addEventListener('scroll', function () {
+      hlBack.scrollTop = contenido.scrollTop;
+      hlBack.scrollLeft = contenido.scrollLeft;
+    });
     function refrescarConstruido() {
       var t2 = STORE.data.textos.find(function (x) { return x.id === id; });
       var wrap = view.querySelector('#comp-wrap');
@@ -1631,6 +1706,7 @@
       view.querySelector('#ed-stats').childNodes[0].textContent = w + ' palabras · ~' + (w ? Math.round((w / 140) * 1.3 * 10) / 10 : 0) + ' min estimados (140 palabras/min + 30 % por risas) ';
       view.querySelector('#ed-dirty').hidden = contenido.value === STORE.data.textos.find(function (x) { return x.id === id; }).contenido;
       refrescarConstruido();
+      pintaHl();
     }, 400));
 
     (function () {
@@ -1696,6 +1772,7 @@
           STORE.saveTexto(id, { estructura: est });
           pintarSugerencia();
           refrescarConstruido();
+          pintaHl();
           UTIL.toast((ya ? 'Pastilla quitada' : 'Pastilla puesta: ' + rolNombre) + ' — ' + window.ANALYSIS.LEYENDA[key]);
         });
       });
