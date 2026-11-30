@@ -1918,3 +1918,27 @@ body.tema-oscuro .rt-sum-chip.done { background: #1d3a28; border-color: #4caf7d;
 .sl-pick-item > summary { cursor: pointer; font-weight: 600; }
 .sl-pick-item .sl-consigna { margin: .3rem 0; }
 .modal-box-wide { width: min(92vw, 760px); max-height: 84vh; overflow: auto; }
+
+/* ---------- Turno 24: toolbar en fila, tooltips cortos, tarjetas de persona, material del editor ---------- */
+.nb-list > .nb-toolbar { flex-direction: row; }
+.nanard-tip-txt { width: min(76vw, 260px); padding: .5rem .6rem; left: 0; top: calc(100% + 4px); }
+.nanard-tip-txt p { margin: 0 0 .25rem; }
+.nanard-tip-txt .tip-info { font-weight: 500; }
+.nanard-tip-txt .tip-ej { font-style: italic; color: var(--muted); margin: 0; }
+
+.per-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: .6rem; }
+.per-card { border: 1px solid var(--line); border-radius: 12px; padding: .7rem .8rem; background: var(--bg-card); display: grid; gap: .3rem; align-content: start; }
+.per-card h4 { margin: 0; font-size: 1rem; }
+.per-card.per-activa { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; }
+.per-prev { margin: 0; font-size: .85rem; }
+body.tema-oscuro .per-card { background: var(--bg-inset); }
+
+.bit-check { align-items: center; }
+.bit-check-head { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .5rem; flex-basis: 100%; }
+.bit-check-head input[type="checkbox"] { width: 18px; height: 18px; flex: 0 0 auto; margin: 0; }
+.bit-check-head strong { margin-right: .2rem; }
+
+.mat-chips { display: flex; flex-wrap: wrap; gap: .4rem; }
+.tx-material { margin: .5rem 0; }
+.tx-material > summary { cursor: pointer; font-weight: 600; }
+.tx-material .section-body { padding-top: .4rem; }
