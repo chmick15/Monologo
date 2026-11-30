@@ -39,8 +39,8 @@ check('T31-09 change delegado sobre #comp-wrap para los selects', notebook.index
 check('T31-10 el cambio persiste via anclarRol y repinta capa y panel', notebook.indexOf("anclarRol(t2, parseInt(sel.getAttribute('data-est-i'), 10), sel.value)") !== -1 && /anclarRol\(t2, parseInt\(sel\.getAttribute\('data-est-i'\), 10\), sel\.value\);\s*\n\s*refrescarConstruido\(\);\s*\n\s*pintaHl\(\);/.test(notebook));
 
 /* ---------- 4. La barra de pastillas recuerda el parrafo activo ---------- */
-check('T31-11 parrafoActivo se recuerda', notebook.indexOf('var parrafoActivo = -1;') !== -1 && notebook.indexOf('parrafoActivo = parrafoDeSeleccion();') !== -1);
-check('T31-12 el click de pastilla usa el parrafo recordado', notebook.indexOf('var i = parrafoActivo >= 0 ? parrafoActivo : parrafoDeSeleccion();') !== -1);
+check('T31-11 la seleccion se recuerda (parrafosActivos)', notebook.indexOf('var parrafosActivos = [];') !== -1 && notebook.indexOf('parrafosActivos = parrafosDeSeleccion();') !== -1);
+check('T31-12 el click de pastilla usa la seleccion recordada', notebook.indexOf('var sel = parrafosActivos.length ? parrafosActivos : parrafosDeSeleccion();') !== -1);
 check('T31-13 el parrafo activo se sigue en mouseup, keyup, focus, click e input', notebook.indexOf("contenido.addEventListener('focus', recordActivo);") !== -1 && notebook.indexOf("contenido.addEventListener('click', recordActivo);") !== -1 && notebook.indexOf("contenido.addEventListener('input', recordActivo);") !== -1 && /contenido\.addEventListener\('mouseup', function \(\) \{ recordActivo\(\); pintarSugerencia\(\); \}\);/.test(notebook));
 
 /* ---------- 5. Tests funcionales (anclaje al TEXTO) ---------- */
@@ -75,7 +75,7 @@ check('T31-16 editar el parrafo (añadir palabras): la pastilla sigue anclada', 
 
 /* ---------- 6. Archivo unico y sintaxis ---------- */
 var solo = leer('taller-standup-unsoloarchivo.html');
-check('T31-17 archivo unico regenerado con el panel nuevo', solo.indexOf('<select class="comp-select" data-est-i="') !== -1 && solo.indexOf('parrafoActivo >= 0 ? parrafoActivo : parrafoDeSeleccion();') !== -1 && solo.indexOf('function estructHTML') === -1);
+check('T31-17 archivo unico regenerado con el panel nuevo', solo.indexOf('<select class="comp-select" data-est-i="') !== -1 && solo.indexOf('parrafosActivos.length ? parrafosActivos : parrafosDeSeleccion();') !== -1 && solo.indexOf('function estructHTML') === -1);
 check('T31-18 el CSS del panel nuevo esta en el archivo unico', solo.indexOf('.comp-cab {') !== -1 && solo.indexOf('.comp-select {') !== -1);
 
 try { new Function(notebook); check('T31-19 sintaxis válida de notebook.js', true); }
