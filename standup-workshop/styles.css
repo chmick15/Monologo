@@ -1993,6 +1993,19 @@ body.tema-oscuro .bt-tab { background: var(--bg-inset); }
 .bit-ej textarea { width: 100%; margin-top: .25rem; }
 .bit-ej-ejemplo { font-family: var(--mono); font-size: .78rem; background: var(--accent-soft); border-left: 3px solid var(--accent); border-radius: 6px; padding: .3rem .5rem; margin: .3rem 0 0; color: var(--ink); line-height: 1.45; overflow-wrap: anywhere; }
 #bit-ej-status { display: block; margin-top: .35rem; font-size: .8rem; }
+.bit-esc-t { margin: .5rem 0 .3rem; font-size: .88rem; color: var(--accent); }
+.bit-esc-lista { margin: 0 0 .4rem; }
+.bit-esc-row { display: flex; align-items: center; gap: .5rem; padding: .3rem .2rem; border-bottom: 1px dashed var(--line); font-size: .82rem; flex-wrap: wrap; }
+.bit-esc-row:last-child { border-bottom: 0; }
+.bit-esc-num { flex: 0 0 1.4rem; text-align: center; font-family: var(--mono); color: var(--ink-faint); }
+.bit-esc-bars { display: inline-flex; gap: 2px; flex: 0 0 auto; }
+.bit-esc-bar { width: 9px; height: 12px; border-radius: 2px; background: var(--bg-inset); border: 1px solid var(--line-strong); }
+.bit-esc-bar.on { background: var(--accent); border-color: var(--accent); }
+.bit-esc-lab { font-weight: 600; color: var(--ink); }
+.bit-esc-rem { color: var(--ink-soft); overflow-wrap: anywhere; }
+.bit-esc-est { margin-left: auto; color: var(--ok); font-size: .78rem; }
+.bit-esc-est.baja { color: var(--err); font-weight: 600; }
+.bit-esc-est.igual { color: var(--warn); }
 
 .nb-card[data-tipo="bit"],
 .nb-card[data-tipo="chiste"],
