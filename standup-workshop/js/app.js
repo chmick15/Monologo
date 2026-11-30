@@ -1193,11 +1193,11 @@
     txt.style.visibility = '';
   };
   document.addEventListener('mouseover', function (e) {
-    var t = e.target && e.target.closest ? e.target.closest('.nanard-tip') : null;
+    var t = e.target && e.target.closest ? e.target.closest('.nanard-ico') : null;
     if (t) A.positionarTips(t);
   });
   document.addEventListener('focusin', function (e) {
-    var t = e.target && e.target.closest ? e.target.closest('.nanard-tip') : null;
+    var t = e.target && e.target.closest ? e.target.closest('.nanard-ico') : null;
     if (t) A.positionarTips(t);
   });
 

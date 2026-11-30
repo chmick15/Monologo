@@ -221,7 +221,7 @@
   window.NANARD = {
     beretSVG: beretSVG,
     box: function (texto) {
-      return '<div class="nanard-tip">' + beretSVG(20) + '<div><strong>Nanard:</strong> ' + texto + '</div></div>';
+      return '<div class="nanard-tip nanard-box">' + beretSVG(20) + '<div><strong>Nanard:</strong> ' + texto + '</div></div>';
     },
     sugerencias: sugerencias,
     setRuta: setRuta,

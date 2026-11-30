@@ -1078,13 +1078,13 @@ body.tema-oscuro .stat-card { background: var(--bg-card); border-color: var(--li
 .nanard-x { margin-left: auto; background: none; border: 0; cursor: pointer; color: var(--ink-soft); font-size: .9rem; padding: .2rem .4rem; }
 .nanard-dicho { margin: 0 0 .55rem; font-size: .88rem; line-height: 1.55; }
 .nanard-foot { display: flex; gap: .4rem; }
-.nanard-tip {
-  display: flex; gap: .6rem; align-items: flex-start;
+.nanard-tip.nanard-box {
+  display: flex; gap: .6rem; align-items: flex-start; cursor: default;
   background: var(--bg-inset); border: 1px solid var(--line);
   border-left: 4px solid var(--accent); border-radius: 8px;
   padding: .6rem .75rem; margin: .3rem 0 .9rem; font-size: .88rem; line-height: 1.55;
 }
-.nanard-tip .beret-svg { flex: 0 0 auto; margin-top: .15rem; }
+.nanard-box .beret-svg { width: 20px; height: 14px; flex: 0 0 auto; margin-top: .15rem; opacity: 1; }
 
 /* ---------- Onboarding (primera visita) ---------- */
 .onboarding-overlay {
@@ -1440,7 +1440,7 @@ body.tema-oscuro .evol-ok { color: #10200f; }
 .nb-flex { display: flex; flex-direction: column; }
 .nb-flex > * { order: 5; }
 .nb-flex > .page-head,
-.nb-flex > .nanard-tip { order: 0; }
+.nb-flex > .nanard-box { order: 0; }
 .nb-flex > .nb-list { order: 1; }
 .nb-flex > .nb-form { order: 2; }
 .nb-form-crear {
@@ -1836,10 +1836,10 @@ body.tema-oscuro .topbar { background: rgba(31,24,38,.94); border-bottom-color: 
 body.tema-oscuro .topbar-user { color: var(--ink); }
 .topbar-user { font-weight: 700; font-size: .85rem; white-space: nowrap; }
 
-.nanard-tip { position: relative; display: inline-flex; align-items: center; margin-left: .35rem; cursor: help; vertical-align: middle; }
+.nanard-ico { position: relative; display: inline-flex; align-items: center; margin-left: .35rem; cursor: help; vertical-align: middle; }
 .form-grid label, .nb-form label, .an-toolbar, .page-head { position: relative; }
-.nanard-tip .beret-svg { width: 18px; height: 13px; flex: 0 0 auto; opacity: .85; }
-.nanard-tip:hover .beret-svg, .nanard-tip:focus .beret-svg { opacity: 1; }
+.nanard-ico .beret-svg { width: 18px; height: 13px; flex: 0 0 auto; opacity: .85; }
+.nanard-ico:hover .beret-svg, .nanard-ico:focus .beret-svg { opacity: 1; }
 .nanard-tip-txt {
   position: absolute; left: 0; top: calc(100% + 6px); z-index: 60;
   width: min(78vw, 300px); padding: .55rem .7rem; border-radius: 10px;
@@ -1847,7 +1847,7 @@ body.tema-oscuro .topbar-user { color: var(--ink); }
   box-shadow: 0 6px 18px rgba(0,0,0,.18); font-size: .82rem; line-height: 1.45; font-weight: 400;
   display: none; text-align: left;
 }
-.nanard-tip:hover .nanard-tip-txt, .nanard-tip:focus .nanard-tip-txt, .nanard-tip:focus-within .nanard-tip-txt { display: block; }
+.nanard-ico:hover .nanard-tip-txt, .nanard-ico:focus .nanard-tip-txt, .nanard-ico:focus-within .nanard-tip-txt { display: block; }
 body.tema-oscuro .nanard-tip-txt { box-shadow: 0 6px 18px rgba(0,0,0,.55); }
 
 .pass-wrap { display: inline-flex; gap: .4rem; align-items: center; width: 100%; }
@@ -1904,13 +1904,18 @@ body.tema-oscuro .per-card { background: var(--bg-inset); }
 
 /* ---------- Turno 25: infobulles a cote de la question, espacement, mis bloques, contenido colore ---------- */
 .hl-wrap { position: relative; display: block; width: 100%; }
-.hl-wrap textarea { position: relative; z-index: 1; background: transparent; overflow-wrap: break-word; }
+.hl-wrap textarea,
+.hl-wrap .hl-back {
+  font-family: var(--mono); font-size: .9rem; font-weight: 400; line-height: 1.55;
+  letter-spacing: normal; white-space: pre-wrap; overflow-wrap: break-word;
+  tab-size: 8; scrollbar-gutter: stable; padding: .5rem .7rem;
+}
+.hl-wrap textarea { position: relative; z-index: 1; background: transparent; }
 .hl-wrap .hl-back {
   position: absolute; inset: 0; z-index: 0; margin: 0;
-  padding: .5rem .7rem; border: 1px solid transparent; border-radius: 8px;
-  font-family: inherit; font-size: inherit; line-height: 1.55;
-  white-space: pre-wrap; overflow-wrap: break-word; overflow: hidden;
-  pointer-events: none; color: transparent; scrollbar-gutter: stable;
+  border: 1px solid transparent; border-radius: 8px;
+  overflow: hidden;
+  pointer-events: none; color: transparent;
 }
 .hl-back mark { color: transparent; padding: 0; border-radius: 3px; }
 body.tema-oscuro .hl-wrap textarea { background: transparent; }
@@ -1946,7 +1951,7 @@ body.tema-oscuro .bt-tab { background: var(--bg-inset); }
 .bit-b-titulo { font-family: var(--serif); font-size: 1.02rem; margin: 0 0 .6rem; }
 .bit-esc { display: grid; gap: .5rem; margin-bottom: .6rem; }
 .bit-slot {
-  display: flex; align-items: center; gap: .7rem;
+  display: flex; align-items: center; gap: .7rem; flex-wrap: wrap;
   background: var(--bg-card); border: 1px solid var(--line); border-radius: 10px;
   padding: .55rem .7rem; border-left: 4px solid #9aa79b;
 }
@@ -1956,7 +1961,7 @@ body.tema-oscuro .bt-tab { background: var(--bg-inset); }
   width: 26px; height: 26px; border-radius: 999px; background: var(--accent); color: #fff;
   font-weight: 800; font-size: .82rem; font-variant-numeric: tabular-nums;
 }
-.bit-slot-main { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: .15rem; }
+.bit-slot-main { flex: 1 1 12rem; min-width: 0; display: flex; flex-direction: column; gap: .15rem; }
 .bit-slot-main strong { font-size: .92rem; line-height: 1.35; }
 .bit-slot-txt { color: var(--ink-soft); font-size: .82rem; line-height: 1.45; overflow-wrap: anywhere; }
 .bit-slot-ten { flex: none; display: flex; align-items: center; gap: .35rem; font-size: .78rem; font-weight: 700; color: var(--ink-soft); }
