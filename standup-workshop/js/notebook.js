@@ -1946,8 +1946,16 @@
 
     var contenido = view.querySelector('#ed-contenido');
     var hlBack = view.querySelector('#ed-hl');
-    function estructuraActual() {
+    function textoVivo() {
       var t2 = STORE.data.textos.find(function (x) { return x.id === id; });
+      if (!t2) return null;
+      var live = {};
+      for (var k in t2) { if (Object.prototype.hasOwnProperty.call(t2, k)) live[k] = t2[k]; }
+      live.contenido = contenido.value;
+      return live;
+    }
+    function estructuraActual() {
+      var t2 = textoVivo();
       return t2 ? rolesPorParrafo(t2) : [];
     }
     function pintaHl() {
@@ -1962,9 +1970,9 @@
       hlBack.scrollLeft = contenido.scrollLeft;
     });
     function refrescarConstruido() {
-      var t2 = STORE.data.textos.find(function (x) { return x.id === id; });
+      var t2 = textoVivo();
       var wrap = view.querySelector('#comp-wrap');
-      if (wrap) wrap.innerHTML = estructuraNanardHTML(t2) + composicionHTML(t2);
+      if (wrap && t2) wrap.innerHTML = estructuraNanardHTML(t2) + composicionHTML(t2);
     }
     (function () {
       var wrap = view.querySelector('#comp-wrap');
@@ -1972,7 +1980,7 @@
       wrap.addEventListener('change', function (ev) {
         var sel = ev.target && ev.target.closest ? ev.target.closest('[data-est-i]') : null;
         if (!sel) return;
-        var t2 = STORE.data.textos.find(function (x) { return x.id === id; });
+        var t2 = textoVivo();
         if (!t2) return;
         anclarRol(t2, parseInt(sel.getAttribute('data-est-i'), 10), sel.value);
         refrescarConstruido();
@@ -1993,7 +2001,7 @@
           }
           insertarEnCursor(txtIns);
           STORE.registrarUsoTexto(id, it.tipoId, it.oid);
-          var t2 = STORE.data.textos.find(function (x) { return x.id === id; });
+          var t2 = textoVivo();
           if (!t2) return;
           var pares = paresDeItem(it);
           var anchos = anclajeImportado(txtIns, pares);
@@ -2095,7 +2103,8 @@
           var t2 = window.ANALYSIS ? window.ANALYSIS.TIPOS.filter(function (x) { return x.key === key; })[0] : null;
           if (!t2) return;
           var rolNombre = { setup: 'Preparación', actout: 'Acting', pausa: 'Nota escénica' }[key] || t2.nombre;
-          var t2 = STORE.data.textos.find(function (x) { return x.id === id; });
+          var t2 = textoVivo();
+          if (!t2) return;
           var est = rolesPorParrafo(t2);
           var sel = parrafosActivos.length ? parrafosActivos : parrafosDeSeleccion();
           if (!sel.length) { UTIL.toast('Coloca el cursor dentro de un párrafo para marcarlo.', 'err'); return; }
@@ -2163,7 +2172,7 @@
         var sel = t.personaRasgos || [];
         rasgosLista.innerHTML = PERSONA_CAMPOS.filter(function (c) { return ['comoMeVen', 'contradiccionCentral', 'defectoSuperpoder', 'actitud'].indexOf(c.key) >= 0; }).map(function (c) {
           var v = (p.campos || {})[c.key] || '';
-          return '<label class="rasgo-fila"><input type="checkbox" data-rasgo="' + c.key + '"' + (sel.indexOf(c.key) >= 0 ? ' checked' : '') + (v ? '' : ' disabled') + '> <span><strong>' + UTIL.esc(c.label) + '</strong>' + (v ? '<em>' + UTIL.esc(v) + '</em>' : '<em class="muted">(sin rellenar en Mi personaje)</em>') + '</span></label>';
+          return '<label class="rasgo-fila"><input type="checkbox" data-rasgo="' + c.key + '"' + (sel.indexOf(c.key) >= 0 ? ' checked' : '') + '' + '> <span><strong>' + UTIL.esc(c.label) + '</strong>' + (v ? '<em>' + UTIL.esc(v) + '</em>' : '<em class="muted">(sin rellenar en Mi personaje)</em>') + '</span></label>';
         }).join('') +
           '<div class="nb-actions"><button type="button" class="btn btn-sm" id="rasgos-insertar">Insertar los rasgos marcados en el texto</button><span class="muted">La selección se guarda sola al marcar cada rasgo.</span></div>';
         rasgosLista.querySelectorAll('[data-rasgo]').forEach(function (cb) {
