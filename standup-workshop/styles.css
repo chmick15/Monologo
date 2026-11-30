@@ -1985,6 +1985,14 @@ body.tema-oscuro .bt-tab { background: var(--bg-inset); }
 .bit-puente-pregs { margin: .25rem 0 .2rem; padding-left: 1.15rem; font-size: .88rem; color: var(--ink); }
 .bit-puente-pregs li { margin: .18rem 0; line-height: 1.45; }
 .bit-puente-ej { font-family: var(--mono); font-size: .8rem; background: var(--accent-soft); border-left: 3px solid var(--accent); border-radius: 6px; padding: .35rem .55rem; margin: .3rem 0 0; color: var(--ink); line-height: 1.5; overflow-wrap: anywhere; }
+.bit-ejercicios { margin: .6rem 0; padding: .7rem .85rem; background: var(--bg-card); border: 1px solid var(--line); border-radius: var(--radius); }
+.bit-ejercicios h4 { margin: 0 0 .4rem; font-size: .88rem; color: var(--accent); }
+.bit-ej-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: .6rem; margin: .4rem 0; }
+.bit-ej { display: block; font-size: .84rem; color: var(--ink-soft); }
+.bit-ej strong { color: var(--ink); }
+.bit-ej textarea { width: 100%; margin-top: .25rem; }
+.bit-ej-ejemplo { font-family: var(--mono); font-size: .78rem; background: var(--accent-soft); border-left: 3px solid var(--accent); border-radius: 6px; padding: .3rem .5rem; margin: .3rem 0 0; color: var(--ink); line-height: 1.45; overflow-wrap: anywhere; }
+#bit-ej-status { display: block; margin-top: .35rem; font-size: .8rem; }
 
 .nb-card[data-tipo="bit"],
 .nb-card[data-tipo="chiste"],
