@@ -1978,8 +1978,12 @@ body.tema-oscuro .bt-tab { background: var(--bg-inset); }
 .bit-puente h5 { margin: 0 0 .25rem; font-size: .84rem; text-transform: uppercase; letter-spacing: .05em; color: var(--accent); }
 .bit-puente-origen { margin: 0 0 .4rem; font-size: .84rem; color: var(--ink-soft); line-height: 1.45; overflow-wrap: anywhere; }
 
-.nb-card[data-tipo="bit"] { border-left: 4px solid var(--accent); }
-.nb-card[data-tipo="bit"] > summary .sum-tit { font-family: var(--serif); font-size: 1.06rem; }
+.nb-card[data-tipo="bit"],
+.nb-card[data-tipo="chiste"],
+.nb-card[data-tipo="idea"] { border-left: 4px solid var(--accent); }
+.nb-card[data-tipo="bit"] > summary .sum-tit,
+.nb-card[data-tipo="chiste"] > summary .sum-tit,
+.nb-card[data-tipo="idea"] > summary .sum-tit { font-family: var(--serif); font-size: 1.06rem; }
 .bit-texto {
   border-left: 3px solid var(--line-strong); border-radius: 0 10px 10px 0;
   line-height: 1.6; font-size: .9rem;

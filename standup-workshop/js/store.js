@@ -445,7 +445,7 @@
         estado: obj.estado || 'Idea', notas: obj.notas || '', versiones: [],
         etiquetas: obj.etiquetas || [],
         ideaId: obj.ideaId || '', bitId: obj.bitId || '', personaId: obj.personaId || '',
-        estructura: obj.estructura || [], materiales: obj.materiales || [],
+        estructura: obj.estructura || [], estructuraAnclada: obj.estructuraAnclada || [], materiales: obj.materiales || [],
         creado: UTIL.nowISO(), modificado: UTIL.nowISO()
       };
       store.data.textos.unshift(t);
