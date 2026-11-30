@@ -1098,6 +1098,41 @@
       '</nav>';
   };
 
+  function recorte(s, n) {
+    s = String(s || '').replace(/\s+/g, ' ').trim();
+    return s.length > n ? s.slice(0, n - 1).replace(/[\s,;:.!?]+$/, '') + '\u2026' : s;
+  }
+  function palabraPuente(txtA, txtB) {
+    var palabras = function (x) { return String(x || '').toLowerCase().replace(/[^a-z\u00e1\u00e9\u00ed\u00f3\u00fa\u00fc\u00f1]+/gi, ' ').split(/\s+/).filter(function (w) { return w.length > 3; }); };
+    var enB = {};
+    palabras(txtB).forEach(function (w) { enB[w] = true; });
+    return palabras(txtA).filter(function (w) { return enB[w]; })[0] || '';
+  }
+  function chisteDeSlot(sl) {
+    return sl ? (STORE.data.chistes.filter(function (x) { return x.id === sl.id; })[0] || null) : null;
+  }
+  function ayudaPuenteHTML(sl, sig, i) {
+    var a = chisteDeSlot(sl);
+    var b = chisteDeSlot(sig);
+    var remA = (a && a.punchline) || String(sl.texto || '').split('\n').filter(Boolean).pop() || sl.label;
+    var setupB = (b && b.setup) || '';
+    var preB = (b && (b.setup || b.premisa)) || sig.label;
+    var comun = palabraPuente(remA + ' ' + preB, setupB) || palabraPuente(remA, preB);
+    var apertura = setupB ? recorte(setupB, 55) : recorte(preB, 55);
+    var ej = 'Tras \u00ab' + recorte(remA, 45) + '\u00bb prueba: \u00abY hablando de ' + (comun || 'eso') + (apertura ? ': ' + apertura.charAt(0).toLowerCase() + apertura.slice(1) : '') + '\u00bb.';
+    var preguntas = [
+      '\u00bfQu\u00e9 palabra o imagen del remate \u00ab' + recorte(remA, 40) + '\u00bb puedes recoger (repetirla, girarla) para abrir el chiste siguiente?',
+      '\u00bfQu\u00e9 comparten los dos chistes \u2014objeto, persona, lugar, obsesi\u00f3n\u2014? Si \u00ab' + recorte(preB, 40) + '\u00bb no conecta con lo anterior, quiz\u00e1 no sirve a la premisa.',
+      '\u00bfPuedes abrir con una acci\u00f3n o una pregunta (\u00abY entonces\u2026\u00bb, \u00ab\u00bfY sabes lo peor?\u00bb), sin explicar ninguno de los dos chistes?'
+    ];
+    return '<p class="bit-puente-objetivo">Lo que acaba de sonar: \u00ab' + UTIL.esc(recorte(remA, 60)) + '\u00bb. Lo que viene: \u00ab' + UTIL.esc(recorte(preB, 60)) + '\u00bb.</p>' +
+      window.NANARD.box('Puente ' + (i + 1) + ' \u2192 ' + (i + 2) + ': recoge el remate anterior y abre la escena siguiente sin explicar ninguno de los dos chistes. Tres preguntas de escritura y un ejemplo con TUS chistes:') +
+      '<ul class="bit-puente-pregs">' + preguntas.map(function (q) { return '<li>' + UTIL.esc(q) + '</li>'; }).join('') + '</ul>' +
+      '<p class="bit-puente-ej">' + UTIL.esc(ej) + '</p>';
+  }
+  N.ayudaPuenteHTML = ayudaPuenteHTML;
+  N.palabraPuente = palabraPuente;
+
   N.renderBits = function (view, actions) {
     view.classList.add('nb-flex');
     view.innerHTML = N.bloquesTabsHTML('bits') +
@@ -1197,7 +1232,7 @@
           var sig = slots[i + 1];
           return '<div class="bit-puente"><h5>Puente ' + (i + 1) + ' \u2192 ' + (i + 2) + '</h5>' +
             '<p class="bit-puente-origen">Recoge <strong>\u00ab' + UTIL.esc(String(sl.label).slice(0, 50)) + '\u00bb</strong> y abre <strong>\u00ab' + UTIL.esc(String(sig.label).slice(0, 50)) + '\u00bb</strong>.</p>' +
-            window.NANARD.box('Puente = recoger el remate anterior y abrir la escena siguiente sin explicar el chiste. Ej.: A termina en \u00ab\u2026el cup\u00f3n estaba caducado\u00bb \u2192 puente: \u00aby no solo guarda cupones: tambi\u00e9n discute con el buz\u00f3n\u00bb. Si el chiste siguiente no conecta, quiz\u00e1 no sirve a la premisa: c\u00f3rtalo sin piedad.') +
+            ayudaPuenteHTML(sl, sig, i) +
             '<textarea data-puente="' + i + '" rows="2" placeholder="Escribe el puente entre estos dos chistes\u2026">' + UTIL.esc(puentes[i] || '') + '</textarea></div>';
         }).join('') + '</div>';
       }
@@ -1243,8 +1278,12 @@
         var texto = partes.filter(Boolean).join('\n\n');
         view.querySelector('#bit-texto').value = texto;
         var w = UTIL.words(texto);
+        var faltan = [];
+        slots.slice(0, -1).forEach(function (sl2, k) { if (!(puentes[k] || '').trim()) faltan.push((k + 1) + ' \u2192 ' + (k + 2)); });
         var msg = view.querySelector('#bit-montado-msg');
-        if (msg) msg.innerHTML = '<p class="muted">Texto montado: ' + w + ' palabras \u00b7 ~' + (w ? Math.round((w / 140) * 1.3 * 10) / 10 : 0) + ' min estimados.</p>' + chequeoEscalada();
+        if (msg) msg.innerHTML = '<p class="muted">Texto montado: ' + w + ' palabras \u00b7 ~' + (w ? Math.round((w / 140) * 1.3 * 10) / 10 : 0) + ' min estimados.</p>' +
+          (faltan.length ? window.NANARD.box('\u26a0\ufe0f Faltan puentes entre ' + faltan.join(', ') + ': el p\u00fablico nota el salto. Arriba, cada puente tiene sus preguntas de escritura y un ejemplo con tus propios chistes.') : '') +
+          chequeoEscalada();
         view.querySelector('#bit-texto').scrollIntoView({ behavior: 'smooth', block: 'center' });
         UTIL.toast('Texto del bit montado: rev\u00edsalo y afina las transiciones.');
       }
