@@ -412,6 +412,8 @@
   };
 
   A.TIPOS = TIPOS;
+  A.LEYENDA = LEYENDA;
+  A.sugerirTipo = sugerirTipo;
   A.metricas = metricas;
   window.ANALYSIS = A;
 })();

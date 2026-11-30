@@ -48,23 +48,56 @@
   function contenidoDe(refType, refId) {
     if (refType === 'bit') {
       var b = STORE.data.bits.find(function (x) { return x.id === refId; });
-      return b ? { setup: '', parrafos: parrafosDe(b.texto), remates: lineasDe(b.punchlines), roles: null, personaId: b.personaId, href: '#/bits' } : null;
+      return b ? { setup: '', parrafos: parrafosDe(b.texto), remates: lineasDe(b.punchlines), roles: null, personaId: b.personaId, consigna: b.premisa || '', href: '#/bits' } : null;
     }
     if (refType === 'chiste') {
       var c = STORE.data.chistes.find(function (x) { return x.id === refId; });
-      return c ? { setup: c.setup || '', parrafos: [], remates: [c.punchline].concat(lineasDe(c.tags)).filter(Boolean), roles: null, personaId: c.personaId, href: '#/chistes' } : null;
+      return c ? { setup: c.setup || '', parrafos: [], remates: [c.punchline].concat(lineasDe(c.tags)).filter(Boolean), roles: null, personaId: c.personaId, consigna: c.premisa || '', href: '#/chistes' } : null;
     }
     if (refType === 'texto') {
       var t = STORE.data.textos.find(function (x) { return x.id === refId; });
       if (!t) return null;
-      return { setup: '', parrafos: parrafosDe(t.contenido), remates: [], roles: t.estructura || null, personaId: t.personaId, href: '#/texto/' + t.id };
+      return { setup: '', parrafos: parrafosDe(t.contenido), remates: [], roles: t.estructura || null, personaId: t.personaId, consigna: '', href: '#/texto/' + t.id };
     }
     if (refType === 'idea') {
       var i2 = STORE.data.ideas.find(function (x) { return x.id === refId; });
-      return i2 ? { setup: '', parrafos: [i2.idea, i2.observacion, i2.opinion, i2.angulo].filter(Boolean), remates: [], roles: null, personaId: '', href: '#/ideas' } : null;
+      return i2 ? { setup: '', parrafos: [i2.idea, i2.observacion, i2.opinion, i2.angulo].filter(Boolean), remates: [], roles: null, personaId: '', consigna: i2.opinion || i2.angulo || '', href: '#/ideas' } : null;
     }
     return null;
   }
+  /* Firma del contenido de un elemento: sirve para detectar si el cuaderno
+     cambio desde que el elemento se añadio al set (nueva version). */
+  function textoFirmaDe(refType, refId) {
+    if (refType === 'bit') {
+      var b = STORE.data.bits.find(function (x) { return x.id === refId; });
+      return b ? String(b.texto || '') : '';
+    }
+    if (refType === 'chiste') {
+      var c = STORE.data.chistes.find(function (x) { return x.id === refId; });
+      return c ? [c.setup, c.punchline].concat(lineasDe(c.tags)).filter(Boolean).join('\n') : '';
+    }
+    if (refType === 'texto') {
+      var t = STORE.data.textos.find(function (x) { return x.id === refId; });
+      return t ? String(t.contenido || '') : '';
+    }
+    if (refType === 'idea') {
+      var i2 = STORE.data.ideas.find(function (x) { return x.id === refId; });
+      return i2 ? [i2.idea, i2.opinion].filter(Boolean).join('\n') : '';
+    }
+    return '';
+  }
+  /* Indicaciones de juego e interpretacion cuando el elemento lleva persona. */
+  function personaJuegoMiniHTML(per) {
+    var campos = (per && per.campos) || {};
+    var filas = [];
+    if (campos.contradiccionCentral) filas.push('<li><strong>Contradicción central:</strong> ' + UTIL.esc(campos.contradiccionCentral) + '</li>');
+    if (campos.actitud) filas.push('<li><strong>Actitud dominante:</strong> ' + UTIL.esc(campos.actitud) + ' — cuéntalo desde esa emoción, no «sobre» ella.</li>');
+    if (campos.defectoSuperpoder) filas.push('<li><strong>Defecto-superpoder:</strong> ' + UTIL.esc(campos.defectoSuperpoder) + ' — si el bloque flaquea, enséñalo un poco más.</li>');
+    if (!filas.length) return '';
+    return '<div class="persona-juego sl-persona-juego"><strong>Juego e interpretación con ' + UTIL.esc(per.nombre) + ':</strong><ul class="compact">' + filas.join('') + '</ul>' +
+      '<p class="muted">Si la actitud no pega con el material, no cambies los chistes: cambia la entrada (cómo presentas el tema) en la nota de este set.</p></div>';
+  }
+
   /* Cuerpo con remates en negrita (texto de escenario). */
   function cuerpoHTML(c) {
     var out = '';
@@ -82,11 +115,22 @@
     var c = it.refId ? contenidoDe(it.refType, it.refId) : null;
     var per = c && c.personaId ? personaDe(c.personaId) : null;
     var body = '';
+    var firma = it.refId ? textoFirmaDe(it.refType, it.refId) : '';
     if (c) {
       body += (per ? '<p class="sl-prev-persona">🎭 ' + UTIL.esc(per.nombre) + '</p>' : '');
+      if (per) body += personaJuegoMiniHTML(per);
+      if (c.consigna) body += '<p class="sl-consigna"><strong>Consigna original:</strong> ' + UTIL.esc(c.consigna) + '</p>';
       body += '<div class="sl-preview-texto">' + (cuerpoHTML(c) || '<p class="muted">(sin contenido escrito todavía)</p>') + '</div>';
+      if (it.snap && firma && firma !== it.snap.v) {
+        body += '<div class="sl-nueva-version"><strong>Nueva versión en el cuaderno:</strong> este elemento cambió desde que lo añadiste al set (' + UTIL.fmtDate(it.snap.fecha) + '). La vista de arriba ya enseña la versión nueva; decide qué hacer.' +
+          '<button type="button" class="btn btn-sm" data-snap-accept="' + i + '">Actualizar la versión del set</button>' +
+          (it.snap.v ? '<details class="sl-snap-old"><summary>Ver la versión que guardó el set</summary><div class="sl-preview-texto">' +
+            it.snap.v.split('\n').map(function (l) { return '<p>' + UTIL.esc(l) + '</p>'; }).join('') + '</div></details>' : '') +
+          '</div>';
+      }
     } else {
       body += '<p class="muted">Elemento libre o sin contenido enlazado: usa la nota de abajo para tus ajustes de este set.</p>';
+      body += window.NANARD ? window.NANARD.box('Elemento libre: antes de subirlo decide tres cosas. <em>¿Qué papel tiene?</em> (abrir, coser dos bloques, subir la energía o cerrar), <em>¿cuál es tu frase de entrada?</em> (la primera frase debe dar gusto decirse) y <em>¿cómo conecta con el siguiente?</em> (un callback o un cambio de tema claro). Escríbelo en la nota de abajo: es tu guion de transición.') : '';
       var catL = catalogo();
       if (catL.length) {
         body += '<div class="an-import"><select class="in sl-libre-src" data-i="' + i + '"><option value="">— Rellenar desde mi cuaderno —</option>' +
@@ -143,6 +187,34 @@
       if (sinDur) notas.push(sinDur + ' elemento(s) sin duración estimada: la suma no es fiable todavía.');
     }
     return '<ul class="compact">' + notas.map(function (n) { return '<li>' + n + '</li>'; }).join('') + '</ul>';
+  }
+
+  /* Ritmo y cronologia: narracion vs material con remate, rachas de relato,
+     energia media y consejos de Nanard sobre duracion y cadencia. */
+  function ritmoHTML(sl) {
+    if (!sl.items.length) return '<p class="muted">Añade elementos y Nanard te leerá el ritmo del set.</p>';
+    var narr = 0, remates = 0, narrMins = 0, remMins = 0, run = 0, maxRun = 0, eSum = 0, ideas = 0, bromas = 0;
+    sl.items.forEach(function (it) {
+      var esNarr = it.refType === 'idea' || it.refType === 'libre';
+      if (esNarr) { narr++; narrMins += parseFloat(it.duracionMin) || 0; run++; if (run > maxRun) maxRun = run; }
+      else { remates++; remMins += parseFloat(it.duracionMin) || 0; run = 0; }
+      if (it.refType === 'idea') ideas++;
+      if (it.refType === 'bit' || it.refType === 'chiste' || it.refType === 'texto') bromas++;
+      eSum += parseInt(it.energia, 10) || 3;
+    });
+    var filas = [
+      '<li>Arranque: ' + ideas + ' ideas y ' + bromas + ' piezas con remate (chistes, bits, textos).</li>',
+      '<li>Narración: ' + narr + ' elementos (' + narrMins + ' min) · material con remate: ' + remates + ' (' + remMins + ' min).</li>',
+      '<li>Energía media: ' + (Math.round((eSum / sl.items.length) * 10) / 10) + ' / 5 · racha más larga de relato seguido: ' + maxRun + ' elemento(s).</li>'
+    ];
+    var consejos = [];
+    if (ideas >= 3 && bromas <= 1) consejos.push('Muchas ideas y pocas bromas: el público paga por reír, no por oír tu diario. Elige la idea que más rabia te dé y búscale un remate (módulo 8).');
+    else if (narr > bromas && sl.items.length >= 3) consejos.push('Hay más narración que material con remate: convierte tus ideas más fuertes en chistes antes de subir.');
+    if (narrMins > remMins && remates > 0) consejos.push('Pasas más minutos contando contexto que rematando: recorta la preparación a lo mínimo que haga falta para entender el chiste.');
+    if (maxRun >= 3) consejos.push('Hay ' + maxRun + ' elementos seguidos de puro relato sin remate: inserta un chiste corto entre medias para sostener la atención.');
+    if (!consejos.length) consejos.push('Buen equilibrio narración/remates. Ahora pule las entradas: que la primera frase de cada bloque dé gusto decirse.');
+    return '<ul class="compact">' + filas.join('') + '</ul>' +
+      (window.NANARD ? window.NANARD.box('Sobre el ritmo: ' + consejos.join(' ')) : '<ul class="compact">' + consejos.map(function (c) { return '<li>' + c + '</li>'; }).join('') + '</ul>');
   }
 
   S.render = function (view, actions, arg) {
@@ -215,6 +287,11 @@
 
   function renderEditor(view, actions, sl) {
     var cat = catalogo();
+    var snapInit = false;
+    sl.items.forEach(function (it) {
+      if (it.refId && it.refType !== 'libre' && !it.snap) { it.snap = { v: textoFirmaDe(it.refType, it.refId), fecha: UTIL.nowISO() }; snapInit = true; }
+    });
+    if (snapInit) STORE.updateSetlist(sl.id, { items: sl.items });
     var total = totalMin(sl.items);
     var html =
       '<header class="page-head"><p class="page-kicker">Set list</p><h2>' + UTIL.esc(sl.titulo) + '</h2>' +
@@ -249,6 +326,7 @@
       '<section class="section"><h3>Visión por categorías</h3><div class="section-body">' + visionCategoriasHTML(sl) + '</div></section>' +
       '<section class="section"><h3>Curva de energía</h3><div class="section-body">' + curvaEnergiaHTML(sl.items) + '</div></section>' +
       '<section class="section"><h3>Comprobaciones</h3><div class="section-body">' + comprobacionesHTML(sl) + '</div></section>' +
+      '<section class="section"><h3>Ritmo y cronología (Nanard)</h3><div class="section-body">' + ritmoHTML(sl) + '</div></section>' +
       '<section class="section"><h3>Notas del día (sala, público, aprendizajes)</h3><div class="section-body">' +
       '<textarea id="sl-notas" class="in" rows="4" placeholder="Sala: … / Público: … / Qué funcionó…">' + UTIL.esc(sl.notas || '') + '</textarea>' +
       '<button type="button" class="btn" id="sl-guardar-notas">Guardar notas</button></div></section>';
@@ -334,6 +412,14 @@
         STORE.updateSetlist(sl.id, { items: sl.items });
         S.render(view, actions, sl.id);
         UTIL.toast('Nota del elemento rellenada desde el cuaderno (solo este set).');
+      });
+    });
+    view.querySelectorAll('[data-snap-accept]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var i = parseInt(btn.getAttribute('data-snap-accept'), 10);
+        if (isNaN(i) || !sl.items[i]) return;
+        persistir(function (s) { s.items[i].snap = { v: textoFirmaDe(s.items[i].refType, s.items[i].refId), fecha: UTIL.nowISO() }; });
+        UTIL.toast('Set actualizado a la versión nueva del cuaderno. Tus notas de este set se conservan.');
       });
     });
     view.querySelectorAll('[data-quitar]').forEach(function (btn) {

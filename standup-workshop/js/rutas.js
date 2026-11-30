@@ -261,6 +261,7 @@ window.RUTAS.push(
         var y = window.scrollY || 0;
         STORE.rutaPaso(parts[0], parts[1], arr.indexOf(parts[1]) < 0);
         V.renderRuta(arg, view, actions);
+        if (window.APP && window.APP.injectNavCaminos) window.APP.injectNavCaminos();
         window.scrollTo(0, y);
       });
     });

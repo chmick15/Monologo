@@ -62,8 +62,17 @@
       el.textContent = msg;
       el.className = 'toast show ' + (type === 'err' ? 'err' : 'ok');
       el.hidden = false;
+      el.title = 'Clic para cerrar el aviso';
       clearTimeout(UTIL._toastT);
-      UTIL._toastT = setTimeout(function () { el.className = 'toast'; el.hidden = true; }, 3200);
+      UTIL._toastT = setTimeout(function () { el.className = 'toast'; el.hidden = true; }, 9000);
+      if (!UTIL._toastClose) {
+        UTIL._toastClose = true;
+        el.addEventListener('click', function () {
+          clearTimeout(UTIL._toastT);
+          el.className = 'toast';
+          el.hidden = true;
+        });
+      }
     }
   };
   window.UTIL = UTIL;

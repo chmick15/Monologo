@@ -1791,3 +1791,67 @@ body.tema-oscuro .comp-remate { background: #e57373; color: #201; }
 body.tema-oscuro .comp-acting { background: #d8a93a; color: #201; }
 body.tema-oscuro .comp-nota { background: #9e9e9e; color: #201; }
 body.tema-oscuro .comp-prep { color: #10130d; }
+
+/* ---------- Turno 21: cards desplegables, modal, pastillas del editor, helpers, ritmo de sets ---------- */
+.toast { cursor: pointer; max-width: min(92vw, 620px); white-space: normal; text-align: left; line-height: 1.45; padding: .7rem 1.2rem; }
+.nav-paso-tick { color: var(--ok); font-weight: 700; }
+.nav-paso-dot { color: var(--ink-faint); }
+.nb-form-top { margin-top: 0; }
+
+details.nb-card { padding: 0; }
+details.nb-card > summary {
+  display: flex; align-items: baseline; justify-content: space-between; gap: .8rem;
+  padding: .9rem 1.1rem; cursor: pointer; list-style: none; font-size: .98rem;
+}
+details.nb-card > summary::-webkit-details-marker { display: none; }
+details.nb-card > summary::after { content: '\25B8'; color: var(--ink-faint); flex: 0 0 auto; transition: transform .15s; }
+details.nb-card[open] > summary::after { transform: rotate(90deg); }
+details.nb-card > summary:hover { background: var(--bg-inset); }
+.sum-tit { font-family: var(--serif); font-weight: 600; font-size: 1.02rem; min-width: 0; overflow-wrap: anywhere; }
+.sum-meta { display: flex; flex-wrap: wrap; gap: .35rem; align-items: center; justify-content: flex-end; font-size: .8rem; color: var(--ink-faint); }
+details.nb-card > summary ~ * { margin-left: 1.1rem; margin-right: 1.1rem; }
+details.nb-card > summary ~ *:last-child { margin-bottom: 1rem; }
+
+.modal-overlay { position: fixed; inset: 0; background: rgba(20,16,28,.55); z-index: 70; display: flex; align-items: flex-start; justify-content: center; padding: 4vh 1rem; overflow: auto; }
+.modal-box { background: var(--bg-card); border: 1px solid var(--line-strong); border-radius: var(--radius); box-shadow: 0 18px 48px rgba(0,0,0,.35); max-width: 640px; width: 100%; padding: 1.2rem 1.4rem; position: relative; }
+.modal-x { position: absolute; top: .6rem; right: .7rem; border: 0; background: transparent; font-size: 1.05rem; cursor: pointer; color: var(--ink-faint); padding: .2rem .4rem; }
+.modal-x:hover { color: var(--ink); }
+.modal-cuerpo { max-height: 78vh; overflow: auto; }
+
+.helpers-user { margin-top: .7rem; display: grid; gap: .5rem; }
+.helper-card { background: var(--bg-inset); border: 1px solid var(--line); border-radius: 8px; padding: .6rem .8rem; font-size: .9rem; }
+.helper-card p { margin: .3rem 0 0; }
+.angulo-ej { margin: .6rem 0; }
+
+.persona-juego { background: var(--accent-soft); border: 1px solid var(--accent-line); border-radius: 10px; padding: .8rem 1rem; margin: .6rem 0; font-size: .92rem; }
+.persona-juego h4 { margin: 0 0 .4rem; font-family: var(--serif); font-size: 1rem; }
+.persona-juego ul { margin: .3rem 0; }
+
+.etq-sug-wrap { margin-top: .4rem; }
+.etq-sugerencias { display: flex; flex-wrap: wrap; gap: .35rem; align-items: center; font-size: .85rem; }
+
+.an-toolbar { background: var(--bg-card); border: 1px solid var(--line); border-radius: 10px; padding: .7rem .9rem; margin: .5rem 0; display: grid; gap: .5rem; }
+.an-pastillas { display: flex; flex-wrap: wrap; gap: 6px; }
+.an-pick { cursor: pointer; border: 2px solid transparent; }
+.an-pick:hover { outline: 2px solid var(--accent); }
+.an-pick.sug { outline: 2px dashed var(--accent); outline-offset: 2px; }
+.an-sug { margin: 0; }
+.ed-dirty { background: #fff3cd; border-color: #d4a017; color: #6b4e00; font-weight: 600; }
+.an-viejos-lista { display: grid; gap: .6rem; }
+
+.sl-consigna { background: var(--bg-inset); border-radius: 8px; padding: .45rem .7rem; font-size: .85rem; margin: .4rem 0; }
+.sl-nueva-version { background: #fff8e1; border: 1px solid #e0b400; color: #5b4700; border-radius: 10px; padding: .7rem .9rem; margin: .5rem 0; display: grid; gap: .5rem; justify-items: start; font-size: .9rem; }
+.sl-snap-old summary { cursor: pointer; font-size: .85rem; }
+.sl-persona-juego { font-size: .88rem; }
+
+.resp-toolbar { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; margin: .8rem 0 1rem; }
+.resp-toolbar input { flex: 1 1 240px; max-width: 380px; }
+.resp-consigna { background: var(--bg-inset); border-radius: 8px; padding: .45rem .7rem; font-size: .86rem; margin: .4rem 0; }
+.resp-count { margin-left: auto; }
+
+body.tema-oscuro .modal-box { background: var(--bg-card); }
+body.tema-oscuro .modal-overlay { background: rgba(0,0,0,.6); }
+body.tema-oscuro .helper-card { background: var(--bg-inset); }
+body.tema-oscuro .ed-dirty { background: #4a3b12; border-color: #a08420; color: #ffe9a8; }
+body.tema-oscuro .sl-nueva-version { background: #3a3012; border-color: #a08420; color: #ffe9a8; }
+body.tema-oscuro .nav-paso-tick { color: #7ed491; }

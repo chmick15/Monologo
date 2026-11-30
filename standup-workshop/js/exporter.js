@@ -178,6 +178,29 @@
         return '<tr><th>' + window.EVAL_CRITERIOS[c] + '</th><td>' + (st.medias[c] || '—') + ' / 5</td></tr>';
       }).join('') + '</tbody></table>';
       html += '<p class="p-meta">Estas cifras reflejan tu propia autoevaluación, no una medida objetiva de talento.</p>';
+    } else if (spec.type === 'respuestas') {
+      var filasR = [];
+      (window.RENDER && window.RENDER.allExercises ? window.RENDER.allExercises() : []).forEach(function (slotR) {
+        var exR = STORE.getEx(slotR.ex.id);
+        (exR.respuestas || []).forEach(function (r2, iR) {
+          filasR.push({ ex: slotR.ex, padre: slotR.padre, ctx: slotR.ctx, r: r2, i: iR });
+        });
+      });
+      filasR.sort(function (a, b) { return String(b.r.fecha || '').localeCompare(String(a.r.fecha || '')); });
+      html = cabecera('Mis respuestas de ejercicios', filasR.length + ' respuestas con sus preguntas');
+      html += filasR.map(function (f) {
+        var donde = f.ctx === 'sesion' ? 'Sesión: ' + (f.padre ? (f.padre.titulo || f.padre.id) : '') : (f.ctx === 'creatividad' ? 'Creatividad diaria' : 'Módulo: ' + (f.padre ? f.padre.titulo : ''));
+        var camposTxt = Object.keys(f.r.campos || {}).filter(function (k) { return (f.r.campos[k] || '').trim(); }).map(function (k) {
+          var fld = (f.ex.fields || []).filter(function (ff) { return ff.key === k; })[0];
+          return '<p><strong>Pregunta — ' + (fld ? fld.label : k) + ':</strong> ' + UTIL.esc(f.r.campos[k]) + '</p>';
+        }).join('') || '<p class="p-meta">(sin campos)</p>';
+        return '<div class="p-card"><h3>' + UTIL.esc(f.ex.titulo || f.ex.id) + '</h3>' +
+          '<p class="p-meta">' + donde + ' · ' + UTIL.fmtDate(f.r.fecha) + '</p>' +
+          (f.ex.consigna ? '<p><strong>Consigna del ejercicio:</strong> ' + UTIL.esc(f.ex.consigna) + '</p>' : '') +
+          camposTxt +
+          (f.r.notas ? '<p><strong>Observaciones:</strong> ' + UTIL.esc(f.r.notas) + '</p>' : '') +
+          '</div>';
+      }).join('') || '<p class="p-meta">Sin respuestas todavía.</p>';
     } else if (spec.type === 'creatividad') {
       html = cabecera('Laboratorio de creatividad — enunciados', window.DATA.creatividad.length + ' ejercicios');
       html += window.DATA.creatividad.map(function (ex) { return ejPrint(ex, false); }).join('');
@@ -282,7 +305,7 @@
     btn.type = 'button';
     btn.className = 'btn btn-print';
     btn.textContent = '⎙ Exportar / Guardar como PDF';
-    btn.addEventListener('click', function () { E.export(spec); });
+    btn.addEventListener('click', function () { if (spec.beforeExport) { try { spec.beforeExport(); } catch (e) { /* nunca bloquear la impresion */ } } E.export(spec); });
     actionsEl.appendChild(btn);
   };
 

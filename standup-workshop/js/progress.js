@@ -178,14 +178,49 @@
       });
     });
     filas.sort(function (a, b) { return String(b.r.fecha || '').localeCompare(String(a.r.fecha || '')); });
+    var st = P.renderRespuestas._st || { q: '', ctx: 'todos' };
+    P.renderRespuestas._st = st;
+    var vis = filas.filter(function (f) {
+      if (st.ctx !== 'todos' && f.ctx !== st.ctx) return false;
+      if (st.q) {
+        var blob = JSON.stringify([f.ex.titulo, f.ex.consigna, f.r.campos, f.r.notas]) || '';
+        if (blob.toLowerCase().indexOf(st.q.toLowerCase()) < 0) return false;
+      }
+      return true;
+    });
     var html = '<header class="page-head"><p class="page-kicker">Seguimiento</p><h2>Mis respuestas de ejercicios</h2>' +
       '<p class="page-sub">Todo lo que has escrito en los ejercicios del curso, de las sesiones y de la creatividad. Cada respuesta se puede llevar al Banco de ideas con un clic: idea \u2192 chiste \u2192 bit \u2192 texto.</p></header>';
+    html += '<div class="toolbar resp-toolbar"><input class="in" id="resp-q" placeholder="Buscar en mis respuestas (t\u00edtulo, consigna, tu texto\u2026)" value="' + UTIL.esc(st.q) + '">' +
+      '<select class="in" id="resp-f-ctx">' +
+      [['todos', 'Todo el taller'], ['modulo', 'M\u00f3dulos'], ['sesion', 'Sesiones'], ['creatividad', 'Creatividad diaria']].map(function (o) {
+        return '<option value="' + o[0] + '"' + (st.ctx === o[0] ? ' selected' : '') + '>' + o[1] + '</option>';
+      }).join('') +
+      '</select><span class="muted resp-count">' + vis.length + ' / ' + filas.length + ' respuesta(s)</span></div>';
+    function bindFiltros(vv) {
+      vv.querySelector('#resp-q').addEventListener('input', function (e) {
+        st.q = e.target.value;
+        P.renderRespuestas(vv, actions);
+        var q2 = vv.querySelector('#resp-q');
+        if (q2) { q2.focus(); try { q2.setSelectionRange(q2.value.length, q2.value.length); } catch (err) { /* sin soporte */ } }
+      });
+      vv.querySelector('#resp-f-ctx').addEventListener('change', function (e) {
+        st.ctx = e.target.value;
+        P.renderRespuestas(vv, actions);
+      });
+    }
     if (!filas.length) {
       html += '<section class="section"><div class="section-body"><p class="muted">A\u00fan no has guardado respuestas. Haz cualquier ejercicio (por ejemplo dentro de una lecci\u00f3n de un m\u00f3dulo) y aparecer\u00e1 aqu\u00ed.</p></div></section>';
       view.innerHTML = html;
+      bindFiltros(view);
       return;
     }
-    html += '<section class="section"><h3>' + filas.length + ' respuesta(s)</h3><div class="section-body resp-lista">';
+    if (!vis.length) {
+      html += '<section class="section"><div class="section-body"><p class="muted">Ninguna respuesta encaja con la b\u00fasqueda o el filtro actual.</p></div></section>';
+      view.innerHTML = html;
+      bindFiltros(view);
+      return;
+    }
+    html += '<section class="section"><h3>' + vis.length + ' respuesta(s)</h3><div class="section-body resp-lista">';
     filas.forEach(function (f) {
       var camposTxt = Object.keys(f.r.campos || {}).filter(function (k) { return (f.r.campos[k] || '').trim(); })
         .map(function (k) {
@@ -196,7 +231,8 @@
       var href = f.ctx === 'sesion' ? '#/sesion/' + f.padre.id : (f.ctx === 'creatividad' ? '#/creatividad' : '#/modulo/' + f.padre.id);
       html += '<article class="resp-card" data-ex="' + UTIL.esc(f.ex.id) + '" data-i="' + f.i + '">' +
         '<header><h4>' + UTIL.esc(f.ex.titulo || f.ex.id) + '</h4><span class="muted">' + UTIL.fmtDate(f.r.fecha) + '</span></header>' +
-        '<p class="muted">' + UTIL.esc(donde) + '</p>' + camposTxt +
+        '<p class="muted">' + UTIL.esc(donde) + '</p>' +
+        (f.ex.consigna ? '<p class="resp-consigna"><strong>Consigna:</strong> ' + UTIL.esc(f.ex.consigna) + '</p>' : '') + camposTxt +
         (f.r.notas ? '<p class="prev-notas">' + UTIL.esc(f.r.notas) + '</p>' : '') +
         '<div class="nb-actions">' +
         '<a class="btn btn-sm btn-ghost" href="' + href + '">Abrir el ejercicio</a>' +
@@ -211,14 +247,19 @@
         var card = b.closest('.resp-card');
         var f2 = filas.filter(function (x) { return x.ex.id === card.getAttribute('data-ex') && String(x.i) === card.getAttribute('data-i'); })[0];
         if (!f2) return;
-        var texto = Object.keys(f2.r.campos || {}).map(function (k) { return (f2.r.campos[k] || '').trim(); }).filter(Boolean).join('\n\n');
+        var texto = Object.keys(f2.r.campos || {}).map(function (k) {
+          var fld = (f2.ex.fields || []).filter(function (ff) { return ff.key === k; })[0];
+          var v = (f2.r.campos[k] || '').trim();
+          return v ? ((fld ? fld.label : k) + ': ' + v) : '';
+        }).filter(Boolean).join('\n\n');
         if (!texto) texto = f2.r.notas || '';
-        STORE.addIdea({ titulo: 'Respuesta: ' + (f2.ex.titulo || f2.ex.id), tema: '', idea: texto, observacion: f2.r.notas || '', opinion: '', angulo: '', etiquetas: [] });
-        UTIL.toast('Respuesta enviada al Banco de ideas como nueva idea.');
+        STORE.addIdea({ titulo: 'Respuesta: ' + (f2.ex.titulo || f2.ex.id), tema: 'helpers', idea: texto, observacion: f2.r.notas || '', opinion: '', angulo: '', etiquetas: ['helpers'] });
+        UTIL.toast('Idea guardada con la etiqueta \u00abhelpers\u00bb: tu caja de inspiraci\u00f3n personal. Nanard la recomienda cuando escribas chistes o textos.');
         if (window.APP && window.APP.refreshProgress) window.APP.refreshProgress();
       });
     });
-    if (window.EXPORTER) window.EXPORTER.mount(actions, { type: 'cuaderno-seccion', titulo: 'Mis respuestas de ejercicios' });
+    if (window.EXPORTER) window.EXPORTER.mount(actions, { type: 'respuestas', titulo: 'Mis respuestas de ejercicios' });
+    bindFiltros(view);
   };
 
   window.PROGRESS = P;

@@ -126,7 +126,10 @@
     'evolucion': function (a) { PROGRESS.renderEvolucion(view, a); },
     'estadisticas': function (a) { STATS.render(view, a); },
     'respuestas': function (a) { PROGRESS.renderRespuestas(view, a); },
-    'analisis': function (a, arg) { ANALYSIS.render(view, a, arg); },
+    'analisis': function () {
+        UTIL.toast('\uD83E\uDDBE Nanard: el analizador vive ahora dentro de Mis textos. Abre o crea un texto, selecciona lo que quieras y elige la pastilla.');
+        window.location.hash = '#/textos';
+      },
     'setlist': function (a, arg) { SETLISTS.render(view, a, arg); },
     'jokeweb': function (a, arg) { JOKEWEB.render(view, a, arg); },
     'rutas': function (a) { RUTAVIEW.render(view, a); },
@@ -197,7 +200,7 @@
           var link = p.tipo === 'Herramienta' ? '#/' + p.ref : '#/modulo/' + p.ref;
           var on = done.indexOf(p.k) >= 0;
           var activo = ('#/' + hash) === link || ('#' + hash) === link;
-          return '<li><a href="' + link + '"' + (activo ? ' class="active"' : '') + '>' + (on ? '\u2713 ' : '\u00b7 ') + UTIL.esc(p.titulo) + '</a></li>';
+          return '<li><a href="' + link + '"' + (activo ? ' class="active"' : '') + '>' + (on ? '<span class="nav-paso-tick">\u2713</span> ' : '<span class="nav-paso-dot">\u00b7</span> ') + UTIL.esc(p.titulo) + '</a></li>';
         }).join('') + '</ul></details>';
     }).join('');
   };
