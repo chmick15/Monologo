@@ -289,7 +289,7 @@
   function nanardTip(info, ej) {
     var b = window.NANARD ? NANARD.beretSVG(16) : '';
     var cuerpo = '<p class="tip-info">' + info + '</p>' + (ej ? '<p class="tip-ej"><strong>Ej.:</strong> ' + ej + '</p>' : '');
-    return '<span class="nanard-tip" tabindex="0">' + b +
+    return '<span class="nanard-ico" tabindex="0">' + b +
       '<span class="nanard-tip-txt" role="tooltip">' + cuerpo + '</span></span>';
   }
   function anguloEjemplosHTML(inputId) {
