@@ -187,7 +187,9 @@
     slot.querySelectorAll('details.nav-camino').forEach(function (d, i) { prevOpen[i] = d.open; });
     slot.innerHTML = activas.map(function (r, ri) {
       var done = (STORE.data.rutas && STORE.data.rutas[r.id]) || [];
-      var hechos = r.pasos.filter(function (p) { return done.indexOf(p.k) >= 0; }).length;
+      var hechos = r.pasos.filter(function (p) {
+        return done.indexOf(p.k) >= 0 || (p.tipo !== 'Herramienta' && p.ref && STORE.isModuloDone(p.ref));
+      }).length;
       var pct = r.pasos.length ? Math.round((hechos / r.pasos.length) * 100) : 0;
       var activoEn = r.pasos.some(function (p) {
         var link = p.tipo === 'Herramienta' ? '#/' + p.ref : '#/modulo/' + p.ref;
@@ -198,7 +200,7 @@
         ' <span class="chip nav-camino-pct">' + pct + ' %</span></summary><ul>' +
         r.pasos.map(function (p) {
           var link = p.tipo === 'Herramienta' ? '#/' + p.ref : '#/modulo/' + p.ref;
-          var on = done.indexOf(p.k) >= 0;
+          var on = done.indexOf(p.k) >= 0 || (p.tipo !== 'Herramienta' && p.ref && STORE.isModuloDone(p.ref));
           var activo = ('#/' + hash) === link || ('#' + hash) === link;
           return '<li><a href="' + link + '"' + (activo ? ' class="active"' : '') + '>' + (on ? '<span class="nav-paso-tick">\u2713</span> ' : '<span class="nav-paso-dot">\u00b7</span> ') + UTIL.esc(p.titulo) + '</a></li>';
         }).join('') + '</ul></details>';
@@ -245,6 +247,13 @@
     if (track) track.setAttribute('aria-valuenow', pct);
   }
   A.refreshProgress = refreshProgress;
+  A.refreshTopbarUser = function () {
+    var el = document.getElementById('topbar-user');
+    if (!el) return;
+    var nom = STORE.data.perfil.nombre;
+    if (nom) { el.innerHTML = '🎤 ' + UTIL.esc(nom); el.hidden = false; }
+    else { el.hidden = true; }
+  };
 
   /* ================= Inicio ================= */
   var PLANES_TIEMPO = {
@@ -435,6 +444,7 @@
       '<header class="page-head"><p class="page-kicker">Datos</p><h2>Ajustes y exportación</h2>' +
       '<p class="page-sub">Tus datos viven solo en este navegador (clave "sw:data" de localStorage). Exporta copias JSON con regularidad: si borras el historial del navegador, borras el taller.</p></header>' +
       '<section class="section"><h3>Mi perfil</h3><div class="section-body">' +
+      '<p class="perfil-actual">' + (STORE.data.perfil.nombre ? 'Perfil actual: <strong>' + UTIL.esc(STORE.data.perfil.nombre) + '</strong>' + (STORE.data.perfil.passHash ? ' · <span class="chip">candado activo</span>' : ' · <span class="chip">sin candado</span>') : 'Aún no hay perfil: escribe tu nombre y guarda.') + '</p>' +
       '<div class="form-grid">' +
       '<label>Nombre de comediante<input id="perfil-nombre" type="text" maxlength="60" value="' + UTIL.esc(STORE.data.perfil.nombre || '') + '" placeholder="Tu nombre o nombre artístico"></label>' +
       '<label>Consejero Nanard<select id="nanard-select">' +
@@ -443,25 +453,11 @@
       '</select></label>' +
       '</div>' +
       '<div class="form-grid">' +
-      '<label>Contraseña local (opcional)<input id="perfil-pass" type="password" placeholder="' + (STORE.data.perfil.passHash ? 'Candado activo: escribe para cambiarla' : 'Sin candado: escribe una para activarlo') + '"></label>' +
+      '<label>Contraseña local (opcional)<span class="pass-wrap"><input id="perfil-pass" type="password" placeholder="' + (STORE.data.perfil.passHash ? 'Candado activo: escribe para cambiarla' : 'Sin candado: escribe una para activarlo') + '"><button type="button" class="btn btn-sm btn-ghost" data-pass-ver>Ver</button></span></label>' +
+      '<label>Repite la contraseña (solo si cambias)<span class="pass-wrap"><input id="perfil-pass2" type="password" placeholder="Igual que arriba, o déjalo vacío"><button type="button" class="btn btn-sm btn-ghost" data-pass-ver2>Ver</button></span></label>' +
       '</div>' +
       '<div class="nb-actions"><button type="button" class="btn" data-perfil-save>Guardar perfil</button></div>' +
       '<p class="muted">El perfil viaja dentro de tus copias: al exportarlo como archivo .nrd puedes abrir el taller en otro navegador con tu nombre, tus textos y tu progreso. La contraseña local es solo de este navegador: se guarda como hash y pide el taller al abrirlo (para quitarla, deja el campo vacío y guarda).</p>' +
-      '</div></section>' +
-      '<section class="section"><h3>Copias de seguridad JSON</h3><div class="section-body">' +
-      '<p>La copia incluye todo: respuestas de ejercicios, ideas, chistes, bits, textos con sus versiones, personas escénicas, sets, progreso y favoritos.</p>' +
-      '<div class="nb-actions">' +
-      '<button type="button" class="btn" data-export-json>⬇ Exportar copia JSON</button>' +
-      '<label class="btn btn-ghost" style="cursor:pointer">⬆ Importar copia JSON' +
-      '<input type="file" id="import-file" accept=".json,application/json" hidden></label>' +
-      '</div>' +
-      '<div class="form-grid" style="margin-top:8px">' +
-      '<label>Modo de importación<select id="import-mode">' +
-      '<option value="merge">Fusionar (añade lo nuevo, evita duplicados)</option>' +
-      '<option value="replace">Reemplazar (borra lo actual)</option>' +
-      '</select></label>' +
-      '</div>' +
-      '<p class="muted" id="import-info"></p>' +
       '</div></section>' +
       '<section class="section"><h3>Perfil portátil (.nrd)</h3><div class="section-body">' +
       '<p>Un archivo <code>.nrd</code> lleva TODO el taller dentro y puede ir protegido con una frase contraseña (cifrado simple, ideal para compartirlo o guardarlo en la nube sin dejarlo en claro). Para abrirlo, impórtalo en cualquier navegador con esta misma app.</p>' +
@@ -470,6 +466,13 @@
       '<label class="btn btn-ghost" style="cursor:pointer">⬆ Abrir perfil .nrd' +
       '<input type="file" id="import-nrd" accept=".nrd,.json,application/json" hidden></label>' +
       '</div>' +
+      '<div class="form-grid" style="margin-top:8px">' +
+      '<label>Modo de importación<select id="import-mode">' +
+      '<option value="merge">Fusionar (añade lo nuevo, evita duplicados)</option>' +
+      '<option value="replace">Reemplazar (borra lo actual)</option>' +
+      '</select></label>' +
+      '</div>' +
+      '<p class="muted" id="import-info"></p>' +
       '<p class="muted">Si pusiste frase contraseña al exportar, te la pedirá al abrir. Sin frase, el archivo es legible como JSON normal.</p>' +
       '</div></section>' +
       '<section class="section"><h3>Apariencia</h3><div class="section-body">' +
@@ -500,11 +503,22 @@
       '<p class="muted">Pide doble confirmación. Exporta antes si no estás seguro.</p>' +
       '</div></section>';
 
+    viewEl.querySelectorAll('[data-pass-ver], [data-pass-ver2]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var inp = b.parentNode.querySelector('input');
+        if (!inp) return;
+        inp.type = inp.type === 'password' ? 'text' : 'password';
+        b.textContent = inp.type === 'password' ? 'Ver' : 'Ocultar';
+      });
+    });
     viewEl.querySelector('[data-perfil-save]').addEventListener('click', function () {
       var nom = viewEl.querySelector('#perfil-nombre').value.trim();
       var pass = viewEl.querySelector('#perfil-pass').value;
+      var pass2 = viewEl.querySelector('#perfil-pass2').value;
+      if (pass && pass !== pass2) { UTIL.toast('Las contraseñas no coinciden: escríbelas iguales (o deja las dos vacías).', 'err'); return; }
       STORE.setContrasena(pass || null);
       STORE.guardarPerfil(nom);
+      A.refreshTopbarUser();
       UTIL.toast(nom ? 'Perfil guardado: hola, ' + nom + '.' : 'Perfil guardado.');
     });
     viewEl.querySelector('#nanard-select').addEventListener('change', function (e) {
@@ -562,20 +576,6 @@
       nrdInput.value = '';
     });
 
-    viewEl.querySelector('[data-export-json]').addEventListener('click', function () {
-      var blob = new Blob([STORE.exportJSON()], { type: 'application/json' });
-      var url = URL.createObjectURL(blob);
-      var a = document.createElement('a');
-      a.href = url;
-      var fecha = new Date().toISOString().slice(0, 10);
-      a.download = 'taller-standup-copia-' + fecha + '.json';
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
-      UTIL.toast('Copia JSON descargada.');
-    });
-
     function aplicarImport(jsonTexto, modo, info) {
       var v = STORE.validateJSON(jsonTexto);
       if (!v.ok) {
@@ -597,38 +597,6 @@
         info.textContent = '❌ ' + res.error;
       }
     }
-
-    var fileInput = viewEl.querySelector('#import-file');
-    fileInput.addEventListener('change', function () {
-      var file = fileInput.files[0];
-      if (!file) return;
-      var reader = new FileReader();
-      reader.onload = function () {
-        var texto = String(reader.result);
-        var v = STORE.validateJSON(texto);
-        var info = viewEl.querySelector('#import-info');
-        if (!v.ok) {
-          info.textContent = '❌ ' + v.error;
-          UTIL.toast(v.error, 'err');
-          return;
-        }
-        var modo = viewEl.querySelector('#import-mode').value;
-        var r = v.resumen;
-        var msg = 'Copia válida: ' + r.ideas + ' ideas, ' + r.chistes + ' chistes, ' + r.bits + ' bits, ' + r.textos + ' textos, ' + r.ejercicios + ' ejercicios con datos. ';
-        if (modo === 'replace' && !window.confirm(msg + 'Se REEMPLAZARÁ todo tu contenido actual. ¿Continuar?')) return;
-        if (modo === 'merge' && !window.confirm(msg + 'Se fusionará con tu contenido actual evitando duplicados. ¿Continuar?')) return;
-        var res = STORE.importJSON(texto, modo);
-        if (res.ok) {
-          UTIL.toast('Importación completada.');
-          info.textContent = '✅ Importación completada (' + (modo === 'replace' ? 'reemplazo' : 'fusión') + ').';
-          refreshProgress();
-        } else {
-          UTIL.toast(res.error, 'err');
-          info.textContent = '❌ ' + res.error;
-        }
-      };
-      reader.readAsText(file);
-    });
 
     viewEl.querySelector('#tema-select').addEventListener('change', function () {
       STORE.data.ajustes.tema = this.value === 'oscuro' ? 'oscuro' : 'claro';
@@ -1015,6 +983,7 @@
     window.addEventListener('hashchange', route);
     route();
     refreshProgress();
+    A.refreshTopbarUser();
     var splash = document.getElementById('splash');
     if (splash) {
       splash.classList.add('splash-out');
@@ -1117,7 +1086,8 @@
       '</div>' +
       '<div id="onb-crear-form" hidden>' +
       '<label>¿Cómo te llama el escenario?<input id="onb-nombre" type="text" placeholder="Tu nombre o nombre artístico" maxlength="60"></label>' +
-      '<label>Contraseña local (opcional)<input id="onb-pass" type="password" placeholder="Deja vacío si no quieres candado en este navegador"></label>' +
+      '<label>Contraseña local (opcional)<span class="pass-wrap"><input id="onb-pass" type="password" placeholder="Deja vacío si no quieres candado en este navegador"><button type="button" class="btn btn-sm btn-ghost" id="onb-pass-ver">Ver</button></span></label>' +
+      '<label>Repite la contraseña<span class="pass-wrap"><input id="onb-pass2" type="password" placeholder="La misma de arriba (o las dos vacías)"><button type="button" class="btn btn-sm btn-ghost" id="onb-pass-ver2">Ver</button></span></label>' +
       '<p class="muted">La contraseña vive solo en este navegador (se guarda como hash local, nunca en claro) y pide el taller al abrirlo. Si la olvidas podrás quitar el candado sin perder tu material. Puedes dejarlo todo vacío y cambiarlo después en Ajustes.</p>' +
       '<button type="button" class="btn" id="onb-empezar">Empezar a escribir</button>' +
       '</div>' +
@@ -1151,13 +1121,24 @@
     function empezar() {
       STORE.guardarPerfil(input.value.trim());
       var pass = ov.querySelector('#onb-pass').value;
+      var pass2 = ov.querySelector('#onb-pass2').value;
+      if (pass && pass !== pass2) { UTIL.toast('Las contraseñas no coinciden: escríbelas iguales, o deja las dos vacías.', 'err'); return; }
       if (pass) { STORE.setContrasena(pass); }
+      A.refreshTopbarUser();
       ov.remove();
       showTourNanard();
       UTIL.toast('Perfil creado' + (pass ? ' con candado local.' : '') + ' Empieza por Caminos o pulsa 🎤 Sorpréndeme.');
     }
     ov.querySelector('#onb-empezar').addEventListener('click', empezar);
     input.addEventListener('keydown', function (e) { if (e.key === 'Enter') empezar(); });
+    ov.querySelectorAll('#onb-pass-ver, #onb-pass-ver2').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var inp = b.parentNode.querySelector('input');
+        if (!inp) return;
+        inp.type = inp.type === 'password' ? 'text' : 'password';
+        b.textContent = inp.type === 'password' ? 'Ver' : 'Ocultar';
+      });
+    });
     ov.querySelector('#onb-saltar').addEventListener('click', function (e) {
       e.preventDefault();
       STORE.data.perfil.vistoOnboarding = true;

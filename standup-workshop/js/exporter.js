@@ -27,9 +27,12 @@
     if (ex.explicacion) out += bloque('Explicación', ex.explicacion);
     if (ex.consigna) out += bloque('Consigna', ex.consigna);
     if (ex.pasos) out += '<ol>' + ex.pasos.map(function (p) { return '<li>' + p + '</li>'; }).join('') + '</ol>';
-    if (ex.ejemplo) out += bloque('Ejemplos', '<ul>' + ex.ejemplo.map(function (e) {
-      return '<li><strong>' + UTIL.esc(e.label) + ':</strong> ' + e.text + '</li>';
-    }).join('') + '</ul>');
+    if (ex.ejemplo) {
+      if (Array.isArray(ex.ejemplo)) out += bloque('Ejemplos', '<ul>' + ex.ejemplo.map(function (e) {
+        return '<li><strong>' + UTIL.esc(e.label) + ':</strong> ' + e.text + '</li>';
+      }).join('') + '</ul>');
+      else out += bloque('Ejemplo', '<p>' + ex.ejemplo + '</p>');
+    }
     if (ex.variantes) out += bloque('Variantes', '<ul>' + ex.variantes.map(function (v) { return '<li>' + v + '</li>'; }).join('') + '</ul>');
     if (ex.consejos) out += bloque('Consejos', '<ul>' + ex.consejos.map(function (c) { return '<li>' + c + '</li>'; }).join('') + '</ul>');
     if (ex.criterios) out += bloque('Criterios', '<ul>' + ex.criterios.map(function (c) { return '<li>' + c + '</li>'; }).join('') + '</ul>');

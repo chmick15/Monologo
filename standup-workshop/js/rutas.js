@@ -94,10 +94,20 @@ window.RUTAS.push(
 
   var V = {};
 
-  function progreso(rutaId, pasos) {
+  /* Un paso esta hecho si lo marcaste a mano O si su modulo ya esta validado
+     (todas las lecciones estudiadas): asi el % del camino y del menu crecen
+     con el trabajo real de las lecciones. */
+  function pasoHecho(rutaId, p) {
     var done = (STORE.data.rutas && STORE.data.rutas[rutaId]) || [];
-    var n = pasos.filter(function (p) { return done.indexOf(p.k) >= 0; }).length;
-    return { done: n, total: pasos.length, pct: pasos.length ? Math.round((n / pasos.length) * 100) : 0 };
+    if (done.indexOf(p.k) >= 0) return true;
+    if (p.tipo !== 'Herramienta' && p.ref && STORE.isModuloDone(p.ref)) return true;
+    return false;
+  }
+  function progreso(rutaId, pasos) {
+    var r = (window.RUTAS || []).filter(function (x) { return x.id === rutaId; })[0];
+    var lista = pasos || (r && r.pasos) || [];
+    var n = lista.filter(function (p) { return pasoHecho(rutaId, p); }).length;
+    return { done: n, total: lista.length, pct: lista.length ? Math.round((n / lista.length) * 100) : 0 };
   }
 
   function linkDe(p) {
@@ -126,8 +136,7 @@ window.RUTAS.push(
   }
 
   function siguientePaso(r) {
-    var done = (STORE.data.rutas && STORE.data.rutas[r.id]) || [];
-    return r.pasos.filter(function (x) { return done.indexOf(x.k) < 0; })[0] || null;
+    return r.pasos.filter(function (x) { return !pasoHecho(r.id, x); })[0] || null;
   }
 
   function tarjetaActiva(r) {
@@ -215,9 +224,9 @@ window.RUTAS.push(
     }
     var pr = progreso(r.id, r.pasos);
     var filas = r.pasos.map(function (p) {
-      var done = ((STORE.data.rutas && STORE.data.rutas[r.id]) || []).indexOf(p.k) >= 0;
+      var done = pasoHecho(r.id, p);
       return '<div class="rt-paso' + (done ? ' done' : '') + '" id="paso-' + r.id + '-' + p.k + '">' +
-        '<button type="button" class="rt-check' + (done ? ' on' : '') + '" data-rpaso="' + r.id + '|' + p.k + '" aria-pressed="' + (done ? 'true' : 'false') + '" title="' + (done ? 'Paso completado' : 'Marcar paso completado') + '">' + (done ? '\uD83C\uDF99\uFE0F' : '\u25CB') + '</button>' +
+        '<button type="button" class="rt-check' + (done ? ' on' : '') + '" data-rpaso="' + r.id + '|' + p.k + '" aria-pressed="' + (done ? 'true' : 'false') + '" title="' + (done ? 'Paso completado' : 'Marcar paso completado') + '">' + (done ? '\u2705' : '\u25CB') + '</button>' +
         '<div class="rt-paso-body">' +
         '<p class="rt-paso-kicker">' + p.tipo + '</p>' +
         '<h4><a href="' + linkDe(p) + '">' + p.titulo + '</a></h4>' +
@@ -234,9 +243,14 @@ window.RUTAS.push(
       '<header class="page-head"><p class="page-kicker"><a href="#/rutas">← Caminos</a></p>' +
       '<h2>' + r.emoji + ' ' + r.titulo + '</h2>' +
       '<p class="page-sub">' + r.sub + ' <em>' + r.duracion + '</em>. ' + r.paraQuien + '</p></header>' +
-      '<section class="section"><h3>Progreso: ' + pr.done + ' de ' + pr.total + '</h3><div class="section-body">' +
+      '<section class="section"><h3>Resumen del camino: ' + pr.done + ' de ' + pr.total + ' pasos (' + pr.pct + ' %)</h3><div class="section-body">' +
       '<div class="rt-bar big" role="progressbar" aria-valuenow="' + pr.pct + '" aria-valuemin="0" aria-valuemax="100"><div class="rt-bar-in" style="width:' + pr.pct + '%"></div></div>' +
-      '<div class="nb-actions rt-head-actions">' + btnSeguir(r) + (siguientePaso(r) ? '<span class="muted">Siguiente paso: ' + UTIL.esc(siguientePaso(r).titulo) + '</span>' : '<span class="muted">\u00a1Camino completo, bravo!</span>') + '</div>' +
+      '<div class="nb-actions rt-head-actions">' + btnSeguir(r) + (siguientePaso(r) ? '<span class="muted">Dónde estás, siguiente paso: ' + UTIL.esc(siguientePaso(r).titulo) + '</span>' : '<span class="muted">\u00a1Camino completo, bravo!</span>') + '</div>' +
+      '<p class="muted rt-sum-tit">Sommaire del camino (clic para saltar al paso):</p>' +
+      '<div class="rt-sumario">' + r.pasos.map(function (p2, i2) {
+        var d2 = pasoHecho(r.id, p2);
+        return '<a class="rt-sum-chip' + (d2 ? ' done' : '') + '" href="#paso-' + r.id + '-' + p2.k + '" title="' + UTIL.esc(p2.titulo) + '">' + (d2 ? '\u2705' : (i2 + 1)) + '</a>';
+      }).join('') + '</div>' +
       (esActiva(r.id) ? '' : '<p class="muted">Este camino no está en tus caminos activos: puedes consultarlo igualmente, o seguirlo para verlo en el men\u00fa.</p>') +
       '</div></section>' +
       '<div class="rt-lista">' + filas + '</div>' +
@@ -259,7 +273,16 @@ window.RUTAS.push(
         var parts = this.getAttribute('data-rpaso').split('|');
         var arr = (STORE.data.rutas && STORE.data.rutas[parts[0]]) || [];
         var y = window.scrollY || 0;
-        STORE.rutaPaso(parts[0], parts[1], arr.indexOf(parts[1]) < 0);
+        var marcando = arr.indexOf(parts[1]) < 0;
+        STORE.rutaPaso(parts[0], parts[1], marcando);
+        if (marcando) {
+          var paso = r.pasos.filter(function (x) { return x.k === parts[1]; })[0];
+          var otros = paso && paso.tipo !== 'Herramienta' && paso.ref ? (window.RUTAS || []).filter(function (o) {
+            if (o.id === r.id) return false;
+            return o.pasos.some(function (q) { return q.tipo !== 'Herramienta' && q.ref === paso.ref && pasoHecho(o.id, q); });
+          }) : [];
+          if (otros.length) UTIL.toast('\uD83E\uDDBE Nanard: este paso ya está validado en «' + otros[0].titulo + '». Puedes revalidarlo aquí: cada camino guarda su propio progreso para seguir su cronología.');
+        }
         V.renderRuta(arg, view, actions);
         if (window.APP && window.APP.injectNavCaminos) window.APP.injectNavCaminos();
         window.scrollTo(0, y);

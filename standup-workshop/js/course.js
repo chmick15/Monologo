@@ -207,7 +207,13 @@
       if (badge && vals === m.secciones.length) {
         badge.className = 'chip chip-mod-ok';
         badge.textContent = '\u2713 Módulo validado: todas las lecciones estudiadas';
-        UTIL.toast('Módulo validado: todas las lecciones estudiadas. Haz sus ejercicios (despliega cada lección o baja a la parte práctica) y vuelve al sumario de tu camino para ver qué te queda.');
+        if (!STORE.isModuloDone(m.id)) {
+          STORE.toggleModuloDone(m.id);
+          var modBtn = view.querySelector('[data-mod-done]');
+          if (modBtn) modBtn.textContent = '\u2713 Módulo estudiado (clic para desmarcar)';
+          if (window.APP && window.APP.injectNavCaminos) window.APP.injectNavCaminos();
+          UTIL.toast('\u2705 Módulo validado: todas las lecciones estudiadas. Tu camino y el menú ya muestran el paso con el \u2705 (haz también sus ejercicios).');
+        }
       }
     }
     botones.forEach(function (cb) {
@@ -221,6 +227,7 @@
         }
         actualizarProgresoLecciones();
         if (window.APP) window.APP.refreshProgress();
+        if (window.APP && window.APP.injectNavCaminos) window.APP.injectNavCaminos();
       });
     });
     var modDone = view.querySelector('[data-mod-done]');

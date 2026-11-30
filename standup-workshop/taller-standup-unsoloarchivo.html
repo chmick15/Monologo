@@ -1683,6 +1683,7 @@ body.tema-oscuro .term-popup-card { background: var(--bg-card); }
 body.tema-oscuro .gl-hl { background: #6b5416; color: #ffe9a8; }
 
 .nb-toolbar {
+  flex-direction: row;
   display: flex;
   flex-wrap: wrap;
   gap: .6rem;
@@ -1876,6 +1877,55 @@ body.tema-oscuro .nav-paso-tick { color: #7ed491; }
 body.tema-oscuro .nivel-bar { border-color: var(--line-strong); }
 .onb-saltar { margin-top: .8rem; }
 .onb-saltar a { color: var(--muted); }
+
+/* ---------- Turno 23: infobulles Nanard, topbar sombre, ajustes, caminos, textos, picker set list ---------- */
+body.tema-oscuro .topbar { background: rgba(31,24,38,.94); border-bottom-color: var(--line-strong); }
+body.tema-oscuro .topbar-user { color: var(--ink); }
+.topbar-user { font-weight: 700; font-size: .85rem; white-space: nowrap; }
+
+.nanard-tip { position: relative; display: inline-flex; align-items: center; margin-left: .35rem; cursor: help; vertical-align: middle; }
+.nanard-tip .beret-svg { width: 18px; height: 13px; flex: 0 0 auto; opacity: .85; }
+.nanard-tip:hover .beret-svg, .nanard-tip:focus .beret-svg { opacity: 1; }
+.nanard-tip-txt {
+  position: absolute; left: 0; top: calc(100% + 6px); z-index: 60;
+  width: min(78vw, 300px); padding: .55rem .7rem; border-radius: 10px;
+  background: var(--bg-card); color: var(--ink); border: 1px solid var(--line-strong);
+  box-shadow: 0 6px 18px rgba(0,0,0,.18); font-size: .82rem; line-height: 1.45; font-weight: 400;
+  display: none; text-align: left;
+}
+.nanard-tip:hover .nanard-tip-txt, .nanard-tip:focus .nanard-tip-txt, .nanard-tip:focus-within .nanard-tip-txt { display: block; }
+body.tema-oscuro .nanard-tip-txt { box-shadow: 0 6px 18px rgba(0,0,0,.55); }
+
+.pass-wrap { display: inline-flex; gap: .4rem; align-items: center; width: 100%; }
+.pass-wrap input { flex: 1; }
+.perfil-actual { margin: .4rem 0 .8rem; font-size: .92rem; }
+.perfil-actual .chip-candado { margin-left: .5rem; }
+
+.rt-sumario { display: flex; flex-wrap: wrap; gap: .35rem; margin: .5rem 0 .2rem; }
+.rt-sum-tit { font-weight: 600; margin: .6rem 0 .2rem; }
+.rt-sum-chip {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 2rem; padding: .18rem .45rem; border-radius: 8px; text-decoration: none;
+  background: var(--bg-inset); border: 1px solid var(--line); font-size: .8rem; color: var(--ink);
+}
+.rt-sum-chip:hover { border-color: var(--accent-line); }
+.rt-sum-chip.done { background: #e2f5e6; border-color: #4caf7d; color: #1c5c33; font-weight: 700; }
+body.tema-oscuro .rt-sum-chip.done { background: #1d3a28; border-color: #4caf7d; color: #a9e8bd; }
+
+.bit-checks { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: .5rem; }
+.bit-check-det summary, .tx-resumen > summary { cursor: pointer; }
+.tx-resumen { margin: .6rem 0; }
+.tx-resumen > summary { font-weight: 600; }
+.bit-check-res { display: flex; flex-direction: column; gap: .15rem; font-size: .85rem; }
+.bit-check-res > span { display: block; }
+.bit-check-res b { color: var(--accent-line); }
+
+.sl-pick-grupo { margin: .7rem 0 1rem; }
+.sl-pick-grupo > summary { cursor: pointer; font-weight: 700; margin-bottom: .4rem; }
+.sl-pick-item { border: 1px solid var(--line); border-radius: 10px; padding: .45rem .7rem; margin: .4rem 0; background: var(--bg-inset); }
+.sl-pick-item > summary { cursor: pointer; font-weight: 600; }
+.sl-pick-item .sl-consigna { margin: .3rem 0; }
+.modal-box-wide { width: min(92vw, 760px); max-height: 84vh; overflow: auto; }
 </style>
 </head>
 <body>
@@ -1899,6 +1949,7 @@ body.tema-oscuro .nivel-bar { border-color: var(--line-strong); }
   </a>
   <div class="topbar-tools">
     <button id="btn-buscar" class="btn btn-ghost btn-sm" type="button">🔍 Buscar</button>
+    <span id="topbar-user" class="topbar-user" hidden></span>
     <span id="save-indicator" class="save-indicator" role="status" aria-live="polite">Guardado</span>
   </div>
 </header>
@@ -7338,7 +7389,13 @@ window.EJ_SECCION = {
       if (badge && vals === m.secciones.length) {
         badge.className = 'chip chip-mod-ok';
         badge.textContent = '\u2713 Módulo validado: todas las lecciones estudiadas';
-        UTIL.toast('Módulo validado: todas las lecciones estudiadas. Haz sus ejercicios (despliega cada lección o baja a la parte práctica) y vuelve al sumario de tu camino para ver qué te queda.');
+        if (!STORE.isModuloDone(m.id)) {
+          STORE.toggleModuloDone(m.id);
+          var modBtn = view.querySelector('[data-mod-done]');
+          if (modBtn) modBtn.textContent = '\u2713 Módulo estudiado (clic para desmarcar)';
+          if (window.APP && window.APP.injectNavCaminos) window.APP.injectNavCaminos();
+          UTIL.toast('\u2705 Módulo validado: todas las lecciones estudiadas. Tu camino y el menú ya muestran el paso con el \u2705 (haz también sus ejercicios).');
+        }
       }
     }
     botones.forEach(function (cb) {
@@ -7352,6 +7409,7 @@ window.EJ_SECCION = {
         }
         actualizarProgresoLecciones();
         if (window.APP) window.APP.refreshProgress();
+        if (window.APP && window.APP.injectNavCaminos) window.APP.injectNavCaminos();
       });
     });
     var modDone = view.querySelector('[data-mod-done]');
@@ -8148,6 +8206,12 @@ window.EJ_SECCION = {
     { t: 'Cronolog\u00eda al rev\u00e9s', e: 'Empezar por el final: \u00abenterramos a mi madre con un cupone\u00f3n premiado. Te explico c\u00f3mo llegamos ah\u00ed\u00bb.' },
     { t: 'Persona esc\u00e9nica', e: 'Contarlo como lo contar\u00eda tu persona: con su actitud, su vocabulario y su contradicci\u00f3n central. Ese filtro ya es un \u00e1ngulo.' }
   ];
+  /* ---------- Infobulle de Nanard: guide la question sans llenar el campo ---------- */
+  function nanardTip(txt) {
+    var b = window.NANARD ? NANARD.beretSVG(16) : '';
+    return '<span class="nanard-tip" tabindex="0">' + b +
+      '<span class="nanard-tip-txt" role="tooltip">' + txt + '</span></span>';
+  }
   function anguloEjemplosHTML(inputId) {
     return '<div class="angulo-ej"><p class="muted">Ejemplos de Nanard para el \u00e1ngulo (clic para copiarlo al campo):</p><div class="tec-grid">' +
       ANGULO_EJEMPLOS.map(function (a, i) {
@@ -8414,12 +8478,12 @@ window.EJ_SECCION = {
       '<label>Título<input id="idea-titulo" type="text" placeholder="Mi madre y los cupones"></label>' +
       '<label>Tema<input id="idea-tema" type="text" placeholder="Familia, dinero, vecinos…"></label>' +
       '</div>' +
-      '<label>Idea original<textarea id="idea-idea" rows="3" placeholder="Describe la idea tal como se te ha ocurrido."></textarea></label>' +
+      '<label>Idea original' + nanardTip('Describe la idea tal como te llegó, sin pulir: hoy capturas materia prima, no chistes.') + '<textarea id="idea-idea" rows="3"></textarea></label>' +
       '<div class="form-grid">' +
-      '<label>Observación<textarea id="idea-obs" rows="2" placeholder="Qué he visto exactamente."></textarea></label>' +
-      '<label>Opinión<textarea id="idea-opinion" rows="2" placeholder="Qué pienso de eso, sin rodeos."></textarea></label>' +
+      '<label>Observación' + nanardTip('El hecho real y concreto: quién, dónde, qué hizo exactamente. Sin hecho real no hay material (Carter).') + '<textarea id="idea-obs" rows="2"></textarea></label>' +
+      '<label>Opinión' + nanardTip('Tu postura con tensión: lo que defiendes aunque moleste. Sin opinión, solo hay información.') + '<textarea id="idea-opinion" rows="2"></textarea></label>' +
       '</div>' +
-      '<label>Ángulo<textarea id="idea-angulo" rows="2" placeholder="Desde qué perspectiva lo contaría."></textarea></label>' +
+      '<label>Ángulo' + nanardTip('La puerta de entrada inesperada: desde qué perspectiva lo contarías para que nadie la espere. Pulsa un ejemplo de abajo para partir de él.') + '<textarea id="idea-angulo" rows="2"></textarea></label>' +
       anguloEjemplosHTML('idea-angulo') +
       '<div class="form-grid">' +
       '<label>Estado' + selectEstadosId('idea-estado', 'Idea') + '</label>' +
@@ -8480,13 +8544,15 @@ window.EJ_SECCION = {
           '<label>Observación<textarea data-f="observacion" rows="2">' + UTIL.esc(it.observacion) + '</textarea></label>' +
           '<label>Opinión<textarea data-f="opinion" rows="2">' + UTIL.esc(it.opinion) + '</textarea></label>' +
           '</div>' +
-          '<label>Ángulo<textarea data-f="angulo" rows="2">' + UTIL.esc(it.angulo) + '</textarea></label>' +
+          '<label>Ángulo' + nanardTip('La puerta de entrada inesperada. Pide un ejemplo de abajo si te bloqueas.') + '<textarea id="ang-ed-idea-' + it.id + '" data-f="angulo" rows="2">' + UTIL.esc(it.angulo) + '</textarea></label>' +
+          anguloEjemplosHTML('ang-ed-idea-' + it.id) +
           '<div class="form-grid">' +
           '<label>Estado' + selectEstados(it.estado) + '</label>' +
           '<label>Etiquetas<input id="etq-ed-idea-' + it.id + '" data-f="etiquetas" type="text" list="etq-datalist" value="' + UTIL.esc((it.etiquetas || []).join(', ')) + '"></label>' +
           sugerenciasEtq('etq-ed-idea-' + it.id) +
-          '<div class="form-grid"><label>Persona escénica que la viviría<select data-f="personaId">' + (STORE.getPersonas() || []).map(function (per) { return '<option value="' + UTIL.esc(per.id) + '"' + (per.id === it.personaId ? ' selected' : '') + '>' + UTIL.esc(per.nombre) + '</option>'; }).join('') + '</select></label></div>' +
+          '<div class="form-grid"><label>Persona escénica que la viviría' + nanardTip('Si la idea la contará tu persona, elige aquí quién: el ángulo y la actitud salen de su ficha.') + '<select data-f="personaId">' + (STORE.getPersonas() || []).map(function (per) { return '<option value="' + UTIL.esc(per.id) + '"' + (per.id === it.personaId ? ' selected' : '') + '>' + UTIL.esc(per.nombre) + '</option>'; }).join('') + '</select></label></div>' +
           '</div>' +
+          '<div class="pj-ed-idea-' + it.id + '">' + personaJuegoHTML(it.personaId) + '</div>' +
           '<button type="button" class="btn btn-sm" data-save-edit>Guardar cambios</button>' +
           '<button type="button" class="btn btn-sm btn-ghost" data-cancel-edit>Cancelar</button>' +
           '</div></details>';
@@ -8497,6 +8563,10 @@ window.EJ_SECCION = {
         var editZone = card.querySelector('.edit-zone');
         card.querySelector('[data-edit]').addEventListener('click', function () { editZone.hidden = !editZone.hidden; });
         card.querySelector('[data-cancel-edit]').addEventListener('click', function () { editZone.hidden = true; });
+        card.querySelector('[data-f="personaId"]').addEventListener('change', function (e) {
+          var pj = card.querySelector('[class*="pj-ed-idea-"]');
+          if (pj) pj.innerHTML = personaJuegoHTML(e.target.value);
+        });
         card.querySelector('[data-save-edit]').addEventListener('click', function () {
           var campos = {};
           card.querySelectorAll('[data-f]').forEach(function (el) {
@@ -8523,6 +8593,8 @@ window.EJ_SECCION = {
       bindAnguloEjemplos(list);
       refrescarSugerencias(view);
     }
+
+    bindAnguloEjemplos(view);
 
     view.querySelector('#idea-persona').addEventListener('change', function (e) {
       view.querySelector('#idea-persona-info').innerHTML = e.target.value ? personaJuegoHTML(e.target.value) : '';
@@ -8605,24 +8677,24 @@ window.EJ_SECCION = {
       '</div>' +
       '<div id="ch-origen-existente" hidden><label>Idea origen' + selectOrigenIdeas('ch-origen', '') + '</label><div id="ch-idea-info"></div><div id="ch-evolucion" hidden></div></div>' +
       '<div id="ch-origen-nueva" hidden>' +
-      '<div class="form-grid"><label>Título de la idea<input id="ch-idea-titulo" type="text" placeholder="Si lo dejas vacío se usa la premisa"></label>' +
-      '<label>Tema<input id="ch-idea-tema" type="text" placeholder="Familia, trabajo, dinero…"></label></div>' +
-      '<label>La idea<textarea id="ch-idea-texto" rows="2"></textarea></label>' +
-      '<label>Observación<textarea id="ch-idea-obs" rows="2"></textarea></label>' +
-      '<label>Opinión<textarea id="ch-idea-opinion" rows="2"></textarea></label>' +
+      '<div class="form-grid"><label>Título de la idea' + nanardTip('Si lo dejas vacío se usa la premisa como título.') + '<input id="ch-idea-titulo" type="text"></label>' +
+      '<label>Tema' + nanardTip('El cajón del banco de ideas: familia, trabajo, dinero… Te servirá para filtrar después.') + '<input id="ch-idea-tema" type="text"></label></div>' +
+      '<label>La idea' + nanardTip('El hecho tal como te llegó: se guarda también en el banco, sin pulir.') + '<textarea id="ch-idea-texto" rows="2"></textarea></label>' +
+      '<label>Observación' + nanardTip('Qué viste exactamente: quién, dónde, qué hizo. Concreto, no general.') + '<textarea id="ch-idea-obs" rows="2"></textarea></label>' +
+      '<label>Opinión' + nanardTip('Lo que piensas de verdad, con tensión. De aquí sale la premisa del chiste.') + '<textarea id="ch-idea-opinion" rows="2"></textarea></label>' +
       '</div></fieldset>' +
       '<div class="form-grid"><label>Persona escénica que lo dice (elige primero: influye en todo)' + selectPersonas('ch-persona', '') + '</label></div>' +
       '<div id="ch-persona-info"></div>' +
-      '<label>Premisa<textarea id="ch-premisa" rows="2" placeholder="Pregunta 1: ¿qué opinas de verdad de esto? La premisa es la idea seria con tensión."></textarea></label>' +
-      '<label>Preparación (setup)<textarea id="ch-setup" rows="2" placeholder="Pregunta 2: ¿cómo cuentas la escena para crear expectativa? Solo lo necesario."></textarea></label>' +
-      '<label>Remate (punchline)<textarea id="ch-punch" rows="2" placeholder="Pregunta 3: ¿qué sorpresa rompe esa expectativa? Va al final, en la última palabra."></textarea></label>' +
+      '<label>Premisa' + nanardTip('Pregunta 1: ¿qué opinas de verdad de esto? La premisa es la idea seria con tensión; es la respuesta que el setup hará sonar.') + '<textarea id="ch-premisa" rows="2"></textarea></label>' +
+      '<label>Preparación (setup)' + nanardTip('Pregunta 2: ¿cómo cuentas la escena para crear expectativa? Solo lo necesario: cada palabra extra adelanta el remate.') + '<textarea id="ch-setup" rows="2"></textarea></label>' +
+      '<label>Remate (punchline)' + nanardTip('Pregunta 3: ¿qué sorpresa rompe esa expectativa? Va al final: la palabra del remate debe ser la última.') + '<textarea id="ch-punch" rows="2"></textarea></label>' +
       '<div class="form-grid">' +
-      '<label>Tags (remates extra)<textarea id="ch-tags" rows="2" placeholder="Segundo y tercer remate sobre la misma sorpresa."></textarea></label>' +
+      '<label>Tags (remates extra)' + nanardTip('Segundo y tercer remate sobre la MISMA sorpresa: no cambies el tema, aprieta la tuerca.') + '<textarea id="ch-tags" rows="2"></textarea></label>' +
       '<label>Técnica utilizada<input id="ch-tecnica" type="text" list="tecnicas-dl" placeholder="Elige de la lista o escribe la tuya"></label>' +
       '</div>' + tecnicaDatalist() + tecnicaPickerHTML('ch-tecnica', 'ch-tec-help') +
       '<div class="form-grid">' +
       '<label>Estado' + selectEstadosId('ch-estado', 'Idea') + '</label>' +
-      '<label>Notas<textarea id="ch-notas" rows="1" placeholder="Cómo sonó al leerlo en voz alta."></textarea></label>' +
+      '<label>Notas' + nanardTip('Léelo en voz alta y anota cómo sonó: donde te trabas, el público se traba.') + '<textarea id="ch-notas" rows="1"></textarea></label>' +
       '</div>' +
       '<div class="form-grid"><label>Etiquetas (reutilizables)' + etqInput('ch-etq', '') + '</label></div>' +
       sugerenciasEtq('ch-etq') + etqDatalist() +
@@ -8666,10 +8738,10 @@ window.EJ_SECCION = {
           '<button type="button" class="btn btn-sm btn-danger" data-del>🗑 Eliminar</button>' +
           '</div>' +
           '<div class="edit-zone" hidden>' +
-          '<label>Premisa<textarea data-f="premisa" rows="2">' + UTIL.esc(c.premisa) + '</textarea></label>' +
-          '<label>Setup<textarea data-f="setup" rows="2">' + UTIL.esc(c.setup) + '</textarea></label>' +
-          '<label>Punchline<textarea data-f="punchline" rows="2">' + UTIL.esc(c.punchline) + '</textarea></label>' +
-          '<label>Tags<textarea data-f="tags" rows="2">' + UTIL.esc(c.tags) + '</textarea></label>' +
+          '<label>Premisa' + nanardTip('Pregunta 1: ¿qué opinas de verdad? La idea seria con tensión.') + '<textarea data-f="premisa" rows="2">' + UTIL.esc(c.premisa) + '</textarea></label>' +
+          '<label>Setup' + nanardTip('Pregunta 2: cómo cuentas la escena para crear expectativa, sin adorno.') + '<textarea data-f="setup" rows="2">' + UTIL.esc(c.setup) + '</textarea></label>' +
+          '<label>Punchline' + nanardTip('Pregunta 3: la sorpresa que rompe la expectativa; su palabra va al final.') + '<textarea data-f="punchline" rows="2">' + UTIL.esc(c.punchline) + '</textarea></label>' +
+          '<label>Tags' + nanardTip('Más remates sobre la misma sorpresa: aprieta la tuerca, no cambies el tema.') + '<textarea data-f="tags" rows="2">' + UTIL.esc(c.tags) + '</textarea></label>' +
           '<div class="form-grid">' +
           '<label>T\u00e9cnica<input id="tec-ed-ch-' + c.id + '" data-f="tecnica" type="text" list="tecnicas-dl" value="' + UTIL.esc(c.tecnica) + '"></label>' +
           tecnicaPickerHTML('tec-ed-ch-' + c.id, 'tec-help-ed-ch-' + c.id) +
@@ -8731,7 +8803,7 @@ window.EJ_SECCION = {
       ev.hidden = false;
       if (it.personaId && !view.querySelector('#ch-persona').value) {
         view.querySelector('#ch-persona').value = it.personaId;
-        view.querySelector('#ch-persona-info').innerHTML = personaInfoHTML(it.personaId) + personaJuegoHTML(it.personaId);
+        view.querySelector('#ch-persona-info').innerHTML = personaJuegoHTML(it.personaId);
       }
       refrescarEvolucion(view);
     });
@@ -8750,7 +8822,7 @@ window.EJ_SECCION = {
     bindTecnicaPicker(view);
 
     view.querySelector('#ch-persona').addEventListener('change', function (e) {
-      view.querySelector('#ch-persona-info').innerHTML = e.target.value ? (personaInfoHTML(e.target.value) + personaJuegoHTML(e.target.value)) : '';
+      view.querySelector('#ch-persona-info').innerHTML = e.target.value ? personaJuegoHTML(e.target.value) : '';
     });
     view.querySelector('[data-ch-add]').addEventListener('click', function () {
       var p = view.querySelector('#ch-premisa').value.trim();
@@ -8847,18 +8919,18 @@ window.EJ_SECCION = {
       '<label>Título<input id="bit-titulo" type="text" placeholder="La mudanza"></label>' +
       '<label>Tema central<input id="bit-tema" type="text" placeholder="Mudanzas, desapego…"></label>' +
       '</div>' +
-      '<label>Premisa<textarea id="bit-premisa" rows="2" placeholder="Pregunta 1: \u00bfqu\u00e9 opinas de lo que has importado? La premisa del bit une todos los chistes."></textarea></label>' +
-      '<label>Texto completo<textarea id="bit-texto" rows="8" class="mono" placeholder="Pregunta 2: \u00bfen qu\u00e9 orden fluyen mejor? Escribe el bit tal como lo dir\u00edas en escena."></textarea></label>' +
+      '<label>Premisa' + nanardTip('Pregunta 1: ¿qué opinas de lo que has importado? La premisa del bit une todos los chistes bajo una sola opinión.') + '<textarea id="bit-premisa" rows="2"></textarea></label>' +
+      '<label>Texto completo' + nanardTip('Pregunta 2: ¿en qué orden fluyen mejor? Escribe el bit tal como lo dirías en escena: apertura, construcción, remate, tags.') + '<textarea id="bit-texto" rows="8" class="mono"></textarea></label>' +
       '<div class="form-grid">' +
-      '<label>Duración estimada (min)<input id="bit-duracion" type="number" step="0.5" min="0" placeholder="Se calcula por palabras"></label>' +
+      '<label>Duración estimada (min)' + nanardTip('Déjalo vacío: se calcula por palabras (~140/min + 30 % de risas).') + '<input id="bit-duracion" type="number" step="0.5" min="0"></label>' +
       '<label>Estado' + selectEstadosId('bit-estado', 'Idea') + '</label>' +
       '</div>' +
       '<div class="form-grid">' +
-      '<label>Punchlines<textarea id="bit-punch" rows="2" placeholder="Pregunta 3: \u00bfd\u00f3nde va el remate m\u00e1s fuerte? Guarda el mejor para el final."></textarea></label>' +
-      '<label>Tags<textarea id="bit-tags" rows="2"></textarea></label>' +
+      '<label>Punchlines' + nanardTip('Pregunta 3: ¿dónde va el remate más fuerte? Guarda el mejor para el final: el bit debe escalar.') + '<textarea id="bit-punch" rows="2"></textarea></label>' +
+      '<label>Tags' + nanardTip('Remates extra que lanzas tras el remate principal, sin cambiar el tema.') + '<textarea id="bit-tags" rows="2"></textarea></label>' +
       '</div>' +
-      '<label>Callbacks<textarea id="bit-callbacks" rows="2" placeholder="Pregunta 4: ¿qué eco de un chiste anterior puedes retomar al cierre? Eso es un callback."></textarea></label>' +
-      '<label>Frase de cierre general<textarea id="bit-cierre" rows="2" placeholder="Pregunta 5: ¿qué frase general cierra el bit y lo hace universal? Es la moraleja cómica: el remate que resume la opinión sin explicar el chiste."></textarea></label>' +
+      '<label>Callbacks' + nanardTip('Pregunta 4: ¿qué eco de un chiste anterior puedes retomar al cierre? Eso es un callback: el público premia la memoria compartida.') + '<textarea id="bit-callbacks" rows="2"></textarea></label>' +
+      '<label>Frase de cierre general' + nanardTip('Pregunta 5: ¿qué frase cierra el bit y lo hace universal? La moraleja cómica: resume tu opinión sin explicar el chiste.') + '<textarea id="bit-cierre" rows="2"></textarea></label>' +
       window.NANARD.box('2 · Construye el conjunto: cada remate debe acumular tensión para el siguiente. Ejemplo (mudanzas): setup «mi madre no tira nada» → remate «al final me mudé de madre». Tag: «todo llegó en la caja de frágil». Callback: cierra el show volviendo a la caja de frágil. Consejo: si un remate no suma, córtalo sin piedad — un bit no es una suma de chistes, es una escalera.') +
       '<div class="form-grid"><input type="hidden" id="bit-origen">' +
       '<label>Etiquetas (reutilizables)' + etqInput('bit-etq', '') + '</label></div>' +
@@ -8907,8 +8979,8 @@ window.EJ_SECCION = {
           '<label>Título<input data-f="titulo" type="text" value="' + UTIL.esc(b.titulo) + '"></label>' +
           '<label>Tema<input data-f="tema" type="text" value="' + UTIL.esc(b.tema) + '"></label>' +
           '</div>' +
-          '<label>Premisa<textarea data-f="premisa" rows="2">' + UTIL.esc(b.premisa) + '</textarea></label>' +
-          '<label>Texto completo<textarea data-f="texto" rows="8" class="mono">' + UTIL.esc(b.texto) + '</textarea></label>' +
+          '<label>Premisa' + nanardTip('La opinión única que une los chistes del bit.') + '<textarea data-f="premisa" rows="2">' + UTIL.esc(b.premisa) + '</textarea></label>' +
+          '<label>Texto completo' + nanardTip('Tal como lo dirías en escena: apertura, construcción, remate, tags.') + '<textarea data-f="texto" rows="8" class="mono">' + UTIL.esc(b.texto) + '</textarea></label>' +
           '<div class="form-grid">' +
           '<label>Duración (min)<input data-f="duracion" type="number" step="0.5" min="0" value="' + UTIL.esc(b.duracion) + '"></label>' +
           '<label>Estado' + selectEstados(b.estado) + '</label>' +
@@ -8917,8 +8989,8 @@ window.EJ_SECCION = {
           '<label>Punchlines<textarea data-f="punchlines" rows="2">' + UTIL.esc(b.punchlines) + '</textarea></label>' +
           '<label>Tags<textarea data-f="tags" rows="2">' + UTIL.esc(b.tags) + '</textarea></label>' +
           '</div>' +
-          '<label>Callbacks<textarea data-f="callbacks" rows="2">' + UTIL.esc(b.callbacks) + '</textarea></label>' +
-          '<label>Frase de cierre general<textarea data-f="cierre" rows="2">' + UTIL.esc(b.cierre || '') + '</textarea></label>' +
+          '<label>Callbacks' + nanardTip('Ecos de chistes anteriores para el cierre.') + '<textarea data-f="callbacks" rows="2">' + UTIL.esc(b.callbacks) + '</textarea></label>' +
+          '<label>Frase de cierre general' + nanardTip('La moraleja cómica: tu opinión sin explicar el chiste.') + '<textarea data-f="cierre" rows="2">' + UTIL.esc(b.cierre || '') + '</textarea></label>' +
           '<div class="form-grid"><label>Persona esc\u00e9nica que lo cuenta<select data-f="personaId">' + (STORE.getPersonas() || []).map(function (per) { return '<option value="' + UTIL.esc(per.id) + '"' + (per.id === b.personaId ? ' selected' : '') + '>' + UTIL.esc(per.nombre) + '</option>'; }).join('') + '</select></label></div>' +
           '<div class="form-grid"><label>Etiquetas<input id="etq-ed-bit-' + b.id + '" data-f="etiquetas" type="text" list="etq-datalist" value="' + UTIL.esc(etqDe(b).join(', ')) + '"></label></div>' +
           sugerenciasEtq('etq-ed-bit-' + b.id) +
@@ -8975,7 +9047,7 @@ window.EJ_SECCION = {
       });
     });
     view.querySelector('#bit-persona').addEventListener('change', function (e) {
-      view.querySelector('#bit-persona-info').innerHTML = e.target.value ? (personaInfoHTML(e.target.value) + personaJuegoHTML(e.target.value)) : '';
+      view.querySelector('#bit-persona-info').innerHTML = e.target.value ? personaJuegoHTML(e.target.value) : '';
     });
     bindSugerenciasEtq(view);
     bindTecnicaPicker(view);
@@ -9098,11 +9170,20 @@ window.EJ_SECCION = {
     if (!bs.length) return '<p class="muted">A\u00fan no tienes bits: crea alguno en Mis bits para poder componer textos a partir de ellos.</p>';
     return '<div class="bit-checks">' + bs.map(function (b) {
       var min = UTIL.words(b.texto) ? Math.round((UTIL.words(b.texto) / 140) * 1.3 * 10) / 10 : 0;
+      var per = personaNombre(b.personaId);
       return '<label class="bit-check"><input type="checkbox" value="' + b.id + '">' +
         '<span class="bit-check-body"><strong>' + UTIL.esc(b.titulo) + '</strong>' +
         '<span class="chip">' + min + ' min est.</span>' +
         '<span class="chip">' + UTIL.esc(b.estado) + '</span>' +
+        (per ? '<span class="chip chip-mod-ok">\uD83C\uDFAD ' + UTIL.esc(per) + '</span>' : '') +
         (b.premisa ? '<span class="muted bit-check-prev">' + UTIL.esc(String(b.premisa).slice(0, 100)) + '</span>' : '<span class="muted bit-check-prev">' + UTIL.esc(String(b.texto || '').slice(0, 100)) + '</span>') +
+        '<details class="bit-check-det"><summary>Ver resumen r\u00e1pido</summary><span class="bit-check-res">' +
+        (per ? '<span><strong>Personaje:</strong> ' + UTIL.esc(per) + '</span>' : '') +
+        (b.premisa ? '<span><strong>Narración:</strong> ' + UTIL.esc(String(b.premisa).slice(0, 140)) + '</span>' : '') +
+        (b.punchlines ? '<span><strong>Remate:</strong> ' + UTIL.esc(String(b.punchlines).split('\n')[0].slice(0, 120)) + '</span>' : '') +
+        (b.callbacks ? '<span><strong>Callbacks:</strong> ' + UTIL.esc(String(b.callbacks).slice(0, 100)) + '</span>' : '') +
+        ' <a href="#/bits">Editar este bit en Mis bits</a>' +
+        '</span></details>' +
         '</span></label>';
     }).join('') + '</div>';
   }
@@ -9177,7 +9258,7 @@ window.EJ_SECCION = {
     bindSugerenciasEtq(view);
     bindTecnicaPicker(view);
     view.querySelector('#tx-persona').addEventListener('change', function (e) {
-      view.querySelector('#tx-persona-info').innerHTML = e.target.value ? (personaInfoHTML(e.target.value) + personaJuegoHTML(e.target.value)) : '';
+      view.querySelector('#tx-persona-info').innerHTML = e.target.value ? personaJuegoHTML(e.target.value) : '';
     });
     view.querySelector('#tx-q').addEventListener('input', UTIL.debounce(function (e) {
       filtroQTx = normTxt(e.target.value.trim());
@@ -9381,7 +9462,15 @@ window.EJ_SECCION = {
       '<button type="button" class="btn" data-ed-save>Guardar nueva versión</button>' +
       '<button type="button" class="btn btn-ghost" data-ed-silencioso>Guardar sin crear versión (mismo contenido)</button>' +
       '</div></section>' +
-      '<section class="section comp-seccion"><h3>C\u00f3mo est\u00e1 construido el texto</h3><div class="section-body">' +
+      '<details class="section tx-resumen"' + ((t.resumen && (t.resumen.emocion || t.resumen.narracion || t.resumen.remate || t.resumen.organizacion)) ? ' open' : '') + '><summary><strong>Resumen rápido del texto (editable)</strong></summary><div class="section-body">' +
+      '<p class="muted">La ficha de una mirada: quién cuenta (la persona escénica de arriba), con qué emoción, qué historia avanza, cuál es el remate fuerte y cómo se organiza el conjunto. Se guarda con el texto.</p>' +
+      '<div class="form-grid">' +
+      '<label>Emoción / actitud dominante<input id="ed-res-emocion" type="text" value="' + UTIL.esc((t.resumen || {}).emocion || '') + '" placeholder="Ternura disfrazada de rabia…"></label>' +
+      '<label>Historia / narración<input id="ed-res-narracion" type="text" value="' + UTIL.esc((t.resumen || {}).narracion || '') + '" placeholder="Qué historia avanza de principio a fin"></label>' +
+      '<label>Remate fuerte<input id="ed-res-remate" type="text" value="' + UTIL.esc((t.resumen || {}).remate || '') + '" placeholder="El remate que cierra el texto"></label>' +
+      '<label>Organización<input id="ed-res-organizacion" type="text" value="' + UTIL.esc((t.resumen || {}).organizacion || '') + '" placeholder="1) apertura · 2) bits A-B · 3) callback final"></label>' +
+      '</div></div></details>' +
+      '<section class="section comp-seccion"><h3>Cómo está construido el texto</h3><div class="section-body">' +
       estructuraNanardHTML(t) +
       composicionHTML(t) +
       '</div></section>' +
@@ -9540,7 +9629,13 @@ window.EJ_SECCION = {
         estado: view.querySelector('.nb-form select').value,
         notas: view.querySelector('#ed-notas').value,
         personaId: view.querySelector('#ed-persona').value,
-        etiquetas: view.querySelector('#ed-etq').value.split(',').map(function (s) { return s.trim(); }).filter(Boolean)
+        etiquetas: view.querySelector('#ed-etq').value.split(',').map(function (s) { return s.trim(); }).filter(Boolean),
+        resumen: {
+          emocion: view.querySelector('#ed-res-emocion').value.trim(),
+          narracion: view.querySelector('#ed-res-narracion').value.trim(),
+          remate: view.querySelector('#ed-res-remate').value.trim(),
+          organizacion: view.querySelector('#ed-res-organizacion').value.trim()
+        }
       });
       var despues = STORE.data.textos.find(function (x) { return x.id === id; });
       if (despues.versiones.length > t.versiones.length) {
@@ -9563,7 +9658,13 @@ window.EJ_SECCION = {
         estado: view.querySelector('.nb-form select').value,
         notas: view.querySelector('#ed-notas').value,
         personaId: view.querySelector('#ed-persona').value,
-        etiquetas: view.querySelector('#ed-etq').value.split(',').map(function (s) { return s.trim(); }).filter(Boolean)
+        etiquetas: view.querySelector('#ed-etq').value.split(',').map(function (s) { return s.trim(); }).filter(Boolean),
+        resumen: {
+          emocion: view.querySelector('#ed-res-emocion').value.trim(),
+          narracion: view.querySelector('#ed-res-narracion').value.trim(),
+          remate: view.querySelector('#ed-res-remate').value.trim(),
+          organizacion: view.querySelector('#ed-res-organizacion').value.trim()
+        }
       });
       UTIL.toast('Guardado sin nueva versión.');
       N.renderTexto(id, view, actions);
@@ -10098,6 +10199,53 @@ window.EJ_SECCION = {
   var S = {};
   var PPM = 130;
 
+  /* ---------- Modal para elegir elementos viendo su contenido ---------- */
+  function escSL(ev) { if (ev.key === 'Escape') cerrarModalSL(); }
+  function cerrarModalSL() {
+    var ov = document.querySelector('.modal-overlay');
+    if (ov) ov.remove();
+    document.removeEventListener('keydown', escSL);
+  }
+  function abrirModalSL(html) {
+    cerrarModalSL();
+    var ov = document.createElement('div');
+    ov.className = 'modal-overlay';
+    ov.innerHTML = '<div class="modal-box modal-box-wide" role="dialog" aria-modal="true"><button type="button" class="modal-x" aria-label="Cerrar">\u2715</button><div class="modal-cuerpo">' + html + '</div></div>';
+    document.body.appendChild(ov);
+    ov.querySelector('.modal-x').addEventListener('click', cerrarModalSL);
+    ov.addEventListener('click', function (ev) { if (ev.target === ov) cerrarModalSL(); });
+    document.addEventListener('keydown', escSL);
+  }
+  function pickerModalHTML(cat) {
+    var GRUPOS = [
+      { key: 'bit', nombre: 'Bits', icono: '\uD83E\uDE95' },
+      { key: 'chiste', nombre: 'Chistes', icono: '\uD83C\uDFAF' },
+      { key: 'texto', nombre: 'Textos', icono: '\uD83D\uDCD3' },
+      { key: 'idea', nombre: 'Ideas', icono: '\uD83D\uDCA1' }
+    ];
+    var out = '<h3 class="tec-modal-t">Elegir elementos del cuaderno</h3>' +
+      '<p class="muted">Despliega cada elemento para ver cómo está construido (consigna, persona y contenido). Añádelo al set: después podrás escribir su nota y ajustar duración y energía sin tocar el original.</p>';
+    GRUPOS.forEach(function (g) {
+      var its = cat.map(function (c, i) { return { c: c, i: i }; }).filter(function (x) { return x.c.refType === g.key; });
+      if (!its.length) return;
+      out += '<details class="sl-pick-grupo" open><summary>' + g.icono + ' ' + g.nombre + ' (' + its.length + ')</summary><div class="sl-pick-lista">' +
+        its.map(function (x) {
+          var c = contenidoDe(x.c.refType, x.c.refId);
+          var per = c && c.personaId ? personaDe(c.personaId) : null;
+          var cuerpo = '';
+          if (per) cuerpo += '<p class="sl-prev-persona">\uD83C\uDFAD ' + UTIL.esc(per.nombre) + '</p>';
+          if (c && c.consigna) cuerpo += '<p class="sl-consigna"><strong>Consigna original:</strong> ' + UTIL.esc(c.consigna) + '</p>';
+          if (c) cuerpo += '<div class="sl-preview-texto">' + (cuerpoHTML(c) || '<p class="muted">(sin contenido escrito todavía)</p>') + '</div>';
+          else cuerpo += '<p class="muted">(sin contenido)</p>';
+          return '<details class="sl-pick-item"><summary>' + UTIL.esc(x.c.label) + '</summary>' +
+            '<div class="sl-preview-body">' + cuerpo +
+            '<div class="nb-actions"><button type="button" class="btn btn-sm" data-sl-pick-add="' + x.i + '">Añadir al set</button></div>' +
+            '</div></details>';
+        }).join('') + '</div></details>';
+    });
+    if (!cat.length) out += '<p class="muted">Tu cuaderno está vacío: crea ideas, chistes, bits o textos primero.</p>';
+    return out;
+  }
   function itemNuevo() {
     return { refId: '', refType: 'libre', titulo: '', duracionMin: 0, energia: 3, cierre: false };
   }
@@ -10411,6 +10559,7 @@ window.EJ_SECCION = {
       '</select><button type="button" class="btn" id="sl-add-cat">Añadir</button>' +
       '<input class="in" id="sl-libre" placeholder="O una línea libre (ej.: entradilla de bienvenida)">' +
       '<button type="button" class="btn btn-ghost" id="sl-add-libre">Añadir libre</button>' +
+      '<button type="button" class="btn" id="sl-add-modal">Elegir viendo el contenido</button>' +
       '</div></div></section>' +
       '<section class="section"><h3>Visión por categorías</h3><div class="section-body">' + visionCategoriasHTML(sl) + '</div></section>' +
       '<section class="section"><h3>Curva de energía</h3><div class="section-body">' + curvaEnergiaHTML(sl.items) + '</div></section>' +
@@ -10445,6 +10594,28 @@ window.EJ_SECCION = {
       it.titulo = v; it.refType = 'libre';
       persistir(function (s) { s.items.push(it); });
     });
+    view.querySelector('#sl-add-modal').addEventListener('click', function () {
+      abrirModalSL(pickerModalHTML(catalogo()));
+      bindPicker();
+    });
+    function bindPicker() {
+      var cuerpo = document.querySelector('.modal-cuerpo');
+      if (!cuerpo) return;
+      cuerpo.querySelectorAll('[data-sl-pick-add]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          var c = catalogo()[parseInt(b.getAttribute('data-sl-pick-add'), 10)];
+          if (!c) return;
+          var it = itemNuevo();
+          it.refType = c.refType; it.refId = c.refId; it.titulo = c.label.replace(/^[A-Za-z]+ · /, '');
+          if (c.duracionSugerida) it.duracionMin = c.duracionSugerida;
+          sl.items.push(it);
+          STORE.updateSetlist(sl.id, { items: sl.items });
+          UTIL.toast('Añadido al set: ' + c.label + '. Ajusta su nota, duración y energía en la lista.');
+          cerrarModalSL();
+          S.render(view, actions, sl.id);
+        });
+      });
+    }
     view.querySelectorAll('[data-subir]').forEach(function (btn) {
       btn.addEventListener('click', function () {
         var i = parseInt(btn.getAttribute('data-subir'), 10);
@@ -10939,10 +11110,20 @@ window.RUTAS.push(
 
   var V = {};
 
-  function progreso(rutaId, pasos) {
+  /* Un paso esta hecho si lo marcaste a mano O si su modulo ya esta validado
+     (todas las lecciones estudiadas): asi el % del camino y del menu crecen
+     con el trabajo real de las lecciones. */
+  function pasoHecho(rutaId, p) {
     var done = (STORE.data.rutas && STORE.data.rutas[rutaId]) || [];
-    var n = pasos.filter(function (p) { return done.indexOf(p.k) >= 0; }).length;
-    return { done: n, total: pasos.length, pct: pasos.length ? Math.round((n / pasos.length) * 100) : 0 };
+    if (done.indexOf(p.k) >= 0) return true;
+    if (p.tipo !== 'Herramienta' && p.ref && STORE.isModuloDone(p.ref)) return true;
+    return false;
+  }
+  function progreso(rutaId, pasos) {
+    var r = (window.RUTAS || []).filter(function (x) { return x.id === rutaId; })[0];
+    var lista = pasos || (r && r.pasos) || [];
+    var n = lista.filter(function (p) { return pasoHecho(rutaId, p); }).length;
+    return { done: n, total: lista.length, pct: lista.length ? Math.round((n / lista.length) * 100) : 0 };
   }
 
   function linkDe(p) {
@@ -10971,8 +11152,7 @@ window.RUTAS.push(
   }
 
   function siguientePaso(r) {
-    var done = (STORE.data.rutas && STORE.data.rutas[r.id]) || [];
-    return r.pasos.filter(function (x) { return done.indexOf(x.k) < 0; })[0] || null;
+    return r.pasos.filter(function (x) { return !pasoHecho(r.id, x); })[0] || null;
   }
 
   function tarjetaActiva(r) {
@@ -11060,9 +11240,9 @@ window.RUTAS.push(
     }
     var pr = progreso(r.id, r.pasos);
     var filas = r.pasos.map(function (p) {
-      var done = ((STORE.data.rutas && STORE.data.rutas[r.id]) || []).indexOf(p.k) >= 0;
+      var done = pasoHecho(r.id, p);
       return '<div class="rt-paso' + (done ? ' done' : '') + '" id="paso-' + r.id + '-' + p.k + '">' +
-        '<button type="button" class="rt-check' + (done ? ' on' : '') + '" data-rpaso="' + r.id + '|' + p.k + '" aria-pressed="' + (done ? 'true' : 'false') + '" title="' + (done ? 'Paso completado' : 'Marcar paso completado') + '">' + (done ? '\uD83C\uDF99\uFE0F' : '\u25CB') + '</button>' +
+        '<button type="button" class="rt-check' + (done ? ' on' : '') + '" data-rpaso="' + r.id + '|' + p.k + '" aria-pressed="' + (done ? 'true' : 'false') + '" title="' + (done ? 'Paso completado' : 'Marcar paso completado') + '">' + (done ? '\u2705' : '\u25CB') + '</button>' +
         '<div class="rt-paso-body">' +
         '<p class="rt-paso-kicker">' + p.tipo + '</p>' +
         '<h4><a href="' + linkDe(p) + '">' + p.titulo + '</a></h4>' +
@@ -11079,9 +11259,14 @@ window.RUTAS.push(
       '<header class="page-head"><p class="page-kicker"><a href="#/rutas">← Caminos</a></p>' +
       '<h2>' + r.emoji + ' ' + r.titulo + '</h2>' +
       '<p class="page-sub">' + r.sub + ' <em>' + r.duracion + '</em>. ' + r.paraQuien + '</p></header>' +
-      '<section class="section"><h3>Progreso: ' + pr.done + ' de ' + pr.total + '</h3><div class="section-body">' +
+      '<section class="section"><h3>Resumen del camino: ' + pr.done + ' de ' + pr.total + ' pasos (' + pr.pct + ' %)</h3><div class="section-body">' +
       '<div class="rt-bar big" role="progressbar" aria-valuenow="' + pr.pct + '" aria-valuemin="0" aria-valuemax="100"><div class="rt-bar-in" style="width:' + pr.pct + '%"></div></div>' +
-      '<div class="nb-actions rt-head-actions">' + btnSeguir(r) + (siguientePaso(r) ? '<span class="muted">Siguiente paso: ' + UTIL.esc(siguientePaso(r).titulo) + '</span>' : '<span class="muted">\u00a1Camino completo, bravo!</span>') + '</div>' +
+      '<div class="nb-actions rt-head-actions">' + btnSeguir(r) + (siguientePaso(r) ? '<span class="muted">Dónde estás, siguiente paso: ' + UTIL.esc(siguientePaso(r).titulo) + '</span>' : '<span class="muted">\u00a1Camino completo, bravo!</span>') + '</div>' +
+      '<p class="muted rt-sum-tit">Sommaire del camino (clic para saltar al paso):</p>' +
+      '<div class="rt-sumario">' + r.pasos.map(function (p2, i2) {
+        var d2 = pasoHecho(r.id, p2);
+        return '<a class="rt-sum-chip' + (d2 ? ' done' : '') + '" href="#paso-' + r.id + '-' + p2.k + '" title="' + UTIL.esc(p2.titulo) + '">' + (d2 ? '\u2705' : (i2 + 1)) + '</a>';
+      }).join('') + '</div>' +
       (esActiva(r.id) ? '' : '<p class="muted">Este camino no está en tus caminos activos: puedes consultarlo igualmente, o seguirlo para verlo en el men\u00fa.</p>') +
       '</div></section>' +
       '<div class="rt-lista">' + filas + '</div>' +
@@ -11104,7 +11289,16 @@ window.RUTAS.push(
         var parts = this.getAttribute('data-rpaso').split('|');
         var arr = (STORE.data.rutas && STORE.data.rutas[parts[0]]) || [];
         var y = window.scrollY || 0;
-        STORE.rutaPaso(parts[0], parts[1], arr.indexOf(parts[1]) < 0);
+        var marcando = arr.indexOf(parts[1]) < 0;
+        STORE.rutaPaso(parts[0], parts[1], marcando);
+        if (marcando) {
+          var paso = r.pasos.filter(function (x) { return x.k === parts[1]; })[0];
+          var otros = paso && paso.tipo !== 'Herramienta' && paso.ref ? (window.RUTAS || []).filter(function (o) {
+            if (o.id === r.id) return false;
+            return o.pasos.some(function (q) { return q.tipo !== 'Herramienta' && q.ref === paso.ref && pasoHecho(o.id, q); });
+          }) : [];
+          if (otros.length) UTIL.toast('\uD83E\uDDBE Nanard: este paso ya está validado en «' + otros[0].titulo + '». Puedes revalidarlo aquí: cada camino guarda su propio progreso para seguir su cronología.');
+        }
         V.renderRuta(arg, view, actions);
         if (window.APP && window.APP.injectNavCaminos) window.APP.injectNavCaminos();
         window.scrollTo(0, y);
@@ -11574,9 +11768,12 @@ window.RUTAS.push(
     if (ex.explicacion) out += bloque('Explicación', ex.explicacion);
     if (ex.consigna) out += bloque('Consigna', ex.consigna);
     if (ex.pasos) out += '<ol>' + ex.pasos.map(function (p) { return '<li>' + p + '</li>'; }).join('') + '</ol>';
-    if (ex.ejemplo) out += bloque('Ejemplos', '<ul>' + ex.ejemplo.map(function (e) {
-      return '<li><strong>' + UTIL.esc(e.label) + ':</strong> ' + e.text + '</li>';
-    }).join('') + '</ul>');
+    if (ex.ejemplo) {
+      if (Array.isArray(ex.ejemplo)) out += bloque('Ejemplos', '<ul>' + ex.ejemplo.map(function (e) {
+        return '<li><strong>' + UTIL.esc(e.label) + ':</strong> ' + e.text + '</li>';
+      }).join('') + '</ul>');
+      else out += bloque('Ejemplo', '<p>' + ex.ejemplo + '</p>');
+    }
     if (ex.variantes) out += bloque('Variantes', '<ul>' + ex.variantes.map(function (v) { return '<li>' + v + '</li>'; }).join('') + '</ul>');
     if (ex.consejos) out += bloque('Consejos', '<ul>' + ex.consejos.map(function (c) { return '<li>' + c + '</li>'; }).join('') + '</ul>');
     if (ex.criterios) out += bloque('Criterios', '<ul>' + ex.criterios.map(function (c) { return '<li>' + c + '</li>'; }).join('') + '</ul>');
@@ -12286,7 +12483,9 @@ window.RUTAS.push(
     slot.querySelectorAll('details.nav-camino').forEach(function (d, i) { prevOpen[i] = d.open; });
     slot.innerHTML = activas.map(function (r, ri) {
       var done = (STORE.data.rutas && STORE.data.rutas[r.id]) || [];
-      var hechos = r.pasos.filter(function (p) { return done.indexOf(p.k) >= 0; }).length;
+      var hechos = r.pasos.filter(function (p) {
+        return done.indexOf(p.k) >= 0 || (p.tipo !== 'Herramienta' && p.ref && STORE.isModuloDone(p.ref));
+      }).length;
       var pct = r.pasos.length ? Math.round((hechos / r.pasos.length) * 100) : 0;
       var activoEn = r.pasos.some(function (p) {
         var link = p.tipo === 'Herramienta' ? '#/' + p.ref : '#/modulo/' + p.ref;
@@ -12297,7 +12496,7 @@ window.RUTAS.push(
         ' <span class="chip nav-camino-pct">' + pct + ' %</span></summary><ul>' +
         r.pasos.map(function (p) {
           var link = p.tipo === 'Herramienta' ? '#/' + p.ref : '#/modulo/' + p.ref;
-          var on = done.indexOf(p.k) >= 0;
+          var on = done.indexOf(p.k) >= 0 || (p.tipo !== 'Herramienta' && p.ref && STORE.isModuloDone(p.ref));
           var activo = ('#/' + hash) === link || ('#' + hash) === link;
           return '<li><a href="' + link + '"' + (activo ? ' class="active"' : '') + '>' + (on ? '<span class="nav-paso-tick">\u2713</span> ' : '<span class="nav-paso-dot">\u00b7</span> ') + UTIL.esc(p.titulo) + '</a></li>';
         }).join('') + '</ul></details>';
@@ -12344,6 +12543,13 @@ window.RUTAS.push(
     if (track) track.setAttribute('aria-valuenow', pct);
   }
   A.refreshProgress = refreshProgress;
+  A.refreshTopbarUser = function () {
+    var el = document.getElementById('topbar-user');
+    if (!el) return;
+    var nom = STORE.data.perfil.nombre;
+    if (nom) { el.innerHTML = '🎤 ' + UTIL.esc(nom); el.hidden = false; }
+    else { el.hidden = true; }
+  };
 
   /* ================= Inicio ================= */
   var PLANES_TIEMPO = {
@@ -12534,6 +12740,7 @@ window.RUTAS.push(
       '<header class="page-head"><p class="page-kicker">Datos</p><h2>Ajustes y exportación</h2>' +
       '<p class="page-sub">Tus datos viven solo en este navegador (clave "sw:data" de localStorage). Exporta copias JSON con regularidad: si borras el historial del navegador, borras el taller.</p></header>' +
       '<section class="section"><h3>Mi perfil</h3><div class="section-body">' +
+      '<p class="perfil-actual">' + (STORE.data.perfil.nombre ? 'Perfil actual: <strong>' + UTIL.esc(STORE.data.perfil.nombre) + '</strong>' + (STORE.data.perfil.passHash ? ' · <span class="chip">candado activo</span>' : ' · <span class="chip">sin candado</span>') : 'Aún no hay perfil: escribe tu nombre y guarda.') + '</p>' +
       '<div class="form-grid">' +
       '<label>Nombre de comediante<input id="perfil-nombre" type="text" maxlength="60" value="' + UTIL.esc(STORE.data.perfil.nombre || '') + '" placeholder="Tu nombre o nombre artístico"></label>' +
       '<label>Consejero Nanard<select id="nanard-select">' +
@@ -12542,25 +12749,11 @@ window.RUTAS.push(
       '</select></label>' +
       '</div>' +
       '<div class="form-grid">' +
-      '<label>Contraseña local (opcional)<input id="perfil-pass" type="password" placeholder="' + (STORE.data.perfil.passHash ? 'Candado activo: escribe para cambiarla' : 'Sin candado: escribe una para activarlo') + '"></label>' +
+      '<label>Contraseña local (opcional)<span class="pass-wrap"><input id="perfil-pass" type="password" placeholder="' + (STORE.data.perfil.passHash ? 'Candado activo: escribe para cambiarla' : 'Sin candado: escribe una para activarlo') + '"><button type="button" class="btn btn-sm btn-ghost" data-pass-ver>Ver</button></span></label>' +
+      '<label>Repite la contraseña (solo si cambias)<span class="pass-wrap"><input id="perfil-pass2" type="password" placeholder="Igual que arriba, o déjalo vacío"><button type="button" class="btn btn-sm btn-ghost" data-pass-ver2>Ver</button></span></label>' +
       '</div>' +
       '<div class="nb-actions"><button type="button" class="btn" data-perfil-save>Guardar perfil</button></div>' +
       '<p class="muted">El perfil viaja dentro de tus copias: al exportarlo como archivo .nrd puedes abrir el taller en otro navegador con tu nombre, tus textos y tu progreso. La contraseña local es solo de este navegador: se guarda como hash y pide el taller al abrirlo (para quitarla, deja el campo vacío y guarda).</p>' +
-      '</div></section>' +
-      '<section class="section"><h3>Copias de seguridad JSON</h3><div class="section-body">' +
-      '<p>La copia incluye todo: respuestas de ejercicios, ideas, chistes, bits, textos con sus versiones, personas escénicas, sets, progreso y favoritos.</p>' +
-      '<div class="nb-actions">' +
-      '<button type="button" class="btn" data-export-json>⬇ Exportar copia JSON</button>' +
-      '<label class="btn btn-ghost" style="cursor:pointer">⬆ Importar copia JSON' +
-      '<input type="file" id="import-file" accept=".json,application/json" hidden></label>' +
-      '</div>' +
-      '<div class="form-grid" style="margin-top:8px">' +
-      '<label>Modo de importación<select id="import-mode">' +
-      '<option value="merge">Fusionar (añade lo nuevo, evita duplicados)</option>' +
-      '<option value="replace">Reemplazar (borra lo actual)</option>' +
-      '</select></label>' +
-      '</div>' +
-      '<p class="muted" id="import-info"></p>' +
       '</div></section>' +
       '<section class="section"><h3>Perfil portátil (.nrd)</h3><div class="section-body">' +
       '<p>Un archivo <code>.nrd</code> lleva TODO el taller dentro y puede ir protegido con una frase contraseña (cifrado simple, ideal para compartirlo o guardarlo en la nube sin dejarlo en claro). Para abrirlo, impórtalo en cualquier navegador con esta misma app.</p>' +
@@ -12569,6 +12762,13 @@ window.RUTAS.push(
       '<label class="btn btn-ghost" style="cursor:pointer">⬆ Abrir perfil .nrd' +
       '<input type="file" id="import-nrd" accept=".nrd,.json,application/json" hidden></label>' +
       '</div>' +
+      '<div class="form-grid" style="margin-top:8px">' +
+      '<label>Modo de importación<select id="import-mode">' +
+      '<option value="merge">Fusionar (añade lo nuevo, evita duplicados)</option>' +
+      '<option value="replace">Reemplazar (borra lo actual)</option>' +
+      '</select></label>' +
+      '</div>' +
+      '<p class="muted" id="import-info"></p>' +
       '<p class="muted">Si pusiste frase contraseña al exportar, te la pedirá al abrir. Sin frase, el archivo es legible como JSON normal.</p>' +
       '</div></section>' +
       '<section class="section"><h3>Apariencia</h3><div class="section-body">' +
@@ -12599,11 +12799,22 @@ window.RUTAS.push(
       '<p class="muted">Pide doble confirmación. Exporta antes si no estás seguro.</p>' +
       '</div></section>';
 
+    viewEl.querySelectorAll('[data-pass-ver], [data-pass-ver2]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var inp = b.parentNode.querySelector('input');
+        if (!inp) return;
+        inp.type = inp.type === 'password' ? 'text' : 'password';
+        b.textContent = inp.type === 'password' ? 'Ver' : 'Ocultar';
+      });
+    });
     viewEl.querySelector('[data-perfil-save]').addEventListener('click', function () {
       var nom = viewEl.querySelector('#perfil-nombre').value.trim();
       var pass = viewEl.querySelector('#perfil-pass').value;
+      var pass2 = viewEl.querySelector('#perfil-pass2').value;
+      if (pass && pass !== pass2) { UTIL.toast('Las contraseñas no coinciden: escríbelas iguales (o deja las dos vacías).', 'err'); return; }
       STORE.setContrasena(pass || null);
       STORE.guardarPerfil(nom);
+      A.refreshTopbarUser();
       UTIL.toast(nom ? 'Perfil guardado: hola, ' + nom + '.' : 'Perfil guardado.');
     });
     viewEl.querySelector('#nanard-select').addEventListener('change', function (e) {
@@ -12661,20 +12872,6 @@ window.RUTAS.push(
       nrdInput.value = '';
     });
 
-    viewEl.querySelector('[data-export-json]').addEventListener('click', function () {
-      var blob = new Blob([STORE.exportJSON()], { type: 'application/json' });
-      var url = URL.createObjectURL(blob);
-      var a = document.createElement('a');
-      a.href = url;
-      var fecha = new Date().toISOString().slice(0, 10);
-      a.download = 'taller-standup-copia-' + fecha + '.json';
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
-      UTIL.toast('Copia JSON descargada.');
-    });
-
     function aplicarImport(jsonTexto, modo, info) {
       var v = STORE.validateJSON(jsonTexto);
       if (!v.ok) {
@@ -12696,38 +12893,6 @@ window.RUTAS.push(
         info.textContent = '❌ ' + res.error;
       }
     }
-
-    var fileInput = viewEl.querySelector('#import-file');
-    fileInput.addEventListener('change', function () {
-      var file = fileInput.files[0];
-      if (!file) return;
-      var reader = new FileReader();
-      reader.onload = function () {
-        var texto = String(reader.result);
-        var v = STORE.validateJSON(texto);
-        var info = viewEl.querySelector('#import-info');
-        if (!v.ok) {
-          info.textContent = '❌ ' + v.error;
-          UTIL.toast(v.error, 'err');
-          return;
-        }
-        var modo = viewEl.querySelector('#import-mode').value;
-        var r = v.resumen;
-        var msg = 'Copia válida: ' + r.ideas + ' ideas, ' + r.chistes + ' chistes, ' + r.bits + ' bits, ' + r.textos + ' textos, ' + r.ejercicios + ' ejercicios con datos. ';
-        if (modo === 'replace' && !window.confirm(msg + 'Se REEMPLAZARÁ todo tu contenido actual. ¿Continuar?')) return;
-        if (modo === 'merge' && !window.confirm(msg + 'Se fusionará con tu contenido actual evitando duplicados. ¿Continuar?')) return;
-        var res = STORE.importJSON(texto, modo);
-        if (res.ok) {
-          UTIL.toast('Importación completada.');
-          info.textContent = '✅ Importación completada (' + (modo === 'replace' ? 'reemplazo' : 'fusión') + ').';
-          refreshProgress();
-        } else {
-          UTIL.toast(res.error, 'err');
-          info.textContent = '❌ ' + res.error;
-        }
-      };
-      reader.readAsText(file);
-    });
 
     viewEl.querySelector('#tema-select').addEventListener('change', function () {
       STORE.data.ajustes.tema = this.value === 'oscuro' ? 'oscuro' : 'claro';
@@ -13114,6 +13279,7 @@ window.RUTAS.push(
     window.addEventListener('hashchange', route);
     route();
     refreshProgress();
+    A.refreshTopbarUser();
     var splash = document.getElementById('splash');
     if (splash) {
       splash.classList.add('splash-out');
@@ -13216,7 +13382,8 @@ window.RUTAS.push(
       '</div>' +
       '<div id="onb-crear-form" hidden>' +
       '<label>¿Cómo te llama el escenario?<input id="onb-nombre" type="text" placeholder="Tu nombre o nombre artístico" maxlength="60"></label>' +
-      '<label>Contraseña local (opcional)<input id="onb-pass" type="password" placeholder="Deja vacío si no quieres candado en este navegador"></label>' +
+      '<label>Contraseña local (opcional)<span class="pass-wrap"><input id="onb-pass" type="password" placeholder="Deja vacío si no quieres candado en este navegador"><button type="button" class="btn btn-sm btn-ghost" id="onb-pass-ver">Ver</button></span></label>' +
+      '<label>Repite la contraseña<span class="pass-wrap"><input id="onb-pass2" type="password" placeholder="La misma de arriba (o las dos vacías)"><button type="button" class="btn btn-sm btn-ghost" id="onb-pass-ver2">Ver</button></span></label>' +
       '<p class="muted">La contraseña vive solo en este navegador (se guarda como hash local, nunca en claro) y pide el taller al abrirlo. Si la olvidas podrás quitar el candado sin perder tu material. Puedes dejarlo todo vacío y cambiarlo después en Ajustes.</p>' +
       '<button type="button" class="btn" id="onb-empezar">Empezar a escribir</button>' +
       '</div>' +
@@ -13250,13 +13417,24 @@ window.RUTAS.push(
     function empezar() {
       STORE.guardarPerfil(input.value.trim());
       var pass = ov.querySelector('#onb-pass').value;
+      var pass2 = ov.querySelector('#onb-pass2').value;
+      if (pass && pass !== pass2) { UTIL.toast('Las contraseñas no coinciden: escríbelas iguales, o deja las dos vacías.', 'err'); return; }
       if (pass) { STORE.setContrasena(pass); }
+      A.refreshTopbarUser();
       ov.remove();
       showTourNanard();
       UTIL.toast('Perfil creado' + (pass ? ' con candado local.' : '') + ' Empieza por Caminos o pulsa 🎤 Sorpréndeme.');
     }
     ov.querySelector('#onb-empezar').addEventListener('click', empezar);
     input.addEventListener('keydown', function (e) { if (e.key === 'Enter') empezar(); });
+    ov.querySelectorAll('#onb-pass-ver, #onb-pass-ver2').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var inp = b.parentNode.querySelector('input');
+        if (!inp) return;
+        inp.type = inp.type === 'password' ? 'text' : 'password';
+        b.textContent = inp.type === 'password' ? 'Ver' : 'Ocultar';
+      });
+    });
     ov.querySelector('#onb-saltar').addEventListener('click', function (e) {
       e.preventDefault();
       STORE.data.perfil.vistoOnboarding = true;

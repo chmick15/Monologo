@@ -285,6 +285,12 @@
     { t: 'Cronolog\u00eda al rev\u00e9s', e: 'Empezar por el final: \u00abenterramos a mi madre con un cupone\u00f3n premiado. Te explico c\u00f3mo llegamos ah\u00ed\u00bb.' },
     { t: 'Persona esc\u00e9nica', e: 'Contarlo como lo contar\u00eda tu persona: con su actitud, su vocabulario y su contradicci\u00f3n central. Ese filtro ya es un \u00e1ngulo.' }
   ];
+  /* ---------- Infobulle de Nanard: guide la question sans llenar el campo ---------- */
+  function nanardTip(txt) {
+    var b = window.NANARD ? NANARD.beretSVG(16) : '';
+    return '<span class="nanard-tip" tabindex="0">' + b +
+      '<span class="nanard-tip-txt" role="tooltip">' + txt + '</span></span>';
+  }
   function anguloEjemplosHTML(inputId) {
     return '<div class="angulo-ej"><p class="muted">Ejemplos de Nanard para el \u00e1ngulo (clic para copiarlo al campo):</p><div class="tec-grid">' +
       ANGULO_EJEMPLOS.map(function (a, i) {
@@ -551,12 +557,12 @@
       '<label>Título<input id="idea-titulo" type="text" placeholder="Mi madre y los cupones"></label>' +
       '<label>Tema<input id="idea-tema" type="text" placeholder="Familia, dinero, vecinos…"></label>' +
       '</div>' +
-      '<label>Idea original<textarea id="idea-idea" rows="3" placeholder="Describe la idea tal como se te ha ocurrido."></textarea></label>' +
+      '<label>Idea original' + nanardTip('Describe la idea tal como te llegó, sin pulir: hoy capturas materia prima, no chistes.') + '<textarea id="idea-idea" rows="3"></textarea></label>' +
       '<div class="form-grid">' +
-      '<label>Observación<textarea id="idea-obs" rows="2" placeholder="Qué he visto exactamente."></textarea></label>' +
-      '<label>Opinión<textarea id="idea-opinion" rows="2" placeholder="Qué pienso de eso, sin rodeos."></textarea></label>' +
+      '<label>Observación' + nanardTip('El hecho real y concreto: quién, dónde, qué hizo exactamente. Sin hecho real no hay material (Carter).') + '<textarea id="idea-obs" rows="2"></textarea></label>' +
+      '<label>Opinión' + nanardTip('Tu postura con tensión: lo que defiendes aunque moleste. Sin opinión, solo hay información.') + '<textarea id="idea-opinion" rows="2"></textarea></label>' +
       '</div>' +
-      '<label>Ángulo<textarea id="idea-angulo" rows="2" placeholder="Desde qué perspectiva lo contaría."></textarea></label>' +
+      '<label>Ángulo' + nanardTip('La puerta de entrada inesperada: desde qué perspectiva lo contarías para que nadie la espere. Pulsa un ejemplo de abajo para partir de él.') + '<textarea id="idea-angulo" rows="2"></textarea></label>' +
       anguloEjemplosHTML('idea-angulo') +
       '<div class="form-grid">' +
       '<label>Estado' + selectEstadosId('idea-estado', 'Idea') + '</label>' +
@@ -617,13 +623,15 @@
           '<label>Observación<textarea data-f="observacion" rows="2">' + UTIL.esc(it.observacion) + '</textarea></label>' +
           '<label>Opinión<textarea data-f="opinion" rows="2">' + UTIL.esc(it.opinion) + '</textarea></label>' +
           '</div>' +
-          '<label>Ángulo<textarea data-f="angulo" rows="2">' + UTIL.esc(it.angulo) + '</textarea></label>' +
+          '<label>Ángulo' + nanardTip('La puerta de entrada inesperada. Pide un ejemplo de abajo si te bloqueas.') + '<textarea id="ang-ed-idea-' + it.id + '" data-f="angulo" rows="2">' + UTIL.esc(it.angulo) + '</textarea></label>' +
+          anguloEjemplosHTML('ang-ed-idea-' + it.id) +
           '<div class="form-grid">' +
           '<label>Estado' + selectEstados(it.estado) + '</label>' +
           '<label>Etiquetas<input id="etq-ed-idea-' + it.id + '" data-f="etiquetas" type="text" list="etq-datalist" value="' + UTIL.esc((it.etiquetas || []).join(', ')) + '"></label>' +
           sugerenciasEtq('etq-ed-idea-' + it.id) +
-          '<div class="form-grid"><label>Persona escénica que la viviría<select data-f="personaId">' + (STORE.getPersonas() || []).map(function (per) { return '<option value="' + UTIL.esc(per.id) + '"' + (per.id === it.personaId ? ' selected' : '') + '>' + UTIL.esc(per.nombre) + '</option>'; }).join('') + '</select></label></div>' +
+          '<div class="form-grid"><label>Persona escénica que la viviría' + nanardTip('Si la idea la contará tu persona, elige aquí quién: el ángulo y la actitud salen de su ficha.') + '<select data-f="personaId">' + (STORE.getPersonas() || []).map(function (per) { return '<option value="' + UTIL.esc(per.id) + '"' + (per.id === it.personaId ? ' selected' : '') + '>' + UTIL.esc(per.nombre) + '</option>'; }).join('') + '</select></label></div>' +
           '</div>' +
+          '<div class="pj-ed-idea-' + it.id + '">' + personaJuegoHTML(it.personaId) + '</div>' +
           '<button type="button" class="btn btn-sm" data-save-edit>Guardar cambios</button>' +
           '<button type="button" class="btn btn-sm btn-ghost" data-cancel-edit>Cancelar</button>' +
           '</div></details>';
@@ -634,6 +642,10 @@
         var editZone = card.querySelector('.edit-zone');
         card.querySelector('[data-edit]').addEventListener('click', function () { editZone.hidden = !editZone.hidden; });
         card.querySelector('[data-cancel-edit]').addEventListener('click', function () { editZone.hidden = true; });
+        card.querySelector('[data-f="personaId"]').addEventListener('change', function (e) {
+          var pj = card.querySelector('[class*="pj-ed-idea-"]');
+          if (pj) pj.innerHTML = personaJuegoHTML(e.target.value);
+        });
         card.querySelector('[data-save-edit]').addEventListener('click', function () {
           var campos = {};
           card.querySelectorAll('[data-f]').forEach(function (el) {
@@ -660,6 +672,8 @@
       bindAnguloEjemplos(list);
       refrescarSugerencias(view);
     }
+
+    bindAnguloEjemplos(view);
 
     view.querySelector('#idea-persona').addEventListener('change', function (e) {
       view.querySelector('#idea-persona-info').innerHTML = e.target.value ? personaJuegoHTML(e.target.value) : '';
@@ -742,24 +756,24 @@
       '</div>' +
       '<div id="ch-origen-existente" hidden><label>Idea origen' + selectOrigenIdeas('ch-origen', '') + '</label><div id="ch-idea-info"></div><div id="ch-evolucion" hidden></div></div>' +
       '<div id="ch-origen-nueva" hidden>' +
-      '<div class="form-grid"><label>Título de la idea<input id="ch-idea-titulo" type="text" placeholder="Si lo dejas vacío se usa la premisa"></label>' +
-      '<label>Tema<input id="ch-idea-tema" type="text" placeholder="Familia, trabajo, dinero…"></label></div>' +
-      '<label>La idea<textarea id="ch-idea-texto" rows="2"></textarea></label>' +
-      '<label>Observación<textarea id="ch-idea-obs" rows="2"></textarea></label>' +
-      '<label>Opinión<textarea id="ch-idea-opinion" rows="2"></textarea></label>' +
+      '<div class="form-grid"><label>Título de la idea' + nanardTip('Si lo dejas vacío se usa la premisa como título.') + '<input id="ch-idea-titulo" type="text"></label>' +
+      '<label>Tema' + nanardTip('El cajón del banco de ideas: familia, trabajo, dinero… Te servirá para filtrar después.') + '<input id="ch-idea-tema" type="text"></label></div>' +
+      '<label>La idea' + nanardTip('El hecho tal como te llegó: se guarda también en el banco, sin pulir.') + '<textarea id="ch-idea-texto" rows="2"></textarea></label>' +
+      '<label>Observación' + nanardTip('Qué viste exactamente: quién, dónde, qué hizo. Concreto, no general.') + '<textarea id="ch-idea-obs" rows="2"></textarea></label>' +
+      '<label>Opinión' + nanardTip('Lo que piensas de verdad, con tensión. De aquí sale la premisa del chiste.') + '<textarea id="ch-idea-opinion" rows="2"></textarea></label>' +
       '</div></fieldset>' +
       '<div class="form-grid"><label>Persona escénica que lo dice (elige primero: influye en todo)' + selectPersonas('ch-persona', '') + '</label></div>' +
       '<div id="ch-persona-info"></div>' +
-      '<label>Premisa<textarea id="ch-premisa" rows="2" placeholder="Pregunta 1: ¿qué opinas de verdad de esto? La premisa es la idea seria con tensión."></textarea></label>' +
-      '<label>Preparación (setup)<textarea id="ch-setup" rows="2" placeholder="Pregunta 2: ¿cómo cuentas la escena para crear expectativa? Solo lo necesario."></textarea></label>' +
-      '<label>Remate (punchline)<textarea id="ch-punch" rows="2" placeholder="Pregunta 3: ¿qué sorpresa rompe esa expectativa? Va al final, en la última palabra."></textarea></label>' +
+      '<label>Premisa' + nanardTip('Pregunta 1: ¿qué opinas de verdad de esto? La premisa es la idea seria con tensión; es la respuesta que el setup hará sonar.') + '<textarea id="ch-premisa" rows="2"></textarea></label>' +
+      '<label>Preparación (setup)' + nanardTip('Pregunta 2: ¿cómo cuentas la escena para crear expectativa? Solo lo necesario: cada palabra extra adelanta el remate.') + '<textarea id="ch-setup" rows="2"></textarea></label>' +
+      '<label>Remate (punchline)' + nanardTip('Pregunta 3: ¿qué sorpresa rompe esa expectativa? Va al final: la palabra del remate debe ser la última.') + '<textarea id="ch-punch" rows="2"></textarea></label>' +
       '<div class="form-grid">' +
-      '<label>Tags (remates extra)<textarea id="ch-tags" rows="2" placeholder="Segundo y tercer remate sobre la misma sorpresa."></textarea></label>' +
+      '<label>Tags (remates extra)' + nanardTip('Segundo y tercer remate sobre la MISMA sorpresa: no cambies el tema, aprieta la tuerca.') + '<textarea id="ch-tags" rows="2"></textarea></label>' +
       '<label>Técnica utilizada<input id="ch-tecnica" type="text" list="tecnicas-dl" placeholder="Elige de la lista o escribe la tuya"></label>' +
       '</div>' + tecnicaDatalist() + tecnicaPickerHTML('ch-tecnica', 'ch-tec-help') +
       '<div class="form-grid">' +
       '<label>Estado' + selectEstadosId('ch-estado', 'Idea') + '</label>' +
-      '<label>Notas<textarea id="ch-notas" rows="1" placeholder="Cómo sonó al leerlo en voz alta."></textarea></label>' +
+      '<label>Notas' + nanardTip('Léelo en voz alta y anota cómo sonó: donde te trabas, el público se traba.') + '<textarea id="ch-notas" rows="1"></textarea></label>' +
       '</div>' +
       '<div class="form-grid"><label>Etiquetas (reutilizables)' + etqInput('ch-etq', '') + '</label></div>' +
       sugerenciasEtq('ch-etq') + etqDatalist() +
@@ -803,10 +817,10 @@
           '<button type="button" class="btn btn-sm btn-danger" data-del>🗑 Eliminar</button>' +
           '</div>' +
           '<div class="edit-zone" hidden>' +
-          '<label>Premisa<textarea data-f="premisa" rows="2">' + UTIL.esc(c.premisa) + '</textarea></label>' +
-          '<label>Setup<textarea data-f="setup" rows="2">' + UTIL.esc(c.setup) + '</textarea></label>' +
-          '<label>Punchline<textarea data-f="punchline" rows="2">' + UTIL.esc(c.punchline) + '</textarea></label>' +
-          '<label>Tags<textarea data-f="tags" rows="2">' + UTIL.esc(c.tags) + '</textarea></label>' +
+          '<label>Premisa' + nanardTip('Pregunta 1: ¿qué opinas de verdad? La idea seria con tensión.') + '<textarea data-f="premisa" rows="2">' + UTIL.esc(c.premisa) + '</textarea></label>' +
+          '<label>Setup' + nanardTip('Pregunta 2: cómo cuentas la escena para crear expectativa, sin adorno.') + '<textarea data-f="setup" rows="2">' + UTIL.esc(c.setup) + '</textarea></label>' +
+          '<label>Punchline' + nanardTip('Pregunta 3: la sorpresa que rompe la expectativa; su palabra va al final.') + '<textarea data-f="punchline" rows="2">' + UTIL.esc(c.punchline) + '</textarea></label>' +
+          '<label>Tags' + nanardTip('Más remates sobre la misma sorpresa: aprieta la tuerca, no cambies el tema.') + '<textarea data-f="tags" rows="2">' + UTIL.esc(c.tags) + '</textarea></label>' +
           '<div class="form-grid">' +
           '<label>T\u00e9cnica<input id="tec-ed-ch-' + c.id + '" data-f="tecnica" type="text" list="tecnicas-dl" value="' + UTIL.esc(c.tecnica) + '"></label>' +
           tecnicaPickerHTML('tec-ed-ch-' + c.id, 'tec-help-ed-ch-' + c.id) +
@@ -868,7 +882,7 @@
       ev.hidden = false;
       if (it.personaId && !view.querySelector('#ch-persona').value) {
         view.querySelector('#ch-persona').value = it.personaId;
-        view.querySelector('#ch-persona-info').innerHTML = personaInfoHTML(it.personaId) + personaJuegoHTML(it.personaId);
+        view.querySelector('#ch-persona-info').innerHTML = personaJuegoHTML(it.personaId);
       }
       refrescarEvolucion(view);
     });
@@ -887,7 +901,7 @@
     bindTecnicaPicker(view);
 
     view.querySelector('#ch-persona').addEventListener('change', function (e) {
-      view.querySelector('#ch-persona-info').innerHTML = e.target.value ? (personaInfoHTML(e.target.value) + personaJuegoHTML(e.target.value)) : '';
+      view.querySelector('#ch-persona-info').innerHTML = e.target.value ? personaJuegoHTML(e.target.value) : '';
     });
     view.querySelector('[data-ch-add]').addEventListener('click', function () {
       var p = view.querySelector('#ch-premisa').value.trim();
@@ -984,18 +998,18 @@
       '<label>Título<input id="bit-titulo" type="text" placeholder="La mudanza"></label>' +
       '<label>Tema central<input id="bit-tema" type="text" placeholder="Mudanzas, desapego…"></label>' +
       '</div>' +
-      '<label>Premisa<textarea id="bit-premisa" rows="2" placeholder="Pregunta 1: \u00bfqu\u00e9 opinas de lo que has importado? La premisa del bit une todos los chistes."></textarea></label>' +
-      '<label>Texto completo<textarea id="bit-texto" rows="8" class="mono" placeholder="Pregunta 2: \u00bfen qu\u00e9 orden fluyen mejor? Escribe el bit tal como lo dir\u00edas en escena."></textarea></label>' +
+      '<label>Premisa' + nanardTip('Pregunta 1: ¿qué opinas de lo que has importado? La premisa del bit une todos los chistes bajo una sola opinión.') + '<textarea id="bit-premisa" rows="2"></textarea></label>' +
+      '<label>Texto completo' + nanardTip('Pregunta 2: ¿en qué orden fluyen mejor? Escribe el bit tal como lo dirías en escena: apertura, construcción, remate, tags.') + '<textarea id="bit-texto" rows="8" class="mono"></textarea></label>' +
       '<div class="form-grid">' +
-      '<label>Duración estimada (min)<input id="bit-duracion" type="number" step="0.5" min="0" placeholder="Se calcula por palabras"></label>' +
+      '<label>Duración estimada (min)' + nanardTip('Déjalo vacío: se calcula por palabras (~140/min + 30 % de risas).') + '<input id="bit-duracion" type="number" step="0.5" min="0"></label>' +
       '<label>Estado' + selectEstadosId('bit-estado', 'Idea') + '</label>' +
       '</div>' +
       '<div class="form-grid">' +
-      '<label>Punchlines<textarea id="bit-punch" rows="2" placeholder="Pregunta 3: \u00bfd\u00f3nde va el remate m\u00e1s fuerte? Guarda el mejor para el final."></textarea></label>' +
-      '<label>Tags<textarea id="bit-tags" rows="2"></textarea></label>' +
+      '<label>Punchlines' + nanardTip('Pregunta 3: ¿dónde va el remate más fuerte? Guarda el mejor para el final: el bit debe escalar.') + '<textarea id="bit-punch" rows="2"></textarea></label>' +
+      '<label>Tags' + nanardTip('Remates extra que lanzas tras el remate principal, sin cambiar el tema.') + '<textarea id="bit-tags" rows="2"></textarea></label>' +
       '</div>' +
-      '<label>Callbacks<textarea id="bit-callbacks" rows="2" placeholder="Pregunta 4: ¿qué eco de un chiste anterior puedes retomar al cierre? Eso es un callback."></textarea></label>' +
-      '<label>Frase de cierre general<textarea id="bit-cierre" rows="2" placeholder="Pregunta 5: ¿qué frase general cierra el bit y lo hace universal? Es la moraleja cómica: el remate que resume la opinión sin explicar el chiste."></textarea></label>' +
+      '<label>Callbacks' + nanardTip('Pregunta 4: ¿qué eco de un chiste anterior puedes retomar al cierre? Eso es un callback: el público premia la memoria compartida.') + '<textarea id="bit-callbacks" rows="2"></textarea></label>' +
+      '<label>Frase de cierre general' + nanardTip('Pregunta 5: ¿qué frase cierra el bit y lo hace universal? La moraleja cómica: resume tu opinión sin explicar el chiste.') + '<textarea id="bit-cierre" rows="2"></textarea></label>' +
       window.NANARD.box('2 · Construye el conjunto: cada remate debe acumular tensión para el siguiente. Ejemplo (mudanzas): setup «mi madre no tira nada» → remate «al final me mudé de madre». Tag: «todo llegó en la caja de frágil». Callback: cierra el show volviendo a la caja de frágil. Consejo: si un remate no suma, córtalo sin piedad — un bit no es una suma de chistes, es una escalera.') +
       '<div class="form-grid"><input type="hidden" id="bit-origen">' +
       '<label>Etiquetas (reutilizables)' + etqInput('bit-etq', '') + '</label></div>' +
@@ -1044,8 +1058,8 @@
           '<label>Título<input data-f="titulo" type="text" value="' + UTIL.esc(b.titulo) + '"></label>' +
           '<label>Tema<input data-f="tema" type="text" value="' + UTIL.esc(b.tema) + '"></label>' +
           '</div>' +
-          '<label>Premisa<textarea data-f="premisa" rows="2">' + UTIL.esc(b.premisa) + '</textarea></label>' +
-          '<label>Texto completo<textarea data-f="texto" rows="8" class="mono">' + UTIL.esc(b.texto) + '</textarea></label>' +
+          '<label>Premisa' + nanardTip('La opinión única que une los chistes del bit.') + '<textarea data-f="premisa" rows="2">' + UTIL.esc(b.premisa) + '</textarea></label>' +
+          '<label>Texto completo' + nanardTip('Tal como lo dirías en escena: apertura, construcción, remate, tags.') + '<textarea data-f="texto" rows="8" class="mono">' + UTIL.esc(b.texto) + '</textarea></label>' +
           '<div class="form-grid">' +
           '<label>Duración (min)<input data-f="duracion" type="number" step="0.5" min="0" value="' + UTIL.esc(b.duracion) + '"></label>' +
           '<label>Estado' + selectEstados(b.estado) + '</label>' +
@@ -1054,8 +1068,8 @@
           '<label>Punchlines<textarea data-f="punchlines" rows="2">' + UTIL.esc(b.punchlines) + '</textarea></label>' +
           '<label>Tags<textarea data-f="tags" rows="2">' + UTIL.esc(b.tags) + '</textarea></label>' +
           '</div>' +
-          '<label>Callbacks<textarea data-f="callbacks" rows="2">' + UTIL.esc(b.callbacks) + '</textarea></label>' +
-          '<label>Frase de cierre general<textarea data-f="cierre" rows="2">' + UTIL.esc(b.cierre || '') + '</textarea></label>' +
+          '<label>Callbacks' + nanardTip('Ecos de chistes anteriores para el cierre.') + '<textarea data-f="callbacks" rows="2">' + UTIL.esc(b.callbacks) + '</textarea></label>' +
+          '<label>Frase de cierre general' + nanardTip('La moraleja cómica: tu opinión sin explicar el chiste.') + '<textarea data-f="cierre" rows="2">' + UTIL.esc(b.cierre || '') + '</textarea></label>' +
           '<div class="form-grid"><label>Persona esc\u00e9nica que lo cuenta<select data-f="personaId">' + (STORE.getPersonas() || []).map(function (per) { return '<option value="' + UTIL.esc(per.id) + '"' + (per.id === b.personaId ? ' selected' : '') + '>' + UTIL.esc(per.nombre) + '</option>'; }).join('') + '</select></label></div>' +
           '<div class="form-grid"><label>Etiquetas<input id="etq-ed-bit-' + b.id + '" data-f="etiquetas" type="text" list="etq-datalist" value="' + UTIL.esc(etqDe(b).join(', ')) + '"></label></div>' +
           sugerenciasEtq('etq-ed-bit-' + b.id) +
@@ -1112,7 +1126,7 @@
       });
     });
     view.querySelector('#bit-persona').addEventListener('change', function (e) {
-      view.querySelector('#bit-persona-info').innerHTML = e.target.value ? (personaInfoHTML(e.target.value) + personaJuegoHTML(e.target.value)) : '';
+      view.querySelector('#bit-persona-info').innerHTML = e.target.value ? personaJuegoHTML(e.target.value) : '';
     });
     bindSugerenciasEtq(view);
     bindTecnicaPicker(view);
@@ -1235,11 +1249,20 @@
     if (!bs.length) return '<p class="muted">A\u00fan no tienes bits: crea alguno en Mis bits para poder componer textos a partir de ellos.</p>';
     return '<div class="bit-checks">' + bs.map(function (b) {
       var min = UTIL.words(b.texto) ? Math.round((UTIL.words(b.texto) / 140) * 1.3 * 10) / 10 : 0;
+      var per = personaNombre(b.personaId);
       return '<label class="bit-check"><input type="checkbox" value="' + b.id + '">' +
         '<span class="bit-check-body"><strong>' + UTIL.esc(b.titulo) + '</strong>' +
         '<span class="chip">' + min + ' min est.</span>' +
         '<span class="chip">' + UTIL.esc(b.estado) + '</span>' +
+        (per ? '<span class="chip chip-mod-ok">\uD83C\uDFAD ' + UTIL.esc(per) + '</span>' : '') +
         (b.premisa ? '<span class="muted bit-check-prev">' + UTIL.esc(String(b.premisa).slice(0, 100)) + '</span>' : '<span class="muted bit-check-prev">' + UTIL.esc(String(b.texto || '').slice(0, 100)) + '</span>') +
+        '<details class="bit-check-det"><summary>Ver resumen r\u00e1pido</summary><span class="bit-check-res">' +
+        (per ? '<span><strong>Personaje:</strong> ' + UTIL.esc(per) + '</span>' : '') +
+        (b.premisa ? '<span><strong>Narración:</strong> ' + UTIL.esc(String(b.premisa).slice(0, 140)) + '</span>' : '') +
+        (b.punchlines ? '<span><strong>Remate:</strong> ' + UTIL.esc(String(b.punchlines).split('\n')[0].slice(0, 120)) + '</span>' : '') +
+        (b.callbacks ? '<span><strong>Callbacks:</strong> ' + UTIL.esc(String(b.callbacks).slice(0, 100)) + '</span>' : '') +
+        ' <a href="#/bits">Editar este bit en Mis bits</a>' +
+        '</span></details>' +
         '</span></label>';
     }).join('') + '</div>';
   }
@@ -1314,7 +1337,7 @@
     bindSugerenciasEtq(view);
     bindTecnicaPicker(view);
     view.querySelector('#tx-persona').addEventListener('change', function (e) {
-      view.querySelector('#tx-persona-info').innerHTML = e.target.value ? (personaInfoHTML(e.target.value) + personaJuegoHTML(e.target.value)) : '';
+      view.querySelector('#tx-persona-info').innerHTML = e.target.value ? personaJuegoHTML(e.target.value) : '';
     });
     view.querySelector('#tx-q').addEventListener('input', UTIL.debounce(function (e) {
       filtroQTx = normTxt(e.target.value.trim());
@@ -1518,7 +1541,15 @@
       '<button type="button" class="btn" data-ed-save>Guardar nueva versión</button>' +
       '<button type="button" class="btn btn-ghost" data-ed-silencioso>Guardar sin crear versión (mismo contenido)</button>' +
       '</div></section>' +
-      '<section class="section comp-seccion"><h3>C\u00f3mo est\u00e1 construido el texto</h3><div class="section-body">' +
+      '<details class="section tx-resumen"' + ((t.resumen && (t.resumen.emocion || t.resumen.narracion || t.resumen.remate || t.resumen.organizacion)) ? ' open' : '') + '><summary><strong>Resumen rápido del texto (editable)</strong></summary><div class="section-body">' +
+      '<p class="muted">La ficha de una mirada: quién cuenta (la persona escénica de arriba), con qué emoción, qué historia avanza, cuál es el remate fuerte y cómo se organiza el conjunto. Se guarda con el texto.</p>' +
+      '<div class="form-grid">' +
+      '<label>Emoción / actitud dominante<input id="ed-res-emocion" type="text" value="' + UTIL.esc((t.resumen || {}).emocion || '') + '" placeholder="Ternura disfrazada de rabia…"></label>' +
+      '<label>Historia / narración<input id="ed-res-narracion" type="text" value="' + UTIL.esc((t.resumen || {}).narracion || '') + '" placeholder="Qué historia avanza de principio a fin"></label>' +
+      '<label>Remate fuerte<input id="ed-res-remate" type="text" value="' + UTIL.esc((t.resumen || {}).remate || '') + '" placeholder="El remate que cierra el texto"></label>' +
+      '<label>Organización<input id="ed-res-organizacion" type="text" value="' + UTIL.esc((t.resumen || {}).organizacion || '') + '" placeholder="1) apertura · 2) bits A-B · 3) callback final"></label>' +
+      '</div></div></details>' +
+      '<section class="section comp-seccion"><h3>Cómo está construido el texto</h3><div class="section-body">' +
       estructuraNanardHTML(t) +
       composicionHTML(t) +
       '</div></section>' +
@@ -1677,7 +1708,13 @@
         estado: view.querySelector('.nb-form select').value,
         notas: view.querySelector('#ed-notas').value,
         personaId: view.querySelector('#ed-persona').value,
-        etiquetas: view.querySelector('#ed-etq').value.split(',').map(function (s) { return s.trim(); }).filter(Boolean)
+        etiquetas: view.querySelector('#ed-etq').value.split(',').map(function (s) { return s.trim(); }).filter(Boolean),
+        resumen: {
+          emocion: view.querySelector('#ed-res-emocion').value.trim(),
+          narracion: view.querySelector('#ed-res-narracion').value.trim(),
+          remate: view.querySelector('#ed-res-remate').value.trim(),
+          organizacion: view.querySelector('#ed-res-organizacion').value.trim()
+        }
       });
       var despues = STORE.data.textos.find(function (x) { return x.id === id; });
       if (despues.versiones.length > t.versiones.length) {
@@ -1700,7 +1737,13 @@
         estado: view.querySelector('.nb-form select').value,
         notas: view.querySelector('#ed-notas').value,
         personaId: view.querySelector('#ed-persona').value,
-        etiquetas: view.querySelector('#ed-etq').value.split(',').map(function (s) { return s.trim(); }).filter(Boolean)
+        etiquetas: view.querySelector('#ed-etq').value.split(',').map(function (s) { return s.trim(); }).filter(Boolean),
+        resumen: {
+          emocion: view.querySelector('#ed-res-emocion').value.trim(),
+          narracion: view.querySelector('#ed-res-narracion').value.trim(),
+          remate: view.querySelector('#ed-res-remate').value.trim(),
+          organizacion: view.querySelector('#ed-res-organizacion').value.trim()
+        }
       });
       UTIL.toast('Guardado sin nueva versión.');
       N.renderTexto(id, view, actions);

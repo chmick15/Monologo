@@ -9,6 +9,53 @@
   var S = {};
   var PPM = 130;
 
+  /* ---------- Modal para elegir elementos viendo su contenido ---------- */
+  function escSL(ev) { if (ev.key === 'Escape') cerrarModalSL(); }
+  function cerrarModalSL() {
+    var ov = document.querySelector('.modal-overlay');
+    if (ov) ov.remove();
+    document.removeEventListener('keydown', escSL);
+  }
+  function abrirModalSL(html) {
+    cerrarModalSL();
+    var ov = document.createElement('div');
+    ov.className = 'modal-overlay';
+    ov.innerHTML = '<div class="modal-box modal-box-wide" role="dialog" aria-modal="true"><button type="button" class="modal-x" aria-label="Cerrar">\u2715</button><div class="modal-cuerpo">' + html + '</div></div>';
+    document.body.appendChild(ov);
+    ov.querySelector('.modal-x').addEventListener('click', cerrarModalSL);
+    ov.addEventListener('click', function (ev) { if (ev.target === ov) cerrarModalSL(); });
+    document.addEventListener('keydown', escSL);
+  }
+  function pickerModalHTML(cat) {
+    var GRUPOS = [
+      { key: 'bit', nombre: 'Bits', icono: '\uD83E\uDE95' },
+      { key: 'chiste', nombre: 'Chistes', icono: '\uD83C\uDFAF' },
+      { key: 'texto', nombre: 'Textos', icono: '\uD83D\uDCD3' },
+      { key: 'idea', nombre: 'Ideas', icono: '\uD83D\uDCA1' }
+    ];
+    var out = '<h3 class="tec-modal-t">Elegir elementos del cuaderno</h3>' +
+      '<p class="muted">Despliega cada elemento para ver cómo está construido (consigna, persona y contenido). Añádelo al set: después podrás escribir su nota y ajustar duración y energía sin tocar el original.</p>';
+    GRUPOS.forEach(function (g) {
+      var its = cat.map(function (c, i) { return { c: c, i: i }; }).filter(function (x) { return x.c.refType === g.key; });
+      if (!its.length) return;
+      out += '<details class="sl-pick-grupo" open><summary>' + g.icono + ' ' + g.nombre + ' (' + its.length + ')</summary><div class="sl-pick-lista">' +
+        its.map(function (x) {
+          var c = contenidoDe(x.c.refType, x.c.refId);
+          var per = c && c.personaId ? personaDe(c.personaId) : null;
+          var cuerpo = '';
+          if (per) cuerpo += '<p class="sl-prev-persona">\uD83C\uDFAD ' + UTIL.esc(per.nombre) + '</p>';
+          if (c && c.consigna) cuerpo += '<p class="sl-consigna"><strong>Consigna original:</strong> ' + UTIL.esc(c.consigna) + '</p>';
+          if (c) cuerpo += '<div class="sl-preview-texto">' + (cuerpoHTML(c) || '<p class="muted">(sin contenido escrito todavía)</p>') + '</div>';
+          else cuerpo += '<p class="muted">(sin contenido)</p>';
+          return '<details class="sl-pick-item"><summary>' + UTIL.esc(x.c.label) + '</summary>' +
+            '<div class="sl-preview-body">' + cuerpo +
+            '<div class="nb-actions"><button type="button" class="btn btn-sm" data-sl-pick-add="' + x.i + '">Añadir al set</button></div>' +
+            '</div></details>';
+        }).join('') + '</div></details>';
+    });
+    if (!cat.length) out += '<p class="muted">Tu cuaderno está vacío: crea ideas, chistes, bits o textos primero.</p>';
+    return out;
+  }
   function itemNuevo() {
     return { refId: '', refType: 'libre', titulo: '', duracionMin: 0, energia: 3, cierre: false };
   }
@@ -322,6 +369,7 @@
       '</select><button type="button" class="btn" id="sl-add-cat">Añadir</button>' +
       '<input class="in" id="sl-libre" placeholder="O una línea libre (ej.: entradilla de bienvenida)">' +
       '<button type="button" class="btn btn-ghost" id="sl-add-libre">Añadir libre</button>' +
+      '<button type="button" class="btn" id="sl-add-modal">Elegir viendo el contenido</button>' +
       '</div></div></section>' +
       '<section class="section"><h3>Visión por categorías</h3><div class="section-body">' + visionCategoriasHTML(sl) + '</div></section>' +
       '<section class="section"><h3>Curva de energía</h3><div class="section-body">' + curvaEnergiaHTML(sl.items) + '</div></section>' +
@@ -356,6 +404,28 @@
       it.titulo = v; it.refType = 'libre';
       persistir(function (s) { s.items.push(it); });
     });
+    view.querySelector('#sl-add-modal').addEventListener('click', function () {
+      abrirModalSL(pickerModalHTML(catalogo()));
+      bindPicker();
+    });
+    function bindPicker() {
+      var cuerpo = document.querySelector('.modal-cuerpo');
+      if (!cuerpo) return;
+      cuerpo.querySelectorAll('[data-sl-pick-add]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          var c = catalogo()[parseInt(b.getAttribute('data-sl-pick-add'), 10)];
+          if (!c) return;
+          var it = itemNuevo();
+          it.refType = c.refType; it.refId = c.refId; it.titulo = c.label.replace(/^[A-Za-z]+ · /, '');
+          if (c.duracionSugerida) it.duracionMin = c.duracionSugerida;
+          sl.items.push(it);
+          STORE.updateSetlist(sl.id, { items: sl.items });
+          UTIL.toast('Añadido al set: ' + c.label + '. Ajusta su nota, duración y energía en la lista.');
+          cerrarModalSL();
+          S.render(view, actions, sl.id);
+        });
+      });
+    }
     view.querySelectorAll('[data-subir]').forEach(function (btn) {
       btn.addEventListener('click', function () {
         var i = parseInt(btn.getAttribute('data-subir'), 10);

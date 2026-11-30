@@ -1675,6 +1675,7 @@ body.tema-oscuro .term-popup-card { background: var(--bg-card); }
 body.tema-oscuro .gl-hl { background: #6b5416; color: #ffe9a8; }
 
 .nb-toolbar {
+  flex-direction: row;
   display: flex;
   flex-wrap: wrap;
   gap: .6rem;
@@ -1868,3 +1869,52 @@ body.tema-oscuro .nav-paso-tick { color: #7ed491; }
 body.tema-oscuro .nivel-bar { border-color: var(--line-strong); }
 .onb-saltar { margin-top: .8rem; }
 .onb-saltar a { color: var(--muted); }
+
+/* ---------- Turno 23: infobulles Nanard, topbar sombre, ajustes, caminos, textos, picker set list ---------- */
+body.tema-oscuro .topbar { background: rgba(31,24,38,.94); border-bottom-color: var(--line-strong); }
+body.tema-oscuro .topbar-user { color: var(--ink); }
+.topbar-user { font-weight: 700; font-size: .85rem; white-space: nowrap; }
+
+.nanard-tip { position: relative; display: inline-flex; align-items: center; margin-left: .35rem; cursor: help; vertical-align: middle; }
+.nanard-tip .beret-svg { width: 18px; height: 13px; flex: 0 0 auto; opacity: .85; }
+.nanard-tip:hover .beret-svg, .nanard-tip:focus .beret-svg { opacity: 1; }
+.nanard-tip-txt {
+  position: absolute; left: 0; top: calc(100% + 6px); z-index: 60;
+  width: min(78vw, 300px); padding: .55rem .7rem; border-radius: 10px;
+  background: var(--bg-card); color: var(--ink); border: 1px solid var(--line-strong);
+  box-shadow: 0 6px 18px rgba(0,0,0,.18); font-size: .82rem; line-height: 1.45; font-weight: 400;
+  display: none; text-align: left;
+}
+.nanard-tip:hover .nanard-tip-txt, .nanard-tip:focus .nanard-tip-txt, .nanard-tip:focus-within .nanard-tip-txt { display: block; }
+body.tema-oscuro .nanard-tip-txt { box-shadow: 0 6px 18px rgba(0,0,0,.55); }
+
+.pass-wrap { display: inline-flex; gap: .4rem; align-items: center; width: 100%; }
+.pass-wrap input { flex: 1; }
+.perfil-actual { margin: .4rem 0 .8rem; font-size: .92rem; }
+.perfil-actual .chip-candado { margin-left: .5rem; }
+
+.rt-sumario { display: flex; flex-wrap: wrap; gap: .35rem; margin: .5rem 0 .2rem; }
+.rt-sum-tit { font-weight: 600; margin: .6rem 0 .2rem; }
+.rt-sum-chip {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 2rem; padding: .18rem .45rem; border-radius: 8px; text-decoration: none;
+  background: var(--bg-inset); border: 1px solid var(--line); font-size: .8rem; color: var(--ink);
+}
+.rt-sum-chip:hover { border-color: var(--accent-line); }
+.rt-sum-chip.done { background: #e2f5e6; border-color: #4caf7d; color: #1c5c33; font-weight: 700; }
+body.tema-oscuro .rt-sum-chip.done { background: #1d3a28; border-color: #4caf7d; color: #a9e8bd; }
+
+.bit-checks { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: .5rem; }
+.bit-check-det summary, .tx-resumen > summary { cursor: pointer; }
+.tx-resumen { margin: .6rem 0; }
+.tx-resumen > summary { font-weight: 600; }
+.bit-check-res { display: flex; flex-direction: column; gap: .15rem; font-size: .85rem; }
+.bit-check-res > span { display: block; }
+.bit-check-res b { color: var(--accent-line); }
+
+.sl-pick-grupo { margin: .7rem 0 1rem; }
+.sl-pick-grupo > summary { cursor: pointer; font-weight: 700; margin-bottom: .4rem; }
+.sl-pick-item { border: 1px solid var(--line); border-radius: 10px; padding: .45rem .7rem; margin: .4rem 0; background: var(--bg-inset); }
+.sl-pick-item > summary { cursor: pointer; font-weight: 600; }
+.sl-pick-item .sl-consigna { margin: .3rem 0; }
+.modal-box-wide { width: min(92vw, 760px); max-height: 84vh; overflow: auto; }
