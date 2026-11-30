@@ -1930,7 +1930,7 @@ body.tema-oscuro .rt-sum-chip.done { background: #1d3a28; border-color: #4caf7d;
 
 /* ---------- Turno 24: toolbar en fila, tooltips cortos, tarjetas de persona, material del editor ---------- */
 .nb-list > .nb-toolbar { flex-direction: row; }
-.nanard-tip-txt { width: max-content; max-width: min(92vw, 340px); padding: .5rem .65rem; left: 0; top: calc(100% + 4px); }
+.nanard-tip-txt { width: max-content; max-width: min(80vw, 320px); padding: .5rem .65rem; left: 0; top: calc(100% + 4px); }
 .nanard-tip-txt .tip-info { margin-top: 0; }
 .nanard-tip-txt .tip-ej { margin-bottom: 0; }
 .nanard-tip-txt p { margin: 0 0 .25rem; }
@@ -1969,3 +1969,17 @@ body.tema-oscuro .hl-wrap textarea { background: transparent; }
 .comp-p { border-left: 4px solid var(--line); padding-left: .5rem; }
 .comp-chip.pastilla-chip { color: #fff; }
 .nb-dl .bloque-extra { border-top: 1px dashed var(--line); padding-top: .3rem; }
+
+/* ---------- Turno 26: onglets Mis bits / Set lists + export PDF del texto con pastillas ---------- */
+.bloques-tabs { display: flex; gap: .5rem; margin-bottom: .9rem; flex-wrap: wrap; }
+.bt-tab {
+  padding: .38rem .95rem; border: 1px solid var(--line); border-radius: 999px;
+  text-decoration: none; color: var(--ink-soft); font-weight: 700; font-size: .9rem;
+  background: var(--bg-card);
+}
+.bt-tab.activa { background: var(--accent); color: #fff; border-color: var(--accent); }
+body.tema-oscuro .bt-tab { background: var(--bg-inset); }
+.p-texto { display: grid; gap: .45rem; }
+.p-parrafo { margin: 0; }
+.p-chip { font-size: .62rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: #666; border: 1px solid #bbb; border-radius: 999px; padding: 1px 7px; margin-right: .4rem; vertical-align: middle; }
+.p-nota-esc { font-size: .85em; color: #555; font-style: italic; }

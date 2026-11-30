@@ -114,7 +114,18 @@
       if (!t) return null;
       html = cabecera(t.titulo, 'Texto · estado: ' + t.estado);
       html += '<p class="p-meta">Creado: ' + UTIL.fmtDate(t.creado) + ' · Modificado: ' + UTIL.fmtDate(t.modificado) + ' · ' + UTIL.words(t.contenido) + ' palabras</p>';
-      html += '<div class="p-answer">' + UTIL.esc(t.contenido) + '</div>';
+      html += '<p class="p-meta">Guía de lectura: <strong>Remate</strong> en negrita · <em>Acting</em> en cursiva · Nota escénica en gris pequeño · cada párrafo lleva su pastilla.</p>';
+      var psE = String(t.contenido || '').split(/\n\s*\n/).map(function (s) { return s.trim(); }).filter(Boolean);
+      if (psE.length <= 1) psE = String(t.contenido || '').split('\n').map(function (s) { return s.trim(); }).filter(Boolean);
+      var estE = t.estructura || [];
+      html += '<div class="p-texto">' + psE.map(function (pp, i) {
+        var rol = estE[i] || '';
+        var cuerpo = rol === 'Remate' ? '<strong>' + UTIL.esc(pp) + '</strong>'
+          : rol === 'Acting' ? '<em>' + UTIL.esc(pp) + '</em>'
+          : rol === 'Nota escénica' ? '<span class="p-nota-esc">' + UTIL.esc(pp) + '</span>'
+          : UTIL.esc(pp);
+        return '<p class="p-parrafo">' + (rol ? '<span class="p-chip">' + UTIL.esc(rol) + '</span> ' : '') + cuerpo + '</p>';
+      }).join('') + '</div>';
       if (t.notas) html += bloque('Notas', UTIL.esc(t.notas));
     } else if (spec.type === 'cuaderno-seccion') {
       html = cabecera(spec.titulo, 'Cuaderno personal');

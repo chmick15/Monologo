@@ -63,7 +63,7 @@
   function catalogo() {
     var out = [];
     STORE.data.bits.forEach(function (b) {
-      out.push({ refType: 'bit', refId: b.id, label: 'Bloque · ' + (b.titulo || 'sin título'), duracionSugerida: parseFloat(b.duracion) || null });
+      out.push({ refType: 'bit', refId: b.id, label: 'Bit · ' + (b.titulo || 'sin título'), duracionSugerida: parseFloat(b.duracion) || null });
     });
     STORE.data.chistes.forEach(function (c, i) {
       var p = c.punchline || c.setup || ('chiste ' + (i + 1));
@@ -277,6 +277,7 @@
   function renderLista(view, actions) {
     var lista = STORE.data.setlists;
     view.innerHTML =
+      (window.NOTEBOOK && window.NOTEBOOK.bloquesTabsHTML ? window.NOTEBOOK.bloquesTabsHTML('set') : '') +
       '<header class="page-head"><p class="page-kicker">Herramientas</p><h2>Set lists</h2>' +
       '<p class="page-sub">El constructor de tu orden de show: elige material de tu cuaderno, ordénalo, estima tiempos y revisa la curva de energía antes del mic.</p></header>' +
       '<section class="section"><h3>Mis set lists (' + lista.length + ')</h3><div class="section-body">' +
@@ -379,7 +380,7 @@
       '<textarea id="sl-notas" class="in" rows="4" placeholder="Sala: … / Público: … / Qué funcionó…">' + UTIL.esc(sl.notas || '') + '</textarea>' +
       '<button type="button" class="btn" id="sl-guardar-notas">Guardar notas</button></div></section>';
 
-    view.innerHTML = html;
+    view.innerHTML = (window.NOTEBOOK && window.NOTEBOOK.bloquesTabsHTML ? window.NOTEBOOK.bloquesTabsHTML('set') : '') + html;
     if (window.EXPORTER && sl.items.length) window.EXPORTER.mount(actions, { type: 'setlist', id: sl.id });
 
     function persistir(mut) {

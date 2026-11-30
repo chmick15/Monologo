@@ -59,7 +59,7 @@
       out.push({ tipo: 'texto', id: t.id, label: 'Texto · ' + (t.titulo || 'sin título'), texto: t.contenido, href: '#/texto/' + t.id });
     });
     (STORE.data.bits || []).forEach(function (b) {
-      out.push({ tipo: 'bit', id: b.id, label: 'Bloque · ' + (b.titulo || 'sin título'), texto: b.texto, href: '#/bits' });
+      out.push({ tipo: 'bit', id: b.id, label: 'Bit · ' + (b.titulo || 'sin título'), texto: b.texto, href: '#/bits' });
     });
     (STORE.data.chistes || []).forEach(function (c, i) {
       var txt = (c.setup ? c.setup + '\n' : '') + (c.punchline || '');
