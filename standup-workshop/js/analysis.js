@@ -285,15 +285,17 @@
     if (window.EXPORTER && a.texto.trim()) window.EXPORTER.mount(actions, { type: 'analisis', id: a.id });
 
     var seleccion = null;
+    var selMulti = null;
 
     function refrescarSelInfo() {
       var info = view.querySelector('#an-sel-info');
       var sug = view.querySelector('#an-sel-sug');
       view.querySelectorAll('.an-tipo').forEach(function (b) { b.classList.remove('an-tipo-sug'); });
       if (sug) sug.innerHTML = '';
-      if (info) info.textContent = seleccion != null
-        ? 'Frase seleccionada: n.º ' + (seleccion + 1) + ' — «' + UTIL.esc(frases(a.texto)[seleccion] || '').slice(0, 60) + '…»'
-        : 'Frase seleccionada: ninguna';
+      var multi = selMulti && selMulti.length > 1 ? selMulti : null;
+      if (info) info.textContent = seleccion == null ? 'Frase seleccionada: ninguna'
+        : multi ? 'Seleccionadas: ' + multi.length + ' frases (del n.\u00ba ' + (Math.min.apply(null, multi) + 1) + ' al n.\u00ba ' + (Math.max.apply(null, multi) + 1) + ')'
+        : 'Frase seleccionada: n.\u00ba ' + (seleccion + 1) + ' \u2014 \u00ab' + UTIL.esc(frases(a.texto)[seleccion] || '').slice(0, 60) + '\u2026\u00bb';
       if (seleccion == null || !sug) return;
       var fs = frases(a.texto);
       var key = sugerirTipo(fs[seleccion] || '', seleccion, fs.length);
@@ -301,33 +303,71 @@
       if (!t) return;
       var btn = view.querySelector('.an-tipo[data-tipo="' + key + '"]');
       if (btn) btn.classList.add('an-tipo-sug');
-      sug.innerHTML = window.NANARD.box('Te propongo la pastilla <strong>' + t.nombre + '</strong> para esta frase. ' + LEYENDA[key] + ' No es una regla: etiqueta con lo que oigas en escena.') ;
+      sug.innerHTML = window.NANARD.box('Te propongo la pastilla <strong>' + t.nombre + '</strong> para ' + (multi ? 'estas ' + multi.length + ' frases' : 'esta frase') + '. ' + LEYENDA[key] + ' No es una regla: etiqueta con lo que oigas en escena.');
     }
+    var anTexto = view.querySelector('.an-texto');
+    if (anTexto) anTexto.addEventListener('mouseup', function () {
+      var s = window.getSelection ? String(window.getSelection()) : '';
+      s = s.replace(/\s+/g, ' ').trim().toLowerCase();
+      if (!s || s.length < 8) return;
+      var fs = frases(a.texto);
+      var idxs = [];
+      fs.forEach(function (f, i) {
+        var fN = String(f).replace(/\s+/g, ' ').trim().toLowerCase();
+        if (s.indexOf(fN) !== -1 || (fN.indexOf(s) !== -1 && s.length >= 8)) idxs.push(i);
+      });
+      if (!idxs.length) return;
+      view.querySelectorAll('.an-frase.sel').forEach(function (x) { x.classList.remove('sel'); });
+      idxs.forEach(function (i2) {
+        var el2 = view.querySelector('.an-frase[data-idx="' + i2 + '"]');
+        if (el2) el2.classList.add('sel');
+      });
+      seleccion = idxs[0];
+      selMulti = idxs;
+      refrescarSelInfo();
+    });
     view.querySelectorAll('.an-frase').forEach(function (el) {
       el.addEventListener('click', function () {
         view.querySelectorAll('.an-frase.sel').forEach(function (x) { x.classList.remove('sel'); });
         el.classList.add('sel');
         seleccion = parseInt(el.getAttribute('data-idx'), 10);
+        selMulti = null;
         refrescarSelInfo();
       });
     });
+    function refrescarMetricas() {
+      var m2 = metricas(a.texto, a.tipos);
+      view.querySelectorAll('section').forEach(function (s) {
+        var h = s.querySelector('h3');
+        if (!h) return;
+        var t3 = h.textContent || '';
+        if (t3.indexOf('tricas') !== -1) s.querySelector('.section-body').innerHTML = metricasHTML(m2);
+        else if (t3.indexOf('agn\u00f3stico') !== -1 || t3.indexOf('Diagn') !== -1) s.querySelector('.section-body').innerHTML = diagnosticoHTML(m2);
+      });
+    }
+
     view.querySelectorAll('.an-tipo').forEach(function (btn) {
       btn.addEventListener('click', function () {
-        if (seleccion == null) { UTIL.toast('Primero haz clic en una frase.', 'err'); return; }
+        if (seleccion == null) { UTIL.toast('Primero haz clic en una frase, o selecciona un trozo de texto con el rat\u00f3n.', 'err'); return; }
         var t = btn.getAttribute('data-tipo');
-        if (t) a.tipos[seleccion] = t; else delete a.tipos[seleccion];
+        var targets = (selMulti && selMulti.length) ? selMulti.slice() : [seleccion];
+        targets.forEach(function (idx) {
+          if (t) a.tipos[idx] = t; else delete a.tipos[idx];
+          var el = view.querySelector('.an-frase[data-idx="' + idx + '"]');
+          if (!el) return;
+          var info = tipoInfo(t);
+          var chip = el.querySelector('.an-chip');
+          if (!info) { if (chip) chip.remove(); el.className = 'an-frase'; }
+          else {
+            if (!chip) { chip = document.createElement('span'); el.insertBefore(chip, el.firstChild); }
+            chip.className = 'an-chip'; chip.style.background = info.color; chip.textContent = info.nombre;
+            el.className = 'an-frase t-' + info.key;
+          }
+          el.classList.add('sel');
+        });
+        selMulti = null;
         STORE.updateAnalisis(a.id, { tipos: a.tipos });
-        var el = view.querySelector('.an-frase[data-idx="' + seleccion + '"]');
-        var info = tipoInfo(t);
-        var chip = el.querySelector('.an-chip');
-        if (!info) { if (chip) chip.remove(); el.className = 'an-frase'; }
-        else {
-          if (!chip) { chip = document.createElement('span'); el.insertBefore(chip, el.firstChild); }
-          chip.className = 'an-chip'; chip.style.background = info.color; chip.textContent = info.nombre;
-          el.className = 'an-frase t-' + info.key;
-        }
-        el.classList.add('sel');
-        view.querySelectorAll('.stat-grid').forEach(function () {});
+        refrescarMetricas();
       });
     });
     var btnImpEd = view.querySelector('#an-importar-edit');

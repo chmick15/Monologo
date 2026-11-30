@@ -863,7 +863,7 @@ body.tema-oscuro .toast { background: var(--bg-card); color: var(--ink); border:
 /* ---------- Micrófonos de progreso ---------- */
 .rec-mic { font-size: 1.05rem; filter: grayscale(1); opacity: .35; }
 .rec-mic.on { filter: none; opacity: 1; }
-.nav-list a.active::before { content: '\1F3A4 '; font-size: .8em; }
+.nav-list a.active::before { content: '\25B8  '; font-size: .8em; }
 .rt-check {
   background: none; border: 1px solid var(--line-strong); border-radius: 999px;
   width: 34px; height: 34px; min-width: 34px; font-size: 1.05rem; cursor: pointer;
@@ -1742,3 +1742,52 @@ body.tema-oscuro .ex-collapse > summary:hover { background: var(--bg-inset); }
   outline: 2px solid var(--accent);
   background: var(--accent-soft) !important;
 }
+
+/* ---------- Turno 20: respuestas, tecnicas en tarjetas, etiquetas activas, composicion, caminos ---------- */
+.nav-camino-pct { font-size: .68rem; padding: .05rem .4rem; margin-left: .3rem; }
+
+.etq-chip.etq-add { cursor: pointer; opacity: .85; }
+.etq-chip.etq-add.on { background: var(--accent); color: #fff; border-color: var(--accent); opacity: 1; }
+body.tema-oscuro .etq-chip.etq-add.on { color: #10130d; font-weight: 600; }
+
+.tec-picker { margin-top: .5rem; }
+.tec-picker > summary { cursor: pointer; font-weight: 600; }
+.tec-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: .5rem; margin: .6rem 0; }
+.tec-card { display: flex; flex-direction: column; gap: .2rem; text-align: left; border: 1px solid var(--line); background: var(--bg-card); border-radius: 10px; padding: .5rem .6rem; cursor: pointer; font: inherit; color: inherit; }
+.tec-card:hover { border-color: var(--accent); }
+.tec-card.on { border-color: var(--accent); background: var(--accent-soft); box-shadow: inset 0 0 0 1px var(--accent); }
+.tec-ayuda { border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 10px; padding: .7rem .9rem; margin-top: .4rem; background: var(--bg-card); }
+.tec-ej { font-style: italic; }
+
+.prev-last { border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 10px; padding: .6rem .8rem; margin: .6rem 0; background: var(--bg-card); }
+.prev-last-t { font-weight: 600; margin: 0 0 .3rem; }
+
+.resp-lista { display: grid; gap: .8rem; }
+.resp-card { border: 1px solid var(--line); border-radius: 12px; padding: .7rem .9rem; background: var(--bg-card); }
+.resp-card header { display: flex; justify-content: space-between; gap: .6rem; align-items: baseline; }
+
+.rt-next { margin: .5rem 0 0; }
+
+.bit-checks { display: grid; gap: .5rem; margin: .4rem 0; }
+.bit-check { display: flex; gap: .6rem; align-items: flex-start; border: 1px solid var(--line); border-radius: 10px; padding: .55rem .7rem; cursor: pointer; background: var(--bg-card); }
+.bit-check:hover { border-color: var(--accent); }
+.bit-check-body { display: flex; flex-wrap: wrap; gap: .3rem .5rem; align-items: center; }
+.bit-check-prev { flex-basis: 100%; }
+
+.comp-texto { display: grid; gap: .45rem; margin-top: .6rem; }
+.comp-p { margin: 0; padding: .45rem .6rem; border-radius: 8px; background: var(--bg-card); border: 1px solid var(--line); }
+.comp-p-remate { border-left: 4px solid #c62828; }
+.comp-p-remate span:last-child { font-weight: 700; }
+.comp-p-acting { border-left: 4px solid #b8860b; }
+.comp-p-acting span:last-child { font-style: italic; }
+.comp-p-nota { border-left: 4px solid #7a7a7a; opacity: .75; }
+.comp-chip { display: inline-block; font-size: .68rem; font-weight: 600; border-radius: 999px; padding: .05rem .5rem; margin-right: .5rem; vertical-align: middle; background: var(--line); }
+.comp-remate { background: #c62828; color: #fff; }
+.comp-acting { background: #b8860b; color: #fff; }
+.comp-nota { background: #7a7a7a; color: #fff; }
+.comp-prep { background: var(--accent); color: #fff; }
+.comp-nada { opacity: .55; }
+body.tema-oscuro .comp-remate { background: #e57373; color: #201; }
+body.tema-oscuro .comp-acting { background: #d8a93a; color: #201; }
+body.tema-oscuro .comp-nota { background: #9e9e9e; color: #201; }
+body.tema-oscuro .comp-prep { color: #10130d; }

@@ -871,7 +871,7 @@ body.tema-oscuro .toast { background: var(--bg-card); color: var(--ink); border:
 /* ---------- Micrófonos de progreso ---------- */
 .rec-mic { font-size: 1.05rem; filter: grayscale(1); opacity: .35; }
 .rec-mic.on { filter: none; opacity: 1; }
-.nav-list a.active::before { content: '\1F3A4 '; font-size: .8em; }
+.nav-list a.active::before { content: '\25B8  '; font-size: .8em; }
 .rt-check {
   background: none; border: 1px solid var(--line-strong); border-radius: 999px;
   width: 34px; height: 34px; min-width: 34px; font-size: 1.05rem; cursor: pointer;
@@ -1750,6 +1750,55 @@ body.tema-oscuro .ex-collapse > summary:hover { background: var(--bg-inset); }
   outline: 2px solid var(--accent);
   background: var(--accent-soft) !important;
 }
+
+/* ---------- Turno 20: respuestas, tecnicas en tarjetas, etiquetas activas, composicion, caminos ---------- */
+.nav-camino-pct { font-size: .68rem; padding: .05rem .4rem; margin-left: .3rem; }
+
+.etq-chip.etq-add { cursor: pointer; opacity: .85; }
+.etq-chip.etq-add.on { background: var(--accent); color: #fff; border-color: var(--accent); opacity: 1; }
+body.tema-oscuro .etq-chip.etq-add.on { color: #10130d; font-weight: 600; }
+
+.tec-picker { margin-top: .5rem; }
+.tec-picker > summary { cursor: pointer; font-weight: 600; }
+.tec-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: .5rem; margin: .6rem 0; }
+.tec-card { display: flex; flex-direction: column; gap: .2rem; text-align: left; border: 1px solid var(--line); background: var(--bg-card); border-radius: 10px; padding: .5rem .6rem; cursor: pointer; font: inherit; color: inherit; }
+.tec-card:hover { border-color: var(--accent); }
+.tec-card.on { border-color: var(--accent); background: var(--accent-soft); box-shadow: inset 0 0 0 1px var(--accent); }
+.tec-ayuda { border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 10px; padding: .7rem .9rem; margin-top: .4rem; background: var(--bg-card); }
+.tec-ej { font-style: italic; }
+
+.prev-last { border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 10px; padding: .6rem .8rem; margin: .6rem 0; background: var(--bg-card); }
+.prev-last-t { font-weight: 600; margin: 0 0 .3rem; }
+
+.resp-lista { display: grid; gap: .8rem; }
+.resp-card { border: 1px solid var(--line); border-radius: 12px; padding: .7rem .9rem; background: var(--bg-card); }
+.resp-card header { display: flex; justify-content: space-between; gap: .6rem; align-items: baseline; }
+
+.rt-next { margin: .5rem 0 0; }
+
+.bit-checks { display: grid; gap: .5rem; margin: .4rem 0; }
+.bit-check { display: flex; gap: .6rem; align-items: flex-start; border: 1px solid var(--line); border-radius: 10px; padding: .55rem .7rem; cursor: pointer; background: var(--bg-card); }
+.bit-check:hover { border-color: var(--accent); }
+.bit-check-body { display: flex; flex-wrap: wrap; gap: .3rem .5rem; align-items: center; }
+.bit-check-prev { flex-basis: 100%; }
+
+.comp-texto { display: grid; gap: .45rem; margin-top: .6rem; }
+.comp-p { margin: 0; padding: .45rem .6rem; border-radius: 8px; background: var(--bg-card); border: 1px solid var(--line); }
+.comp-p-remate { border-left: 4px solid #c62828; }
+.comp-p-remate span:last-child { font-weight: 700; }
+.comp-p-acting { border-left: 4px solid #b8860b; }
+.comp-p-acting span:last-child { font-style: italic; }
+.comp-p-nota { border-left: 4px solid #7a7a7a; opacity: .75; }
+.comp-chip { display: inline-block; font-size: .68rem; font-weight: 600; border-radius: 999px; padding: .05rem .5rem; margin-right: .5rem; vertical-align: middle; background: var(--line); }
+.comp-remate { background: #c62828; color: #fff; }
+.comp-acting { background: #b8860b; color: #fff; }
+.comp-nota { background: #7a7a7a; color: #fff; }
+.comp-prep { background: var(--accent); color: #fff; }
+.comp-nada { opacity: .55; }
+body.tema-oscuro .comp-remate { background: #e57373; color: #201; }
+body.tema-oscuro .comp-acting { background: #d8a93a; color: #201; }
+body.tema-oscuro .comp-nota { background: #9e9e9e; color: #201; }
+body.tema-oscuro .comp-prep { color: #10130d; }
 </style>
 </head>
 <body>
@@ -1819,6 +1868,7 @@ body.tema-oscuro .ex-collapse > summary:hover { background: var(--bg-inset); }
       </details></li>
       <li><details class="nav-grupo"><summary class="nav-sep">Seguimiento</summary>
         <ul>
+          <li><a href="#/respuestas" data-nav="respuestas">📝 Mis respuestas</a></li>
           <li><a href="#/evolucion" data-nav="evolucion">📈 Mi evolución</a></li>
           <li><a href="#/estadisticas" data-nav="estadisticas">📊 Estadísticas</a></li>
           <li><a href="#/bibliografia" data-nav="bibliografia">📖 Bibliografía</a></li>
@@ -6749,10 +6799,8 @@ window.EJ_SECCION = {
       return '<details class="prev-answers"><summary>Respuestas anteriores (0)</summary><p class="muted">Aún no has guardado respuestas para este ejercicio.</p></details>';
     }
     var items = rs.map(function (r, i) {
-      var camposTxt = Object.keys(r.campos || {}).filter(function (k) { return (r.campos[k] || '').trim(); })
-        .map(function (k) { return '<div class="prev-campo"><em>' + UTIL.esc(k) + ':</em> ' + UTIL.esc(r.campos[k]) + '</div>'; }).join('');
-      var evalTxt = Object.keys(r.eval || {}).filter(function (c) { return r.eval[c]; })
-        .map(function (c) { return UTIL.esc(window.EVAL_CRITERIOS[c]) + ' ' + r.eval[c] + '/5'; }).join(' · ');
+      var camposTxt = camposDe(r);
+      var evalTxt = evalDe(r);
       return '<article class="prev-answer">' +
         '<header><span class="prev-fecha">' + UTIL.fmtDate(r.fecha) + '</span>' +
         '<span class="prev-btns">' +
@@ -6764,6 +6812,15 @@ window.EJ_SECCION = {
         '</article>';
     }).join('');
     return '<details class="prev-answers"><summary>Respuestas anteriores (' + rs.length + ')</summary>' + items + '</details>';
+  }
+
+  function camposDe(r) {
+    return Object.keys(r.campos || {}).filter(function (k) { return (r.campos[k] || '').trim(); })
+      .map(function (k) { return '<div class="prev-campo"><em>' + UTIL.esc(k) + ':</em> ' + UTIL.esc(r.campos[k]) + '</div>'; }).join('');
+  }
+  function evalDe(r) {
+    return Object.keys(r.eval || {}).filter(function (c) { return r.eval[c]; })
+      .map(function (c) { return UTIL.esc(window.EVAL_CRITERIOS[c]) + ' ' + r.eval[c] + '/5'; }).join(' \u00b7 ');
   }
 
   /* ---------- Tarjeta de ejercicio ---------- */
@@ -6789,6 +6846,16 @@ window.EJ_SECCION = {
       (ex.variantes && ex.variantes.length ? '<div class="ex-bloque"><strong>Variantes</strong>' + lista(ex.variantes, 'ex-variantes') + '</div>' : '') +
       (ex.consejos ? '<div class="ex-bloque ex-consejos"><strong>Consejos</strong>' + lista(ex.consejos, 'ex-lista') + '</div>' : '') +
       (ex.criterios ? '<div class="ex-bloque"><strong>Criterios para evaluar tu resultado</strong>' + lista(ex.criterios, 'ex-lista') + '</div>' : '') +
+      (function () {
+        var rs = (storeEx.respuestas || []);
+        if (!rs.length) return '';
+        var r = rs[rs.length - 1];
+        return '<div class="prev-last"><p class="prev-last-t">Tu respuesta anterior (' + UTIL.fmtDate(r.fecha) + ') \u2014 rellena el formulario de abajo para a\u00f1adir una nueva.</p>' +
+          camposDe(r) +
+          (evalDe(r) ? '<p class="prev-eval">' + evalDe(r) + '</p>' : '') +
+          (r.notas ? '<p class="prev-notas">' + UTIL.esc(r.notas) + '</p>' : '') +
+          '</div>';
+      })() +
       camposHTML(ex, draftCampos) +
       (ex.fields && ex.fields.length ? R.timerButtonsHTML(ex.id) : '') +
       evalHTML(draft.eval) +
@@ -7820,25 +7887,51 @@ window.EJ_SECCION = {
   function sugerenciasEtq(inputId) {
     var todas = unionEtiquetas();
     if (!todas.length) return '';
-    return '<div class="etq-sugerencias"><span class="muted">Tus etiquetas (clic para añadir):</span> ' + todas.slice(0, 14).map(function (e) {
+    return '<div class="etq-sugerencias"><span class="muted">Tus etiquetas (clic para marcar o desmarcar):</span> ' + todas.slice(0, 14).map(function (e) {
       return '<button type="button" class="etq-chip etq-add" data-etq-add="' + UTIL.esc(e) + '" data-target="' + inputId + '">+ ' + UTIL.esc(e) + '</button>';
     }).join('') + '</div>';
   }
 
-  function bindSugerenciasEtq(view) {
+  function etqSyncChips(view) {
     view.querySelectorAll('[data-etq-add]').forEach(function (b) {
+      var inp = view.querySelector('#' + b.getAttribute('data-target'));
+      if (!inp) return;
+      var e = (b.getAttribute('data-etq-add') || '').toLowerCase();
+      var hay = inp.value.split(',').map(function (t) { return t.trim().toLowerCase(); }).indexOf(e) >= 0;
+      b.classList.toggle('on', hay);
+      b.textContent = (hay ? '\u2713 ' : '+ ') + b.getAttribute('data-etq-add');
+    });
+  }
+
+  function bindSugerenciasEtq(scope) {
+    var view = scope || document;
+    var vistos = {};
+    view.querySelectorAll('[data-etq-add]').forEach(function (b) {
+      var t = b.getAttribute('data-target');
+      if (t && !vistos[t]) vistos[t] = true;
       b.addEventListener('click', function () {
         var inp = view.querySelector('#' + b.getAttribute('data-target'));
         if (!inp) return;
         var e = b.getAttribute('data-etq-add');
         var actuales = inp.value.split(',').map(function (t) { return t.trim(); }).filter(Boolean);
-        if (actuales.some(function (t) { return t.toLowerCase() === e.toLowerCase(); })) return;
-        actuales.push(e);
+        var idx = -1;
+        for (var i = 0; i < actuales.length; i++) {
+          if (actuales[i].toLowerCase() === e.toLowerCase()) { idx = i; break; }
+        }
+        if (idx >= 0) actuales.splice(idx, 1); else actuales.push(e);
         inp.value = actuales.join(', ');
+        etqSyncChips(view);
       });
     });
+    Object.keys(vistos).forEach(function (t) {
+      var inp = view.querySelector('#' + t);
+      if (inp && !inp.getAttribute('data-etq-sync')) {
+        inp.setAttribute('data-etq-sync', '1');
+        inp.addEventListener('input', function () { etqSyncChips(view); });
+      }
+    });
+    etqSyncChips(view);
   }
-
   function gestionEtqHTML() {
     var todas = unionEtiquetas();
     if (!todas.length) return '<p class="muted">Aún no hay etiquetas en el cuaderno.</p>';
@@ -7903,19 +7996,61 @@ window.EJ_SECCION = {
     }).join('') + '</datalist>';
   }
 
+  /* ---------- Selector de tecnica en tarjetas (mecanismos del humor) ---------- */
+  function tecnicaPickerHTML(inputId, helpId) {
+    if (!(window.MECHANISMS || []).length) return '';
+    return '<details class="tec-picker"><summary>Elegir t\u00e9cnica con explicaci\u00f3n y ejemplo (' + window.MECHANISMS.length + ' mecanismos)</summary>' +
+      '<p class="muted">Haz clic en una tarjeta para elegirla (otro clic la desmarca): ver\u00e1s su explicaci\u00f3n, una idea de remate y el consejo de Nanard.</p>' +
+      '<div class="tec-grid">' + window.MECHANISMS.map(function (m, i) {
+        return '<button type="button" class="tec-card" data-tec="' + i + '" data-tec-in="' + inputId + '" data-tec-help="' + helpId + '"><strong>' + UTIL.esc(m.nombre) + '</strong><span class="muted">' + UTIL.esc(m.resumen) + '</span></button>';
+      }).join('') + '</div><div id="' + helpId + '"></div></details>';
+  }
+
+  function bindTecnicaPicker(scope) {
+    var view = scope || document;
+    view.querySelectorAll('[data-tec]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var m = (window.MECHANISMS || [])[parseInt(b.getAttribute('data-tec'), 10)];
+        var inp = view.querySelector('#' + b.getAttribute('data-tec-in'));
+        var help = view.querySelector('#' + b.getAttribute('data-tec-help'));
+        if (!m || !inp) return;
+        var ya = inp.value.trim().toLowerCase() === m.nombre.toLowerCase();
+        view.querySelectorAll('.tec-card.on').forEach(function (x) { x.classList.remove('on'); });
+        if (ya) { inp.value = ''; if (help) help.innerHTML = ''; return; }
+        inp.value = m.nombre;
+        b.classList.add('on');
+        if (help) help.innerHTML = '<div class="tec-ayuda"><h4>' + UTIL.esc(m.nombre) + '</h4>' +
+          '<p>' + UTIL.esc(m.explicacion) + '</p>' +
+          '<p class="tec-ej"><strong>Idea de remate con esta t\u00e9cnica:</strong> ' + UTIL.esc(m.ejemplo) + '</p>' +
+          '<p><strong>Pista de escritura:</strong> ' + UTIL.esc(m.variaciones) + '</p>' +
+          window.NANARD.box('Con \u00ab' + m.nombre + '\u00bb el remate sale de esto: ' + m.resumen + ' Usa el ejemplo como molde y c\u00e1mbiale el tema; el error t\u00edpico es: ' + m.error) +
+          '</div>';
+        inp.dispatchEvent(new Event('input'));
+      });
+    });
+  }
   function personaInfoHTML(pid) {
     var p = (STORE.getPersonas() || []).filter(function (x) { return x.id === pid; })[0];
     if (!p) return '';
-    var rasgos = PERSONA_CAMPOS.map(function (c) {
+    var llenos = PERSONA_CAMPOS.filter(function (c) { var v = (p.campos || {})[c.key]; return v && String(v).trim(); });
+    var rasgos = llenos.map(function (c) {
       var v = (p.campos || {})[c.key];
-      return v && String(v).trim() ? '<li><strong>' + UTIL.esc(c.label) + ':</strong> ' + UTIL.esc(v) + '</li>' : '';
-    }).filter(Boolean).join('');
+      return '<li><strong>' + UTIL.esc(c.label) + ':</strong> ' + UTIL.esc(v) + '</li>';
+    }).join('');
+    var consejo;
+    if (!llenos.length) {
+      consejo = window.NANARD.box('Esta persona a\u00fan no tiene rasgos: antes de usarla, rellena al menos su contradicci\u00f3n central y su actitud dominante en \u00abMi personaje\u00bb. Una persona sin contradicci\u00f3n no da chistes.');
+    } else if (llenos.length < 4) {
+      var vacios = PERSONA_CAMPOS.filter(function (c) { var v = (p.campos || {})[c.key]; return !v || !String(v).trim(); }).slice(0, 2).map(function (c) { return c.label; });
+      consejo = window.NANARD.box('Ficha a medio llenar (' + llenos.length + ' rasgos): lo vac\u00edo es donde est\u00e1 el material. Completa en \u00abMi personaje\u00bb: ' + vacios.join(' \u00b7 ') + '.');
+    } else {
+      consejo = window.NANARD.box('Cuenta este material con la voz de ' + UTIL.esc(p.nombre) + ': su actitud dominante es el motor y su contradicci\u00f3n central es la mina de humor. Si el remate no suena a \u00e9l o a ella, a\u00fan no es suyo. Acting-out (Dean): cuando esta persona aparezca en el chiste, int\u00e9rpreta un instante \u2014cambia de voz y de cuerpo\u2014, paga el remate y vuelve a ti.');
+    }
     return '<div class="persona-info"><h4>' + UTIL.esc(p.nombre) + '</h4>' +
-      (rasgos ? '<ul class="persona-rasgos">' + rasgos + '</ul>' : '<p class="muted">Esta persona aún no tiene rasgos: rellena su ficha en la sección Persona del cuaderno.</p>') +
-      window.NANARD.box('Cuenta este material con la voz de ' + UTIL.esc(p.nombre) + ': su actitud dominante es el motor y su contradicción central es la mina de humor. Si el remate no suena a él o a ella, aún no es suyo. Acting-out (Dean): cuando esta persona aparezca en el chiste, interprétala un instante —cambia de voz y de cuerpo—, paga el remate y vuelve a ti.') +
+      (rasgos ? '<ul class="persona-rasgos">' + rasgos + '</ul>' : '') +
+      consejo +
       '</div>';
   }
-
   function ideaInfoHTML(it) {
     return '<div class="persona-info"><h4>' + UTIL.esc(it.titulo) + '</h4><dl class="nb-dl">' +
       (it.tema ? '<div><dt>Tema</dt><dd>' + UTIL.esc(it.tema) + '</dd></div>' : '') +
@@ -8117,7 +8252,8 @@ window.EJ_SECCION = {
           '<label>Ángulo<textarea data-f="angulo" rows="2">' + UTIL.esc(it.angulo) + '</textarea></label>' +
           '<div class="form-grid">' +
           '<label>Estado' + selectEstados(it.estado) + '</label>' +
-          '<label>Etiquetas<input data-f="etiquetas" type="text" list="etq-datalist" value="' + UTIL.esc((it.etiquetas || []).join(', ')) + '"></label>' +
+          '<label>Etiquetas<input id="etq-ed-idea-' + it.id + '" data-f="etiquetas" type="text" list="etq-datalist" value="' + UTIL.esc((it.etiquetas || []).join(', ')) + '"></label>' +
+          sugerenciasEtq('etq-ed-idea-' + it.id) +
           '</div>' +
           '<button type="button" class="btn btn-sm" data-save-edit>Guardar cambios</button>' +
           '<button type="button" class="btn btn-sm btn-ghost" data-cancel-edit>Cancelar</button>' +
@@ -8150,6 +8286,8 @@ window.EJ_SECCION = {
         });
       });
       bindEtqItem(list, refresh);
+      bindSugerenciasEtq(list);
+      bindTecnicaPicker(list);
     }
 
     view.querySelector('[data-idea-add]').addEventListener('click', function () {
@@ -8180,6 +8318,7 @@ window.EJ_SECCION = {
       refresh();
     });
     bindSugerenciasEtq(view);
+    bindTecnicaPicker(view);
     refresh();
     if (window.EXPORTER) window.EXPORTER.mount(actions, { type: 'cuaderno-seccion', titulo: 'Banco de ideas' });
   };
@@ -8239,7 +8378,7 @@ window.EJ_SECCION = {
       '<div class="form-grid">' +
       '<label>Tags (remates extra)<textarea id="ch-tags" rows="2" placeholder="Segundo y tercer remate sobre la misma sorpresa."></textarea></label>' +
       '<label>Técnica utilizada<input id="ch-tecnica" type="text" list="tecnicas-dl" placeholder="Elige de la lista o escribe la tuya"></label>' +
-      '</div>' + tecnicaDatalist() +
+      '</div>' + tecnicaDatalist() + tecnicaPickerHTML('ch-tecnica', 'ch-tec-help') +
       '<div class="form-grid">' +
       '<label>Estado' + selectEstadosId('ch-estado', 'Idea') + '</label>' +
       '<label>Notas<textarea id="ch-notas" rows="1" placeholder="Cómo sonó al leerlo en voz alta."></textarea></label>' +
@@ -8294,11 +8433,13 @@ window.EJ_SECCION = {
           '<label>Punchline<textarea data-f="punchline" rows="2">' + UTIL.esc(c.punchline) + '</textarea></label>' +
           '<label>Tags<textarea data-f="tags" rows="2">' + UTIL.esc(c.tags) + '</textarea></label>' +
           '<div class="form-grid">' +
-          '<label>Técnica<input data-f="tecnica" type="text" list="tecnicas-dl" value="' + UTIL.esc(c.tecnica) + '"></label>' +
+          '<label>T\u00e9cnica<input id="tec-ed-ch-' + c.id + '" data-f="tecnica" type="text" list="tecnicas-dl" value="' + UTIL.esc(c.tecnica) + '"></label>' +
+          tecnicaPickerHTML('tec-ed-ch-' + c.id, 'tec-help-ed-ch-' + c.id) +
           '<label>Estado' + selectEstados(c.estado) + '</label>' +
           '</div>' +
           '<label>Notas<textarea data-f="notas" rows="2">' + UTIL.esc(c.notas || '') + '</textarea></label>' +
-          '<div class="form-grid"><label>Etiquetas<input data-f="etiquetas" type="text" list="etq-datalist" value="' + UTIL.esc(etqDe(c).join(', ')) + '"></label></div>' +
+          '<div class="form-grid"><label>Etiquetas<input id="etq-ed-ch-' + c.id + '" data-f="etiquetas" type="text" list="etq-datalist" value="' + UTIL.esc(etqDe(c).join(', ')) + '"></label></div>' +
+          sugerenciasEtq('etq-ed-ch-' + c.id) +
           '<button type="button" class="btn btn-sm" data-save-edit>Guardar cambios</button>' +
           '<button type="button" class="btn btn-sm btn-ghost" data-cancel-edit>Cancelar</button>' +
           '</div></article>';
@@ -8321,6 +8462,8 @@ window.EJ_SECCION = {
         });
       });
       bindEtqItem(list, refresh);
+      bindSugerenciasEtq(list);
+      bindTecnicaPicker(list);
     }
 
     view.querySelectorAll('[name="ch-origen-tipo"]').forEach(function (r) {
@@ -8359,6 +8502,7 @@ window.EJ_SECCION = {
       refresh();
     });
     bindSugerenciasEtq(view);
+    bindTecnicaPicker(view);
 
     view.querySelector('#ch-persona').addEventListener('change', function (e) {
       view.querySelector('#ch-persona-info').innerHTML = e.target.value ? personaInfoHTML(e.target.value) : '';
@@ -8445,25 +8589,26 @@ window.EJ_SECCION = {
       '<div id="bits-list"></div></section>' +
       '<section class="nb-form"><details class="nb-form-crear"><summary>+ Añadir un bit</summary>' +
       '<h3 class="nb-crear-titulo">Nuevo bit</h3>' +
+      window.NANARD.box('Un bit es un chiste desarrollado: una premisa que aguanta varios remates que escalan (Dean: apertura, construcci\u00f3n, remate, tags). Primero decide qu\u00e9 chistes importas (paso 1, abajo); despu\u00e9s te gu\u00edo con preguntas para construir el conjunto y crear los enlaces entre chistes (paso 2).') +
+      '<fieldset class="origen-box"><legend>1 · Elige los chistes que quieres importar</legend>' +
+      bitFuentesHTML() +
+      '</fieldset>' +
+      '<p class="muted" id="bit-import-res"></p>' +
       '<div class="form-grid">' +
       '<label>Título<input id="bit-titulo" type="text" placeholder="La mudanza"></label>' +
       '<label>Tema central<input id="bit-tema" type="text" placeholder="Mudanzas, desapego…"></label>' +
       '</div>' +
-      '<label>Premisa<textarea id="bit-premisa" rows="2"></textarea></label>' +
-      '<label>Texto completo<textarea id="bit-texto" rows="8" class="mono" placeholder="Escribe el bit tal como lo dirías en escena."></textarea></label>' +
+      '<label>Premisa<textarea id="bit-premisa" rows="2" placeholder="Pregunta 1: \u00bfqu\u00e9 opinas de lo que has importado? La premisa del bit une todos los chistes."></textarea></label>' +
+      '<label>Texto completo<textarea id="bit-texto" rows="8" class="mono" placeholder="Pregunta 2: \u00bfen qu\u00e9 orden fluyen mejor? Escribe el bit tal como lo dir\u00edas en escena."></textarea></label>' +
       '<div class="form-grid">' +
       '<label>Duración estimada (min)<input id="bit-duracion" type="number" step="0.5" min="0" placeholder="Se calcula por palabras"></label>' +
       '<label>Estado' + selectEstadosId('bit-estado', 'Idea') + '</label>' +
       '</div>' +
       '<div class="form-grid">' +
-      '<label>Punchlines<textarea id="bit-punch" rows="2" placeholder="Lista de remates del bit."></textarea></label>' +
+      '<label>Punchlines<textarea id="bit-punch" rows="2" placeholder="Pregunta 3: \u00bfd\u00f3nde va el remate m\u00e1s fuerte? Guarda el mejor para el final."></textarea></label>' +
       '<label>Tags<textarea id="bit-tags" rows="2"></textarea></label>' +
       '</div>' +
-      '<label>Callbacks<textarea id="bit-callbacks" rows="2" placeholder="Referencias a chistes anteriores."></textarea></label>' +
-      '<fieldset class="origen-box"><legend>1 · Elige los chistes que quieres importar</legend>' +
-      bitFuentesHTML() +
-      '</fieldset>' +
-      '<p class="muted" id="bit-import-res"></p>' +
+      '<label>Callbacks<textarea id="bit-callbacks" rows="2" placeholder="Pregunta 4: \u00bfqu\u00e9 eco de un chiste anterior puedes retomar al cierre? Eso es un callback."></textarea></label>' +
       window.NANARD.box('2 · Construye el conjunto: cada remate debe acumular tensión para el siguiente. Ejemplo (mudanzas): setup «mi madre no tira nada» → remate «al final me mudé de madre». Tag: «todo llegó en la caja de frágil». Callback: cierra el show volviendo a la caja de frágil. Consejo: si un remate no suma, córtalo sin piedad — un bit no es una suma de chistes, es una escalera.') +
       '<div class="form-grid">' +
       '<label>Persona escénica que lo cuenta' + selectPersonas('bit-persona', '') + '</label>' +
@@ -8525,7 +8670,9 @@ window.EJ_SECCION = {
           '<label>Tags<textarea data-f="tags" rows="2">' + UTIL.esc(b.tags) + '</textarea></label>' +
           '</div>' +
           '<label>Callbacks<textarea data-f="callbacks" rows="2">' + UTIL.esc(b.callbacks) + '</textarea></label>' +
-          '<div class="form-grid"><label>Etiquetas<input data-f="etiquetas" type="text" list="etq-datalist" value="' + UTIL.esc(etqDe(b).join(', ')) + '"></label></div>' +
+          '<div class="form-grid"><label>Persona esc\u00e9nica que lo cuenta<select data-f="personaId">' + (STORE.getPersonas() || []).map(function (per) { return '<option value="' + UTIL.esc(per.id) + '"' + (per.id === b.personaId ? ' selected' : '') + '>' + UTIL.esc(per.nombre) + '</option>'; }).join('') + '</select></label></div>' +
+          '<div class="form-grid"><label>Etiquetas<input id="etq-ed-bit-' + b.id + '" data-f="etiquetas" type="text" list="etq-datalist" value="' + UTIL.esc(etqDe(b).join(', ')) + '"></label></div>' +
+          sugerenciasEtq('etq-ed-bit-' + b.id) +
           '<button type="button" class="btn btn-sm" data-save-edit>Guardar cambios</button>' +
           '<button type="button" class="btn btn-sm btn-ghost" data-cancel-edit>Cancelar</button>' +
           '</div></article>';
@@ -8553,6 +8700,8 @@ window.EJ_SECCION = {
         });
       });
       bindEtqItem(list, refresh);
+      bindSugerenciasEtq(list);
+      bindTecnicaPicker(list);
     }
 
     view.querySelectorAll('[data-bit-src-copy]').forEach(function (b) {
@@ -8579,6 +8728,7 @@ window.EJ_SECCION = {
       view.querySelector('#bit-persona-info').innerHTML = e.target.value ? personaInfoHTML(e.target.value) : '';
     });
     bindSugerenciasEtq(view);
+    bindTecnicaPicker(view);
 
     view.querySelector('#bit-q').addEventListener('input', UTIL.debounce(function (e) {
       filtroQBt = normTxt(e.target.value.trim());
@@ -8615,16 +8765,16 @@ window.EJ_SECCION = {
 
   /* ================= Persona escénica ================= */
   var PERSONA_CAMPOS = [
-    { key: 'comoMeVen', label: 'Cómo quiero que me vean en el escenario' },
-    { key: 'comoSoy', label: 'Cómo soy en realidad (según mi gente)' },
-    { key: 'quieroDominar', label: 'Qué quiero dominar o que me teman respetar' },
-    { key: 'meCuesta', label: 'Qué me cuesta reconocer de mí' },
-    { key: 'critico', label: 'Qué critico de los demás (y también hago yo)' },
-    { key: 'superior', label: 'De qué me siento superior' },
-    { key: 'inseguro', label: 'De qué me siento inseguro' },
-    { key: 'contradiccionCentral', label: 'Mi contradicción central (imagen exterior / realidad interior)' },
-    { key: 'defectoSuperpoder', label: 'Mi defecto convertido en superpoder cómico' },
-    { key: 'actitud', label: 'Mi actitud dominante en escena (nervios, arrogancia, ternura, rabia…)' }
+    { key: 'comoMeVen', label: 'Cómo quiero que me vean en el escenario', guia: 'Pregunta: \u00bfcon qu\u00e9 dos o tres palabras quieres que te recuerden esta noche?' },
+    { key: 'comoSoy', label: 'Cómo soy en realidad (según mi gente)', guia: 'Pregunta: \u00bfqu\u00e9 dir\u00eda de ti tu familia, sin filtros y con ejemplos?' },
+    { key: 'quieroDominar', label: 'Qué quiero dominar o que me teman respetar', guia: 'Pregunta: \u00bfqu\u00e9 te gustar\u00eda que el p\u00fablico respetara de ti a la fuerza?' },
+    { key: 'meCuesta', label: 'Qué me cuesta reconocer de mí', guia: 'Pregunta: \u00bfqu\u00e9 prefieres que nadie note de ti? Ah\u00ed suele estar el material.' },
+    { key: 'critico', label: 'Qué critico de los demás (y también hago yo)', guia: 'Pregunta: \u00bfqu\u00e9 te saca de quicio de los dem\u00e1s? \u00bfY cu\u00e1ndo lo haces t\u00fa?' },
+    { key: 'superior', label: 'De qué me siento superior', guia: 'Pregunta: \u00bfde qu\u00e9 te sientes superior sin decirlo en voz alta?' },
+    { key: 'inseguro', label: 'De qué me siento inseguro', guia: 'Pregunta: \u00bfde qu\u00e9 duda tu competencia incluso hoy?' },
+    { key: 'contradiccionCentral', label: 'Mi contradicción central (imagen exterior / realidad interior)', guia: 'Pregunta: completa las dos partes \u2014 por fuera parezco\u2026 / por dentro soy\u2026' },
+    { key: 'defectoSuperpoder', label: 'Mi defecto convertido en superpoder cómico', guia: 'Pregunta: \u00bfqu\u00e9 defecto tuyo hace re\u00edr cuando lo cuentas con detalle?' },
+    { key: 'actitud', label: 'Mi actitud dominante en escena (nervios, arrogancia, ternura, rabia…)' , guia: 'Pregunta: \u00bfqu\u00e9 emoci\u00f3n manda cuando cuentas algo: rabia, ternura, arrogancia, nervios?' }
   ];
   N.PERSONA_CAMPOS = PERSONA_CAMPOS;
 
@@ -8640,9 +8790,10 @@ window.EJ_SECCION = {
       '</div>';
     view.innerHTML = '<header class="page-head"><p class="page-kicker">Cuaderno</p><h2>Mi personaje — persona escénica</h2>' +
       '<p class="page-sub">Puedes crear varias personas escénicas (tu yo de club, tu yo de open mic, un alter ego) y cambiar entre ellas: cada una guarda su propia ficha y sus notas.</p></header>' +
+      window.NANARD.box('No la llenes de un tir\u00f3n: una pregunta por d\u00eda. La persona esc\u00e9nica nace del choque entre c\u00f3mo quieres que te vean y c\u00f3mo eres de verdad; si tu persona no quiere algo en escena, solo recita. Los campos vac\u00edos son material pendiente, no fracaso.') +
       '<section class="nb-form">' + bar +
       PERSONA_CAMPOS.map(function (c) {
-        return '<label>' + UTIL.esc(c.label) + '<textarea id="per-' + c.key + '" rows="3" placeholder="Escribe sin censura; nadie lee esto excepto tú.">' + UTIL.esc(p[c.key] || '') + '</textarea></label>';
+        return '<label>' + UTIL.esc(c.label) + '<textarea id="per-' + c.key + '" rows="3" placeholder="' + UTIL.esc(c.guia || 'Escribe sin censura; nadie lee esto excepto t\u00fa.') + '">' + UTIL.esc(p[c.key] || '') + '</textarea></label>';
       }).join('') +
       '<label>Notas generales<textarea id="per-notas" rows="4">' + UTIL.esc(STORE.data.persona.notas || '') + '</textarea></label>' +
       '<button type="button" class="btn" data-per-save>Guardar persona escénica</button>' +
@@ -8692,13 +8843,17 @@ window.EJ_SECCION = {
   /* ================= Biblioteca de textos ================= */
   function bitsChecksHTML() {
     var bs = STORE.data.bits || [];
-    if (!bs.length) return '<p class="muted">Aún no tienes bits: crea alguno en Mis bits para poder componer textos a partir de ellos.</p>';
-    return bs.map(function (b) {
-      return '<label class="check-label"><input type="checkbox" value="' + b.id + '"> ' + UTIL.esc(b.titulo) +
-        ' <span class="muted">(' + UTIL.esc(String(b.premisa || b.texto || '').slice(0, 60)) + ')</span></label>';
-    }).join('');
+    if (!bs.length) return '<p class="muted">A\u00fan no tienes bits: crea alguno en Mis bits para poder componer textos a partir de ellos.</p>';
+    return '<div class="bit-checks">' + bs.map(function (b) {
+      var min = UTIL.words(b.texto) ? Math.round((UTIL.words(b.texto) / 140) * 1.3 * 10) / 10 : 0;
+      return '<label class="bit-check"><input type="checkbox" value="' + b.id + '">' +
+        '<span class="bit-check-body"><strong>' + UTIL.esc(b.titulo) + '</strong>' +
+        '<span class="chip">' + min + ' min est.</span>' +
+        '<span class="chip">' + UTIL.esc(b.estado) + '</span>' +
+        (b.premisa ? '<span class="muted bit-check-prev">' + UTIL.esc(String(b.premisa).slice(0, 100)) + '</span>' : '<span class="muted bit-check-prev">' + UTIL.esc(String(b.texto || '').slice(0, 100)) + '</span>') +
+        '</span></label>';
+    }).join('') + '</div>';
   }
-
   N.renderTextos = function (view, actions) {
     view.classList.add('nb-flex');
     view.innerHTML = '<header class="page-head"><p class="page-kicker">Cuaderno</p><h2>Mis textos</h2>' +
@@ -8715,6 +8870,7 @@ window.EJ_SECCION = {
       '<label>Título<input id="tx-titulo" type="text" placeholder="Mi primer texto de 5 minutos"></label>' +
       '<details class="nb-form-crear tx-componer"><summary>Componer a partir de mis bits (copia única)</summary><div id="tx-bits">' + bitsChecksHTML() + '</div>' +
       '<p class="muted">Se crea un texto nuevo con el contenido de los bits unidos: los bits originales no se modifican y quedan registrados como material usado del texto.</p></details>' +
+      '<div class="form-grid"><label>Persona esc\u00e9nica que narra' + selectPersonas('tx-persona', '') + '</label></div>' +
       '<label>Etiquetas (reutilizables)' + etqInput('tx-etq', '') + '</label>' +
       sugerenciasEtq('tx-etq') + etqDatalist() +
       '<button type="button" class="btn" data-tx-add>Crear texto</button></details></section>';
@@ -8759,9 +8915,12 @@ window.EJ_SECCION = {
         });
       });
       bindEtqItem(list, refresh);
+      bindSugerenciasEtq(list);
+      bindTecnicaPicker(list);
     }
 
     bindSugerenciasEtq(view);
+    bindTecnicaPicker(view);
     view.querySelector('#tx-q').addEventListener('input', UTIL.debounce(function (e) {
       filtroQTx = normTxt(e.target.value.trim());
       refresh();
@@ -8784,6 +8943,7 @@ window.EJ_SECCION = {
         contenido: partes.join('\n\n'),
         etiquetas: view.querySelector('#tx-etq').value.split(',').map(function (s) { return s.trim(); }).filter(Boolean),
         bitId: elegidos[0] || '',
+        personaId: view.querySelector('#tx-persona').value,
         estado: elegidos.length ? 'Primera versión' : 'Idea'
       });
       elegidos.forEach(function (bid) { if (bid !== elegidos[0]) STORE.registrarUsoTexto(t.id, 'bit', bid); });
@@ -8882,6 +9042,36 @@ window.EJ_SECCION = {
     return out;
   }
 
+  function composicionHTML(t) {
+    var ps = parrafosDe(t.contenido);
+    var est = t.estructura || [];
+    if (!ps.length) return '<p class="muted">Escribe el contenido y aqu\u00ed ver\u00e1s su composici\u00f3n, p\u00e1rrafo a p\u00e1rrafo, con la tipograf\u00eda de cada rol.</p>';
+    return '<div class="comp-texto">' + ps.map(function (pp, i) {
+      var rol = est[i] || '';
+      var clsChip = rol === 'Remate' ? ' comp-remate' : rol === 'Acting' ? ' comp-acting' : rol === 'Nota esc\u00e9nica' ? ' comp-nota' : rol ? ' comp-prep' : ' comp-nada';
+      var clsP = rol === 'Remate' ? ' comp-p-remate' : rol === 'Acting' ? ' comp-p-acting' : rol === 'Nota esc\u00e9nica' ? ' comp-p-nota' : '';
+      return '<p class="comp-p' + clsP + '"><span class="comp-chip' + clsChip + '">' + (rol || 'sin marcar') + '</span><span>' + UTIL.esc(pp) + '</span></p>';
+    }).join('') + '</div>';
+  }
+
+  function estructuraNanardHTML(t) {
+    var ps = parrafosDe(t.contenido);
+    var est = t.estructura || [];
+    var nPrep = 0, nRem = 0, nAct = 0;
+    ps.forEach(function (pp, i) {
+      var rol = est[i] || '';
+      if (rol === 'Preparaci\u00f3n') nPrep++;
+      if (rol === 'Remate') nRem++;
+      if (rol === 'Acting') nAct++;
+    });
+    var faltan = [];
+    if (!nPrep) faltan.push('marca al menos un p\u00e1rrafo como Preparaci\u00f3n: tu apertura crea la expectativa');
+    if (!nRem) faltan.push('marca los Remates: sin ellos la versi\u00f3n final no destaca los pagos');
+    if (ps.length > 2 && !nAct) faltan.push('un Acting de vez en cuando da aire visual (Dean)');
+    var msg = 'Estructura para narrar: 1) Apertura \u2014 tu preparaci\u00f3n m\u00e1s fuerte o la promesa del show. 2) Desarrollo \u2014 cada remate prepara el siguiente. 3) Remate acumulado \u2014 el m\u00e1s fuerte, cerca del final. 4) Callback final \u2014 retoma un remate anterior: el p\u00fablico premia la memoria compartida.' +
+      (faltan.length ? ' Falta: ' + faltan.join('; ') + '.' : ' Composici\u00f3n completa: l\u00e9elo en voz alta y ll\u00e9valo a una set list.');
+    return window.NANARD.box(msg);
+  }
   N.renderTexto = function (id, view, actions) {
     var t = STORE.data.textos.find(function (x) { return x.id === id; });
     if (!t) { view.innerHTML = '<p class="muted">Texto no encontrado. <a href="#/textos">Volver a la biblioteca</a>.</p>'; return; }
@@ -8902,6 +9092,10 @@ window.EJ_SECCION = {
       '<div class="nb-actions">' +
       '<button type="button" class="btn" data-ed-save>Guardar nueva versión</button>' +
       '<button type="button" class="btn btn-ghost" data-ed-silencioso>Guardar sin crear versión (mismo contenido)</button>' +
+      '</div></section>' +
+      '<section class="section comp-seccion"><h3>C\u00f3mo est\u00e1 construido el texto</h3><div class="section-body">' +
+      estructuraNanardHTML(t) +
+      composicionHTML(t) +
       '</div></section>' +
       '<section class="section persona-rasgos"><h3>Personalidad de la persona escénica</h3><div class="section-body" id="rasgos-wrap">' +
       '<p class="muted">Elige qué tomar de la personalidad de la persona escénica asignada arriba: sus rasgos (los de «Mi personaje») aparecen aquí para marcar los que alimentan ESTE texto. La selección se guarda con el texto y puedes insertarlos como notas escénicas.</p>' +
@@ -9395,15 +9589,17 @@ window.EJ_SECCION = {
     if (window.EXPORTER && a.texto.trim()) window.EXPORTER.mount(actions, { type: 'analisis', id: a.id });
 
     var seleccion = null;
+    var selMulti = null;
 
     function refrescarSelInfo() {
       var info = view.querySelector('#an-sel-info');
       var sug = view.querySelector('#an-sel-sug');
       view.querySelectorAll('.an-tipo').forEach(function (b) { b.classList.remove('an-tipo-sug'); });
       if (sug) sug.innerHTML = '';
-      if (info) info.textContent = seleccion != null
-        ? 'Frase seleccionada: n.º ' + (seleccion + 1) + ' — «' + UTIL.esc(frases(a.texto)[seleccion] || '').slice(0, 60) + '…»'
-        : 'Frase seleccionada: ninguna';
+      var multi = selMulti && selMulti.length > 1 ? selMulti : null;
+      if (info) info.textContent = seleccion == null ? 'Frase seleccionada: ninguna'
+        : multi ? 'Seleccionadas: ' + multi.length + ' frases (del n.\u00ba ' + (Math.min.apply(null, multi) + 1) + ' al n.\u00ba ' + (Math.max.apply(null, multi) + 1) + ')'
+        : 'Frase seleccionada: n.\u00ba ' + (seleccion + 1) + ' \u2014 \u00ab' + UTIL.esc(frases(a.texto)[seleccion] || '').slice(0, 60) + '\u2026\u00bb';
       if (seleccion == null || !sug) return;
       var fs = frases(a.texto);
       var key = sugerirTipo(fs[seleccion] || '', seleccion, fs.length);
@@ -9411,33 +9607,71 @@ window.EJ_SECCION = {
       if (!t) return;
       var btn = view.querySelector('.an-tipo[data-tipo="' + key + '"]');
       if (btn) btn.classList.add('an-tipo-sug');
-      sug.innerHTML = window.NANARD.box('Te propongo la pastilla <strong>' + t.nombre + '</strong> para esta frase. ' + LEYENDA[key] + ' No es una regla: etiqueta con lo que oigas en escena.') ;
+      sug.innerHTML = window.NANARD.box('Te propongo la pastilla <strong>' + t.nombre + '</strong> para ' + (multi ? 'estas ' + multi.length + ' frases' : 'esta frase') + '. ' + LEYENDA[key] + ' No es una regla: etiqueta con lo que oigas en escena.');
     }
+    var anTexto = view.querySelector('.an-texto');
+    if (anTexto) anTexto.addEventListener('mouseup', function () {
+      var s = window.getSelection ? String(window.getSelection()) : '';
+      s = s.replace(/\s+/g, ' ').trim().toLowerCase();
+      if (!s || s.length < 8) return;
+      var fs = frases(a.texto);
+      var idxs = [];
+      fs.forEach(function (f, i) {
+        var fN = String(f).replace(/\s+/g, ' ').trim().toLowerCase();
+        if (s.indexOf(fN) !== -1 || (fN.indexOf(s) !== -1 && s.length >= 8)) idxs.push(i);
+      });
+      if (!idxs.length) return;
+      view.querySelectorAll('.an-frase.sel').forEach(function (x) { x.classList.remove('sel'); });
+      idxs.forEach(function (i2) {
+        var el2 = view.querySelector('.an-frase[data-idx="' + i2 + '"]');
+        if (el2) el2.classList.add('sel');
+      });
+      seleccion = idxs[0];
+      selMulti = idxs;
+      refrescarSelInfo();
+    });
     view.querySelectorAll('.an-frase').forEach(function (el) {
       el.addEventListener('click', function () {
         view.querySelectorAll('.an-frase.sel').forEach(function (x) { x.classList.remove('sel'); });
         el.classList.add('sel');
         seleccion = parseInt(el.getAttribute('data-idx'), 10);
+        selMulti = null;
         refrescarSelInfo();
       });
     });
+    function refrescarMetricas() {
+      var m2 = metricas(a.texto, a.tipos);
+      view.querySelectorAll('section').forEach(function (s) {
+        var h = s.querySelector('h3');
+        if (!h) return;
+        var t3 = h.textContent || '';
+        if (t3.indexOf('tricas') !== -1) s.querySelector('.section-body').innerHTML = metricasHTML(m2);
+        else if (t3.indexOf('agn\u00f3stico') !== -1 || t3.indexOf('Diagn') !== -1) s.querySelector('.section-body').innerHTML = diagnosticoHTML(m2);
+      });
+    }
+
     view.querySelectorAll('.an-tipo').forEach(function (btn) {
       btn.addEventListener('click', function () {
-        if (seleccion == null) { UTIL.toast('Primero haz clic en una frase.', 'err'); return; }
+        if (seleccion == null) { UTIL.toast('Primero haz clic en una frase, o selecciona un trozo de texto con el rat\u00f3n.', 'err'); return; }
         var t = btn.getAttribute('data-tipo');
-        if (t) a.tipos[seleccion] = t; else delete a.tipos[seleccion];
+        var targets = (selMulti && selMulti.length) ? selMulti.slice() : [seleccion];
+        targets.forEach(function (idx) {
+          if (t) a.tipos[idx] = t; else delete a.tipos[idx];
+          var el = view.querySelector('.an-frase[data-idx="' + idx + '"]');
+          if (!el) return;
+          var info = tipoInfo(t);
+          var chip = el.querySelector('.an-chip');
+          if (!info) { if (chip) chip.remove(); el.className = 'an-frase'; }
+          else {
+            if (!chip) { chip = document.createElement('span'); el.insertBefore(chip, el.firstChild); }
+            chip.className = 'an-chip'; chip.style.background = info.color; chip.textContent = info.nombre;
+            el.className = 'an-frase t-' + info.key;
+          }
+          el.classList.add('sel');
+        });
+        selMulti = null;
         STORE.updateAnalisis(a.id, { tipos: a.tipos });
-        var el = view.querySelector('.an-frase[data-idx="' + seleccion + '"]');
-        var info = tipoInfo(t);
-        var chip = el.querySelector('.an-chip');
-        if (!info) { if (chip) chip.remove(); el.className = 'an-frase'; }
-        else {
-          if (!chip) { chip = document.createElement('span'); el.insertBefore(chip, el.firstChild); }
-          chip.className = 'an-chip'; chip.style.background = info.color; chip.textContent = info.nombre;
-          el.className = 'an-frase t-' + info.key;
-        }
-        el.classList.add('sel');
-        view.querySelectorAll('.stat-grid').forEach(function () {});
+        refrescarMetricas();
       });
     });
     var btnImpEd = view.querySelector('#an-importar-edit');
@@ -10374,7 +10608,7 @@ window.RUTAS.push(
     var pr = progreso(r.id, r.pasos);
     var filas = r.pasos.map(function (p) {
       var done = ((STORE.data.rutas && STORE.data.rutas[r.id]) || []).indexOf(p.k) >= 0;
-      return '<div class="rt-paso' + (done ? ' done' : '') + '">' +
+      return '<div class="rt-paso' + (done ? ' done' : '') + '" id="paso-' + r.id + '-' + p.k + '">' +
         '<button type="button" class="rt-check' + (done ? ' on' : '') + '" data-rpaso="' + r.id + '|' + p.k + '" aria-pressed="' + (done ? 'true' : 'false') + '" title="' + (done ? 'Paso completado' : 'Marcar paso completado') + '">' + (done ? '\uD83C\uDF99\uFE0F' : '\u25CB') + '</button>' +
         '<div class="rt-paso-body">' +
         '<p class="rt-paso-kicker">' + p.tipo + '</p>' +
@@ -10382,6 +10616,10 @@ window.RUTAS.push(
         '<p>' + p.accion + '</p>' +
         '<p class="rt-hito"><strong>Hito:</strong> ' + p.hito + '</p>' +
         estadoModuloHTML(p) +
+        (function () {
+          var nx = r.pasos[r.pasos.indexOf(p) + 1];
+          return nx ? '<p class="rt-next"><button type="button" class="btn btn-sm btn-ghost" data-ir-paso="' + nx.k + '">Continuar con el siguiente paso: ' + UTIL.esc(nx.titulo) + ' \u2192</button></p>' : '';
+        })() +
         '</div></div>';
     }).join('');
     view.innerHTML =
@@ -10401,12 +10639,21 @@ window.RUTAS.push(
       '<li>Marca días de práctica en la cadena de <a href="#/evolucion">Mi evolución</a>: la ruta dice hacia dónde; la cadena, cuánto.</li>' +
       '</ul></div></section>';
 
+    view.querySelectorAll('[data-ir-paso]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var dst = document.getElementById('paso-' + r.id + '-' + b.getAttribute('data-ir-paso'));
+        if (dst) dst.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+
     view.querySelectorAll('[data-rpaso]').forEach(function (box) {
       box.addEventListener('click', function () {
         var parts = this.getAttribute('data-rpaso').split('|');
         var arr = (STORE.data.rutas && STORE.data.rutas[parts[0]]) || [];
+        var y = window.scrollY || 0;
         STORE.rutaPaso(parts[0], parts[1], arr.indexOf(parts[1]) < 0);
         V.renderRuta(arg, view, actions);
+        window.scrollTo(0, y);
       });
     });
 
@@ -10601,6 +10848,59 @@ window.RUTAS.push(
         P.renderEvolucion(view, actions);
       });
     });
+  };
+
+  /* ---------- Mis respuestas de ejercicios ---------- */
+  P.renderRespuestas = function (view, actions) {
+    var filas = [];
+    (window.RENDER && window.RENDER.allExercises ? window.RENDER.allExercises() : []).forEach(function (slot) {
+      var ex = STORE.getEx(slot.ex.id);
+      (ex.respuestas || []).forEach(function (r, i) {
+        filas.push({ ex: slot.ex, padre: slot.padre, ctx: slot.ctx, r: r, i: i });
+      });
+    });
+    filas.sort(function (a, b) { return String(b.r.fecha || '').localeCompare(String(a.r.fecha || '')); });
+    var html = '<header class="page-head"><p class="page-kicker">Seguimiento</p><h2>Mis respuestas de ejercicios</h2>' +
+      '<p class="page-sub">Todo lo que has escrito en los ejercicios del curso, de las sesiones y de la creatividad. Cada respuesta se puede llevar al Banco de ideas con un clic: idea \u2192 chiste \u2192 bit \u2192 texto.</p></header>';
+    if (!filas.length) {
+      html += '<section class="section"><div class="section-body"><p class="muted">A\u00fan no has guardado respuestas. Haz cualquier ejercicio (por ejemplo dentro de una lecci\u00f3n de un m\u00f3dulo) y aparecer\u00e1 aqu\u00ed.</p></div></section>';
+      view.innerHTML = html;
+      return;
+    }
+    html += '<section class="section"><h3>' + filas.length + ' respuesta(s)</h3><div class="section-body resp-lista">';
+    filas.forEach(function (f) {
+      var camposTxt = Object.keys(f.r.campos || {}).filter(function (k) { return (f.r.campos[k] || '').trim(); })
+        .map(function (k) {
+          var fld = (f.ex.fields || []).filter(function (ff) { return ff.key === k; })[0];
+          return '<div class="prev-campo"><em>' + UTIL.esc(fld ? fld.label : k) + ':</em> ' + UTIL.esc(f.r.campos[k]) + '</div>';
+        }).join('');
+      var donde = f.ctx === 'sesion' ? 'Sesi\u00f3n: ' + (f.padre ? (f.padre.titulo || f.padre.id) : '') : (f.ctx === 'creatividad' ? 'Creatividad diaria' : 'M\u00f3dulo: ' + (f.padre ? f.padre.titulo : ''));
+      var href = f.ctx === 'sesion' ? '#/sesion/' + f.padre.id : (f.ctx === 'creatividad' ? '#/creatividad' : '#/modulo/' + f.padre.id);
+      html += '<article class="resp-card" data-ex="' + UTIL.esc(f.ex.id) + '" data-i="' + f.i + '">' +
+        '<header><h4>' + UTIL.esc(f.ex.titulo || f.ex.id) + '</h4><span class="muted">' + UTIL.fmtDate(f.r.fecha) + '</span></header>' +
+        '<p class="muted">' + UTIL.esc(donde) + '</p>' + camposTxt +
+        (f.r.notas ? '<p class="prev-notas">' + UTIL.esc(f.r.notas) + '</p>' : '') +
+        '<div class="nb-actions">' +
+        '<a class="btn btn-sm btn-ghost" href="' + href + '">Abrir el ejercicio</a>' +
+        '<button type="button" class="btn btn-sm" data-a-idea>\u2192 Banco de ideas</button>' +
+        '</div></article>';
+    });
+    html += '</div></section>' +
+      window.NANARD.box('Estas respuestas son materia prima: lo que ya escribiste con honestidad. Ll\u00e9valas al Banco de ideas y convi\u00e9rtelas: una observaci\u00f3n se vuelve idea, la idea se vuelve chiste, el chiste bit y el bit texto.');
+    view.innerHTML = html;
+    view.querySelectorAll('[data-a-idea]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var card = b.closest('.resp-card');
+        var f2 = filas.filter(function (x) { return x.ex.id === card.getAttribute('data-ex') && String(x.i) === card.getAttribute('data-i'); })[0];
+        if (!f2) return;
+        var texto = Object.keys(f2.r.campos || {}).map(function (k) { return (f2.r.campos[k] || '').trim(); }).filter(Boolean).join('\n\n');
+        if (!texto) texto = f2.r.notas || '';
+        STORE.addIdea({ titulo: 'Respuesta: ' + (f2.ex.titulo || f2.ex.id), tema: '', idea: texto, observacion: f2.r.notas || '', opinion: '', angulo: '', etiquetas: [] });
+        UTIL.toast('Respuesta enviada al Banco de ideas como nueva idea.');
+        if (window.APP && window.APP.refreshProgress) window.APP.refreshProgress();
+      });
+    });
+    if (window.EXPORTER) window.EXPORTER.mount(actions, { type: 'cuaderno-seccion', titulo: 'Mis respuestas de ejercicios' });
   };
 
   window.PROGRESS = P;
@@ -11406,6 +11706,7 @@ window.RUTAS.push(
     'texto': function (a, arg) { NOTEBOOK.renderTexto(arg, view, a); },
     'evolucion': function (a) { PROGRESS.renderEvolucion(view, a); },
     'estadisticas': function (a) { STATS.render(view, a); },
+    'respuestas': function (a) { PROGRESS.renderRespuestas(view, a); },
     'analisis': function (a, arg) { ANALYSIS.render(view, a, arg); },
     'setlist': function (a, arg) { SETLISTS.render(view, a, arg); },
     'jokeweb': function (a, arg) { JOKEWEB.render(view, a, arg); },
@@ -11417,7 +11718,7 @@ window.RUTAS.push(
     'ajustes': function (a) { A.renderAjustes(view, a); }
   };
 
-  var NAV_KEYS = ['inicio', 'recorrido', 'curso', 'glosario', 'sesiones', 'creatividad', 'ideas', 'chistes', 'bits', 'personaje', 'textos', 'analisis', 'setlist', 'jokeweb', 'rutas', 'caminos', 'evolucion', 'estadisticas', 'bibliografia', 'ajustes'];
+  var NAV_KEYS = ['inicio', 'recorrido', 'curso', 'glosario', 'sesiones', 'creatividad', 'ideas', 'chistes', 'bits', 'personaje', 'textos', 'analisis', 'setlist', 'jokeweb', 'rutas', 'caminos', 'evolucion', 'estadisticas', 'respuestas', 'bibliografia', 'ajustes'];
 
   function route() {
     var hash = window.location.hash.replace(/^#\/?/, '') || 'inicio';
@@ -11460,9 +11761,19 @@ window.RUTAS.push(
     }).filter(Boolean);
     if (!activas.length) { slot.innerHTML = ''; return; }
     var hash = (window.location.hash || '').replace(/^#\/?/, '');
-    slot.innerHTML = activas.map(function (r) {
+    var prevOpen = [];
+    slot.querySelectorAll('details.nav-camino').forEach(function (d, i) { prevOpen[i] = d.open; });
+    slot.innerHTML = activas.map(function (r, ri) {
       var done = (STORE.data.rutas && STORE.data.rutas[r.id]) || [];
-      return '<details class="nav-grupo nav-camino"><summary class="nav-sep">' + r.emoji + ' Camino: ' + UTIL.esc(r.titulo) + '</summary><ul>' +
+      var hechos = r.pasos.filter(function (p) { return done.indexOf(p.k) >= 0; }).length;
+      var pct = r.pasos.length ? Math.round((hechos / r.pasos.length) * 100) : 0;
+      var activoEn = r.pasos.some(function (p) {
+        var link = p.tipo === 'Herramienta' ? '#/' + p.ref : '#/modulo/' + p.ref;
+        return ('#/' + hash) === link || ('#' + hash) === link;
+      });
+      var abierto = prevOpen.hasOwnProperty(ri) ? prevOpen[ri] : activoEn;
+      return '<details class="nav-grupo nav-camino"' + (abierto ? ' open' : '') + '><summary class="nav-sep">' + r.emoji + ' Camino: ' + UTIL.esc(r.titulo) +
+        ' <span class="chip nav-camino-pct">' + pct + ' %</span></summary><ul>' +
         r.pasos.map(function (p) {
           var link = p.tipo === 'Herramienta' ? '#/' + p.ref : '#/modulo/' + p.ref;
           var on = done.indexOf(p.k) >= 0;

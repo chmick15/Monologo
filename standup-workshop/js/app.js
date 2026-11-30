@@ -125,6 +125,7 @@
     'texto': function (a, arg) { NOTEBOOK.renderTexto(arg, view, a); },
     'evolucion': function (a) { PROGRESS.renderEvolucion(view, a); },
     'estadisticas': function (a) { STATS.render(view, a); },
+    'respuestas': function (a) { PROGRESS.renderRespuestas(view, a); },
     'analisis': function (a, arg) { ANALYSIS.render(view, a, arg); },
     'setlist': function (a, arg) { SETLISTS.render(view, a, arg); },
     'jokeweb': function (a, arg) { JOKEWEB.render(view, a, arg); },
@@ -136,7 +137,7 @@
     'ajustes': function (a) { A.renderAjustes(view, a); }
   };
 
-  var NAV_KEYS = ['inicio', 'recorrido', 'curso', 'glosario', 'sesiones', 'creatividad', 'ideas', 'chistes', 'bits', 'personaje', 'textos', 'analisis', 'setlist', 'jokeweb', 'rutas', 'caminos', 'evolucion', 'estadisticas', 'bibliografia', 'ajustes'];
+  var NAV_KEYS = ['inicio', 'recorrido', 'curso', 'glosario', 'sesiones', 'creatividad', 'ideas', 'chistes', 'bits', 'personaje', 'textos', 'analisis', 'setlist', 'jokeweb', 'rutas', 'caminos', 'evolucion', 'estadisticas', 'respuestas', 'bibliografia', 'ajustes'];
 
   function route() {
     var hash = window.location.hash.replace(/^#\/?/, '') || 'inicio';
@@ -179,9 +180,19 @@
     }).filter(Boolean);
     if (!activas.length) { slot.innerHTML = ''; return; }
     var hash = (window.location.hash || '').replace(/^#\/?/, '');
-    slot.innerHTML = activas.map(function (r) {
+    var prevOpen = [];
+    slot.querySelectorAll('details.nav-camino').forEach(function (d, i) { prevOpen[i] = d.open; });
+    slot.innerHTML = activas.map(function (r, ri) {
       var done = (STORE.data.rutas && STORE.data.rutas[r.id]) || [];
-      return '<details class="nav-grupo nav-camino"><summary class="nav-sep">' + r.emoji + ' Camino: ' + UTIL.esc(r.titulo) + '</summary><ul>' +
+      var hechos = r.pasos.filter(function (p) { return done.indexOf(p.k) >= 0; }).length;
+      var pct = r.pasos.length ? Math.round((hechos / r.pasos.length) * 100) : 0;
+      var activoEn = r.pasos.some(function (p) {
+        var link = p.tipo === 'Herramienta' ? '#/' + p.ref : '#/modulo/' + p.ref;
+        return ('#/' + hash) === link || ('#' + hash) === link;
+      });
+      var abierto = prevOpen.hasOwnProperty(ri) ? prevOpen[ri] : activoEn;
+      return '<details class="nav-grupo nav-camino"' + (abierto ? ' open' : '') + '><summary class="nav-sep">' + r.emoji + ' Camino: ' + UTIL.esc(r.titulo) +
+        ' <span class="chip nav-camino-pct">' + pct + ' %</span></summary><ul>' +
         r.pasos.map(function (p) {
           var link = p.tipo === 'Herramienta' ? '#/' + p.ref : '#/modulo/' + p.ref;
           var on = done.indexOf(p.k) >= 0;

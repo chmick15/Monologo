@@ -216,7 +216,7 @@ window.RUTAS.push(
     var pr = progreso(r.id, r.pasos);
     var filas = r.pasos.map(function (p) {
       var done = ((STORE.data.rutas && STORE.data.rutas[r.id]) || []).indexOf(p.k) >= 0;
-      return '<div class="rt-paso' + (done ? ' done' : '') + '">' +
+      return '<div class="rt-paso' + (done ? ' done' : '') + '" id="paso-' + r.id + '-' + p.k + '">' +
         '<button type="button" class="rt-check' + (done ? ' on' : '') + '" data-rpaso="' + r.id + '|' + p.k + '" aria-pressed="' + (done ? 'true' : 'false') + '" title="' + (done ? 'Paso completado' : 'Marcar paso completado') + '">' + (done ? '\uD83C\uDF99\uFE0F' : '\u25CB') + '</button>' +
         '<div class="rt-paso-body">' +
         '<p class="rt-paso-kicker">' + p.tipo + '</p>' +
@@ -224,6 +224,10 @@ window.RUTAS.push(
         '<p>' + p.accion + '</p>' +
         '<p class="rt-hito"><strong>Hito:</strong> ' + p.hito + '</p>' +
         estadoModuloHTML(p) +
+        (function () {
+          var nx = r.pasos[r.pasos.indexOf(p) + 1];
+          return nx ? '<p class="rt-next"><button type="button" class="btn btn-sm btn-ghost" data-ir-paso="' + nx.k + '">Continuar con el siguiente paso: ' + UTIL.esc(nx.titulo) + ' \u2192</button></p>' : '';
+        })() +
         '</div></div>';
     }).join('');
     view.innerHTML =
@@ -243,12 +247,21 @@ window.RUTAS.push(
       '<li>Marca días de práctica en la cadena de <a href="#/evolucion">Mi evolución</a>: la ruta dice hacia dónde; la cadena, cuánto.</li>' +
       '</ul></div></section>';
 
+    view.querySelectorAll('[data-ir-paso]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var dst = document.getElementById('paso-' + r.id + '-' + b.getAttribute('data-ir-paso'));
+        if (dst) dst.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+
     view.querySelectorAll('[data-rpaso]').forEach(function (box) {
       box.addEventListener('click', function () {
         var parts = this.getAttribute('data-rpaso').split('|');
         var arr = (STORE.data.rutas && STORE.data.rutas[parts[0]]) || [];
+        var y = window.scrollY || 0;
         STORE.rutaPaso(parts[0], parts[1], arr.indexOf(parts[1]) < 0);
         V.renderRuta(arg, view, actions);
+        window.scrollTo(0, y);
       });
     });
 

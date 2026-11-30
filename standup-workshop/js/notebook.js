@@ -109,25 +109,51 @@
   function sugerenciasEtq(inputId) {
     var todas = unionEtiquetas();
     if (!todas.length) return '';
-    return '<div class="etq-sugerencias"><span class="muted">Tus etiquetas (clic para añadir):</span> ' + todas.slice(0, 14).map(function (e) {
+    return '<div class="etq-sugerencias"><span class="muted">Tus etiquetas (clic para marcar o desmarcar):</span> ' + todas.slice(0, 14).map(function (e) {
       return '<button type="button" class="etq-chip etq-add" data-etq-add="' + UTIL.esc(e) + '" data-target="' + inputId + '">+ ' + UTIL.esc(e) + '</button>';
     }).join('') + '</div>';
   }
 
-  function bindSugerenciasEtq(view) {
+  function etqSyncChips(view) {
     view.querySelectorAll('[data-etq-add]').forEach(function (b) {
+      var inp = view.querySelector('#' + b.getAttribute('data-target'));
+      if (!inp) return;
+      var e = (b.getAttribute('data-etq-add') || '').toLowerCase();
+      var hay = inp.value.split(',').map(function (t) { return t.trim().toLowerCase(); }).indexOf(e) >= 0;
+      b.classList.toggle('on', hay);
+      b.textContent = (hay ? '\u2713 ' : '+ ') + b.getAttribute('data-etq-add');
+    });
+  }
+
+  function bindSugerenciasEtq(scope) {
+    var view = scope || document;
+    var vistos = {};
+    view.querySelectorAll('[data-etq-add]').forEach(function (b) {
+      var t = b.getAttribute('data-target');
+      if (t && !vistos[t]) vistos[t] = true;
       b.addEventListener('click', function () {
         var inp = view.querySelector('#' + b.getAttribute('data-target'));
         if (!inp) return;
         var e = b.getAttribute('data-etq-add');
         var actuales = inp.value.split(',').map(function (t) { return t.trim(); }).filter(Boolean);
-        if (actuales.some(function (t) { return t.toLowerCase() === e.toLowerCase(); })) return;
-        actuales.push(e);
+        var idx = -1;
+        for (var i = 0; i < actuales.length; i++) {
+          if (actuales[i].toLowerCase() === e.toLowerCase()) { idx = i; break; }
+        }
+        if (idx >= 0) actuales.splice(idx, 1); else actuales.push(e);
         inp.value = actuales.join(', ');
+        etqSyncChips(view);
       });
     });
+    Object.keys(vistos).forEach(function (t) {
+      var inp = view.querySelector('#' + t);
+      if (inp && !inp.getAttribute('data-etq-sync')) {
+        inp.setAttribute('data-etq-sync', '1');
+        inp.addEventListener('input', function () { etqSyncChips(view); });
+      }
+    });
+    etqSyncChips(view);
   }
-
   function gestionEtqHTML() {
     var todas = unionEtiquetas();
     if (!todas.length) return '<p class="muted">Aún no hay etiquetas en el cuaderno.</p>';
@@ -192,19 +218,61 @@
     }).join('') + '</datalist>';
   }
 
+  /* ---------- Selector de tecnica en tarjetas (mecanismos del humor) ---------- */
+  function tecnicaPickerHTML(inputId, helpId) {
+    if (!(window.MECHANISMS || []).length) return '';
+    return '<details class="tec-picker"><summary>Elegir t\u00e9cnica con explicaci\u00f3n y ejemplo (' + window.MECHANISMS.length + ' mecanismos)</summary>' +
+      '<p class="muted">Haz clic en una tarjeta para elegirla (otro clic la desmarca): ver\u00e1s su explicaci\u00f3n, una idea de remate y el consejo de Nanard.</p>' +
+      '<div class="tec-grid">' + window.MECHANISMS.map(function (m, i) {
+        return '<button type="button" class="tec-card" data-tec="' + i + '" data-tec-in="' + inputId + '" data-tec-help="' + helpId + '"><strong>' + UTIL.esc(m.nombre) + '</strong><span class="muted">' + UTIL.esc(m.resumen) + '</span></button>';
+      }).join('') + '</div><div id="' + helpId + '"></div></details>';
+  }
+
+  function bindTecnicaPicker(scope) {
+    var view = scope || document;
+    view.querySelectorAll('[data-tec]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var m = (window.MECHANISMS || [])[parseInt(b.getAttribute('data-tec'), 10)];
+        var inp = view.querySelector('#' + b.getAttribute('data-tec-in'));
+        var help = view.querySelector('#' + b.getAttribute('data-tec-help'));
+        if (!m || !inp) return;
+        var ya = inp.value.trim().toLowerCase() === m.nombre.toLowerCase();
+        view.querySelectorAll('.tec-card.on').forEach(function (x) { x.classList.remove('on'); });
+        if (ya) { inp.value = ''; if (help) help.innerHTML = ''; return; }
+        inp.value = m.nombre;
+        b.classList.add('on');
+        if (help) help.innerHTML = '<div class="tec-ayuda"><h4>' + UTIL.esc(m.nombre) + '</h4>' +
+          '<p>' + UTIL.esc(m.explicacion) + '</p>' +
+          '<p class="tec-ej"><strong>Idea de remate con esta t\u00e9cnica:</strong> ' + UTIL.esc(m.ejemplo) + '</p>' +
+          '<p><strong>Pista de escritura:</strong> ' + UTIL.esc(m.variaciones) + '</p>' +
+          window.NANARD.box('Con \u00ab' + m.nombre + '\u00bb el remate sale de esto: ' + m.resumen + ' Usa el ejemplo como molde y c\u00e1mbiale el tema; el error t\u00edpico es: ' + m.error) +
+          '</div>';
+        inp.dispatchEvent(new Event('input'));
+      });
+    });
+  }
   function personaInfoHTML(pid) {
     var p = (STORE.getPersonas() || []).filter(function (x) { return x.id === pid; })[0];
     if (!p) return '';
-    var rasgos = PERSONA_CAMPOS.map(function (c) {
+    var llenos = PERSONA_CAMPOS.filter(function (c) { var v = (p.campos || {})[c.key]; return v && String(v).trim(); });
+    var rasgos = llenos.map(function (c) {
       var v = (p.campos || {})[c.key];
-      return v && String(v).trim() ? '<li><strong>' + UTIL.esc(c.label) + ':</strong> ' + UTIL.esc(v) + '</li>' : '';
-    }).filter(Boolean).join('');
+      return '<li><strong>' + UTIL.esc(c.label) + ':</strong> ' + UTIL.esc(v) + '</li>';
+    }).join('');
+    var consejo;
+    if (!llenos.length) {
+      consejo = window.NANARD.box('Esta persona a\u00fan no tiene rasgos: antes de usarla, rellena al menos su contradicci\u00f3n central y su actitud dominante en \u00abMi personaje\u00bb. Una persona sin contradicci\u00f3n no da chistes.');
+    } else if (llenos.length < 4) {
+      var vacios = PERSONA_CAMPOS.filter(function (c) { var v = (p.campos || {})[c.key]; return !v || !String(v).trim(); }).slice(0, 2).map(function (c) { return c.label; });
+      consejo = window.NANARD.box('Ficha a medio llenar (' + llenos.length + ' rasgos): lo vac\u00edo es donde est\u00e1 el material. Completa en \u00abMi personaje\u00bb: ' + vacios.join(' \u00b7 ') + '.');
+    } else {
+      consejo = window.NANARD.box('Cuenta este material con la voz de ' + UTIL.esc(p.nombre) + ': su actitud dominante es el motor y su contradicci\u00f3n central es la mina de humor. Si el remate no suena a \u00e9l o a ella, a\u00fan no es suyo. Acting-out (Dean): cuando esta persona aparezca en el chiste, int\u00e9rpreta un instante \u2014cambia de voz y de cuerpo\u2014, paga el remate y vuelve a ti.');
+    }
     return '<div class="persona-info"><h4>' + UTIL.esc(p.nombre) + '</h4>' +
-      (rasgos ? '<ul class="persona-rasgos">' + rasgos + '</ul>' : '<p class="muted">Esta persona aún no tiene rasgos: rellena su ficha en la sección Persona del cuaderno.</p>') +
-      window.NANARD.box('Cuenta este material con la voz de ' + UTIL.esc(p.nombre) + ': su actitud dominante es el motor y su contradicción central es la mina de humor. Si el remate no suena a él o a ella, aún no es suyo. Acting-out (Dean): cuando esta persona aparezca en el chiste, interprétala un instante —cambia de voz y de cuerpo—, paga el remate y vuelve a ti.') +
+      (rasgos ? '<ul class="persona-rasgos">' + rasgos + '</ul>' : '') +
+      consejo +
       '</div>';
   }
-
   function ideaInfoHTML(it) {
     return '<div class="persona-info"><h4>' + UTIL.esc(it.titulo) + '</h4><dl class="nb-dl">' +
       (it.tema ? '<div><dt>Tema</dt><dd>' + UTIL.esc(it.tema) + '</dd></div>' : '') +
@@ -406,7 +474,8 @@
           '<label>Ángulo<textarea data-f="angulo" rows="2">' + UTIL.esc(it.angulo) + '</textarea></label>' +
           '<div class="form-grid">' +
           '<label>Estado' + selectEstados(it.estado) + '</label>' +
-          '<label>Etiquetas<input data-f="etiquetas" type="text" list="etq-datalist" value="' + UTIL.esc((it.etiquetas || []).join(', ')) + '"></label>' +
+          '<label>Etiquetas<input id="etq-ed-idea-' + it.id + '" data-f="etiquetas" type="text" list="etq-datalist" value="' + UTIL.esc((it.etiquetas || []).join(', ')) + '"></label>' +
+          sugerenciasEtq('etq-ed-idea-' + it.id) +
           '</div>' +
           '<button type="button" class="btn btn-sm" data-save-edit>Guardar cambios</button>' +
           '<button type="button" class="btn btn-sm btn-ghost" data-cancel-edit>Cancelar</button>' +
@@ -439,6 +508,8 @@
         });
       });
       bindEtqItem(list, refresh);
+      bindSugerenciasEtq(list);
+      bindTecnicaPicker(list);
     }
 
     view.querySelector('[data-idea-add]').addEventListener('click', function () {
@@ -469,6 +540,7 @@
       refresh();
     });
     bindSugerenciasEtq(view);
+    bindTecnicaPicker(view);
     refresh();
     if (window.EXPORTER) window.EXPORTER.mount(actions, { type: 'cuaderno-seccion', titulo: 'Banco de ideas' });
   };
@@ -528,7 +600,7 @@
       '<div class="form-grid">' +
       '<label>Tags (remates extra)<textarea id="ch-tags" rows="2" placeholder="Segundo y tercer remate sobre la misma sorpresa."></textarea></label>' +
       '<label>Técnica utilizada<input id="ch-tecnica" type="text" list="tecnicas-dl" placeholder="Elige de la lista o escribe la tuya"></label>' +
-      '</div>' + tecnicaDatalist() +
+      '</div>' + tecnicaDatalist() + tecnicaPickerHTML('ch-tecnica', 'ch-tec-help') +
       '<div class="form-grid">' +
       '<label>Estado' + selectEstadosId('ch-estado', 'Idea') + '</label>' +
       '<label>Notas<textarea id="ch-notas" rows="1" placeholder="Cómo sonó al leerlo en voz alta."></textarea></label>' +
@@ -583,11 +655,13 @@
           '<label>Punchline<textarea data-f="punchline" rows="2">' + UTIL.esc(c.punchline) + '</textarea></label>' +
           '<label>Tags<textarea data-f="tags" rows="2">' + UTIL.esc(c.tags) + '</textarea></label>' +
           '<div class="form-grid">' +
-          '<label>Técnica<input data-f="tecnica" type="text" list="tecnicas-dl" value="' + UTIL.esc(c.tecnica) + '"></label>' +
+          '<label>T\u00e9cnica<input id="tec-ed-ch-' + c.id + '" data-f="tecnica" type="text" list="tecnicas-dl" value="' + UTIL.esc(c.tecnica) + '"></label>' +
+          tecnicaPickerHTML('tec-ed-ch-' + c.id, 'tec-help-ed-ch-' + c.id) +
           '<label>Estado' + selectEstados(c.estado) + '</label>' +
           '</div>' +
           '<label>Notas<textarea data-f="notas" rows="2">' + UTIL.esc(c.notas || '') + '</textarea></label>' +
-          '<div class="form-grid"><label>Etiquetas<input data-f="etiquetas" type="text" list="etq-datalist" value="' + UTIL.esc(etqDe(c).join(', ')) + '"></label></div>' +
+          '<div class="form-grid"><label>Etiquetas<input id="etq-ed-ch-' + c.id + '" data-f="etiquetas" type="text" list="etq-datalist" value="' + UTIL.esc(etqDe(c).join(', ')) + '"></label></div>' +
+          sugerenciasEtq('etq-ed-ch-' + c.id) +
           '<button type="button" class="btn btn-sm" data-save-edit>Guardar cambios</button>' +
           '<button type="button" class="btn btn-sm btn-ghost" data-cancel-edit>Cancelar</button>' +
           '</div></article>';
@@ -610,6 +684,8 @@
         });
       });
       bindEtqItem(list, refresh);
+      bindSugerenciasEtq(list);
+      bindTecnicaPicker(list);
     }
 
     view.querySelectorAll('[name="ch-origen-tipo"]').forEach(function (r) {
@@ -648,6 +724,7 @@
       refresh();
     });
     bindSugerenciasEtq(view);
+    bindTecnicaPicker(view);
 
     view.querySelector('#ch-persona').addEventListener('change', function (e) {
       view.querySelector('#ch-persona-info').innerHTML = e.target.value ? personaInfoHTML(e.target.value) : '';
@@ -734,25 +811,26 @@
       '<div id="bits-list"></div></section>' +
       '<section class="nb-form"><details class="nb-form-crear"><summary>+ Añadir un bit</summary>' +
       '<h3 class="nb-crear-titulo">Nuevo bit</h3>' +
+      window.NANARD.box('Un bit es un chiste desarrollado: una premisa que aguanta varios remates que escalan (Dean: apertura, construcci\u00f3n, remate, tags). Primero decide qu\u00e9 chistes importas (paso 1, abajo); despu\u00e9s te gu\u00edo con preguntas para construir el conjunto y crear los enlaces entre chistes (paso 2).') +
+      '<fieldset class="origen-box"><legend>1 · Elige los chistes que quieres importar</legend>' +
+      bitFuentesHTML() +
+      '</fieldset>' +
+      '<p class="muted" id="bit-import-res"></p>' +
       '<div class="form-grid">' +
       '<label>Título<input id="bit-titulo" type="text" placeholder="La mudanza"></label>' +
       '<label>Tema central<input id="bit-tema" type="text" placeholder="Mudanzas, desapego…"></label>' +
       '</div>' +
-      '<label>Premisa<textarea id="bit-premisa" rows="2"></textarea></label>' +
-      '<label>Texto completo<textarea id="bit-texto" rows="8" class="mono" placeholder="Escribe el bit tal como lo dirías en escena."></textarea></label>' +
+      '<label>Premisa<textarea id="bit-premisa" rows="2" placeholder="Pregunta 1: \u00bfqu\u00e9 opinas de lo que has importado? La premisa del bit une todos los chistes."></textarea></label>' +
+      '<label>Texto completo<textarea id="bit-texto" rows="8" class="mono" placeholder="Pregunta 2: \u00bfen qu\u00e9 orden fluyen mejor? Escribe el bit tal como lo dir\u00edas en escena."></textarea></label>' +
       '<div class="form-grid">' +
       '<label>Duración estimada (min)<input id="bit-duracion" type="number" step="0.5" min="0" placeholder="Se calcula por palabras"></label>' +
       '<label>Estado' + selectEstadosId('bit-estado', 'Idea') + '</label>' +
       '</div>' +
       '<div class="form-grid">' +
-      '<label>Punchlines<textarea id="bit-punch" rows="2" placeholder="Lista de remates del bit."></textarea></label>' +
+      '<label>Punchlines<textarea id="bit-punch" rows="2" placeholder="Pregunta 3: \u00bfd\u00f3nde va el remate m\u00e1s fuerte? Guarda el mejor para el final."></textarea></label>' +
       '<label>Tags<textarea id="bit-tags" rows="2"></textarea></label>' +
       '</div>' +
-      '<label>Callbacks<textarea id="bit-callbacks" rows="2" placeholder="Referencias a chistes anteriores."></textarea></label>' +
-      '<fieldset class="origen-box"><legend>1 · Elige los chistes que quieres importar</legend>' +
-      bitFuentesHTML() +
-      '</fieldset>' +
-      '<p class="muted" id="bit-import-res"></p>' +
+      '<label>Callbacks<textarea id="bit-callbacks" rows="2" placeholder="Pregunta 4: \u00bfqu\u00e9 eco de un chiste anterior puedes retomar al cierre? Eso es un callback."></textarea></label>' +
       window.NANARD.box('2 · Construye el conjunto: cada remate debe acumular tensión para el siguiente. Ejemplo (mudanzas): setup «mi madre no tira nada» → remate «al final me mudé de madre». Tag: «todo llegó en la caja de frágil». Callback: cierra el show volviendo a la caja de frágil. Consejo: si un remate no suma, córtalo sin piedad — un bit no es una suma de chistes, es una escalera.') +
       '<div class="form-grid">' +
       '<label>Persona escénica que lo cuenta' + selectPersonas('bit-persona', '') + '</label>' +
@@ -814,7 +892,9 @@
           '<label>Tags<textarea data-f="tags" rows="2">' + UTIL.esc(b.tags) + '</textarea></label>' +
           '</div>' +
           '<label>Callbacks<textarea data-f="callbacks" rows="2">' + UTIL.esc(b.callbacks) + '</textarea></label>' +
-          '<div class="form-grid"><label>Etiquetas<input data-f="etiquetas" type="text" list="etq-datalist" value="' + UTIL.esc(etqDe(b).join(', ')) + '"></label></div>' +
+          '<div class="form-grid"><label>Persona esc\u00e9nica que lo cuenta<select data-f="personaId">' + (STORE.getPersonas() || []).map(function (per) { return '<option value="' + UTIL.esc(per.id) + '"' + (per.id === b.personaId ? ' selected' : '') + '>' + UTIL.esc(per.nombre) + '</option>'; }).join('') + '</select></label></div>' +
+          '<div class="form-grid"><label>Etiquetas<input id="etq-ed-bit-' + b.id + '" data-f="etiquetas" type="text" list="etq-datalist" value="' + UTIL.esc(etqDe(b).join(', ')) + '"></label></div>' +
+          sugerenciasEtq('etq-ed-bit-' + b.id) +
           '<button type="button" class="btn btn-sm" data-save-edit>Guardar cambios</button>' +
           '<button type="button" class="btn btn-sm btn-ghost" data-cancel-edit>Cancelar</button>' +
           '</div></article>';
@@ -842,6 +922,8 @@
         });
       });
       bindEtqItem(list, refresh);
+      bindSugerenciasEtq(list);
+      bindTecnicaPicker(list);
     }
 
     view.querySelectorAll('[data-bit-src-copy]').forEach(function (b) {
@@ -868,6 +950,7 @@
       view.querySelector('#bit-persona-info').innerHTML = e.target.value ? personaInfoHTML(e.target.value) : '';
     });
     bindSugerenciasEtq(view);
+    bindTecnicaPicker(view);
 
     view.querySelector('#bit-q').addEventListener('input', UTIL.debounce(function (e) {
       filtroQBt = normTxt(e.target.value.trim());
@@ -904,16 +987,16 @@
 
   /* ================= Persona escénica ================= */
   var PERSONA_CAMPOS = [
-    { key: 'comoMeVen', label: 'Cómo quiero que me vean en el escenario' },
-    { key: 'comoSoy', label: 'Cómo soy en realidad (según mi gente)' },
-    { key: 'quieroDominar', label: 'Qué quiero dominar o que me teman respetar' },
-    { key: 'meCuesta', label: 'Qué me cuesta reconocer de mí' },
-    { key: 'critico', label: 'Qué critico de los demás (y también hago yo)' },
-    { key: 'superior', label: 'De qué me siento superior' },
-    { key: 'inseguro', label: 'De qué me siento inseguro' },
-    { key: 'contradiccionCentral', label: 'Mi contradicción central (imagen exterior / realidad interior)' },
-    { key: 'defectoSuperpoder', label: 'Mi defecto convertido en superpoder cómico' },
-    { key: 'actitud', label: 'Mi actitud dominante en escena (nervios, arrogancia, ternura, rabia…)' }
+    { key: 'comoMeVen', label: 'Cómo quiero que me vean en el escenario', guia: 'Pregunta: \u00bfcon qu\u00e9 dos o tres palabras quieres que te recuerden esta noche?' },
+    { key: 'comoSoy', label: 'Cómo soy en realidad (según mi gente)', guia: 'Pregunta: \u00bfqu\u00e9 dir\u00eda de ti tu familia, sin filtros y con ejemplos?' },
+    { key: 'quieroDominar', label: 'Qué quiero dominar o que me teman respetar', guia: 'Pregunta: \u00bfqu\u00e9 te gustar\u00eda que el p\u00fablico respetara de ti a la fuerza?' },
+    { key: 'meCuesta', label: 'Qué me cuesta reconocer de mí', guia: 'Pregunta: \u00bfqu\u00e9 prefieres que nadie note de ti? Ah\u00ed suele estar el material.' },
+    { key: 'critico', label: 'Qué critico de los demás (y también hago yo)', guia: 'Pregunta: \u00bfqu\u00e9 te saca de quicio de los dem\u00e1s? \u00bfY cu\u00e1ndo lo haces t\u00fa?' },
+    { key: 'superior', label: 'De qué me siento superior', guia: 'Pregunta: \u00bfde qu\u00e9 te sientes superior sin decirlo en voz alta?' },
+    { key: 'inseguro', label: 'De qué me siento inseguro', guia: 'Pregunta: \u00bfde qu\u00e9 duda tu competencia incluso hoy?' },
+    { key: 'contradiccionCentral', label: 'Mi contradicción central (imagen exterior / realidad interior)', guia: 'Pregunta: completa las dos partes \u2014 por fuera parezco\u2026 / por dentro soy\u2026' },
+    { key: 'defectoSuperpoder', label: 'Mi defecto convertido en superpoder cómico', guia: 'Pregunta: \u00bfqu\u00e9 defecto tuyo hace re\u00edr cuando lo cuentas con detalle?' },
+    { key: 'actitud', label: 'Mi actitud dominante en escena (nervios, arrogancia, ternura, rabia…)' , guia: 'Pregunta: \u00bfqu\u00e9 emoci\u00f3n manda cuando cuentas algo: rabia, ternura, arrogancia, nervios?' }
   ];
   N.PERSONA_CAMPOS = PERSONA_CAMPOS;
 
@@ -929,9 +1012,10 @@
       '</div>';
     view.innerHTML = '<header class="page-head"><p class="page-kicker">Cuaderno</p><h2>Mi personaje — persona escénica</h2>' +
       '<p class="page-sub">Puedes crear varias personas escénicas (tu yo de club, tu yo de open mic, un alter ego) y cambiar entre ellas: cada una guarda su propia ficha y sus notas.</p></header>' +
+      window.NANARD.box('No la llenes de un tir\u00f3n: una pregunta por d\u00eda. La persona esc\u00e9nica nace del choque entre c\u00f3mo quieres que te vean y c\u00f3mo eres de verdad; si tu persona no quiere algo en escena, solo recita. Los campos vac\u00edos son material pendiente, no fracaso.') +
       '<section class="nb-form">' + bar +
       PERSONA_CAMPOS.map(function (c) {
-        return '<label>' + UTIL.esc(c.label) + '<textarea id="per-' + c.key + '" rows="3" placeholder="Escribe sin censura; nadie lee esto excepto tú.">' + UTIL.esc(p[c.key] || '') + '</textarea></label>';
+        return '<label>' + UTIL.esc(c.label) + '<textarea id="per-' + c.key + '" rows="3" placeholder="' + UTIL.esc(c.guia || 'Escribe sin censura; nadie lee esto excepto t\u00fa.') + '">' + UTIL.esc(p[c.key] || '') + '</textarea></label>';
       }).join('') +
       '<label>Notas generales<textarea id="per-notas" rows="4">' + UTIL.esc(STORE.data.persona.notas || '') + '</textarea></label>' +
       '<button type="button" class="btn" data-per-save>Guardar persona escénica</button>' +
@@ -981,13 +1065,17 @@
   /* ================= Biblioteca de textos ================= */
   function bitsChecksHTML() {
     var bs = STORE.data.bits || [];
-    if (!bs.length) return '<p class="muted">Aún no tienes bits: crea alguno en Mis bits para poder componer textos a partir de ellos.</p>';
-    return bs.map(function (b) {
-      return '<label class="check-label"><input type="checkbox" value="' + b.id + '"> ' + UTIL.esc(b.titulo) +
-        ' <span class="muted">(' + UTIL.esc(String(b.premisa || b.texto || '').slice(0, 60)) + ')</span></label>';
-    }).join('');
+    if (!bs.length) return '<p class="muted">A\u00fan no tienes bits: crea alguno en Mis bits para poder componer textos a partir de ellos.</p>';
+    return '<div class="bit-checks">' + bs.map(function (b) {
+      var min = UTIL.words(b.texto) ? Math.round((UTIL.words(b.texto) / 140) * 1.3 * 10) / 10 : 0;
+      return '<label class="bit-check"><input type="checkbox" value="' + b.id + '">' +
+        '<span class="bit-check-body"><strong>' + UTIL.esc(b.titulo) + '</strong>' +
+        '<span class="chip">' + min + ' min est.</span>' +
+        '<span class="chip">' + UTIL.esc(b.estado) + '</span>' +
+        (b.premisa ? '<span class="muted bit-check-prev">' + UTIL.esc(String(b.premisa).slice(0, 100)) + '</span>' : '<span class="muted bit-check-prev">' + UTIL.esc(String(b.texto || '').slice(0, 100)) + '</span>') +
+        '</span></label>';
+    }).join('') + '</div>';
   }
-
   N.renderTextos = function (view, actions) {
     view.classList.add('nb-flex');
     view.innerHTML = '<header class="page-head"><p class="page-kicker">Cuaderno</p><h2>Mis textos</h2>' +
@@ -1004,6 +1092,7 @@
       '<label>Título<input id="tx-titulo" type="text" placeholder="Mi primer texto de 5 minutos"></label>' +
       '<details class="nb-form-crear tx-componer"><summary>Componer a partir de mis bits (copia única)</summary><div id="tx-bits">' + bitsChecksHTML() + '</div>' +
       '<p class="muted">Se crea un texto nuevo con el contenido de los bits unidos: los bits originales no se modifican y quedan registrados como material usado del texto.</p></details>' +
+      '<div class="form-grid"><label>Persona esc\u00e9nica que narra' + selectPersonas('tx-persona', '') + '</label></div>' +
       '<label>Etiquetas (reutilizables)' + etqInput('tx-etq', '') + '</label>' +
       sugerenciasEtq('tx-etq') + etqDatalist() +
       '<button type="button" class="btn" data-tx-add>Crear texto</button></details></section>';
@@ -1048,9 +1137,12 @@
         });
       });
       bindEtqItem(list, refresh);
+      bindSugerenciasEtq(list);
+      bindTecnicaPicker(list);
     }
 
     bindSugerenciasEtq(view);
+    bindTecnicaPicker(view);
     view.querySelector('#tx-q').addEventListener('input', UTIL.debounce(function (e) {
       filtroQTx = normTxt(e.target.value.trim());
       refresh();
@@ -1073,6 +1165,7 @@
         contenido: partes.join('\n\n'),
         etiquetas: view.querySelector('#tx-etq').value.split(',').map(function (s) { return s.trim(); }).filter(Boolean),
         bitId: elegidos[0] || '',
+        personaId: view.querySelector('#tx-persona').value,
         estado: elegidos.length ? 'Primera versión' : 'Idea'
       });
       elegidos.forEach(function (bid) { if (bid !== elegidos[0]) STORE.registrarUsoTexto(t.id, 'bit', bid); });
@@ -1171,6 +1264,36 @@
     return out;
   }
 
+  function composicionHTML(t) {
+    var ps = parrafosDe(t.contenido);
+    var est = t.estructura || [];
+    if (!ps.length) return '<p class="muted">Escribe el contenido y aqu\u00ed ver\u00e1s su composici\u00f3n, p\u00e1rrafo a p\u00e1rrafo, con la tipograf\u00eda de cada rol.</p>';
+    return '<div class="comp-texto">' + ps.map(function (pp, i) {
+      var rol = est[i] || '';
+      var clsChip = rol === 'Remate' ? ' comp-remate' : rol === 'Acting' ? ' comp-acting' : rol === 'Nota esc\u00e9nica' ? ' comp-nota' : rol ? ' comp-prep' : ' comp-nada';
+      var clsP = rol === 'Remate' ? ' comp-p-remate' : rol === 'Acting' ? ' comp-p-acting' : rol === 'Nota esc\u00e9nica' ? ' comp-p-nota' : '';
+      return '<p class="comp-p' + clsP + '"><span class="comp-chip' + clsChip + '">' + (rol || 'sin marcar') + '</span><span>' + UTIL.esc(pp) + '</span></p>';
+    }).join('') + '</div>';
+  }
+
+  function estructuraNanardHTML(t) {
+    var ps = parrafosDe(t.contenido);
+    var est = t.estructura || [];
+    var nPrep = 0, nRem = 0, nAct = 0;
+    ps.forEach(function (pp, i) {
+      var rol = est[i] || '';
+      if (rol === 'Preparaci\u00f3n') nPrep++;
+      if (rol === 'Remate') nRem++;
+      if (rol === 'Acting') nAct++;
+    });
+    var faltan = [];
+    if (!nPrep) faltan.push('marca al menos un p\u00e1rrafo como Preparaci\u00f3n: tu apertura crea la expectativa');
+    if (!nRem) faltan.push('marca los Remates: sin ellos la versi\u00f3n final no destaca los pagos');
+    if (ps.length > 2 && !nAct) faltan.push('un Acting de vez en cuando da aire visual (Dean)');
+    var msg = 'Estructura para narrar: 1) Apertura \u2014 tu preparaci\u00f3n m\u00e1s fuerte o la promesa del show. 2) Desarrollo \u2014 cada remate prepara el siguiente. 3) Remate acumulado \u2014 el m\u00e1s fuerte, cerca del final. 4) Callback final \u2014 retoma un remate anterior: el p\u00fablico premia la memoria compartida.' +
+      (faltan.length ? ' Falta: ' + faltan.join('; ') + '.' : ' Composici\u00f3n completa: l\u00e9elo en voz alta y ll\u00e9valo a una set list.');
+    return window.NANARD.box(msg);
+  }
   N.renderTexto = function (id, view, actions) {
     var t = STORE.data.textos.find(function (x) { return x.id === id; });
     if (!t) { view.innerHTML = '<p class="muted">Texto no encontrado. <a href="#/textos">Volver a la biblioteca</a>.</p>'; return; }
@@ -1191,6 +1314,10 @@
       '<div class="nb-actions">' +
       '<button type="button" class="btn" data-ed-save>Guardar nueva versión</button>' +
       '<button type="button" class="btn btn-ghost" data-ed-silencioso>Guardar sin crear versión (mismo contenido)</button>' +
+      '</div></section>' +
+      '<section class="section comp-seccion"><h3>C\u00f3mo est\u00e1 construido el texto</h3><div class="section-body">' +
+      estructuraNanardHTML(t) +
+      composicionHTML(t) +
       '</div></section>' +
       '<section class="section persona-rasgos"><h3>Personalidad de la persona escénica</h3><div class="section-body" id="rasgos-wrap">' +
       '<p class="muted">Elige qué tomar de la personalidad de la persona escénica asignada arriba: sus rasgos (los de «Mi personaje») aparecen aquí para marcar los que alimentan ESTE texto. La selección se guarda con el texto y puedes insertarlos como notas escénicas.</p>' +

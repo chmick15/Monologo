@@ -168,5 +168,58 @@
     });
   };
 
+  /* ---------- Mis respuestas de ejercicios ---------- */
+  P.renderRespuestas = function (view, actions) {
+    var filas = [];
+    (window.RENDER && window.RENDER.allExercises ? window.RENDER.allExercises() : []).forEach(function (slot) {
+      var ex = STORE.getEx(slot.ex.id);
+      (ex.respuestas || []).forEach(function (r, i) {
+        filas.push({ ex: slot.ex, padre: slot.padre, ctx: slot.ctx, r: r, i: i });
+      });
+    });
+    filas.sort(function (a, b) { return String(b.r.fecha || '').localeCompare(String(a.r.fecha || '')); });
+    var html = '<header class="page-head"><p class="page-kicker">Seguimiento</p><h2>Mis respuestas de ejercicios</h2>' +
+      '<p class="page-sub">Todo lo que has escrito en los ejercicios del curso, de las sesiones y de la creatividad. Cada respuesta se puede llevar al Banco de ideas con un clic: idea \u2192 chiste \u2192 bit \u2192 texto.</p></header>';
+    if (!filas.length) {
+      html += '<section class="section"><div class="section-body"><p class="muted">A\u00fan no has guardado respuestas. Haz cualquier ejercicio (por ejemplo dentro de una lecci\u00f3n de un m\u00f3dulo) y aparecer\u00e1 aqu\u00ed.</p></div></section>';
+      view.innerHTML = html;
+      return;
+    }
+    html += '<section class="section"><h3>' + filas.length + ' respuesta(s)</h3><div class="section-body resp-lista">';
+    filas.forEach(function (f) {
+      var camposTxt = Object.keys(f.r.campos || {}).filter(function (k) { return (f.r.campos[k] || '').trim(); })
+        .map(function (k) {
+          var fld = (f.ex.fields || []).filter(function (ff) { return ff.key === k; })[0];
+          return '<div class="prev-campo"><em>' + UTIL.esc(fld ? fld.label : k) + ':</em> ' + UTIL.esc(f.r.campos[k]) + '</div>';
+        }).join('');
+      var donde = f.ctx === 'sesion' ? 'Sesi\u00f3n: ' + (f.padre ? (f.padre.titulo || f.padre.id) : '') : (f.ctx === 'creatividad' ? 'Creatividad diaria' : 'M\u00f3dulo: ' + (f.padre ? f.padre.titulo : ''));
+      var href = f.ctx === 'sesion' ? '#/sesion/' + f.padre.id : (f.ctx === 'creatividad' ? '#/creatividad' : '#/modulo/' + f.padre.id);
+      html += '<article class="resp-card" data-ex="' + UTIL.esc(f.ex.id) + '" data-i="' + f.i + '">' +
+        '<header><h4>' + UTIL.esc(f.ex.titulo || f.ex.id) + '</h4><span class="muted">' + UTIL.fmtDate(f.r.fecha) + '</span></header>' +
+        '<p class="muted">' + UTIL.esc(donde) + '</p>' + camposTxt +
+        (f.r.notas ? '<p class="prev-notas">' + UTIL.esc(f.r.notas) + '</p>' : '') +
+        '<div class="nb-actions">' +
+        '<a class="btn btn-sm btn-ghost" href="' + href + '">Abrir el ejercicio</a>' +
+        '<button type="button" class="btn btn-sm" data-a-idea>\u2192 Banco de ideas</button>' +
+        '</div></article>';
+    });
+    html += '</div></section>' +
+      window.NANARD.box('Estas respuestas son materia prima: lo que ya escribiste con honestidad. Ll\u00e9valas al Banco de ideas y convi\u00e9rtelas: una observaci\u00f3n se vuelve idea, la idea se vuelve chiste, el chiste bit y el bit texto.');
+    view.innerHTML = html;
+    view.querySelectorAll('[data-a-idea]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var card = b.closest('.resp-card');
+        var f2 = filas.filter(function (x) { return x.ex.id === card.getAttribute('data-ex') && String(x.i) === card.getAttribute('data-i'); })[0];
+        if (!f2) return;
+        var texto = Object.keys(f2.r.campos || {}).map(function (k) { return (f2.r.campos[k] || '').trim(); }).filter(Boolean).join('\n\n');
+        if (!texto) texto = f2.r.notas || '';
+        STORE.addIdea({ titulo: 'Respuesta: ' + (f2.ex.titulo || f2.ex.id), tema: '', idea: texto, observacion: f2.r.notas || '', opinion: '', angulo: '', etiquetas: [] });
+        UTIL.toast('Respuesta enviada al Banco de ideas como nueva idea.');
+        if (window.APP && window.APP.refreshProgress) window.APP.refreshProgress();
+      });
+    });
+    if (window.EXPORTER) window.EXPORTER.mount(actions, { type: 'cuaderno-seccion', titulo: 'Mis respuestas de ejercicios' });
+  };
+
   window.PROGRESS = P;
 })();

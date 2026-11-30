@@ -91,10 +91,8 @@
       return '<details class="prev-answers"><summary>Respuestas anteriores (0)</summary><p class="muted">Aún no has guardado respuestas para este ejercicio.</p></details>';
     }
     var items = rs.map(function (r, i) {
-      var camposTxt = Object.keys(r.campos || {}).filter(function (k) { return (r.campos[k] || '').trim(); })
-        .map(function (k) { return '<div class="prev-campo"><em>' + UTIL.esc(k) + ':</em> ' + UTIL.esc(r.campos[k]) + '</div>'; }).join('');
-      var evalTxt = Object.keys(r.eval || {}).filter(function (c) { return r.eval[c]; })
-        .map(function (c) { return UTIL.esc(window.EVAL_CRITERIOS[c]) + ' ' + r.eval[c] + '/5'; }).join(' · ');
+      var camposTxt = camposDe(r);
+      var evalTxt = evalDe(r);
       return '<article class="prev-answer">' +
         '<header><span class="prev-fecha">' + UTIL.fmtDate(r.fecha) + '</span>' +
         '<span class="prev-btns">' +
@@ -106,6 +104,15 @@
         '</article>';
     }).join('');
     return '<details class="prev-answers"><summary>Respuestas anteriores (' + rs.length + ')</summary>' + items + '</details>';
+  }
+
+  function camposDe(r) {
+    return Object.keys(r.campos || {}).filter(function (k) { return (r.campos[k] || '').trim(); })
+      .map(function (k) { return '<div class="prev-campo"><em>' + UTIL.esc(k) + ':</em> ' + UTIL.esc(r.campos[k]) + '</div>'; }).join('');
+  }
+  function evalDe(r) {
+    return Object.keys(r.eval || {}).filter(function (c) { return r.eval[c]; })
+      .map(function (c) { return UTIL.esc(window.EVAL_CRITERIOS[c]) + ' ' + r.eval[c] + '/5'; }).join(' \u00b7 ');
   }
 
   /* ---------- Tarjeta de ejercicio ---------- */
@@ -131,6 +138,16 @@
       (ex.variantes && ex.variantes.length ? '<div class="ex-bloque"><strong>Variantes</strong>' + lista(ex.variantes, 'ex-variantes') + '</div>' : '') +
       (ex.consejos ? '<div class="ex-bloque ex-consejos"><strong>Consejos</strong>' + lista(ex.consejos, 'ex-lista') + '</div>' : '') +
       (ex.criterios ? '<div class="ex-bloque"><strong>Criterios para evaluar tu resultado</strong>' + lista(ex.criterios, 'ex-lista') + '</div>' : '') +
+      (function () {
+        var rs = (storeEx.respuestas || []);
+        if (!rs.length) return '';
+        var r = rs[rs.length - 1];
+        return '<div class="prev-last"><p class="prev-last-t">Tu respuesta anterior (' + UTIL.fmtDate(r.fecha) + ') \u2014 rellena el formulario de abajo para a\u00f1adir una nueva.</p>' +
+          camposDe(r) +
+          (evalDe(r) ? '<p class="prev-eval">' + evalDe(r) + '</p>' : '') +
+          (r.notas ? '<p class="prev-notas">' + UTIL.esc(r.notas) + '</p>' : '') +
+          '</div>';
+      })() +
       camposHTML(ex, draftCampos) +
       (ex.fields && ex.fields.length ? R.timerButtonsHTML(ex.id) : '') +
       evalHTML(draft.eval) +
