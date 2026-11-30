@@ -24,7 +24,7 @@ window.RUTAS.push(
       { k: 's6', tipo: 'Módulo', ref: 'm06', titulo: 'Semana 6 · Persona escénica', accion: 'm06-autorretrato y m06-nosoy (quién no eres).', hito: 'Tu persona escénica descrita por dentro y por fuera.' },
       { k: 's7', tipo: 'Módulo', ref: 'm08', titulo: 'Semana 7 · Reescritura', accion: 'm08-tres, m08-recorte y m08-peor. Ensaya deliberado (m08-ensayo).', hito: 'Un texto pasado por tres versiones documentadas.' },
       { k: 's8', tipo: 'Módulo', ref: 'm09', titulo: 'Semana 8 · Interpretación', accion: 'm09-actitud, m09-silencios y m09-movimiento. Grábate.', hito: 'Un video de tu bit y una lista de correcciones.' },
-      { k: 's9', tipo: 'Módulo', ref: 'm10', titulo: 'Semana 9 · Tu primer set', accion: 'm10-set5 con el constructor de set lists y su curva de energía.', hito: 'Set de 5 minutos montado y cronometrado.' },
+      { k: 's9', tipo: 'Módulo', ref: 'm10', titulo: 'Semana 9 · Tu primer set', accion: 'm10-set5: monta el set ordenando tus bits y textos y cronométralo en voz alta.', hito: 'Set de 5 minutos montado y cronometrado.' },
       { k: 's10', tipo: 'Módulo', ref: 'm15', titulo: 'Semana 10 · Ritmo y voz', accion: 'm15-beat y m15-dieta; m16-grabacion para comparar tomas.', hito: 'El mismo bit, una versión más rápida y más limpia.' },
       { k: 's11', tipo: 'Módulo', ref: 'm11', titulo: 'Semana 11 · Improvisación y desastres', accion: 'm11-siy, m11-tags y m11-desastres.', hito: 'Protocolos de rescate ensayados en voz alta.' },
       { k: 's12', tipo: 'Módulo', ref: 'm14', titulo: 'Semana 12 · El circuito', accion: 'm14-plan, m14-set5 y m14-habito. Marca tu mic en el calendario.', hito: 'Primer mic agendado y hábito de los dos minutos instalado.' }
@@ -44,7 +44,7 @@ window.RUTAS.push(
       { k: 'd4', tipo: 'Herramienta', ref: 'analisis', titulo: 'Día 11 · Chequeo con el Analizador', accion: 'Pega los chistes, etiqueta setup/remate y revisa el diagnóstico.', hito: 'Chistes con ratio y ritmo medidos, no sensaciones.' },
       { k: 'd5', tipo: 'Módulo', ref: 'm05', titulo: 'Días 12–16 · El bit de dos minutos', accion: 'm05-cinco sobre tu tema. Un callback planeado (m05-callbacks).', hito: 'Bit estructurado de 2 minutos.' },
       { k: 'd6', tipo: 'Módulo', ref: 'm08', titulo: 'Días 17–20 · Recorte y ensayo', accion: 'm08-recorte y m08-ensayo (grabado).', hito: 'Bit en 1:45 de texto, ensayado de pie.' },
-      { k: 'd7', tipo: 'Herramienta', ref: 'setlist', titulo: 'Días 21–23 · Monta el set', accion: 'Set list de 5: apertura fiable + tu bit + cierre preparado. Revisa la curva de energía.', hito: 'Set list con cierre marcado.' },
+      { k: 'd7', tipo: 'Herramienta', ref: 'bits', titulo: 'Días 21–23 · Monta el show', accion: 'En Mis bits: monta el conjunto con apertura fiable + tu bit + cierre preparado, y escribe los puentes entre chistes.', hito: 'Bit de show completo con cierre marcado.' },
       { k: 'd8', tipo: 'Módulo', ref: 'm14', titulo: 'Días 24–30 · El mic', accion: 'm14-plan (elige el mic y pide turno), m14-diario para después, m14-habito para seguir.', hito: 'Mic hecho y diario de mic rellenado el mismo día.' }
     ]
   },
@@ -84,7 +84,7 @@ window.RUTAS.push(
       { k: 'r3', tipo: 'Módulo', ref: 'm08', titulo: 'Días 3–4 · Reescritura quirúrgica', accion: 'm08-sketch (mejorar lo establecido) y m08-recorte. Si la causa es la preparación, m08-peor para desbloquear.', hito: 'Versión nueva con historial conservado.' },
       { k: 'r4', tipo: 'Módulo', ref: 'm15', titulo: 'Día 5 · Ritmo', accion: 'm15-beat y m15-dieta sobre los remates débiles detectados en el día 1.', hito: 'Remates antes de la última palabra.' },
       { k: 'r5', tipo: 'Módulo', ref: 'm16', titulo: 'Día 6 · Entrega', accion: 'm16-grabacion: la misma toma, dos actitudes distintas. Compara silencios (m16-silencios).', hito: 'Una grabación con la entrega corregida.' },
-      { k: 'r6', tipo: 'Herramienta', ref: 'setlist', titulo: 'Día 7 · Reordenar y volver', accion: 'Reordena la set list con la curva de energía y las comprobaciones. Marca el próximo mic en m14-plan.', hito: 'Material reparado y fecha de prueba.' }
+      { k: 'r6', tipo: 'Herramienta', ref: 'analisis', titulo: 'Día 7 · Reordenar y volver', accion: 'Reanaliza el material reparado en el Analizador y compara las métricas con el día 1. Marca el próximo mic en m14-plan.', hito: 'Material reparado y fecha de prueba.' }
     ]
   }
 );

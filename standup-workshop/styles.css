@@ -759,7 +759,7 @@ body.mode-study .only-practice { display: block; }
 .set-form h4 { font-family: var(--serif); margin: 0 0 .5rem; }
 .print-doc { font-family: var(--sans); }
 
-/* ================= Herramientas: analizador, set lists, joke web ================= */
+/* ================= Herramientas: analizador, joke web ================= */
 .an-texto { line-height: 2.1; font-size: 1.02rem; }
 .an-frase { cursor: pointer; border-radius: 6px; padding: 1px 2px; transition: background .15s; }
 .an-frase:hover { background: #f0eaf7; }
@@ -771,16 +771,6 @@ body.mode-study .only-practice { display: block; }
 .pastillas { display: flex; flex-wrap: wrap; gap: 6px; }
 .pastilla { color: #fff; font-size: .68rem; font-weight: 700; padding: 2px 9px; border-radius: 999px; }
 
-.sl-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 8px 10px; border: 1px solid #e4e0ec; border-radius: 8px; margin-bottom: 6px; background: #fff; }
-.sl-row:nth-child(even) { background: #faf9fc; }
-.sl-orden { font-weight: 800; color: #663399; min-width: 24px; }
-.sl-titulo { flex: 1 1 220px; }
-.sl-mini { display: inline-flex; align-items: center; gap: 4px; font-size: .8rem; color: #555; }
-.sl-mini .in { width: 74px; padding: 4px 6px; }
-.sl-check input { margin: 0 4px 0 0; }
-.sl-btns { display: inline-flex; gap: 4px; }
-.sl-add { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; align-items: center; }
-.sl-add .in { max-width: 320px; }
 
 .jw-web { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-start; justify-content: center; padding: 14px; border: 1px dashed #cfc7e0; border-radius: 12px; margin-bottom: 10px; background: #fbfaff; }
 .jw-centro { background: #663399; color: #fff; font-weight: 800; padding: 14px 18px; border-radius: 999px; max-width: 220px; text-align: center; }
@@ -842,7 +832,6 @@ body.tema-oscuro select { background: #241c2d; color: var(--ink); border-color: 
 body.tema-oscuro input::placeholder,
 body.tema-oscuro textarea::placeholder { color: var(--ink-faint); }
 body.tema-oscuro .rt-card,
-body.tema-oscuro .sl-row,
 body.tema-oscuro .jw-rama,
 body.tema-oscuro .jw-web,
 body.tema-oscuro .rt-uso,
@@ -1012,8 +1001,6 @@ textarea.drop-hot { outline: 2px dashed var(--accent); outline-offset: -4px; bac
 .an-tipos { margin: .6rem 0; }
 body.tema-oscuro .an-frase:hover,
 body.tema-oscuro .an-frase.sel { background: rgba(177, 132, 232, .18); }
-body.tema-oscuro .sl-row,
-body.tema-oscuro .sl-row:nth-child(even),
 body.tema-oscuro .jw-web,
 body.tema-oscuro .jw-rama { background: var(--bg-card); border-color: var(--line); }
 body.tema-oscuro .jw-centro { background: var(--accent); color: #171219; }
@@ -1148,12 +1135,6 @@ body.tema-oscuro .stat-card { background: var(--bg-card); border-color: var(--li
 .timer-widget { width: 240px; padding: .9rem 1rem; }
 .timer-label-top { font-size: .74rem; text-align: center; opacity: .85; margin-bottom: .3rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .timer-time { font-size: 2.1rem; font-weight: 700; letter-spacing: .06em; color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.4); }
-
-/* ---------- Set lists: drag & drop ---------- */
-.sl-row { cursor: grab; }
-.sl-row.sl-drag { opacity: .45; }
-.sl-row.sl-over { outline: 2px dashed var(--accent); outline-offset: 2px; }
-.sl-orden { cursor: grab; font-weight: 700; color: var(--ink-soft); text-align: center; font-variant-numeric: tabular-nums; }
 
 /* ---------- Joke Web: canvas y campos ---------- */
 .jw-canvas { width: 100%; max-width: 640px; height: auto; display: block; margin: .2rem auto .8rem; }
@@ -1356,23 +1337,6 @@ body.tema-oscuro .rasgo-fila { background: var(--bg-card, rgba(255,255,255,.03))
 .an-import select { flex: 1 1 280px; }
 .an-origen { margin-top: 6px; display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
 
-/* Set list: filas con vista previa y nota por set */
-.sl-item { border: 1px solid var(--line); border-radius: 12px; margin-bottom: 10px; background: var(--bg-card, #fff); overflow: hidden; }
-.sl-item .sl-row { border: 0; border-radius: 0; margin-bottom: 0; }
-.sl-preview { border-top: 1px dashed var(--line); background: var(--bg-inset, #faf9fc); }
-.sl-preview summary { cursor: pointer; padding: 7px 12px; font-size: .82rem; color: var(--ink-soft); font-weight: 600; }
-.sl-preview[open] summary { border-bottom: 1px dashed var(--line); }
-.sl-preview-body { padding: 10px 12px; }
-.sl-preview-texto { background: var(--bg-card, #fff); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; margin-bottom: 8px; }
-.sl-preview-texto p { margin: 0 0 6px; line-height: 1.55; }
-.sl-preview-texto p:last-child { margin-bottom: 0; }
-.sl-prev-persona { margin: 0 0 6px; font-weight: 700; font-size: .88rem; }
-.sl-nota { display: flex; flex-direction: column; gap: 4px; font-size: .84rem; font-weight: 600; color: var(--ink-soft); }
-.sl-nota textarea { font-weight: 400; }
-body.tema-oscuro .sl-item { background: var(--bg-card); border-color: var(--line); }
-body.tema-oscuro .sl-preview { background: rgba(255, 255, 255, .02); }
-body.tema-oscuro .sl-preview-texto { background: var(--bg-inset, rgba(255,255,255,.04)); }
-
 /* Joke Web: post-its legibles y colisiones como tarjetas */
 .jw-rama { width: 250px; cursor: grab; }
 .jw-rama.jw-drag { opacity: .45; }
@@ -1409,7 +1373,7 @@ body.tema-oscuro table.data th, body.tema-oscuro table.data td { border-color: v
 /* ============================================================
    Turno 18: lecciones desplegables, list-first del cuaderno,
    etiquetas burbuja, tiempos en el inicio, consulta libre,
-   creatividad (estado), analizador (cómo funciona), set lists.
+   creatividad (estado), analizador (cómo funciona).
    ============================================================ */
 
 /* ---------- Lecciones (curso): details con chip de estado ---------- */
@@ -1613,8 +1577,6 @@ details.how-to > summary {
 .an-leyenda dt { flex: 0 0 130px; }
 .an-leyenda dd { margin: 0; color: var(--ink-soft); font-size: .92rem; }
 
-/* ---------- Set lists ---------- */
-.sl-libre-src { min-width: 200px; }
 .print-nota-tipografia {
   border: 1px dashed var(--line-strong);
   border-radius: var(--radius);
@@ -1742,10 +1704,6 @@ body.tema-oscuro .ex-collapse > summary:hover { background: var(--bg-inset); }
 .crea-buscar { display: inline-flex; align-items: center; gap: .4rem; margin: .3rem 0; }
 .crea-buscar input { min-width: 180px; }
 
-.sl-cats { display: grid; gap: .6rem; }
-.sl-cat { border: 1px solid var(--line); border-radius: var(--radius); padding: .5rem .8rem; background: var(--bg-card); }
-.sl-cat h4 { margin: 0 0 .2rem; }
-.sl-cat p { margin: 0; }
 
 .an-tipo-sug {
   outline: 2px solid var(--accent);
@@ -1848,10 +1806,6 @@ details.nb-card > summary ~ *:last-child { margin-bottom: 1rem; }
 .ed-dirty { background: #fff3cd; border-color: #d4a017; color: #6b4e00; font-weight: 600; }
 .an-viejos-lista { display: grid; gap: .6rem; }
 
-.sl-consigna { background: var(--bg-inset); border-radius: 8px; padding: .45rem .7rem; font-size: .85rem; margin: .4rem 0; }
-.sl-nueva-version { background: #fff8e1; border: 1px solid #e0b400; color: #5b4700; border-radius: 10px; padding: .7rem .9rem; margin: .5rem 0; display: grid; gap: .5rem; justify-items: start; font-size: .9rem; }
-.sl-snap-old summary { cursor: pointer; font-size: .85rem; }
-.sl-persona-juego { font-size: .88rem; }
 
 .resp-toolbar { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; margin: .8rem 0 1rem; }
 .resp-toolbar input { flex: 1 1 240px; max-width: 380px; }
@@ -1862,7 +1816,6 @@ body.tema-oscuro .modal-box { background: var(--bg-card); }
 body.tema-oscuro .modal-overlay { background: rgba(0,0,0,.6); }
 body.tema-oscuro .helper-card { background: var(--bg-inset); }
 body.tema-oscuro .ed-dirty { background: #4a3b12; border-color: #a08420; color: #ffe9a8; }
-body.tema-oscuro .sl-nueva-version { background: #3a3012; border-color: #a08420; color: #ffe9a8; }
 body.tema-oscuro .nav-paso-tick { color: #7ed491; }
 
 /* ---------- Turno 22: barras de nivel y onboarding crear/cargar ---------- */
@@ -1878,7 +1831,7 @@ body.tema-oscuro .nivel-bar { border-color: var(--line-strong); }
 .onb-saltar { margin-top: .8rem; }
 .onb-saltar a { color: var(--muted); }
 
-/* ---------- Turno 23: infobulles Nanard, topbar sombre, ajustes, caminos, textos, picker set list ---------- */
+/* ---------- Turno 23: infobulles Nanard, topbar sombre, ajustes, caminos, textos ---------- */
 body.tema-oscuro .topbar { background: rgba(31,24,38,.94); border-bottom-color: var(--line-strong); }
 body.tema-oscuro .topbar-user { color: var(--ink); }
 .topbar-user { font-weight: 700; font-size: .85rem; white-space: nowrap; }
@@ -1921,11 +1874,6 @@ body.tema-oscuro .rt-sum-chip.done { background: #1d3a28; border-color: #4caf7d;
 .bit-check-res > span { display: block; }
 .bit-check-res b { color: var(--accent-line); }
 
-.sl-pick-grupo { margin: .7rem 0 1rem; }
-.sl-pick-grupo > summary { cursor: pointer; font-weight: 700; margin-bottom: .4rem; }
-.sl-pick-item { border: 1px solid var(--line); border-radius: 10px; padding: .45rem .7rem; margin: .4rem 0; background: var(--bg-inset); }
-.sl-pick-item > summary { cursor: pointer; font-weight: 600; }
-.sl-pick-item .sl-consigna { margin: .3rem 0; }
 .modal-box-wide { width: min(92vw, 760px); max-height: 84vh; overflow: auto; }
 
 /* ---------- Turno 24: toolbar en fila, tooltips cortos, tarjetas de persona, material del editor ---------- */
@@ -1970,7 +1918,7 @@ body.tema-oscuro .hl-wrap textarea { background: transparent; }
 .comp-chip.pastilla-chip { color: #fff; }
 .nb-dl .bloque-extra { border-top: 1px dashed var(--line); padding-top: .3rem; }
 
-/* ---------- Turno 26: onglets Mis bits / Set lists + export PDF del texto con pastillas ---------- */
+/* ---------- Turno 26: export PDF del texto con pastillas ---------- */
 .bloques-tabs { display: flex; gap: .5rem; margin-bottom: .9rem; flex-wrap: wrap; }
 .bt-tab {
   padding: .38rem .95rem; border: 1px solid var(--line); border-radius: 999px;
@@ -1983,3 +1931,55 @@ body.tema-oscuro .bt-tab { background: var(--bg-inset); }
 .p-parrafo { margin: 0; }
 .p-chip { font-size: .62rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: #666; border: 1px solid #bbb; border-radius: 999px; padding: 1px 7px; margin-right: .4rem; vertical-align: middle; }
 .p-nota-esc { font-size: .85em; color: #555; font-style: italic; }
+
+/* ============================================================
+   Turno 27: Mis bits rediseñado (escalera de chistes + puentes
+   + montaje del texto), retirada de las set lists y pastillas
+   de Mis textos ancladas al texto del párrafo.
+   ============================================================ */
+.bit-paso > legend { color: var(--accent); }
+
+.bit-builder {
+  margin-top: .9rem; padding: .95rem 1rem; border-radius: 12px;
+  border: 1px dashed var(--line-strong); background: var(--bg-inset);
+}
+.bit-b-titulo { font-family: var(--serif); font-size: 1.02rem; margin: 0 0 .6rem; }
+.bit-esc { display: grid; gap: .5rem; margin-bottom: .6rem; }
+.bit-slot {
+  display: flex; align-items: center; gap: .7rem;
+  background: var(--bg-card); border: 1px solid var(--line); border-radius: 10px;
+  padding: .55rem .7rem; border-left: 4px solid #9aa79b;
+}
+.bit-slot[data-alta="1"] { border-left-color: var(--accent); }
+.bit-slot-num {
+  flex: none; display: inline-flex; align-items: center; justify-content: center;
+  width: 26px; height: 26px; border-radius: 999px; background: var(--accent); color: #fff;
+  font-weight: 800; font-size: .82rem; font-variant-numeric: tabular-nums;
+}
+.bit-slot-main { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: .15rem; }
+.bit-slot-main strong { font-size: .92rem; line-height: 1.35; }
+.bit-slot-txt { color: var(--ink-soft); font-size: .82rem; line-height: 1.45; overflow-wrap: anywhere; }
+.bit-slot-ten { flex: none; display: flex; align-items: center; gap: .35rem; font-size: .78rem; font-weight: 700; color: var(--ink-soft); }
+.bit-slot-ten select { width: 3.4rem; padding: .25rem .35rem; }
+.bit-slot-btns { flex: none; display: flex; flex-direction: column; gap: .2rem; }
+.bit-slot-btns .btn { padding: .12rem .55rem; line-height: 1.1; }
+
+.bit-builder-actions { display: flex; align-items: center; gap: .7rem; flex-wrap: wrap; margin: .7rem 0 .3rem; }
+.bit-puentes { display: grid; gap: .6rem; margin: .4rem 0; }
+.bit-puente {
+  background: var(--bg-card); border: 1px solid var(--line); border-radius: 10px;
+  padding: .6rem .8rem; position: relative;
+}
+.bit-puente h5 { margin: 0 0 .25rem; font-size: .84rem; text-transform: uppercase; letter-spacing: .05em; color: var(--accent); }
+.bit-puente-origen { margin: 0 0 .4rem; font-size: .84rem; color: var(--ink-soft); line-height: 1.45; overflow-wrap: anywhere; }
+
+.nb-card[data-tipo="bit"] { border-left: 4px solid var(--accent); }
+.nb-card[data-tipo="bit"] > summary .sum-tit { font-family: var(--serif); font-size: 1.06rem; }
+.bit-texto {
+  border-left: 3px solid var(--line-strong); border-radius: 0 10px 10px 0;
+  line-height: 1.6; font-size: .9rem;
+}
+
+body.tema-oscuro .bit-builder { background: rgba(255, 255, 255, .03); border-color: var(--line-strong); }
+body.tema-oscuro .bit-slot, body.tema-oscuro .bit-puente { background: var(--bg-card); }
+body.tema-oscuro .bit-slot-ten { color: var(--ink-soft); }

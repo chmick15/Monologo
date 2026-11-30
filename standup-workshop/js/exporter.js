@@ -223,11 +223,6 @@
       if (!an) return null;
       html = cabecera('Análisis — ' + an.titulo, 'Estructura, métricas y diagnóstico');
       html += window.ANALYSIS.buildPrint(an);
-    } else if (spec.type === 'setlist') {
-      var sl = STORE.data.setlists.find(function (x) { return x.id === spec.id; });
-      if (!sl) return null;
-      html = cabecera('Set list — ' + sl.titulo, sl.objetivoMin + ' min objetivo');
-      html += window.SETLISTS.buildPrint(sl);
     } else if (spec.type === 'bibliografia') {
       var b = window.DATA.biblio;
       html = cabecera('Bibliografía y transparencia pedagógica', '');
@@ -256,7 +251,7 @@
         '<tr><th>Chistes</th><td>' + stE.chistes + '</td></tr>' +
         '<tr><th>Bits</th><td>' + stE.bits + '</td></tr>' +
         '<tr><th>Textos</th><td>' + stE.textos + ' (' + versionesE + ' versiones)</td></tr>' +
-        '<tr><th>Sets / Set lists</th><td>' + stE.sets + ' / ' + stE.setlists + '</td></tr>' +
+        '<tr><th>Sets</th><td>' + stE.sets + '</td></tr>' +
         '<tr><th>Análisis / Joke webs</th><td>' + stE.analisis + ' / ' + stE.jokewebs + '</td></tr>' +
         '</tbody></table>';
       html += '<h2>Oficio</h2><table><tbody>' +

@@ -74,7 +74,6 @@
         statCard(st.bits, 'Bits') +
         statCard(st.textos + '<small class="stat-sub"> (' + versiones + ' vers.)</small>', 'Textos') +
         statCard(st.sets, 'Sets') +
-        statCard(st.setlists, 'Set lists') +
         statCard(st.analisis, 'Análisis de pasajes') +
         statCard(st.jokewebs, 'Joke webs') +
         statCard(palabras.toLocaleString('es-ES'), 'Palabras escritas') +
@@ -124,14 +123,10 @@
 
       var durTextos = d.textos.reduce(function (a, t) { return a + minutosTexto(t.contenido); }, 0);
       var durBits = d.bits.reduce(function (a, b) { return a + minutosTexto(b.contenido); }, 0);
-      var durSets = d.setlists.reduce(function (a, sl) {
-        return a + (sl.items || []).reduce(function (b, it) { return b + (parseFloat(it.duracionMin) || 0); }, 0);
-      }, 0);
-      var totalMin = Math.round((durTextos + durBits + durSets) * 10) / 10;
+      var totalMin = Math.round((durTextos + durBits) * 10) / 10;
       html += '<section class="section"><h3>Tiempo estimado de material</h3><div class="section-body"><div class="stat-grid">' +
         statCard(Math.round(durTextos * 10) / 10 + ' min', 'Textos') +
         statCard(Math.round(durBits * 10) / 10 + ' min', 'Bits') +
-        statCard(Math.round(durSets * 10) / 10 + ' min', 'Set lists') +
         statCard(totalMin + ' min', 'Total estimado') +
         '</div><p class="muted">Estimación a 140 palabras por minuto, el estándar habitual del stand-up en español.</p></div></section>';
 

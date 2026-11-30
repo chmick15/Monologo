@@ -31,7 +31,7 @@
     { cat: 'Escritura', t: 'Callback', def: 'Referencia a un chiste anterior dentro del mismo set: el público premia la memoria compartida. Se cazan, no se improvisan (Nihill): anota las frases que funcionaron.' },
     { cat: 'Escena', t: 'Bit', def: 'Bloque de material de 1 a 5 minutos con un tema y varios chistes encadenados. La unidad intermedia entre el chiste suelto y el show.' },
     { cat: 'Escena', t: 'Set', def: 'Conjunto de bits ordenado para una actuación concreta, con apertura, cuerpo y cierre. Su longitud se mide en minutos reales, no en páginas.' },
-    { cat: 'Escena', t: 'Set list', def: 'El orden de show escrito: qué bit entra después de cuál y por qué (energía, tema, callbacks). Herramienta "Set lists" del taller.' },
+    { cat: 'Escena', t: 'Set list', def: 'El orden de show escrito: qué bit entra después de cuál y por qué (energía, tema, callbacks). Se trabaja reordenando los bits en Mis textos.' },
     { cat: 'Escena', t: 'Apertura', def: 'Primer minuto del set: presenta quién eres y gana la confianza del público. Memorizada, ensayada, inamovible hasta que funcione el 90 % de las veces.' },
     { cat: 'Escena', t: 'Cierre', def: 'Último elemento del set: el material con mejor porcentaje de risa. Se elige por datos del diario de mics, no por simpatía.' },
     { cat: 'Escena', t: 'Transición', def: 'Frase puente entre dos bits: conecta temas o contrasta energías. Un set sin transiciones es una lista de chistes; con ellas, es un show.' },

@@ -35,7 +35,6 @@
     { id: 'racha-7', emoji: '🔥', titulo: 'Racha de 7', desc: 'Siete días marcados en la cadena de práctica', cond: function (st) { return st.cadenaDias >= 7; } },
     { id: 'racha-30', emoji: '🌋', titulo: 'Racha de 30', desc: 'Treinta días en la cadena: método Seinfeld consolidado', cond: function (st) { return st.cadenaDias >= 30; } },
     { id: 'analisis-1', emoji: '🔍', titulo: 'Ojo de analista', desc: 'Tu primer análisis con pastillas estructurales', cond: function (st) { return st.analisis >= 1; } },
-    { id: 'setlist-1', emoji: '📋', titulo: 'Primera set list', desc: 'Ordena un show por primera vez', cond: function (st) { return st.setlists >= 1; } },
     { id: 'jokeweb-1', emoji: '🕸️', titulo: 'Telarañero', desc: 'Tu primera Joke Web', cond: function (st) { return st.jokewebs >= 1; } },
     { id: 'modulo-1', emoji: '📚', titulo: 'Primer módulo', desc: 'Marca tu primer módulo como estudiado', cond: function (st) { return st.modulosLeidos >= 1; } },
     { id: 'sesion-1', emoji: '🎯', titulo: 'Primera sesión', desc: 'Completa tu primera sesión guiada', cond: function (st) { return st.sesionesHechas >= 1; } },
@@ -96,7 +95,7 @@
     { t: function (tema) { return 'Escribe el reverso de un chiste tuyo sobre «' + tema + '» (mecanismo 24).'; }, pista: 'Cambia el eje: la misma escena, otro punto de vista.' },
     { t: function () { return 'Tres observaciones sociales que empiecen por «Nadie admite que…».'; }, pista: 'Mecanismo 19: nombrar lo que todos hacen callado.' },
     { t: function () { return 'Amplía un bit tuyo con un tag nuevo y una versión recortada.'; }, pista: 'Primero corta lo que no trabaja para el remate (Módulo 08).' },
-    { t: function () { return 'Monta o revisa una set list de 5 minutos con curva de energía.'; }, pista: 'Apertura fuerte, cierre marcado.' }
+    { t: function () { return 'Ensaya de pie tu último texto, cronometrado en voz alta.'; }, pista: 'Apertura fuerte, cierre marcado.' }
   ];
 
   function generarMision(data) {

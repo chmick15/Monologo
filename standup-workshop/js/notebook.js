@@ -461,7 +461,6 @@
     if (u.enChistes) partes.push(u.enChistes + ' chiste' + (u.enChistes > 1 ? 's' : ''));
     if (u.enBits) partes.push(u.enBits + ' bit' + (u.enBits > 1 ? 's' : ''));
     if (u.enTextos) partes.push(u.enTextos + ' texto' + (u.enTextos > 1 ? 's' : ''));
-    if (u.enSetlists) partes.push(u.enSetlists + ' set list' + (u.enSetlists > 1 ? 's' : ''));
     if (!partes.length) return '<span class="chip chip-uso chip-uso-libre">Sin usar todav\u00eda</span>';
     return '<span class="chip chip-uso">\u21aa usado en: ' + UTIL.esc(partes.join(' \u00b7 ')) + '</span>';
   }
@@ -1006,7 +1005,7 @@
         '<label class="check-label"><input type="checkbox" class="bi-punch" checked> Punchlines</label>' +
         '<label class="check-label"><input type="checkbox" class="bi-tags" checked> Tags</label>' +
         '</div>' +
-        '<button type="button" class="btn btn-sm" data-bit-src-copy="' + c.id + '">Copiar al formulario del bit</button>' +
+        '<button type="button" class="btn btn-sm" data-bit-src-copy="' + c.id + '">+ Añadir a la escalera del bit</button>' +
         '</div></details>';
     }).join('');
   }
@@ -1014,7 +1013,6 @@
   N.bloquesTabsHTML = function (activa) {
     return '<nav class="bloques-tabs no-print" aria-label="Secciones de bits">' +
       '<a href="#/bits" class="bt-tab' + (activa === 'bits' ? ' activa' : '') + '">🎬 Mis bits</a>' +
-      '<a href="#/setlist" class="bt-tab' + (activa === 'set' ? ' activa' : '') + '">🎪 Set lists</a>' +
       '</nav>';
   };
 
@@ -1035,10 +1033,12 @@
       '<div class="form-grid"><label>Persona escénica' + selectPersonas('bit-persona', '') + '</label></div>' +
       '<div id="bit-persona-info"></div>' +
       '</fieldset>' +
-      '<fieldset class="origen-box"><legend>1 · Importa los chistes: toma de cada uno premisa, setup, remate y tags</legend>' +
+      '<fieldset class="origen-box bit-paso"><legend>1 · Importa los chistes: la escalera del bit</legend>' +
+      window.NANARD.box('La escalera es el orden del bit: cada chiste sube la tensión y el remate más fuerte se queda al final. Añade chistes con «+ Añadir a la escalera», ordénalos, escribe el puente entre cada par y monta el texto: Nanard comprueba la escalada contigo.') +
       bitFuentesHTML() +
+      '<div id="bit-import-res" class="muted"></div>' +
+      '<div id="bit-builder" class="bit-builder" hidden></div>' +
       '</fieldset>' +
-      '<p class="muted" id="bit-import-res"></p>' +
       '<fieldset class="origen-box sub"><legend>2 · El hilo conductor</legend>' +
       '<div class="form-grid">' +
       '<label>Título<input id="bit-titulo" type="text" placeholder="La mudanza"></label>' +
@@ -1076,15 +1076,105 @@
       '<div id="bits-list"></div></section>';
 
     var list = view.querySelector('#bits-list');
-    var importados = [];
-    function mostrarImportados() {
-      var res = view.querySelector('#bit-import-res');
-      if (!res) return;
-      if (!importados.length) { res.textContent = ''; return; }
-      var lista = importados.map(function (x) { return '«' + x + '»'; }).join(' → ');
-      res.innerHTML = '<strong>Copiado (' + importados.length + '), en escala aconsejada (del remate más débil al más fuerte):</strong> ' + UTIL.esc(lista) +
-        (window.NANARD ? window.NANARD.box('Ahora conecta estos chistes entre ellos: 1) en el Texto del bloque, ordénalos de menor a mayor tensión (el remate más fuerte al final). 2) En Transiciones, escribe el puente entre cada par de chistes: recoge el remate anterior y abre la escena siguiente sin explicar el chiste. Ej.: A termina en «el cupón estaba caducado» → puente: «y no solo guarda cupones: también discute con el buzón» → B. 3) Comprueba que cada chiste sirva a la premisa del bit: si no, córtalo sin piedad. Después: título, tema y «Guardar bit».') : '');
+    var builder = view.querySelector('#bit-builder');
+    var slots = [];
+    var puentes = {};
+
+    function textoDeChiste(c, det) {
+      var partes = [];
+      if (det.querySelector('.bi-premisa').checked && c.premisa) partes.push(c.premisa);
+      if (det.querySelector('.bi-setup').checked) {
+        var txt = [c.setup, c.punchline].filter(Boolean).join('\n');
+        if (txt) partes.push(txt);
+      }
+      if (det.querySelector('.bi-tags').checked && c.tags) partes.push('Tag: ' + c.tags);
+      return partes.join('\n\n');
     }
+    function renderBuilder() {
+      var res = view.querySelector('#bit-import-res');
+      if (res) res.textContent = slots.length ? slots.length + ' chiste' + (slots.length > 1 ? 's' : '') + ' en la escalera.' : '';
+      if (!slots.length) { builder.hidden = true; builder.innerHTML = ''; return; }
+      builder.hidden = false;
+      var html = '<h4 class="bit-b-titulo">La escalera: orden, tensi\u00f3n y puentes</h4>' +
+        '<div class="bit-esc">' + slots.map(function (sl, i) {
+          return '<div class="bit-slot"' + (sl.tension >= 4 ? ' data-alta="1"' : '') + '>' +
+            '<span class="bit-slot-num">' + (i + 1) + '</span>' +
+            '<div class="bit-slot-main"><strong>' + UTIL.esc(sl.label) + '</strong>' +
+            '<span class="bit-slot-txt">' + UTIL.esc(String(sl.texto).slice(0, 140)) + (String(sl.texto).length > 140 ? '\u2026' : '') + '</span></div>' +
+            '<label class="bit-slot-ten">Tensi\u00f3n' + nanardTip('1 = arranca suave, 5 = tu remate m\u00e1s fuerte. La escalada debe subir: el 5 va al final.', '') +
+            '<select data-ten="' + i + '">' + [1, 2, 3, 4, 5].map(function (n) { return '<option value="' + n + '"' + (sl.tension === n ? ' selected' : '') + '>' + n + '</option>'; }).join('') + '</select></label>' +
+            '<div class="bit-slot-btns">' +
+            '<button type="button" class="btn btn-sm btn-ghost" data-bit-up="' + i + '" title="Subir" aria-label="Subir chiste ' + (i + 1) + '">\u2191</button>' +
+            '<button type="button" class="btn btn-sm btn-ghost" data-bit-down="' + i + '" title="Bajar" aria-label="Bajar chiste ' + (i + 1) + '">\u2193</button>' +
+            '<button type="button" class="btn btn-sm btn-ghost btn-danger" data-bit-del="' + i + '" title="Cortar del bit" aria-label="Cortar chiste ' + (i + 1) + '">\u2715</button>' +
+            '</div></div>';
+        }).join('') + '</div>' +
+        '<div class="bit-builder-actions"><button type="button" class="btn btn-ghost btn-sm" data-bit-sort>Ordenar por tensi\u00f3n (escalada)</button></div>';
+      if (slots.length > 1) {
+        html += '<div class="bit-puentes">' + slots.slice(0, -1).map(function (sl, i) {
+          var sig = slots[i + 1];
+          return '<div class="bit-puente"><h5>Puente ' + (i + 1) + ' \u2192 ' + (i + 2) + '</h5>' +
+            '<p class="bit-puente-origen">Recoge <strong>\u00ab' + UTIL.esc(String(sl.label).slice(0, 50)) + '\u00bb</strong> y abre <strong>\u00ab' + UTIL.esc(String(sig.label).slice(0, 50)) + '\u00bb</strong>.</p>' +
+            window.NANARD.box('Puente = recoger el remate anterior y abrir la escena siguiente sin explicar el chiste. Ej.: A termina en \u00ab\u2026el cup\u00f3n estaba caducado\u00bb \u2192 puente: \u00aby no solo guarda cupones: tambi\u00e9n discute con el buz\u00f3n\u00bb. Si el chiste siguiente no conecta, quiz\u00e1 no sirve a la premisa: c\u00f3rtalo sin piedad.') +
+            '<textarea data-puente="' + i + '" rows="2" placeholder="Escribe el puente entre estos dos chistes\u2026">' + UTIL.esc(puentes[i] || '') + '</textarea></div>';
+        }).join('') + '</div>';
+      }
+      html += '<div class="bit-builder-actions"><button type="button" class="btn" data-bit-montar>Montar el texto del bit</button>' +
+        '<span class="muted">El texto se monta en el paso 3 y ah\u00ed lo afinas: transiciones, notas, cierre.</span></div>' +
+        '<div id="bit-montado-msg"></div>';
+      builder.innerHTML = html;
+    }
+    function chequeoEscalada() {
+      if (slots.length < 2) return '';
+      var maxT = Math.max.apply(null, slots.map(function (sl) { return sl.tension; }));
+      if (slots[slots.length - 1].tension < maxT) {
+        return window.NANARD.box('\u26a0\ufe0f Tu chiste con tensi\u00f3n ' + maxT + ' no est\u00e1 al final de la escalera: el remate m\u00e1s fuerte se queda para el cierre, o el p\u00fablico paga dos veces por lo mismo.');
+      }
+      return window.NANARD.box('Escalada correcta: cada chiste sube hacia el final. Lee el texto montado en voz alta: si un puente se explica m\u00e1s que conecta, c\u00f3rtalo.');
+    }
+    builder.addEventListener('click', function (ev) {
+      var b = ev.target.closest('button');
+      if (!b) return;
+      if (b.hasAttribute('data-bit-up') || b.hasAttribute('data-bit-down')) {
+        var i = parseInt(b.getAttribute('data-bit-up') || b.getAttribute('data-bit-down'), 10);
+        var j = b.hasAttribute('data-bit-up') ? i - 1 : i + 1;
+        if (j < 0 || j >= slots.length) return;
+        var tmp = slots[i]; slots[i] = slots[j]; slots[j] = tmp;
+        var tp = puentes[i]; puentes[i] = puentes[j]; puentes[j] = tp;
+        renderBuilder();
+      } else if (b.hasAttribute('data-bit-del')) {
+        var d = parseInt(b.getAttribute('data-bit-del'), 10);
+        slots.splice(d, 1);
+        puentes = {};
+        renderBuilder();
+      } else if (b.hasAttribute('data-bit-sort')) {
+        slots.sort(function (a, b2) { return a.tension - b2.tension; });
+        puentes = {};
+        renderBuilder();
+        UTIL.toast('Escalera ordenada por tensi\u00f3n: revisa los puentes.');
+      } else if (b.hasAttribute('data-bit-montar')) {
+        var partes = [];
+        slots.forEach(function (sl, i2) {
+          partes.push(sl.texto);
+          if (puentes[i2]) partes.push(puentes[i2]);
+        });
+        var texto = partes.filter(Boolean).join('\n\n');
+        view.querySelector('#bit-texto').value = texto;
+        var w = UTIL.words(texto);
+        var msg = view.querySelector('#bit-montado-msg');
+        if (msg) msg.innerHTML = '<p class="muted">Texto montado: ' + w + ' palabras \u00b7 ~' + (w ? Math.round((w / 140) * 1.3 * 10) / 10 : 0) + ' min estimados.</p>' + chequeoEscalada();
+        view.querySelector('#bit-texto').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        UTIL.toast('Texto del bit montado: rev\u00edsalo y afina las transiciones.');
+      }
+    });
+    builder.addEventListener('change', function (ev) {
+      var sel = ev.target.closest('select[data-ten]');
+      if (sel) { slots[parseInt(sel.getAttribute('data-ten'), 10)].tension = parseInt(sel.value, 10); }
+    });
+    builder.addEventListener('input', function (ev) {
+      var ta = ev.target.closest('textarea[data-puente]');
+      if (ta) { puentes[parseInt(ta.getAttribute('data-puente'), 10)] = ta.value; }
+    });
     var filtroBt = '';
     var filtroQBt = '';
     var filtroEstadoBt = '';
@@ -1180,20 +1270,15 @@
         var c = STORE.data.chistes.filter(function (x) { return x.id === b.getAttribute('data-bit-src-copy'); })[0];
         if (!c) return;
         var det = b.closest('.bit-src');
-        var toks = [];
-        if (det.querySelector('.bi-premisa').checked) { view.querySelector('#bit-premisa').value = c.premisa || ''; toks.push('premisa'); }
-        if (det.querySelector('.bi-setup').checked) {
-          var txt = [c.setup, c.punchline, c.tags ? 'Tag: ' + c.tags : ''].filter(Boolean).join('\n\n');
-          if (txt) view.querySelector('#bit-texto').value = txt;
-          toks.push('setup y remate');
-        }
-        if (det.querySelector('.bi-punch').checked) { view.querySelector('#bit-punch').value = c.punchline || ''; toks.push('punchlines'); }
-        if (det.querySelector('.bi-tags').checked) { view.querySelector('#bit-tags').value = c.tags || ''; toks.push('tags'); }
-        if (!toks.length) { view.querySelector('#bit-import-res').textContent = 'Marca al menos una casilla.'; return; }
+        var texto = textoDeChiste(c, det);
+        if (!texto) { view.querySelector('#bit-import-res').textContent = 'Marca al menos una casilla para a\u00f1adir este chiste.'; return; }
+        if (slots.some(function (sl) { return sl.id === c.id; })) { UTIL.toast('Ese chiste ya est\u00e1 en la escalera.', 'err'); return; }
+        slots.push({ id: c.id, label: c.premisa || c.setup || 'Chiste', texto: texto, tension: 3 });
         if (!view.querySelector('#bit-origen').value) view.querySelector('#bit-origen').value = c.id;
-        if (importados.indexOf(c.premisa || c.titulo || 'chiste') < 0) importados.push(c.premisa || c.titulo || 'chiste');
-        mostrarImportados();
-        UTIL.toast('Chiste copiado al bit (el original no cambia).');
+        if (c.premisa && !view.querySelector('#bit-premisa').value) view.querySelector('#bit-premisa').value = c.premisa;
+        renderBuilder();
+        builder.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        UTIL.toast('Chiste a\u00f1adido a la escalera (el original no cambia). Le toca puente si tiene vecino.');
       });
     });
     view.querySelector('#bit-persona').addEventListener('change', function (e) {
@@ -1510,9 +1595,61 @@
     return ps;
   }
 
+  /* Turno 27: las pastillas se anclan al TEXTO de cada párrafo (estructuraAnclada),
+     no a su posición: editar, mover o añadir párrafos ya no desplaza las pastillas. */
+  function normParrafo(s) {
+    return String(s || '').replace(/\s+/g, ' ').trim().toLowerCase();
+  }
+  function estructuraAnclada(t) {
+    if (!Array.isArray(t.estructuraAnclada)) {
+      var vieja = Array.isArray(t.estructura) ? t.estructura : [];
+      var ps = parrafosDe(t.contenido);
+      t.estructuraAnclada = [];
+      vieja.forEach(function (r, i) { if (r && ps[i]) t.estructuraAnclada.push({ t: ps[i], r: r }); });
+      if (t.estructuraAnclada.length) STORE.saveTexto(t.id, { estructuraAnclada: t.estructuraAnclada });
+    }
+    return t.estructuraAnclada;
+  }
+  function rolesPorParrafo(t) {
+    var ps = parrafosDe(t.contenido);
+    var anch = estructuraAnclada(t).filter(function (a) { return a && a.r; });
+    var out = ps.map(function () { return ''; });
+    var usados = anch.map(function () { return false; });
+    ps.forEach(function (p, i) {
+      var np = normParrafo(p);
+      for (var k = 0; k < anch.length; k++) {
+        if (usados[k]) continue;
+        if (normParrafo(anch[k].t) === np) { out[i] = anch[k].r; usados[k] = true; break; }
+      }
+    });
+    var pi = 0;
+    anch.forEach(function (a, k) {
+      if (usados[k]) return;
+      var na = normParrafo(a.t);
+      for (var i = pi; i < ps.length; i++) {
+        if (out[i]) continue;
+        var np = normParrafo(ps[i]);
+        if ((np && na && np.indexOf(na) !== -1) || (np && na && na.indexOf(np) !== -1)) { out[i] = a.r; usados[k] = true; pi = i + 1; break; }
+      }
+    });
+    return out;
+  }
+  function anclarRol(t, i, rol) {
+    var ps = parrafosDe(t.contenido);
+    var anch = estructuraAnclada(t);
+    var np = normParrafo(ps[i] || '');
+    var a = anch.filter(function (x) { return normParrafo(x.t) === np; })[0];
+    if (!a) { a = { t: ps[i] || '', r: '' }; anch.push(a); }
+    a.r = rol;
+    t.estructuraAnclada = anch;
+    STORE.saveTexto(t.id, { estructuraAnclada: anch, estructura: rolesPorParrafo(t) });
+  }
+  N.rolesPorParrafo = rolesPorParrafo;
+  N.normParrafo = normParrafo;
+
   function estructHTML(t) {
     var ps = parrafosDe(t.contenido);
-    var est = t.estructura || [];
+    var est = rolesPorParrafo(t);
     if (!ps.length) return '<p class="muted">Escribe el contenido arriba y la estructura aparecerá aquí, párrafo a párrafo.</p>';
     return ps.map(function (p, i) {
       return '<div class="estr-fila"><span class="estr-num">' + (i + 1) + '</span>' +
@@ -1524,8 +1661,8 @@
   }
 
   function vistaFinalHTML(t) {
-    var est = t.estructura || [];
     var ps = parrafosDe(t.contenido);
+    var est = rolesPorParrafo(t);
     return ps.map(function (p, i) {
       var rol = est[i] || '';
       if (rol === 'Remate' || rol === 'Tag') return '<p class="estr-remate"><strong>' + UTIL.esc(p) + '</strong></p>';
@@ -1624,7 +1761,7 @@
 
   function composicionHTML(t) {
     var ps = parrafosDe(t.contenido);
-    var est = t.estructura || [];
+    var est = rolesPorParrafo(t);
     if (!ps.length) return '<p class="muted">Escribe el contenido y aqu\u00ed ver\u00e1s su composici\u00f3n, p\u00e1rrafo a p\u00e1rrafo, con la tipograf\u00eda de cada rol.</p>';
     return '<div class="comp-texto">' + ps.map(function (pp, i) {
       var rol = est[i] || '';
@@ -1639,7 +1776,7 @@
 
   function estructuraNanardHTML(t) {
     var ps = parrafosDe(t.contenido);
-    var est = t.estructura || [];
+    var est = rolesPorParrafo(t);
     var nPrep = 0, nRem = 0, nAct = 0;
     ps.forEach(function (pp, i) {
       var rol = est[i] || '';
@@ -1652,7 +1789,7 @@
     if (!nRem) faltan.push('marca los Remates: sin ellos la versi\u00f3n final no destaca los pagos');
     if (ps.length > 2 && !nAct) faltan.push('un Acting de vez en cuando da aire visual (Dean)');
     var msg = 'Estructura para narrar: 1) Apertura \u2014 tu preparaci\u00f3n m\u00e1s fuerte o la promesa del show. 2) Desarrollo \u2014 cada remate prepara el siguiente. 3) Remate acumulado \u2014 el m\u00e1s fuerte, cerca del final. 4) Callback final \u2014 retoma un remate anterior: el p\u00fablico premia la memoria compartida.' +
-      (faltan.length ? ' Falta: ' + faltan.join('; ') + '.' : ' Composici\u00f3n completa: l\u00e9elo en voz alta y ll\u00e9valo a una set list.');
+      (faltan.length ? ' Falta: ' + faltan.join('; ') + '.' : ' Composici\u00f3n completa: l\u00e9elo en voz alta: la prueba real es el mic.');
     return window.NANARD.box(msg);
   }
   N.renderTexto = function (id, view, actions) {
@@ -1711,7 +1848,7 @@
     var hlBack = view.querySelector('#ed-hl');
     function estructuraActual() {
       var t2 = STORE.data.textos.find(function (x) { return x.id === id; });
-      return t2 ? (t2.estructura || []) : [];
+      return t2 ? rolesPorParrafo(t2) : [];
     }
     function pintaHl() {
       if (!hlBack) return;
@@ -1815,13 +1952,12 @@
           var t2 = window.ANALYSIS ? window.ANALYSIS.TIPOS.filter(function (x) { return x.key === key; })[0] : null;
           if (!t2) return;
           var rolNombre = { setup: 'Preparación', actout: 'Acting', pausa: 'Nota escénica' }[key] || t2.nombre;
-          var est = (STORE.data.textos.find(function (x) { return x.id === id; }).estructura || []).slice();
+          var t2 = STORE.data.textos.find(function (x) { return x.id === id; });
+          var est = rolesPorParrafo(t2);
           var i = parrafoDeSeleccion();
           if (i < 0) { UTIL.toast('Coloca el cursor dentro de un párrafo para marcarlo.', 'err'); return; }
-          while (est.length < contenido.value.split(/\n\s*\n/).map(function (s) { return s.trim(); }).filter(Boolean).length) est.push('');
           var ya = est[i] === rolNombre;
-          est[i] = ya ? '' : rolNombre;
-          STORE.saveTexto(id, { estructura: est });
+          anclarRol(t2, i, ya ? '' : rolNombre);
           pintarSugerencia();
           refrescarConstruido();
           pintaHl();

@@ -42,7 +42,7 @@
     ],
     ideas: [
       'Registra la idea aunque te parezca tonta. Las ideas no se juzgan al entrar: se juzgan al reescribir.',
-      'Usa etiquetas (familia, trabajo, transporte…). Cuando montes un set list, filtrar por etiqueta te ahorra media hora.'
+      'Usa etiquetas (familia, trabajo, transporte…). Cuando montes un bit, filtrar por etiqueta te ahorra media hora.'
     ],
     chistes: [
       'Escribe el remate primero y la preparación después: así sabes exactamente qué necesita el chiste y qué sobra.',
@@ -61,10 +61,6 @@
     ],
     analisis: [
       'Analiza un pasaje real tuyo, no un ejemplo ideal: el analizador trabaja sobre tus palabras y te señala estructura, remates y ritmo.'
-    ],
-    setlist: [
-      'Arrastra las filas para reordenar el show. La regla clásica: apertura sólida, pico antes del final y cierre demoledor.',
-      'Mira las comprobaciones antes de un mic: objetivo de tiempo, apertura, cierre y huecos. Son la lista de la compra del show.'
     ],
     jokeweb: [
       'La telaraña funciona en dos tiempos: primero asociaciones honestas (aburridas, verdaderas), después colisiones entre ramas. El chiste casi nunca vive en una rama: vive en el cruce.',
@@ -194,17 +190,17 @@
       }
       var chistesSueltos = (d.chistes || []).filter(function (c) {
         var u = window.STORE.usoDe('chiste', c.id);
-        return u.enBits === 0 && u.enSetlists === 0 && u.enTextos === 0;
+        return u.enBits === 0 && u.enTextos === 0;
       });
       if ((d.chistes || []).length && chistesSueltos.length) {
-        out.push(chistesSueltos.length + ' chiste(s) todavía no alimentan nada: conviértelos en bit o mételos en una set list para que no se pierdan.');
+        out.push(chistesSueltos.length + ' chiste(s) todavía no alimentan nada: conviértelos en bit para que no se pierdan.');
       }
       var bitsSueltos = (d.bits || []).filter(function (b) {
         var u = window.STORE.usoDe('bit', b.id);
-        return u.enSetlists === 0 && u.enTextos === 0;
+        return u.enTextos === 0;
       });
       if ((d.bits || []).length && bitsSueltos.length) {
-        out.push(bitsSueltos.length + ' bit(s) fuera de toda set list: un bit que no se programa no se ensaya. Arrástralos a un set list.');
+        out.push(bitsSueltos.length + ' bit(s) todavía sin texto: un bit que no se escribe no se ensaya. Conviértelo en texto en Mis textos.');
       }
       var sinEstructura = (d.textos || []).filter(function (t) { return !(t.estructura || []).filter(Boolean).length && t.contenido; });
       if (sinEstructura.length) {
@@ -217,7 +213,7 @@
       if (personas.length > 1 && sinMaterial.length) {
         out.push('La persona escénica «' + sinMaterial[0].nombre + '» aún no dice nada tuyo: asigna chistes o bits a una persona para darle voz.');
       }
-      if (!out.length) out.push('Tu material está bien encadenado (ideas → chistes → bits → set lists). Ahora, ensaya: lee un texto en voz alta con el temporizador.');
+      if (!out.length) out.push('Tu material está bien encadenado (ideas → chistes → bits → textos). Ahora, ensaya: lee un texto en voz alta con el temporizador.');
     } catch (e) { /* sin sugerencias si algo falla */ }
     return out;
   }
