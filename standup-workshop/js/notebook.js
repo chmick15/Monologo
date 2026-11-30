@@ -647,7 +647,16 @@
         });
         card.querySelector('[data-a-texto]').addEventListener('click', function () {
           var it = STORE.data.ideas.find(function (x) { return x.id === id; });
-          var t = STORE.addTexto({ titulo: it.titulo, contenido: (it.idea || it.observacion || '') + '\n\n' + (it.opinion ? 'Mi opinión: ' + it.opinion + '\n' : ''), ideaId: id });
+          if (!it) return;
+          var partes = [];
+          if (it.idea || it.observacion) partes.push({ txt: it.idea || it.observacion, rol: 'Observación' });
+          if (it.opinion) partes.push({ txt: 'Mi opinión: ' + it.opinion, rol: 'Premisa' });
+          var t = STORE.addTexto({
+            titulo: it.titulo,
+            contenido: partes.map(function (p) { return p.txt; }).join('\n\n'),
+            ideaId: id,
+            estructuraAnclada: estructuraDesdePartes(partes)
+          });
           window.location.hash = '#/texto/' + t.id;
         });
       });
@@ -829,6 +838,7 @@
           '</dl>' +
           '<div class="nb-actions">' +
           '<button type="button" class="btn btn-sm btn-ghost" data-edit>Editar</button>' +
+          '<button type="button" class="btn btn-sm btn-ghost" data-a-texto>Abrir como texto</button>' +
           '<button type="button" class="btn btn-sm btn-danger" data-del>🗑 Eliminar</button>' +
           '</div>' +
           '</div></details>';
@@ -851,6 +861,23 @@
         });
         card.querySelector('[data-del]').addEventListener('click', function () {
           if (window.confirm('¿Eliminar este chiste definitivamente?')) { STORE.deleteChiste(id); refresh(); }
+        });
+        card.querySelector('[data-a-texto]').addEventListener('click', function () {
+          var c = STORE.data.chistes.find(function (x) { return x.id === id; });
+          if (!c) return;
+          var partes = [];
+          if (c.premisa) partes.push({ txt: c.premisa, rol: 'Premisa' });
+          if (c.setup || c.punchline) partes.push({ txt: [c.setup, c.punchline].filter(Boolean).join('\n'), rol: c.punchline ? 'Remate' : 'Preparación' });
+          if (c.tags) partes.push({ txt: 'Tag: ' + c.tags, rol: 'Tag' });
+          if (c.notas) partes.push({ txt: c.notas, rol: 'Nota escénica' });
+          var t = STORE.addTexto({
+            titulo: c.premisa ? c.premisa.slice(0, 60) : 'Chiste',
+            contenido: partes.map(function (p) { return p.txt; }).join('\n\n'),
+            estado: c.estado,
+            personaId: c.personaId || '',
+            estructuraAnclada: estructuraDesdePartes(partes)
+          });
+          window.location.hash = '#/texto/' + t.id;
         });
       });
       bindEtqItem(list, refresh);
@@ -1255,7 +1282,27 @@
         });
         card.querySelector('[data-a-texto]').addEventListener('click', function () {
           var b = STORE.data.bits.find(function (x) { return x.id === id; });
-          var t = STORE.addTexto({ titulo: b.titulo, contenido: b.texto, estado: b.estado, bitId: id, personaId: b.personaId || '' });
+          if (!b) return;
+          var pares = [];
+          var oc = STORE.data.chistes.filter(function (x) { return x.id === b.origenChiste; })[0];
+          if (oc) {
+            if (oc.punchline) pares.push({ txt: oc.punchline, rol: 'Remate' });
+            if (oc.tags) pares.push({ txt: 'Tag: ' + oc.tags, rol: 'Tag' });
+            if (oc.premisa) pares.push({ txt: oc.premisa, rol: 'Premisa' });
+            if (oc.setup) pares.push({ txt: oc.setup, rol: 'Preparación' });
+          }
+          String(b.punchlines || '').split('\n').forEach(function (l) {
+            l = l.trim();
+            if (l) pares.push({ txt: l, rol: 'Remate' });
+          });
+          String(b.tags || '').split('\n').forEach(function (l) {
+            l = l.trim();
+            if (l) pares.push({ txt: l, rol: 'Tag' });
+          });
+          var t = STORE.addTexto({
+            titulo: b.titulo, contenido: b.texto, estado: b.estado, bitId: id, personaId: b.personaId || '',
+            estructuraAnclada: estructuraDesdeTexto(b.texto, pares)
+          });
           window.location.hash = '#/texto/' + t.id;
         });
       });
@@ -1597,6 +1644,21 @@
 
   /* Turno 27: las pastillas se anclan al TEXTO de cada párrafo (estructuraAnclada),
      no a su posición: editar, mover o añadir párrafos ya no desplaza las pastillas. */
+  function estructuraDesdePartes(partes) {
+    return (partes || []).filter(function (p) { return p && p.rol && p.txt; }).map(function (p) { return { t: p.txt, r: p.rol }; });
+  }
+  function estructuraDesdeTexto(contenido, pares) {
+    return String(contenido || '').split(/\n\s*\n/).map(function (x) { return x.trim(); }).filter(Boolean).map(function (p) {
+      var np = normParrafo(p);
+      var rol = '';
+      for (var i = 0; i < (pares || []).length; i++) {
+        var nt = normParrafo(pares[i].txt);
+        if (!nt) continue;
+        if (np === nt || np.indexOf(nt) !== -1 || nt.indexOf(np) !== -1) { rol = pares[i].rol; break; }
+      }
+      return rol ? { t: p, r: rol } : null;
+    }).filter(Boolean);
+  }
   function normParrafo(s) {
     return String(s || '').replace(/\s+/g, ' ').trim().toLowerCase();
   }
@@ -1646,6 +1708,8 @@
   }
   N.rolesPorParrafo = rolesPorParrafo;
   N.normParrafo = normParrafo;
+  N.estructuraDesdePartes = estructuraDesdePartes;
+  N.estructuraDesdeTexto = estructuraDesdeTexto;
 
   function estructHTML(t) {
     var ps = parrafosDe(t.contenido);
