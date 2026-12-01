@@ -24,7 +24,7 @@ check('T42-03 renderBits abre directamente el header', nb.indexOf("    view.inne
 
 /* B - helpers de automatizacion */
 check('T42-04 helper rematesDeSlots definido (punchline o ultima linea)', nb.indexOf('function rematesDeSlots(slots)') !== -1 && nb.indexOf("(c && c.punchline) || (String(sl.texto || '').split('\\n').filter(Boolean).pop() || '')") !== -1);
-check('T42-05 helper duracionEstimada definido (140 palabras/min + 30 %)', nb.indexOf('function duracionEstimada(txt)') !== -1 && nb.indexOf('Math.round((w / 140) * 1.3 * 10) / 10') !== -1);
+check('T42-05 helper duracionEstimada definido (140 palabras/min + 30 %, minutos enteros)', nb.indexOf('function duracionEstimada(txt)') !== -1 && nb.indexOf('Math.max(1, Math.round((w / 140) * 1.3))') !== -1);
 
 /* C - formulario etapa 4 */
 check('T42-06 campo Punchlines retirado del creador (quedan solo casilla de composicion y edicion rapida)', nb.indexOf('id="bit-punch"') === -1 && (nb.split('Punchlines').length - 1) === 2);

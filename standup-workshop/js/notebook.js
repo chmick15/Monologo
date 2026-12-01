@@ -1215,7 +1215,7 @@
   }
   function duracionEstimada(txt) {
     var w = UTIL.words(txt);
-    return w ? Math.round((w / 140) * 1.3 * 10) / 10 : 0;
+    return w ? Math.max(1, Math.round((w / 140) * 1.3)) : 0;
   }
 
   function estadoEscalada(prev, actual) {
@@ -1285,7 +1285,7 @@
       '<div id="bit-escalada-res"></div>' +
       window.NANARD.box('Aquí cierras el bit: la escalada de arriba te recuerda si el remate más fuerte está al final. Las transiciones se escriben allí mismo, en cada puente: recogen el remate anterior y abren la escena siguiente sin explicar el chiste. La duración se calcula sola con tu texto, los callbacks hacen eco de un chiste anterior y la frase de cierre universal es tu opinión sin explicar el chiste.') +
       '<div class="form-grid">' +
-      '<label>Duración (min)' + nanardTip('Se calcula sola con tu texto (~140 palabras/min + 30 % de risas). Si lo cronometras en el escenario, escribe aquí tu tiempo real: tu medida manda sobre la estimación.') + '<input id="bit-duracion" type="number" step="0.5" min="0"><span id="bit-dur-est" class="muted"></span></label>' +
+      '<label>Duración (min)' + nanardTip('Se calcula sola con tu texto (~140 palabras/min + 30 % de risas). Si lo cronometras en el escenario, escribe aquí tu tiempo real: tu medida manda sobre la estimación.') + '<input id="bit-duracion" type="number" step="1" min="0"><span id="bit-dur-est" class="muted"></span></label>' +
       '</div>' +
       '<label>Tags' + nanardTip('Remates extra tras el principal, sin cambiar de tema. Si un chiste del bit lleva la etiqueta «tag», su remate aparece aquí solo.', '«Y además pagó por exceso de equipaje: la maleta también opinaba.»') + '<textarea id="bit-tags" rows="2"></textarea></label>' +
       '<label>Callbacks' + nanardTip('Eco de un chiste anterior al cierre: el público premia la memoria compartida. Si un chiste del bit lleva la etiqueta «callback», aparece aquí solo.', '«…igual que los cupones: por si acaso».') + '<textarea id="bit-callbacks" rows="2"></textarea></label>' +
@@ -1409,7 +1409,7 @@
       var st = view.querySelector('#bit-ej-status');
       if (st) {
         var w = UTIL.words(texto);
-        st.textContent = 'Texto del bit actualizado: ' + w + ' palabras \u00b7 ~' + (w ? Math.round((w / 140) * 1.3 * 10) / 10 : 0) + ' min estimados.';
+        st.textContent = 'Texto del bit actualizado: ' + w + ' palabras \u00b7 ~' + duracionEstimada(texto) + ' min estimados.';
       }
     }
     function refrescarEscalada() {
@@ -1496,7 +1496,7 @@
         var faltan = [];
         slots.slice(0, -1).forEach(function (sl2, k) { if (!(puentes[k] || '').trim()) faltan.push((k + 1) + ' \u2192 ' + (k + 2)); });
         var msg = view.querySelector('#bit-montado-msg');
-        if (msg) msg.innerHTML = '<p class="muted">Texto montado: ' + w + ' palabras \u00b7 ~' + (w ? Math.round((w / 140) * 1.3 * 10) / 10 : 0) + ' min estimados.</p>' +
+        if (msg) msg.innerHTML = '<p class="muted">Texto montado: ' + w + ' palabras \u00b7 ~' + duracionEstimada(texto) + ' min estimados.</p>' +
           (faltan.length ? window.NANARD.box('\u26a0\ufe0f Faltan puentes entre ' + faltan.join(', ') + ': el p\u00fablico nota el salto. Arriba, cada puente tiene sus preguntas de escritura y un ejemplo con tus propios chistes.') : '') +
           chequeoEscalada();
         view.querySelector('#bit-texto').scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -1541,7 +1541,7 @@
       view.querySelector('#bit-count').textContent = bs.length;
       if (!bs.length) { list.innerHTML = '<p class="muted">' + (hayFiltroBt ? 'Ningún bit coincide con la búsqueda o el filtro.' : 'Ningún bit todavía. Abre «+ Añadir un bit» arriba, o importa chistes y trabájalos en conjunto.') + '</p>'; return; }
       list.innerHTML = bs.map(function (b) {
-        var est = parseFloat(b.duracion) || (UTIL.words(b.texto) ? Math.round((UTIL.words(b.texto) / 140) * 1.3 * 10) / 10 : 0);
+          var est = parseFloat(b.duracion) || duracionEstimada(b.texto);
         return '<details class="nb-card" data-tipo="bit" data-id="' + b.id + '" data-bit="' + b.id + '">' +
           '<summary><span class="sum-tit">' + UTIL.esc(b.titulo) + '</span><span class="sum-meta">' + listaEstados(b.estado) + ' <span class="chip">' + est + ' min est.</span> <small class="muted">' + UTIL.fmtDate(b.modificado) + '</small></span></summary>' +
           '<div class="card-usos">' + chipOrigen('chiste', b.origenChiste, 'chiste') + chipPersona(b.personaId) + chipUsos('bit', b.id) + '</div>' +
@@ -1571,7 +1571,7 @@
           '<div class="puentes-recap"><h5>Puentes (transiciones entre chistes)</h5>' + nanardTip('Recogen el remate anterior y abren la escena siguiente sin explicar el chiste. Se escriben en la escalera de la edición completa.', 'Y no solo guarda cupones: también discute con el buzón.') + puentesRecapHTML(b) + '<button type="button" class="btn btn-sm btn-ghost" data-goto-full>Editar completo (escalera y puentes)</button></div>' +
           '<label>Notas' + nanardTip('Dónde estás, qué objeto tienes en la mano, a qué ritmo vas: la puesta en escena también se escribe.', 'De pie junto a una silla como si fuera la puerta de casa.') + '<textarea data-f="notas" rows="2">' + UTIL.esc(b.notas || '') + '</textarea></label>' +
           '<div class="form-grid">' +
-          '<label>Duración (min)<input data-f="duracion" type="number" step="0.5" min="0" value="' + UTIL.esc(b.duracion) + '"></label>' +
+          '<label>Duración (min)<input data-f="duracion" type="number" step="1" min="0" value="' + UTIL.esc(b.duracion) + '"></label>' +
           '<label>Estado' + selectEstados(b.estado) + '</label>' +
           '</div>' +
           '<div class="form-grid">' +
@@ -1846,7 +1846,7 @@
     var bs = STORE.data.bits || [];
     if (!bs.length) return '<p class="muted">A\u00fan no tienes bits: crea alguno en Mis bits para poder componer textos a partir de ellos.</p>';
     return '<div class="bit-checks">' + bs.map(function (b) {
-      var min = UTIL.words(b.texto) ? Math.round((UTIL.words(b.texto) / 140) * 1.3 * 10) / 10 : 0;
+      var min = duracionEstimada(b.texto);
       var per = personaNombre(b.personaId);
       return '<label class="bit-check"><span class="bit-check-head"><input type="checkbox" value="' + b.id + '">' +
         '<strong>' + UTIL.esc(b.titulo) + '</strong>' +
@@ -1906,7 +1906,7 @@
       view.querySelector('#tx-count').textContent = ts.length;
       if (!ts.length) { list.innerHTML = '<p class="muted">' + (hayFiltroTx ? 'Ningún texto coincide con la búsqueda o el filtro.' : 'Ningún texto todavía. Abre «+ Añadir un texto» arriba, o convierte una idea o un bit en texto.') + '</p>'; return; }
       list.innerHTML = ts.map(function (t) {
-        var min = UTIL.words(t.contenido) ? Math.round((UTIL.words(t.contenido) / 140) * 1.3 * 10) / 10 : 0;
+        var min = duracionEstimada(t.contenido);
         return '<details class="nb-card" data-tipo="texto" data-id="' + t.id + '"><summary><span class="sum-tit"><a href="#/texto/' + t.id + '">' + UTIL.esc(t.titulo) + '</a></span>' +
           '<span class="sum-meta">' + listaEstados(t.estado) + ' <span class="chip">' + min + ' min est.</span> <span class="chip">' + t.versiones.length + ' versión(es)</span> <small class="muted">' + UTIL.fmtDate(t.modificado) + '</small></span></summary>' +
           '<div class="card-usos">' + (t.ideaId ? chipOrigen('idea', t.ideaId, 'idea') : '') + (t.bitId ? chipOrigen('bit', t.bitId, 'bit') : '') + chipPersona(t.personaId) + chipUsos('texto', t.id) + '</div>' +
@@ -2223,7 +2223,7 @@
         return '<div><dt><span class="pastilla" style="background:' + tp.color + '">' + UTIL.esc(tp.nombre) + '</span></dt><dd>' + window.ANALYSIS.LEYENDA[tp.key] + '</dd></div>';
       }).join('') + '</div>' +
       '<details class="section tx-material no-print"><summary>Añadir material del cuaderno al cursor</summary><div class="section-body"><div id="tx-material-lista" class="mat-chips">' + materialChipsHTML() + '</div></div></details>' +
-      '<p class="muted" id="ed-stats">' + UTIL.words(t.contenido) + ' palabras · ~' + (UTIL.words(t.contenido) ? Math.round((UTIL.words(t.contenido) / 140) * 1.3 * 10) / 10 : 0) + ' min estimados (140 palabras/min + 30 % por risas) <span id="ed-dirty" class="chip ed-dirty" hidden>Cambios sin guardar</span></p>' +
+      '<p class="muted" id="ed-stats">' + UTIL.words(t.contenido) + ' palabras · ~' + duracionEstimada(t.contenido) + ' min estimados (140 palabras/min + 30 % por risas) <span id="ed-dirty" class="chip ed-dirty" hidden>Cambios sin guardar</span></p>' +
       '<label>Notas<textarea id="ed-notas" rows="3">' + UTIL.esc(t.notas || '') + '</textarea></label>' +
       '<div class="nb-actions">' +
       '<button type="button" class="btn" data-ed-save>Guardar nueva versión</button>' +
@@ -2335,7 +2335,7 @@
     bindMaterial();
     contenido.addEventListener('input', UTIL.debounce(function () {
       var w = UTIL.words(contenido.value);
-      view.querySelector('#ed-stats').childNodes[0].textContent = w + ' palabras · ~' + (w ? Math.round((w / 140) * 1.3 * 10) / 10 : 0) + ' min estimados (140 palabras/min + 30 % por risas) ';
+      view.querySelector('#ed-stats').childNodes[0].textContent = w + ' palabras · ~' + (w ? Math.max(1, Math.round((w / 140) * 1.3)) : 0) + ' min estimados (140 palabras/min + 30 % por risas) ';
       view.querySelector('#ed-dirty').hidden = contenido.value === STORE.data.textos.find(function (x) { return x.id === id; }).contenido;
       refrescarConstruido();
       pintaHl();
