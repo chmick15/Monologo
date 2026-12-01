@@ -1733,8 +1733,8 @@ body.tema-oscuro .ex-collapse > summary:hover { background: var(--bg-inset); }
   color: var(--ink); padding: .48rem .7rem; margin: .1rem 0; border-radius: 8px;
 }
 .nav-camino > summary.nav-sep:hover { background: var(--bg-inset); }
-.nav-camino-link { flex: 1 1 auto; min-width: 0; color: inherit; text-decoration: none; padding: 0; display: inline; overflow-wrap: anywhere; }
-.nav-camino-link:hover { color: var(--accent); text-decoration-thickness: 1px; }
+.nav-camino > summary.nav-sep .nav-camino-link { flex: 1 1 auto; min-width: 0; color: inherit; text-decoration: none; padding: 0; display: inline; overflow-wrap: anywhere; }
+.nav-camino > summary.nav-sep .nav-camino-link:hover { color: var(--accent); text-decoration-thickness: 1px; }
 .nav-camino-pct { flex: none; font-size: .68rem; padding: .05rem .4rem; margin-left: .3rem; cursor: pointer; }
 
 .etq-chip.etq-add { cursor: pointer; opacity: .85; }
