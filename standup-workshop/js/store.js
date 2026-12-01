@@ -418,6 +418,7 @@
         etiquetas: obj.etiquetas || [],
         estado: obj.estado || 'Idea',
         origenChiste: obj.origenChiste || '', personaId: obj.personaId || '',
+        escalera: obj.escalera || [], puentes: obj.puentes || [], ejerciciosBit: obj.ejerciciosBit || {},
         fecha: UTIL.nowISO(), modificado: UTIL.nowISO()
       };
       store.data.bits.unshift(b);

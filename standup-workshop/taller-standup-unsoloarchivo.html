@@ -6352,6 +6352,7 @@ window.EJ_SECCION = {
         etiquetas: obj.etiquetas || [],
         estado: obj.estado || 'Idea',
         origenChiste: obj.origenChiste || '', personaId: obj.personaId || '',
+        escalera: obj.escalera || [], puentes: obj.puentes || [], ejerciciosBit: obj.ejerciciosBit || {},
         fecha: UTIL.nowISO(), modificado: UTIL.nowISO()
       };
       store.data.bits.unshift(b);
@@ -9245,7 +9246,7 @@ window.EJ_SECCION = {
       { k: 'premisa', t: 'El hilo (premisa)', s: 'la opini\u00f3n que une los chistes', ph: 'Una sola frase: tu opini\u00f3n, no el tema\u2026', ej: ejemploPremisa(slots) },
       { k: 'cierre', t: 'Cierre', s: 'la frase final, despu\u00e9s del \u00faltimo remate', ph: 'La frase universal que cierra el tema\u2026', ej: ejemploCierre(slots) }
     ];
-    return '<div class="bit-ejercicios"><h4>Ejercicios del bit: escr\u00edbelos y el texto se actualiza</h4>' +
+    return '<div class="bit-ejercicios"><h4>C \u00b7 Ejercicios del bit: escr\u00edbelos y el texto se actualiza</h4>' +
       window.NANARD.box('Tres escrituras cortas que convierten una suma de chistes en un bit: la apertura, el hilo conductor y el cierre (los puentes ya tienen sus preguntas arriba). Cada ejercicio tiene un ejemplo con TUS chistes; al escribir, el texto del bit se actualiza solo en el paso 3.') +
       '<div class="bit-ej-grid">' + ejs.map(function (e) {
         return '<label class="bit-ej"><strong>' + e.t + '</strong> <span class="muted">(' + e.s + ')</span>' +
@@ -9279,7 +9280,7 @@ window.EJ_SECCION = {
         '<span class="bit-esc-rem">\u00ab' + UTIL.esc(recorte(rem, 70)) + '\u00bb</span>' +
         '<span class="bit-esc-est' + (est === 'baja' ? ' baja' : (est === 'igual' ? ' igual' : '')) + '">' + consejo + '</span></div>';
     }).join('');
-    var cab = conAviso ? '<h4 class="bit-esc-t">La escalada de remates, con TUS chistes</h4>' : '';
+    var cab = conAviso ? '<h4 class="bit-esc-t">B \u00b7 La escalada de remates, con TUS chistes</h4>' : '';
     if (!conAviso) return cab + '<div class="bit-esc-lista">' + rows + '</div>';
     var maxT = Math.max.apply(null, slots.map(function (sl) { return sl.tension; }));
     var aviso = slots[slots.length - 1].tension < maxT
@@ -9299,31 +9300,30 @@ window.EJ_SECCION = {
       '<label class="nb-estado">Estado <select id="bit-f-estado"><option value="">Todos</option>' +
       ESTADOS.map(function (e) { return '<option>' + e + '</option>'; }).join('') +
       '</select></label><div id="bit-filtro" class="filtro-etq"></div></div>' +
-      '<section class="nb-form nb-form-top"><details class="nb-form-crear"><summary>+ Añadir un bit</summary>' +
+      '<section class="nb-form nb-form-top"><details class="nb-form-crear"><summary id="bit-resumen">+ Añadir un bit</summary>' +
       '<h3 class="nb-crear-titulo">Nuevo bit</h3>' +
-      window.NANARD.box('Un bit es una suite de chistes que funcionan bien juntos: mismo hilo conductor, cada remate prepara el siguiente y las transiciones se trabajan tanto como los remates. Camino: importa chistes (1), dales hilo conductor (2), escribe el texto con sus transiciones (3) y remata el conjunto (4).') +
-      '<fieldset class="origen-box"><legend>0 · La persona escénica que cuenta el bit</legend>' +
-      '<div class="form-grid"><label>Persona escénica' + selectPersonas('bit-persona', '') + '</label></div>' +
+      '<div id="bit-edit-aviso"></div>' +
+      window.NANARD.box('Un bit es una suite de chistes que funcionan bien juntos: mismo hilo conductor, cada remate prepara el siguiente y las transiciones se trabajan tanto como los remates. Camino: nombra el bit y su premisa (1), crea la escalera con tus chistes y sus puentes (2), monta y afina el texto (3), cierra con callbacks y frase final (4) y guarda (5).') +
+      '<fieldset class="origen-box bit-paso"><legend>1 \u00b7 Nombra el bit: persona, t\u00edtulo y premisa</legend>' +
+      window.NANARD.box('Primero el nombre y el hilo: un bit es UNA opini\u00f3n con chistes detr\u00e1s, no una lista. La premisa decide qu\u00e9 chistes entran: el que no la sirve, sobra.') +
+      '<div class="form-grid"><label>Persona esc\u00e9nica' + selectPersonas('bit-persona', '') + '</label></div>' +
       '<div id="bit-persona-info"></div>' +
+      '<div class="form-grid">' +
+      '<label>T\u00edtulo<input id="bit-titulo" type="text" placeholder="La mudanza"></label>' +
+      '<label>Tema central<input id="bit-tema" type="text" placeholder="Mudanzas, desapego\u2026"></label>' +
+      '</div>' +
+      '<label>Premisa (el hilo que une todos los chistes)' + nanardTip('La opini\u00f3n \u00fanica que une todos los chistes del bit: si un chiste no la sirve, sobra.', 'Mi familia no tira nada: somos un museo con puertas.') + '<textarea id="bit-premisa" rows="2"></textarea></label>' +
       '</fieldset>' +
-      '<fieldset class="origen-box bit-paso"><legend>1 · Importa los chistes: la escalera del bit</legend>' +
-      window.NANARD.box('La escalera es el orden del bit: cada chiste sube la tensión y el remate más fuerte se queda al final. Añade chistes con «+ Añadir a la escalera», ordénalos, escribe el puente entre cada par y monta el texto: Nanard comprueba la escalada contigo.') +
+      '<fieldset class="origen-box bit-paso"><legend>2 \u00b7 Crea la escalera con tus chistes</legend>' +
+      window.NANARD.box('Importa tus chistes con \u00ab+ A\u00f1adir a la escalera\u00bb: dales orden y tensi\u00f3n, mira la escalada de remates con Nanard, escribe el puente entre cada par (secci\u00f3n D del builder) y monta el texto. La escalera es el bit.') +
       bitFuentesHTML() +
       '<div id="bit-import-res" class="muted"></div>' +
       '<div id="bit-builder" class="bit-builder" hidden></div>' +
       '</fieldset>' +
-      '<fieldset class="origen-box sub"><legend>2 · El hilo conductor</legend>' +
-      '<div class="form-grid">' +
-      '<label>Título<input id="bit-titulo" type="text" placeholder="La mudanza"></label>' +
-      '<label>Tema central<input id="bit-tema" type="text" placeholder="Mudanzas, desapego…"></label>' +
-      '</div>' +
-      '<label>Premisa (el hilo que une todos los chistes)' + nanardTip('La opinión única que une todos los chistes del bit: si un chiste no la sirve, sobra.', 'Mi familia no tira nada: somos un museo con puertas.') + '<textarea id="bit-premisa" rows="2"></textarea></label>' +
-      '</fieldset>' +
-      '<fieldset class="origen-box sub"><legend>3 · El texto del bit y las transiciones</legend>' +
-      '<label>Texto completo' + nanardTip('Escríbelo tal como lo dirías en escena: apertura, construcción, remates.') + '<textarea id="bit-texto" rows="8" class="mono"></textarea></label>' +
-      window.NANARD.box('Trabaja las transiciones: son lo que convierte una suma de chistes en un bit. Puente = recoger el remate anterior y abrir la escena siguiente. Ej.: tras «…el cupón estaba caducado», puente: «y no solo guarda cupones: también discute con el buzón». Si un remate no suma, córtalo sin piedad: un bit es una escalera, no una lista.') +
-      '<label>Transiciones (el puente entre chistes)' + nanardTip('Recoge el remate anterior y abre la escena siguiente sin explicar el chiste.', 'Y no solo guarda cupones: también discute con el buzón.') + '<textarea id="bit-transiciones" rows="2"></textarea></label>' +
-      '<label>Notas (mise en situation, ritmo, objetos…)' + nanardTip('Dónde estás, qué objeto tienes en la mano, a qué ritmo vas: la puesta en escena también se escribe.', 'De pie junto a una silla como si fuera la puerta de casa.') + '<textarea id="bit-notas" rows="2"></textarea></label>' +
+      '<fieldset class="origen-box sub"><legend>3 \u00b7 El texto del bit, ya montado</legend>' +
+      '<label>Texto completo' + nanardTip('Escr\u00edbelo tal como lo dir\u00edas en escena: apertura, construcci\u00f3n, remates.') + '<textarea id="bit-texto" rows="8" class="mono"></textarea></label>' +
+      window.NANARD.box('Este texto nace solo: \u00abMontar el texto del bit\u00bb (paso 2) junta tu apertura, tus chistes, cada puente y tu cierre. Las transiciones se escriben all\u00ed, puente a puente, con las preguntas de Nanard y un ejemplo con TUS chistes; aqu\u00ed afinas el conjunto: ritmo, muletillas, notas de escena.') +
+      '<label>Notas (mise en situation, ritmo, objetos\u2026)' + nanardTip('D\u00f3nde est\u00e1s, qu\u00e9 objeto tienes en la mano, a qu\u00e9 ritmo vas: la puesta en escena tambi\u00e9n se escribe.', 'De pie junto a una silla como si fuera la puerta de casa.') + '<textarea id="bit-notas" rows="2"></textarea></label>' +
       '</fieldset>' +
       '<fieldset class="origen-box sub"><legend>4 · La escalada de tus chistes y el cierre</legend>' +
       '<div id="bit-escalada-res"></div>' +
@@ -9355,6 +9355,7 @@ window.EJ_SECCION = {
     var slots = [];
     var puentes = {};
     var ejerciciosBit = {};
+    var bitEditId = '';
 
     function textoDeChiste(c, det) {
       var partes = [];
@@ -9371,7 +9372,7 @@ window.EJ_SECCION = {
       if (res) res.textContent = slots.length ? slots.length + ' chiste' + (slots.length > 1 ? 's' : '') + ' en la escalera.' : '';
       if (!slots.length) { builder.hidden = true; builder.innerHTML = ''; return; }
       builder.hidden = false;
-      var html = '<h4 class="bit-b-titulo">La escalera: orden, tensi\u00f3n y puentes</h4>' +
+      var html = '<h4 class="bit-b-titulo">A \u00b7 La escalera: tus chistes, en orden y con tensi\u00f3n</h4>' +
         '<div class="bit-esc">' + slots.map(function (sl, i) {
           return '<div class="bit-slot"' + (sl.tension >= 4 ? ' data-alta="1"' : '') + '>' +
             '<span class="bit-slot-num">' + (i + 1) + '</span>' +
@@ -9389,7 +9390,9 @@ window.EJ_SECCION = {
         '<div id="bit-escalada-bit"></div>' +
         ejerciciosBitHTML(slots, ejerciciosBit, terminosDeSlots(slots));
       if (slots.length > 1) {
-        html += '<div class="bit-puentes">' + slots.slice(0, -1).map(function (sl, i) {
+        html += '<h4 class="bit-b-titulo">D \u00b7 Las transiciones: un puente entre cada par de chistes</h4>' +
+          window.NANARD.box('El puente es la transici\u00f3n: recoge el remate anterior y abre la escena siguiente sin explicar ninguno de los dos chistes. Cada puente tiene sus preguntas de escritura y un ejemplo con TUS chistes: haz que el p\u00fablico no note la costura.') +
+          '<div class="bit-puentes">' + slots.slice(0, -1).map(function (sl, i) {
           var sig = slots[i + 1];
           return '<div class="bit-puente"><h5>Puente ' + (i + 1) + ' \u2192 ' + (i + 2) + '</h5>' +
             '<p class="bit-puente-origen">Recoge <strong>\u00ab' + UTIL.esc(String(sl.label).slice(0, 50)) + '\u00bb</strong> y abre <strong>\u00ab' + UTIL.esc(String(sig.label).slice(0, 50)) + '\u00bb</strong>.</p>' +
@@ -9398,7 +9401,7 @@ window.EJ_SECCION = {
         }).join('') + '</div>';
       }
       html += '<div class="bit-builder-actions"><button type="button" class="btn" data-bit-montar>Montar el texto del bit</button>' +
-        '<span class="muted">El texto se monta en el paso 3 y ah\u00ed lo afinas: transiciones, notas, cierre.</span></div>' +
+        '<span class="muted">El texto se monta en el paso 3 y ah\u00ed lo afinas: ritmo, notas y cierre.</span></div>' +
         '<div id="bit-montado-msg"></div>';
       builder.innerHTML = html;
       refrescarEscalada();
@@ -9429,6 +9432,44 @@ window.EJ_SECCION = {
       if (inB) inB.innerHTML = escaladaHTML(slots, true);
       var res = view.querySelector('#bit-escalada-res');
       if (res) res.innerHTML = escaladaHTML(slots, false);
+    }
+    function refrescarEditAviso() {
+      var av = view.querySelector('#bit-edit-aviso');
+      var sm = view.querySelector('#bit-resumen');
+      var bt = view.querySelector('[data-bit-add]');
+      if (!bitEditId) {
+        if (av) av.innerHTML = '';
+        if (sm) sm.textContent = '+ A\u00f1adir un bit';
+        if (bt) bt.textContent = 'Guardar bit';
+        return;
+      }
+      var b = STORE.data.bits.filter(function (x) { return x.id === bitEditId; })[0];
+      if (av) av.innerHTML = window.NANARD.box('Est\u00e1s editando el bit \u00ab' + UTIL.esc((b && b.titulo) || '') + '\u00bb: al guardar se sustituye todo el bit guardado (nombre, escalera, puentes y texto). <button type="button" class="btn btn-sm btn-ghost" data-bit-edit-cancel>Salir sin guardar</button>');
+      if (sm) sm.textContent = 'Editando el bit: ' + ((b && b.titulo) || '');
+      if (bt) bt.textContent = 'Guardar cambios del bit';
+      var cb = av ? av.querySelector('[data-bit-edit-cancel]') : null;
+      if (cb) cb.addEventListener('click', function () { bitEditId = ''; slots = []; puentes = {}; ejerciciosBit = {}; renderBuilder(); refrescarEditAviso(); });
+    }
+    function editarBitCompleto(b) {
+      bitEditId = b.id;
+      var campos = { '#bit-titulo': b.titulo, '#bit-tema': b.tema, '#bit-premisa': b.premisa, '#bit-texto': b.texto, '#bit-duracion': b.duracion, '#bit-punch': b.punchlines, '#bit-tags': b.tags, '#bit-callbacks': b.callbacks, '#bit-cierre': b.cierre, '#bit-notas': b.notas, '#bit-etq': etqDe(b).join(', ') };
+      Object.keys(campos).forEach(function (k) { var el = view.querySelector(k); if (el) el.value = campos[k] || ''; });
+      var st = view.querySelector('#bit-estado'); if (st) st.value = b.estado || 'Idea';
+      var og = view.querySelector('#bit-origen'); if (og) og.value = b.origenChiste || '';
+      var pr = view.querySelector('#bit-persona'); if (pr) pr.value = b.personaId || '';
+      var pi = view.querySelector('#bit-persona-info'); if (pi) pi.innerHTML = b.personaId ? personaJuegoHTML(b.personaId) : '';
+      slots = (b.escalera || []).map(function (x) { return { id: x.id, label: x.label, texto: x.texto, tension: x.tension || 3 }; });
+      puentes = {};
+      (b.puentes || []).forEach(function (p2, i3) { if (String(p2 || '').trim()) puentes[i3] = p2; });
+      ejerciciosBit = {};
+      Object.keys(b.ejerciciosBit || {}).forEach(function (k) { ejerciciosBit[k] = b.ejerciciosBit[k]; });
+      var det = view.querySelector('.nb-form-crear');
+      if (det) det.open = true;
+      renderBuilder();
+      refrescarEditAviso();
+      var t1 = view.querySelector('#bit-titulo');
+      if (t1) t1.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      UTIL.toast('Editando el bit completo: nombre, escalera, transiciones y cierre. Guarda cuando acabes.');
     }
     function chequeoEscalada() {
       if (slots.length < 2) return '';
@@ -9491,6 +9532,7 @@ window.EJ_SECCION = {
       if (ta || ej) actualizarTextoBit();
     });
     refrescarEscalada();
+    refrescarEditAviso();
     var filtroBt = '';
     var filtroQBt = '';
     var filtroEstadoBt = '';
@@ -9523,6 +9565,7 @@ window.EJ_SECCION = {
           '</dl>' +
           '<pre class="bit-texto mono">' + UTIL.esc(b.texto) + '</pre>' +
           '<div class="nb-actions">' +
+          '<button type="button" class="btn btn-sm" data-bit-full="1">Editar el bit completo</button>' +
           '<button type="button" class="btn btn-sm btn-ghost" data-edit>Editar</button>' +
           '<button type="button" class="btn btn-sm btn-ghost" data-a-texto>Abrir como texto</button>' +
           '<button type="button" class="btn btn-sm btn-danger" data-del>🗑 Eliminar</button>' +
@@ -9557,6 +9600,10 @@ window.EJ_SECCION = {
       list.querySelectorAll('.nb-card').forEach(function (card) {
         var id = card.getAttribute('data-bit');
         var editZone = card.querySelector('.edit-zone');
+        card.querySelector('[data-bit-full]').addEventListener('click', function () {
+          var bfull = STORE.data.bits.filter(function (x) { return x.id === id; })[0];
+          if (bfull) editarBitCompleto(bfull);
+        });
         card.querySelector('[data-edit]').addEventListener('click', function () { editZone.hidden = !editZone.hidden; });
         card.querySelector('[data-cancel-edit]').addEventListener('click', function () { editZone.hidden = true; });
         card.querySelector('[data-save-edit]').addEventListener('click', function () {
@@ -9635,23 +9682,32 @@ window.EJ_SECCION = {
       var tit = view.querySelector('#bit-titulo').value.trim();
       var txt = view.querySelector('#bit-texto').value.trim();
       if (!tit || !txt) { UTIL.toast('Un bit necesita título y texto.', 'err'); return; }
-      STORE.addBit({
+      var eraEdicion = !!bitEditId;
+      var campos = {
         titulo: tit, tema: view.querySelector('#bit-tema').value, premisa: view.querySelector('#bit-premisa').value,
         texto: txt, duracion: view.querySelector('#bit-duracion').value, punchlines: view.querySelector('#bit-punch').value,
         tags: view.querySelector('#bit-tags').value, callbacks: view.querySelector('#bit-callbacks').value,
-        cierre: view.querySelector('#bit-cierre').value, transiciones: view.querySelector('#bit-transiciones').value, notas: view.querySelector('#bit-notas').value,
+        cierre: view.querySelector('#bit-cierre').value, notas: view.querySelector('#bit-notas').value,
         etiquetas: etqDe({ etiquetas: view.querySelector('#bit-etq').value }),
         estado: view.querySelector('#bit-estado').value,
-        origenChiste: view.querySelector('#bit-origen').value, personaId: view.querySelector('#bit-persona').value
-      });
-      ['bit-titulo', 'bit-tema', 'bit-premisa', 'bit-texto', 'bit-duracion', 'bit-punch', 'bit-tags', 'bit-callbacks', 'bit-cierre', 'bit-transiciones', 'bit-notas', 'bit-etq'].forEach(function (i) { view.querySelector('#' + i).value = ''; });
-      importados = [];
-      mostrarImportados();
+        origenChiste: view.querySelector('#bit-origen').value, personaId: view.querySelector('#bit-persona').value,
+        escalera: slots.map(function (sl) { return { id: sl.id, label: sl.label, texto: sl.texto, tension: sl.tension }; }),
+        puentes: slots.slice(0, -1).map(function (sl, i2) { return puentes[i2] || ''; }),
+        ejerciciosBit: ejerciciosBit
+      };
+      if (eraEdicion) { STORE.updateBit(bitEditId, campos); } else { STORE.addBit(campos); }
+      ['bit-titulo', 'bit-tema', 'bit-premisa', 'bit-texto', 'bit-duracion', 'bit-punch', 'bit-tags', 'bit-callbacks', 'bit-cierre', 'bit-notas', 'bit-etq'].forEach(function (i) { view.querySelector('#' + i).value = ''; });
+      slots = [];
+      puentes = {};
+      ejerciciosBit = {};
+      bitEditId = '';
+      renderBuilder();
+      refrescarEditAviso();
       view.querySelector('#bit-origen').value = '';
       view.querySelector('#bit-persona-info').innerHTML = '';
       refresh();
       window.scrollTo(0, 0);
-      UTIL.toast('Bit guardado en la biblioteca. Lo tienes arriba de la lista.');
+      UTIL.toast(eraEdicion ? 'Bit actualizado: nombre, escalera, transiciones y texto guardados.' : 'Bit guardado en la biblioteca. Lo tienes arriba de la lista.');
       if (window.APP) window.APP.refreshProgress();
     });
 
