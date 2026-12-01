@@ -24,6 +24,9 @@
     chiste: 'El remate vive en la \u00faltima palabra. Si hay una frase despu\u00e9s del golpe, m\u00fadela o c\u00f3rtala.',
     idea: 'Una idea buena es una opini\u00f3n con \u00e1ngulo: si no molesta un poco, probablemente no diga nada.'
   };
+  var NANARD_LISTA = 'Este es tu taller de retrabajo: elige un elemento del perfil, compara su original con tu copia y deja comentarios anclados donde veas un problema. Nada entra en tu cuaderno sin tu decisi\u00f3n, y al terminar le devuelves a la persona un paquete con tus cambios y tus notas.';
+  var NANARD_TALLER = 'El objetivo aqu\u00ed es retrabajar y comentar: a la izquierda el original intacto, a la derecha tu copia viva. Selecciona un pasaje de tu copia, com\u00e9ntalo, corrige lo que quieras y env\u00eda el paquete de vuelta: la persona ver\u00e1 cada cambio resaltado car\u00e1cter a car\u00e1cter y decidir\u00e1 qu\u00e9 aceptar.';
+  var NANARD_REC = 'Lee primero el mensaje y las observaciones del autor, mira el diff car\u00e1cter a car\u00e1cter con sus comentarios al lado. Acepta lo que te convence, descarta lo que no, y responde a cada comentario: tus respuestas viajan en el contra-paquete.';
 
   B._data = null;
   B._sel = null;
@@ -188,15 +191,35 @@
     return out;
   }
 
+  /* Troc caracter a caracter entre dos lineas emparejadas: el prefijo y el
+     sufijo comunes quedan fuera, solo el trozo realmente cambiado se marca. */
+  function trocHTML(del, ins) {
+    var a = String(del), b = String(ins);
+    var p = 0;
+    while (p < a.length && p < b.length && a[p] === b[p]) p++;
+    var s = 0;
+    while (s < a.length - p && s < b.length - p && a[a.length - 1 - s] === b[b.length - 1 - s]) s++;
+    return { pre: a.slice(0, p), suf: a.slice(p, a.length - s), del: a.slice(p, a.length - s), ins: b.slice(p, b.length - s) };
+  }
+
   function diffHTML(orig, copia) {
     var lineas = diffLineas(orig, copia);
     var cambios = lineas.filter(function (l) { return l.t !== ' '; }).length;
     if (!cambios) return '<div class="buddy-diff"><span class="d-eq">Sin cambios respecto al original.</span></div>';
-    return '<div class="buddy-diff">' + lineas.map(function (l) {
-      if (l.t === '+') return '<span class="d-ins">+ ' + U.esc(l.s) + '</span>';
-      if (l.t === '-') return '<span class="d-del">\u2212 ' + U.esc(l.s) + '</span>';
-      return '<span class="d-eq">  ' + U.esc(l.s) + '</span>';
-    }).join('') + '</div>';
+    var out = [], i = 0;
+    while (i < lineas.length) {
+      if (lineas[i].t === ' ') { out.push('<span class="d-eq">  ' + U.esc(lineas[i].s) + '</span>'); i++; continue; }
+      var dels = [], inss = [];
+      while (i < lineas.length && lineas[i].t === '-') { dels.push(lineas[i].s); i++; }
+      while (i < lineas.length && lineas[i].t === '+') { inss.push(lineas[i].s); i++; }
+      var n = Math.max(dels.length, inss.length);
+      for (var j = 0; j < n; j++) {
+        var t = trocHTML(dels[j] !== undefined ? dels[j] : '', inss[j] !== undefined ? inss[j] : '');
+        if (t.del) out.push('<span class="d-del">\u2212 ' + U.esc(t.pre) + '<del class="d-wdel">' + U.esc(t.del) + '</del>' + U.esc(t.suf) + '</span>');
+        if (t.ins) out.push('<span class="d-ins">+ ' + U.esc(t.pre) + '<ins class="d-wins">' + U.esc(t.ins) + '</ins>' + U.esc(t.suf) + '</span>');
+      }
+    }
+    return '<div class="buddy-diff">' + out.join('') + '</div>';
   }
 
   /* Recalcula la posicion real de un ancla tras ediciones del texto: si el
@@ -333,6 +356,7 @@
     view.innerHTML =
       '<header class="page-head"><p class="page-kicker">Cuaderno</p><h2>Comedy Buddy</h2>' +
       '<p class="page-sub">Abre el perfil .nrd de otro comediante (o tu propia copia) y trabaja encima: el original queda a la izquierda, tu copia a la derecha con los cambios resaltados, y nada entra en tu cuaderno sin que lo decidas. Para probar, abre el archivo <code>perfil-ejemplo.nrd</code> incluido en el taller.</p></header>' +
+      '<div class="buddy-nanard buddy-nanard-intro">\uD83E\uDDBE <strong>Nanard te presenta el taller:</strong> ' + NANARD_LISTA + '</div>' +
       (B._aviso ? '<div class="section"><div class="section-body"><p class="chip st-archivado">' + U.esc(B._aviso) + '</p></div></div>' : '') +
       (B._msg ? '<p class="muted" id="buddy-msg">' + U.esc(B._msg) + '</p>' : '') +
       (rec ? '<section class="section"><h3>\uD83D\uDCE5 Cambios recibidos</h3><div class="section-body"><p class="muted">Paquete de vuelta recibido el ' + U.esc(String(rec.recibido || '').slice(0, 10)) + ' \u00b7 ' + recibidoPendientes() + ' elemento(s) con cambios propuestos por revisar.</p><button type="button" class="btn" data-buddy-rec-abrir>Ver los cambios recibidos</button></div></section>' : '') +
@@ -439,7 +463,8 @@
 
     view.innerHTML =
       '<header class="page-head"><p class="page-kicker">Comedy Buddy</p><h2>' + EMOJI[tipo] + ' ' + U.esc(tituloDe(tipo, it)) + '</h2>' +
-      '<p class="page-sub">Original a la izquierda (solo lectura), tu copia a la derecha con los cambios resaltados. Selecciona un trozo de tu copia y pulsa \u00abComentar selecci\u00f3n\u00bb para anclar un comentario a ese punto exacto (bot\u00f3n \u00abVer anclas\u00bb para ver los pasajes resaltados). La copia vive en tu zona Buddy: tu cuaderno no se toca hasta que pulses \u00abEnviar a mi cuaderno\u00bb.</p></header>' +
+      '<p class="page-sub">Original a la izquierda (solo lectura), tu copia a la derecha con los cambios resaltados. La copia vive en tu zona Buddy: tu cuaderno no se toca hasta que pulses \u00abEnviar a mi cuaderno\u00bb.</p></header>' +
+      '<div class="buddy-nanard buddy-nanard-intro">\uD83E\uDDBE <strong>Nanard:</strong> ' + NANARD_TALLER + '</div>' +
       (enCuaderno(tipo, it.id) ? '<p class="muted">\u2713 Este elemento ya est\u00e1 en tu cuaderno: al enviar, se actualiza (el texto guarda una versi\u00f3n en su historial). Nunca se duplica.</p>' : '<p class="muted">Este elemento a\u00fan no est\u00e1 en tu cuaderno: al enviar se crear\u00e1 una sola vez.</p>') +
       '<div class="buddy-cols">' +
       '<div class="buddy-origen">' + origenHTML + '</div>' +
@@ -448,7 +473,8 @@
         '<div class="buddy-com">' +
         '<h4>Comentarios</h4>' + comHTML +
         '<div class="buddy-com-ancla"' + (B._ancla ? '' : ' hidden') + '><span>\u270e anclado a: \u00ab' + U.esc(B._ancla ? String(B._ancla.cita).slice(0, 120) : '') + '\u00bb</span><button type="button" class="btn btn-sm btn-ghost" data-buddy-ancla-x>\u2715</button></div>' +
-        '<div class="form-grid"><label>Nuevo comentario<input id="buddy-com-txt" type="text" placeholder="\u00bfQu\u00e9 probar aqu\u00ed?"></label></div>' +
+        '<div class="form-grid"><label>Nuevo comentario<input id="buddy-com-txt" type="text" placeholder="' + (B._ancla ? 'Comentario sobre el pasaje seleccionado...' : '\u00bfQu\u00e9 probar aqu\u00ed?') + '"></label></div>' +
+        '<p class="buddy-hint">\uD83D\uDCA1 Selecciona texto en tu copia y pulsa \u00abComentar selecci\u00f3n\u00bb para anclarlo a ese punto exacto. Enter a\u00f1ade el comentario, Esc suelta el ancla, y \u00abVer anclas\u00bb muestra los pasajes resaltados.</p>' +
         '<div class="nb-actions">' +
         '<button type="button" class="btn btn-ghost" data-buddy-com-add>A\u00f1adir comentario</button>' +
         '<button type="button" class="btn btn-ghost" data-buddy-com-sel>\uD83D\uDCAC Comentar selecci\u00f3n</button>' +
@@ -511,16 +537,23 @@
           elegido = { campo: ta.getAttribute('data-buddy-campo'), desde: d, hasta: h, cita: ta.value.slice(d, h) };
         }
       });
-      if (!elegido) { U.toast('Selecciona primero un trozo de texto de tu copia (con el rat\u00f3n).', 'err'); return; }
+      if (!elegido) {
+        U.toast('Selecciona primero un trozo de texto de tu copia (con el rat\u00f3n): te lo se\u00f1alo.', 'err');
+        var campo0 = view.querySelector('[data-buddy-campo]');
+        if (campo0) campo0.focus();
+        return;
+      }
       B._ancla = elegido;
       B.render(view);
+      var inp1 = view.querySelector('#buddy-com-txt');
+      if (inp1) inp1.focus();
     });
     var anclaX = view.querySelector('[data-buddy-ancla-x]');
     if (anclaX) anclaX.addEventListener('click', function () { B._ancla = null; B.render(view); });
     view.querySelector('[data-buddy-com-add]').addEventListener('click', function () {
       var inp = view.querySelector('#buddy-com-txt');
       var txt = inp.value.trim();
-      if (!txt) { U.toast('Escribe el comentario antes de a\u00f1adirlo.', 'err'); return; }
+      if (!txt) { U.toast('Escribe el comentario antes de a\u00f1adirlo.', 'err'); inp.focus(); return; }
       var actual = entrada(tipo, it.id) || { tipo: tipo, refId: it.id, titulo: tituloDe(tipo, it), comentarios: [], creado: U.nowISO(), origen: {}, campos: camposDeVista() };
       actual.comentarios = actual.comentarios || [];
       var com = { texto: txt, hecho: false, fecha: U.nowISO() };
@@ -535,6 +568,13 @@
       window.STORE.buddySave(entryKey(tipo, it.id), actual);
       inp.value = '';
       B.render(view);
+      var inp2 = view.querySelector('#buddy-com-txt');
+      if (inp2) inp2.focus();
+    });
+    var inpEnter = view.querySelector('#buddy-com-txt');
+    if (inpEnter) inpEnter.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Enter') { ev.preventDefault(); view.querySelector('[data-buddy-com-add]').click(); }
+      if (ev.key === 'Escape' && B._ancla) { B._ancla = null; B.render(view); var inp3 = view.querySelector('#buddy-com-txt'); if (inp3) inp3.focus(); }
     });
     view.querySelectorAll('[data-buddy-com-toggle]').forEach(function (b) {
       b.addEventListener('click', function () {
@@ -624,7 +664,8 @@
 
     view.innerHTML =
       '<header class="page-head"><p class="page-kicker">Comedy Buddy</p><h2>\uD83D\uDCE5 Cambios recibidos</h2>' +
-      '<p class="page-sub">Paquete de vuelta recibido el ' + U.esc(String(rec.recibido || '').slice(0, 10)) + '. Revisa el diff de cada elemento con los comentarios del autor y decide: aceptar actualiza el elemento en tu cuaderno (sin duplicar: el texto guarda una versi\u00f3n en su historial), descartar no toca nada.</p></header>' +
+      '<p class="page-sub">Paquete de vuelta recibido el ' + U.esc(String(rec.recibido || '').slice(0, 10)) + '. Aceptar actualiza el elemento en tu cuaderno (sin duplicar: el texto guarda una versi\u00f3n en su historial), descartar no toca nada.</p></header>' +
+      '<div class="buddy-nanard buddy-nanard-intro">\uD83E\uDDBE <strong>Nanard:</strong> ' + NANARD_REC + '</div>' +
       avisos +
       (p.mensaje ? '<blockquote class="buddy-rec-msg"><strong>Mensaje:</strong> ' + U.esc(p.mensaje) + '</blockquote>' : '') +
       (p.observaciones ? '<blockquote class="buddy-rec-msg"><strong>Observaciones generales:</strong> ' + U.esc(p.observaciones) + '</blockquote>' : '') +

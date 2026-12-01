@@ -936,6 +936,12 @@ body.tema-oscuro .toast { background: var(--bg-card); color: var(--ink); border:
 /* ---------- Turno 50: comentarios anclados y paquete de vuelta ---------- */
 .buddy-com-cita { display: block; color: var(--ink-soft); font-size: .82rem; border-left: 3px solid var(--accent-line); padding-left: 6px; margin-top: 4px; overflow-wrap: anywhere; font-style: normal; }
 .buddy-ancla-perdida { border-left-color: #d29922; color: #d29922; }
+
+/* ---------- Turno 51: diff caracter a caracter, presentacion de Nanard y eventos de comentario ---------- */
+.buddy-diff del.d-wdel { background: rgba(248, 81, 73, .45); text-decoration: line-through; border-radius: 2px; padding: 0 1px; }
+.buddy-diff ins.d-wins { background: rgba(46, 160, 67, .45); text-decoration: none; border-radius: 2px; padding: 0 1px; }
+.buddy-nanard-intro { margin: 10px 0 12px; font-size: .92rem; }
+.buddy-hint { margin: 6px 0 0; font-size: .8rem; color: var(--ink-soft); }
 .buddy-com-ancla { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: .82rem; color: var(--accent); background: var(--accent-soft); border: 1px dashed var(--accent-line); border-radius: 8px; padding: .3rem .55rem; margin-bottom: 6px; overflow-wrap: anywhere; }
 .buddy-com-ancla[hidden] { display: none; }
 .buddy-com-ancla span { min-width: 0; overflow-wrap: anywhere; }
