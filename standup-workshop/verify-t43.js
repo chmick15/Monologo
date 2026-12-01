@@ -16,7 +16,7 @@ function check(name, cond) {
 }
 
 /* A - Duracion: estimacion visible + medida manual */
-check('T43-01 input de duracion conserva la edicion manual', nb.indexOf('<input id="bit-duracion" type="number" step="0.5" min="0"><span id="bit-dur-est" class="muted">') !== -1);
+check('T43-01 input de duracion conserva la edicion manual', nb.indexOf('<input id="bit-duracion" type="number" step="1" min="0"><span id="bit-dur-est" class="muted">') !== -1);
 check('T43-02 indicador de estimacion en vivo (#bit-dur-est)', nb.indexOf("if (est) est.textContent = texto ? '~' + duracionEstimada(texto) + ' min estimados' : '';") !== -1 && nb.indexOf("if (estM) estM.textContent = texto ? '~' + duracionEstimada(texto) + ' min estimados' : '';") !== -1);
 check('T43-03 tip: el tiempo cronometrado manda sobre la estimacion', nb.indexOf('Si lo cronometras en el escenario, escribe aqu\u00ed tu tiempo real: tu medida manda sobre la estimaci\u00f3n.') !== -1);
 
