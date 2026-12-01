@@ -198,8 +198,9 @@
         var link = p.tipo === 'Herramienta' ? '#/' + p.ref : '#/modulo/' + p.ref;
         return ('#/' + hash) === link || ('#' + hash) === link;
       });
-      var abierto = prevOpen.hasOwnProperty(ri) ? prevOpen[ri] : activoEn;
-      return '<details class="nav-grupo nav-camino"' + (abierto ? ' open' : '') + '><summary class="nav-sep">' + r.emoji + ' Camino: ' + UTIL.esc(r.titulo) +
+      var enRuta = ('#/ruta/' + r.id) === ('#/' + hash) || ('#/ruta/' + r.id) === ('#' + hash);
+      var abierto = prevOpen.hasOwnProperty(ri) ? prevOpen[ri] : (activoEn || enRuta);
+      return '<details class="nav-grupo nav-camino"' + (abierto ? ' open' : '') + '><summary class="nav-sep"><a class="nav-camino-link" href="#/ruta/' + r.id + '" title="Ver el resumen del camino">' + r.emoji + ' Camino: ' + UTIL.esc(r.titulo) + '</a>' +
         ' <span class="chip nav-camino-pct">' + pct + ' %</span></summary><ul>' +
         r.pasos.map(function (p) {
           var link = p.tipo === 'Herramienta' ? '#/' + p.ref : '#/modulo/' + p.ref;

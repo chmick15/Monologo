@@ -1723,7 +1723,10 @@ body.tema-oscuro .ex-collapse > summary:hover { background: var(--bg-inset); }
 }
 
 /* ---------- Turno 20: respuestas, tecnicas en tarjetas, etiquetas activas, composicion, caminos ---------- */
-.nav-camino-pct { font-size: .68rem; padding: .05rem .4rem; margin-left: .3rem; }
+.nav-camino > summary.nav-sep { display: flex; align-items: center; gap: .3rem; }
+.nav-camino-link { flex: 1 1 auto; min-width: 0; color: inherit; text-decoration: none; padding: 0; display: inline; overflow-wrap: anywhere; }
+.nav-camino-link:hover { color: var(--accent); text-decoration-thickness: 1px; }
+.nav-camino-pct { flex: none; font-size: .68rem; padding: .05rem .4rem; margin-left: .3rem; cursor: pointer; }
 
 .etq-chip.etq-add { cursor: pointer; opacity: .85; }
 .etq-chip.etq-add.on { background: var(--accent); color: #fff; border-color: var(--accent); opacity: 1; }
@@ -2088,7 +2091,7 @@ body.tema-oscuro .bit-slot-ten { color: var(--ink-soft); }
       <li id="nav-camino-slot"></li>
       <li><details class="nav-grupo"><summary class="nav-sep">Cuaderno</summary>
         <ul>
-          <li><a href="#/personaje" data-nav="personaje">🎭 Mi personaje</a></li>
+          <li><a href="#/personaje" data-nav="personaje">🎭 Mis personajes</a></li>
           <li><a href="#/ideas" data-nav="ideas">💡 Banco de ideas</a></li>
           <li><a href="#/chistes" data-nav="chistes">😂 Mis chistes</a></li>
           <li><a href="#/bits" data-nav="bits">🎬 Mis bits</a></li>
@@ -3076,7 +3079,7 @@ window.DATA.modulos.push(
       criterios: ['¿Los tres «no» tienen su alternativa positiva escrita?', '¿Los rechazos son específicos (no genéricos como «no soy malo»)?', '¿La frase de territorio es reconocible para quien te ha visto actuar?'] }
   ],
 
-  resultado: 'Una ficha de persona escénica editable, guardada en "Mi personaje": contradicciones, defecto recurrente, punto de vista, relación con el público y espacio negativo (quién no eres, qué no harás, qué no dirás). Revisita la ficha cada mes: debe evolucionar con tu práctica.'
+  resultado: 'Una ficha de persona escénica editable, guardada en "Mis personajes": contradicciones, defecto recurrente, punto de vista, relación con el público y espacio negativo (quién no eres, qué no harás, qué no dirás). Revisita la ficha cada mes: debe evolucionar con tu práctica.'
 },
 
 {
@@ -4751,7 +4754,7 @@ window.DATA.sesiones = [
     { id: 's01-h', titulo: 'Paso H · Primera persona escénica',
       objetivo: 'Redactar el primer borrador de tu ficha de persona escénica.',
       duracion: '10 min',
-      consigna: `<p>Con todo lo anterior a la vista, responde en primera persona: ¿cómo quiero que me vean?, ¿cómo soy en realidad?, ¿cuál es mi contradicción central?, ¿qué defiendo?, ¿cómo reacciono cuando algo sale mal? Escribe la ficha en 8–10 frases. La encontrarás editable en la sección "Mi personaje".</p>`,
+      consigna: `<p>Con todo lo anterior a la vista, responde en primera persona: ¿cómo quiero que me vean?, ¿cómo soy en realidad?, ¿cuál es mi contradicción central?, ¿qué defiendo?, ¿cómo reacciono cuando algo sale mal? Escribe la ficha en 8–10 frases. La encontrarás editable en la sección "Mis personajes".</p>`,
       fields: [{ key: 'ficha', label: 'La ficha (borrador 1)', ph: '', tall: true }],
       ejemplo: [{ label: 'Ejemplo completo (inventado para este curso)', text: 'Quiero parecer alguien tranquilo que lo lleva todo con soltura.\nEn realidad gestiono mi vida con recordatorios que ignoro con estilo.\nMi contradicción central: predico la calma y administro el pánico con hoja de cálculo.\nDefiendo: que la mayoría de los problemas serios son problemas de horario.\nCuando algo sale mal: lo documento. Para futuros argumentos.' }],
       consejos: ['No imites a ningún cómico: usa las respuestas de los pasos A-D.', 'Esta ficha es un borrador: se editará con cada mes de práctica.'],
@@ -4915,7 +4918,7 @@ window.DATA.sesiones = [
   ],
   teoria: [
     { t: 'Recordatorio rápido', h: `
-      <p>Repasa <a href="#/modulo/m06">Módulo 06 · Persona escénica</a>: máscara social vs realidad interior, ingredientes de la ficha. Tu ficha de la sesión 01 está en <a href="#/personaje">Mi personaje</a>: ábrela.</p>` }
+      <p>Repasa <a href="#/modulo/m06">Módulo 06 · Persona escénica</a>: máscara social vs realidad interior, ingredientes de la ficha. Tu ficha de la sesión 01 está en <a href="#/personaje">Mis personajes</a>: ábrela.</p>` }
   ],
   ejercicios: [
     { id: 's04-a', titulo: 'A · Rehacer el autorretrato con distancia',
@@ -4935,14 +4938,14 @@ window.DATA.sesiones = [
       duracion: '20 min',
       consigna: `<p>Toma tus chistes de la sesión 03 y reescríbelos "con la voz de tu persona escénica" (su vocabulario, su actitud ante el conflicto). ¿Cambian? ¿Mejoran? Anota qué ajustes hace la persona al material.</p>`,
       fields: [{ key: 'reescritos', label: 'Chistes reescritos con la persona', ph: '', tall: true }, { key: 'notas', label: 'Qué cambió', ph: '', tall: true }],
-      criterios: ['¿Los chistes reescritos suenan a la misma persona?', '¿Actualiza tu ficha en Mi personaje?'] }
+      criterios: ['¿Los chistes reescritos suenan a la misma persona?', '¿Actualiza tu ficha en Mis personajes?'] }
   ],
   resultado: 'Ficha de persona escénica consolidada (autorretrato v2, contradicción central, ajuste de material). El resto del curso se escribe "con esta voz".',
   autoeval: [
     'Mi persona tiene una contradicción clara.',
     'Puedo describirla en una frase.',
     'Mi material existente suena a esa persona.',
-    'La ficha está actualizada en Mi personaje.',
+    'La ficha está actualizada en Mis personajes.',
     'Sé qué emociones manejo en escena (confesar, acusar, rendirme).'
   ],
   siguiente: 'Sesión 05: de chistes sueltos a bits con historia.'
@@ -8399,7 +8402,7 @@ window.EJ_SECCION = {
       ['C\u00f3mo quiero que me vean', cp.comoMeVen, 'El setup lo dice tu imagen exterior; el remate revela tu realidad interior.']
     ].filter(function (f) { return f[1] && String(f[1]).trim(); });
     if (!filas.length) {
-      return window.NANARD.box('Esta persona no tiene rasgos todav\u00eda: antes de escribir, rellena al menos actitud y contradicci\u00f3n central en <a href="#/personaje">Mi personaje</a>. Sin persona, el chiste es una frase; con persona, es un n\u00famero.');
+      return window.NANARD.box('Esta persona no tiene rasgos todav\u00eda: antes de escribir, rellena al menos actitud y contradicci\u00f3n central en <a href="#/personaje">Mis personajes</a>. Sin persona, el chiste es una frase; con persona, es un n\u00famero.');
     }
     return '<div class="persona-juego"><h4>C\u00f3mo lo interpreta ' + UTIL.esc(p.nombre) + '</h4>' +
       filas.map(function (f) { return '<p><strong>' + UTIL.esc(f[0]) + ':</strong> ' + UTIL.esc(f[1]) + '<br><span class="muted">' + UTIL.esc(f[2]) + '</span></p>'; }).join('') +
@@ -8483,10 +8486,10 @@ window.EJ_SECCION = {
     }).join('');
     var consejo;
     if (!llenos.length) {
-      consejo = window.NANARD.box('Esta persona a\u00fan no tiene rasgos: antes de usarla, rellena al menos su contradicci\u00f3n central y su actitud dominante en \u00abMi personaje\u00bb. Una persona sin contradicci\u00f3n no da chistes.');
+      consejo = window.NANARD.box('Esta persona a\u00fan no tiene rasgos: antes de usarla, rellena al menos su contradicci\u00f3n central y su actitud dominante en \u00abMis personajes\u00bb. Una persona sin contradicci\u00f3n no da chistes.');
     } else if (llenos.length < 4) {
       var vacios = PERSONA_CAMPOS.filter(function (c) { var v = (p.campos || {})[c.key]; return !v || !String(v).trim(); }).slice(0, 2).map(function (c) { return c.label; });
-      consejo = window.NANARD.box('Ficha a medio llenar (' + llenos.length + ' rasgos): lo vac\u00edo es donde est\u00e1 el material. Completa en \u00abMi personaje\u00bb: ' + vacios.join(' \u00b7 ') + '.');
+      consejo = window.NANARD.box('Ficha a medio llenar (' + llenos.length + ' rasgos): lo vac\u00edo es donde est\u00e1 el material. Completa en \u00abMis personajes\u00bb: ' + vacios.join(' \u00b7 ') + '.');
     } else {
       consejo = window.NANARD.box('Cuenta este material con la voz de ' + UTIL.esc(p.nombre) + ': su actitud dominante es el motor y su contradicci\u00f3n central es la mina de humor. Si el remate no suena a \u00e9l o a ella, a\u00fan no es suyo. Acting-out (Dean): cuando esta persona aparezca en el chiste, int\u00e9rpreta un instante \u2014cambia de voz y de cuerpo\u2014, paga el remate y vuelve a ti.');
     }
@@ -9739,7 +9742,7 @@ window.EJ_SECCION = {
       var personas = STORE.getPersonas();
       var activa = STORE.personaActivaObj() || personas[0] || { id: '', nombre: '', campos: {}, notas: '' };
       var p = activa.campos || {};
-      var head = '<header class="page-head"><p class="page-kicker">Cuaderno</p><h2>Mi personaje \u2014 personas esc\u00e9nicas</h2>' +
+      var head = '<header class="page-head"><p class="page-kicker">Cuaderno</p><h2>Mis personajes \u2014 personas esc\u00e9nicas</h2>' +
         '<p class="page-sub">Cada tarjeta es una persona con su propia ficha y sus notas; la activa alimenta tus ideas, chistes, bits y textos.</p></header>' +
         window.NANARD.box('No la llenes de un tir\u00f3n: una pregunta por d\u00eda. La persona esc\u00e9nica nace del choque entre c\u00f3mo quieres que te vean y c\u00f3mo eres de verdad; si tu persona no quiere algo en escena, solo recita. Los campos vac\u00edos son material pendiente, no fracaso.');
       var cards = '<section class="section"><h3>Mis personas (' + personas.length + ')</h3><div class="section-body"><div class="per-grid">' +
@@ -10459,13 +10462,13 @@ window.EJ_SECCION = {
         var pid = view.querySelector('#ed-persona').value;
         var p = (STORE.getPersonas() || []).filter(function (x) { return x.id === pid; })[0];
         if (!p) {
-          rasgosLista.innerHTML = '<p class="muted">Sin persona escénica asignada: elige una arriba (o créala en «Mi personaje») y sus rasgos aparecerán aquí para elegir cuáles usar en este texto.</p>';
+          rasgosLista.innerHTML = '<p class="muted">Sin persona escénica asignada: elige una arriba (o créala en «Mis personajes») y sus rasgos aparecerán aquí para elegir cuáles usar en este texto.</p>';
           return;
         }
         var sel = t.personaRasgos || [];
         rasgosLista.innerHTML = PERSONA_CAMPOS.filter(function (c) { return ['comoMeVen', 'contradiccionCentral', 'defectoSuperpoder', 'actitud'].indexOf(c.key) >= 0; }).map(function (c) {
           var v = (p.campos || {})[c.key] || '';
-          return '<label class="rasgo-fila"><input type="checkbox" data-rasgo="' + c.key + '"' + (sel.indexOf(c.key) >= 0 ? ' checked' : '') + '' + '> <span><strong>' + UTIL.esc(c.label) + '</strong>' + (v ? '<em>' + UTIL.esc(v) + '</em>' : '<em class="muted">(sin rellenar en Mi personaje)</em>') + '</span></label>';
+          return '<label class="rasgo-fila"><input type="checkbox" data-rasgo="' + c.key + '"' + (sel.indexOf(c.key) >= 0 ? ' checked' : '') + '' + '> <span><strong>' + UTIL.esc(c.label) + '</strong>' + (v ? '<em>' + UTIL.esc(v) + '</em>' : '<em class="muted">(sin rellenar en Mis personajes)</em>') + '</span></label>';
         }).join('') +
           '<div class="nb-actions"><button type="button" class="btn btn-sm" id="rasgos-insertar">Insertar los rasgos marcados en el texto</button><span class="muted">La selección se guarda sola al marcar cada rasgo.</span></div>';
         rasgosLista.querySelectorAll('[data-rasgo]').forEach(function (cb) {
@@ -12695,8 +12698,9 @@ window.RUTAS.push(
         var link = p.tipo === 'Herramienta' ? '#/' + p.ref : '#/modulo/' + p.ref;
         return ('#/' + hash) === link || ('#' + hash) === link;
       });
-      var abierto = prevOpen.hasOwnProperty(ri) ? prevOpen[ri] : activoEn;
-      return '<details class="nav-grupo nav-camino"' + (abierto ? ' open' : '') + '><summary class="nav-sep">' + r.emoji + ' Camino: ' + UTIL.esc(r.titulo) +
+      var enRuta = ('#/ruta/' + r.id) === ('#/' + hash) || ('#/ruta/' + r.id) === ('#' + hash);
+      var abierto = prevOpen.hasOwnProperty(ri) ? prevOpen[ri] : (activoEn || enRuta);
+      return '<details class="nav-grupo nav-camino"' + (abierto ? ' open' : '') + '><summary class="nav-sep"><a class="nav-camino-link" href="#/ruta/' + r.id + '" title="Ver el resumen del camino">' + r.emoji + ' Camino: ' + UTIL.esc(r.titulo) + '</a>' +
         ' <span class="chip nav-camino-pct">' + pct + ' %</span></summary><ul>' +
         r.pasos.map(function (p) {
           var link = p.tipo === 'Herramienta' ? '#/' + p.ref : '#/modulo/' + p.ref;

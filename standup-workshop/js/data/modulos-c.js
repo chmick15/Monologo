@@ -124,7 +124,7 @@ window.DATA.modulos.push(
       criterios: ['¿Los tres «no» tienen su alternativa positiva escrita?', '¿Los rechazos son específicos (no genéricos como «no soy malo»)?', '¿La frase de territorio es reconocible para quien te ha visto actuar?'] }
   ],
 
-  resultado: 'Una ficha de persona escénica editable, guardada en "Mi personaje": contradicciones, defecto recurrente, punto de vista, relación con el público y espacio negativo (quién no eres, qué no harás, qué no dirás). Revisita la ficha cada mes: debe evolucionar con tu práctica.'
+  resultado: 'Una ficha de persona escénica editable, guardada en "Mis personajes": contradicciones, defecto recurrente, punto de vista, relación con el público y espacio negativo (quién no eres, qué no harás, qué no dirás). Revisita la ficha cada mes: debe evolucionar con tu práctica.'
 },
 
 {

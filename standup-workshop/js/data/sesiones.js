@@ -92,7 +92,7 @@ window.DATA.sesiones = [
     { id: 's01-h', titulo: 'Paso H · Primera persona escénica',
       objetivo: 'Redactar el primer borrador de tu ficha de persona escénica.',
       duracion: '10 min',
-      consigna: `<p>Con todo lo anterior a la vista, responde en primera persona: ¿cómo quiero que me vean?, ¿cómo soy en realidad?, ¿cuál es mi contradicción central?, ¿qué defiendo?, ¿cómo reacciono cuando algo sale mal? Escribe la ficha en 8–10 frases. La encontrarás editable en la sección "Mi personaje".</p>`,
+      consigna: `<p>Con todo lo anterior a la vista, responde en primera persona: ¿cómo quiero que me vean?, ¿cómo soy en realidad?, ¿cuál es mi contradicción central?, ¿qué defiendo?, ¿cómo reacciono cuando algo sale mal? Escribe la ficha en 8–10 frases. La encontrarás editable en la sección "Mis personajes".</p>`,
       fields: [{ key: 'ficha', label: 'La ficha (borrador 1)', ph: '', tall: true }],
       ejemplo: [{ label: 'Ejemplo completo (inventado para este curso)', text: 'Quiero parecer alguien tranquilo que lo lleva todo con soltura.\nEn realidad gestiono mi vida con recordatorios que ignoro con estilo.\nMi contradicción central: predico la calma y administro el pánico con hoja de cálculo.\nDefiendo: que la mayoría de los problemas serios son problemas de horario.\nCuando algo sale mal: lo documento. Para futuros argumentos.' }],
       consejos: ['No imites a ningún cómico: usa las respuestas de los pasos A-D.', 'Esta ficha es un borrador: se editará con cada mes de práctica.'],
@@ -256,7 +256,7 @@ window.DATA.sesiones = [
   ],
   teoria: [
     { t: 'Recordatorio rápido', h: `
-      <p>Repasa <a href="#/modulo/m06">Módulo 06 · Persona escénica</a>: máscara social vs realidad interior, ingredientes de la ficha. Tu ficha de la sesión 01 está en <a href="#/personaje">Mi personaje</a>: ábrela.</p>` }
+      <p>Repasa <a href="#/modulo/m06">Módulo 06 · Persona escénica</a>: máscara social vs realidad interior, ingredientes de la ficha. Tu ficha de la sesión 01 está en <a href="#/personaje">Mis personajes</a>: ábrela.</p>` }
   ],
   ejercicios: [
     { id: 's04-a', titulo: 'A · Rehacer el autorretrato con distancia',
@@ -276,14 +276,14 @@ window.DATA.sesiones = [
       duracion: '20 min',
       consigna: `<p>Toma tus chistes de la sesión 03 y reescríbelos "con la voz de tu persona escénica" (su vocabulario, su actitud ante el conflicto). ¿Cambian? ¿Mejoran? Anota qué ajustes hace la persona al material.</p>`,
       fields: [{ key: 'reescritos', label: 'Chistes reescritos con la persona', ph: '', tall: true }, { key: 'notas', label: 'Qué cambió', ph: '', tall: true }],
-      criterios: ['¿Los chistes reescritos suenan a la misma persona?', '¿Actualiza tu ficha en Mi personaje?'] }
+      criterios: ['¿Los chistes reescritos suenan a la misma persona?', '¿Actualiza tu ficha en Mis personajes?'] }
   ],
   resultado: 'Ficha de persona escénica consolidada (autorretrato v2, contradicción central, ajuste de material). El resto del curso se escribe "con esta voz".',
   autoeval: [
     'Mi persona tiene una contradicción clara.',
     'Puedo describirla en una frase.',
     'Mi material existente suena a esa persona.',
-    'La ficha está actualizada en Mi personaje.',
+    'La ficha está actualizada en Mis personajes.',
     'Sé qué emociones manejo en escena (confesar, acusar, rendirme).'
   ],
   siguiente: 'Sesión 05: de chistes sueltos a bits con historia.'

@@ -31,7 +31,7 @@ check('T33-06 el import ancla sobre el contenido vivo', /STORE\.registrarUsoText
 
 /* ---------- 2. Checkboxes de Personalidad siempre marcables ---------- */
 check('T33-07 los rasgos nunca van desactivados', notebook.indexOf("(v ? '' : ' disabled')") === -1 && notebook.indexOf('data-rasgo=') !== -1);
-check('T33-08 el aviso (sin rellenar en Mi personaje) se conserva', notebook.indexOf('(sin rellenar en Mi personaje)') !== -1);
+check('T33-08 el aviso (sin rellenar en Mis personajes) se conserva', notebook.indexOf('(sin rellenar en Mis personajes)') !== -1);
 check('T33-09 marcar un rasgo lo guarda en el texto', notebook.indexOf("cb.addEventListener('change', function () { STORE.saveTexto(id, { personaRasgos: rasgosMarcados() }); });") !== -1);
 
 /* ---------- 3. Tests funcionales (import con Remate/Tag ya pastillado) ---------- */
