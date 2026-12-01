@@ -96,6 +96,9 @@
       jokewebs: [],
       buddy: {},
       buddyRecibido: null,
+      buddyJournal: [],
+      buddyBorrador: null,
+      buddyLast: null,
       cadena: [],
       rutas: {},
       rutasActivas: [],
@@ -878,6 +881,17 @@
     setBuddyRecibido: function (rec) { store.data.buddyRecibido = rec || null; store.scheduleSave(); },
     getBuddyRecibido: function () { return store.data.buddyRecibido || null; },
     clearBuddyRecibido: function () { store.data.buddyRecibido = null; store.scheduleSave(); },
+    buddyJournalAdd: function (entrada) {
+      if (!store.data.buddyJournal) store.data.buddyJournal = [];
+      store.data.buddyJournal.unshift(entrada);
+      if (store.data.buddyJournal.length > 100) store.data.buddyJournal.length = 100;
+      store.scheduleSave();
+    },
+    buddyJournalList: function () { return (store.data.buddyJournal || []).slice(); },
+    setBuddyBorrador: function (b) { store.data.buddyBorrador = b || null; store.scheduleSave(); },
+    getBuddyBorrador: function () { return store.data.buddyBorrador || null; },
+    setBuddyLast: function (l) { store.data.buddyLast = l || null; store.scheduleSave(); },
+    getBuddyLast: function () { return store.data.buddyLast || null; },
     importNRD: function (texto, frase) { return importNRD(texto, frase); },
     guardarPerfil: function (nombre) {
       var prev = store.data.perfil || {};
