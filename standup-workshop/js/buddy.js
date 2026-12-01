@@ -40,6 +40,7 @@
   B._packMsg = '';
   B._packObs = '';
   B._packFrase = '';
+  B._borrCargado = false;
 
   function norm(t) {
     return String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
@@ -105,6 +106,27 @@
     setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
   }
 
+  /* Brouillon auto : la selection du paquet et le message du taller survivent
+     a un rechargement, sans aucune action de l'utilisateur. */
+  function guardarBorradorPack() {
+    var b = window.STORE.getBuddyBorrador() || {};
+    b.packSel = B._packSel; b.packMsg = B._packMsg; b.packObs = B._packObs; b.packFrase = B._packFrase;
+    window.STORE.setBuddyBorrador(b);
+  }
+  function guardarBorradorTaller() {
+    if (!B._sel) return;
+    var b = window.STORE.getBuddyBorrador() || {};
+    b.tallerKey = entryKey(B._sel.tipo, B._sel.id);
+    b.ancla = B._ancla;
+    var v = B._view;
+    if (v) {
+      var m = v.querySelector('#buddy-dev-msg'); if (m) b.devMsg = m.value;
+      var o = v.querySelector('#buddy-dev-obs'); if (o) b.devObs = o.value;
+      var f = v.querySelector('#buddy-dev-frase'); if (f) b.devFrase = f.value;
+    }
+    window.STORE.setBuddyBorrador(b);
+  }
+
   /* Genera y descarga el paquete de vuelta y marca las tarjetas como enviadas. */
   function generarDevolucion(elementos, mensaje, observaciones, frase, nombre) {
     var paquete = {
@@ -121,6 +143,9 @@
       window.STORE.buddySave(entryKey(el.tipo, el.refId), e);
     });
     U.toast('Paquete de vuelta generado (' + elementos.length + ' elemento' + (elementos.length === 1 ? '' : 's') + '): copia, comentarios anclados, mensaje y original. Env\u00edale el archivo .nrd a la persona.');
+    window.STORE.buddyJournalAdd({ dir: 'enviado', fecha: U.nowISO(), n: elementos.length, elementos: elementos.map(function (el) { return { tipo: el.tipo, refId: el.refId, titulo: el.titulo }; }), mensaje: paquete.mensaje, observaciones: paquete.observaciones, cifrado: !!frase });
+    window.STORE.setBuddyBorrador(null);
+    B._borrCargado = false;
   }
 
   B.importar = function (texto, frase) {
@@ -152,6 +177,7 @@
         window.STORE.buddySave(entryKey(el.tipo, el.refId), entry);
       });
       window.STORE.setBuddyRecibido({ paquete: p, recibido: U.nowISO(), resueltas: {} });
+      window.STORE.buddyJournalAdd({ dir: 'recibido', fecha: U.nowISO(), n: p.elementos.length, elementos: p.elementos.map(function (el) { return { tipo: el.tipo, refId: el.refId, titulo: el.titulo }; }), mensaje: p.mensaje, observaciones: p.observaciones, cifrado: !!frase });
       B._rec = true;
       B._data = null;
       B._sel = null;
@@ -323,6 +349,39 @@
     var conteo = B.conteo();
     var hay = B._data && Object.keys(conteo).some(function (k) { return conteo[k] > 0; });
 
+    var borr = window.STORE.getBuddyBorrador();
+    if (borr && !B._borrCargado) {
+      B._packSel = borr.packSel || {};
+      B._packMsg = borr.packMsg || '';
+      B._packObs = borr.packObs || '';
+      B._packFrase = borr.packFrase || '';
+      B._borrCargado = true;
+    }
+    var last = window.STORE.getBuddyLast();
+    var continuar = '';
+    if (last && B._data) {
+      var lastIt = itemsDe(last.tipo, B._data).filter(function (x) { return x.id === last.id; })[0];
+      if (lastIt) continuar = '<button type="button" class="btn" data-buddy-continuar>' + EMOJI[last.tipo] + ' Continuar donde lo dejaste: ' + U.esc(tituloDe(last.tipo, lastIt)) + '</button><span class="muted">\u00faltimo taller: ' + U.esc(String(last.fecha || '').slice(0, 10)) + '</span>';
+    }
+    var jrn = window.STORE.buddyJournalList();
+    var jrnHTML = '';
+    if (jrn.length) {
+      jrnHTML = '<section class="section"><h3>\uD83D\uDCDC Historial de paquetes</h3><div class="section-body">' +
+        jrn.map(function (j, i) {
+          return '<div class="buddy-jrn-item" data-buddy-jrn="' + i + '">' +
+            '<span class="buddy-jrn-dir ' + (j.dir === 'enviado' ? 'out' : 'in') + '">' + (j.dir === 'enviado' ? '\u2197 enviado' : '\u2193 recibido') + '</span>' +
+            '<span class="buddy-jrn-fecha">' + U.esc(String(j.fecha || '').slice(0, 10)) + '</span>' +
+            '<span class="buddy-jrn-n">' + j.n + ' elemento' + (j.n === 1 ? '' : 's') + '</span>' +
+            (j.cifrado ? '<span class="chip">\uD83D\uDD10</span>' : '') +
+            '</div>' +
+            '<div class="buddy-jrn-det" id="buddy-jrn-det-' + i + '" hidden>' +
+            '<p>' + (j.elementos || []).map(function (el) { return (EMOJI[el.tipo] || '') + ' ' + U.esc(el.titulo || el.refId); }).join(' \u00b7 ') + '</p>' +
+            (j.mensaje ? '<p class="muted">Mensaje: ' + U.esc(j.mensaje) + '</p>' : '') +
+            (j.observaciones ? '<p class="muted">Observaciones: ' + U.esc(j.observaciones) + '</p>' : '') +
+            '</div>';
+        }).join('') + '</div></section>';
+    }
+
     var grupos = '';
     if (hay) {
       var nSel = Object.keys(B._packSel).length;
@@ -357,6 +416,7 @@
       '<header class="page-head"><p class="page-kicker">Cuaderno</p><h2>Comedy Buddy</h2>' +
       '<p class="page-sub">Abre el perfil .nrd de otro comediante (o tu propia copia) y trabaja encima: el original queda a la izquierda, tu copia a la derecha con los cambios resaltados, y nada entra en tu cuaderno sin que lo decidas. Para probar, abre el archivo <code>perfil-ejemplo.nrd</code> incluido en el taller.</p></header>' +
       '<div class="buddy-nanard buddy-nanard-intro">\uD83E\uDDBE <strong>Nanard te presenta el taller:</strong> ' + NANARD_LISTA + '</div>' +
+      (continuar ? '<div class="buddy-continuar">' + continuar + '</div>' : '') +
       (B._aviso ? '<div class="section"><div class="section-body"><p class="chip st-archivado">' + U.esc(B._aviso) + '</p></div></div>' : '') +
       (B._msg ? '<p class="muted" id="buddy-msg">' + U.esc(B._msg) + '</p>' : '') +
       (rec ? '<section class="section"><h3>\uD83D\uDCE5 Cambios recibidos</h3><div class="section-body"><p class="muted">Paquete de vuelta recibido el ' + U.esc(String(rec.recibido || '').slice(0, 10)) + ' \u00b7 ' + recibidoPendientes() + ' elemento(s) con cambios propuestos por revisar.</p><button type="button" class="btn" data-buddy-rec-abrir>Ver los cambios recibidos</button></div></section>' : '') +
@@ -368,7 +428,8 @@
       (hay ? '<p class="muted">' + Object.keys(PLURAL).filter(function (t) { return conteo[t]; }).map(function (t) { return conteo[t] + ' ' + NOMBRE[t].toLowerCase() + (conteo[t] === 1 ? '' : 's'); }).join(' \u00b7 ') + ' detectados en el perfil.</p>' : '') +
       '</div></section>' +
       (hay ? '<section class="section"><h3>2 \u00b7 Elige qu\u00e9 trabajar</h3><div class="section-body">' + barPack + grupos + '</div></section>'
-           : '<section class="section"><h3>2 \u00b7 Elige qu\u00e9 trabajar</h3><div class="section-body"><p class="muted">Importa un perfil .nrd para ver aqu\u00ed sus ideas, chistes, bits y textos, detectados autom\u00e1ticamente.</p></div></section>');
+           : '<section class="section"><h3>2 \u00b7 Elige qu\u00e9 trabajar</h3><div class="section-body"><p class="muted">Importa un perfil .nrd para ver aqu\u00ed sus ideas, chistes, bits y textos, detectados autom\u00e1ticamente.</p></div></section>') +
+      jrnHTML;
 
     var file = view.querySelector('#buddy-file');
     file.addEventListener('change', function () {
@@ -386,10 +447,22 @@
     });
     var recBtn = view.querySelector('[data-buddy-rec-abrir]');
     if (recBtn) recBtn.addEventListener('click', function () { B._rec = true; B.render(view); });
+    var contBtn = view.querySelector('[data-buddy-continuar]');
+    if (contBtn) contBtn.addEventListener('click', function () {
+      B._sel = { tipo: last.tipo, id: last.id };
+      B.render(view);
+    });
+    view.querySelectorAll('[data-buddy-jrn]').forEach(function (row) {
+      row.addEventListener('click', function () {
+        var det = view.querySelector('#buddy-jrn-det-' + row.getAttribute('data-buddy-jrn'));
+        if (det) det.hidden = !det.hidden;
+      });
+    });
     view.querySelectorAll('[data-buddy-pack]').forEach(function (cb) {
       cb.addEventListener('change', function () {
         var clave = cb.getAttribute('data-buddy-pack');
         if (cb.checked) B._packSel[clave] = true; else delete B._packSel[clave];
+        guardarBorradorPack();
         B.render(view);
       });
     });
@@ -397,7 +470,7 @@
       var inp = view.querySelector(par[0]);
       if (!inp) return;
       inp.value = B[par[1]] || '';
-      inp.addEventListener('input', function () { B[par[1]] = inp.value; });
+      inp.addEventListener('input', function () { B[par[1]] = inp.value; guardarBorradorPack(); });
     });
     var genBtn = view.querySelector('[data-buddy-pack-gen]');
     if (genBtn) genBtn.addEventListener('click', function () {
@@ -414,11 +487,12 @@
       B.render(view);
     });
     var limBtn = view.querySelector('[data-buddy-pack-limpiar]');
-    if (limBtn) limBtn.addEventListener('click', function () { B._packSel = {}; B.render(view); });
+    if (limBtn) limBtn.addEventListener('click', function () { B._packSel = {}; guardarBorradorPack(); B.render(view); });
     view.querySelectorAll('[data-buddy-abrir]').forEach(function (b) {
       b.addEventListener('click', function () {
         var parts = b.getAttribute('data-buddy-abrir').split(':');
         B._sel = { tipo: parts[0], id: parts[1] };
+        window.STORE.setBuddyLast({ tipo: parts[0], id: parts[1], fecha: U.nowISO() });
         B.render(view);
       });
     });
@@ -544,12 +618,13 @@
         return;
       }
       B._ancla = elegido;
+      guardarBorradorTaller();
       B.render(view);
       var inp1 = view.querySelector('#buddy-com-txt');
       if (inp1) inp1.focus();
     });
     var anclaX = view.querySelector('[data-buddy-ancla-x]');
-    if (anclaX) anclaX.addEventListener('click', function () { B._ancla = null; B.render(view); });
+    if (anclaX) anclaX.addEventListener('click', function () { B._ancla = null; guardarBorradorTaller(); B.render(view); });
     view.querySelector('[data-buddy-com-add]').addEventListener('click', function () {
       var inp = view.querySelector('#buddy-com-txt');
       var txt = inp.value.trim();
@@ -574,7 +649,7 @@
     var inpEnter = view.querySelector('#buddy-com-txt');
     if (inpEnter) inpEnter.addEventListener('keydown', function (ev) {
       if (ev.key === 'Enter') { ev.preventDefault(); view.querySelector('[data-buddy-com-add]').click(); }
-      if (ev.key === 'Escape' && B._ancla) { B._ancla = null; B.render(view); var inp3 = view.querySelector('#buddy-com-txt'); if (inp3) inp3.focus(); }
+      if (ev.key === 'Escape' && B._ancla) { B._ancla = null; guardarBorradorTaller(); B.render(view); var inp3 = view.querySelector('#buddy-com-txt'); if (inp3) inp3.focus(); }
     });
     view.querySelectorAll('[data-buddy-com-toggle]').forEach(function (b) {
       b.addEventListener('click', function () {
@@ -612,6 +687,17 @@
       generarDevolucion([el], msgIn ? msgIn.value : '', obsIn ? obsIn.value : '', frIn ? frIn.value : '');
       B.render(view);
     });
+    ['#buddy-dev-msg', '#buddy-dev-obs', '#buddy-dev-frase'].forEach(function (sel) {
+      var inp = view.querySelector(sel);
+      if (inp) inp.addEventListener('input', guardarBorradorTaller);
+    });
+    var borrT = window.STORE.getBuddyBorrador();
+    if (borrT && borrT.tallerKey === entryKey(tipo, it.id)) {
+      if (borrT.ancla) B._ancla = borrT.ancla;
+      var dm = view.querySelector('#buddy-dev-msg'); if (dm) dm.value = borrT.devMsg || '';
+      var dbs = view.querySelector('#buddy-dev-obs'); if (dbs) dbs.value = borrT.devObs || '';
+      var dfz = view.querySelector('#buddy-dev-frase'); if (dfz) dfz.value = borrT.devFrase || '';
+    }
   }
 
   /* Un elemento propuesto solo cambia algo si algun campo de la copia difiere del original. */
