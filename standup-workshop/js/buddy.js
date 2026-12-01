@@ -33,6 +33,10 @@
   B._ancla = null;
   B._rec = false;
   B._prev = {};
+  B._packSel = {};
+  B._packMsg = '';
+  B._packObs = '';
+  B._packFrase = '';
 
   function norm(t) {
     return String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
@@ -75,6 +79,47 @@
     return rec.paquete.elementos.filter(function (_, i) { return !res[i]; }).length;
   }
 
+  /* Construye el elemento exportable de un elemento del perfil (copia actual
+     incluida) para el paquete de vuelta, sea del taller o de la seleccion. */
+  function elementoDe(tipo, id) {
+    var it = itemsDe(tipo, B._data).filter(function (x) { return x.id === id; })[0];
+    if (!it) return null;
+    var e = entrada(tipo, id);
+    var el = { tipo: tipo, refId: id, titulo: tituloDe(tipo, it), original: {}, copia: copiaActual(tipo, it), comentarios: (e && e.comentarios) || [] };
+    CAMPOS[tipo].forEach(function (c) { el.original[c.k] = textoCampo(it, c.k); });
+    return el;
+  }
+
+  function descargarNRD(json, nombre) {
+    var blob = new Blob([json], { type: 'application/json' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = nombre;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+  }
+
+  /* Genera y descarga el paquete de vuelta y marca las tarjetas como enviadas. */
+  function generarDevolucion(elementos, mensaje, observaciones, frase, nombre) {
+    var paquete = {
+      generado: U.nowISO(),
+      mensaje: String(mensaje || '').trim(),
+      observaciones: String(observaciones || '').trim(),
+      elementos: elementos
+    };
+    var json = window.STORE.exportDevolucion(paquete, frase || '');
+    descargarNRD(json, (nombre || 'devolucion') + '-' + elementos.length + 'elem-' + (window.STORE.isoDayLocal ? window.STORE.isoDayLocal() : '') + '.nrd');
+    elementos.forEach(function (el) {
+      var e = entrada(el.tipo, el.refId) || { tipo: el.tipo, refId: el.refId, titulo: el.titulo, comentarios: [], creado: U.nowISO(), origen: {}, campos: {} };
+      e.enviado = U.nowISO();
+      window.STORE.buddySave(entryKey(el.tipo, el.refId), e);
+    });
+    U.toast('Paquete de vuelta generado (' + elementos.length + ' elemento' + (elementos.length === 1 ? '' : 's') + '): copia, comentarios anclados, mensaje y original. Env\u00edale el archivo .nrd a la persona.');
+  }
+
   B.importar = function (texto, frase) {
     var peek = window.STORE.peekNRD(texto, frase);
     if (peek.ok && peek.formato === 'nanard-devolucion') {
@@ -94,6 +139,15 @@
       }
       p.elementos = validos;
       if (ilegibles) p.ilegibles = ilegibles;
+      p.elementos.forEach(function (el) {
+        var entry = entrada(el.tipo, el.refId);
+        if (!entry || !entry.comentarios || !entry.comentarios.length) return;
+        (el.comentarios || []).forEach(function (inc, i) {
+          var c = entry.comentarios[i];
+          if (c && c.texto === inc.texto && inc.respuesta && !c.respuesta) c.respuesta = inc.respuesta;
+        });
+        window.STORE.buddySave(entryKey(el.tipo, el.refId), entry);
+      });
       window.STORE.setBuddyRecibido({ paquete: p, recibido: U.nowISO(), resueltas: {} });
       B._rec = true;
       B._data = null;
@@ -167,14 +221,14 @@
       if (c.campo !== campo || !c.cita) return;
       var a = anclaViva(c, s);
       if (!a.ok) return;
-      rango.push({ d: a.desde, h: a.hasta, idx: idx });
+      rango.push({ d: a.desde, h: a.hasta, idx: idx, hecho: comentarios[idx].hecho });
     });
     rango.sort(function (a, b) { return a.d - b.d || a.h - b.h; });
     var limpio = [], last = -1;
     rango.forEach(function (r) { if (r.d >= last) { limpio.push(r); last = r.h; } });
     var out = '', pos = 0;
     limpio.forEach(function (r) {
-      out += U.esc(s.slice(pos, r.d)) + '<mark class="buddy-anchor" data-buddy-ir="' + r.idx + '">' + U.esc(s.slice(r.d, r.h)) + '</mark>';
+      out += U.esc(s.slice(pos, r.d)) + '<mark class="buddy-anchor' + (r.hecho ? ' buddy-anchor-hecho' : '') + '" data-buddy-ir="' + r.idx + '">' + U.esc(s.slice(r.d, r.h)) + '</mark>';
       pos = r.h;
     });
     out += U.esc(s.slice(pos));
@@ -202,22 +256,22 @@
     return e;
   }
 
-  function enviarACuaderno(tipo, it, campos) {
+  function enviarACuaderno(tipo, it, campos, estadoCreacion) {
     var existente = enCuaderno(tipo, it.id);
     var titulo = tituloDe(tipo, it);
     var nuevo = null;
     if (tipo === 'texto') {
       if (existente) { window.STORE.saveTexto(it.id, { contenido: campos.contenido }); return 'actualizado'; }
-      nuevo = window.STORE.addTexto({ titulo: titulo, contenido: campos.contenido, estado: 'En desarrollo' });
+      nuevo = window.STORE.addTexto({ titulo: titulo, contenido: campos.contenido, estado: estadoCreacion || 'En desarrollo' });
     } else if (tipo === 'bit') {
       if (existente) { window.STORE.updateBit(it.id, { texto: campos.texto }); return 'actualizado'; }
-      nuevo = window.STORE.addBit({ titulo: titulo, texto: campos.texto, estado: 'En desarrollo' });
+      nuevo = window.STORE.addBit({ titulo: titulo, texto: campos.texto, estado: estadoCreacion || 'En desarrollo' });
     } else if (tipo === 'chiste') {
       if (existente) { window.STORE.updateChiste(it.id, { setup: campos.setup, punchline: campos.punchline }); return 'actualizado'; }
-      nuevo = window.STORE.addChiste({ premisa: titulo, setup: campos.setup, punchline: campos.punchline, estado: 'En desarrollo' });
+      nuevo = window.STORE.addChiste({ premisa: titulo, setup: campos.setup, punchline: campos.punchline, estado: estadoCreacion || 'En desarrollo' });
     } else {
       if (existente) { window.STORE.updateIdea(it.id, { idea: campos.idea }); return 'actualizado'; }
-      nuevo = window.STORE.addIdea({ titulo: titulo, idea: campos.idea, estado: 'En desarrollo' });
+      nuevo = window.STORE.addIdea({ titulo: titulo, idea: campos.idea, estado: estadoCreacion || 'En desarrollo' });
     }
     if (nuevo && it.id && !enCuaderno(tipo, it.id)) {
       nuevo.id = it.id;
@@ -248,6 +302,13 @@
 
     var grupos = '';
     if (hay) {
+      var nSel = Object.keys(B._packSel).length;
+      var barPack = '<div class="esc-actions buddy-pack-bar"><span id="buddy-pack-count">' + nSel + ' elemento(s) marcados para el paquete</span>' +
+        '<input id="buddy-pack-msg" type="text" placeholder="Mensaje para la persona (opcional)">' +
+        '<input id="buddy-pack-obs" type="text" placeholder="Observaciones generales (opcional)">' +
+        '<input id="buddy-pack-frase" type="password" placeholder="Frase contrase\u00f1a (opcional)">' +
+        '<button type="button" class="btn" data-buddy-pack-gen' + (nSel ? '' : ' disabled') + '>\uD83D\uDCE6 Paquete de vuelta de la selecci\u00f3n (.nrd)</button>' +
+        '<button type="button" class="btn btn-ghost" data-buddy-pack-limpiar' + (nSel ? '' : ' disabled') + '>Quitar selecci\u00f3n</button></div>';
       grupos = Object.keys(PLURAL).map(function (tipo) {
         var items = itemsDe(tipo, B._data);
         if (!items.length) return '';
@@ -256,6 +317,7 @@
           var e = entrada(tipo, it.id);
           var estadoCopia = estadoDeCopia(tipo, it, e);
           return '<div class="esc-fila">' +
+            '<input type="checkbox" class="esc-check" data-buddy-pack="' + tipo + ':' + it.id + '"' + (B._packSel[tipo + ':' + it.id] ? ' checked' : '') + '>' +
             '<span aria-hidden="true">' + EMOJI[tipo] + '</span>' +
             '<span class="esc-tit">' + U.esc(tituloDe(tipo, it)) + '</span>' +
             (enCarnet ? '<span class="chip buddy-badge">\u2713 ya est\u00e1 en tu cuaderno</span>' : '<span class="chip">material del perfil</span>') +
@@ -281,7 +343,7 @@
       '</div>' +
       (hay ? '<p class="muted">' + Object.keys(PLURAL).filter(function (t) { return conteo[t]; }).map(function (t) { return conteo[t] + ' ' + NOMBRE[t].toLowerCase() + (conteo[t] === 1 ? '' : 's'); }).join(' \u00b7 ') + ' detectados en el perfil.</p>' : '') +
       '</div></section>' +
-      (hay ? '<section class="section"><h3>2 \u00b7 Elige qu\u00e9 trabajar</h3><div class="section-body">' + grupos + '</div></section>'
+      (hay ? '<section class="section"><h3>2 \u00b7 Elige qu\u00e9 trabajar</h3><div class="section-body">' + barPack + grupos + '</div></section>'
            : '<section class="section"><h3>2 \u00b7 Elige qu\u00e9 trabajar</h3><div class="section-body"><p class="muted">Importa un perfil .nrd para ver aqu\u00ed sus ideas, chistes, bits y textos, detectados autom\u00e1ticamente.</p></div></section>');
 
     var file = view.querySelector('#buddy-file');
@@ -300,6 +362,35 @@
     });
     var recBtn = view.querySelector('[data-buddy-rec-abrir]');
     if (recBtn) recBtn.addEventListener('click', function () { B._rec = true; B.render(view); });
+    view.querySelectorAll('[data-buddy-pack]').forEach(function (cb) {
+      cb.addEventListener('change', function () {
+        var clave = cb.getAttribute('data-buddy-pack');
+        if (cb.checked) B._packSel[clave] = true; else delete B._packSel[clave];
+        B.render(view);
+      });
+    });
+    [['#buddy-pack-msg', '_packMsg'], ['#buddy-pack-obs', '_packObs'], ['#buddy-pack-frase', '_packFrase']].forEach(function (par) {
+      var inp = view.querySelector(par[0]);
+      if (!inp) return;
+      inp.value = B[par[1]] || '';
+      inp.addEventListener('input', function () { B[par[1]] = inp.value; });
+    });
+    var genBtn = view.querySelector('[data-buddy-pack-gen]');
+    if (genBtn) genBtn.addEventListener('click', function () {
+      var elementos = Object.keys(B._packSel).map(function (clave) {
+        var parts = clave.split(':');
+        return elementoDe(parts[0], parts[1]);
+      }).filter(Boolean);
+      if (!elementos.length) { U.toast('Marca al menos un elemento con su casilla.', 'err'); return; }
+      var mIn = view.querySelector('#buddy-pack-msg');
+      var oIn = view.querySelector('#buddy-pack-obs');
+      var fIn = view.querySelector('#buddy-pack-frase');
+      generarDevolucion(elementos, mIn ? mIn.value : B._packMsg, oIn ? oIn.value : B._packObs, fIn ? fIn.value : B._packFrase);
+      B._packSel = {}; B._packMsg = ''; B._packObs = ''; B._packFrase = '';
+      B.render(view);
+    });
+    var limBtn = view.querySelector('[data-buddy-pack-limpiar]');
+    if (limBtn) limBtn.addEventListener('click', function () { B._packSel = {}; B.render(view); });
     view.querySelectorAll('[data-buddy-abrir]').forEach(function (b) {
       b.addEventListener('click', function () {
         var parts = b.getAttribute('data-buddy-abrir').split(':');
@@ -340,6 +431,7 @@
             '<span class="buddy-com-txt">' + U.esc(c.texto) + ' <em class="muted">\u00b7 ' + U.esc(String(c.fecha || '').slice(0, 10)) + '</em>' +
             (c.cita ? '<em class="buddy-com-cita">\u00ab' + U.esc(String(c.cita).slice(0, 160)) + '\u00bb</em>' : '') +
             (c.cita && c.campo && campos[c.campo] !== undefined && !anclaViva(c, campos[c.campo]).ok ? '<em class="buddy-com-cita buddy-ancla-perdida">\u26a0 la cita ya no est\u00e1 en el texto (pasaje modificado o eliminado)</em>' : '') +
+            (c.respuesta ? '<em class="buddy-com-resp">\u21a9 respuesta: ' + U.esc(c.respuesta) + '</em>' : '') +
             '</span>' +
             '</div>';
         }).join('')
@@ -373,6 +465,7 @@
         '<div class="form-grid">' +
         '<label>Mensaje para la persona<textarea id="buddy-dev-msg" rows="3" placeholder="Ej: te he recortado el arranque y marcado d\u00f3nde el remate llega tarde."></textarea></label>' +
         '<label>Observaciones generales<textarea id="buddy-dev-obs" rows="3" placeholder="Ej: el ritmo sube bien, falta trabajar las pausas."></textarea></label>' +
+        '<label>Frase contrase\u00f1a (opcional)<input id="buddy-dev-frase" type="password" placeholder="D\u00e9jalo vac\u00edo para enviarlo sin cifrar"></label>' +
         '</div>' +
         '<button type="button" class="btn" data-buddy-dev>\uD83D\uDCE6 Generar paquete de vuelta (.nrd)</button>' +
         '</div></section>';
@@ -475,26 +568,8 @@
       CAMPOS[tipo].forEach(function (c) { el.original[c.k] = textoCampo(it, c.k); });
       var msgIn = view.querySelector('#buddy-dev-msg');
       var obsIn = view.querySelector('#buddy-dev-obs');
-      var paquete = {
-        generado: U.nowISO(),
-        mensaje: msgIn ? msgIn.value.trim() : '',
-        observaciones: obsIn ? obsIn.value.trim() : '',
-        elementos: [el]
-      };
-      var json = window.STORE.exportDevolucion(paquete, '');
-      var slug = tituloDe(tipo, it).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40) || 'elemento';
-      var blob = new Blob([json], { type: 'application/json' });
-      var url = URL.createObjectURL(blob);
-      var a = document.createElement('a');
-      a.href = url;
-      a.download = 'devolucion-' + slug + '-' + (window.STORE.isoDayLocal ? window.STORE.isoDayLocal() : '') + '.nrd';
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
-      e2.enviado = U.nowISO();
-      window.STORE.buddySave(entryKey(tipo, it.id), e2);
-      U.toast('Paquete de vuelta generado: tu copia, tus comentarios anclados, tu mensaje y el original. Env\u00edale el archivo .nrd a la persona.');
+      var frIn = view.querySelector('#buddy-dev-frase');
+      generarDevolucion([el], msgIn ? msgIn.value : '', obsIn ? obsIn.value : '', frIn ? frIn.value : '');
       B.render(view);
     });
   }
@@ -525,10 +600,12 @@
         return '<div class="buddy-panel"><h4>' + U.esc(c.etiqueta) + '</h4>' + diffHTML(orig, copia) + '</div>';
       }).join('');
       var coms = (el.comentarios || []).length
-        ? '<div class="buddy-com"><h4>Comentarios del autor</h4>' + el.comentarios.map(function (c) {
+        ? '<div class="buddy-com"><h4>Comentarios del autor</h4>' + el.comentarios.map(function (c, ci) {
             return '<div class="buddy-com-item' + (c.hecho ? ' hecho' : '') + '"><span class="buddy-com-txt">' + U.esc(c.texto) +
+              ' <em class="muted">\u00b7 ' + (c.hecho ? '\u2713 tratado' : '\u25cb a tratar') + '</em>' +
               (c.cita ? '<em class="buddy-com-cita">\u00ab' + U.esc(String(c.cita).slice(0, 160)) + '\u00bb</em>' : '') +
-              '</span></div>';
+              (c.respuesta ? '<em class="buddy-com-resp">\u21a9 respuesta: ' + U.esc(c.respuesta) + '</em>' : '') +
+              '</span><div class="buddy-resp"><input type="text" placeholder="Responder a este comentario..." value="' + U.esc(c.respuesta || '') + '" data-buddy-resp-in="' + idx + ':' + ci + '"><button type="button" class="btn btn-sm btn-ghost" data-buddy-resp-save="' + idx + ':' + ci + '">Guardar respuesta</button></div></div>';
           }).join('') + '</div>'
         : '';
       return '<div class="buddy-rec-item' + (estado ? ' resuelto' : '') + '">' +
@@ -554,6 +631,7 @@
       filas +
       '<div class="nb-actions">' +
       (quedan ? '<button type="button" class="btn" data-buddy-rec-todo>\u2705 Aceptar todo (' + quedan + ')</button>' : '') +
+      '<button type="button" class="btn btn-ghost" data-buddy-rec-contrap>\u21a9 Responder con un contra-paquete (.nrd)</button>' +
       '<button type="button" class="btn btn-ghost" data-buddy-rec-volver>\u2190 Volver a Comedy Buddy</button>' +
       (!quedan ? '<button type="button" class="btn btn-ghost" data-buddy-rec-limpiar>\uD83D\uDDD1 Archivar el paquete revisado</button>' : '') +
       '</div>';
@@ -565,7 +643,7 @@
       if (decision === 'ok') {
         var el = r.paquete.elementos[idx];
         if (cambiosReales(el)) {
-          enviarACuaderno(el.tipo, { id: el.refId, titulo: el.titulo, premisa: el.titulo }, el.copia || {});
+          enviarACuaderno(el.tipo, { id: el.refId, titulo: el.titulo, premisa: el.titulo }, el.copia || {}, 'Propuesto por Buddy');
           U.toast('Cambios aplicados a tu cuaderno (sin duplicar).');
         } else {
           U.toast('Sin cambios que aplicar: la copia es igual al original.');
@@ -583,6 +661,34 @@
     view.querySelectorAll('[data-buddy-rec-no]').forEach(function (b) {
       b.addEventListener('click', function () { resolver(Number(b.getAttribute('data-buddy-rec-no')), 'no'); });
     });
+    view.querySelectorAll('[data-buddy-resp-save]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var parts = b.getAttribute('data-buddy-resp-save').split(':');
+        var r = window.STORE.getBuddyRecibido();
+        if (!r || !r.paquete) return;
+        var el = r.paquete.elementos[Number(parts[0])];
+        var com = el && (el.comentarios || [])[Number(parts[1])];
+        if (!com) return;
+        var inp = view.querySelector('[data-buddy-resp-in="' + parts[0] + ':' + parts[1] + '"]');
+        com.respuesta = inp ? inp.value.trim() : '';
+        window.STORE.setBuddyRecibido(r);
+        U.toast(com.respuesta ? 'Respuesta guardada: viajara en el contra-paquete.' : 'Respuesta borrada.');
+        renderRecibidos(view);
+      });
+    });
+    var cpBtn = view.querySelector('[data-buddy-rec-contrap]');
+    if (cpBtn) cpBtn.addEventListener('click', function () {
+      var r = window.STORE.getBuddyRecibido();
+      if (!r || !r.paquete) return;
+      var conResp = [];
+      r.paquete.elementos.forEach(function (el) {
+        var coms = (el.comentarios || []).filter(function (c) { return c.respuesta && c.respuesta.trim(); });
+        if (!coms.length) return;
+        conResp.push({ tipo: el.tipo, refId: el.refId, titulo: el.titulo, original: el.copia || el.original || {}, copia: el.copia || el.original || {}, comentarios: coms });
+      });
+      if (!conResp.length) { U.toast('Escribe al menos una respuesta antes de generar el contra-paquete.', 'err'); return; }
+      generarDevolucion(conResp, '', 'Contra-paquete: respuestas de la persona a tus comentarios.', '', 'contrapaquete');
+    });
     var todo = view.querySelector('[data-buddy-rec-todo]');
     if (todo) todo.addEventListener('click', function () {
       var r = window.STORE.getBuddyRecibido();
@@ -591,7 +697,7 @@
       var aplicados = 0;
       r.paquete.elementos.forEach(function (el, idx) {
         if (r.resueltas[idx]) return;
-        if (cambiosReales(el)) { enviarACuaderno(el.tipo, { id: el.refId, titulo: el.titulo, premisa: el.titulo }, el.copia || {}); aplicados++; }
+        if (cambiosReales(el)) { enviarACuaderno(el.tipo, { id: el.refId, titulo: el.titulo, premisa: el.titulo }, el.copia || {}, 'Propuesto por Buddy'); aplicados++; }
         r.resueltas[idx] = 'aceptado';
       });
       window.STORE.setBuddyRecibido(r);
