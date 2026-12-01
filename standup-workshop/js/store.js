@@ -826,6 +826,26 @@
       return JSON.stringify(store.data, null, 2);
     },
     exportNRD: function (frase) { return exportNRD(frase); },
+    exportEscritos: function (seleccion, frase) {
+      var mapa = { texto: 'textos', bit: 'bits', chiste: 'chistes', idea: 'ideas' };
+      var sub = { ejercicios: {}, ideas: [], chistes: [], bits: [], textos: [], progreso: {}, favoritos: {} };
+      (seleccion || []).forEach(function (s) {
+        var clave = mapa[s.tipo];
+        var arr = clave ? store.data[clave] : null;
+        if (!arr) return;
+        var it = arr.find(function (x) { return x.id === s.id; });
+        if (it) sub[clave].push(it);
+      });
+      var env = {
+        formato: 'nanard-perfil',
+        v: 1,
+        cifrado: !!frase,
+        nombre: 'Escritos compartidos',
+        fecha: store.isoDayLocal(),
+        datos: b64u(xorCad(JSON.stringify(sub), frase || ''))
+      };
+      return JSON.stringify(env, null, 2);
+    },
     importNRD: function (texto, frase) { return importNRD(texto, frase); },
     guardarPerfil: function (nombre) {
       var prev = store.data.perfil || {};
