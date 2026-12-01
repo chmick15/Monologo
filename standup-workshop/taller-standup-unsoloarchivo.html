@@ -20,6 +20,7 @@
   --ink: #2e2b26;
   --ink-soft: #5b554a;
   --ink-faint: #8a8272;
+  --muted: var(--ink-faint);
   --accent: #663399;
   --accent-soft: #efe6f7;
   --accent-line: #c9b3de;
@@ -342,7 +343,7 @@ details.expander > .expander-body { padding: .7rem 1rem; }
 .diff-new { background: #e9f4ee; }
 
 .toast {
-  position: fixed; left: 50%; transform: translateX(-50%); bottom: 1.4rem; z-index: 60;
+  position: fixed; left: 50%; transform: translateX(-50%); bottom: 1.4rem; z-index: 75;
   background: var(--ink); color: #f5f1e8; padding: .6rem 1.2rem; border-radius: 99px;
   font-size: .88rem; box-shadow: 0 6px 18px rgba(0,0,0,.25);
 }
@@ -638,7 +639,7 @@ body.mode-study .only-practice { display: block; }
 }
 .nb-dl dt { color: var(--ink-faint); font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; padding-top: .15rem; }
 .nb-dl dd { margin: 0; overflow-wrap: anywhere; }
-.bit-texto { white-space: pre-wrap; background: var(--bg-inset); border-radius: 8px; padding: .7rem .9rem; font-size: .88rem; margin: .5rem 0; }
+.bit-texto { white-space: pre-wrap; background: var(--bg-inset); border-radius: 8px; padding: .7rem .9rem; font-size: .88rem; margin: .5rem 0; overflow-wrap: anywhere; }
 .nb-actions { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .8rem; padding-top: .7rem; border-top: 1px dashed var(--line); }
 .edit-zone { margin-top: .8rem; padding: .9rem; background: var(--bg-inset); border-radius: 8px; }
 .edit-zone h5 { margin: 0 0 .6rem; font-size: .85rem; text-transform: uppercase; letter-spacing: .07em; color: var(--ink-faint); }
@@ -673,8 +674,7 @@ body.mode-study .only-practice { display: block; }
 .rec-bar { display: flex; align-items: center; gap: .5rem; }
 .rec-bar .progress-track { flex: 1 1 auto; }
 .rec-dato { font-size: .82rem; color: var(--ink-soft); text-align: right; white-space: nowrap; }
-.stat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: .7rem; margin: .9rem 0; }
-@media (min-width: 640px) { .stat-grid { grid-template-columns: repeat(4, 1fr); } }
+.stat-grid { display: grid; gap: .7rem; margin: .9rem 0; }
 .stat {
   background: var(--bg-inset); border-radius: 8px; padding: .8rem .9rem; text-align: center;
 }
@@ -1067,7 +1067,7 @@ body.tema-oscuro .stat-card { background: var(--bg-card); border-color: var(--li
 .brand-mark { display: inline-flex; align-items: center; }
 
 /* ---------- Nanard, compañero de taller ---------- */
-.nanard-root { position: fixed; left: 1rem; bottom: 1rem; z-index: 60; }
+.nanard-root { position: fixed; left: 1rem; bottom: 1rem; z-index: 75; }
 .nanard-bubble {
   display: inline-flex; align-items: center; justify-content: center;
   width: 46px; height: 46px; border-radius: 50%;
@@ -1182,6 +1182,8 @@ body.tema-oscuro .nanard-bubble { background: var(--bg-card); }
 .page-sub { margin: .25rem 0 0; line-height: 1.6; }
 main .muted { line-height: 1.55; }
 .item-row { padding: .5rem .2rem; }
+.item-main { display: flex; flex-wrap: wrap; gap: .2rem .5rem; align-items: baseline; min-width: 0; }
+.item-main a { overflow-wrap: anywhere; }
 .nb-actions { margin: .6rem 0; }
 
 /* ===== Turno 15: reutilización de material, estructura del texto ===== */
@@ -1292,6 +1294,8 @@ body.tema-oscuro .vista-final { background: var(--bg-card, rgba(255, 255, 255, .
 .lej-ej:hover { border-color: var(--accent); color: var(--accent); }
 .ex-leccion { margin: 2px 0 8px; font-size: .88rem; }
 .ex-leccion a { color: var(--accent); text-decoration: none; border-bottom: 1px dotted var(--accent); }
+.leccion-ok > summary { opacity: .72; }
+.leccion-ok > summary::after { content: ' \2713'; color: var(--ok); font-weight: 700; }
 .mod-rutas { margin: 4px 0 8px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 .mod-ruta-chip { border-color: var(--accent); }
 
@@ -1486,8 +1490,7 @@ fieldset.origen-box.sub { margin: 1rem 0; }
 fieldset.origen-box.sub > legend { font-size: .84rem; }
 .form-grid > * { min-width: 0; }
 .form-grid input, .form-grid select, .form-grid textarea, .nb-form input, .nb-form select, .nb-form textarea { max-width: 100%; min-width: 0; }
-.form-grid select { width: 100%; }
-.bit-checks { grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr)); }
+
 .radio-row { display: flex; flex-wrap: wrap; gap: .4rem 1.1rem; margin: .3rem 0 .6rem; }
 .radio-row label, .check-label { display: inline-flex; align-items: center; gap: .35rem; }
 
@@ -1744,7 +1747,7 @@ body.tema-oscuro .etq-chip.etq-add.on { color: #10130d; font-weight: 600; }
 
 .rt-next { margin: .5rem 0 0; }
 
-.bit-checks { display: grid; gap: .5rem; margin: .4rem 0; }
+.bit-checks { margin: .4rem 0; }
 .bit-check { display: flex; gap: .6rem; align-items: flex-start; border: 1px solid var(--line); border-radius: 10px; padding: .55rem .7rem; cursor: pointer; background: var(--bg-card); }
 .bit-check:hover { border-color: var(--accent); }
 .bit-check-body { display: flex; flex-wrap: wrap; gap: .3rem .5rem; align-items: center; }
@@ -1754,7 +1757,7 @@ body.tema-oscuro .etq-chip.etq-add.on { color: #10130d; font-weight: 600; }
 .comp-cab { display: flex; align-items: center; gap: .45rem; flex-wrap: wrap; margin-bottom: .3rem; }
 .comp-cab .estr-num { font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
 .comp-select { width: auto; max-width: 13rem; margin: 0; font-size: .72rem; padding: .12rem .3rem; }
-.comp-txt { display: block; color: var(--ink); line-height: 1.55; }
+.comp-txt { display: block; color: var(--ink); line-height: 1.55; overflow-wrap: anywhere; }
 .comp-p { margin: 0; padding: .45rem .6rem; border-radius: 8px; background: var(--bg-card); border: 1px solid var(--line); }
 .comp-p-remate { border-left: 4px solid #c62828; }
 .comp-p-remate .comp-txt { font-weight: 700; }
@@ -1879,7 +1882,7 @@ body.tema-oscuro .nanard-tip-txt { box-shadow: 0 6px 18px rgba(0,0,0,.55); }
 .rt-sum-chip.done { background: #e2f5e6; border-color: #4caf7d; color: #1c5c33; font-weight: 700; }
 body.tema-oscuro .rt-sum-chip.done { background: #1d3a28; border-color: #4caf7d; color: #a9e8bd; }
 
-.bit-checks { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: .5rem; }
+.bit-checks { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr)); gap: .5rem; }
 .bit-check-det summary, .tx-resumen > summary { cursor: pointer; }
 .tx-resumen { margin: .6rem 0; }
 .tx-resumen > summary { font-weight: 600; }
@@ -11386,7 +11389,7 @@ window.RUTAS.push(
     function grupo(titulo, lista, desc) {
       if (!lista.length) return '';
       return '<section class="section rt-grupo"><h3>' + titulo + '</h3><p class="muted">' + desc + '</p>' +
-        '<div class="card-grid">' + lista.map(cardDe).join('') + '</div></section>';
+        '<div class="grid-cards">' + lista.map(cardDe).join('') + '</div></section>';
     }
     var misCaminos = activas.length
       ? '<section class="section rt-activas"><h3>Mis caminos activos (' + activas.length + ')</h3><div class="section-body">' +
@@ -11400,7 +11403,7 @@ window.RUTAS.push(
       grupo('Empezados (a medias)', empezados, 'Ya les diste pasos: retómalos donde los dejaste.') +
       grupo('Terminados', terminados, 'Camino completo: puedes repetirlos como repaso o dejar de seguirlos.') +
       grupo('Para empezar', nuevos, 'Sin ningún paso hecho: elige uno y sigue su primera semana.') +
-      '<div class="card-grid" id="rt-resto" hidden></div>' +
+      '<div class="grid-cards" id="rt-resto" hidden></div>' +
       '<section class="section"><h3>La cadena de práctica</h3><div class="section-body">' +
       '<p>Cualquier ruta se sostiene sobre lo mismo: no romper la cadena. Marca tus días de práctica (aunque sean los dos minutos de Nihill) en <a href="#/evolucion">Mi evolución</a>; la cadena se dibuja sola.</p>' +
       '</div></section>';
