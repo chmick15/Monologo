@@ -96,6 +96,7 @@
       jokewebs: [],
       buddy: {},
       buddyRecibido: null,
+      buddyContactos: {},
       buddyJournal: [],
       buddyBorrador: null,
       buddyLast: null,
@@ -888,6 +889,15 @@
       store.scheduleSave();
     },
     buddyJournalList: function () { return (store.data.buddyJournal || []).slice(); },
+    buddyContactSave: function (nombre, info) {
+      var n = String(nombre || '').trim();
+      if (!n) return null;
+      if (!store.data.buddyContactos) store.data.buddyContactos = {};
+      store.data.buddyContactos[n] = Object.assign({}, store.data.buddyContactos[n] || {}, info || {}, { nombre: n, actualizado: UTIL.nowISO() });
+      store.scheduleSave();
+      return store.data.buddyContactos[n];
+    },
+    buddyContactList: function () { var c = store.data.buddyContactos || {}; return Object.keys(c).map(function (k) { return c[k]; }); },
     setBuddyBorrador: function (b) { store.data.buddyBorrador = b || null; store.scheduleSave(); },
     getBuddyBorrador: function () { return store.data.buddyBorrador || null; },
     setBuddyLast: function (l) { store.data.buddyLast = l || null; store.scheduleSave(); },

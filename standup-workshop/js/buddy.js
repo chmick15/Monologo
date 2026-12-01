@@ -41,6 +41,9 @@
   B._packObs = '';
   B._packFrase = '';
   B._borrCargado = false;
+  B._filtro = { q: '', estado: '', tipo: '' };
+  B._jrnFiltro = '';
+  B._correspondiente = '';
 
   function norm(t) {
     return String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
@@ -110,7 +113,7 @@
      a un rechargement, sans aucune action de l'utilisateur. */
   function guardarBorradorPack() {
     var b = window.STORE.getBuddyBorrador() || {};
-    b.packSel = B._packSel; b.packMsg = B._packMsg; b.packObs = B._packObs; b.packFrase = B._packFrase;
+    b.packSel = B._packSel; b.packMsg = B._packMsg; b.packObs = B._packObs; b.packFrase = B._packFrase; b.packPara = B._correspondiente;
     window.STORE.setBuddyBorrador(b);
   }
   function guardarBorradorTaller() {
@@ -128,7 +131,7 @@
   }
 
   /* Genera y descarga el paquete de vuelta y marca las tarjetas como enviadas. */
-  function generarDevolucion(elementos, mensaje, observaciones, frase, nombre) {
+  function generarDevolucion(elementos, mensaje, observaciones, frase, nombre, correspondiente) {
     var paquete = {
       generado: U.nowISO(),
       mensaje: String(mensaje || '').trim(),
@@ -143,7 +146,9 @@
       window.STORE.buddySave(entryKey(el.tipo, el.refId), e);
     });
     U.toast('Paquete de vuelta generado (' + elementos.length + ' elemento' + (elementos.length === 1 ? '' : 's') + '): copia, comentarios anclados, mensaje y original. Env\u00edale el archivo .nrd a la persona.');
-    window.STORE.buddyJournalAdd({ dir: 'enviado', fecha: U.nowISO(), n: elementos.length, elementos: elementos.map(function (el) { return { tipo: el.tipo, refId: el.refId, titulo: el.titulo }; }), mensaje: paquete.mensaje, observaciones: paquete.observaciones, cifrado: !!frase });
+    window.STORE.buddyJournalAdd({ dir: 'enviado', fecha: U.nowISO(), n: elementos.length, elementos: elementos.map(function (el) { return { tipo: el.tipo, refId: el.refId, titulo: el.titulo }; }), mensaje: paquete.mensaje, observaciones: paquete.observaciones, cifrado: !!frase, correspondiente: String(correspondiente || '').trim() });
+    var corr = String(correspondiente || '').trim();
+    if (corr) window.STORE.buddyContactSave(corr);
     window.STORE.setBuddyBorrador(null);
     B._borrCargado = false;
   }
@@ -177,7 +182,8 @@
         window.STORE.buddySave(entryKey(el.tipo, el.refId), entry);
       });
       window.STORE.setBuddyRecibido({ paquete: p, recibido: U.nowISO(), resueltas: {} });
-      window.STORE.buddyJournalAdd({ dir: 'recibido', fecha: U.nowISO(), n: p.elementos.length, elementos: p.elementos.map(function (el) { return { tipo: el.tipo, refId: el.refId, titulo: el.titulo }; }), mensaje: p.mensaje, observaciones: p.observaciones, cifrado: !!frase });
+      window.STORE.buddyJournalAdd({ dir: 'recibido', fecha: U.nowISO(), n: p.elementos.length, elementos: p.elementos.map(function (el) { return { tipo: el.tipo, refId: el.refId, titulo: el.titulo }; }), mensaje: p.mensaje, observaciones: p.observaciones, cifrado: !!frase, correspondiente: String(B._correspondiente || '').trim() });
+      if (String(B._correspondiente || '').trim()) window.STORE.buddyContactSave(String(B._correspondiente).trim());
       B._rec = true;
       B._data = null;
       B._sel = null;
@@ -355,6 +361,7 @@
       B._packMsg = borr.packMsg || '';
       B._packObs = borr.packObs || '';
       B._packFrase = borr.packFrase || '';
+      B._correspondiente = borr.packPara || '';
       B._borrCargado = true;
     }
     var last = window.STORE.getBuddyLast();
@@ -364,35 +371,94 @@
       if (lastIt) continuar = '<button type="button" class="btn" data-buddy-continuar>' + EMOJI[last.tipo] + ' Continuar donde lo dejaste: ' + U.esc(tituloDe(last.tipo, lastIt)) + '</button><span class="muted">\u00faltimo taller: ' + U.esc(String(last.fecha || '').slice(0, 10)) + '</span>';
     }
     var jrn = window.STORE.buddyJournalList();
+    var jrnF = B._jrnFiltro ? jrn.filter(function (j) { return j.correspondiente === B._jrnFiltro; }) : jrn;
     var jrnHTML = '';
     if (jrn.length) {
       jrnHTML = '<section class="section"><h3>\uD83D\uDCDC Historial de paquetes</h3><div class="section-body">' +
-        jrn.map(function (j, i) {
+        (B._jrnFiltro ? '<div class="buddy-filtro-activo"><span>Filtrado por corresponsal: <strong>' + U.esc(B._jrnFiltro) + '</strong></span><button type="button" class="btn btn-sm btn-ghost" data-buddy-jrn-todos>Ver todos</button></div>' : '') +
+        (jrnF.length ? jrnF.map(function (j, i) {
           return '<div class="buddy-jrn-item" data-buddy-jrn="' + i + '">' +
             '<span class="buddy-jrn-dir ' + (j.dir === 'enviado' ? 'out' : 'in') + '">' + (j.dir === 'enviado' ? '\u2197 enviado' : '\u2193 recibido') + '</span>' +
             '<span class="buddy-jrn-fecha">' + U.esc(String(j.fecha || '').slice(0, 10)) + '</span>' +
             '<span class="buddy-jrn-n">' + j.n + ' elemento' + (j.n === 1 ? '' : 's') + '</span>' +
+            (j.correspondiente ? '<span class="chip">' + U.esc(j.correspondiente) + '</span>' : '') +
             (j.cifrado ? '<span class="chip">\uD83D\uDD10</span>' : '') +
             '</div>' +
             '<div class="buddy-jrn-det" id="buddy-jrn-det-' + i + '" hidden>' +
             '<p>' + (j.elementos || []).map(function (el) { return (EMOJI[el.tipo] || '') + ' ' + U.esc(el.titulo || el.refId); }).join(' \u00b7 ') + '</p>' +
+            (j.correspondiente ? '<p class="muted">Corresponsal: ' + U.esc(j.correspondiente) + '</p>' : '') +
             (j.mensaje ? '<p class="muted">Mensaje: ' + U.esc(j.mensaje) + '</p>' : '') +
             (j.observaciones ? '<p class="muted">Observaciones: ' + U.esc(j.observaciones) + '</p>' : '') +
             '</div>';
-        }).join('') + '</div></section>';
+        }).join('') : '<p class="muted">Sin paquetes de este corresponsal todav\u00eda.</p>') + '</div></section>';
     }
+    var contactos = window.STORE.buddyContactList();
+    var carnHTML = '';
+    if (contactos.length) {
+      carnHTML = '<section class="section"><h3>\uD83D\uDC65 Corresponsales</h3><div class="section-body">' +
+        contactos.map(function (c) {
+          var env = jrn.filter(function (j) { return j.dir === 'enviado' && j.correspondiente === c.nombre; }).length;
+          var rec = jrn.filter(function (j) { return j.dir === 'recibido' && j.correspondiente === c.nombre; }).length;
+          var ultima = jrn.filter(function (j) { return j.correspondiente === c.nombre; })[0];
+          return '<div class="esc-fila buddy-contacto" data-buddy-contacto="' + U.esc(c.nombre) + '">' +
+            '<span class="esc-tit">' + U.esc(c.nombre) + '</span>' +
+            '<span class="chip">' + env + ' enviado' + (env === 1 ? '' : 's') + '</span>' +
+            '<span class="chip">' + rec + ' recibido' + (rec === 1 ? '' : 's') + '</span>' +
+            (ultima ? '<span class="muted">\u00faltimo: ' + U.esc(String(ultima.fecha || '').slice(0, 10)) + '</span>' : '') +
+            '</div>';
+        }).join('') +
+        '<p class="muted">Clic en un corresponsal para filtrar el historial de paquetes.</p></div></section>';
+    }
+
+    var estadoCounts = { modificada: 0, enviada: 0, original: 0 };
+    if (hay) {
+      Object.keys(PLURAL).forEach(function (t) {
+        itemsDe(t, B._data).forEach(function (it) {
+          var e = entrada(t, it.id);
+          var st = estadoDeCopia(t, it, e);
+          if (e && e.enviado) estadoCounts.enviada++;
+          else if (st && st.mod) estadoCounts.modificada++;
+          else estadoCounts.original++;
+        });
+      });
+    }
+    var filtroHTML = hay ? '<div class="buddy-filtros">' +
+      '<input id="buddy-buscar" type="search" placeholder="Buscar por t\u00edtulo..." value="' + U.esc(B._filtro.q) + '">' +
+      '<span class="buddy-filtro-chips">' +
+      [['', 'Todos'], ['modificada', '\u270f modificada (' + estadoCounts.modificada + ')'], ['enviada', '\u2197 enviada (' + estadoCounts.enviada + ')'], ['original', 'sin cambios (' + estadoCounts.original + ')']].map(function (p) {
+        return '<button type="button" class="btn btn-sm' + (B._filtro.estado === p[0] ? ' activa' : '') + '" data-buddy-festado="' + p[0] + '">' + p[1] + '</button>';
+      }).join('') + '</span>' +
+      '<span class="buddy-filtro-chips">' +
+      [['', 'Todos']].concat(Object.keys(PLURAL).filter(function (t) { return conteo[t]; }).map(function (t) { return [t, EMOJI[t] + ' ' + NOMBRE[t] + 's (' + conteo[t] + ')']; })).map(function (p) {
+        return '<button type="button" class="btn btn-sm' + (B._filtro.tipo === p[0] ? ' activa' : '') + '" data-buddy-ftipo="' + p[0] + '">' + p[1] + '</button>';
+      }).join('') + '</span>' +
+      '</div>' : '';
 
     var grupos = '';
     if (hay) {
       var nSel = Object.keys(B._packSel).length;
       var barPack = '<div class="esc-actions buddy-pack-bar"><span id="buddy-pack-count">' + nSel + ' elemento(s) marcados para el paquete</span>' +
+        '<input id="buddy-pack-para" type="text" placeholder="Para (corresponsal, opcional)" value="' + U.esc(B._correspondiente) + '">' +
         '<input id="buddy-pack-msg" type="text" placeholder="Mensaje para la persona (opcional)">' +
         '<input id="buddy-pack-obs" type="text" placeholder="Observaciones generales (opcional)">' +
         '<input id="buddy-pack-frase" type="password" placeholder="Frase contrase\u00f1a (opcional)">' +
         '<button type="button" class="btn" data-buddy-pack-gen' + (nSel ? '' : ' disabled') + '>\uD83D\uDCE6 Paquete de vuelta de la selecci\u00f3n (.nrd)</button>' +
         '<button type="button" class="btn btn-ghost" data-buddy-pack-limpiar' + (nSel ? '' : ' disabled') + '>Quitar selecci\u00f3n</button></div>';
       grupos = Object.keys(PLURAL).map(function (tipo) {
-        var items = itemsDe(tipo, B._data);
+        var todos = itemsDe(tipo, B._data);
+        if (!todos.length) return '';
+        var q = norm(B._filtro.q);
+        var items = todos.filter(function (it) {
+          if (B._filtro.tipo && tipo !== B._filtro.tipo) return false;
+          if (q && norm(tituloDe(tipo, it)).indexOf(q) === -1) return false;
+          if (B._filtro.estado) {
+            var e = entrada(tipo, it.id);
+            var st = estadoDeCopia(tipo, it, e);
+            var est = e && e.enviado ? 'enviada' : (st && st.mod ? 'modificada' : 'original');
+            if (est !== B._filtro.estado) return false;
+          }
+          return true;
+        });
         if (!items.length) return '';
         var tarjetas = items.map(function (it) {
           var enCarnet = !!enCuaderno(tipo, it.id);
@@ -424,12 +490,13 @@
       '<div class="form-grid">' +
       '<label>Archivo .nrd<input type="file" id="buddy-file" accept=".nrd,.json,application/json"></label>' +
       '<label>Frase contrase\u00f1a (solo si el archivo va cifrado)<input id="buddy-frase" type="password" placeholder="D\u00e9jalo vac\u00edo si no lleva cifrado"></label>' +
+      '<label>Nombre de la persona (corresponsal, opcional)<input id="buddy-corresp" type="text" placeholder="Quien te envia este archivo" value="' + U.esc(B._correspondiente) + '"></label>' +
       '</div>' +
       (hay ? '<p class="muted">' + Object.keys(PLURAL).filter(function (t) { return conteo[t]; }).map(function (t) { return conteo[t] + ' ' + NOMBRE[t].toLowerCase() + (conteo[t] === 1 ? '' : 's'); }).join(' \u00b7 ') + ' detectados en el perfil.</p>' : '') +
       '</div></section>' +
-      (hay ? '<section class="section"><h3>2 \u00b7 Elige qu\u00e9 trabajar</h3><div class="section-body">' + barPack + grupos + '</div></section>'
+      (hay ? '<section class="section"><h3>2 \u00b7 Elige qu\u00e9 trabajar</h3><div class="section-body">' + filtroHTML + barPack + grupos + '</div></section>'
            : '<section class="section"><h3>2 \u00b7 Elige qu\u00e9 trabajar</h3><div class="section-body"><p class="muted">Importa un perfil .nrd para ver aqu\u00ed sus ideas, chistes, bits y textos, detectados autom\u00e1ticamente.</p></div></section>') +
-      jrnHTML;
+      jrnHTML + carnHTML;
 
     var file = view.querySelector('#buddy-file');
     file.addEventListener('change', function () {
@@ -438,6 +505,8 @@
       var reader = new FileReader();
       reader.onload = function () {
         var frase = view.querySelector('#buddy-frase').value;
+      var corrIn = view.querySelector('#buddy-corresp');
+      if (corrIn) B._correspondiente = corrIn.value;
         var r = B.importar(String(reader.result), frase);
         if (r.fraseErr) { var fi = view.querySelector('#buddy-frase'); if (fi) fi.focus(); }
         B._msg = r.ok ? 'Perfil abierto: ' + (r.nombre ? '"' + r.nombre + '" \u00b7 ' : '') + Object.keys(r.conteo).filter(function (t) { return r.conteo[t]; }).map(function (t) { return r.conteo[t] + ' ' + NOMBRE[t].toLowerCase() + (r.conteo[t] === 1 ? '' : 's'); }).join(' \u00b7 ') + '.' : '';
@@ -466,12 +535,34 @@
         B.render(view);
       });
     });
-    [['#buddy-pack-msg', '_packMsg'], ['#buddy-pack-obs', '_packObs'], ['#buddy-pack-frase', '_packFrase']].forEach(function (par) {
+    [['#buddy-pack-msg', '_packMsg'], ['#buddy-pack-obs', '_packObs'], ['#buddy-pack-frase', '_packFrase'], ['#buddy-pack-para', '_correspondiente']].forEach(function (par) {
       var inp = view.querySelector(par[0]);
       if (!inp) return;
       inp.value = B[par[1]] || '';
       inp.addEventListener('input', function () { B[par[1]] = inp.value; guardarBorradorPack(); });
     });
+    var buscar = view.querySelector('#buddy-buscar');
+    if (buscar) buscar.addEventListener('input', function () {
+      B._filtro.q = buscar.value;
+      B.render(view);
+      var nb = view.querySelector('#buddy-buscar');
+      if (nb) { nb.focus(); try { nb.setSelectionRange(nb.value.length, nb.value.length); } catch (e) {} }
+    });
+    view.querySelectorAll('[data-buddy-festado]').forEach(function (b) {
+      b.addEventListener('click', function () { B._filtro.estado = b.getAttribute('data-buddy-festado'); B.render(view); });
+    });
+    view.querySelectorAll('[data-buddy-ftipo]').forEach(function (b) {
+      b.addEventListener('click', function () { B._filtro.tipo = b.getAttribute('data-buddy-ftipo'); B.render(view); });
+    });
+    view.querySelectorAll('[data-buddy-contacto]').forEach(function (row) {
+      row.addEventListener('click', function () {
+        var n = row.getAttribute('data-buddy-contacto');
+        B._jrnFiltro = B._jrnFiltro === n ? '' : n;
+        B.render(view);
+      });
+    });
+    var jrnTodos = view.querySelector('[data-buddy-jrn-todos]');
+    if (jrnTodos) jrnTodos.addEventListener('click', function () { B._jrnFiltro = ''; B.render(view); });
     var genBtn = view.querySelector('[data-buddy-pack-gen]');
     if (genBtn) genBtn.addEventListener('click', function () {
       var elementos = Object.keys(B._packSel).map(function (clave) {
@@ -482,7 +573,9 @@
       var mIn = view.querySelector('#buddy-pack-msg');
       var oIn = view.querySelector('#buddy-pack-obs');
       var fIn = view.querySelector('#buddy-pack-frase');
-      generarDevolucion(elementos, mIn ? mIn.value : B._packMsg, oIn ? oIn.value : B._packObs, fIn ? fIn.value : B._packFrase);
+      var pIn = view.querySelector('#buddy-pack-para');
+      B._correspondiente = pIn ? pIn.value : B._correspondiente;
+      generarDevolucion(elementos, mIn ? mIn.value : B._packMsg, oIn ? oIn.value : B._packObs, fIn ? fIn.value : B._packFrase, '', B._correspondiente);
       B._packSel = {}; B._packMsg = ''; B._packObs = ''; B._packFrase = '';
       B.render(view);
     });
@@ -563,6 +656,7 @@
       return '<section class="section buddy-dev"><h3>\uD83D\uDCE6 Paquete de vuelta</h3><div class="section-body">' +
         '<p class="muted">Devuelve a la persona tu copia con los cambios, tus comentarios anclados al texto, un mensaje escrito por ti y tus observaciones generales. Ella ver\u00e1 todo y decidir\u00e1 si acepta las modificaciones (se actualizar\u00e1n en su cuaderno, sin duplicar nada).</p>' +
         '<div class="form-grid">' +
+        '<label>Para (corresponsal, opcional)<input id="buddy-dev-para" type="text" value="' + U.esc(B._correspondiente) + '" placeholder="Nombre de la persona"></label>' +
         '<label>Mensaje para la persona<textarea id="buddy-dev-msg" rows="3" placeholder="Ej: te he recortado el arranque y marcado d\u00f3nde el remate llega tarde."></textarea></label>' +
         '<label>Observaciones generales<textarea id="buddy-dev-obs" rows="3" placeholder="Ej: el ritmo sube bien, falta trabajar las pausas."></textarea></label>' +
         '<label>Frase contrase\u00f1a (opcional)<input id="buddy-dev-frase" type="password" placeholder="D\u00e9jalo vac\u00edo para enviarlo sin cifrar"></label>' +
@@ -684,7 +778,9 @@
       var msgIn = view.querySelector('#buddy-dev-msg');
       var obsIn = view.querySelector('#buddy-dev-obs');
       var frIn = view.querySelector('#buddy-dev-frase');
-      generarDevolucion([el], msgIn ? msgIn.value : '', obsIn ? obsIn.value : '', frIn ? frIn.value : '');
+      var paIn = view.querySelector('#buddy-dev-para');
+      if (paIn) B._correspondiente = paIn.value;
+      generarDevolucion([el], msgIn ? msgIn.value : '', obsIn ? obsIn.value : '', frIn ? frIn.value : '', '', B._correspondiente);
       B.render(view);
     });
     ['#buddy-dev-msg', '#buddy-dev-obs', '#buddy-dev-frase'].forEach(function (sel) {

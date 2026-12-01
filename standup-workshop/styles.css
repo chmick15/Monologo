@@ -955,6 +955,15 @@ body.tema-oscuro .toast { background: var(--bg-card); color: var(--ink); border:
 .buddy-jrn-n { flex: 1 1 auto; min-width: 0; }
 .buddy-jrn-det { padding: .3rem .4rem .7rem; border-bottom: 1px solid var(--line); font-size: .85rem; }
 .buddy-jrn-det p { margin: .2rem 0; }
+
+/* ---------- Turno 52 parte 2: filtros, busqueda y corresponsales ---------- */
+.buddy-filtros { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+.buddy-filtros input[type="search"] { flex: 1 1 200px; min-width: 160px; max-width: 320px; }
+.buddy-filtro-chips { display: flex; gap: 6px; flex-wrap: wrap; }
+.buddy-filtros .btn.activa { border-color: var(--accent-line); background: var(--accent-soft); }
+.buddy-filtro-activo { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; font-size: .85rem; }
+.buddy-contacto { cursor: pointer; }
+.buddy-contacto:hover { background: var(--bg-inset); }
 .buddy-com-ancla { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: .82rem; color: var(--accent); background: var(--accent-soft); border: 1px dashed var(--accent-line); border-radius: 8px; padding: .3rem .55rem; margin-bottom: 6px; overflow-wrap: anywhere; }
 .buddy-com-ancla[hidden] { display: none; }
 .buddy-com-ancla span { min-width: 0; overflow-wrap: anywhere; }
