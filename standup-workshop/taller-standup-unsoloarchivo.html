@@ -944,6 +944,7 @@ body.tema-oscuro .toast { background: var(--bg-card); color: var(--ink); border:
 
 /* ---------- Turno 50: comentarios anclados y paquete de vuelta ---------- */
 .buddy-com-cita { display: block; color: var(--ink-soft); font-size: .82rem; border-left: 3px solid var(--accent-line); padding-left: 6px; margin-top: 4px; overflow-wrap: anywhere; font-style: normal; }
+.buddy-ancla-perdida { border-left-color: #d29922; color: #d29922; }
 .buddy-com-ancla { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: .82rem; color: var(--accent); background: var(--accent-soft); border: 1px dashed var(--accent-line); border-radius: 8px; padding: .3rem .55rem; margin-bottom: 6px; overflow-wrap: anywhere; }
 .buddy-com-ancla[hidden] { display: none; }
 .buddy-com-ancla span { min-width: 0; overflow-wrap: anywhere; }
@@ -6195,7 +6196,7 @@ window.EJ_SECCION = {
     try { json = xorCad(b64d(env.datos), frase || ''); } catch (e) {
       return { ok: false, error: 'No se pudo descifrar. \u00bfFrase contrase\u00f1a incorrecta?' };
     }
-    return { ok: true, formato: env.formato, nombre: env.nombre || '', fecha: env.fecha || '', json: json };
+    return { ok: true, formato: env.formato, cifrado: !!env.cifrado, nombre: env.nombre || '', fecha: env.fecha || '', json: json };
   }
 
   function deepMergeDefaults(d) {
@@ -11003,9 +11004,19 @@ window.EJ_SECCION = {
       var p;
       try { p = JSON.parse(peek.json); } catch (e) { p = null; }
       if (!p || !Array.isArray(p.elementos) || !p.elementos.length) {
-        B._aviso = 'Paquete de vuelta ilegible.';
+        B._aviso = peek.cifrado
+          ? 'No se pudo descifrar el paquete de vuelta: la frase contrase\u00f1a no coincide (o el archivo est\u00e1 da\u00f1ado).'
+          : 'Paquete de vuelta ilegible.';
+        return { ok: false, error: B._aviso, fraseErr: !!peek.cifrado };
+      }
+      var validos = p.elementos.filter(function (el) { return el && el.tipo && PLURAL[el.tipo]; });
+      var ilegibles = p.elementos.length - validos.length;
+      if (!validos.length) {
+        B._aviso = 'El paquete de vuelta no contiene ning\u00fan elemento reconocible.';
         return { ok: false, error: B._aviso };
       }
+      p.elementos = validos;
+      if (ilegibles) p.ilegibles = ilegibles;
       window.STORE.setBuddyRecibido({ paquete: p, recibido: U.nowISO(), resueltas: {} });
       B._rec = true;
       B._data = null;
@@ -11057,15 +11068,29 @@ window.EJ_SECCION = {
     }).join('') + '</div>';
   }
 
+  /* Recalcula la posicion real de un ancla tras ediciones del texto: si el
+     pasaje citado se ha movido se reubica buscando la cita, y si ya no existe
+     se marca como perdida para avisar en lugar de resaltar el sitio equivocado. */
+  function anclaViva(com, texto) {
+    var s = String(texto || '');
+    var d = typeof com.desde === 'number' ? com.desde : -1;
+    var h = typeof com.hasta === 'number' ? com.hasta : -1;
+    if (d < 0 || h < d) return { ok: false };
+    if (s.slice(d, h) === com.cita) return { ok: true, desde: d, hasta: h, movida: false };
+    var i = com.cita ? s.indexOf(com.cita) : -1;
+    if (i >= 0) return { ok: true, desde: i, hasta: i + com.cita.length, movida: true };
+    return { ok: false, perdida: true };
+  }
+
   /* Vista de solo lectura de un campo con los comentarios anclados resaltados. */
   function previewHTML(txt, campo, comentarios) {
     var s = String(txt || '');
     var rango = [];
     (comentarios || []).forEach(function (c, idx) {
-      if (c.campo !== campo || typeof c.desde !== 'number' || typeof c.hasta !== 'number') return;
-      var d = Math.max(0, Math.min(c.desde, s.length));
-      var h = Math.max(d, Math.min(c.hasta, s.length));
-      if (h > d) rango.push({ d: d, h: h, idx: idx });
+      if (c.campo !== campo || !c.cita) return;
+      var a = anclaViva(c, s);
+      if (!a.ok) return;
+      rango.push({ d: a.desde, h: a.hasta, idx: idx });
     });
     rango.sort(function (a, b) { return a.d - b.d || a.h - b.h; });
     var limpio = [], last = -1;
@@ -11190,6 +11215,7 @@ window.EJ_SECCION = {
       reader.onload = function () {
         var frase = view.querySelector('#buddy-frase').value;
         var r = B.importar(String(reader.result), frase);
+        if (r.fraseErr) { var fi = view.querySelector('#buddy-frase'); if (fi) fi.focus(); }
         B._msg = r.ok ? 'Perfil abierto: ' + (r.nombre ? '"' + r.nombre + '" \u00b7 ' : '') + Object.keys(r.conteo).filter(function (t) { return r.conteo[t]; }).map(function (t) { return r.conteo[t] + ' ' + NOMBRE[t].toLowerCase() + (r.conteo[t] === 1 ? '' : 's'); }).join(' \u00b7 ') + '.' : '';
         B.render(view);
       };
@@ -11236,6 +11262,7 @@ window.EJ_SECCION = {
             '<button type="button" class="btn btn-sm btn-ghost" data-buddy-com-toggle="' + idx + '">' + (c.hecho ? '\u2713 tratado' : '\u25cb a tratar') + '</button>' +
             '<span class="buddy-com-txt">' + U.esc(c.texto) + ' <em class="muted">\u00b7 ' + U.esc(String(c.fecha || '').slice(0, 10)) + '</em>' +
             (c.cita ? '<em class="buddy-com-cita">\u00ab' + U.esc(String(c.cita).slice(0, 160)) + '\u00bb</em>' : '') +
+            (c.cita && c.campo && campos[c.campo] !== undefined && !anclaViva(c, campos[c.campo]).ok ? '<em class="buddy-com-cita buddy-ancla-perdida">\u26a0 la cita ya no est\u00e1 en el texto (pasaje modificado o eliminado)</em>' : '') +
             '</span>' +
             '</div>';
         }).join('')
@@ -11289,7 +11316,7 @@ window.EJ_SECCION = {
     view.querySelectorAll('[data-buddy-preview]').forEach(function (b) {
       b.addEventListener('click', function () {
         var k = b.getAttribute('data-buddy-preview');
-        guardarCopia(tipo, it, camposDeVista());
+        if (!B._prev[k]) guardarCopia(tipo, it, camposDeVista());
         B._prev[k] = !B._prev[k];
         B.render(view);
       });
@@ -11303,6 +11330,7 @@ window.EJ_SECCION = {
     view.querySelector('[data-buddy-guardar]').addEventListener('click', function () {
       guardarCopia(tipo, it, camposDeVista());
       U.toast('Copia guardada en tu zona Buddy (el cuaderno no cambia).');
+      B.render(view);
     });
     view.querySelector('[data-buddy-com-sel]').addEventListener('click', function () {
       var elegido = null;
@@ -11394,12 +11422,23 @@ window.EJ_SECCION = {
     });
   }
 
+  /* Un elemento propuesto solo cambia algo si algun campo de la copia difiere del original. */
+  function cambiosReales(el) {
+    return (CAMPOS[el.tipo] || []).some(function (c) {
+      var o = el.original && el.original[c.k] !== undefined ? el.original[c.k] : '';
+      var cp = el.copia && el.copia[c.k] !== undefined ? el.copia[c.k] : '';
+      return String(cp) !== String(o);
+    });
+  }
+
   /* ---------- Paquete de vuelta recibido: revision y decision ---------- */
   function renderRecibidos(view) {
     var rec = window.STORE.getBuddyRecibido();
     if (!rec || !rec.paquete || !Array.isArray(rec.paquete.elementos)) { B._rec = false; B.render(view); return; }
     var p = rec.paquete;
     var resueltas = rec.resueltas || {};
+
+    var avisos = (p.ilegibles ? '<p class="chip st-archivado">\u26a0 ' + p.ilegibles + ' elemento(s) del paquete no se pudieron leer y fueron descartados.</p>' : '');
 
     var filas = p.elementos.map(function (el, idx) {
       var estado = resueltas[idx];
@@ -11417,7 +11456,7 @@ window.EJ_SECCION = {
         : '';
       return '<div class="buddy-rec-item' + (estado ? ' resuelto' : '') + '">' +
         '<div class="buddy-rec-head">' + (EMOJI[el.tipo] || '\uD83D\uDCDD') + ' <strong>' + U.esc(el.titulo || el.refId || '') + '</strong>' +
-        (estado === 'aceptado' ? '<span class="chip st-probado">\u2705 cambios aceptados</span>' : '') +
+        (estado === 'aceptado' ? (cambiosReales(el) ? '<span class="chip st-probado">\u2705 cambios aceptados</span>' : '<span class="chip">\u2713 sin cambios que aplicar (copia igual al original)</span>') : '') +
         (estado === 'descartado' ? '<span class="chip st-archivado">\u2715 descartado</span>' : '') +
         '</div>' + diffs + coms +
         (!estado ? '<div class="nb-actions">' +
@@ -11432,6 +11471,7 @@ window.EJ_SECCION = {
     view.innerHTML =
       '<header class="page-head"><p class="page-kicker">Comedy Buddy</p><h2>\uD83D\uDCE5 Cambios recibidos</h2>' +
       '<p class="page-sub">Paquete de vuelta recibido el ' + U.esc(String(rec.recibido || '').slice(0, 10)) + '. Revisa el diff de cada elemento con los comentarios del autor y decide: aceptar actualiza el elemento en tu cuaderno (sin duplicar: el texto guarda una versi\u00f3n en su historial), descartar no toca nada.</p></header>' +
+      avisos +
       (p.mensaje ? '<blockquote class="buddy-rec-msg"><strong>Mensaje:</strong> ' + U.esc(p.mensaje) + '</blockquote>' : '') +
       (p.observaciones ? '<blockquote class="buddy-rec-msg"><strong>Observaciones generales:</strong> ' + U.esc(p.observaciones) + '</blockquote>' : '') +
       filas +
@@ -11447,11 +11487,17 @@ window.EJ_SECCION = {
       r.resueltas = r.resueltas || {};
       if (decision === 'ok') {
         var el = r.paquete.elementos[idx];
-        enviarACuaderno(el.tipo, { id: el.refId, titulo: el.titulo, premisa: el.titulo }, el.copia || {});
+        if (cambiosReales(el)) {
+          enviarACuaderno(el.tipo, { id: el.refId, titulo: el.titulo, premisa: el.titulo }, el.copia || {});
+          U.toast('Cambios aplicados a tu cuaderno (sin duplicar).');
+        } else {
+          U.toast('Sin cambios que aplicar: la copia es igual al original.');
+        }
+      } else {
+        U.toast('Cambios descartados: tu cuaderno no cambia.');
       }
       r.resueltas[idx] = decision === 'ok' ? 'aceptado' : 'descartado';
       window.STORE.setBuddyRecibido(r);
-      U.toast(decision === 'ok' ? 'Cambios aplicados a tu cuaderno (sin duplicar).' : 'Cambios descartados: tu cuaderno no cambia.');
       renderRecibidos(view);
     }
     view.querySelectorAll('[data-buddy-rec-ok]').forEach(function (b) {
@@ -11465,13 +11511,14 @@ window.EJ_SECCION = {
       var r = window.STORE.getBuddyRecibido();
       if (!r) return;
       r.resueltas = r.resueltas || {};
+      var aplicados = 0;
       r.paquete.elementos.forEach(function (el, idx) {
         if (r.resueltas[idx]) return;
-        enviarACuaderno(el.tipo, { id: el.refId, titulo: el.titulo, premisa: el.titulo }, el.copia || {});
+        if (cambiosReales(el)) { enviarACuaderno(el.tipo, { id: el.refId, titulo: el.titulo, premisa: el.titulo }, el.copia || {}); aplicados++; }
         r.resueltas[idx] = 'aceptado';
       });
       window.STORE.setBuddyRecibido(r);
-      U.toast('Todos los cambios propuestos est\u00e1n aplicados en tu cuaderno.');
+      U.toast(aplicados ? 'Todos los cambios propuestos est\u00e1n aplicados en tu cuaderno.' : 'Nada que aplicar: las copias eran iguales al original.');
       renderRecibidos(view);
     });
     view.querySelector('[data-buddy-rec-volver]').addEventListener('click', function () {

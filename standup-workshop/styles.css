@@ -935,6 +935,7 @@ body.tema-oscuro .toast { background: var(--bg-card); color: var(--ink); border:
 
 /* ---------- Turno 50: comentarios anclados y paquete de vuelta ---------- */
 .buddy-com-cita { display: block; color: var(--ink-soft); font-size: .82rem; border-left: 3px solid var(--accent-line); padding-left: 6px; margin-top: 4px; overflow-wrap: anywhere; font-style: normal; }
+.buddy-ancla-perdida { border-left-color: #d29922; color: #d29922; }
 .buddy-com-ancla { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: .82rem; color: var(--accent); background: var(--accent-soft); border: 1px dashed var(--accent-line); border-radius: 8px; padding: .3rem .55rem; margin-bottom: 6px; overflow-wrap: anywhere; }
 .buddy-com-ancla[hidden] { display: none; }
 .buddy-com-ancla span { min-width: 0; overflow-wrap: anywhere; }

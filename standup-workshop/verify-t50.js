@@ -29,6 +29,12 @@ check('T50-12', 'aceptar reutiliza enviarACuaderno: update in place, nunca dupli
 check('T50-13', 'banner de cambios recibidos en la portada de Buddy', HAS('js/buddy.js', 'data-buddy-rec-abrir') && HAS('js/buddy.js', 'recibidoPendientes'));
 check('T50-14', 'CSS del turno 50', HAS('styles.css', '.buddy-com-cita') && HAS('styles.css', '.buddy-preview') && HAS('styles.css', '.buddy-rec-item') && HAS('styles.css', '.buddy-rec-msg'));
 check('T50-15', 'archivo unico regenerado con el Turno 50', solo.indexOf('nanard-devolucion') !== -1 && solo.indexOf('Comentar selecci\\u00f3n') !== -1 && solo.indexOf('renderRecibidos') !== -1);
+check('T50-16', 'recalado automatico de anclas tras editar (anclaViva + aviso de cita perdida)', HAS('js/buddy.js', 'function anclaViva(com, texto)') && HAS('js/buddy.js', 'la cita ya no est\\u00e1 en el texto'));
+check('T50-17', 'la vista de anclas usa el recalado (marcas siempre sobre el pasaje citado)', HAS('js/buddy.js', 'var a = anclaViva(c, s);') && HAS('js/buddy.js', 'rango.push({ d: a.desde, h: a.hasta, idx: idx });'));
+check('T50-18', 'elementos de tipo desconocido filtrados al importar con aviso', HAS('js/buddy.js', "el.tipo && PLURAL[el.tipo]") && HAS('js/buddy.js', 'p.ilegibles') && HAS('js/buddy.js', 'no se pudieron leer y fueron descartados'));
+check('T50-19', 'aceptar sin cambios reales: chip y toast honestos, nada se aplica', HAS('js/buddy.js', 'function cambiosReales(el)') && HAS('js/buddy.js', 'sin cambios que aplicar (copia igual al original)') && HAS('js/buddy.js', 'Sin cambios que aplicar: la copia es igual al original.'));
+check('T50-20', 'frase incorrecta en paquete cifrado: mensaje claro y foco en el campo', HAS('js/store.js', 'cifrado: !!env.cifrado') && HAS('js/buddy.js', 'la frase contrase\\u00f1a no coincide (o el archivo est\\u00e1 da\\u00f1ado).') && HAS('js/buddy.js', 'r.fraseErr'));
+check('T50-21', 'archivo unico regenerado con la parte 2', solo.indexOf('anclaViva') !== -1 && solo.indexOf('cambiosReales') !== -1 && solo.indexOf('buddy-ancla-perdida') !== -1);
 
 console.log('---');
 console.log('VERIFY-T50: ' + (total - fails) + '/' + total + ' OK');
