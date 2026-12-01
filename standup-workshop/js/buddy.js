@@ -150,6 +150,16 @@
     return 'creado';
   }
 
+  function estadoDeCopia(tipo, it, e) {
+    if (!e || !e.campos) return null;
+    var mod = CAMPOS[tipo].some(function (c) {
+      if (e.campos[c.k] === undefined) return false;
+      var orig = e.origen && e.origen[c.k] !== undefined ? e.origen[c.k] : textoCampo(it, c.k);
+      return e.campos[c.k] !== orig;
+    });
+    return { mod: mod };
+  }
+
   /* ---------- Render ---------- */
   B.render = function (view) {
     B._view = view;
@@ -164,12 +174,14 @@
         if (!items.length) return '';
         var tarjetas = items.map(function (it) {
           var enCarnet = !!enCuaderno(tipo, it.id);
-          var conCopia = !!entrada(tipo, it.id);
+          var e = entrada(tipo, it.id);
+          var estadoCopia = estadoDeCopia(tipo, it, e);
           return '<div class="esc-fila">' +
             '<span aria-hidden="true">' + EMOJI[tipo] + '</span>' +
             '<span class="esc-tit">' + U.esc(tituloDe(tipo, it)) + '</span>' +
             (enCarnet ? '<span class="chip buddy-badge">\u2713 ya est\u00e1 en tu cuaderno</span>' : '<span class="chip">material del perfil</span>') +
-            (conCopia ? '<span class="chip">\u270f copia guardada</span>' : '') +
+            (estadoCopia ? '<span class="chip' + (estadoCopia.mod ? ' st-probado' : '') + '">' + (estadoCopia.mod ? '\u270f copia modificada' : 'copia sin cambios') + '</span>' : '') +
+            (e && e.enviado ? '<span class="chip">\u2197 paquete enviado el ' + U.esc(String(e.enviado).slice(0, 10)) + '</span>' : '') +
             '<button type="button" class="btn btn-sm" data-buddy-abrir="' + tipo + ':' + it.id + '">Abrir taller de trabajo</button>' +
             '</div>';
         }).join('');
@@ -179,7 +191,7 @@
 
     view.innerHTML =
       '<header class="page-head"><p class="page-kicker">Cuaderno</p><h2>Comedy Buddy</h2>' +
-      '<p class="page-sub">Abre el perfil .nrd de otro comediante (o tu propia copia) y trabaja encima: el original queda a la izquierda, tu copia a la derecha con los cambios resaltados, y nada entra en tu cuaderno sin que lo decidas.</p></header>' +
+      '<p class="page-sub">Abre el perfil .nrd de otro comediante (o tu propia copia) y trabaja encima: el original queda a la izquierda, tu copia a la derecha con los cambios resaltados, y nada entra en tu cuaderno sin que lo decidas. Para probar, abre el archivo <code>perfil-ejemplo.nrd</code> incluido en el taller.</p></header>' +
       (B._aviso ? '<div class="section"><div class="section-body"><p class="chip st-archivado">' + U.esc(B._aviso) + '</p></div></div>' : '') +
       (B._msg ? '<p class="muted" id="buddy-msg">' + U.esc(B._msg) + '</p>' : '') +
       '<section class="section"><h3>1 \u00b7 Abrir un perfil .nrd</h3><div class="section-body">' +
