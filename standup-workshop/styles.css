@@ -889,6 +889,13 @@ body.tema-oscuro .toast { background: var(--bg-card); color: var(--ink); border:
 .logro-txt { display: flex; flex-direction: column; line-height: 1.25; }
 .logro-txt strong { font-size: .85rem; }
 .logro-txt em { font-size: .72rem; color: var(--ink-soft); font-style: normal; }
+.niveles-lista { display: flex; flex-direction: column; gap: 6px; margin-top: 2px; }
+.nivel-fila { display: flex; align-items: center; gap: 8px; padding: .45rem .6rem; border: 1px solid var(--line); border-radius: 10px; background: var(--bg-card); }
+.nivel-fila.actual { border-color: var(--accent-line); background: var(--accent-soft); }
+.nivel-fila.cerrado { opacity: .55; }
+.nivel-emoji { font-size: 1.15rem; }
+.nivel-nom { flex: 1 1 auto; min-width: 0; }
+.nivel-nom em { color: var(--accent); font-style: normal; font-size: .78rem; }
 
 /* ---------- Escribe hoy: objetivo y misión ---------- */
 .objetivo-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 8px; }

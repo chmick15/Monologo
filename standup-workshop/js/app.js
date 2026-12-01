@@ -457,11 +457,14 @@
       '</select></label>' +
       '</div>' +
       '<div class="form-grid">' +
-      '<label>Contraseña local (opcional)<span class="pass-wrap"><input id="perfil-pass" type="password" placeholder="' + (STORE.data.perfil.passHash ? 'Candado activo: escribe para cambiarla' : 'Sin candado: escribe una para activarlo') + '"><button type="button" class="btn btn-sm btn-ghost" data-pass-ver>Ver</button></span></label>' +
+      (STORE.data.perfil.passHash
+        ? '<label>Contraseña actual<span class="pass-wrap"><input id="perfil-pass-actual" type="password" autocomplete="current-password" placeholder="Tu contraseña de ahora (obligatoria para cambiar o quitar)"><button type="button" class="btn btn-sm btn-ghost" data-pass-ver3>Ver</button></span></label>'
+        : '') +
+      '<label>Contraseña local (opcional)<span class="pass-wrap"><input id="perfil-pass" type="password" placeholder="' + (STORE.data.perfil.passHash ? 'Nueva contraseña (vacía = se mantiene la actual)' : 'Sin candado: escribe una para activarlo') + '"><button type="button" class="btn btn-sm btn-ghost" data-pass-ver>Ver</button></span></label>' +
       '<label>Repite la contraseña (solo si cambias)<span class="pass-wrap"><input id="perfil-pass2" type="password" placeholder="Igual que arriba, o déjalo vacío"><button type="button" class="btn btn-sm btn-ghost" data-pass-ver2>Ver</button></span></label>' +
       '</div>' +
       '<div class="nb-actions"><button type="button" class="btn" data-perfil-save>Guardar perfil</button></div>' +
-      '<p class="muted">El perfil viaja dentro de tus copias: al exportarlo como archivo .nrd puedes abrir el taller en otro navegador con tu nombre, tus textos y tu progreso. La contraseña local es solo de este navegador: se guarda como hash y pide el taller al abrirlo (para quitarla, deja el campo vacío y guarda).</p>' +
+      '<p class="muted">El perfil viaja dentro de tus copias: al exportarlo como archivo .nrd puedes abrir el taller en otro navegador con tu nombre, tus textos y tu progreso. La contraseña local es solo de este navegador: se guarda como hash y pide el taller al abrirlo (con candado activo: para cambiarla escribe la actual y la nueva; para quitarla, escribe solo la actual y deja la nueva vacía; sin candado, escribe una para activarlo).</p>' +
       '</div></section>' +
       '<section class="section"><h3>Perfil portátil (.nrd)</h3><div class="section-body">' +
       '<p>Un archivo <code>.nrd</code> lleva TODO el taller dentro y puede ir protegido con una frase contraseña (cifrado simple, ideal para compartirlo o guardarlo en la nube sin dejarlo en claro). Para abrirlo, impórtalo en cualquier navegador con esta misma app.</p>' +
@@ -507,7 +510,7 @@
       '<p class="muted">Pide doble confirmación. Exporta antes si no estás seguro.</p>' +
       '</div></section>';
 
-    viewEl.querySelectorAll('[data-pass-ver], [data-pass-ver2]').forEach(function (b) {
+    viewEl.querySelectorAll('[data-pass-ver], [data-pass-ver2], [data-pass-ver3]').forEach(function (b) {
       b.addEventListener('click', function () {
         var inp = b.parentNode.querySelector('input');
         if (!inp) return;
@@ -519,6 +522,9 @@
       var nom = viewEl.querySelector('#perfil-nombre').value.trim();
       var pass = viewEl.querySelector('#perfil-pass').value;
       var pass2 = viewEl.querySelector('#perfil-pass2').value;
+      var hayCandado = !!STORE.data.perfil.passHash;
+      var actual = hayCandado ? ((viewEl.querySelector('#perfil-pass-actual') || {}).value || '') : '';
+      if (hayCandado && (pass || pass2 || actual) && !STORE.contrasenaOk(actual)) { UTIL.toast('La contraseña actual no coincide: el candado no se toca.', 'err'); return; }
       if (pass && pass !== pass2) { UTIL.toast('Las contraseñas no coinciden: escríbelas iguales (o deja las dos vacías).', 'err'); return; }
       STORE.setContrasena(pass || null);
       STORE.guardarPerfil(nom);
