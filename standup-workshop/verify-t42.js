@@ -29,7 +29,7 @@ check('T42-05 helper duracionEstimada definido (140 palabras/min + 30 %)', nb.in
 /* C - formulario etapa 4 */
 check('T42-06 campo Punchlines retirado del creador (quedan solo casilla de composicion y edicion rapida)', nb.indexOf('id="bit-punch"') === -1 && (nb.split('Punchlines').length - 1) === 2);
 check('T42-07 Duracion y Tags presentes con Callbacks', nb.indexOf('<input id="bit-duracion"') !== -1 && nb.indexOf('<textarea id="bit-tags"') !== -1 && nb.indexOf('<textarea id="bit-callbacks"') !== -1);
-check('T42-08 tip de duracion explicativo nuevo', nb.indexOf('Se calcula sola con tu texto (~140 palabras/min + 30 % de risas). Rell\u00e9nala solo si conoces el tiempo real.') !== -1);
+check('T42-08 tip de duracion explicativo (medida manual manda)', nb.indexOf('Se calcula sola con tu texto (~140 palabras/min + 30 % de risas).') !== -1 && nb.indexOf('tu medida manda sobre la estimaci\u00f3n') !== -1);
 check('T42-09 box Nanard de la etapa 4 acortado', nb.indexOf('Aqu\u00ed cierras el bit: la escalada de arriba te recuerda si el remate m\u00e1s fuerte est\u00e1 al final') !== -1 && nb.indexOf('La escalada de arriba se actualiza con los chistes que a\u00f1ades') === -1);
 
 /* D - guardado automatico */
