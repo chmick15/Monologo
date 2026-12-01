@@ -176,7 +176,7 @@
     try { json = xorCad(b64d(env.datos), frase || ''); } catch (e) {
       return { ok: false, error: 'No se pudo descifrar. \u00bfFrase contrase\u00f1a incorrecta?' };
     }
-    return { ok: true, formato: env.formato, nombre: env.nombre || '', fecha: env.fecha || '', json: json };
+    return { ok: true, formato: env.formato, cifrado: !!env.cifrado, nombre: env.nombre || '', fecha: env.fecha || '', json: json };
   }
 
   function deepMergeDefaults(d) {

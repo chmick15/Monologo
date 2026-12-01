@@ -935,6 +935,7 @@ body.tema-oscuro .toast { background: var(--bg-card); color: var(--ink); border:
 
 /* ---------- Turno 50: comentarios anclados y paquete de vuelta ---------- */
 .buddy-com-cita { display: block; color: var(--ink-soft); font-size: .82rem; border-left: 3px solid var(--accent-line); padding-left: 6px; margin-top: 4px; overflow-wrap: anywhere; font-style: normal; }
+.buddy-ancla-perdida { border-left-color: #d29922; color: #d29922; }
 .buddy-com-ancla { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: .82rem; color: var(--accent); background: var(--accent-soft); border: 1px dashed var(--accent-line); border-radius: 8px; padding: .3rem .55rem; margin-bottom: 6px; overflow-wrap: anywhere; }
 .buddy-com-ancla[hidden] { display: none; }
 .buddy-com-ancla span { min-width: 0; overflow-wrap: anywhere; }
@@ -946,6 +947,14 @@ body.tema-oscuro .toast { background: var(--bg-card); color: var(--ink); border:
 .buddy-rec-item.resuelto { opacity: .75; }
 .buddy-rec-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
 .buddy-rec-msg { border-left: 3px solid var(--accent-line); background: var(--accent-soft); border-radius: 0 8px 8px 0; padding: .5rem .7rem; margin: 0 0 10px; white-space: pre-wrap; overflow-wrap: anywhere; font-size: .92rem; }
+
+/* ---------- Turno 50 parte 3: paquete multi-elemento, respuestas y estados ---------- */
+.buddy-pack-bar input { flex: 1 1 200px; min-width: 150px; max-width: 320px; padding: .4rem .6rem; border: 1px solid var(--line); border-radius: 8px; background: var(--bg-card); color: var(--ink); font-size: .88rem; }
+.buddy-pack-bar .btn[disabled] { opacity: .5; cursor: not-allowed; }
+.buddy-com-resp { display: block; color: var(--accent); font-size: .82rem; border-left: 3px solid var(--accent-line); padding-left: 6px; margin-top: 4px; overflow-wrap: anywhere; font-style: normal; }
+.buddy-resp { display: flex; gap: 6px; align-items: center; margin: 4px 0 0 14px; flex-wrap: wrap; }
+.buddy-resp input { flex: 1 1 200px; min-width: 0; padding: .35rem .55rem; border: 1px solid var(--line); border-radius: 8px; background: var(--bg-card); color: var(--ink); font-size: .84rem; }
+.buddy-preview mark.buddy-anchor-hecho { background: rgba(46, 160, 67, .3); }
 
 /* ---------- Escribe hoy: objetivo y misión ---------- */
 .objetivo-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 8px; }
