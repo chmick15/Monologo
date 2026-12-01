@@ -1181,7 +1181,9 @@
     var dx = 0, dy = a.height + 6;
     var derecha = a.width + 8;
     var izquierda = -w - 8;
-    if (a.left + derecha + w <= vw - 8) { dx = derecha; dy = 0; }
+    var bajo = Math.max(-a.left + 8, Math.min(a.width - w, vw - 8 - (a.left + w)));
+    if (a.top + a.height + 6 + h <= vh - 8) { dx = bajo; dy = a.height + 6; }
+    else if (a.left + derecha + w <= vw - 8) { dx = derecha; dy = 0; }
     else if (a.left + izquierda >= 8) { dx = izquierda; dy = 0; }
     else {
       dx = Math.max(-a.left + 8, Math.min(0, vw - 8 - (a.left + w)));
