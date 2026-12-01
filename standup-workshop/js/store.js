@@ -96,6 +96,7 @@
       jokewebs: [],
       cadena: [],
       rutas: {},
+      rutasActivas: [],
       xp: 0,
       logros: {},
       diario: {},

@@ -1116,12 +1116,6 @@
     }).join('');
   }
 
-  N.bloquesTabsHTML = function (activa) {
-    return '<nav class="bloques-tabs no-print" aria-label="Secciones de bits">' +
-      '<a href="#/bits" class="bt-tab' + (activa === 'bits' ? ' activa' : '') + '">🎬 Mis bits</a>' +
-      '</nav>';
-  };
-
   function recorte(s, n) {
     s = String(s || '').replace(/\s+/g, ' ').trim();
     return s.length > n ? s.slice(0, n - 1).replace(/[\s,;:.!?]+$/, '') + '\u2026' : s;
@@ -1213,6 +1207,17 @@
   N.ejemploApertura = ejemploApertura;
   N.ejemploCierre = ejemploCierre;
   N.ejemploPremisa = ejemploPremisa;
+  function rematesDeSlots(slots) {
+    return (slots || []).map(function (sl) {
+      var c = chisteDeSlot(sl);
+      return (c && c.punchline) || (String(sl.texto || '').split('\n').filter(Boolean).pop() || '');
+    }).filter(Boolean);
+  }
+  function duracionEstimada(txt) {
+    var w = UTIL.words(txt);
+    return w ? Math.round((w / 140) * 1.3 * 10) / 10 : 0;
+  }
+
   function estadoEscalada(prev, actual) {
     return actual > prev ? 'sube' : (actual === prev ? 'igual' : 'baja');
   }
@@ -1243,7 +1248,7 @@
 
   N.renderBits = function (view, actions) {
     view.classList.add('nb-flex');
-    view.innerHTML = N.bloquesTabsHTML('bits') +
+    view.innerHTML =
       '<header class="page-head"><p class="page-kicker">Cuaderno</p><h2>Mis bits</h2>' +
       '<p class="page-sub">Un bit es una suite de chistes que funcionan bien juntos: mismo hilo conductor, escalada de remates y transiciones trabajadas. Escribe la idea, conviértela en chistes, asócialos en bits.</p></header>' +
       '<section class="nb-list"><h3>Mis bits (<span id="bit-count">0</span>)</h3>' +
@@ -1278,12 +1283,10 @@
       '</fieldset>' +
       '<fieldset class="origen-box sub"><legend>4 · La escalada de tus chistes y el cierre</legend>' +
       '<div id="bit-escalada-res"></div>' +
-      window.NANARD.box('La escalada de arriba se actualiza con los chistes que a\u00f1ades en el paso 1: cada fila muestra su remate y su tensi\u00f3n, y el remate m\u00e1s fuerte se queda al final. Las transiciones se escriben all\u00ed mismo, en cada puente: recogen el remate anterior y abren la escena siguiente sin explicar el chiste. Aqu\u00ed solo cierras el bit: duraci\u00f3n, tags, callbacks (eco de un chiste anterior) y la frase de cierre universal.') +
+      window.NANARD.box('Aquí cierras el bit: la escalada de arriba te recuerda si el remate más fuerte está al final. Las transiciones se escriben allí mismo, en cada puente: recogen el remate anterior y abren la escena siguiente sin explicar el chiste. La duración se calcula sola con tu texto, los callbacks hacen eco de un chiste anterior y la frase de cierre universal es tu opinión sin explicar el chiste.') +
       '<div class="form-grid">' +
-      '<label>Duración estimada (min)' + nanardTip('Vacío = se calcula por palabras (~140/min + 30 % de risas).') + '<input id="bit-duracion" type="number" step="0.5" min="0"></label>' +
-      '<label>Punchlines' + nanardTip('El remate más fuerte va al final: el bloque debe escalar.') + '<textarea id="bit-punch" rows="2"></textarea></label>' +
+      '<label>Duración estimada (min)' + nanardTip('Se calcula sola con tu texto (~140 palabras/min + 30 % de risas). Rellénala solo si conoces el tiempo real.') + '<input id="bit-duracion" type="number" step="0.5" min="0"></label>' +
       '</div>' +
-      '<div class="form-grid">' +
       '<label>Tags' + nanardTip('Remates extra tras el principal, sin cambiar de tema.') + '<textarea id="bit-tags" rows="2"></textarea></label>' +
       '<label>Callbacks' + nanardTip('Eco de un chiste anterior al cierre: el público premia la memoria compartida.', '«…igual que los cupones: por si acaso».') + '<textarea id="bit-callbacks" rows="2"></textarea></label>' +
       '</div>' +
@@ -1372,6 +1375,8 @@
       if (!texto) return;
       var ta = view.querySelector('#bit-texto');
       if (ta) ta.value = texto;
+      var dur = view.querySelector('#bit-duracion');
+      if (dur && !dur.value && texto) dur.value = duracionEstimada(texto) || '';
       var st = view.querySelector('#bit-ej-status');
       if (st) {
         var w = UTIL.words(texto);
@@ -1403,7 +1408,7 @@
     }
     function editarBitCompleto(b) {
       bitEditId = b.id;
-      var campos = { '#bit-titulo': b.titulo, '#bit-tema': b.tema, '#bit-premisa': b.premisa, '#bit-texto': b.texto, '#bit-duracion': b.duracion, '#bit-punch': b.punchlines, '#bit-tags': b.tags, '#bit-callbacks': b.callbacks, '#bit-cierre': b.cierre, '#bit-notas': b.notas, '#bit-etq': etqDe(b).join(', ') };
+      var campos = { '#bit-titulo': b.titulo, '#bit-tema': b.tema, '#bit-premisa': b.premisa, '#bit-texto': b.texto, '#bit-duracion': b.duracion, '#bit-tags': b.tags, '#bit-callbacks': b.callbacks, '#bit-cierre': b.cierre, '#bit-notas': b.notas, '#bit-etq': etqDe(b).join(', ') };
       Object.keys(campos).forEach(function (k) { var el = view.querySelector(k); if (el) el.value = campos[k] || ''; });
       var st = view.querySelector('#bit-estado'); if (st) st.value = b.estado || 'Idea';
       var og = view.querySelector('#bit-origen'); if (og) og.value = b.origenChiste || '';
@@ -1453,6 +1458,8 @@
       } else if (b.hasAttribute('data-bit-montar')) {
         var texto = textoBitCompuesto();
         view.querySelector('#bit-texto').value = texto;
+        var durM = view.querySelector('#bit-duracion');
+        if (durM && !durM.value && texto) durM.value = duracionEstimada(texto) || '';
         var w = UTIL.words(texto);
         var faltan = [];
         slots.slice(0, -1).forEach(function (sl2, k) { if (!(puentes[k] || '').trim()) faltan.push((k + 1) + ' \u2192 ' + (k + 2)); });
@@ -1641,7 +1648,7 @@
       var eraEdicion = !!bitEditId;
       var campos = {
         titulo: tit, tema: view.querySelector('#bit-tema').value, premisa: view.querySelector('#bit-premisa').value,
-        texto: txt, duracion: view.querySelector('#bit-duracion').value, punchlines: view.querySelector('#bit-punch').value,
+        texto: txt, duracion: view.querySelector('#bit-duracion').value || duracionEstimada(txt), punchlines: rematesDeSlots(slots).join('\n'),
         tags: view.querySelector('#bit-tags').value, callbacks: view.querySelector('#bit-callbacks').value,
         cierre: view.querySelector('#bit-cierre').value, notas: view.querySelector('#bit-notas').value,
         etiquetas: etqDe({ etiquetas: view.querySelector('#bit-etq').value }),
@@ -1652,7 +1659,7 @@
         ejerciciosBit: ejerciciosBit
       };
       if (eraEdicion) { STORE.updateBit(bitEditId, campos); } else { STORE.addBit(campos); }
-      ['bit-titulo', 'bit-tema', 'bit-premisa', 'bit-texto', 'bit-duracion', 'bit-punch', 'bit-tags', 'bit-callbacks', 'bit-cierre', 'bit-notas', 'bit-etq'].forEach(function (i) { view.querySelector('#' + i).value = ''; });
+      ['bit-titulo', 'bit-tema', 'bit-premisa', 'bit-texto', 'bit-duracion', 'bit-tags', 'bit-callbacks', 'bit-cierre', 'bit-notas', 'bit-etq'].forEach(function (i) { view.querySelector('#' + i).value = ''; });
       slots = [];
       puentes = {};
       ejerciciosBit = {};
