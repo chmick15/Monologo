@@ -46,7 +46,7 @@ check('T37-14 banner de edicion con boton Salir sin guardar', notebook.indexOf('
 check('T37-15 summary y boton cambian en modo edicion', notebook.indexOf("sm.textContent = 'Editando el bit: '") !== -1 && notebook.indexOf("bt.textContent = 'Guardar cambios del bit';") !== -1);
 check('T37-16 cancel restaura el modo creacion', notebook.indexOf("if (cb) cb.addEventListener('click', function () { bitEditId = ''; slots = []; puentes = {}; ejerciciosBit = {}; renderBuilder(); refrescarEditAviso(); });") !== -1);
 check('T37-17 editarBitCompleto restaura escalera, puentes y ejercicios', notebook.indexOf('slots = (b.escalera || []).map') !== -1 && notebook.indexOf('(b.puentes || []).forEach') !== -1 && notebook.indexOf('Object.keys(b.ejerciciosBit || {})') !== -1);
-check('T37-18 boton Editar el bit completo en las cartas + bind', notebook.indexOf('data-bit-full="1">Editar el bit completo</button>') !== -1 && notebook.indexOf("card.querySelector('[data-bit-full]').addEventListener('click'") !== -1);
+check('T37-18 boton Editar el bit completo en las cartas + bind', notebook.indexOf('Editar completo (escalera y puentes)</button>') !== -1 && notebook.indexOf("card.querySelector('[data-bit-full]').addEventListener('click'") !== -1);
 
 /* ---------- 4. Guardado: escalera, puentes y ejercicios persisten ---------- */
 check('T37-19 campos de guardado con escalera, puentes y ejerciciosBit', notebook.indexOf('escalera: slots.map(function (sl) { return { id: sl.id, label: sl.label, texto: sl.texto, tension: sl.tension }; })') !== -1 && notebook.indexOf('puentes: slots.slice(0, -1).map') !== -1 && notebook.indexOf('ejerciciosBit: ejerciciosBit') !== -1);
@@ -72,7 +72,7 @@ check('T37-24 el builder sin chistes guia al usuario', N.escaladaHTML([], true).
 
 /* ---------- 6. Archivo unico y sintaxis ---------- */
 var solo = leer('taller-standup-unsoloarchivo.html');
-check('T37-25 archivo unico regenerado con el remodelaje', solo.indexOf('bit-edit-aviso') !== -1 && solo.indexOf('Editar el bit completo') !== -1 && solo.indexOf('bit-transiciones') === -1 && solo.indexOf('function editarBitCompleto') !== -1);
+check('T37-25 archivo unico regenerado con el remodelaje', solo.indexOf('bit-edit-aviso') !== -1 && solo.indexOf('Editar completo (escalera y puentes)') !== -1 && solo.indexOf('bit-transiciones') === -1 && solo.indexOf('function editarBitCompleto') !== -1);
 
 try { new Function(notebook); check('T37-26 sintaxis valida de notebook.js', true); }
 catch (e) { check('T37-26 sintaxis valida de notebook.js', false); console.log('      ' + e.message); }
