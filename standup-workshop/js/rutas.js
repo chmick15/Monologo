@@ -179,7 +179,7 @@ window.RUTAS.push(
     function grupo(titulo, lista, desc) {
       if (!lista.length) return '';
       return '<section class="section rt-grupo"><h3>' + titulo + '</h3><p class="muted">' + desc + '</p>' +
-        '<div class="card-grid">' + lista.map(cardDe).join('') + '</div></section>';
+        '<div class="grid-cards">' + lista.map(cardDe).join('') + '</div></section>';
     }
     var misCaminos = activas.length
       ? '<section class="section rt-activas"><h3>Mis caminos activos (' + activas.length + ')</h3><div class="section-body">' +
@@ -193,7 +193,7 @@ window.RUTAS.push(
       grupo('Empezados (a medias)', empezados, 'Ya les diste pasos: retómalos donde los dejaste.') +
       grupo('Terminados', terminados, 'Camino completo: puedes repetirlos como repaso o dejar de seguirlos.') +
       grupo('Para empezar', nuevos, 'Sin ningún paso hecho: elige uno y sigue su primera semana.') +
-      '<div class="card-grid" id="rt-resto" hidden></div>' +
+      '<div class="grid-cards" id="rt-resto" hidden></div>' +
       '<section class="section"><h3>La cadena de práctica</h3><div class="section-body">' +
       '<p>Cualquier ruta se sostiene sobre lo mismo: no romper la cadena. Marca tus días de práctica (aunque sean los dos minutos de Nihill) en <a href="#/evolucion">Mi evolución</a>; la cadena se dibuja sola.</p>' +
       '</div></section>';
