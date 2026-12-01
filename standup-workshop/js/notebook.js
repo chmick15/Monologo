@@ -667,6 +667,7 @@
           '<button type="button" class="btn btn-sm btn-danger" data-del>🗑 Eliminar</button>' +
           '</div>' +
           '<div class="edit-zone" hidden>' +
+          '<h5>Edición rápida</h5>' +
           '<div class="form-grid">' +
           '<label>Título<input data-f="titulo" type="text" value="' + UTIL.esc(it.titulo) + '"></label>' +
           '<label>Tema<input data-f="tema" type="text" value="' + UTIL.esc(it.tema) + '"></label>' +
@@ -682,8 +683,8 @@
           '<label>Estado' + selectEstados(it.estado) + '</label>' +
           '<label>Etiquetas<input id="etq-ed-idea-' + it.id + '" data-f="etiquetas" type="text" list="etq-datalist" value="' + UTIL.esc((it.etiquetas || []).join(', ')) + '"></label>' +
           sugerenciasEtq('etq-ed-idea-' + it.id) +
-          '<div class="form-grid"><label>Persona escénica que la viviría' + nanardTip('Si la idea la contará tu persona, elige aquí quién: ángulo y actitud salen de su ficha.') + '<select data-f="personaId">' + (STORE.getPersonas() || []).map(function (per) { return '<option value="' + UTIL.esc(per.id) + '"' + (per.id === it.personaId ? ' selected' : '') + '>' + UTIL.esc(per.nombre) + '</option>'; }).join('') + '</select></label></div>' +
           '</div>' +
+          '<div class="form-grid"><label>Persona escénica que la viviría' + nanardTip('Si la idea la contará tu persona, elige aquí quién: ángulo y actitud salen de su ficha.') + '<select data-f="personaId">' + (STORE.getPersonas() || []).map(function (per) { return '<option value="' + UTIL.esc(per.id) + '"' + (per.id === it.personaId ? ' selected' : '') + '>' + UTIL.esc(per.nombre) + '</option>'; }).join('') + '</select></label></div>' +
           '<div class="pj-ed-idea-' + it.id + '">' + personaJuegoHTML(it.personaId) + '</div>' +
           '<button type="button" class="btn btn-sm" data-save-edit>Guardar cambios</button>' +
           '<button type="button" class="btn btn-sm btn-ghost" data-cancel-edit>Cancelar</button>' +
@@ -809,8 +810,9 @@
       '</select></label><div id="ch-filtro" class="filtro-etq"></div></div>' +
       '<section class="nb-form nb-form-top"><details class="nb-form-crear"><summary>+ Añadir un chiste</summary>' +
       '<h3 class="nb-crear-titulo" id="ch-form-titulo">Nuevo chiste</h3>' +
+      '<p class="ch-edit-banner" id="ch-edit-banner" hidden></p>' +
       window.NANARD.box('Un chiste es una idea que ha evolucionado. Elige primero su origen: si nace de una idea de tu banco, verás qué te falta para completar la evolución idea → chiste.') +
-      '<fieldset class="origen-box"><legend>0 · ¿De dónde viene este chiste?</legend>' +
+      '<fieldset class="origen-box" id="ch-origen-fs"><legend>0 · ¿De dónde viene este chiste?</legend>' +
       '<div class="radio-row">' +
       '<label><input type="radio" name="ch-origen-tipo" value="existente"> De una idea de mi banco</label>' +
       '<label><input type="radio" name="ch-origen-tipo" value="nueva"> De una idea nueva (se guarda también en el banco)</label>' +
@@ -842,7 +844,7 @@
       '<fieldset class="origen-box sub"><legend>4 \u00b7 Estado, notas y etiquetas</legend>' +
       '<div class="form-grid">' +
       '<label>Estado' + selectEstadosId('ch-estado', 'En desarrollo') + '</label>' +
-      '<label>Notas' + nanardTip('L\u00e9elo en voz alta y anota d\u00f3nde te trabas: ah\u00ed trabas al p\u00fablico tambi\u00e9n.') + '<textarea id="ch-notas" rows="1"></textarea></label>' +
+      '<label>Notas' + nanardTip('L\u00e9elo en voz alta y anota d\u00f3nde te trabas: ah\u00ed trabas al p\u00fablico tambi\u00e9n.') + '<textarea id="ch-notas" rows="2"></textarea></label>' +
       '</div>' +
       '<div class="form-grid"><label>Etiquetas (reutilizables)' + etqInput('ch-etq', '') + '</label></div>' +
       sugerenciasEtq('ch-etq') + etqDatalist() +
@@ -868,6 +870,10 @@
     }
     function modoCreacion() {
       editandoCh = null;
+      var fsOr = view.querySelector('#ch-origen-fs');
+      if (fsOr) fsOr.hidden = false;
+      var bann = view.querySelector('#ch-edit-banner');
+      if (bann) bann.hidden = true;
       view.querySelector('#ch-form-titulo').textContent = 'Nuevo chiste';
       view.querySelector('[data-ch-add]').textContent = 'Guardar chiste';
       view.querySelector('[data-ch-add-new]').hidden = true;
@@ -919,6 +925,11 @@
           if (!c) return;
           editandoCh = id;
           cargarEnFormulario(c);
+          var fsOr = view.querySelector('#ch-origen-fs');
+          if (fsOr) fsOr.hidden = true;
+          var bann = view.querySelector('#ch-edit-banner');
+          var ideaOr = STORE.data.ideas.filter(function (x) { return x.id === c.origenIdea; })[0];
+          if (bann) { bann.hidden = false; bann.textContent = 'Estás editando un chiste guardado' + (ideaOr ? ' — idea de origen: ' + ideaOr.titulo : '') + '. Nada se guarda hasta pulsar «Guardar cambios».'; }
           view.querySelector('#ch-form-titulo').textContent = 'Editar chiste';
           view.querySelector('[data-ch-add]').textContent = 'Guardar cambios';
           view.querySelector('[data-ch-add-new]').hidden = false;
@@ -1499,25 +1510,26 @@
           '<dl class="nb-dl">' +
           (b.tema ? '<div><dt>Tema</dt><dd>' + UTIL.esc(b.tema) + '</dd></div>' : '') +
           (b.premisa ? '<div><dt>Premisa</dt><dd>' + UTIL.esc(b.premisa) + '</dd></div>' : '') +
-          (b.transiciones ? '<div><dt>Transiciones</dt><dd>' + UTIL.esc(b.transiciones) + '</dd></div>' : '') +
+          (!((b.escalera && b.escalera.length) || (b.puentes && b.puentes.length)) && b.transiciones ? '<div><dt>Transiciones</dt><dd>' + UTIL.esc(b.transiciones) + '</dd></div>' : '') +
           (b.cierre ? '<div><dt>Cierre general</dt><dd>' + UTIL.esc(b.cierre) + '</dd></div>' : '') +
           (b.notas ? '<div><dt>Notas</dt><dd>' + UTIL.esc(b.notas) + '</dd></div>' : '') +
           '</dl>' +
           '<pre class="bit-texto mono">' + UTIL.esc(b.texto) + '</pre>' +
           '<div class="nb-actions">' +
-          '<button type="button" class="btn btn-sm" data-bit-full="1">Editar el bit completo</button>' +
-          '<button type="button" class="btn btn-sm btn-ghost" data-edit>Editar</button>' +
+          '<button type="button" class="btn btn-sm" data-bit-full="1" title="Edición guiada: escalera, puentes y ejercicios">Editar completo (escalera y puentes)</button>' +
+          '<button type="button" class="btn btn-sm btn-ghost" data-edit title="Campos de la ficha: título, texto, notas, etiquetas…">Editar rápido</button>' +
           '<button type="button" class="btn btn-sm btn-ghost" data-a-texto>Abrir como texto</button>' +
           '<button type="button" class="btn btn-sm btn-danger" data-del>🗑 Eliminar</button>' +
           '</div>' +
           '<div class="edit-zone" hidden>' +
+          '<h5>Edición rápida</h5>' +
           '<div class="form-grid">' +
           '<label>Título<input data-f="titulo" type="text" value="' + UTIL.esc(b.titulo) + '"></label>' +
           '<label>Tema<input data-f="tema" type="text" value="' + UTIL.esc(b.tema) + '"></label>' +
           '</div>' +
           '<label>Premisa' + nanardTip('La opinión única que une los chistes del bit.', 'Mi familia no tira nada: somos un museo con puertas.') + '<textarea data-f="premisa" rows="2">' + UTIL.esc(b.premisa) + '</textarea></label>' +
           '<label>Texto completo' + nanardTip('Tal como lo dirías en escena: apertura, construcción, remates.') + '<textarea data-f="texto" rows="8" class="mono">' + UTIL.esc(b.texto) + '</textarea></label>' +
-          '<label>Transiciones (el puente entre chistes)' + nanardTip('Recoge el remate anterior y abre la escena siguiente sin explicar el chiste.', 'Y no solo guarda cupones: también discute con el buzón.') + '<textarea data-f="transiciones" rows="2">' + UTIL.esc(b.transiciones || '') + '</textarea></label>' +
+          '<div class="puentes-recap"><h5>Puentes (transiciones entre chistes)</h5>' + nanardTip('Recogen el remate anterior y abren la escena siguiente sin explicar el chiste. Se escriben en la escalera de la edición completa.', 'Y no solo guarda cupones: también discute con el buzón.') + puentesRecapHTML(b) + '<button type="button" class="btn btn-sm btn-ghost" data-goto-full>Editar completo (escalera y puentes)</button></div>' +
           '<label>Notas' + nanardTip('Dónde estás, qué objeto tienes en la mano, a qué ritmo vas: la puesta en escena también se escribe.', 'De pie junto a una silla como si fuera la puerta de casa.') + '<textarea data-f="notas" rows="2">' + UTIL.esc(b.notas || '') + '</textarea></label>' +
           '<div class="form-grid">' +
           '<label>Duración (min)<input data-f="duracion" type="number" step="0.5" min="0" value="' + UTIL.esc(b.duracion) + '"></label>' +
@@ -1529,8 +1541,8 @@
           '</div>' +
           '<label>Callbacks' + nanardTip('Ecos de chistes anteriores para el cierre.', '«…igual que los cupones: por si acaso».') + '<textarea data-f="callbacks" rows="2">' + UTIL.esc(b.callbacks) + '</textarea></label>' +
           '<label>Frase de cierre general' + nanardTip('La moraleja cómica: tu opinión sin explicar el chiste.', 'En esta casa tirar es un trámite, nunca un acto.') + '<textarea data-f="cierre" rows="2">' + UTIL.esc(b.cierre || '') + '</textarea></label>' +
-          '<div class="form-grid"><label>Persona esc\u00e9nica que lo cuenta<select data-f="personaId">' + (STORE.getPersonas() || []).map(function (per) { return '<option value="' + UTIL.esc(per.id) + '"' + (per.id === b.personaId ? ' selected' : '') + '>' + UTIL.esc(per.nombre) + '</option>'; }).join('') + '</select></label></div>' +
-          '<div class="form-grid"><label>Etiquetas<input id="etq-ed-bit-' + b.id + '" data-f="etiquetas" type="text" list="etq-datalist" value="' + UTIL.esc(etqDe(b).join(', ')) + '"></label></div>' +
+          '<label>Persona esc\u00e9nica que lo cuenta' + nanardTip('Su actitud y su voz deben notarse en cómo está escrito el texto.') + '<select data-f="personaId">' + (STORE.getPersonas() || []).map(function (per) { return '<option value="' + UTIL.esc(per.id) + '"' + (per.id === b.personaId ? ' selected' : '') + '>' + UTIL.esc(per.nombre) + '</option>'; }).join('') + '</select></label>' +
+          '<label>Etiquetas<input id="etq-ed-bit-' + b.id + '" data-f="etiquetas" type="text" list="etq-datalist" value="' + UTIL.esc(etqDe(b).join(', ')) + '"></label>' +
           sugerenciasEtq('etq-ed-bit-' + b.id) +
           '<button type="button" class="btn btn-sm" data-save-edit>Guardar cambios</button>' +
           '<button type="button" class="btn btn-sm btn-ghost" data-cancel-edit>Cancelar</button>' +
@@ -1541,6 +1553,10 @@
         var id = card.getAttribute('data-bit');
         var editZone = card.querySelector('.edit-zone');
         card.querySelector('[data-bit-full]').addEventListener('click', function () {
+          var bfull = STORE.data.bits.filter(function (x) { return x.id === id; })[0];
+          if (bfull) editarBitCompleto(bfull);
+        });
+        card.querySelector('[data-goto-full]').addEventListener('click', function () {
           var bfull = STORE.data.bits.filter(function (x) { return x.id === id; })[0];
           if (bfull) editarBitCompleto(bfull);
         });
@@ -1672,6 +1688,7 @@
 
   N.renderPersona = function (view, actions) {
     var editando = false;
+    var dirty = false;
     function render() {
       var personas = STORE.getPersonas();
       var activa = STORE.personaActivaObj() || personas[0] || { id: '', nombre: '', campos: {}, notas: '' };
@@ -1679,7 +1696,7 @@
       var head = '<header class="page-head"><p class="page-kicker">Cuaderno</p><h2>Mis personajes \u2014 personas esc\u00e9nicas</h2>' +
         '<p class="page-sub">Cada tarjeta es una persona con su propia ficha y sus notas; la activa alimenta tus ideas, chistes, bits y textos.</p></header>' +
         window.NANARD.box('No la llenes de un tir\u00f3n: una pregunta por d\u00eda. La persona esc\u00e9nica nace del choque entre c\u00f3mo quieres que te vean y c\u00f3mo eres de verdad; si tu persona no quiere algo en escena, solo recita. Los campos vac\u00edos son material pendiente, no fracaso.');
-      var cards = '<section class="section"><h3>Mis personas (' + personas.length + ')</h3><div class="section-body"><div class="per-grid">' +
+      var cards = '<section class="section"><h3>Mis personajes (' + personas.length + ')</h3><div class="section-body"><div class="per-grid">' +
         personas.map(function (per) {
           var cp = per.campos || {};
           var llenos = PERSONA_CAMPOS.filter(function (c) { return (cp[c.key] || '').trim(); }).length;
@@ -1689,19 +1706,21 @@
             '<p class="muted">' + llenos + ' de ' + PERSONA_CAMPOS.length + ' campos rellenados</p>' +
             (prev ? '<p class="per-prev">' + UTIL.esc(prev) + '\u2026</p>' : '<p class="muted">Sin actitud ni contradicci\u00f3n todav\u00eda: empieza por ah\u00ed.</p>') +
             '<div class="nb-actions">' +
-            (per.id === activa.id ? '' : '<button type="button" class="btn btn-sm btn-ghost" data-per-usar="' + per.id + '">Usar</button>') +
+            (per.id === activa.id ? '' : '<button type="button" class="btn btn-sm btn-ghost" data-per-usar="' + per.id + '">Usar esta persona</button>') +
             '<button type="button" class="btn btn-sm" data-per-editar="' + per.id + '">Editar</button>' +
             '</div></article>';
         }).join('') +
         '</div><div class="nb-actions"><button type="button" class="btn" data-per-nueva>+ Nueva persona</button></div></div></section>';
       var ficha = '<section class="nb-form">' +
         '<h3 class="nb-crear-titulo">Ficha de ' + UTIL.esc(activa.nombre) + '</h3>' +
+        '<div class="form-grid">' +
         PERSONA_CAMPOS.map(function (c) {
           return '<label>' + UTIL.esc(c.label) + nanardTip(c.guia || 'Escribe sin censura; nadie lee esto excepto t\u00fa.') + '<textarea id="per-' + c.key + '" rows="3">' + UTIL.esc(p[c.key] || '') + '</textarea></label>';
         }).join('') +
+        '</div>' +
         '<label>Notas generales<textarea id="per-notas" rows="4">' + UTIL.esc(activa.notas || '') + '</textarea></label>' +
         '<div class="nb-actions">' +
-        '<button type="button" class="btn" data-per-save>Guardar persona esc\u00e9nica</button>' +
+        '<button type="button" class="btn" data-per-save>Guardar cambios</button>' +
         '<button type="button" class="btn btn-ghost" data-per-volver>Volver a las tarjetas</button>' +
         '<button type="button" class="btn btn-ghost" data-per-nueva>+ Nueva persona</button>' +
         (personas.length > 1 ? '<button type="button" class="btn btn-ghost btn-danger" data-per-borrar>Borrar esta persona</button>' : '') +
@@ -1740,14 +1759,22 @@
         UTIL.toast('Persona esc\u00e9nica creada y activada.');
       });
       if (editando) {
+        view.querySelectorAll('.nb-form textarea').forEach(function (t) {
+          t.addEventListener('input', function () { dirty = true; });
+        });
         view.querySelector('[data-per-save]').addEventListener('click', function () {
           var campos = {};
           PERSONA_CAMPOS.forEach(function (c) { campos[c.key] = view.querySelector('#per-' + c.key).value; });
           STORE.savePersona(campos, view.querySelector('#per-notas').value);
+          dirty = false;
           view.querySelector('#per-fecha').textContent = '\u00daltima actualizaci\u00f3n: ' + UTIL.fmtDate(STORE.personaActivaObj().actualizado);
           UTIL.toast('Persona esc\u00e9nica guardada.');
         });
-        view.querySelector('[data-per-volver]').addEventListener('click', function () { editando = false; render(); });
+        view.querySelector('[data-per-volver]').addEventListener('click', function () {
+          if (dirty && !window.confirm('Hay cambios sin guardar en esta ficha. ¿Volver y perderlos?')) return;
+          editando = false;
+          render();
+        });
         if (personas.length > 1) {
           view.querySelector('[data-per-borrar]').addEventListener('click', function () {
             if (!window.confirm('\u00bfEliminar la persona esc\u00e9nica "' + activa.nombre + '"? Sus notas se perder\u00e1n.')) return;
@@ -1765,6 +1792,16 @@
   };
 
   /* ================= Biblioteca de textos ================= */
+  function puentesRecapHTML(b) {
+    var esc = (b.escalera || []).map(function (e) { return e.label; });
+    var pu = b.puentes || [];
+    if (!pu.length) return '<p class="muted">Sin puentes todavía: se escriben en la escalera de la edición completa.</p>';
+    return '<ul class="compact">' + pu.map(function (p, i) {
+      var de = esc[i] || 'Chiste ' + (i + 1);
+      var a = esc[i + 1] || 'Chiste ' + (i + 2);
+      return '<li><strong>' + UTIL.esc(de) + ' → ' + UTIL.esc(a) + '</strong>: ' + (p ? UTIL.esc(p) : '<span class="muted">puente vacío</span>') + '</li>';
+    }).join('') + '</ul>';
+  }
   function bitsChecksHTML() {
     var bs = STORE.data.bits || [];
     if (!bs.length) return '<p class="muted">A\u00fan no tienes bits: crea alguno en Mis bits para poder componer textos a partir de ellos.</p>';
