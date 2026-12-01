@@ -95,6 +95,7 @@
       setlists: [],
       jokewebs: [],
       buddy: {},
+      buddyRecibido: null,
       cadena: [],
       rutas: {},
       rutasActivas: [],
@@ -160,6 +161,22 @@
         : { ok: false, error: 'Contenido ilegible: el archivo está dañado.' };
     }
     return { ok: true, json: json, nombre: env.nombre || '' };
+  }
+
+  /* Lee el envoltorio de un archivo .nrd sin validar su contenido: permite
+     detectar si es un perfil (nanard-perfil) o un paquete de vuelta
+     (nanard-devolucion) antes de decidir que hacer con el. */
+  function peekNRD(texto, frase) {
+    var env;
+    try { env = JSON.parse(texto); } catch (e) { return { ok: false, error: 'El archivo no es JSON v\u00e1lido.' }; }
+    if (!env || typeof env.formato !== 'string' || typeof env.datos !== 'string') {
+      return { ok: false, error: 'El archivo no es un paquete de este taller.' };
+    }
+    var json;
+    try { json = xorCad(b64d(env.datos), frase || ''); } catch (e) {
+      return { ok: false, error: 'No se pudo descifrar. \u00bfFrase contrase\u00f1a incorrecta?' };
+    }
+    return { ok: true, formato: env.formato, nombre: env.nombre || '', fecha: env.fecha || '', json: json };
   }
 
   function deepMergeDefaults(d) {
@@ -846,6 +863,21 @@
       };
       return JSON.stringify(env, null, 2);
     },
+    exportDevolucion: function (paquete, frase) {
+      var env = {
+        formato: 'nanard-devolucion',
+        v: 1,
+        cifrado: !!frase,
+        nombre: 'Paquete de vuelta',
+        fecha: store.isoDayLocal(),
+        datos: b64u(xorCad(JSON.stringify(paquete || {}), frase || ''))
+      };
+      return JSON.stringify(env, null, 2);
+    },
+    peekNRD: function (texto, frase) { return peekNRD(texto, frase); },
+    setBuddyRecibido: function (rec) { store.data.buddyRecibido = rec || null; store.scheduleSave(); },
+    getBuddyRecibido: function () { return store.data.buddyRecibido || null; },
+    clearBuddyRecibido: function () { store.data.buddyRecibido = null; store.scheduleSave(); },
     importNRD: function (texto, frase) { return importNRD(texto, frase); },
     guardarPerfil: function (nombre) {
       var prev = store.data.perfil || {};
