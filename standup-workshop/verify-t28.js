@@ -27,7 +27,7 @@ check('T28-01 NANARD.box usa la clase dedicada nanard-box', nanard.indexOf('nana
 check('T28-02 la infobulle usa la clase dedicada nanard-ico', notebook.indexOf('class="nanard-ico"') !== -1);
 check('T28-03 CSS de la boîte scopé sur .nanard-tip.nanard-box', css.indexOf('.nanard-tip.nanard-box {') !== -1);
 check('T28-04 boîte en display:flex bloc (plus inline-flex)', css.indexOf('.nanard-tip.nanard-box {\n  display: flex;') !== -1);
-check('T28-05 CSS de l\'icône scopé sur .nanard-ico', css.indexOf('.nanard-ico { position: relative;') !== -1);
+check('T28-05 CSS de l\'icône scopé sur .nanard-ico', css.indexOf('.nanard-ico { position: absolute;') !== -1);
 check('T28-06 l\'affichage de l\'infobulle passe par .nanard-ico', css.indexOf('.nanard-ico:hover .nanard-tip-txt') !== -1 && css.indexOf('.nanard-tip:hover .nanard-tip-txt') === -1);
 check('T28-07 positionnement des infobulles branché sur .nanard-ico', app.indexOf("closest('.nanard-ico')") !== -1 && app.indexOf("closest('.nanard-tip')") === -1);
 check('T28-08 curseur normal sur la boîte (pas cursor: help)', css.indexOf('.nanard-tip.nanard-box {\n  display: flex; gap: .6rem; align-items: flex-start; cursor: default;') !== -1);
