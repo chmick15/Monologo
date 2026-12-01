@@ -145,6 +145,46 @@
     };
     return JSON.stringify(env, null, 2);
   }
+  function exportBuddyZone(frase) {
+    var env = {
+      formato: 'nanard-buddy-zona',
+      v: 1,
+      cifrado: !!frase,
+      nombre: (store.data.perfil && store.data.perfil.nombre) || '',
+      fecha: store.isoDayLocal(),
+      datos: b64u(xorCad(JSON.stringify({
+        buddy: store.data.buddy || {},
+        buddyRecibido: store.data.buddyRecibido || null,
+        buddyJournal: store.data.buddyJournal || [],
+        buddyContactos: store.data.buddyContactos || {},
+        buddyBorrador: store.data.buddyBorrador || null,
+        buddyLast: store.data.buddyLast || null
+      }), frase || ''))
+    };
+    return JSON.stringify(env, null, 2);
+  }
+  function importBuddyZone(texto, frase) {
+    var peek = peekNRD(texto, frase);
+    if (!peek.ok) return { ok: false, error: peek.error, fraseErr: !!peek.cifrado };
+    if (peek.formato !== 'nanard-buddy-zona') return { ok: false, error: 'Este archivo no es una zona Buddy.' };
+    var z;
+    try { z = JSON.parse(peek.json); } catch (e) { return { ok: false, error: 'Zona Buddy ilegible.' }; }
+    if (!z || typeof z !== 'object') return { ok: false, error: 'Zona Buddy ilegible.' };
+    store.data.buddy = Object.assign({}, store.data.buddy || {}, z.buddy || {});
+    if (z.buddyRecibido) store.data.buddyRecibido = z.buddyRecibido;
+    if (Array.isArray(z.buddyJournal) && z.buddyJournal.length) {
+      var vistas = {};
+      (store.data.buddyJournal || []).forEach(function (j) { if (j) vistas[String(j.fecha) + '|' + String(j.dir)] = true; });
+      var nuevas = z.buddyJournal.filter(function (j) { return j && !vistas[String(j.fecha) + '|' + String(j.dir)]; });
+      store.data.buddyJournal = nuevas.concat(store.data.buddyJournal || []).slice(0, 100);
+    }
+    store.data.buddyContactos = Object.assign({}, z.buddyContactos || {}, store.data.buddyContactos || {});
+    if (z.buddyBorrador) store.data.buddyBorrador = z.buddyBorrador;
+    if (z.buddyLast) store.data.buddyLast = z.buddyLast;
+    store.scheduleSave();
+    return { ok: true, nBuddy: Object.keys(store.data.buddy).length, nJournal: (store.data.buddyJournal || []).length, nContactos: Object.keys(store.data.buddyContactos || {}).length };
+  }
+
   function importNRD(texto, frase) {
     var env;
     try { env = JSON.parse(texto); } catch (e) { return { ok: false, error: 'El archivo no es un perfil .nrd válido.' }; }
@@ -898,6 +938,8 @@
       return store.data.buddyContactos[n];
     },
     buddyContactList: function () { var c = store.data.buddyContactos || {}; return Object.keys(c).map(function (k) { return c[k]; }); },
+    exportBuddyZone: function (frase) { return exportBuddyZone(frase); },
+    importBuddyZone: function (texto, frase) { return importBuddyZone(texto, frase); },
     setBuddyBorrador: function (b) { store.data.buddyBorrador = b || null; store.scheduleSave(); },
     getBuddyBorrador: function () { return store.data.buddyBorrador || null; },
     setBuddyLast: function (l) { store.data.buddyLast = l || null; store.scheduleSave(); },

@@ -973,6 +973,14 @@ body.tema-oscuro .toast { background: var(--bg-card); color: var(--ink); border:
 .buddy-filtro-activo { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; font-size: .85rem; }
 .buddy-contacto { cursor: pointer; }
 .buddy-contacto:hover { background: var(--bg-inset); }
+
+/* ---------- Turno 52 parte 3: resumen Nanard, sugerencias y zona Buddy ---------- */
+.buddy-resumen { margin: 10px 0 12px; padding: .55rem .7rem; border: 1px solid var(--accent-line); background: var(--accent-soft); border-radius: 10px; font-size: .88rem; }
+.buddy-resumen-mini { margin: 6px 0 2px; font-size: .8rem; color: var(--ink-soft); }
+.buddy-suger { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin: 8px 0 0; }
+.buddy-suger .btn { font-size: .78rem; padding: .25rem .55rem; }
+.buddy-zona-actions { align-items: center; margin-top: 10px; }
+.buddy-zona-actions .muted { font-size: .8rem; }
 .buddy-com-ancla { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: .82rem; color: var(--accent); background: var(--accent-soft); border: 1px dashed var(--accent-line); border-radius: 8px; padding: .3rem .55rem; margin-bottom: 6px; overflow-wrap: anywhere; }
 .buddy-com-ancla[hidden] { display: none; }
 .buddy-com-ancla span { min-width: 0; overflow-wrap: anywhere; }
@@ -6201,6 +6209,46 @@ window.EJ_SECCION = {
     };
     return JSON.stringify(env, null, 2);
   }
+  function exportBuddyZone(frase) {
+    var env = {
+      formato: 'nanard-buddy-zona',
+      v: 1,
+      cifrado: !!frase,
+      nombre: (store.data.perfil && store.data.perfil.nombre) || '',
+      fecha: store.isoDayLocal(),
+      datos: b64u(xorCad(JSON.stringify({
+        buddy: store.data.buddy || {},
+        buddyRecibido: store.data.buddyRecibido || null,
+        buddyJournal: store.data.buddyJournal || [],
+        buddyContactos: store.data.buddyContactos || {},
+        buddyBorrador: store.data.buddyBorrador || null,
+        buddyLast: store.data.buddyLast || null
+      }), frase || ''))
+    };
+    return JSON.stringify(env, null, 2);
+  }
+  function importBuddyZone(texto, frase) {
+    var peek = peekNRD(texto, frase);
+    if (!peek.ok) return { ok: false, error: peek.error, fraseErr: !!peek.cifrado };
+    if (peek.formato !== 'nanard-buddy-zona') return { ok: false, error: 'Este archivo no es una zona Buddy.' };
+    var z;
+    try { z = JSON.parse(peek.json); } catch (e) { return { ok: false, error: 'Zona Buddy ilegible.' }; }
+    if (!z || typeof z !== 'object') return { ok: false, error: 'Zona Buddy ilegible.' };
+    store.data.buddy = Object.assign({}, store.data.buddy || {}, z.buddy || {});
+    if (z.buddyRecibido) store.data.buddyRecibido = z.buddyRecibido;
+    if (Array.isArray(z.buddyJournal) && z.buddyJournal.length) {
+      var vistas = {};
+      (store.data.buddyJournal || []).forEach(function (j) { if (j) vistas[String(j.fecha) + '|' + String(j.dir)] = true; });
+      var nuevas = z.buddyJournal.filter(function (j) { return j && !vistas[String(j.fecha) + '|' + String(j.dir)]; });
+      store.data.buddyJournal = nuevas.concat(store.data.buddyJournal || []).slice(0, 100);
+    }
+    store.data.buddyContactos = Object.assign({}, z.buddyContactos || {}, store.data.buddyContactos || {});
+    if (z.buddyBorrador) store.data.buddyBorrador = z.buddyBorrador;
+    if (z.buddyLast) store.data.buddyLast = z.buddyLast;
+    store.scheduleSave();
+    return { ok: true, nBuddy: Object.keys(store.data.buddy).length, nJournal: (store.data.buddyJournal || []).length, nContactos: Object.keys(store.data.buddyContactos || {}).length };
+  }
+
   function importNRD(texto, frase) {
     var env;
     try { env = JSON.parse(texto); } catch (e) { return { ok: false, error: 'El archivo no es un perfil .nrd válido.' }; }
@@ -6954,6 +7002,8 @@ window.EJ_SECCION = {
       return store.data.buddyContactos[n];
     },
     buddyContactList: function () { var c = store.data.buddyContactos || {}; return Object.keys(c).map(function (k) { return c[k]; }); },
+    exportBuddyZone: function (frase) { return exportBuddyZone(frase); },
+    importBuddyZone: function (texto, frase) { return importBuddyZone(texto, frase); },
     setBuddyBorrador: function (b) { store.data.buddyBorrador = b || null; store.scheduleSave(); },
     getBuddyBorrador: function () { return store.data.buddyBorrador || null; },
     setBuddyLast: function (l) { store.data.buddyLast = l || null; store.scheduleSave(); },
@@ -11010,6 +11060,18 @@ window.EJ_SECCION = {
   var NANARD_LISTA = 'Este es tu taller de retrabajo: elige un elemento del perfil, compara su original con tu copia y deja comentarios anclados donde veas un problema. Nada entra en tu cuaderno sin tu decisi\u00f3n, y al terminar le devuelves a la persona un paquete con tus cambios y tus notas.';
   var NANARD_TALLER = 'El objetivo aqu\u00ed es retrabajar y comentar: a la izquierda el original intacto, a la derecha tu copia viva. Selecciona un pasaje de tu copia, com\u00e9ntalo, corrige lo que quieras y env\u00eda el paquete de vuelta: la persona ver\u00e1 cada cambio resaltado car\u00e1cter a car\u00e1cter y decidir\u00e1 qu\u00e9 aceptar.';
   var NANARD_REC = 'Lee primero el mensaje y las observaciones del autor, mira el diff car\u00e1cter a car\u00e1cter con sus comentarios al lado. Acepta lo que te convence, descarta lo que no, y responde a cada comentario: tus respuestas viajan en el contra-paquete.';
+  var SUGER = {
+    idea: ['\u00bfY si el \u00e1ngulo fuera el contrario?', 'Concreta el momento: d\u00f3nde estabas y qui\u00e9n estaba', 'Busca el detalle que solo te pasa a ti', 'Prueba a exagerar el problema x10'],
+    chiste: ['El remate llega tarde: recorta la mitad del setup', 'Una sola idea por chiste: quita lo que sobra', 'Termina en la palabra m\u00e1s fuerte', 'Prueba el remate con una pausa antes'],
+    bit: ['Encadena el segundo chiste con una pregunta del p\u00fablico', 'Sube la escalera: cada remate debe doler m\u00e1s', 'El cierre puede ser un callback del primer chiste', 'Marca las pausas: el ritmo manda'],
+    texto: ['El arranque tiene que enganchar en 10 segundos', 'Se\u00f1ala d\u00f3nde el p\u00fablico se distrae', 'Cierra el tema antes de abrir el siguiente', 'Reescribe el final en tres versiones']
+  };
+  var SUGER_MSJ = {
+    idea: ['Buen material: te marco el \u00e1ngulo que m\u00e1s promete.'],
+    chiste: ['He recortado el setup para que el remate caiga antes.'],
+    bit: ['He reordenado los chistes para que la escalada suba.'],
+    texto: ['He marcado d\u00f3nde el ritmo baja y d\u00f3nde falta un remate.']
+  };
 
   B._data = null;
   B._sel = null;
@@ -11092,6 +11154,38 @@ window.EJ_SECCION = {
     setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
   }
 
+  /* Compte les mots realmente anadidos/quitados por campo (troc prefijo/sufijo,
+     igual que el diff visual) y los comentarios pendientes del elemento. */
+  function contarTrozos(orig, copia) {
+    var add = 0, del = 0;
+    var lineas = diffLineas(String(orig || ''), String(copia || ''));
+    var i = 0;
+    while (i < lineas.length) {
+      if (lineas[i].t === ' ') { i++; continue; }
+      var dels = [], inss = [];
+      while (i < lineas.length && lineas[i].t === '-') { dels.push(lineas[i].s); i++; }
+      while (i < lineas.length && lineas[i].t === '+') { inss.push(lineas[i].s); i++; }
+      var n = Math.max(dels.length, inss.length);
+      for (var j = 0; j < n; j++) {
+        var t = trocHTML(dels[j] !== undefined ? dels[j] : '', inss[j] !== undefined ? inss[j] : '');
+        if (t.ins) add += t.ins.split(/\s+/).filter(Boolean).length;
+        if (t.del) del += t.del.split(/\s+/).filter(Boolean).length;
+      }
+    }
+    return { add: add, del: del };
+  }
+  function resumenDe(el) {
+    var add = 0, del = 0;
+    (CAMPOS[el.tipo] || []).forEach(function (c) {
+      var orig = el.original && el.original[c.k] !== undefined ? el.original[c.k] : '';
+      var copia = el.copia && el.copia[c.k] !== undefined ? el.copia[c.k] : '';
+      var t = contarTrozos(orig, copia);
+      add += t.add; del += t.del;
+    });
+    var pend = (el.comentarios || []).filter(function (c) { return !c.hecho; }).length;
+    return { add: add, del: del, pend: pend };
+  }
+
   /* Brouillon auto : la selection du paquet et le message du taller survivent
      a un rechargement, sans aucune action de l'utilisateur. */
   function guardarBorradorPack() {
@@ -11138,6 +11232,15 @@ window.EJ_SECCION = {
 
   B.importar = function (texto, frase) {
     var peek = window.STORE.peekNRD(texto, frase);
+    if (peek.ok && peek.formato === 'nanard-buddy-zona') {
+      var rz = window.STORE.importBuddyZone(texto, frase);
+      if (!rz.ok) { B._data = null; B._sel = null; B._aviso = rz.error; return { ok: false, error: rz.error, fraseErr: rz.fraseErr }; }
+      B._sel = null;
+      B._aviso = '';
+      B._borrCargado = false;
+      B._msg = 'Zona Buddy restaurada: ' + rz.nBuddy + ' copia(s) de trabajo, ' + rz.nJournal + ' paquete(s) en el historial y ' + rz.nContactos + ' corresponsal(es).';
+      return { ok: true, zona: true };
+    }
     if (peek.ok && peek.formato === 'nanard-devolucion') {
       var p;
       try { p = JSON.parse(peek.json); } catch (e) { p = null; }
@@ -11476,6 +11579,10 @@ window.EJ_SECCION = {
       '<label>Nombre de la persona (corresponsal, opcional)<input id="buddy-corresp" type="text" placeholder="Quien te envia este archivo" value="' + U.esc(B._correspondiente) + '"></label>' +
       '</div>' +
       (hay ? '<p class="muted">' + Object.keys(PLURAL).filter(function (t) { return conteo[t]; }).map(function (t) { return conteo[t] + ' ' + NOMBRE[t].toLowerCase() + (conteo[t] === 1 ? '' : 's'); }).join(' \u00b7 ') + ' detectados en el perfil.</p>' : '') +
+      '<div class="nb-actions buddy-zona-actions">' +
+      '<button type="button" class="btn btn-ghost" data-buddy-zona-exp>\uD83D\uDCE6 Exportar mi zona Buddy (.nrd)</button>' +
+      '<span class="muted">Copias, comentarios, historial y corresponsales en un solo archivo. Usa la frase contrase\u00f1a de arriba si quieres cifrarlo.</span>' +
+      '</div>' +
       '</div></section>' +
       (hay ? '<section class="section"><h3>2 \u00b7 Elige qu\u00e9 trabajar</h3><div class="section-body">' + filtroHTML + barPack + grupos + '</div></section>'
            : '<section class="section"><h3>2 \u00b7 Elige qu\u00e9 trabajar</h3><div class="section-body"><p class="muted">Importa un perfil .nrd para ver aqu\u00ed sus ideas, chistes, bits y textos, detectados autom\u00e1ticamente.</p></div></section>') +
@@ -11546,6 +11653,12 @@ window.EJ_SECCION = {
     });
     var jrnTodos = view.querySelector('[data-buddy-jrn-todos]');
     if (jrnTodos) jrnTodos.addEventListener('click', function () { B._jrnFiltro = ''; B.render(view); });
+    var zonaBtn = view.querySelector('[data-buddy-zona-exp]');
+    if (zonaBtn) zonaBtn.addEventListener('click', function () {
+      var fraseZ = view.querySelector('#buddy-frase').value;
+      descargarNRD(window.STORE.exportBuddyZone(fraseZ), 'zona-buddy-' + (window.STORE.isoDayLocal ? window.STORE.isoDayLocal() : '') + '.nrd');
+      U.toast('Zona Buddy exportada: copias, comentarios, historial y corresponsales.');
+    });
     var genBtn = view.querySelector('[data-buddy-pack-gen]');
     if (genBtn) genBtn.addEventListener('click', function () {
       var elementos = Object.keys(B._packSel).map(function (clave) {
@@ -11625,6 +11738,7 @@ window.EJ_SECCION = {
         '<div class="buddy-com-ancla"' + (B._ancla ? '' : ' hidden') + '><span>\u270e anclado a: \u00ab' + U.esc(B._ancla ? String(B._ancla.cita).slice(0, 120) : '') + '\u00bb</span><button type="button" class="btn btn-sm btn-ghost" data-buddy-ancla-x>\u2715</button></div>' +
         '<div class="form-grid"><label>Nuevo comentario<input id="buddy-com-txt" type="text" placeholder="' + (B._ancla ? 'Comentario sobre el pasaje seleccionado...' : '\u00bfQu\u00e9 probar aqu\u00ed?') + '"></label></div>' +
         '<p class="buddy-hint">\uD83D\uDCA1 Selecciona texto en tu copia y pulsa \u00abComentar selecci\u00f3n\u00bb para anclarlo a ese punto exacto. Enter a\u00f1ade el comentario, Esc suelta el ancla, y \u00abVer anclas\u00bb muestra los pasajes resaltados.</p>' +
+        '<div class="buddy-suger">' + SUGER[tipo].map(function (s) { return '<button type="button" class="btn btn-sm btn-ghost" data-buddy-suger="' + U.esc(s) + '">' + U.esc(s) + '</button>'; }).join('') + '</div>' +
         '<div class="nb-actions">' +
         '<button type="button" class="btn btn-ghost" data-buddy-com-add>A\u00f1adir comentario</button>' +
         '<button type="button" class="btn btn-ghost" data-buddy-com-sel>\uD83D\uDCAC Comentar selecci\u00f3n</button>' +
@@ -11641,6 +11755,7 @@ window.EJ_SECCION = {
         '<div class="form-grid">' +
         '<label>Para (corresponsal, opcional)<input id="buddy-dev-para" type="text" value="' + U.esc(B._correspondiente) + '" placeholder="Nombre de la persona"></label>' +
         '<label>Mensaje para la persona<textarea id="buddy-dev-msg" rows="3" placeholder="Ej: te he recortado el arranque y marcado d\u00f3nde el remate llega tarde."></textarea></label>' +
+        '<div class="buddy-suger">' + SUGER_MSJ[tipo].map(function (s) { return '<button type="button" class="btn btn-sm btn-ghost" data-buddy-suger-msj="' + U.esc(s) + '">' + U.esc(s) + '</button>'; }).join('') + '</div>' +
         '<label>Observaciones generales<textarea id="buddy-dev-obs" rows="3" placeholder="Ej: el ritmo sube bien, falta trabajar las pausas."></textarea></label>' +
         '<label>Frase contrase\u00f1a (opcional)<input id="buddy-dev-frase" type="password" placeholder="D\u00e9jalo vac\u00edo para enviarlo sin cifrar"></label>' +
         '</div>' +
@@ -11702,6 +11817,23 @@ window.EJ_SECCION = {
     });
     var anclaX = view.querySelector('[data-buddy-ancla-x]');
     if (anclaX) anclaX.addEventListener('click', function () { B._ancla = null; guardarBorradorTaller(); B.render(view); });
+    view.querySelectorAll('[data-buddy-suger]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var inp = view.querySelector('#buddy-com-txt');
+        if (!inp) return;
+        inp.value = inp.value ? inp.value + ' ' + b.getAttribute('data-buddy-suger') : b.getAttribute('data-buddy-suger');
+        inp.focus();
+      });
+    });
+    view.querySelectorAll('[data-buddy-suger-msj]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var inp = view.querySelector('#buddy-dev-msg');
+        if (!inp) return;
+        inp.value = inp.value ? inp.value + ' ' + b.getAttribute('data-buddy-suger-msj') : b.getAttribute('data-buddy-suger-msj');
+        guardarBorradorTaller();
+        inp.focus();
+      });
+    });
     view.querySelector('[data-buddy-com-add]').addEventListener('click', function () {
       var inp = view.querySelector('#buddy-com-txt');
       var txt = inp.value.trim();
@@ -11797,6 +11929,11 @@ window.EJ_SECCION = {
 
     var avisos = (p.ilegibles ? '<p class="chip st-archivado">\u26a0 ' + p.ilegibles + ' elemento(s) del paquete no se pudieron leer y fueron descartados.</p>' : '');
 
+    var resumen = p.elementos.map(resumenDe).reduce(function (a, r) { return { add: a.add + r.add, del: a.del + r.del, pend: a.pend + r.pend }; }, { add: 0, del: 0, pend: 0 });
+    var resumenHTML = '<p class="buddy-resumen">\uD83E\uDDBE <strong>Nanard resume:</strong> ' + p.elementos.length + ' elemento(s) \u00b7 ' +
+      (resumen.add || resumen.del ? resumen.add + ' palabra(s) a\u00f1adida(s), ' + resumen.del + ' quitada(s) \u00b7 ' : 'sin cambios de texto \u00b7 ') +
+      resumen.pend + ' comentario(s) a tratar.</p>';
+
     var filas = p.elementos.map(function (el, idx) {
       var estado = resueltas[idx];
       var diffs = (CAMPOS[el.tipo] || []).map(function (c) {
@@ -11804,6 +11941,7 @@ window.EJ_SECCION = {
         var copia = el.copia && el.copia[c.k] !== undefined ? el.copia[c.k] : '';
         return '<div class="buddy-panel"><h4>' + U.esc(c.etiqueta) + '</h4>' + diffHTML(orig, copia) + '</div>';
       }).join('');
+      var rs = resumenDe(el);
       var coms = (el.comentarios || []).length
         ? '<div class="buddy-com"><h4>Comentarios del autor</h4>' + el.comentarios.map(function (c, ci) {
             return '<div class="buddy-com-item' + (c.hecho ? ' hecho' : '') + '"><span class="buddy-com-txt">' + U.esc(c.texto) +
@@ -11817,7 +11955,9 @@ window.EJ_SECCION = {
         '<div class="buddy-rec-head">' + (EMOJI[el.tipo] || '\uD83D\uDCDD') + ' <strong>' + U.esc(el.titulo || el.refId || '') + '</strong>' +
         (estado === 'aceptado' ? (cambiosReales(el) ? '<span class="chip st-probado">\u2705 cambios aceptados</span>' : '<span class="chip">\u2713 sin cambios que aplicar (copia igual al original)</span>') : '') +
         (estado === 'descartado' ? '<span class="chip st-archivado">\u2715 descartado</span>' : '') +
-        '</div>' + diffs + coms +
+        '</div>' +
+        '<p class="buddy-resumen-mini">' + (rs.add || rs.del ? '\u270d ' + rs.add + ' palabra(s) a\u00f1adida(s), ' + rs.del + ' quitada(s) \u00b7 ' : 'sin cambios de texto \u00b7 ') + rs.pend + ' comentario(s) a tratar</p>' +
+        diffs + coms +
         (!estado ? '<div class="nb-actions">' +
           '<button type="button" class="btn" data-buddy-rec-ok="' + idx + '">\u2705 Aceptar cambios</button>' +
           '<button type="button" class="btn btn-ghost" data-buddy-rec-no="' + idx + '">\u2715 Descartar</button>' +
@@ -11832,6 +11972,7 @@ window.EJ_SECCION = {
       '<p class="page-sub">Paquete de vuelta recibido el ' + U.esc(String(rec.recibido || '').slice(0, 10)) + '. Aceptar actualiza el elemento en tu cuaderno (sin duplicar: el texto guarda una versi\u00f3n en su historial), descartar no toca nada.</p></header>' +
       '<div class="buddy-nanard buddy-nanard-intro">\uD83E\uDDBE <strong>Nanard:</strong> ' + NANARD_REC + '</div>' +
       avisos +
+      resumenHTML +
       (p.mensaje ? '<blockquote class="buddy-rec-msg"><strong>Mensaje:</strong> ' + U.esc(p.mensaje) + '</blockquote>' : '') +
       (p.observaciones ? '<blockquote class="buddy-rec-msg"><strong>Observaciones generales:</strong> ' + U.esc(p.observaciones) + '</blockquote>' : '') +
       filas +

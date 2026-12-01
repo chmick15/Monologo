@@ -39,6 +39,14 @@ check('T52-22', 'busqueda por titulo (normalizada)', HAS('js/buddy.js', '#buddy-
 check('T52-23', 'los filtros se aplican a las tarjetas', HAS('js/buddy.js', "if (B._filtro.tipo && tipo !== B._filtro.tipo) return false;") && HAS('js/buddy.js', "e && e.enviado ? 'enviada' : (st && st.mod ? 'modificada' : 'original')"));
 check('T52-24', 'CSS de filtros y corresponsales', HAS('styles.css', '.buddy-filtros') && HAS('styles.css', '.buddy-filtros .btn.activa') && HAS('styles.css', '.buddy-contacto') && HAS('styles.css', '.buddy-filtro-activo'));
 check('T52-25', 'archivo unico regenerado con la parte 2', solo.indexOf('buddyContactSave') !== -1 && solo.indexOf('data-buddy-festado') !== -1 && solo.indexOf('buddy-buscar') !== -1 && solo.indexOf('Corresponsales') !== -1);
+check('T52-26', 'resumen de cambio por elemento y global (Nanard resume)', HAS('js/buddy.js', 'function contarTrozos(orig, copia)') && HAS('js/buddy.js', 'function resumenDe(el)') && HAS('js/buddy.js', '<strong>Nanard resume:</strong> ') && HAS('js/buddy.js', 'palabra(s) a\\u00f1adida(s), '));
+check('T52-27', 'resumen mini bajo cada elemento recibido', HAS('js/buddy.js', 'buddy-resumen-mini') && HAS('js/buddy.js', "' comentario(s) a tratar</p>'"));
+check('T52-28', 'sugerencias de feedback contextuales por tipo', HAS('js/buddy.js', 'var SUGER = {') && HAS('js/buddy.js', 'var SUGER_MSJ = {') && HAS('js/buddy.js', "'El remate llega tarde: recorta la mitad del setup'") && HAS('js/buddy.js', 'data-buddy-suger=') && HAS('js/buddy.js', 'data-buddy-suger-msj='));
+check('T52-29', 'sugerencias rellenan el comentario y el mensaje', HAS('js/buddy.js', "inp.value = inp.value ? inp.value + ' ' + b.getAttribute('data-buddy-suger') : b.getAttribute('data-buddy-suger');") && HAS('js/buddy.js', "inp.value + ' ' + b.getAttribute('data-buddy-suger-msj')"));
+check('T52-30', 'export de la zona Buddy completa (nuevo formato nanard-buddy-zona)', HAS('js/store.js', "formato: 'nanard-buddy-zona'") && HAS('js/store.js', 'function exportBuddyZone(frase)') && HAS('js/buddy.js', 'data-buddy-zona-exp') && HAS('js/buddy.js', "'zona-buddy-'"));
+check('T52-31', 'import de la zona Buddy con fusion sin duplicar', HAS('js/store.js', 'function importBuddyZone(texto, frase)') && HAS('js/store.js', 'Object.assign({}, store.data.buddy || {}, z.buddy || {})') && HAS('js/buddy.js', "peek.formato === 'nanard-buddy-zona'") && HAS('js/buddy.js', 'Zona Buddy restaurada:'));
+check('T52-32', 'CSS del resumen y las sugerencias', HAS('styles.css', '.buddy-resumen') && HAS('styles.css', '.buddy-resumen-mini') && HAS('styles.css', '.buddy-suger') && HAS('styles.css', '.buddy-zona-actions'));
+check('T52-33', 'archivo unico regenerado con la parte 3', solo.indexOf('nanard-buddy-zona') !== -1 && solo.indexOf('Nanard resume') !== -1 && solo.indexOf('data-buddy-suger') !== -1 && solo.indexOf('Exportar mi zona Buddy') !== -1);
 
 console.log('---');
 console.log('VERIFY-T52: ' + (total - fails) + '/' + total + ' OK');
