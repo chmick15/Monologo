@@ -243,7 +243,7 @@ window.RUTAS.push(
       '<header class="page-head"><p class="page-kicker"><a href="#/rutas">← Caminos</a></p>' +
       '<h2>' + r.emoji + ' ' + r.titulo + '</h2>' +
       '<p class="page-sub">' + r.sub + ' <em>' + r.duracion + '</em>. ' + r.paraQuien + '</p></header>' +
-      '<section class="section"><h3>Resumen del camino: ' + pr.done + ' de ' + pr.total + ' pasos (' + pr.pct + ' %)</h3><div class="section-body">' +
+'<section class="section"><h3>Resumen del camino <span class="chip">' + pr.done + ' de ' + pr.total + ' pasos · ' + pr.pct + ' %</span></h3><div class="section-body">' +
       '<div class="rt-bar big" role="progressbar" aria-valuenow="' + pr.pct + '" aria-valuemin="0" aria-valuemax="100"><div class="rt-bar-in" style="width:' + pr.pct + '%"></div></div>' +
       '<div class="nb-actions rt-head-actions">' + btnSeguir(r) + (siguientePaso(r) ? '<span class="muted">Dónde estás, siguiente paso: ' + UTIL.esc(siguientePaso(r).titulo) + '</span>' : '<span class="muted">\u00a1Camino completo, bravo!</span>') + '</div>' +
       '<p class="muted rt-sum-tit">Sommaire del camino (clic para saltar al paso):</p>' +

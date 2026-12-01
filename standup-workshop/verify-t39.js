@@ -33,7 +33,7 @@ check('T39-01 nav-camino-link con href a la pagina del camino', app.indexOf('nav
 check('T39-02 el emoji y el titulo van dentro del enlace', app.indexOf("+ r.emoji + ' Camino: ' + UTIL.esc(r.titulo) + '</a>'") !== -1);
 check('T39-03 el chip de porcentaje sigue desplegando la lista', app.indexOf('class="chip nav-camino-pct">' + "' + pct + ' %</span></summary><ul>'") !== -1);
 check('T39-04 la lista se abre sola al entrar en la pagina del camino', app.indexOf("var enRuta = ('#/ruta/' + r.id) === ('#/' + hash) || ('#/ruta/' + r.id) === ('#' + hash);") !== -1 && app.indexOf('var abierto = prevOpen.hasOwnProperty(ri) ? prevOpen[ri] : (activoEn || enRuta);') !== -1);
-check('T39-05 la pagina destino muestra resumen con barra y sommaire', rutas.indexOf('Resumen del camino:') !== -1 && rutas.indexOf('rt-bar big') !== -1 && rutas.indexOf('Sommaire del camino') !== -1);
+check('T39-05 la pagina destino muestra resumen con barra y sommaire', rutas.indexOf('Resumen del camino <span class="chip">') !== -1 && rutas.indexOf('rt-bar big') !== -1 && rutas.indexOf('Sommaire del camino') !== -1);
 
 /* ---------- 2. CSS del enlace en la barra lateral ---------- */
 check('T39-06 summary del camino en fila flex', css.indexOf('.nav-camino > summary.nav-sep { display: flex; align-items: center; gap: .3rem; }') !== -1);
