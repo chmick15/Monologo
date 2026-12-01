@@ -12,7 +12,7 @@ function check(id, name, cond) {
   else { fails++; console.log('FAIL ' + id + ' ' + name); }
 }
 
-check('T48-01', 'grupos desplegables por tipo de documento', HAS('js/escritos.js', '<details class="esc-grupo" open><summary class="esc-grupo-sum">') && HAS('js/escritos.js', "plural: 'Textos'") && HAS('js/escritos.js', "plural: 'Bits'") && HAS('js/escritos.js', "plural: 'Chistes'"));
+check('T48-01', 'grupos desplegables por tipo de documento', HAS('js/escritos.js', '<details class="esc-grupo"><summary class="esc-grupo-sum">') && HAS('js/escritos.js', "plural: 'Textos'") && HAS('js/escritos.js', "plural: 'Bits'") && HAS('js/escritos.js', "plural: 'Chistes'"));
 check('T48-02', 'checkbox de seleccion por fila (estado persistente)', HAS('js/escritos.js', 'data-esc-check') && HAS('js/escritos.js', "E._sel[k] = true") && HAS('js/escritos.js', "delete E._sel[k]"));
 check('T48-03', 'barra de accion con contador y boton compartir', HAS('js/escritos.js', 'esc-actions') && HAS('js/escritos.js', 'escritos seleccionados') && HAS('js/escritos.js', 'data-esc-enviar') && HAS('js/escritos.js', 'data-esc-limpiar'));
 check('T48-04', 'exportacion .nrd de la seleccion', HAS('js/escritos.js', 'STORE.exportEscritos(sel') && HAS('js/escritos.js', 'escritos-compartidos-') && HAS('js/escritos.js', 'new Blob([json]'));

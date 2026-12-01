@@ -60,7 +60,6 @@
       estadoChip(it.estado) +
       (tab === 'trabajados' ? '<span class="chip">\uD83E\uDD1D compartido</span>' : '') +
       (tab === 'validados' ? '<span class="chip st-validado">\u2713 validado</span>' : '') +
-      '<button type="button" class="btn btn-sm ' + (it.compartido ? '' : 'btn-ghost') + '" data-esc-compartir="' + it.tipo + ':' + it.id + '">' + (it.compartido ? 'Dejar de compartir' : '\uD83E\uDD1D Compartir') + '</button>' +
       '</div>';
   }
 
@@ -91,7 +90,7 @@
     var grupos = TIPOS.map(function (t) {
       var delTipo = vis.filter(function (it) { return it.tipo === t.clave; });
       if (!delTipo.length) return '';
-      return '<details class="esc-grupo" open><summary class="esc-grupo-sum">' + t.emoji + ' ' + t.plural + ' (' + delTipo.length + ')</summary><div class="esc-grupo-body">' +
+      return '<details class="esc-grupo"><summary class="esc-grupo-sum">' + t.emoji + ' ' + t.plural + ' (' + delTipo.length + ')</summary><div class="esc-grupo-body">' +
         delTipo.map(function (it) { return filaHTML(it, tab); }).join('') +
         '</div></details>';
     }).join('');
@@ -128,15 +127,6 @@
       E._sel = {};
       E.render(view);
     });
-    view.querySelectorAll('[data-esc-compartir]').forEach(function (b) {
-      b.addEventListener('click', function () {
-        var parts = b.getAttribute('data-esc-compartir').split(':');
-        var actual = coleccion().filter(function (x) { return x.tipo === parts[0] && x.id === parts[1]; })[0];
-        var it = window.STORE.setCompartido(parts[0].toLowerCase(), parts[1], actual ? !actual.compartido : true);
-        if (it) U.toast(it.compartido ? 'Escrito compartido: lo ver\u00e1s en Trabajados / Compartidos y en Comedy Buddy.' : 'Escrito retirado de compartidos.');
-        E.render(view);
-      });
-    });
   };
 
   function descargarSeleccion() {
@@ -145,6 +135,7 @@
       return { tipo: p[0].toLowerCase(), id: p[1] };
     });
     if (!sel.length) return;
+    sel.forEach(function (s) { window.STORE.setCompartido(s.tipo, s.id, true); });
     var json = window.STORE.exportEscritos(sel, '');
     var blob = new Blob([json], { type: 'application/json' });
     var url = URL.createObjectURL(blob);

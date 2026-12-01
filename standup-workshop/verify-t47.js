@@ -15,7 +15,7 @@ function check(id, name, cond) {
 
 check('T47-01', 'Mis escritos: tres pestañas (todos / trabajados / validados)', HAS('js/escritos.js', "id: 'todos'") && HAS('js/escritos.js', "id: 'trabajados'") && HAS('js/escritos.js', "id: 'validados'"));
 check('T47-02', 'Mis escritos es una vista pura (referencias al cuaderno)', HAS('js/escritos.js', 'coleccion()') && HAS('js/escritos.js', "'#/texto/' + t.id") && !HAS('js/escritos.js', 'unshift'));
-check('T47-03', 'el marcado compartido vive EN el elemento (store)', HAS('js/store.js', 'it.compartido = !!on;') && HAS('js/escritos.js', 'data-esc-compartir'));
+check('T47-03', 'el marcado compartido vive EN el elemento (store)', HAS('js/store.js', 'it.compartido = !!on;') && HAS('js/escritos.js', 'setCompartido'));
 check('T47-04', 'validados = Validado o Probado en público', HAS('js/escritos.js', "it.estado === 'Validado' || it.estado === 'Probado en p\\u00fablico'"));
 check('T47-05', 'colección cubre textos, bits y chistes', HAS('js/escritos.js', 'd.textos') && HAS('js/escritos.js', 'd.bits') && HAS('js/escritos.js', 'd.chistes'));
 
