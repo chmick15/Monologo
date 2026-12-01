@@ -336,7 +336,7 @@
       ['C\u00f3mo quiero que me vean', cp.comoMeVen, 'El setup lo dice tu imagen exterior; el remate revela tu realidad interior.']
     ].filter(function (f) { return f[1] && String(f[1]).trim(); });
     if (!filas.length) {
-      return window.NANARD.box('Esta persona no tiene rasgos todav\u00eda: antes de escribir, rellena al menos actitud y contradicci\u00f3n central en <a href="#/personaje">Mi personaje</a>. Sin persona, el chiste es una frase; con persona, es un n\u00famero.');
+      return window.NANARD.box('Esta persona no tiene rasgos todav\u00eda: antes de escribir, rellena al menos actitud y contradicci\u00f3n central en <a href="#/personaje">Mis personajes</a>. Sin persona, el chiste es una frase; con persona, es un n\u00famero.');
     }
     return '<div class="persona-juego"><h4>C\u00f3mo lo interpreta ' + UTIL.esc(p.nombre) + '</h4>' +
       filas.map(function (f) { return '<p><strong>' + UTIL.esc(f[0]) + ':</strong> ' + UTIL.esc(f[1]) + '<br><span class="muted">' + UTIL.esc(f[2]) + '</span></p>'; }).join('') +
@@ -420,10 +420,10 @@
     }).join('');
     var consejo;
     if (!llenos.length) {
-      consejo = window.NANARD.box('Esta persona a\u00fan no tiene rasgos: antes de usarla, rellena al menos su contradicci\u00f3n central y su actitud dominante en \u00abMi personaje\u00bb. Una persona sin contradicci\u00f3n no da chistes.');
+      consejo = window.NANARD.box('Esta persona a\u00fan no tiene rasgos: antes de usarla, rellena al menos su contradicci\u00f3n central y su actitud dominante en \u00abMis personajes\u00bb. Una persona sin contradicci\u00f3n no da chistes.');
     } else if (llenos.length < 4) {
       var vacios = PERSONA_CAMPOS.filter(function (c) { var v = (p.campos || {})[c.key]; return !v || !String(v).trim(); }).slice(0, 2).map(function (c) { return c.label; });
-      consejo = window.NANARD.box('Ficha a medio llenar (' + llenos.length + ' rasgos): lo vac\u00edo es donde est\u00e1 el material. Completa en \u00abMi personaje\u00bb: ' + vacios.join(' \u00b7 ') + '.');
+      consejo = window.NANARD.box('Ficha a medio llenar (' + llenos.length + ' rasgos): lo vac\u00edo es donde est\u00e1 el material. Completa en \u00abMis personajes\u00bb: ' + vacios.join(' \u00b7 ') + '.');
     } else {
       consejo = window.NANARD.box('Cuenta este material con la voz de ' + UTIL.esc(p.nombre) + ': su actitud dominante es el motor y su contradicci\u00f3n central es la mina de humor. Si el remate no suena a \u00e9l o a ella, a\u00fan no es suyo. Acting-out (Dean): cuando esta persona aparezca en el chiste, int\u00e9rpreta un instante \u2014cambia de voz y de cuerpo\u2014, paga el remate y vuelve a ti.');
     }
@@ -1676,7 +1676,7 @@
       var personas = STORE.getPersonas();
       var activa = STORE.personaActivaObj() || personas[0] || { id: '', nombre: '', campos: {}, notas: '' };
       var p = activa.campos || {};
-      var head = '<header class="page-head"><p class="page-kicker">Cuaderno</p><h2>Mi personaje \u2014 personas esc\u00e9nicas</h2>' +
+      var head = '<header class="page-head"><p class="page-kicker">Cuaderno</p><h2>Mis personajes \u2014 personas esc\u00e9nicas</h2>' +
         '<p class="page-sub">Cada tarjeta es una persona con su propia ficha y sus notas; la activa alimenta tus ideas, chistes, bits y textos.</p></header>' +
         window.NANARD.box('No la llenes de un tir\u00f3n: una pregunta por d\u00eda. La persona esc\u00e9nica nace del choque entre c\u00f3mo quieres que te vean y c\u00f3mo eres de verdad; si tu persona no quiere algo en escena, solo recita. Los campos vac\u00edos son material pendiente, no fracaso.');
       var cards = '<section class="section"><h3>Mis personas (' + personas.length + ')</h3><div class="section-body"><div class="per-grid">' +
@@ -2396,13 +2396,13 @@
         var pid = view.querySelector('#ed-persona').value;
         var p = (STORE.getPersonas() || []).filter(function (x) { return x.id === pid; })[0];
         if (!p) {
-          rasgosLista.innerHTML = '<p class="muted">Sin persona escénica asignada: elige una arriba (o créala en «Mi personaje») y sus rasgos aparecerán aquí para elegir cuáles usar en este texto.</p>';
+          rasgosLista.innerHTML = '<p class="muted">Sin persona escénica asignada: elige una arriba (o créala en «Mis personajes») y sus rasgos aparecerán aquí para elegir cuáles usar en este texto.</p>';
           return;
         }
         var sel = t.personaRasgos || [];
         rasgosLista.innerHTML = PERSONA_CAMPOS.filter(function (c) { return ['comoMeVen', 'contradiccionCentral', 'defectoSuperpoder', 'actitud'].indexOf(c.key) >= 0; }).map(function (c) {
           var v = (p.campos || {})[c.key] || '';
-          return '<label class="rasgo-fila"><input type="checkbox" data-rasgo="' + c.key + '"' + (sel.indexOf(c.key) >= 0 ? ' checked' : '') + '' + '> <span><strong>' + UTIL.esc(c.label) + '</strong>' + (v ? '<em>' + UTIL.esc(v) + '</em>' : '<em class="muted">(sin rellenar en Mi personaje)</em>') + '</span></label>';
+          return '<label class="rasgo-fila"><input type="checkbox" data-rasgo="' + c.key + '"' + (sel.indexOf(c.key) >= 0 ? ' checked' : '') + '' + '> <span><strong>' + UTIL.esc(c.label) + '</strong>' + (v ? '<em>' + UTIL.esc(v) + '</em>' : '<em class="muted">(sin rellenar en Mis personajes)</em>') + '</span></label>';
         }).join('') +
           '<div class="nb-actions"><button type="button" class="btn btn-sm" id="rasgos-insertar">Insertar los rasgos marcados en el texto</button><span class="muted">La selección se guarda sola al marcar cada rasgo.</span></div>';
         rasgosLista.querySelectorAll('[data-rasgo]').forEach(function (cb) {
