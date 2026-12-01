@@ -120,6 +120,8 @@
     'ideas': function (a) { NOTEBOOK.renderIdeas(view, a); },
     'chistes': function (a) { NOTEBOOK.renderChistes(view, a); },
     'bits': function (a) { NOTEBOOK.renderBits(view, a); },
+    'escritos': function (a) { ESCRITOS.render(view, a); },
+    'buddy': function (a) { BUDDY.render(view, a); },
     'personaje': function (a) { NOTEBOOK.renderPersona(view, a); },
     'textos': function (a) { NOTEBOOK.renderTextos(view, a); },
     'texto': function (a, arg) { NOTEBOOK.renderTexto(arg, view, a); },
@@ -143,7 +145,7 @@
     'ajustes': function (a) { A.renderAjustes(view, a); }
   };
 
-  var NAV_KEYS = ['inicio', 'recorrido', 'curso', 'glosario', 'sesiones', 'creatividad', 'ideas', 'chistes', 'bits', 'personaje', 'textos', 'analisis', 'jokeweb', 'rutas', 'caminos', 'evolucion', 'estadisticas', 'respuestas', 'bibliografia', 'ajustes'];
+  var NAV_KEYS = ['inicio', 'recorrido', 'curso', 'glosario', 'sesiones', 'creatividad', 'ideas', 'chistes', 'bits', 'personaje', 'textos', 'escritos', 'buddy', 'analisis', 'jokeweb', 'rutas', 'caminos', 'evolucion', 'estadisticas', 'respuestas', 'bibliografia', 'ajustes'];
 
   function route() {
     var hash = window.location.hash.replace(/^#\/?/, '') || 'inicio';

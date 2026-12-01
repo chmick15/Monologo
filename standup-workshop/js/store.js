@@ -94,6 +94,7 @@
       analisis: [],
       setlists: [],
       jokewebs: [],
+      buddy: {},
       cadena: [],
       rutas: {},
       rutasActivas: [],
@@ -837,6 +838,23 @@
       else store.data.perfil.passHash = hashLocal(pass);
       store.scheduleSave();
     },
+    setCompartido: function (tipo, id, on) {
+      var arr = { texto: store.data.textos, bit: store.data.bits, chiste: store.data.chistes, idea: store.data.ideas }[tipo];
+      if (!arr) return null;
+      var it = arr.find(function (x) { return x.id === id; });
+      if (!it) return null;
+      it.compartido = !!on;
+      it.modificado = UTIL.nowISO();
+      store.scheduleSave();
+      return it;
+    },
+    buddySave: function (key, entry) {
+      if (!store.data.buddy) store.data.buddy = {};
+      store.data.buddy[key] = entry;
+      store.scheduleSave();
+    },
+    buddyGet: function (key) { return (store.data.buddy || {})[key] || null; },
+    buddyDelete: function (key) { if (store.data.buddy) { delete store.data.buddy[key]; store.scheduleSave(); } },
     contrasenaOk: function (pass) {
       return !!store.data.perfil.passHash && store.data.perfil.passHash === hashLocal(pass);
     },
