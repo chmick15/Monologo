@@ -415,7 +415,7 @@
       var b = {
         id: UTIL.uid('bit'), titulo: obj.titulo || 'Bit sin título', tema: obj.tema || '',
         premisa: obj.premisa || '', texto: obj.texto || '', duracion: obj.duracion || '',
-        punchlines: obj.punchlines || '', tags: obj.tags || '', callbacks: obj.callbacks || '', transiciones: obj.transiciones || '', notas: obj.notas || '',
+        punchlines: obj.punchlines || '', tags: obj.tags || '', callbacks: obj.callbacks || '', cierre: obj.cierre || '', transiciones: obj.transiciones || '', notas: obj.notas || '',
         etiquetas: obj.etiquetas || [],
         estado: obj.estado || 'Idea',
         origenChiste: obj.origenChiste || '', personaId: obj.personaId || '',

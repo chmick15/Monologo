@@ -1285,12 +1285,12 @@
       '<div id="bit-escalada-res"></div>' +
       window.NANARD.box('Aquí cierras el bit: la escalada de arriba te recuerda si el remate más fuerte está al final. Las transiciones se escriben allí mismo, en cada puente: recogen el remate anterior y abren la escena siguiente sin explicar el chiste. La duración se calcula sola con tu texto, los callbacks hacen eco de un chiste anterior y la frase de cierre universal es tu opinión sin explicar el chiste.') +
       '<div class="form-grid">' +
-      '<label>Duración estimada (min)' + nanardTip('Se calcula sola con tu texto (~140 palabras/min + 30 % de risas). Rellénala solo si conoces el tiempo real.') + '<input id="bit-duracion" type="number" step="0.5" min="0"></label>' +
+      '<label>Duración (min)' + nanardTip('Se calcula sola con tu texto (~140 palabras/min + 30 % de risas). Si lo cronometras en el escenario, escribe aquí tu tiempo real: tu medida manda sobre la estimación.') + '<input id="bit-duracion" type="number" step="0.5" min="0"><span id="bit-dur-est" class="muted"></span></label>' +
       '</div>' +
-      '<label>Tags' + nanardTip('Remates extra tras el principal, sin cambiar de tema.') + '<textarea id="bit-tags" rows="2"></textarea></label>' +
-      '<label>Callbacks' + nanardTip('Eco de un chiste anterior al cierre: el público premia la memoria compartida.', '«…igual que los cupones: por si acaso».') + '<textarea id="bit-callbacks" rows="2"></textarea></label>' +
+      '<label>Tags' + nanardTip('Remates extra tras el principal, sin cambiar de tema. Si un chiste del bit lleva la etiqueta «tag», su remate aparece aquí solo.', '«Y además pagó por exceso de equipaje: la maleta también opinaba.»') + '<textarea id="bit-tags" rows="2"></textarea></label>' +
+      '<label>Callbacks' + nanardTip('Eco de un chiste anterior al cierre: el público premia la memoria compartida. Si un chiste del bit lleva la etiqueta «callback», aparece aquí solo.', '«…igual que los cupones: por si acaso».') + '<textarea id="bit-callbacks" rows="2"></textarea></label>' +
       '</div>' +
-      '<label>Frase de cierre general' + nanardTip('La frase que cierra y hace universal: tu opinión sin explicar el chiste.', 'En esta casa tirar es un trámite, nunca un acto.') + '<textarea id="bit-cierre" rows="2"></textarea></label>' +
+      '<label>Frase de cierre general' + nanardTip('La frase que cierra y hace universal: tu opinión sin explicar el chiste. Si un chiste del bit lleva la etiqueta «cierre», se propone aquí solo.', 'En esta casa tirar es un trámite, nunca un acto.') + '<textarea id="bit-cierre" rows="2"></textarea></label>' +
       '</fieldset>' +
       '<fieldset class="origen-box sub"><legend>5 · Guardar el bit</legend>' +
       window.NANARD.box('Último chequeo: ¿el remate más fuerte está al final? ¿Cada transición recoge el remate anterior? Si las dos respuestas son sí, el bit aguanta un escenario.') +
@@ -1360,6 +1360,32 @@
       builder.innerHTML = html;
       refrescarEscalada();
     }
+    function normalizaEtq(s) {
+      return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
+    }
+    function rematesEtiquetados(variantes) {
+      var out = [];
+      slots.forEach(function (sl) {
+        var c = chisteDeSlot(sl);
+        if (!c) return;
+        var etqs = etqDe(c);
+        var idea = c.origenIdea ? STORE.data.ideas.filter(function (it) { return it.id === c.origenIdea; })[0] : null;
+        if (idea) etqs = etqs.concat(etqDe(idea));
+        var marcado = etqs.some(function (e) { return variantes.indexOf(normalizaEtq(e)) !== -1; });
+        if (!marcado) return;
+        var rem = c.punchline || (String(sl.texto || '').split('\n').filter(Boolean).pop() || '');
+        if (rem && out.indexOf(rem) < 0) out.push(rem);
+      });
+      return out;
+    }
+    function rellenarRecogidos() {
+      var rec = { 'bit-tags': rematesEtiquetados(['tag', 'tags']), 'bit-callbacks': rematesEtiquetados(['callback', 'callbacks', 'call back']), 'bit-cierre': rematesEtiquetados(['cierre', 'cierre general', 'frase de cierre']) };
+      Object.keys(rec).forEach(function (id) {
+        var el = view.querySelector('#' + id);
+        if (el && !el.value.trim() && rec[id].length) el.value = rec[id].join('\n');
+      });
+    }
+
     function textoBitCompuesto() {
       var partes = [];
       if ((ejerciciosBit.apertura || '').trim()) partes.push(ejerciciosBit.apertura.trim());
@@ -1372,6 +1398,9 @@
     }
     function actualizarTextoBit() {
       var texto = textoBitCompuesto();
+      var est = view.querySelector('#bit-dur-est');
+      if (est) est.textContent = texto ? '~' + duracionEstimada(texto) + ' min estimados' : '';
+      rellenarRecogidos();
       if (!texto) return;
       var ta = view.querySelector('#bit-texto');
       if (ta) ta.value = texto;
@@ -1460,6 +1489,9 @@
         view.querySelector('#bit-texto').value = texto;
         var durM = view.querySelector('#bit-duracion');
         if (durM && !durM.value && texto) durM.value = duracionEstimada(texto) || '';
+        var estM = view.querySelector('#bit-dur-est');
+        if (estM) estM.textContent = texto ? '~' + duracionEstimada(texto) + ' min estimados' : '';
+        rellenarRecogidos();
         var w = UTIL.words(texto);
         var faltan = [];
         slots.slice(0, -1).forEach(function (sl2, k) { if (!(puentes[k] || '').trim()) faltan.push((k + 1) + ' \u2192 ' + (k + 2)); });
@@ -1622,6 +1654,7 @@
         slots.push({ id: c.id, label: c.premisa || c.setup || 'Chiste', texto: texto, tension: 3 });
         if (!view.querySelector('#bit-origen').value) view.querySelector('#bit-origen').value = c.id;
         if (c.premisa && !view.querySelector('#bit-premisa').value) view.querySelector('#bit-premisa').value = c.premisa;
+        rellenarRecogidos();
         renderBuilder();
         builder.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         UTIL.toast('Chiste a\u00f1adido a la escalera (el original no cambia). Le toca puente si tiene vecino.');
@@ -1649,8 +1682,8 @@
       var campos = {
         titulo: tit, tema: view.querySelector('#bit-tema').value, premisa: view.querySelector('#bit-premisa').value,
         texto: txt, duracion: view.querySelector('#bit-duracion').value || duracionEstimada(txt), punchlines: rematesDeSlots(slots).join('\n'),
-        tags: view.querySelector('#bit-tags').value, callbacks: view.querySelector('#bit-callbacks').value,
-        cierre: view.querySelector('#bit-cierre').value, notas: view.querySelector('#bit-notas').value,
+        tags: view.querySelector('#bit-tags').value || rematesEtiquetados(['tag', 'tags']).join('\n'), callbacks: view.querySelector('#bit-callbacks').value || rematesEtiquetados(['callback', 'callbacks', 'call back']).join('\n'),
+        cierre: view.querySelector('#bit-cierre').value || rematesEtiquetados(['cierre', 'cierre general', 'frase de cierre']).join('\n'), notas: view.querySelector('#bit-notas').value,
         etiquetas: etqDe({ etiquetas: view.querySelector('#bit-etq').value }),
         estado: view.querySelector('#bit-estado').value,
         origenChiste: view.querySelector('#bit-origen').value, personaId: view.querySelector('#bit-persona').value,
