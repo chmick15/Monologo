@@ -101,6 +101,16 @@
     var car = window.CARRERA.nivelDe(st.xp || 0);
     var desbloqueados = STORE.data.logros || {};
     var total = window.CARRERA.LOGROS.length;
+    var xp = st.xp || 0;
+    var desbloq = window.CARRERA.NIVELES.filter(function (n) { return xp >= n.min; }).length;
+    var filasNivel = window.CARRERA.NIVELES.map(function (n, idx) {
+      var abierto = xp >= n.min;
+      return '<div class="nivel-fila' + (idx === car.i ? ' actual' : abierto ? ' abierto' : ' cerrado') + '">' +
+        '<span class="nivel-emoji" aria-hidden="true">' + n.emoji + '</span>' +
+        '<span class="nivel-nom"><strong>' + UTIL.esc(n.nombre) + '</strong> · desde ' + n.min + ' XP' + (idx === car.i ? ' · <em>nivel actual</em>' : '') + '</span>' +
+        '<span class="chip">' + (abierto ? '✓ desbloqueado' : '🔒 bloqueado') + '</span>' +
+        '</div>';
+    }).join('');
     var medallas = window.CARRERA.LOGROS.map(function (l) {
       var on = !!desbloqueados[l.id];
       return '<div class="logro' + (on ? ' on' : '') + '" title="' + UTIL.esc(l.desc) + (on ? '' : ' (bloqueado)') + '">' +
@@ -114,6 +124,11 @@
         ? '<div class="xp-bar" role="progressbar" aria-valuenow="' + car.pct + '" aria-valuemin="0" aria-valuemax="100"><div class="xp-fill" style="width:' + car.pct + '%"></div></div>' +
           '<p class="muted">Te faltan ' + (car.siguiente.min - (st.xp || 0)) + ' XP para ' + car.siguiente.emoji + ' ' + car.siguiente.nombre + '.</p>'
         : '<p class="muted">Nivel máximo de la carrera: has recorrido todo el circuito.</p>') +
+      '<p class="muted nivel-anterior">' + (car.i > 0
+        ? 'Nivel anterior superado: ' + window.CARRERA.NIVELES[car.i - 1].emoji + ' ' + UTIL.esc(window.CARRERA.NIVELES[car.i - 1].nombre) + ' (' + window.CARRERA.NIVELES[car.i - 1].min + ' XP).'
+        : 'Es el primer escalón: el camino entero empieza aquí.') + '</p>' +
+      '<h4 class="logros-titulo">Niveles de la carrera (' + desbloq + ' de ' + window.CARRERA.NIVELES.length + ' desbloqueados)</h4>' +
+      '<div class="niveles-lista">' + filasNivel + '</div>' +
       '<p class="muted">Se gana XP escribiendo: ideas y chistes +5 · bits, textos, versiones y análisis +10 · respuestas de ejercicio +15 · secciones leídas +5 · módulos +20 · sesiones +15 · pasos de ruta +15 · días de cadena +5 · logros +20.</p>' +
       '<h4 class="logros-titulo">Logros (' + Object.keys(desbloqueados).length + ' de ' + total + ')</h4>' +
       '<div class="logros-grid">' + medallas + '</div>' +

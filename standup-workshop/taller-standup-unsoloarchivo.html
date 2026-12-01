@@ -898,6 +898,13 @@ body.tema-oscuro .toast { background: var(--bg-card); color: var(--ink); border:
 .logro-txt { display: flex; flex-direction: column; line-height: 1.25; }
 .logro-txt strong { font-size: .85rem; }
 .logro-txt em { font-size: .72rem; color: var(--ink-soft); font-style: normal; }
+.niveles-lista { display: flex; flex-direction: column; gap: 6px; margin-top: 2px; }
+.nivel-fila { display: flex; align-items: center; gap: 8px; padding: .45rem .6rem; border: 1px solid var(--line); border-radius: 10px; background: var(--bg-card); }
+.nivel-fila.actual { border-color: var(--accent-line); background: var(--accent-soft); }
+.nivel-fila.cerrado { opacity: .55; }
+.nivel-emoji { font-size: 1.15rem; }
+.nivel-nom { flex: 1 1 auto; min-width: 0; }
+.nivel-nom em { color: var(--accent); font-style: normal; font-size: .78rem; }
 
 /* ---------- Escribe hoy: objetivo y misión ---------- */
 .objetivo-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 8px; }
@@ -11724,6 +11731,16 @@ window.RUTAS.push(
     var car = window.CARRERA.nivelDe(st.xp || 0);
     var desbloqueados = STORE.data.logros || {};
     var total = window.CARRERA.LOGROS.length;
+    var xp = st.xp || 0;
+    var desbloq = window.CARRERA.NIVELES.filter(function (n) { return xp >= n.min; }).length;
+    var filasNivel = window.CARRERA.NIVELES.map(function (n, idx) {
+      var abierto = xp >= n.min;
+      return '<div class="nivel-fila' + (idx === car.i ? ' actual' : abierto ? ' abierto' : ' cerrado') + '">' +
+        '<span class="nivel-emoji" aria-hidden="true">' + n.emoji + '</span>' +
+        '<span class="nivel-nom"><strong>' + UTIL.esc(n.nombre) + '</strong> · desde ' + n.min + ' XP' + (idx === car.i ? ' · <em>nivel actual</em>' : '') + '</span>' +
+        '<span class="chip">' + (abierto ? '✓ desbloqueado' : '🔒 bloqueado') + '</span>' +
+        '</div>';
+    }).join('');
     var medallas = window.CARRERA.LOGROS.map(function (l) {
       var on = !!desbloqueados[l.id];
       return '<div class="logro' + (on ? ' on' : '') + '" title="' + UTIL.esc(l.desc) + (on ? '' : ' (bloqueado)') + '">' +
@@ -11737,6 +11754,11 @@ window.RUTAS.push(
         ? '<div class="xp-bar" role="progressbar" aria-valuenow="' + car.pct + '" aria-valuemin="0" aria-valuemax="100"><div class="xp-fill" style="width:' + car.pct + '%"></div></div>' +
           '<p class="muted">Te faltan ' + (car.siguiente.min - (st.xp || 0)) + ' XP para ' + car.siguiente.emoji + ' ' + car.siguiente.nombre + '.</p>'
         : '<p class="muted">Nivel máximo de la carrera: has recorrido todo el circuito.</p>') +
+      '<p class="muted nivel-anterior">' + (car.i > 0
+        ? 'Nivel anterior superado: ' + window.CARRERA.NIVELES[car.i - 1].emoji + ' ' + UTIL.esc(window.CARRERA.NIVELES[car.i - 1].nombre) + ' (' + window.CARRERA.NIVELES[car.i - 1].min + ' XP).'
+        : 'Es el primer escalón: el camino entero empieza aquí.') + '</p>' +
+      '<h4 class="logros-titulo">Niveles de la carrera (' + desbloq + ' de ' + window.CARRERA.NIVELES.length + ' desbloqueados)</h4>' +
+      '<div class="niveles-lista">' + filasNivel + '</div>' +
       '<p class="muted">Se gana XP escribiendo: ideas y chistes +5 · bits, textos, versiones y análisis +10 · respuestas de ejercicio +15 · secciones leídas +5 · módulos +20 · sesiones +15 · pasos de ruta +15 · días de cadena +5 · logros +20.</p>' +
       '<h4 class="logros-titulo">Logros (' + Object.keys(desbloqueados).length + ' de ' + total + ')</h4>' +
       '<div class="logros-grid">' + medallas + '</div>' +
@@ -13051,11 +13073,14 @@ window.RUTAS.push(
       '</select></label>' +
       '</div>' +
       '<div class="form-grid">' +
-      '<label>Contraseña local (opcional)<span class="pass-wrap"><input id="perfil-pass" type="password" placeholder="' + (STORE.data.perfil.passHash ? 'Candado activo: escribe para cambiarla' : 'Sin candado: escribe una para activarlo') + '"><button type="button" class="btn btn-sm btn-ghost" data-pass-ver>Ver</button></span></label>' +
+      (STORE.data.perfil.passHash
+        ? '<label>Contraseña actual<span class="pass-wrap"><input id="perfil-pass-actual" type="password" autocomplete="current-password" placeholder="Tu contraseña de ahora (obligatoria para cambiar o quitar)"><button type="button" class="btn btn-sm btn-ghost" data-pass-ver3>Ver</button></span></label>'
+        : '') +
+      '<label>Contraseña local (opcional)<span class="pass-wrap"><input id="perfil-pass" type="password" placeholder="' + (STORE.data.perfil.passHash ? 'Nueva contraseña (vacía = se mantiene la actual)' : 'Sin candado: escribe una para activarlo') + '"><button type="button" class="btn btn-sm btn-ghost" data-pass-ver>Ver</button></span></label>' +
       '<label>Repite la contraseña (solo si cambias)<span class="pass-wrap"><input id="perfil-pass2" type="password" placeholder="Igual que arriba, o déjalo vacío"><button type="button" class="btn btn-sm btn-ghost" data-pass-ver2>Ver</button></span></label>' +
       '</div>' +
       '<div class="nb-actions"><button type="button" class="btn" data-perfil-save>Guardar perfil</button></div>' +
-      '<p class="muted">El perfil viaja dentro de tus copias: al exportarlo como archivo .nrd puedes abrir el taller en otro navegador con tu nombre, tus textos y tu progreso. La contraseña local es solo de este navegador: se guarda como hash y pide el taller al abrirlo (para quitarla, deja el campo vacío y guarda).</p>' +
+      '<p class="muted">El perfil viaja dentro de tus copias: al exportarlo como archivo .nrd puedes abrir el taller en otro navegador con tu nombre, tus textos y tu progreso. La contraseña local es solo de este navegador: se guarda como hash y pide el taller al abrirlo (con candado activo: para cambiarla escribe la actual y la nueva; para quitarla, escribe solo la actual y deja la nueva vacía; sin candado, escribe una para activarlo).</p>' +
       '</div></section>' +
       '<section class="section"><h3>Perfil portátil (.nrd)</h3><div class="section-body">' +
       '<p>Un archivo <code>.nrd</code> lleva TODO el taller dentro y puede ir protegido con una frase contraseña (cifrado simple, ideal para compartirlo o guardarlo en la nube sin dejarlo en claro). Para abrirlo, impórtalo en cualquier navegador con esta misma app.</p>' +
@@ -13101,7 +13126,7 @@ window.RUTAS.push(
       '<p class="muted">Pide doble confirmación. Exporta antes si no estás seguro.</p>' +
       '</div></section>';
 
-    viewEl.querySelectorAll('[data-pass-ver], [data-pass-ver2]').forEach(function (b) {
+    viewEl.querySelectorAll('[data-pass-ver], [data-pass-ver2], [data-pass-ver3]').forEach(function (b) {
       b.addEventListener('click', function () {
         var inp = b.parentNode.querySelector('input');
         if (!inp) return;
@@ -13113,6 +13138,9 @@ window.RUTAS.push(
       var nom = viewEl.querySelector('#perfil-nombre').value.trim();
       var pass = viewEl.querySelector('#perfil-pass').value;
       var pass2 = viewEl.querySelector('#perfil-pass2').value;
+      var hayCandado = !!STORE.data.perfil.passHash;
+      var actual = hayCandado ? ((viewEl.querySelector('#perfil-pass-actual') || {}).value || '') : '';
+      if (hayCandado && (pass || pass2 || actual) && !STORE.contrasenaOk(actual)) { UTIL.toast('La contraseña actual no coincide: el candado no se toca.', 'err'); return; }
       if (pass && pass !== pass2) { UTIL.toast('Las contraseñas no coinciden: escríbelas iguales (o deja las dos vacías).', 'err'); return; }
       STORE.setContrasena(pass || null);
       STORE.guardarPerfil(nom);
