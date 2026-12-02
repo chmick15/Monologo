@@ -83,7 +83,6 @@
       var p = document.getElementById('buddy-sel-pop');
       if (!p || p.hidden) return;
       if (p.contains(ev.target)) return;
-      if (ev.target && ev.target.closest && ev.target.closest('[data-buddy-ro]')) return;
       p.hidden = true;
       limpiarMarcaSel();
     }, true);
