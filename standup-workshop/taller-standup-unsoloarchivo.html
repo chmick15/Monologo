@@ -1476,12 +1476,19 @@ body.tema-oscuro .jw-col-cruce { color: var(--ink); }
 body.tema-oscuro .jw-rama-drag { color: var(--ink-soft); }
 .jw-canvas { max-width: 760px; }
 
-/* Presentacion del taller por Nanard (tour) */
-.tour-lista { margin: 10px 0; display: flex; flex-direction: column; gap: 10px; }
-.tour-lista dt { font-weight: 700; }
-.tour-lista dd { margin: 2px 0 0 0; line-height: 1.55; color: var(--ink); }
+/* Presentacion del taller por Nanard (tour guiado en pasos) */
 .onboarding-tour { max-width: 620px; max-height: 84vh; overflow-y: auto; }
 .onboarding-tour .btn { margin-top: 8px; }
+.tour-puntos { display: flex; gap: 7px; justify-content: center; margin: 12px 0 2px; }
+.tour-punto { width: 10px; height: 10px; min-width: 10px; padding: 0; border-radius: 999px; border: 1px solid var(--accent-line); background: transparent; cursor: pointer; }
+.tour-punto.on { background: var(--accent); border-color: var(--accent); }
+.tour-paso { text-align: left; margin: 12px 0 4px; }
+.tour-tit { font-size: 1.1rem; font-weight: 700; margin: 0 0 6px; }
+.tour-ico { font-size: 1.3rem; margin-right: 4px; }
+.tour-txt { line-height: 1.6; margin: 0 0 10px; }
+.tour-abrir { display: inline-block; margin-top: 0; }
+.tour-pie { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-top: 12px; }
+.tour-pie .btn[disabled] { opacity: .45; cursor: default; }
 
 /* Tablas legibles en modo oscuro */
 body.tema-oscuro table.data th { background: rgba(255, 255, 255, .05); color: var(--ink); }
@@ -6201,6 +6208,7 @@ window.EJ_SECCION = {
       personas: [],
       personaActiva: null,
       perfil: { nombre: '', creado: null },
+      tourVisto: false,
       sets: [],
       analisis: [],
       setlists: [],
@@ -15060,9 +15068,8 @@ window.RUTAS.push(
 
       /* 1) Presentación de la aplicación y sus funcionalidades */
       '<section class="section home-presentacion"><h3>\uD83E\uDDBE Presentación del taller</h3><div class="section-body">' +
-      '<p>Nanard, tu compañero de taller (el del béret caqui), te presenta en dos minutos cómo funciona todo esto:</p>' +
-      '<div class="nb-actions"><button type="button" class="btn" data-tour-nanard>\uD83E\uDDFE Ver la presentación de la aplicación</button>' +
-      '<a class="btn btn-ghost" href="#/curso">Hojea los cursos por mi cuenta</a></div>' +
+      '<p>Nanard, tu compañero de taller (el del béret caqui), te presentó el taller a tu llegada con su visita guiada; puedes repetirla cuando quieras desde <a href="#/ajustes">Ajustes</a>.</p>' +
+      '<div class="nb-actions"><a class="btn btn-ghost" href="#/curso">Hojea los cursos por mi cuenta</a></div>' +
       '<p class="muted">El taller tiene cuatro partes: <strong>Aprender</strong> (caminos y curso con lecciones y ejercicios), <strong>Cuaderno</strong> (personas, ideas → chistes → bits, con etiquetas reutilizables), <strong>Herramientas</strong> (editor de textos, analizador, Joke Web) y <strong>Seguimiento</strong> (evolución, estadísticas, carrera). Tu perfil y tu contraseña local se crean al llegar por primera vez o en Ajustes.</p>' +
 
       /* Sumario del taller dentro de la presentacion (sin duplicar seccion) */
@@ -15138,8 +15145,6 @@ window.RUTAS.push(
       '<div class="progress-track"><div class="progress-fill" style="width:' + pct + '%"></div></div>' +
       '<p class="muted">' + st.numRespuestas + ' respuestas guardadas \u00b7 ' + st.ejercicios + ' de ' + totalEj + ' ejercicios trabajados \u00b7 ' + st.sesionesHechas + '/' + window.DATA.sesiones.length + ' sesiones</p></section>';
 
-    var tourBtns = viewEl.querySelectorAll('[data-tour-nanard]');
-    tourBtns.forEach(function (b) { b.addEventListener('click', function () { showTourNanard(); }); });
 
     viewEl.querySelectorAll('[data-tiempo]').forEach(function (b) {
       b.addEventListener('click', function () {
@@ -15223,6 +15228,10 @@ window.RUTAS.push(
       '</select></label>' +
       '</div>' +
       '<p class="muted">También puedes alternar con el botón 🎭 de la barra superior.</p>' +
+      '</div></section>' +
+      '<section class="section"><h3>Presentación del taller</h3><div class="section-body">' +
+      '<p class="muted">La visita guiada de Nanard en 7 pasos (Bienvenida, Aprender, Cuaderno, Comedy Buddy, Herramientas, Seguimiento, Tus datos). Se vio sola a tu llegada; desde aquí puedes repetirla cuando quieras.</p>' +
+      '<div class="nb-actions"><button type="button" class="btn btn-ghost" data-tour-ver>\uD83E\uDDFE Ver la presentación del taller</button></div>' +
       '</div></section>' +
       '<section class="section"><h3>Exportación PDF</h3><div class="section-body"><div class="nb-actions">' +
       '<button type="button" class="btn btn-ghost" data-pdf-cuaderno>PDF: cuaderno completo</button>' +
@@ -15347,6 +15356,7 @@ window.RUTAS.push(
       applyTema();
     });
 
+    viewEl.querySelector('[data-tour-ver]').addEventListener('click', function () { showTourNanard(); });
     viewEl.querySelector('[data-pdf-cuaderno]').addEventListener('click', function () { EXPORTER.export({ type: 'cuaderno' }); });
     viewEl.querySelector('[data-pdf-sets]').addEventListener('click', function () { EXPORTER.export({ type: 'sets' }); });
     viewEl.querySelector('[data-pdf-creatividad]').addEventListener('click', function () { EXPORTER.export({ type: 'creatividad' }); });
@@ -15726,7 +15736,8 @@ window.RUTAS.push(
     }
     if (window.NANARD && window.NANARD.init) window.NANARD.init();
     if (STORE.data.perfil.passHash) { showLock(); return; }
-    if (!STORE.data.perfil.nombre && !hayContenido() && !STORE.data.perfil.vistoOnboarding) showOnboarding();
+    if (!STORE.data.tourVisto) showTourNanard();
+    else if (!STORE.data.perfil.nombre && !hayContenido() && !STORE.data.perfil.vistoOnboarding) showOnboarding();
   };
 
   function showLock() {
@@ -15765,30 +15776,75 @@ window.RUTAS.push(
     });
   }
 
+  var TOUR_PASOS = [
+    { ico: '\uD83D\uDC4B', tit: 'Bienvenida', txt: 'Soy Nanard, tu compa\u00f1ero de taller (el del b\u00e9ret caqui). Todo lo que escribas se queda en este navegador: sin servidores, sin cuentas. Son 7 paradas r\u00e1pidas: navega con Anterior y Siguiente, o entra directo con el bot\u00f3n Abrir.', link: '', ver: '' },
+    { ico: '\uD83C\uDFA4', tit: 'Aprender', txt: '<strong>Caminos</strong> con hitos (desde cero, primer mic\u2026), <strong>cursos</strong> de 20 m\u00f3dulos con lecciones te\u00f3ricas y ejercicios, <strong>creatividad diaria</strong> para calentar y <strong>glosario</strong> de t\u00e9rminos del stand-up.', link: '#/rutas', ver: 'Abrir Caminos' },
+    { ico: '\uD83D\uDCD3', tit: 'Cuaderno', txt: 'La jerarqu\u00eda de tu material: <strong>Ideas \u2192 Chistes \u2192 Bits \u2192 Escritos</strong>, con <strong>personas</strong> (personajes) que narran \u2014 eliges qu\u00e9 rasgos de su personalidad usas \u2014 y <strong>etiquetas reutilizables</strong>. Cada nivel se alimenta del anterior.', link: '#/ideas', ver: 'Abrir el cuaderno' },
+    { ico: '\uD83E\uDD1D', tit: 'Comedy Buddy', txt: 'El taller con un colega: comentas su material en <strong>5 etapas</strong> (Leer \u00b7 Comentar \u00b7 Corregir \u00b7 Verificar \u00b7 Enviar), le mandas un paquete .nrd y, cuando te devuelve el suyo, lo <strong>revisas con diff car\u00e1cter a car\u00e1cter</strong> y decides qu\u00e9 aceptas en tu cuaderno.', link: '#/buddy', ver: 'Abrir Comedy Buddy' },
+    { ico: '\uD83D\uDD27', tit: 'Herramientas', txt: 'Editor de textos con <strong>repertorios anclados</strong>, <strong>analizador</strong> de estructura con pastillas de colores y <strong>Joke Web</strong>, la telara\u00f1a de asociaciones de Sally Holloway.', link: '#/textos', ver: 'Abrir Herramientas' },
+    { ico: '\uD83D\uDCC8', tit: 'Seguimiento', txt: 'Cadena de pr\u00e1ctica, <strong>evoluci\u00f3n</strong> gr\u00e1fica, estad\u00edsticas, XP con <strong>niveles y logros</strong> y bibliograf\u00eda recomendada.', link: '#/evolucion', ver: 'Abrir Seguimiento' },
+    { ico: '\u2699\uFE0F', tit: 'Tus datos', txt: 'Guardado autom\u00e1tico en local. Exporta tu <strong>perfil .nrd</strong> (con frase contrase\u00f1a si quieres) para abrir el taller en otro navegador o hacer copia; tambi\u00e9n copia JSON. La contrase\u00f1a local es solo de este navegador.', link: '#/ajustes', ver: 'Abrir Ajustes' }
+  ];
+
   function showTourNanard() {
     var old = document.getElementById('tour-nanard');
     if (old) old.remove();
+    STORE.data.tourVisto = true;
+    STORE.scheduleSave();
     var ov = document.createElement('div');
     ov.id = 'tour-nanard';
     ov.className = 'onboarding-overlay';
     var beret = window.NANARD ? NANARD.beretSVG(64) : '';
-    ov.innerHTML =
-      '<div class=\"onboarding-card onboarding-tour\">' +
-      '<div class=\"onb-logo\">' + beret + '</div>' +
-      '<p class=\"page-kicker\">Nanard te presenta el taller</p>' +
-      '<h2>Cómo funciona todo esto</h2>' +
-      '<dl class=\"tour-lista\">' +
-      '<dt>📚 Aprender</dt><dd>El curso: 20 módulos en 4 fases. Cada módulo muestra sus <strong>lecciones teóricas</strong> y sus <strong>ejercicios</strong> (cada lección enlaza los suyos). Los módulos se combinan en <strong>caminos</strong> de aprendizaje; puedes seguir uno o varios a la vez.</dd>' +
-      '<dt>📝 Cuaderno</dt><dd>La jerarquía de tu material: <strong>Idea → Chiste → Bit → Texto</strong>. Cada nivel se alimenta del anterior: en el editor de textos arrastras chistes y bits, eliges la persona escénica que narra y qué rasgos de su personalidad usas.</dd>' +
-      '<dt>🔎 Herramientas</dt><dd><strong>Analizador</strong> (estructura con pastillas de colores; puedes importar textos de tu cuaderno), <strong>Joke Web</strong> (telaraña de asociaciones de Sally Holloway) y los <strong>caminos</strong>.</dd>' +
-      '<dt>📈 Seguimiento</dt><dd>Cadena de práctica, gráficas de evolución, estadísticas, XP con niveles y logros, diploma en PDF.</dd>' +
-      '<dt>🔍 Buscador</dt><dd>Ctrl/Cmd + K: busca <strong>frases completas</strong> en tu material y en todo el curso, sin acentos. Cuanto más exacta la secuencia, mejores resultados.</dd>' +
-      '</dl>' +
-      '<p class=\"muted\">El menú lateral arranca cerrado y se despliega por secciones al entrar en cada parte. Todo se guarda en local: exporta copias en Ajustes.</p>' +
-      '<button type=\"button\" class=\"btn\" id=\"tour-cerrar\">Entendido: a escribir</button>' +
-      '</div>';
+    var paso = 0;
+    function cerrar(irPerfil) {
+      document.removeEventListener('keydown', tourKey, true);
+      ov.remove();
+      if (irPerfil === true) { if (!STORE.data.perfil.nombre) showOnboarding(); return; }
+      if (!STORE.data.perfil.nombre && !hayContenido() && !STORE.data.perfil.vistoOnboarding) showOnboarding();
+    }
+    function tourKey(ev) {
+      if (ev.key === 'Escape') cerrar();
+      else if (ev.key === 'ArrowRight' && paso < TOUR_PASOS.length - 1) { paso++; render(); }
+      else if (ev.key === 'ArrowLeft' && paso > 0) { paso--; render(); }
+    }
+    function render() {
+      var p = TOUR_PASOS[paso];
+      var ultimo = paso === TOUR_PASOS.length - 1;
+      var puntos = TOUR_PASOS.map(function (_, i) {
+        return '<button type="button" class="tour-punto' + (i === paso ? ' on' : '') + '" data-tour-punto="' + i + '" title="Paso ' + (i + 1) + ' de ' + TOUR_PASOS.length + '"></button>';
+      }).join('');
+      ov.innerHTML =
+        '<div class="onboarding-card onboarding-tour">' +
+        '<div class="onb-logo">' + beret + '</div>' +
+        '<p class="page-kicker">Nanard te presenta el taller \u00b7 paso ' + (paso + 1) + ' de ' + TOUR_PASOS.length + '</p>' +
+        '<h2>C\u00f3mo funciona todo esto</h2>' +
+        '<div class="tour-puntos">' + puntos + '</div>' +
+        '<div class="tour-paso"><p class="tour-tit"><span class="tour-ico">' + p.ico + '</span> ' + p.tit + '</p>' +
+        '<p class="tour-txt">' + p.txt + '</p>' +
+        (p.link ? '<a class="btn btn-ghost tour-abrir" href="' + p.link + '">' + p.ver + '</a>' : '') +
+        '</div>' +
+        '<div class="tour-pie">' +
+        '<button type="button" class="btn btn-ghost" id="tour-prev"' + (paso === 0 ? ' disabled' : '') + '>\u2190 Anterior</button>' +
+        '<button type="button" class="btn" id="tour-next">' + (ultimo ? 'Entendido: a escribir' : 'Siguiente \u2192') + '</button>' +
+        (!STORE.data.perfil.nombre ? '<button type="button" class="btn btn-ghost" id="tour-perfil">Crear mi perfil ahora</button>' : '') +
+        '</div>' +
+        '</div>';
+      ov.querySelector('#tour-prev').addEventListener('click', function () { if (paso > 0) { paso--; render(); } });
+      ov.querySelector('#tour-next').addEventListener('click', function () {
+        if (paso < TOUR_PASOS.length - 1) { paso++; render(); } else { cerrar(); }
+      });
+      var perfilBtn = ov.querySelector('#tour-perfil');
+      if (perfilBtn) perfilBtn.addEventListener('click', function () { cerrar(true); });
+      ov.querySelectorAll('[data-tour-punto]').forEach(function (b) {
+        b.addEventListener('click', function () { paso = Number(b.getAttribute('data-tour-punto')); render(); });
+      });
+      var abrir = ov.querySelector('.tour-abrir');
+      if (abrir) abrir.addEventListener('click', function () { cerrar(); });
+    }
+    document.addEventListener('keydown', tourKey, true);
+    ov.addEventListener('pointerdown', function (ev) { if (ev.target === ov) cerrar(); });
     document.body.appendChild(ov);
-    ov.querySelector('#tour-cerrar').addEventListener('click', function () { ov.remove(); });
+    render();
   }
 
   function hayContenido() {
@@ -15861,7 +15917,6 @@ window.RUTAS.push(
       if (pass) { STORE.setContrasena(pass); }
       A.refreshTopbarUser();
       ov.remove();
-      showTourNanard();
       UTIL.toast('Perfil creado' + (pass ? ' con candado local.' : '') + ' Empieza por Caminos o pulsa 🎤 Sorpréndeme.');
     }
     ov.querySelector('#onb-empezar').addEventListener('click', empezar);
