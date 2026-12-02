@@ -31,7 +31,7 @@ check('T63-05', 'CSS del campo general', HAS('styles.css', '.buddy-com-gen { dis
 /* ---------- 2. La burbuja: pegada al pasaje o ausente ---------- */
 check('T63-06', 'sin seleccion valida: nada de burbuja', HAS('js/buddy.js', 'if (!r || (!r.width && !r.height)) { pop.hidden = true; return; }'));
 check('T63-07', 'todo clic fuera de la burbuja la oculta al instante (incluso en el vacio)', HAS('js/buddy.js', "document.addEventListener('pointerdown', function (ev) {") && HAS('js/buddy.js', "p.hidden = true;\n      limpiarMarcaSel();") && NOT('js/buddy.js', "ev.target.closest('[data-buddy-ro]')"));
-check('T63-08', 'la burbuja se coloca pegada al pasaje (justo debajo, nunca lejos)', HAS('js/buddy.js', 'var top = r.bottom + 8;') && HAS('js/buddy.js', "pop.style.left = Math.min(Math.max(r.left, 8)") && NOT('js/buddy.js', 'pb.top - 62'));
+check('T63-08', 'la burbuja se coloca pegada al pasaje (justo debajo, nunca lejos)', HAS('js/buddy.js', 'var top = r.bottom + 4;') && HAS('js/buddy.js', "pop.style.left = Math.min(Math.max(r.left, 8)") && NOT('js/buddy.js', 'pb.top - 62'));
 check('T63-09', 'la burbuja sigue siendo el unico comentario anclado (sin campo anclado en el panel)', NOT('js/buddy.js', 'buddy-com-nueva') && NOT('js/buddy.js', 'id="buddy-com-txt"') && NOT('js/buddy.js', 'data-buddy-com-add'));
 
 /* ---------- 3. Sintaxis + archivo unico ---------- */

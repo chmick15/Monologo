@@ -589,10 +589,11 @@
     if (!r || (!r.width && !r.height)) { pop.hidden = true; return; }
     pop.hidden = false;
     var alto = window.innerHeight || 800, ancho = window.innerWidth || 1200;
-    var top = r.bottom + 8;
-    if (top + 54 > alto) top = Math.max(8, r.top - 54);
+    var ph = pop.offsetHeight || 54, pw = pop.offsetWidth || 320;
+    var top = r.bottom + 4;
+    if (top + ph > alto) top = Math.max(8, r.top - ph - 4);
     pop.style.top = top + 'px';
-    pop.style.left = Math.min(Math.max(r.left, 8), Math.max(8, ancho - 320)) + 'px';
+    pop.style.left = Math.min(Math.max(r.left, 8), Math.max(8, ancho - pw - 8)) + 'px';
   }
 
   /* Marca visual persistente del pasaje seleccionado mientras se escribe el comentario. */

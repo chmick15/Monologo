@@ -2198,6 +2198,7 @@ body.tema-oscuro .bit-slot-ten { color: var(--ink-soft); }
 .buddy-chip-ok { border-color: var(--ok); color: var(--ok); }
 .buddy-sel-pop { position: fixed; z-index: 60; display: flex; gap: 6px; align-items: center; background: var(--bg-card); border: 1px solid var(--accent-line); border-radius: 10px; box-shadow: 0 6px 18px rgba(0,0,0,.18); padding: 6px 8px; }
 .buddy-sel-pop input { min-width: 180px; }
+.buddy-sel-pop[hidden] { display: none; }
 .buddy-sel-marca { position: absolute; z-index: 55; background: rgba(255, 213, 79, .45); border-radius: 2px; pointer-events: none; }
 .buddy-diff-ok { color: var(--ok); font-weight: 600; }
 .buddy-chg-nav { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 0 0 10px; font-size: .88rem; }
@@ -11675,10 +11676,11 @@ window.EJ_SECCION = {
     if (!r || (!r.width && !r.height)) { pop.hidden = true; return; }
     pop.hidden = false;
     var alto = window.innerHeight || 800, ancho = window.innerWidth || 1200;
-    var top = r.bottom + 8;
-    if (top + 54 > alto) top = Math.max(8, r.top - 54);
+    var ph = pop.offsetHeight || 54, pw = pop.offsetWidth || 320;
+    var top = r.bottom + 4;
+    if (top + ph > alto) top = Math.max(8, r.top - ph - 4);
     pop.style.top = top + 'px';
-    pop.style.left = Math.min(Math.max(r.left, 8), Math.max(8, ancho - 320)) + 'px';
+    pop.style.left = Math.min(Math.max(r.left, 8), Math.max(8, ancho - pw - 8)) + 'px';
   }
 
   /* Marca visual persistente del pasaje seleccionado mientras se escribe el comentario. */
