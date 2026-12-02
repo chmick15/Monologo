@@ -12,6 +12,7 @@ window.DATA.creatividad = [
   ejemplo:'"La cinta rápida del supermercado es un examen de reflejos que nadie estudia. Hay una élite que coloca la compra por familias y yo, que apilo el pan encima del jabón."',
   variantes:['Hazlo con un ritual de oficina.','Hazlo con una fila del transporte público.','Hazlo con la familia en una celebración.'],
   consejos:['Nombra con precisión: "la tercera persona de la cola" es mejor que "la gente".','Evita explicarlo: confía en que el público ya lo vivió.'],
+  criterios:['¿Nombra un comportamiento que el lector reconozca al instante?','¿La frase final lo convierte en institución o ritual, no en queja?'],
   fields:[{key:'texto',label:'Tu observación',ph:'',tall:true}] },
 
 { id:'c02', titulo:'El contrato no escrito', cat:'Observación cotidiana', nivel:'Intermedio', duracion:'8 min',
@@ -20,6 +21,7 @@ window.DATA.creatividad = [
   ejemplo:'"Artículo 2: quien cuelgue la toalla plegada estará limpiando algo. Nadie sabe qué. La sanción es la sospecha eterna."',
   variantes:['Contrato de un chat de grupo.','Contrato de la cocina compartida.','Contrato del asiento del metro.'],
   consejos:['El lenguaje debe ser serio: la gracia está en el contraste.','Cada artículo debe poder cumplirse literalmente.'],
+  criterios:['¿Cada artículo es una norma real que se cumple en ese lugar?','¿La sanción es desproporcionada y creíble a la vez?'],
   fields:[{key:'contrato',label:'El contrato no escrito',ph:'Artículo 1: …',tall:true}] },
 
 // --- Asociaciones improbables ---
@@ -29,6 +31,7 @@ window.DATA.creatividad = [
   ejemplo:'"Tijeras y hospital": "La sala de espera es un lugar donde el tiempo se corta con tijeras: nadie sabe cuándo le toca."',
   variantes:['Conecta un objeto y una emoción.','Conecta dos olores.','Conecta una canción y un trámite.'],
   consejos:['La tercera frase suele ser la mejor: las dos primeras son calentamiento.','La conexión debe ser lógica a posteriori.'],
+  criterios:['¿Las tres frases conectan las dos palabras sin forzarlas?','¿La tercera frase es la mejor (las dos primeras eran calentamiento)?'],
   fields:[{key:'puente',label:'Las palabras y las tres frases',ph:'Palabras: … y …',tall:true}] },
 
 { id:'c04', titulo:'La reunión de los objetos', cat:'Asociaciones improbables', nivel:'Avanzado', duracion:'10 min',
@@ -37,6 +40,7 @@ window.DATA.creatividad = [
   ejemplo:'"El cargador del móvil: «Yo duermo en el suelo y él me necesita tres veces al día. Esto no es una relación, es un turno de trabajo»."',
   variantes:['Reunión de los muebles contra ti.','Reunión de las aplicaciones de tu móvil.','Reunión de las prendas que no usas.'],
   consejos:['Cada objeto debe tener un carácter distinto y coherente.','La mejor queja es la que se parece a una relación humana real.'],
+  criterios:['¿Cada objeto tiene un carácter propio y constante?','¿La mejor queja revela una relación humana reconocible?'],
   fields:[{key:'reunion',label:'La reunión',ph:'',tall:true}] },
 
 // --- Exageración ---
@@ -46,6 +50,7 @@ window.DATA.creatividad = [
   ejemplo:'"Aviso amarillo por niebla mental desde las 15:00. Rachas de paciencia de hasta 40 minutos. Probabilidad de tormenta en la tarde: alta si alguien dice ‘un momento’."',
   variantes:['Hazlo como informe médico.','Hazlo como parte de tráfico.','Hazlo como informe bursátil.'],
   consejos:['Sé riguroso con el formato: la comicidad vive en el detalle técnico.','El aviso final debe escalar.'],
+  criterios:['¿El formato meteorológico se respeta de principio a fin?','¿El aviso final escala respecto a los anteriores?'],
   fields:[{key:'parte',label:'Tu parte meteorológico',ph:'',tall:true}] },
 
 { id:'c06', titulo:'La escalera de la exageración', cat:'Exageración', nivel:'Intermedio', duracion:'8 min',
@@ -54,6 +59,7 @@ window.DATA.creatividad = [
   ejemplo:'"Se me quedó la lavadora abierta" → "…y llovía dentro de casa" → "…y mi casa se convirtió en un humedal protegido" → "…y llegaron pájaros migratorios" → "…y ahora hay un observatorio ornitológico donde estaba mi pasillo".',
   variantes:['Exagera un retraso.','Exagera una deuda pequeña.','Exagera un ruido vecinal.'],
   consejos:['Cada peldaño debe deducirse del anterior.','La última versión debe poder contarse con cara seria.'],
+  criterios:['¿Cada peldaño sube respecto al anterior, no solo cambia?','¿El último peldaño es imposible sin dejar de ser reconocible?'],
   fields:[{key:'escalera',label:'Los cinco peldaños',ph:'1. …',tall:true}] },
 
 // --- Autodérision ---
@@ -63,6 +69,7 @@ window.DATA.creatividad = [
   ejemplo:'"Fortalezas: puntualidad en las comidas, constancia en las excusas. Área de mejora: la constancia en todo lo demás. Conclusión: renovación del contrato, con seguimiento."',
   variantes:['Hazlo como ficha de scouting deportivo.','Hazlo como informe de un detective privado.','Hazlo como revisión del seguro.'],
   consejos:['Usa el vocabulario corporativo al pie de la letra.','La conclusión debe ser injusta pero formalmente impecable.'],
+  criterios:['¿El vocabulario corporativo es exacto y serio?','¿La conclusión es injusta pero formalmente impecable?'],
   fields:[{key:'informe',label:'Tu informe',ph:'',tall:true}] },
 
 { id:'c08', titulo:'Mi biografía sin méritos', cat:'Autodérision', nivel:'Intermedio', duracion:'8 min',
@@ -71,6 +78,7 @@ window.DATA.creatividad = [
   ejemplo:'"Nació en una década que aún no ha vuelto a estar de moda. Destacó en primaria por la puntualidad. Su mayor logro adulto fue armar un mueble sin sobrar tornillos. Vive con una planta que le sobrevive por inercia."',
   variantes:['Hazlo como necrológica prematura (de tu yo de 30 años).','Hazlo como presentación de charla TED.'],
   consejos:['El tono enciclopédico debe ser riguroso hasta el final.'],
+  criterios:['¿Los logros son menores pero contados como hitos?','¿El tono enciclopédico aguanta las cuatro frases sin romperse?'],
   fields:[{key:'bio',label:'Tu biografía',ph:'',tall:true}] },
 
 // --- Juegos de palabras ---
@@ -80,6 +88,7 @@ window.DATA.creatividad = [
   ejemplo:'"Ahorro, m. Acto de guardar dinero para un futuro que normalmente cuesta más que el pasado."',
   variantes:['Redefine gestos (saludar, despedirse).','Redefine profesiones.'],
   consejos:['La definición debe sonar a diccionario: categoría gramatical, precisión, ninguna risa autocomplaciente.'],
+  criterios:['¿Cada definición suena a diccionario real (categoría gramatical, precisión)?','¿Ninguna definición se ríe de sí misma?'],
   fields:[{key:'diccionario',label:'Cinco definiciones',ph:'1. …',tall:true}] },
 
 { id:'c10', titulo:'La frase hecha, literal', cat:'Juegos de palabras', nivel:'Intermedio', duracion:'8 min',
@@ -88,6 +97,7 @@ window.DATA.creatividad = [
   ejemplo:'"Llueve a cántaros: el cielo se abrió y empezaron a caer recipientes de plástico. Los meteorólogos hablan de una inversión del packaging."',
   variantes:['Literaliza avisos públicos.','Literaliza eslóganes publicitarios.'],
   consejos:['La escena debe tener consecuencias: ¿qué pasaría en el mundo si la frase fuera verdad?'],
+  criterios:['¿Cada escena tiene consecuencias en el mundo, no solo la imagen?','¿Las cinco frases hechas son de ámbitos distintos?'],
   fields:[{key:'literales',label:'Cinco frases literales',ph:'1. …',tall:true}] },
 
 // --- Interpretación literal ---
@@ -97,6 +107,7 @@ window.DATA.creatividad = [
   ejemplo:'"Paso 3: guardar el paraguas. Advertencia: el paraguas mojado no debe cerrarse dentro de casa, a menos que disfrute de la humedad y de las miradas."',
   variantes:['Manual de un gesto social (dar la mano).','Manual de una costumbre familiar.'],
   consejos:['Las advertencias deben tener lógica propia.'],
+  criterios:['¿Los pasos siguen el orden y la seriedad de un manual real?','¿Cada advertencia tiene una lógica propia que se sostiene?'],
   fields:[{key:'manual',label:'El manual',ph:'Paso 1: …',tall:true}] },
 
 { id:'c12', titulo:'La traducción honesta', cat:'Interpretación literal', nivel:'Avanzado', duracion:'8 min',
@@ -105,6 +116,7 @@ window.DATA.creatividad = [
   ejemplo:'"«Vamos a valorarlo» significa: la respuesta llegará cuando la memoria de esta conversación ya haya muerto."',
   variantes:['Traduce el lenguaje de los anuncios.','Traduce los mensajes de excusa.'],
   consejos:['La "traducción" debe ser exacta: el reconocimiento es la risa.'],
+  criterios:['¿Cada traducción es exacta: el lector la reconoce al instante?','¿Las cinco frases son de contextos distintos?'],
   fields:[{key:'traducciones',label:'Cinco traducciones',ph:'1. «…» = …',tall:true}] },
 
 // --- Personificación ---
@@ -114,6 +126,7 @@ window.DATA.creatividad = [
   ejemplo:'"—¿Se siente valorada? —Me abren cuarenta veces al día. ¿Me miran una? Es un trabajo de soporte vital sin reconocimiento."',
   variantes:['Entrevista a tu teléfono.','Entrevista a una planta.','Entrevista a la puerta de tu casa.'],
   consejos:['Las respuestas deben tener personalidad constante: si cambia de humor, se cae el personaje.'],
+  criterios:['¿El aparato mantiene el mismo carácter en las tres respuestas?','¿Al menos una respuesta revela un agravio creíble?'],
   fields:[{key:'entrevista',label:'La entrevista',ph:'—Pregunta…\n—Respuesta…',tall:true}] },
 
 { id:'c14', titulo:'El objeto descontento', cat:'Personificación', nivel:'Intermedio', duracion:'8 min',
@@ -122,6 +135,7 @@ window.DATA.creatividad = [
   ejemplo:'"Soy el cajón de los cargadores. Me_guardan cables de teléfonos que ya no existen. Mi dueño no guarda cosas: guarda posibilidades. Y las posibilidades pesan."',
   variantes:['El monólogo del cinturón que ya no cierra.','El monólogo de la bicicleta en el balcón.'],
   consejos:['El giro final debe ser una confesión, no un chiste sobre el objeto.'],
+  criterios:['¿La queja del objeto es concreta y con evidencia?','¿El giro final revela algo de ti sin decirlo directamente?'],
   fields:[{key:'monologo',label:'El monólogo',ph:'',tall:true}] },
 
 // --- Contradicciones ---
@@ -131,6 +145,7 @@ window.DATA.creatividad = [
   ejemplo:'"Soy una persona muy flexible con los horarios: exactamente a las 22:00 me voy a dormir."',
   variantes:['Hazlo como lema de marca.','Hazlo como biografía de redes.'],
   consejos:['Ambas partes deben ser creíbles por separado.'],
+  criterios:['¿Cada frase defiende las dos posturas con la misma seriedad?','¿Ninguna contradicción es un simple error de lógica?'],
   fields:[{key:'declaraciones',label:'Cinco declaraciones',ph:'1. …',tall:true}] },
 
 { id:'c16', titulo:'El diario de dos personalidades', cat:'Contradicciones', nivel:'Avanzado', duracion:'10 min',
@@ -139,6 +154,7 @@ window.DATA.creatividad = [
   ejemplo:'"Versión A: mañana madrugo y corro. Versión B: mañana madrugamos y desayunamos bien. A: no es lo mismo. B: para mí sí."',
   variantes:['Aplica el diálogo a la compra online.','Aplica el diálogo a una fiesta a la que no quieres ir.'],
   consejos:['Las dos voces deben ser reconocibles desde la primera frase.'],
+  criterios:['¿Las dos voces tienen posiciones opuestas y reconocibles?','¿El intercambio avanza: termina en decisión o en empate cómico?'],
   fields:[{key:'diario',label:'La entrada del diario',ph:'',tall:true}] },
 
 // --- Historias absurdas ---
@@ -148,6 +164,7 @@ window.DATA.creatividad = [
   ejemplo:'"La cripta municipal prohíbe los ascensores a los que no saludan. Un portavoz: ‘Es cuestión de normas básicas de convivencia’."',
   variantes:['Noticia deportiva imposible.','Noticia científica imposible.'],
   consejos:['La cita del experto debe ser la más seria de todas.'],
+  criterios:['¿El formato está completo (titular, entrada, cita)?','¿La cita del experto empeora la noticia de forma creíble?'],
   fields:[{key:'noticia',label:'La noticia',ph:'',tall:true}] },
 
 { id:'c18', titulo:'La historia al revés', cat:'Historias absurdas', nivel:'Intermedio', duracion:'8 min',
@@ -156,6 +173,7 @@ window.DATA.creatividad = [
   ejemplo:'"Y por eso hoy uso dos alarmas. Antes de eso, llegué tarde a una entrevista. Antes de eso, confié en un solo despertador. Antes de eso, tenía 22 años y esperanza."',
   variantes:['Aplica el formato a una compra.','Aplica el formato a una discusión.'],
   consejos:['Cada retroceso debe aportar información nueva, no repetir.'],
+  criterios:['¿La primera frase es la conclusión real del día?','¿Cada paso hacia atrás sigue siendo comprensible?'],
   fields:[{key:'historia',label:'La historia al revés',ph:'',tall:true}] },
 
 // --- Opiniones impopulares ---
@@ -165,6 +183,7 @@ window.DATA.creatividad = [
   ejemplo:'"La cola es la única institución donde la justicia funciona: el orden es matemático, las quejas son opcionales y al final todos llegamos al mismo mostrador."',
   variantes:['Defiende la espera del médico.','Defiende los trámites con cita previa.'],
   consejos:['Cada argumento debe ser defendible en su forma aunque absurdo en su fondo.'],
+  criterios:['¿Los argumentos son sólidos en forma y absurdos en fondo?','¿La defensa nunca pide perdón ni se ríe de sí misma?'],
   fields:[{key:'defensa',label:'La defensa',ph:'',tall:true}] },
 
 { id:'c20', titulo:'El referéndum doméstico', cat:'Opiniones impopulares', nivel:'Avanzado', duracion:'10 min',
@@ -173,6 +192,7 @@ window.DATA.creatividad = [
   ejemplo:'"SÍ al plegado: el cajón es un territorio. NO al plegado: la ropa es libre. Participación: 2 votos, uno de ellos de la gata."',
   variantes:['Hazlo con el termostato.','Hazlo con la última rebanada.'],
   consejos:['La participación y el recuento son parte del chiste.'],
+  criterios:['¿Cada campaña cabe en una frase?','¿El asunto es trivial pero tratado con gravedad nacional?'],
   fields:[{key:'referendum',label:'El referéndum',ph:'',tall:true}] },
 
 // --- Comparaciones ---
@@ -182,6 +202,7 @@ window.DATA.creatividad = [
   ejemplo:'"Mi paciencia con el tráfico público se mide en canciones: hoy, tres. La de ayer, un álbum entero y parte de un bis."',
   variantes:['Compara en euros por minuto.','Compara en pasos caminados.'],
   consejos:['La unidad debe ser de tu mundo real: cuanta más precisión falsa, mejor.'],
+  criterios:['¿Las tres unidades de medida vienen de campos distintos a lo medido?','¿Las cifras son precisas aunque absurdas?'],
   fields:[{key:'comparaciones',label:'Tres comparaciones',ph:'1. …',tall:true}] },
 
 { id:'c22', titulo:'El equivalente familiar', cat:'Comparaciones', nivel:'Intermedio', duracion:'8 min',
@@ -190,6 +211,7 @@ window.DATA.creatividad = [
   ejemplo:'"Un ‘story’ es como mostrar a todo el barrio el contents de tu nevera, pero solo durante 24 horas, y el barrio también tiene nevera."',
   variantes:['Explícaselo a un familiar concreto.','Explícalo con vocabulario religioso.'],
   consejos:['El equivalente debe ser de la época, no una explicación correcta.'],
+  criterios:['¿Cada equivalente existía de verdad en 1985?','¿Ninguna explicación usa la palabra moderna?'],
   fields:[{key:'equivalentes',label:'Cinco equivalentes',ph:'1. …',tall:true}] },
 
 // --- Punchlines ---
@@ -199,6 +221,7 @@ window.DATA.creatividad = [
   ejemplo:'Familias sugeridas: literal, absurda, sarcástica, autodérision, exageración, doble sentido.',
   variantes:['Diez remates sobre un objeto.','Diez remates sobre una persona pública (sin insultar).'],
   consejos:['El séptimo o el octavo suelen ser los mejores: la resistencia inicial se agota.'],
+  criterios:['¿Los diez remates cambian de ángulo, no solo de palabras?','¿Hay al menos tres que guardarías de verdad?'],
   fields:[{key:'remates',label:'Diez remates',ph:'1. …',tall:true}] },
 
 { id:'c24', titulo:'El remate de la última palabra', cat:'Punchlines', nivel:'Avanzado', duracion:'8 min',
@@ -207,6 +230,7 @@ window.DATA.creatividad = [
   ejemplo:'"En mi casa, el que cocina es el que manda… y el que pide comida a domicilio, el que obedece."',
   variantes:['Prueba con la misma frase en dos órdenes y compara.'],
   consejos:['Lee cada frase en voz alta: si el acento natural no cae en la última palabra, reescríbela.'],
+  criterios:['¿La palabra con más peso cierra las cinco frases?','¿Reescribiste las que no cumplían en vez de dejarlas?'],
   fields:[{key:'frases',label:'Cinco frases',ph:'1. …',tall:true}] },
 
 // --- Regla de tres ---
@@ -216,6 +240,7 @@ window.DATA.creatividad = [
   ejemplo:'"Cómo dormir bien: oscurecer la habitación, respirar hondo y aceptar que mañana existirá."',
   variantes:['Aplica el formato a trámites administrativos.'],
   consejos:['El tercer paso debe ser existencial o absurdo, nunca práctico.'],
+  criterios:['¿Cada manual tiene exactamente tres pasos?','¿El paso 3 es el que revela lo imposible de la tarea?'],
   fields:[{key:'manuales',label:'Cinco manuales',ph:'1. …',tall:true}] },
 
 { id:'c26', titulo:'La lista del supermercado cósmico', cat:'Regla de tres', nivel:'Intermedio', duracion:'8 min',
@@ -224,6 +249,7 @@ window.DATA.creatividad = [
   ejemplo:'"Leche, pan, huevos y la constatación de que nadie me esperaba con ninguna de las tres."',
   variantes:['Hazlo con la lista de objetivos del año.'],
   consejos:['El elemento roto debe poder estar en la lista sin explicación previa.'],
+  criterios:['¿Los tres primeros elementos son aburridamente normales?','¿El cuarto elemento rompe el plano sin explicar por qué?'],
   fields:[{key:'listas',label:'Tres listas',ph:'1. …',tall:true}] },
 
 // --- Cambios de perspectiva ---
@@ -233,6 +259,7 @@ window.DATA.creatividad = [
   ejemplo:'"Desde el punto de vista del vecino: no toca la batería los domingos a las 8:00. Ensayista su paciencia, que también es un arte."',
   variantes:['Hazlo desde el punto de vista de un objeto.','Hazlo desde el punto de vista de una norma.'],
   consejos:['Las razones del enemigo deben ser defendibles: si son tontas, el chiste se cae.'],
+  criterios:['¿Las razones de la otra parte son legítimas dentro de su lógica?','¿Nunca respondes desde tu punto de vista?'],
   fields:[{key:'perspectiva',label:'La versión del enemigo',ph:'',tall:true}] },
 
 { id:'c28', titulo:'El informe del futuro', cat:'Cambios de perspectiva', nivel:'Avanzado', duracion:'10 min',
@@ -241,6 +268,7 @@ window.DATA.creatividad = [
   ejemplo:'"Los análisis del siglo XXI confirman que los ciudadanos guardaban bolsas de plástico dentro de otras bolsas de plástico. Se desconoce el ritual completo."',
   variantes:['Escríbelo como documental de naturaleza.','Escríbelo como excavación arqueológica de tu casa.'],
   consejos:['La solemnidad académica es la clave del contraste.'],
+  criterios:['¿El tono de arqueólogo se mantiene (nada de presente)?','¿Al menos una costumbre interpretada se reconoce al leerla?'],
   fields:[{key:'informe',label:'El informe del futuro',ph:'',tall:true}] },
 
 // --- Improvisación escrita ---
@@ -250,6 +278,7 @@ window.DATA.creatividad = [
   ejemplo:'"Me enteré de que la bubbled del sector inmobiliario se ha estabilizado. Perfecto: llevaba meses preocupado por su inestabilidad emocional."',
   variantes:['Usa un titular deportivo.','Usa una noticia meteorológica.'],
   consejos:['Prohibido informar: solo reaccionar. El público ya sabe la noticia.'],
+  criterios:['¿No repites la información del titular en ninguna frase?','¿La reacción es tuya: opinión, experiencia o contradicción?'],
   fields:[{key:'monologo',label:'El monólogo',ph:'',tall:true}] },
 
 { id:'c30', titulo:'La escena en dos minutos', cat:'Improvisación escrita', nivel:'Avanzado', duracion:'10 min',
@@ -258,6 +287,7 @@ window.DATA.creatividad = [
   ejemplo:'"—Buenas, vengo a devolver este paraguas. —¿Tiene defecto? —Sí: no protege de la lluvia. —Eso es como devolver una silla porque no flota. —Precisamente la compre pensando en eso."',
   variantes:['La escena en el mostrador de un ayuntamiento.','La escena en el servicio técnico.'],
   consejos:['La estructura "petición imposible + lógica propia" es la columna: no la pierdas.'],
+  criterios:['¿Escribiste los dos minutos sin parar y sin corregir?','¿La petición imposible se mantiene imposible hasta el final?'],
   fields:[{key:'escena',label:'La escena',ph:'',tall:true}] },
 
 // --- Escritura autobiográfica ---
@@ -267,6 +297,7 @@ window.DATA.creatividad = [
   ejemplo:'"Mi primera mudanza llevé una caja etiquetada ‘frágil’ con… nada. La etiqueta era de una mudanza anterior. La caja viajó vacía por nostalgia."',
   variantes:['La primera cena cocinada para alguien.','El primer día de trabajo.'],
   consejos:['El detalle delator ("la caja vacía") es el centro del chiste: protégelo.'],
+  criterios:['¿Están las tres partes (expectativa, realidad, detalle)?','¿El detalle delator es concreto y visual, no una conclusión?'],
   fields:[{key:'primera',label:'Tu historia',ph:'',tall:true}] },
 
 { id:'c32', titulo:'La carta a mi hábito', cat:'Escritura autobiográfica', nivel:'Avanzado', duracion:'10 min',
@@ -275,6 +306,7 @@ window.DATA.creatividad = [
   ejemplo:'"Querido grupo de WhatsApp: te escribo a las 2:14 de la madrugada, otra vez. No sé cómo llegamos aquí. Bueno, sí: tú empezaste con las fotos de atardeceres."',
   variantes:['Carta de amor a una aplicación.','Carta de reclamo a tu espalda (a los 25 años te escribes…).'],
   consejos:['Los detalles cronológicos y materiales ("a las 2:14") son lo que hace real la relación.'],
+  criterios:['¿El tono de ruptura sentimental se mantiene sin parodiarlo?','¿La razón de la ruptura es ridícula pero coherente con el hábito?'],
   fields:[{key:'carta',label:'La carta',ph:'',tall:true}] },
 
 // --- Comparaciones ---
@@ -284,6 +316,7 @@ window.DATA.creatividad = [
   ejemplo:'"La fila del banco es como una romería medieval: todos avanzan por fe, nadie sabe qué hay al final y hay un santo al que todos le rezan."',
   variantes:['Tu trabajo es como un videojuego de los 90.','Tu familia es como un equipo de fútbol de tercera.','El grupo de WhatsApp es como un imperio decadente.'],
   consejos:['Si compartes dos rasgos, la comparación gana precisión pero pierde sorpresa: elige el rasgo más injusto.','El «porque» es el chiste: sin justificación absurda es solo un símil.'],
+  criterios:['¿X es de tu vida e Y de otro universo en las cinco frases?','¿El «porque…» tiene una lógica que aguanta una segunda lectura?'],
   fields:[{key:'como',label:'Tus cinco «es como»',ph:'1) …',tall:true}] },
 
 { id:'c34', titulo:'El manual de mi oficio', cat:'Observación cotidiana', nivel:'Intermedio', duracion:'8 min',
@@ -292,6 +325,7 @@ window.DATA.creatividad = [
   ejemplo:'"Paso 3: convierte dos hojas de cálculo en una reunión de una hora. Advertencia: si alguien pregunta \'¿y esto para qué sirve?\', activa el modo presentación y eleva el tono un 20 %."',
   variantes:['El manual de tu hobby más absurdo.','El manual de tu rol familiar (el que organiza las cenas).'],
   consejos:['La jerga técnica real de tu oficio ya es graciosa para quien no la conoce: no la traduzcas.','La advertencia ridícula debe poder cumplirse literalmente.'],
+  criterios:['¿La jerga técnica es real de tu oficio?','¿La advertencia final es la que un manual nunca escribiría?'],
   fields:[{key:'manual',label:'El manual',ph:'',tall:true}] },
 
 { id:'c35', titulo:'Turismo forzado', cat:'Escritura autobiográfica', nivel:'Principiante', duracion:'6 min',
@@ -300,6 +334,7 @@ window.DATA.creatividad = [
   ejemplo:'"De vacaciones como desayunar con una cerveza a las 10 y me parece equilibrado, porque el sistema me dice que el zumo de naranja es el exceso."',
   variantes:['La playa.','La montaña.','Ese viaje en el que todo salió mal y lo contamos riéndonos.'],
   consejos:['Lo gracioso no es el lugar: es que tú te conviertas en otra persona al llegar.','El remate funciona con el contraste «en casa esto sería escandaloso».'],
+  criterios:['¿Las cinco cosas son imposibles en casa, no solo raras?','¿Al menos dos te retratan a ti (no al destino)?'],
   fields:[{key:'viaje',label:'Tus cinco «solo de vacaciones»',ph:'',tall:true}] },
 
 { id:'c36', titulo:'La explotación del remate', cat:'Punchlines', nivel:'Avanzado', duracion:'10 min',
@@ -308,6 +343,7 @@ window.DATA.creatividad = [
   ejemplo:'"Original: «Mi médico me mandó reducir el estrés. Le dije que era un método caro.»\nVariante de formato: «Novedad médica: el estrés se reduce. No el mío, pero se reduce.»\nVariante de punto de vista: el mismo chiste dicho por la secretaria de la consulta."',
   variantes:['Explota un remate de otro cómico (sin copiar el texto: solo el mecanismo).','Explota la última frase graciosa que dijiste en una conversación.'],
   consejos:['Cambia solo una cosa por variante: si cambias dos, no sabrás qué mejoró.','Algunas variantes serán peores que el original: eso también es información.'],
+  criterios:['¿Cada variante cambia UNA sola cosa?','¿Al menos una variante supera al chiste original?'],
   fields:[{key:'original',label:'El chiste original',ph:'',tall:true},{key:'variantes',label:'Las cinco variantes',ph:'',tall:true}] },
 
 { id:'c37', titulo:'Motor sin inspiración', cat:'Improvisación escrita', nivel:'Principiante', duracion:'5 min',
@@ -316,6 +352,7 @@ window.DATA.creatividad = [
   ejemplo:'"Mi lámpara parpadea con la regularidad de quien solo quiere llamar la atención sin asumir las consecuencias."',
   variantes:['Diez frases sobre tu última conversación.','Diez frases sobre lo que te preocupa ahora mismo.'],
   consejos:['La frase 1 a la 5 son calentamiento: no las cuentan.','Si crees que una frase no es graciosa, escríbela igual: el juicio se activa después del temporizador.'],
+  criterios:['¿Cumpliste los cinco minutos sin parar ni borrar?','¿Las diez frases describen lo visible, no lo imaginado?'],
   fields:[{key:'frases',label:'Las diez frases',ph:'',tall:true}] },
 
 { id:'c38', titulo:'El dicho saboteado', cat:'Juegos de palabras', nivel:'Intermedio', duracion:'7 min',
@@ -324,6 +361,7 @@ window.DATA.creatividad = [
   ejemplo:'"Más vale pájaro en mano… que diez años pagando su nido." — «Quien duerme despierta… a las cuatro de la tarde con el móvil en la cara.»',
   variantes:['Frases de anuncios publicitarios.','Frases de tu infancia (las de tus padres).','Citas motivacionales de LinkedIn.'],
   consejos:['El refrán completo debe ser reconocible: si tienes que explicarlo, no es saboteo, es adivinanza.','La gracia vive en la última palabra: todo lo anterior es la rampa.'],
+  criterios:['¿El giro aparece en la última palabra?','¿La versión nueva dice una verdad tuya, no una broma genérica?'],
   fields:[{key:'dichos',label:'Tus cinco dichos saboteados',ph:'',tall:true}] },
 
 { id:'c39', titulo:'Ternario exprés', cat:'Regla de tres', nivel:'Intermedio', duracion:'6 min',
@@ -332,6 +370,7 @@ window.DATA.creatividad = [
   ejemplo:'"Esta semana hice tres cosas adultas: pagar el alquiler, pedir cita médica y llorar en el pasillo del súper mirando los precios del aceite."',
   variantes:['Ternarios sobre un familiar.','Ternarios sobre tu trabajo.','Ternarios sobre tus hábitos digitales.'],
   consejos:['Si el tercero es el más largo, hay reparación pendiente: córtalo a la mitad.','Los dos primeros deben ser creíbles hasta el aburrimiento.'],
+  criterios:['¿El tercer elemento rompe el patrón de los dos primeros?','¿Los cinco ternarios no repiten el mismo tipo de rotura?'],
   fields:[{key:'ternarios',label:'Los cinco ternarios',ph:'',tall:true}] },
 
 { id:'c40', titulo:'El robo honrado de forma', cat:'Cambios de perspectiva', nivel:'Avanzado', duracion:'10 min',
@@ -340,6 +379,7 @@ window.DATA.creatividad = [
   ejemplo:'"Paraprosdokian: «Yo no procrastino: rindo mejor bajo presión, y la he citado para el domingo por la noche.»\nSwitcheroo: «En mi casa mi gato tiene horarios y yo un calendario que él aprueba.»',
   variantes:['Dos chistes en formato rant.','Dos chistes en formato de repetición (eco de una frase anterior).'],
   consejos:['El molde no hace el chiste: llena el molde con un detalle que sea exclusivamente tuyo.','La frase final del ejercicio (tu forma natural) es información de carrera: guárdala.'],
+  criterios:['¿Los cuatro chistes son tuyos en tema y en contenido?','¿La nota final indica cuál de las dos formas te dio mejores resultados?'],
   fields:[{key:'forma1',label:'Forma 1 · dos chistes tuyos',ph:'',tall:true},{key:'forma2',label:'Forma 2 · dos chistes tuyos',ph:'',tall:true},{key:'sintesis',label:'Mi forma natural (y la que me obliga a material nuevo)',ph:'',tall:true}] },
 
 { id:'c41', titulo:'Minería de titulares', cat:'Minería de prensa', nivel:'Intermedio', duracion:'10 min',
@@ -348,6 +388,7 @@ window.DATA.creatividad = [
   ejemplo:'Titular: «Un oso aparece en la recepción de un hotel de montaña y se queda a dormir la siesta».\nPregunta absurda: ¿el hotel le cobró la noche?\nChiste: «Por fin un hotel de montaña honesto: el único huésped que no se quejó del WiFi es el que llegó por la chimenea.»',
   variantes:['Tres titulares deportivos (el vernáculo más rico en rituales absurdos).','Titulares de tu barrio o ciudad pequeña: la comedia hiperlocal casi nunca está explotada.','Un titular serio convertido en chiste sin cambiar ni una cifra.'],
   consejos:['La regla de oro del periódico: cuanto más trágico el hecho, más lejos el chiste; busca la burocracia, no el drama.','Guarda los titulares sin usar en un banco: envejecen mejor de lo que crees.'],
+  criterios:['¿Los tres titulares son reales y fechables de hoy?','¿La pregunta absurda de cada uno abre material, no cierra la noticia?'],
   fields:[{key:'t1',label:'Titular 1 (resumen · pregunta absurda · chiste)',ph:'',tall:true},{key:'t2',label:'Titular 2 (resumen · pregunta absurda · chiste)',ph:'',tall:true},{key:'t3',label:'Titular 3 (resumen · pregunta absurda · chiste)',ph:'',tall:true}] },
 
 { id:'c42', titulo:'Redefiniciones', cat:'Redefiniciones', nivel:'Principiante', duracion:'7 min',
@@ -356,6 +397,7 @@ window.DATA.creatividad = [
   ejemplo:'«Silencio, el: estado de alerta máxima que sigue a la pregunta "¿podemos hablar un momento?".»\n«Reunión, la: evento donde se decide cuándo será la próxima reunión.»\n«Dieta, la: fase de investigación intensiva sobre la repostería ajena.»',
   variantes:['Redefiniciones de oficios (fontanero, profesor, community manager).','Redefiniciones de objetos de tu casa desde el punto de vista del objeto.','Redefiniciones al revés: palabras bonitas con definición honesta («descanso, el»).'],
   consejos:['Usa la sintaxis literal de diccionario (artículo, dos puntos, definición): el formato seco es la mitad del chiste.','La mejor redefinición revela un proceso que todos sufrimos y nadie describe.'],
+  criterios:['¿Cada redefinición contiene tu experiencia, no la definición de manual?','¿El formato de diccionario se mantiene en las cinco?'],
   fields:[{key:'defs',label:'Cinco redefiniciones con formato de diccionario',ph:'1. …\n2. …\n3. …\n4. …\n5. …',tall:true}] },
 
 { id:'c43', titulo:'Inquisición surrealista', cat:'Escritura surrealista', nivel:'Avanzado', duracion:'10 min',
@@ -364,6 +406,7 @@ window.DATA.creatividad = [
   ejemplo:'Situación: el dentista me dice que abra más.\nRegla: los objetos facturan por uso. «La bujía de la luz del consultorio me pasó factura a los veinte minutos: según ella, yo fui el evento del trimestre.»\nRegla: la vergüenza es humo. «A los treinta minutos con la boca abierta, la sala estaba en neblina y el dentista trabajaba con antorcha.»\nRegla: el tiempo va al revés. «Entré con un diente y salí con tres: el dentista devuelve.»\nLa que conserva más verdad: la del humo — todos conocemos esa vergüenza grupal que se respira.',
   variantes:['Surrealismo doméstico: tu nevera como institución.','Surrealismo burocrático: un formulario oficial para una situación íntima.','Surrealismo corporal: una parte de tu cuerpo renuncia por escrito.'],
   consejos:['Una regla imposible por respuesta: apilar dos reglas mata la legibilidad.','La gracia no está en lo imposible sino en la seriedad con que el mundo lo admite.'],
+  criterios:['¿Las tres reglas imposibles se aplican hasta el final sin excepciones?','¿La situación sigue siendo reconocible pese a las reglas?'],
   fields:[{key:'reglas',label:'Tres reglas imposibles y sus respuestas (marca la convertible)',ph:'',tall:true},{key:'verdad',label:'La verdad humana que conserva la respuesta marcada',ph:'',tall:true}] },
 
 { id:'c44', titulo:'Cadáver exquisito', cat:'Improvisación escrita', nivel:'Intermedio', duracion:'8 min',
@@ -372,6 +415,7 @@ window.DATA.creatividad = [
   ejemplo:'Frase subrayada (fruto del caos): «…y el ascensor, que había escogido bando, se detuvo a mitad del piso tres para no ser testigo».\nChiste de explicación: «Los ascensores no se estropean: declaran. El mío tomó partido en la discusión del portal y desde entonces nos lleva por separado.»',
   variantes:['Cadáver exquisito a dúo: párrafos alternos por mensaje y releen juntos.','Versión temática: toda la historia debe rozar un solo tema tuyo.','Versión estricta: cada párrafo empieza con la última palabra del anterior (sin releerlo, a memoria).'],
   consejos:['La prohibición de releer es la técnica entera: si haces trampa, es solo escritura normal.','El chiste final debe honrar la lógica rota, no corregirla.'],
+  criterios:['¿Escribiste sin releer lo anterior?','¿La relectura produjo al menos una conexión que no planeaste?'],
   fields:[{key:'historia',label:'Los cinco párrafos a ciegas',ph:'',tall:true},{key:'frase',label:'La frase más absurda (subrayada al releer)',ph:'',tall:true},{key:'chiste',label:'El chiste que la explica',ph:'',tall:true}] },
 
 { id:'c45', titulo:'Telaraña exprés', cat:'Asociaciones improbables', nivel:'Principiante', duracion:'6 min',
@@ -380,6 +424,7 @@ window.DATA.creatividad = [
   ejemplo:'Centro: la mudanza.\nRamas: cajas · vecinos · ascensor · la mesa de montaje · cinta adhesiva · mi espalda.\nCruces: cajas✕espalda (un peso económicamente injustificable), vecinos✕cinta adhesiva (la comunión del portal), ascensor✕mesa (la mesa mide 4 cm más que la cabina)…\nMarcado: ascensor✕mesa — cuatro centímetros medidos con la dignidad de una tesista.',
   variantes:['Telaraña de una persona de tu familia en el centro.','Telaraña con un objeto protagonista (el móvil, la tostadora).','Telaraña doble: dos centros y las ramas que se tocan.'],
   consejos:['No corrijas las ramas: la asociación sin filtro es el combustible; el filtro viene después.','Los cruces diagonales (ramas lejanas) dan material más original que los vecinos.'],
+  criterios:['¿Las seis ramas son palabras sueltas, sin explicar?','¿Al menos un cruce de dos ramas produce una idea que guardar?'],
   fields:[{key:'centro',label:'Tema central',ph:''},{key:'ramas',label:'Las seis ramas',ph:'1. …\n2. …\n3. …\n4. …\n5. …\n6. …',tall:true},{key:'cruces',label:'Los cruces y sus escenas (marca el mejor)',ph:'',tall:true}] },
 
 { id:'c46', titulo:'Colisión de temas', cat:'Asociaciones improbables', nivel:'Avanzado', duracion:'10 min',
@@ -388,6 +433,7 @@ window.DATA.creatividad = [
   ejemplo:'Gimnasio ✕ Ayuntamiento.\n(1) Vocabulario cruzado: «En el gimnasio también hice trámites: tres series de documentación, una cita previa con el press de banca y una tasa por retraso.»\n(2) Reglas cruzadas: «Quisiera que el ayuntamiento tuviera la política del gimnasio: si no vienes, sigues pagando.»\n(3) Personaje: el recepcionista del gimnasio con energía de ventanilla municipal.\nChiste desarrollado: «Mi gimnasio me cobra por no ir. Es el único sitio donde mi inactividad genera facturas; el ayuntamiento lo intenta, pero aún no le sale el papeleo.»',
   variantes:['Colisión de un tema tuyo con un tema de la prensa de hoy.','Colisión de dos relaciones distintas (tu madre ✕ tu jefe).','Colisión invertida: elige primero el chiste imposible y busca los dos temas que lo producirían.'],
   consejos:['La colisión necesita que ambos temas sean tuyos: dos temas ajenos chocan y no pasa nada.','Si una colisión no produce chiste, no la fuerces: cambia el ángulo de impacto (reglas, vocabulario, personaje).'],
+  criterios:['¿Los dos temas no comparten territorio evidente?','¿Las tres colisiones usan técnicas distintas (vocabulario, personaje, estructura)?'],
   fields:[{key:'temas',label:'Los dos temas',ph:''},{key:'colisiones',label:'Las tres colisiones (vocabulario / reglas / personaje)',ph:'',tall:true},{key:'chiste',label:'El chiste desarrollado de la colisión marcada',ph:'',tall:true}] },
 
 { id:'c47', titulo:'Historia primero', cat:'Escritura autobiográfica', nivel:'Intermedio', duracion:'12 min',
@@ -396,6 +442,7 @@ window.DATA.creatividad = [
   ejemplo:'Historia (resumen): quise impresionar en la segunda cita cocinando; el objetivo era parecer natural, el obstáculo mi historial de incendios domésticos, el cambio: pedimos comida a domicilio y yo presenté el repartidor como «un amigo que trae postre».\nFrases absurdas subrayadas: «oculté el detector de humo en el armario de los abrigos» · «el repartidor conocía el portal mejor que yo» · «mentí sobre el pimentón».\nChistes: «Llevo el detector de humo en el armario de los abrigos, como quien guarda un testigo incómodo.» / «El repartidor conocía el portal mejor que yo: lleva más cenas en mi casa que yo en mi casa.»',
   variantes:['Historia de un hábito que dejaste (o no dejaste).','Historia de una promesa que no cumpliste con estilo.','Historia de tu peor logro: algo que salió bien y no debía.'],
   consejos:['Si la historia no tiene cambio (antes ≠ después), no es historia: es anécdota; vuélvela a mirar.','Los chistes deben comentar los hechos reales, no corregirlos: la verdad es tu activo.'],
+  criterios:['¿La historia no contiene ni un solo chiste?','¿Los detalles son verificables en tu memoria (lugares, horas, objetos)?'],
   fields:[{key:'historia',label:'La historia pura (máx. 200 palabras, sin chistes)',ph:'',tall:true},{key:'absurdas',label:'Las tres frases donde la realidad fue más absurda',ph:'',tall:true},{key:'chistes',label:'Un chiste por frase subrayada',ph:'',tall:true}] },
 
 { id:'c48', titulo:'Caza de callbacks', cat:'Estructura de show', nivel:'Avanzado', duracion:'10 min',
@@ -404,6 +451,7 @@ window.DATA.creatividad = [
   ejemplo:'Pieza: reloj inteligente → frase estrella: «llevo sentado demasiado tiempo».\nPieza: la norma del WhatsApp → «la norma era ley».\nPieza: la tostadora de 2007 → «año 2007».\nMapa de eco: «sentado demasiado tiempo» puede reaparecer en el bit de la boda (la silla reservada); «la norma era ley» funciona en el bloque del edificio (la comunidad de vecinos y sus bandos).\nFrase estrella suprema: «sentado demasiado tiempo» — reaparece en tres piezas y admite variación física.',
   variantes:['Caza en material ajeno: qué frase estrella repiten los monologuistas que admiras (aprender el mecanismo, no la frase).','Caza de callbacks fallidos: frases tuyas que querías que fueran estrella y no lo fueron — ¿por qué?','Mapa de eco entre módulos: conecta una frase del módulo 01 con un bit del módulo 14.'],
   consejos:['La frase estrella es la que repetiría un espectador a la salida, no la que tú prefieres.','Un callback no planeado es una coincidencia; cinco callbacks planeados son un estilo.'],
+  criterios:['¿La frase estrella extraída es corta (una palabra o sonido)?','¿Anotaste de qué pieza sale cada frase?'],
   fields:[{key:'estrellas',label:'Frase estrella por pieza (pieza → frase)',ph:'Bit/texto → frase estrella\n…',tall:true},{key:'mapa',label:'Mapa de eco (qué frase reaparece en qué pieza)',ph:'',tall:true},{key:'suprema',label:'Mi frase estrella suprema (y por qué merece cerrar)',ph:'',tall:true}] },
 
 { id:'c49', titulo:'Estrategias oblicuas', cat:'Cambios de perspectiva', nivel:'Avanzado', duracion:'10 min',
@@ -412,6 +460,7 @@ window.DATA.creatividad = [
   ejemplo:'Pieza: la tostadora de 2007. Estrategia tocada al azar: «Quita lo más gracioso» (la explosión, la chispa). Reescritura: «Mi tostadora de 2007 no explota ni echa chispas: lo que hace es dudar. Metes el pan y te mira. Nos conocemos, ese aparato y yo; compartimos la misma relación con las decisiones».',
   variantes:['Tres estrategias para improvisar en escena, no para escribir.','Aplica una estrategia oblicua a un chiste que ya funciona, a ver si mejora o muere (ambas cosas enseñan).','Crea tu mazo completo de 10 tarjetas y guárdalo en el cuaderno.'],
   consejos:['Una buena estrategia oblicua no dice «sé más gracioso»: indica una acción concreta y desplazada.','La consigna «Quita lo más gracioso» es la más poderosa del mazo: enseña qué sostenía tu chiste.'],
+  criterios:['¿Las tres consignas están en imperativo y caben en una línea?','¿Cada una ataca un bloqueo concreto tuyo?'],
   fields:[{key:'tarjetas',label:'Tres estrategias oblicuas propias',ph:'1. \u2026\n2. \u2026\n3. \u2026',tall:true},{key:'aplicacion',label:'Pieza elegida y reescritura con la estrategia',ph:'',tall:true}] },
 
 { id:'c50', titulo:'El punto de vista extraterrestre', cat:'Cambios de perspectiva', nivel:'Principiante', duracion:'8 min',
@@ -420,6 +469,7 @@ window.DATA.creatividad = [
   ejemplo:'«Informe: a las 7:00, la especie se introduce en recintos cerrados llamados gimnasios y corre hacia ningún lugar, sobre cintas que mueven el suelo. La hipótesis inicial (huida de un depredador) queda descartada: nadie mira hacia atrás. Hipótesis revisada: se trata de un pago ritual; se abona mensualmente para poder no ir.»',
   variantes:['El extraterrestre observa una relación personal tuya (familia, pareja, amigos).','El extraterrestre analiza un objeto tuyo y emite una teoría.','Informe invertido: tú eres el humano explicando al alien por qué tú no haces eso… y haciendo trampas.'],
   consejos:['Prohibido explicar el chiste: el informe no sabe que es gracioso, y ahí está la gracia.','Las hipótesis del alien deben ser lógicas con los datos que ve: la comicidad nace del rigor.'],
+  criterios:['¿La descripción no usa el nombre del ritual ni juzga su utilidad?','¿El extraterrestre deduce una función equivocada pero lógica?'],
   fields:[{key:'ritual',label:'Ritual humano elegido',ph:''},{key:'informe',label:'El informe del extraterrestre',ph:'',tall:true}] },
 
 { id:'c51', titulo:'La historia que se encoge', cat:'Estructura de show', nivel:'Avanzado', duracion:'12 min',
@@ -428,6 +478,7 @@ window.DATA.creatividad = [
   ejemplo:'Versión A (resumen): boda de mi prima, mesa 9, el tío de los discursos, el camarero que solo trataba a los que llevaban traje… Versión B: «En la boda de mi prima, el camarero decidía quién comía primero según la ropa; el tío de los discursos pasó hambre.» Versión C: «En mi familia el camarero es quien reparte la justicia; el tío de los discursos esperó el postre de pie.»',
   variantes:['Encoge al revés: parte de 25 palabras y estira a 150 (aprendes a añadir aire, no grasa).','Versión C alternativa: en formato tuit, con límite de caracteres.','Encoge una historia que ya tengas montada como bit: descubre cuánta grasa le llevabas.'],
   consejos:['Lo que desaparece de la A a la C es tu lista personal de muletas: archívala.','La versión C debe poder contarse sin contexto previo: si necesita la A, aún no está lista.'],
+  criterios:['¿La versión B conserva el final y el detalle esencial de la A?','¿La diferencia entre versiones son palabras, no gracia?'],
   fields:[{key:'a',label:'Versión A (150 palabras, la verdad completa)',ph:'',tall:true},{key:'b',label:'Versión B (60 palabras, el momento absurdo intacto)',ph:'',tall:true},{key:'c',label:'Versión C (25 palabras, formato monólogo)',ph:'',tall:true}] },
 
 { id:'c52', titulo:'El objeto inesperado', cat:'Historias absurdas', nivel:'Intermedio', duracion:'8 min',
@@ -436,6 +487,7 @@ window.DATA.creatividad = [
   ejemplo:'Situación: mi evaluación anual de trabajo. Objeto: un timbre de barco. «Mi evaluador sacó un timbre de barco del cajón y lo puso sobre la mesa. No lo comentamos; llevábamos tres años sin comentar nada. Cuando dijo “compromiso con los resultados”, lo tocó dos veces. Yo también. Entendimos el informe entero sin usar palabras: mi nivel de compromiso, dos toques; el del equipo, uno largo.»',
   variantes:['El objeto es una persona nueva en la escena (un testigo silencioso).','Dos situaciones distintas comparten el mismo objeto inesperado.','El objeto desaparece a mitad de la historia y nadie sabe cuándo.'],
   consejos:['El absurdo funciona si el resto de la escena es verosímil: todo normal, salvo el objeto.','Da al objeto una función narrativa (testigo, juez, señal): un objeto decorativo muere en dos frases.'],
+  criterios:['¿El objeto no estaba en la situación original?','¿La situación cambia de sentido a causa del objeto, no solo de decorado?'],
   fields:[{key:'situacion',label:'Situación real elegida',ph:''},{key:'objeto',label:'El objeto inesperado',ph:''},{key:'fragmento',label:'El fragmento reescrito',ph:'',tall:true}] },
 
 { id:'c53', titulo:'Viaje temporal', cat:'Cambios de perspectiva', nivel:'Intermedio', duracion:'10 min',
@@ -444,6 +496,7 @@ window.DATA.creatividad = [
   ejemplo:'Yo (14): «¿Y qué es un podcast?» Yo (hoy): «Radio que escuchas cuando quieres.» Yo (14): «¿Y ganáis dinero con eso?» Yo (hoy): «Yo no.» Yo (14): «¿Y entonces…?» Yo (hoy): «Exacto. ¿Tú qué querías ser?» Yo (14): «No te voy a decir, me vas a poner en un cuaderno.»',
   variantes:['Tres edades en línea: 14 → hoy → tú a los 70 (los dos extremos interrogan al del medio).','El viaje es a un momento puntual tuyo (el día del examen, el primer día de trabajo) y solo se permite observar.','El personaje no eres tú: viaja tu padre, tu jefa o tu vecina.'],
   consejos:['La versión pasada debe tener la lógica moral de su época, no la de hoy: ahí está el choque.','La pregunta final incomoda si toca una decisión que sigues sin responder.'],
+  criterios:['¿Las dos versiones hablan con sus respectivas voces (sin anacronismos)?','¿La información del actual produce una reacción en el joven?'],
   fields:[{key:'edad',label:'La edad elegida (y una cosa del futuro que le cuentas)',ph:''},{key:'dialogo',label:'El diálogo (10 líneas)',ph:'',tall:true},{key:'pregunta',label:'La pregunta final que te incomoda',ph:'',tall:true}] },
 
 { id:'c54', titulo:'El ángulo familiar', cat:'Escritura autobiográfica', nivel:'Intermedio', duracion:'10 min',
@@ -452,6 +505,7 @@ window.DATA.creatividad = [
   ejemplo:'«En mi casa hay un cargo electo no electo: el guardián del mando. No manda sobre el país, manda sobre los canales. Mi madre lo ejerce desde 1991 sin oposición, ni siquiera candidaturas: nosotros votamos con el mando fijo en la mano y ella interpreta el silencio como confianza.»',
   variantes:['El ángulo de tu pareja o de tu piso compartido (un microcosmos nuevo, con tratado fundacional incluido).','La expresión familiar como título del bit: el bit debe explicar cómo nació.','Contraste: tu familia frente a la de tu pareja, en la primera comida.'],
   consejos:['El detalle específico (un año, un objeto, un cargo con nombre) es lo que vuelve universal el material.','Si el público puede decir «en mi casa era igual pero distinto», el ángulo funciona: no lo expliques más.'],
+  criterios:['¿El inventario cubre expresión, regla y puesto hereditario?','¿Ningún elemento existe fuera de tu familia?'],
   fields:[{key:'inventario',label:'Inventario del microcosmos (expresión, regla, cargo, polémica)',ph:'',tall:true},{key:'bit',label:'El bit del visitante extranjero',ph:'',tall:true}] },
 
 { id:'c55', titulo:'El meme', cat:'Juegos de palabras', nivel:'Principiante', duracion:'6 min',
@@ -460,6 +514,7 @@ window.DATA.creatividad = [
   ejemplo:'Formato «nadie: / yo:»\nNadie: …\nYo, en el gimnasio que pago y no piso: «la inactividad también es un músculo».\nNadie: …\nYo, abriendo el cuaderno del taller: «hoy toca ser gracioso por contrato».\nFormato estrella marcado: «nadie: / yo:» — funciona con cualquier tema mío porque mi persona escénica ya es una reacción sin estímulo.',
   variantes:['Un meme sobre un meme: el formato explica su propio éxito.','Meme con formato propio: inventa el esqueleto y ponle tres variaciones.','Traduce un meme ajeno a tu microcosmos familiar (ejercicio c54).'],
   consejos:['El meme que explicas ya no es meme: si necesita pie, no está terminado.','La frase replicable es corta y tiene hueco para que otro la rellene con su vida.'],
+  criterios:['¿Los tres formatos son reconocibles al primer vistazo?','¿Los rellenos son tuyos: situaciones concretas, no categorías?'],
   fields:[{key:'formatos',label:'Los tres formatos × tres variaciones (marca tu formato estrella)',ph:'',tall:true}] },
 
 { id:'c56', titulo:'Las siete edades', cat:'Escritura autobiográfica', nivel:'Avanzado', duracion:'15 min',
@@ -468,6 +523,7 @@ window.DATA.creatividad = [
   ejemplo:'1. Los 7: yo era un notario de pocas palabras; mis frases más largas eran excusas. / 2. Los 12: dije mi primer chiste en clase y aprendí que el aplauso se puede deber. / 3. Los 17: exámenes y teorías propias, todas falsas. / 4. Los 22: me mudé con seis cajas y ninguna sellada. / 5. Los 30: descubrí el gimnasio de pago a distancia. / 6. Hoy: escribo en un cuaderno que no me lee nadie y me parece un progreso. / 7. (la que falta por vivir, y por tanto, la más prometedora). / 8. La octava: espero seguir sin tener que explicar el chiste de la edad uno.',
   variantes:['Las siete edades de una relación (o de un trabajo, o de un grupo de amigos).','Las siete edades contadas por un objeto que te acompañó (el móvil, la bici, el abrigo).','Siete edades en siete chistes de una sola frase, sin contexto: el reto de la densidad.'],
   consejos:['El rasgo dominante debe poder reconocerlo alguien que te conociera en esa edad.','La edad octava es el cierre: su chiste debe mirar hacia delante, no hacia atrás.'],
+  criterios:['¿Cada edad tiene rasgo y anécdota propios?','¿Al menos dos edades se contradicen entre sí?'],
   fields:[{key:'edades',label:'Las siete edades (rasgo + frase de humor por edad)',ph:'',tall:true},{key:'octava',label:'La edad octava (la que viene)',ph:'',tall:true}] },
 
 { id:'c57', titulo:'Las tres reescrituras del peor chiste', cat:'Reescritura', nivel:'Intermedio', duracion:'12 min',
@@ -476,6 +532,7 @@ window.DATA.creatividad = [
   ejemplo:'Chiste peor: «Los gimnasios en enero están llenos de gente que en febrero ya no existe, como los renos de Navidad, es decir, la gente va con ilusión y luego desaparece porque…» (setup eterno).\n1. MITAD: «Enero llena el gimnasio de gente que en febrero desaparece, como los renos de Navidad.»\n2. ADELANTA: «Los renos de Navidad existen menos que la gente del gimnasio en febrero.»\n3. CAMBIA EL ARMA (reverso): «Mi gimnasio es honesto: en enero te cobran por venir, en febrero te cobran por no venir.»\nMarcada la 2: adelantar el remate es mi operación ganadora.',
   variantes:['Aplícalo a un bit entero, operación por operación (una por pasada, no mezcladas).','Intercambia con otro alumno: reescribe tú su peor chiste y él el tuyo.','La cuarta reescritura prohibida: inténtalo solo si las tres primeras fallaron todas.'],
   consejos:['Si las tres versiones siguen siendo malas, el problema es la premisa, no la redacción: cámbiala o retírala.','Cronometra cada operación: la reescritura que dura una hora es reescritura disfrazada de procrastinación.'],
+  criterios:['¿Cada versión aplicó su regla completa (mitad, adelanto, cambio)?','¿Anotaste cuál de las tres versiones resucita el chiste?'],
   fields:[{key:'peor',label:'El peor chiste (literal, del cajón)',ph:'',tall:true},{key:'tres',label:'Las tres versiones (MITAD / ADELANTA / CAMBIA EL ARMA)',ph:'',tall:true},{key:'marca',label:'Versión marcada y operación ganadora',ph:'',tall:true}] },
 
 { id:'c58', titulo:'El callback escondido', cat:'Callbacks', nivel:'Avanzado', duracion:'10 min',
@@ -484,6 +541,7 @@ window.DATA.creatividad = [
   ejemplo:'Pieza 1 (mencionada de pasada): «mi tío Pepo, que apuesta en todo». Pieza 3 (trabajo): «…y el jefe preguntó quién se encarga del archivo». Callback final: «Se encargó el tío Pepo. Perdió, como siempre, pero se encargó». — El tío parecía decorativo; ahora paga el cierre.',
   variantes:['Hazlo con una imagen (no una palabra): el objeto que reaparece.','Plantéalo al revés: escribe el final primero y retroalimenta el original.','Usa una pieza de OTRO alumno como origen (con permiso) y escribe el puente.'],
   consejos:['Si necesitas explicar el callback, el original no se plantó: cámbialo de pieza.','Cuanto más pequeño parecía el original, más grande paga el eco.'],
+  criterios:['¿Las repeticiones subrayadas existen de verdad en varias piezas?','¿Elegiste al menos una repetición para plantar a propósito?'],
   fields:[{key:'repeticiones',label:'Repeticiones encontradas entre las tres piezas',ph:'',tall:true},{key:'callback',label:'El callback escrito',ph:'',tall:true},{key:'plantado',label:'Dónde vive el original y por qué pasó desapercibido',ph:'',tall:true}] },
 
 { id:'c59', titulo:'El taladro del one-liner', cat:'Mecanismos', nivel:'Intermedio', duracion:'8 min',
@@ -492,6 +550,7 @@ window.DATA.creatividad = [
   ejemplo:'Verdad (30 palabras): «He comprado un aparato para medir los pasos y ahora camino de noche por el barrio para cerrar el anillo del objetivo diario, lo cual preocupó a un vecino.»\n12 palabras: «Camino de noche para cerrar el anillo; el vecino ya llamó a alguien.»\nOne-liner: «Mi reloj me exige 10.000 pasos; mi vecino ya preparó la denuncia.»',
   variantes:['El mismo one-liner en versión limpio y versión sucio (registro).','Toma un setup largo de tu cuaderno y redúcelo a one-liner aunque pierda: entrena el corte.','Cinco one-liners sobre el mismo tema: elige por densidad, no por gracia.'],
   consejos:['La palabra que no paga se va: cada adjetivo tiene que justificarse en un juicio.','El giro debe estar lo más al final posible de la frase.'],
+  criterios:['¿Cada one-liner cabe en una respiración?','¿La palabra cómica es la última, sin excepción?'],
   fields:[{key:'cinco',label:'Las cinco verdades (30 → 12 → una frase)',ph:'',tall:true},{key:'mejor',label:'El one-liner marcado',ph:'',tall:true}] },
 
 { id:'c60', titulo:'El título imposible', cat:'Juegos de palabras', nivel:'Principiante', duracion:'7 min',
@@ -500,6 +559,7 @@ window.DATA.creatividad = [
   ejemplo:'Tema: la mudanza. Prohibidas: «cajas», «muebles», «vecinos».\nResultado: «Me mudé con la elegancia de una asalto: entré y salí tres veces en una tarde y aún así la casa quedó con cara de rehén. El ascensor no olvidará ese día, ni yo su olor.»\nSin la palabra «cajas» apareció «cara de rehén»: la restricción pagó.',
   variantes:['Prohíbe el verbo principal del tema (no puedes usar «ir» en un bit de viajes).','Prohíbe la emoción obvia (no puedes nombrar el miedo en un bit de miedo).','Versión pareja: dos alumnos se prohíben palabras mutuamente.'],
   consejos:['Las palabras prohibidas tienen que ser las OBVIAS, no las raras: prohibir lo raro no restringe nada.','Si te atascas, escribe la versión prohibida primero y edítala después: el atasco se dispara al empezar.'],
+  criterios:['¿Las tres palabras prohibidas son realmente las primeras que saldrían?','¿El párrafo no las usa ni disfrazadas?'],
   fields:[{key:'tema',label:'Tema y tres palabras prohibidas',ph:'',tall:false},{key:'resultado',label:'El párrafo sin las prohibidas',ph:'',tall:true},{key:'comparar',label:'¿Mejor que la versión libre? ¿Por qué?',ph:'',tall:true}] },
 
 { id:'c61', titulo:'El eco del local', cat:'Escena', nivel:'Intermedio', duracion:'10 min',
@@ -508,6 +568,7 @@ window.DATA.creatividad = [
   ejemplo:'Bar de poesía: «Un local donde el micrófono tiene más miedo que yo: aquí hasta el atril lleva boina.» / Espera: «El cartel decía mic a las 20:30; a las 21:00 el mic seguía siendo una promesa.» / Aforo: «Somos catorce: para el comediante somos públicos, para el camarero somos una mesa.»',
   variantes:['Hazlo con el transporte que usaste para llegar (el material local empieza antes del local).','Versión inversa: una apertura local que mencionaría tres salas distintas sin nombrarlas.','Guarda las frases en el cuaderno con la etiqueta del local: el eco se reutiliza.'],
   consejos:['Lo local se agota rápido: una o dos frases bastan, no un monólogo de contexto.','Nada de nombres reales de personas del local en negativo: la escena es pequeña.'],
+  criterios:['¿Las diez cosas existen solo en ese local?','¿Al menos tres se pueden convertir en material (personaje, regla, ritual)?'],
   fields:[{key:'inventario',label:'Las diez cosas que solo existen allí',ph:'',tall:true},{key:'tres',label:'Las tres frases encadenadas (apertura de 60 segundos)',ph:'',tall:true}] },
 
 { id:'c62', titulo:'El catálogo de mis absurdos', cat:'Materia prima', nivel:'Principiante', duracion:'10 min',
@@ -516,6 +577,7 @@ window.DATA.creatividad = [
   ejemplo:'1. No puedo empezar un libro si la página 7 tiene errata. Justificación: «Un libro con errata en la 7 no te va a cuidar después.» / 2. Compro el pan a diario aunque se seque. Justificación: «El pan de ayer es otra persona, y no me fío de él.» / 3. guardo cables de aparatos que ya no tengo. Justificación: «Por si el aparato vuelve, no encontrar su cable sería crueldad innecesaria.»',
   variantes:['Los absurdos de tu familia, contados como tradiciones nacionales.','El absurdo invertido: algo racional que haces y parecería absurdo si lo explicaras.','Convierte el absurdo más fuerte en premisa de módulo 04 y escribe el chiste completo.'],
   consejos:['La justificación en voz alta con cara seria ES el mecanismo del chiste: si la escribes, ya tienes el remate.','Etiqueta las entradas con el tema: el catálogo se filtra y reutiliza después.'],
+  criterios:['¿Los ocho absurdos son tuyos y verificables?','¿Cada uno tiene su razón inventada escrita al lado?'],
   fields:[{key:'ocho',label:'Ocho absurdos (regla + justificación con cara seria)',ph:'',tall:true},{key:'fuerte',label:'El absurdo más fuerte convertido en premisa',ph:'',tall:true}] },
 { id:'c63', titulo:'El cuaderno de la réplica tardía', cat:'Vida diaria', nivel:'Principiante', duracion:'5 min/día',
   explicacion:'El primer ejercicio del humor diario (escuela de los cuadernos de répartie, ver bibliografía: ejercicios para desarrollar el humor): la réplica buena siempre llega tarde. En vez de lamentarlo, se cosecha. Este cuaderno convierte cada conversación perdida en material: lo que dijiste, lo que debiste decir y por qué la versión tardía es mejor. En dos semanas tienes un archivo de remates y, sobre todo, la cabeza entrenada a buscar el ángulo en el momento.',
@@ -523,6 +585,7 @@ window.DATA.creatividad = [
   ejemplo:'Situación: mi tío me explicó su teoría del betting en bodas. Lo que dije: «ya, claro». Réplica tardía: «el único sistema de apuestas donde el que pierde siempre es el que escucha». Séptimo día, chiste: «Mi tío apuesta en todo: bodas, lluvia, penaltis. Lleva veinte años perdiendo dinero y afliciones: las dos cosas se las apostó a la familia.»',
   variantes:['Hazlo con una conversación de trabajo: la réplica tardía del jefe.','Versión pareja: dos alumnos se cuentan su réplica tardía y votan la mejor.','Convierte tres réplicas tardías del mismo enemigo (tu cuñado, el sistema) en un mini bit.'],
   consejos:['La réplica tardía gana por concisión: si necesita contexto, no es réplica.','No la uses en la próxima cena: es material, no venganza.'],
+  criterios:['¿Las siete entradas cubren días distintos?','¿La réplica tardía habría sido dicha en la situación real?'],
   fields:[{key:'semana',label:'Las siete réplicas tardías (situación / lo que dije / la buena)',ph:'',tall:true},{key:'chiste',label:'El chiste del séptimo día',ph:'',tall:true}] },
 
 { id:'c64', titulo:'La regla de las tres reformulaciones', cat:'Reescritura', nivel:'Intermedio', duracion:'12 min',
@@ -531,6 +594,7 @@ window.DATA.creatividad = [
   ejemplo:'Original: «Mi gimnasio me felicita por mi constancia. He ido cuatro veces este año.»\nMitad de palabras: «Mi gimnasio me felicita por ir: cuatro veces este año.»\nOtro culpable: «No es que falte al gimnasio: es que el gimnasio no me busca.»\nFuturo: «Dentro de diez años mi gimnasio me escribirá un diploma: por fidelidad a distancia.»\nMarcada: la del futuro. Sonaba a mí.',
   variantes:['La misma idea en registro formal y en registro de barra.','Tres versiones, pero solo con preguntas (ninguna frase declarativa).','Aplica las tres reglas al peor chiste de tu cuaderno: entrena mejor.'],
   consejos:['La primera versión miente: no es "tu voz", es tu primer borrador.','Si la tercera versión te sorprende, es la buena: la sorpresa propia es el mejor termómetro.'],
+  criterios:['¿Cada regla se aplicó entera y por separado?','¿Elegiste una versión ganadora y anotaste por qué?'],
   fields:[{key:'versiones',label:'Original + las tres reformulaciones',ph:'',tall:true},{key:'elegida',label:'La marcada y por qué',ph:'',tall:true}] },
 
 { id:'c65', titulo:'El radar de los diez minutos', cat:'Vida diaria', nivel:'Principiante', duracion:'10 min/día',
@@ -539,6 +603,7 @@ window.DATA.creatividad = [
   ejemplo:'Frases literales: «tú también, gracias» (contestando al cajero que dijo «que lo pases bien»). Objeto fuera de sitio: un calcetín en la zona de frutas. Comportamiento sin nombre: la gente que sube el volumen del móvil en el ascensor como si el viaje fuera suyo.\nUniversales marcadas: las tres. La del ascensor ya tiene bit.',
   variantes:['Haz el radar en un sitio nuevo cada día (la regla de lo local: ejercicio c61).','Versión sonora: solo frases oídas, siete por día.','Dale la vuelta: busca en tus propias notas de la semana qué comportamiento TUYO habría captado el radar de otro.'],
   consejos:['El radar escribe, no juzga: la opinión la pones el séptimo día.','Si un día no ves nada, es que mirabas el móvil: nota también eso, cuenta.'],
+  criterios:['¿Los diez minutos fueron con temporizador y sin móvil?','¿Anotaste lo observado, no ya el chiste?'],
   fields:[{key:'notas',label:'Las 21 notas de la semana (frase / objeto / comportamiento)',ph:'',tall:true},{key:'universales',label:'Las tres universales marcadas',ph:'',tall:true}] },
 
 { id:'c66', titulo:'El cumplido imposible', cat:'Asociaciones improbables', nivel:'Principiante', duracion:'8 min',
@@ -547,6 +612,7 @@ window.DATA.creatividad = [
   ejemplo:'«Tienes la puntualidad de un tren que no existe: siempre llegas, nadie sabe de dónde.» / «Eres la única persona que hace las listas de la compra con arco narrativo.» / «Escucharte es como un manual de instrucciones escrito por alguien que de verdad quiere que funcione.»',
   variantes:['Versión enemigos: el cumplido imposible para alguien que te cae regular (más difícil, más honesto).','Cumplidos imposibles a objetos de tu casa (entrenamiento sin riesgo).','Hazlo en pareja: cada uno escribe cinco para el otro, se leen y se quedan los que son verdad.'],
   consejos:['El cumplido imposible falla si explica: se dice y se cambia de tema.','Si dudas entre dos, elige el más específico: lo genérico no retrata.'],
+  criterios:['¿El fondo es sincero y la forma absurda en los diez?','¿Ningún cumplido repite el mismo campo de comparación?'],
   fields:[{key:'diez',label:'Los diez cumplidos imposibles',ph:'',tall:true},{key:'elegido',label:'El elegido y a quién se lo vas a decir',ph:'',tall:true}] },
 
 { id:'c67', titulo:'El ping-pong verbal', cat:'A dos', nivel:'Intermedio', duracion:'15 min',
@@ -555,6 +621,7 @@ window.DATA.creatividad = [
   ejemplo:'A: «Bienvenida a la única tienda del mundo que solo vende tapacubos.»\nB: «¿Tienen en color arrepentimiento?»\nA: «Se nos acabó la semana pasada: la gente lo usa demasiado.»\nB: «Entonces me llevo dos de duda, para regalo.»',
   variantes:['Ping-pong a tres: el tercero apunta los elementos y hace de árbitro de repeticiones.','Versión telefónica: la escena es una llamada de atención al cliente (ejercicio m22-sinsentido).','Solo: alterna las dos voces por escrito, 20 líneas, sin corregir la anterior.'],
   consejos:['Escuchar es el 80 % del juego: si preparas tu frase mientras el otro habla, ya perdiste el turno.','La escalada funciona por suma, no por contraste: sube la apuesta de lo que hay, no cambies de mundo.'],
+  criterios:['¿La regla (una frase, sin pausas) se respetó hasta el final?','¿Hay al menos un intercambio que valga por escrito?'],
   fields:[{key:'escena',label:'La escena (20 turnos)',ph:'',tall:true},{key:'momento',label:'El mejor momento de cada uno y por qué funcionó',ph:'',tall:true}] },
 
 { id:'c68', titulo:'El titular como remate', cat:'Minería de prensa', nivel:'Intermedio', duracion:'15 min',
@@ -563,6 +630,7 @@ window.DATA.creatividad = [
   ejemplo:'Titular: «Localizado el adulto que entendía su contrato de alquiler». Historia: la firma del contrato con treinta páginas y la cláusula de la nevera. Cierre: el titular, dicho en voz alta con cara de teletipo.',
   variantes:['Titulares de tu barrio: el informativo local de cosas que no saldrán en ningún telediario.','Versión sección deportes: tu semana con marcadores («yo 1 — mobiliario 3»).','Titular de línea 4: la noticia completa cabe en el titular y la historia es el comentario.'],
   consejos:['El titular miente con estilo: si se lee como verdadero, no hay chiste; si se lee como imposible, tampoco.','La historia es el trayecto al titular: cada frase que no acerque al titular se corta.'],
+  criterios:['¿Los tres titulares siguen el formato (sustantivo + verbo + giro)?','¿El giro está al final, nunca en el medio?'],
   fields:[{key:'titulares',label:'Los tres titulares falsos',ph:'',tall:true},{key:'historia',label:'La historia elegida (menos de un minuto)',ph:'',tall:true}] },
 
 { id:'c69', titulo:'El informativo absurdo', cat:'Improvisación escrita', nivel:'Avanzado', duracion:'20 min',
@@ -571,6 +639,7 @@ window.DATA.creatividad = [
   ejemplo:'Criterio: noticias firmadas por nadie. Apertura: «Comienza el boletín de las decisiones que tomó alguien». 1) «El semáforo del barrio ahora dura 40 segundos: alguien lo decidió y no lo conoce ni su familia». 2) «El centro comercial prohíbe beber agua: no es una persona, es un acuerdo». Cierre: «Y mañana más, si alguien vuelve a decidir algo».',
   variantes:['Boletín del futuro: las noticias de tu vida dentro de veinte años (mecanismo 31).','Boletín inverso: noticias reales presentadas con la seriedad con la que tu familia cuenta chismes.','Boletín de una sola noticia: la misma noticia en cinco formatos (nacional, local, deportivo, corazón, meteorológico).'],
   consejos:['Si el criterio absurdo necesita explicarse, es que no agrupa: cambia de criterio, no de noticias.','El cierre de locutor es sagrado: la parodia muere sin desenlace de formato.'],
+  criterios:['¿El criterio absurdo agrupa las cinco noticias de verdad?','¿El criterio no es la opinión obvia sobre la noticia?'],
   fields:[{key:'criterio',label:'El criterio absurdo que agrupa',ph:'',tall:true},{key:'boletin',label:'El boletín de 60 segundos',ph:'',tall:true}] },
 
 { id:'c70', titulo:'¿Y si pasara algo más?', cat:'Historias absurdas', nivel:'Intermedio', duracion:'12 min',
@@ -579,6 +648,7 @@ window.DATA.creatividad = [
   ejemplo:'Incidente: llegó un paquete equivocado.\n1) ¿Y si pasara algo más? El paquete era para el anterior inquilino.\n2) … El anterior inquilino llevaba dos años sin recoger sus paquetes.\n3) … Ahora hay siete.\n4) … Los vecinos empezaron a intercambiárselos entre ellos.\n5) … El portal ya tiene un comité de paquetes con acta.\n6) … Y yo soy el secretario, por casa.\nVersión completa: el relato de cómo llegué a ser secretario de un comité de paquetes fantasma.',
   variantes:['Hazlo con una decisión tuya (¿y si sigo así seis años más?): la escalada autobiográfica.','Escalada en negativo: seis «¿y si no hubiera pasado nada?» sobre un desastre.','La escalada en una sola frase: todas las respuestas separadas por comas, con el absurdo final al final.'],
   consejos:['La escalada es una escalera, no un ascensor: cada peldaño se apoya en el anterior.','Si un «¿y si…?» cambia de mundo, baja un peldaño y busca el grado siguiente del mismo mundo.'],
+  criterios:['¿Las seis continuaciones parten del incidente real, no de otro?','¿Al menos dos escalan hasta lo imposible sin perder la lógica?'],
   fields:[{key:'escalada',label:'El incidente + los seis «¿y si pasara algo más?»',ph:'',tall:true},{key:'version',label:'La versión completa (menos de 150 palabras)',ph:'',tall:true}] },
 
 { id:'c71', titulo:'La analogía por contraposición', cat:'Comparaciones', nivel:'Avanzado', duracion:'12 min',
@@ -587,6 +657,7 @@ window.DATA.creatividad = [
   ejemplo:'«Mi banco me trata como trato yo a las plantas: con buenas intenciones, avisos que no leo y la certeza de que si algo muere fue por el clima.» — Estructura compartida: cuidado pasivo + culpa externa. Juicio: «y como con las plantas, el problema no es el abono: es que no hay nadie en casa».',
   variantes:['La analogía invertida: dos cosas idénticas por fuera y opuestas por dentro.','Contraposición de épocas: tu oficio explicado con la estructura de otro siglo.','Hazlo en versión doméstica: explica una relación tuya con la estructura de un electrodoméstico.'],
   consejos:['La estructura compartida se demuestra, no se declara: dos puntos concretos mínimo.','Si el público puede seguir la analogía sin que la expliques, has acertado el par.'],
+  criterios:['¿A y B no comparten ámbito en ninguna analogía?','¿La correspondencia estructural se sostiene en los tres casos?'],
   fields:[{key:'analogias',label:'Las tres analogías por contraposición',ph:'',tall:true},{key:'elegida',label:'La marcada y por qué',ph:'',tall:true}] },
 
 { id:'c72', titulo:'El silencio como herramienta', cat:'Escena', nivel:'Intermedio', duracion:'10 min',
@@ -595,6 +666,7 @@ window.DATA.creatividad = [
   ejemplo:'«El gimnasio me mandó un correo de felicitación… ⏸(1 s)… por mi constancia. ⏸(espacio risa) He ido cuatro veces este año. Dos son a despedirme. ⏸gag (2 s, mirada al público) El gimnasio también me manda felicitaciones por navidad: son su forma de contar. ⏸(espacio)»',
   variantes:['Partitura del silencio para un one-liner: dónde va la única pausa y cuánto dura.','Silencio de apertura: entra al escenario y aguanta tres segundos antes de hablar (ensájalo con cronómetro).','Versión grabada: grábate dos versiones, con y sin las marcas, y decide por escucha.'],
   consejos:['La pausa pre-remate es corta: más de un segundo es una duda, no una tensión.','El silencio gag se usa una vez por bit: dos veces y el público espera que rescates tú.'],
+  criterios:['¿Los silencios están marcados con segundos exactos?','¿La partitura respeta el espacio de risa tras cada remate?'],
   fields:[{key:'partitura',label:'El bit con la partitura de silencios',ph:'',tall:true},{key:'ajustes',label:'Qué gana cada silencio y qué marcas quitaste',ph:'',tall:true}] },
 
 { id:'c73', titulo:'Mi epitafio cómico', cat:'Escritura autobiográfica', nivel:'Intermedio', duracion:'15 min',
@@ -603,6 +675,7 @@ window.DATA.creatividad = [
   ejemplo:'«Aquí yace alguien que defendió el descanso con la intensidad de quien nunca descansa. Decía odiar los grupos de familia y los administró siete años. Su acto más absurdo: compró un cuaderno para anotar que no tenía nada que anotar. Su tesis: la vida es un gimnasio pagado a destiempo — y aun así, lo visitaba.»',
   variantes:['Versión tercer anno: el epitafio que escribirá tu peor enemigo cariñoso (cuidado con la crueldad: el blanco eres tú).','Epitafio de tu persona escénica (módulo 06): qué recordará el público, no tu familia.','Versión corta: el epitafio en un solo one-liner (mecanismo 21).'],
   consejos:['Si no puedes reírte de una contradicción tuya aquí, tampoco podrás en escena: este es el lugar seguro.','El epitafio se guarda y se relee cada año: es el único ejercicio que mejora con la distancia.'],
+  criterios:['¿Cabe en una frase (o dos cortas)?','¿Suena a ti y no a una cita prestada?'],
   fields:[{key:'epitafio',label:'Mi epitafio cómico (menos de 100 palabras)',ph:'',tall:true},{key:'tesis',label:'La tesis vital en una frase con verbo',ph:'',tall:true}] }
 ];
 
