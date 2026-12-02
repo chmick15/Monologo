@@ -22,10 +22,10 @@ var solo = fs.existsSync(soloPath) ? fs.readFileSync(soloPath, 'utf8') : '';
 /* ---------- 1. Pas de selection -> pas de bulle ---------- */
 check('T61-01', 'tout clic hors de la bulle la cache aussitot (plus d exception sur le texte)', NOT('js/buddy.js', "ev.target.closest('[data-buddy-ro]')") && HAS('js/buddy.js', "p.hidden = true;\n      limpiarMarcaSel();"));
 check('T61-02', 'pointerup sans selection valide: bulle cachee et marque nettoyee', HAS('js/buddy.js', 'if (!r || (!r.width && !r.height)) { pop.hidden = true; return; }') && HAS('js/buddy.js', '} else {\n            limpiarMarcaSel();\n          }'));
-check('T61-03', 'seule une selection valide rouvre la bulle (a cote du pasaje, en dessous)', HAS('js/buddy.js', 'B._selPend = seleccionEnVista(view);') && HAS('js/buddy.js', 'marcarSel();') && HAS('js/buddy.js', 'var top = r.bottom + 8;'));
+check('T61-03', 'seule une selection valide rouvre la bulle (a cote du pasaje, en dessous)', HAS('js/buddy.js', 'B._selPend = seleccionEnVista(view);') && HAS('js/buddy.js', 'marcarSel();') && HAS('js/buddy.js', 'var top = r.bottom + 4;'));
 
 /* ---------- 2. JAMAIS en bas ---------- */
-check('T61-04', 'la bulle reste toujours a cote du passage, jamais en bas du panneau', HAS('js/buddy.js', 'var top = r.bottom + 8;') && HAS('js/buddy.js', 'if (top + 54 > alto) top = Math.max(8, r.top - 54);'));
+check('T61-04', 'la bulle reste toujours a cote du passage, jamais en bas du panneau', HAS('js/buddy.js', 'var top = r.bottom + 4;') && HAS('js/buddy.js', 'if (top + ph > alto) top = Math.max(8, r.top - ph - 4);'));
 
 /* ---------- 3. Sintaxis + archivo unico ---------- */
 check('T61-05', 'sintaxis valida en js/', (function () {
@@ -36,7 +36,7 @@ check('T61-05', 'sintaxis valida en js/', (function () {
   });
   return bien;
 })());
-check('T61-06', 'archivo unico regenerado con el turno 61', solo.indexOf('buddy-sel-pop') !== -1 && solo.indexOf("ev.target.closest('[data-buddy-ro]')") === -1 && solo.indexOf('var top = r.bottom + 8;') !== -1);
+check('T61-06', 'archivo unico regenerado con el turno 61', solo.indexOf('buddy-sel-pop') !== -1 && solo.indexOf("ev.target.closest('[data-buddy-ro]')") === -1 && solo.indexOf('var top = r.bottom + 4;') !== -1);
 
 console.log('---');
 console.log('VERIFY-T61: ' + (total - fails) + '/' + total + ' OK');

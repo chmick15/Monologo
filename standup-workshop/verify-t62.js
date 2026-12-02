@@ -32,7 +32,7 @@ check('T62-05', 'el boton de la burbuja ancla el pasaje y guarda el comentario',
 check('T62-06', 'las sugerencias rellenan la burbuja (y avisan si no hay seleccion)', HAS('js/buddy.js', "var inp = view.querySelector('#buddy-pop-txt');\n        var popS = view.querySelector('#buddy-sel-pop');") && HAS('js/buddy.js', "if (!inp || !popS || popS.hidden) { U.toast('Selecciona primero un pasaje de tu copia.', 'err'); return; }"));
 
 /* ---------- 3. La burbuja vive junto al pasaje, nunca en el fondo ---------- */
-check('T62-07', 'posicion: debajo del pasaje, encima si no cabe, sin repli hacia el panel bajo', HAS('js/buddy.js', 'var top = r.bottom + 8;') && HAS('js/buddy.js', 'if (top + 54 > alto) top = Math.max(8, r.top - 54);') && NOT('js/buddy.js', "view.querySelector('.buddy-panel-abajo')"));
+check('T62-07', 'posicion: debajo del pasaje, encima si no cabe, sin repli hacia el panel bajo', HAS('js/buddy.js', 'var top = r.bottom + 4;') && HAS('js/buddy.js', 'if (top + ph > alto) top = Math.max(8, r.top - ph - 4);') && NOT('js/buddy.js', "view.querySelector('.buddy-panel-abajo')"));
 check('T62-08', 'la lista de comentarios y las sugerencias siguen en el panel de abajo', HAS('js/buddy.js', 'buddy-panel-com buddy-panel-abajo') && HAS('js/buddy.js', 'data-buddy-suger=') && HAS('js/buddy.js', 'data-buddy-com-del='));
 
 /* ---------- 4. Sintaxis + archivo unico ---------- */

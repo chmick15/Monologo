@@ -29,9 +29,9 @@ check('T60-03', 'bascula a tratar/tratado retirada del taller (estado en lectura
 check('T60-04', 'la bascula sigue en el modo revision del paquete recibido', HAS('js/buddy.js', 'data-buddy-rev-com-toggle=') && HAS('js/buddy.js', "view.querySelectorAll('[data-buddy-rev-com-toggle]')"));
 
 /* ---------- 3. Recuadro flottante fuera del panel de abajo ---------- */
-check('T60-05', 'el recuadro nunca se ancla al fondo: solo junto a la seleccion', HAS('js/buddy.js', 'var top = r.bottom + 8;') && NOT('js/buddy.js', "view.querySelector('.buddy-panel-abajo')"));
-check('T60-06', 'si no cabe debajo: pasa encima del pasaje, sin repli hacia el fondo', HAS('js/buddy.js', 'if (top + 54 > alto) top = Math.max(8, r.top - 54);') && NOT('js/buddy.js', 'pb.top - 62'));
-check('T60-07', 'por defecto sigue debajo de la seleccion', HAS('js/buddy.js', 'var top = r.bottom + 8;'));
+check('T60-05', 'el recuadro nunca se ancla al fondo: solo junto a la seleccion', HAS('js/buddy.js', 'var top = r.bottom + 4;') && NOT('js/buddy.js', "view.querySelector('.buddy-panel-abajo')"));
+check('T60-06', 'si no cabe debajo: pasa encima del pasaje, sin repli hacia el fondo', HAS('js/buddy.js', 'if (top + ph > alto) top = Math.max(8, r.top - ph - 4);') && NOT('js/buddy.js', 'pb.top - 62'));
+check('T60-07', 'por defecto sigue debajo de la seleccion', HAS('js/buddy.js', 'var top = r.bottom + 4;'));
 
 /* ---------- 4. Sintaxis + archivo unico ---------- */
 check('T60-08', 'sintaxis valida en js/', (function () {
