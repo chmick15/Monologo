@@ -208,6 +208,8 @@ window.DATA.modulos.push(
         { key: 'antes', label: 'Qué anotaré SIEMPRE antes de subir', ph: 'Ej.: fecha, sala, orden de piezas, objetivo de la noche…', tall: true },
         { key: 'despues', label: 'Qué dejaré para la escucha (no analizar la misma noche)', ph: '', tall: true }
       ],
+      ejemplo: [{ label: 'Muestra (inventada para este curso)', text: 'Móvil en la mesa del fondo, modo avión, grabadora nativa.\nArchivos: AAAA-MM-DD_sala_set.\nAntes de subir anoto: sala, orden y objetivo de la noche.\nLa escucha, al día siguiente con café.' }],
+      consejos: ['El mejor sistema es el que funcionará un martes de pereza: cuantos menos pasos, mejor.', 'Prueba el protocolo una noche entera antes de declararlo definitivo.'],
       criterios: ['\u00bfEl protocolo cabe en una frase por punto?', '\u00bfDepende de ti y no de que la sala colabore?'] },
     { id: 'm19-escucha', titulo: 'B · Las tres escuchas de un set',
       objetivo: 'Analizar una grabación real (o imaginada con detalle) en dos pasadas con marcas de tiempo.',
@@ -218,6 +220,8 @@ window.DATA.modulos.push(
         { key: 'causas', label: 'Causa probable de cada marca', ph: '', tall: true },
         { key: 'acciones', label: 'Acción por pieza: proteger / recortar / reescribir / retirar', ph: '', tall: true }
       ],
+      ejemplo: [{ label: 'Muestra (inventada para este curso)', text: '0:00 apertura S · 0:40 primer chiste R · 2:10 historia familiar — · 3:00 remate nuevo R · 4:30 tag S.\nCausa del silencio de 2:10: setup de 45 segundos sin imagen.\nAcción: recortar a 20 y añadir un detalle visual.' }],
+      consejos: ['Escucha la primera pasada sin parar: si te detienes a editar, el mapa miente.', 'Escribe la causa como hipótesis, no como sentencia: la sala de abajo confirmará o matará la teoría.'],
       criterios: ['\u00bfHay marcas con minutos concretos, no impresiones?', '\u00bfCada marca tiene una acción asignada?'] },
     { id: 'm19-metricas', titulo: 'C · Tus números reales',
       objetivo: 'Calcular porcentaje de éxito, densidad de risa y minuto muerto de un set.',
@@ -229,6 +233,8 @@ window.DATA.modulos.push(
         { key: 'muerto', label: 'Tu minuto muerto (minuto inicio\u2013fin y qué había ahí)', ph: '', tall: true },
         { key: 'comparar', label: 'Comparado con tu set anterior: qué subió y qué bajó', ph: '', tall: true }
       ],
+      ejemplo: [{ label: 'Muestra (inventada para este curso)', text: '7 de 9 piezas rieron: 78 %.\nRisas grandes: 5 en 6 minutos (0,8 por minuto; el mes pasado, 0,5).\nMinuto muerto: 4:10–5:20, la historia del gimnasio.\nComparado con el set anterior sube la densidad y baja la apertura.' }],
+      consejos: ['Compara contigo, no con el comediante del vídeo: públicos y salas no son comparables.', 'Un solo número no decide nada: mira la tendencia de tres sets antes de reescribir una pieza.'],
       criterios: ['\u00bfLos números salen de un mapa con marcas, no de la memoria?', '\u00bfEl minuto muerto está localizado en el tiempo?'] },
     { id: 'm19-reescritura', titulo: 'D · Operación minuto muerto',
       objetivo: 'Reescribir el tramo sin risas usando una sola herramienta, no cinco.',
@@ -240,6 +246,8 @@ window.DATA.modulos.push(
         { key: 'despues', label: 'Versión reescrita', ph: '', tall: true },
         { key: 'prueba', label: 'Cuándo lo probarás de nuevo (sala y fecha)', ph: '', tall: false }
       ],
+      ejemplo: [{ label: 'Muestra (inventada para este curso)', text: 'Antes (70 s): presentación del gimnasio + tres motivos + remate.\nDespués (35 s): motivo absurdo primero, remate en la segunda frase, el resto fuera.\nOperación elegida: adelantar el remate.\nPrueba: open mic del jueves.' }],
+      consejos: ['Una operación por pasada: si mezclas recortar, reordenar y reescribir, nunca sabrás qué funcionó.', 'Guarda la versión anterior: los minutos muertos a veces vuelven con otro público.'],
       criterios: ['\u00bfSe eligió UNA operación y se ejecutó entera?', '\u00bfLa versión nueva es más corta o más directa que la anterior?'] }
   ],
   resultado: 'Un protocolo de grabación por escrito, un set analizado con mapa de marcas y causas, tus tres métricas reales calculadas, y el minuto muerto reescrito con una sola operación y fecha de nueva prueba. Más el hábito que queda instalado: cada mic genera una grabación y cada grabación genera una reescritura.'
@@ -295,6 +303,8 @@ window.DATA.modulos.push(
         { key: 'mecanismos', label: 'Tres chistes clasificados por mecanismo', ph: '', tall: true },
         { key: 'eco', label: 'Dos callbacks: separación en minutos y cómo plantó el original', ph: '', tall: true }
       ],
+      ejemplo: [{ label: 'Muestra (inventada para este curso)', text: 'Especial clásico elegido.\nApertura 0:00–3:00: presenta su persona y el pacto de la noche.\nPico a los 22 minutos: callback del segundo bloque.\nPersona: pesimista alegre; contradicción: se rinde en casa pero no en el escenario.\nChistes: exageración en el minuto 6, literalidad en el 12, act-out en el 18.\nCallbacks plantados con 14 y 24 minutos de distancia.' }],
+      consejos: ['Primera pasada sin bolígrafo: si analizas mientras te ríes, pierdes las dos cosas.', 'Si un apartado se resiste (los callbacks, casi siempre), bájalo a un fragmento de 15 minutos y vuelve a verlo.'],
       criterios: ['\u00bfHay marcas de tiempo concretas?', '\u00bfLa segunda pasada fue con una sola pregunta?'] },
     { id: 'm20-comparar', titulo: 'B · Dos maestros, un mismo mecanismo',
       objetivo: 'Comparar cómo dos comediantes distintos resuelven el mismo mecanismo.',
@@ -306,6 +316,8 @@ window.DATA.modulos.push(
         { key: 'b', label: 'Comediante B: el chiste y cómo lo construye', ph: '', tall: true },
         { key: 'conclusion', label: 'Qué copias (estructura) para tu material', ph: '', tall: true }
       ],
+      ejemplo: [{ label: 'Muestra (inventada para este curso)', text: 'Mecanismo: exageración.\nEl maestro A lleva el remate a un objeto doméstico y corta en seco; el maestro B encadena tres escalones y remata hacia la sala.\nCopio de A el corte sin explicación y de B el último escalón dirigido al público: en mi bit del gimnasio, el tercer escalón se lo pregunto a la primera fila.' }],
+      consejos: ['Elige un mecanismo que ya uses: comparar lo que no practicas no se traduce en nada.', 'Cierra siempre con la línea «qué copio»: si no la escribes, el ejercicio se queda en fan.'],
       criterios: ['\u00bfLos dos ejemplos son reales y citables (especial y minuto)?', '\u00bfLa conclusión es aplicable a un chiste tuyo concreto?'] },
     { id: 'm20-homenaje', titulo: 'C · Homenaje estructural',
       objetivo: 'Escribir un chiste propio usando la estructura exacta de un chiste clásico.',
@@ -316,6 +328,8 @@ window.DATA.modulos.push(
         { key: 'tuyo', label: 'Tu chiste sobre el mismo esqueleto', ph: '', tall: true },
         { key: 'test', label: 'Test de las dos preguntas: ¿tu experiencia? ¿estructura sí, chiste no?', ph: '', tall: true }
       ],
+      ejemplo: [{ label: 'Muestra (inventada para este curso)', text: 'Clásico: un chiste célebre sobre la suegra.\nEsqueleto: premisa universal, tres pistas serias, giro al mundo pequeño.\nMi versión con el mismo esqueleto sobre la junta de vecinos de mi edificio.\nTest: habla de mi escalera (sí) y la estructura es suya pero el chiste no (cumple).' }],
+      consejos: ['Desmonta el chiste por escrito, con frases, no de memoria: la memoria adorna.', 'Si tu versión te hace recordar el original al leerla, cambia de tema, no de estructura.'],
       criterios: ['\u00bfEl esqueleto está escrito aparte, no deducido de memoria?', '\u00bfTu versión pasa las dos preguntas del test?'] },
     { id: 'm20-ruta', titulo: 'D · Mi ruta de maestros',
       objetivo: 'Planificar qué tres comediantes estudiarás este mes y con qué pregunta cada uno.',
@@ -327,6 +341,8 @@ window.DATA.modulos.push(
         { key: 's3', label: 'Semana 3: quién, qué material, qué pregunta', ph: '', tall: true },
         { key: 'entrega', label: 'Cómo entregarás lo aprendido (ficha, chiste nuevo, reescritura…)', ph: '', tall: true }
       ],
+      ejemplo: [{ label: 'Muestra (inventada para este curso)', text: 'Semana 1: un clásico de los noventa, pregunta: ¿cómo cierra los bloques?\nSemana 2: una comediante actual, pregunta: ¿dónde planta los callbacks?\nSemana 3: alguien de mi escena local, 10 minutos en un open mic, pregunta: ¿cómo salva los silencios?\nEntrega: una ficha y un chiste nuevo por semana.' }],
+      consejos: ['Una pregunta por visionado: con tres preguntas no verás ninguna.', 'Mejor tres veces seguidas el mismo maestro que tres maestros distintos: la segunda y la tercera escucha son las que enseñan.'],
       criterios: ['\u00bfCada visionado tiene UNA pregunta?', '\u00bfHay una entrega concreta al final del mes?'] }
   ],
   resultado: 'Un especial analizado con la ficha completa (estructura, persona, mecanismos y eco con marcas de tiempo), una comparación de dos maestros sobre el mismo mecanismo, un chiste propio construido como homenaje estructural que pasa el test de las dos preguntas, y una ruta de visionado para el próximo mes. Los maestros dejan de ser ídolos y se convierten en profesores.'

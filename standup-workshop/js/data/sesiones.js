@@ -1,6 +1,6 @@
 /* ============================================================
    PROGRAMA GUIADO — 8 sesiones
-   La sesión 1 está desarrollada a fondo (90–120 min).
+   La sesión 1 está desarrollada a fondo (90–105 min).
    Las demás son compactas pero completas y remiten a los módulos.
    ============================================================ */
 window.DATA = window.DATA || {};
@@ -8,22 +8,21 @@ window.DATA.sesiones = [
 {
   id: 's01',
   titulo: 'Sesión 01 · Encontrar material personal',
-  duracion: '90–120 min',
+  duracion: '90–105 min',
   objetivos: [
     'Producir tu primer inventario de material personal (contradicciones, obsesiones, injusticias, historias).',
     'Convertir observaciones en premisas con punto de vista.',
     'Construir tus dos primeros chistes completos, con tags.',
-    'Redactar un primer borrador de persona escénica.',
-    'Salir con un primer texto de 1 minuto escrito y reescrito.'
+    'Redactar un primer borrador de persona escénica.'
   ],
   teoria: [
     { t: 'Cómo funciona esta sesión', h: `
-      <p>Esta sesión está pensada para hacerse <strong>de una tirada o en dos bloques</strong>, con temporizador. La regla de la casa: <em>escribes primero, juzgas después</em>. Ningún ejercicio de esta sesión se corrige mientras lo haces; al final hay un bloque de relectura (paso K) donde sí se edita.</p>
-      <p>Necesitas: papel o esta aplicación, 90–120 minutos sin interrupciones, y honestidad. La comedia premia al que se arriesga a parecer ridículo en privado.</p>` },
+      <p>Esta sesión está pensada para hacerse <strong>de una tirada o en dos bloques</strong>, con temporizador. La regla de la casa: <em>escribes primero, juzgas después</em>. Ningún ejercicio de esta sesión se corrige mientras lo haces; la relectura y la edición llegan en la Sesión 02, donde sí se edita.</p>
+      <p>Necesitas: papel o esta aplicación, 90–105 minutos sin interrupciones, y honestidad. La comedia premia al que se arriesga a parecer ridículo en privado.</p>` },
     { t: 'Método: del hecho a la frase', h: `
       <p>Toda la sesión sigue una misma cadena, que es el esqueleto de todo el curso:</p>
       <p class="lead"><strong>hecho → emoción → opinión → ángulo → premisa → chiste → tag → persona → bit → texto</strong></p>
-      <p>Cada paso de la sesión trabaja un eslabón. Si al final del día tienes un texto de un minuto imperfecto pero TUYO, la sesión ha funcionado. La perfección no es el objetivo de la sesión 1; es el objetivo de la sesión 7.</p>` }
+      <p>Cada paso de las sesiones 1 y 2 trabaja un eslabón de esta cadena: la Sesión 01 llega hasta el bit, la Sesión 02 prueba estilos, edita y cierra el texto. Si al final tienes un bit imperfecto pero TUYO, la sesión ha funcionado. La perfección no es el objetivo de la sesión 1; es el objetivo de la sesión 7.</p>` }
   ],
   ejercicios: [
     { id: 's01-a', titulo: 'Paso A · Inventario de contradicciones',
@@ -107,7 +106,35 @@ window.DATA.sesiones = [
       consejos: ['Cronométralo en voz alta: 60–90 segundos.', 'El contexto debe caber en dos frases: el resto es escalada.'],
       criterios: ['¿Las cinco etapas están presentes?', '¿Hay un remate de conclusión que reencuadre?'] },
 
-    { id: 's01-j', titulo: 'Paso J · Probar diferentes estilos',
+  ],
+  resultado: 'Un inventario completo de material personal (contradicciones, obsesiones, historias), cuatro ángulos, dos chistes con tags y un bit de 1 minuto listo para la Sesión 02.',
+  autoeval: [
+    'Encontré material suficiente (contradicciones e historias).',
+    'Mis premisas tienen punto de vista propio.',
+    'Mis remates rompen una expectativa clara.',
+    'El bit tiene estructura (objetivo y obstáculo).',
+    'Terminé con un bit que podría decir en voz alta sin leerlo todo el rato.'
+  ],
+  siguiente: 'Cuando el material repose (idealmente 1–2 días), pasa a la Sesión 02: ahí sí se edita —estilos, reescritura y primer texto— y después se desarrollan premisas nuevas. Antes de eso, no edites: descansa la vista y vuelve con ojos de público.'
+},
+
+{
+  id: 's02',
+  titulo: 'Sesión 02 · Cerrar el primer texto y desarrollar premisas',
+  duracion: '75–90 min',
+  objetivos: [
+    'Cerrar el primer texto con una pasada de estilos y edición.',
+    'Ampliar tu material de la sesión 01 con nuevos ángulos.',
+    'Distinguir observación de opinión en tus propios textos.',
+    'Producir 10 premisas nuevas de calidad variable (el filtro llega después).',
+    'Elegir tus 3 premisas más potentes para la sesión 03.'
+  ],
+  teoria: [
+    { t: 'Recordatorio rápido', h: `
+      <p>Repasa las secciones <a href="#/modulo/m02">Módulo 02 · Mirada cómica</a>: qué es un ángulo, el catálogo de actitudes y la regla del extremo honesto. Los ejercicios A-C cierran el material de la Sesión 01 (estilos, edición y primer texto guardado); los D-F generan ángulos, premisas y sus variantes.</p>` }
+  ],
+  ejercicios: [
+    { id: 's01-j', titulo: 'A · Probar diferentes estilos',
       objetivo: 'Reescribir tu bit en dos estilos distintos para conocer tu voz.',
       duracion: '10 min',
       consigna: `<p>Toma tu bit del paso I y escribe dos versiones abreviadas: una en registro observacional (menos "yo", más "todos") y una en registro sarcástico (más filo, menos historia). Compara las tres versiones: ¿cuál suena más a ti?</p>`,
@@ -116,7 +143,7 @@ window.DATA.sesiones = [
       consejos: ['No busques la "mejor": busca la más tuya. Ese dato alimenta la persona escénica.', 'Guarda las tres versiones en Mis textos si quieres.'],
       criterios: ['¿Las versiones son realmente distintas?', '¿Tomaste una decisión consciente?'] },
 
-    { id: 's01-k', titulo: 'Paso K · Reescribir',
+    { id: 's01-k', titulo: 'B · Reescribir',
       objetivo: 'Primera pasada de edición sobre tu material del día.',
       duracion: '10 min',
       consigna: `<p>Tu bit elegido y tu mejor chiste, a prueba de tres filtros: 1) elimina toda palabra que no trabaje; 2) acerca cada remate al final de su frase; 3) lee en voz alta y corrige donde tropieces. No añadas nada nuevo: solo recorta y afina.</p>`,
@@ -125,42 +152,16 @@ window.DATA.sesiones = [
       consejos: ['Si dudas entre dos versiones, la más corta.', 'Léelo en voz alta dos veces: la segunda, a un oyente imaginario.'],
       criterios: ['¿El texto es al menos un 20 % más corto?', '¿Se puede decir sin tropiezos?'] },
 
-    { id: 's01-l', titulo: 'Paso L · Crear un primer texto',
+    { id: 's01-l', titulo: 'C · Crear un primer texto',
       objetivo: 'Cerrar la sesión con un texto de 1 minuto guardado, versionado y evaluado.',
       duracion: '10 min',
-      consigna: `<p>Ensambla tu bit editado + tu chiste + un tag en un texto de 1 minuto con comienzo ("Buenas, soy… y hoy vengo a hablar de…") y cierre. Guárdalo en <a href="#/textos">Mis textos</a> con estado "Primera versión". Después completa la autoevaluación de la sesión.</p>`,
+      consigna: `<p>Ensambla tu bit editado + tu chiste + un tag en un texto de 1 minuto con comienzo ("Buenas, soy… y hoy vengo a hablar de…") y cierre. Guárdalo en <a href="#/textos">Mis textos</a> con estado "Primera versión". Después continúa con el ejercicio D: premisas nuevas para la siguiente sesión.</p>`,
       fields: [{ key: 'texto', label: 'El texto de 1 minuto', ph: '', tall: true }, { key: 'sensacion', label: '¿Cómo ha ido la sesión, en una frase?', ph: '', tall: true }],
       ejemplo: [{ label: 'Estructura del texto', text: '1. Comienzo: presentación y tema (10 s).\n2. El chiste principal (20 s).\n3. El bit (40 s).\n4. Tag y cierre (10 s).' }],
       consejos: ['Guarda el texto con fecha: dentro de un mes, compararlo será la mejor métrica de tu progreso.', 'No lo des por malo ni por bueno: es la versión 1.'],
-      criterios: ['¿Está guardado en Mis textos?', '¿Puedes decirlo en 60–75 segundos?'] }
-  ],
-  resultado: 'Un inventario completo de material personal (contradicciones, obsesiones, historias), cuatro ángulos, dos chistes con tags, un bit de 1 minuto, dos estilos probados, una pasada de edición y un primer texto guardado.',
-  autoeval: [
-    'Encontré material suficiente (contradicciones e historias).',
-    'Mis premisas tienen punto de vista propio.',
-    'Mis remates rompen una expectativa clara.',
-    'El bit tiene estructura (objetivo y obstáculo).',
-    'Terminé con un texto que podría decir en voz alta sin leerlo todo el rato.'
-  ],
-  siguiente: 'Cuando el material repose (idealmente 1–2 días), pasa a la Sesión 02: encontrar ángulos y desarrollar premisas. Antes de eso, no edites: descansa la vista y vuelve con ojos de público.'
-},
+      criterios: ['¿Está guardado en Mis textos?', '¿Puedes decirlo en 60–75 segundos?'] },
 
-{
-  id: 's02',
-  titulo: 'Sesión 02 · Encontrar ángulos y desarrollar premisas',
-  duracion: '60–90 min',
-  objetivos: [
-    'Ampliar tu material de la sesión 01 con nuevos ángulos.',
-    'Distinguir observación de opinión en tus propios textos.',
-    'Producir 10 premisas nuevas de calidad variable (el filtro llega después).',
-    'Elegir tus 3 premisas más potentes para la sesión 03.'
-  ],
-  teoria: [
-    { t: 'Recordatorio rápido', h: `
-      <p>Repasa las secciones <a href="#/modulo/m02">Módulo 02 · Mirada cómica</a>: qué es un ángulo, el catálogo de actitudes y la regla del extremo honesto. En esta sesión solo escribes: ángulos, premisas y sus variantes.</p>` }
-  ],
-  ejercicios: [
-    { id: 's02-a', titulo: 'A · Calentamiento: diez premisas rápidas',
+    { id: 's02-a', titulo: 'D · Calentamiento: diez premisas rápidas',
       objetivo: 'Producción masiva sin filtro, 15 minutos cronometrados.',
       duracion: '15 min',
       consigna: `<p>Diez premisas en 15 minutos con la fórmula [tema específico] + [opinión defendible]. Prohibido borrar. La calidad media no importa; el volumen sí.</p>`,
@@ -168,7 +169,7 @@ window.DATA.sesiones = [
       ejemplo: [{ label: 'Ritmo objetivo', text: '90 segundos por premisa. Si te bloqueas, cambia de área: casa, transporte, dinero, familia, tecnología.' }],
       consejos: ['No juzgues ninguna hasta terminar las diez.', 'Las más absurdas a veces son las que más dan después.'],
       criterios: ['¿Diez en 15 minutos?', '¿Al menos cinco son discutibles?'] },
-    { id: 's02-b', titulo: 'B · Cinco ángulos por premisa',
+    { id: 's02-b', titulo: 'E · Cinco ángulos por premisa',
       objetivo: 'Aplicar el catálogo de actitudes a tus tres mejores premisas.',
       duracion: '20 min',
       consigna: `<p>Elige tres premisas del ejercicio A. Para cada una, cinco ángulos con las actitudes del módulo 02. Luego haz el ejercicio "Twiste ton angle" del módulo 02 sobre la mejor.</p>`,
@@ -176,7 +177,7 @@ window.DATA.sesiones = [
       ejemplo: [{ label: 'Guía', text: 'Usa la tabla de actitudes del Módulo 02 como menú: exageración, ironía, sarcasmo, absurdo, autodesprecio, mala fe, perspectiva inesperada.' }],
       consejos: ['Marca el ángulo que te resulte más natural: es tu firma otra vez.', 'Guarda las premisas con sus ángulos en el Banco de ideas.'],
       criterios: ['¿Quince ángulos?', '¿Identificaste tus dos actitudes dominantes?'] },
-    { id: 's02-c', titulo: 'C · El filtro: seleccionar tres premisas',
+    { id: 's02-c', titulo: 'F · El filtro: seleccionar tres premisas',
       objetivo: 'Aplicar criterios de selección en lugar de gustos.',
       duracion: '15 min',
       consigna: `<p>De todo lo generado, elige TRES premisas para la sesión 03 con estos criterios: 1) te importa de verdad; 2) el público la reconocería; 3) aguanta desarrollo (hay personaje y obstáculo). Escribe por qué las eliges.</p>`,
@@ -185,8 +186,9 @@ window.DATA.sesiones = [
       consejos: ['Las premisas que quedaron fuera no se pierden: guárdalas con etiqueta "reserva".'],
       criterios: ['¿Las tres pasan los tres criterios?', '¿Podrías defender la elección?'] }
   ],
-  resultado: 'Diez premisas nuevas, quince ángulos, un twiste ton angle aplicado y tres premisas seleccionadas para construcción de chistes.',
+  resultado: 'Un primer texto cerrado (estilos probados, pasada de edición y texto guardado en Mis textos), diez premisas nuevas, quince ángulos y tres premisas seleccionadas para construcción de chistes.',
   autoeval: [
+    'Cerré el texto de la Sesión 01 y está guardado en Mis textos.',
     'Generé premisas sin bloquearme.',
     'Mis ángulos suenan a personas distintas.',
     'Elegí con criterios, no por gusto.',
