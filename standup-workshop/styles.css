@@ -103,7 +103,7 @@ a:hover { text-decoration-thickness: 2px; }
   color: var(--ink); text-decoration: none; font-size: .92rem;
 }
 .nav-list a:hover { background: var(--bg-inset); }
-.nav-list a.active { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+.nav-list a.active { background: var(--accent-soft); color: var(--accent); font-weight: 700; box-shadow: inset 3px 0 0 var(--accent); }
 .nav-sep {
   margin: .9rem .7rem .25rem; font-size: .7rem; text-transform: uppercase;
   letter-spacing: .14em; color: var(--ink-faint);
@@ -946,15 +946,6 @@ body.tema-oscuro .toast { background: var(--bg-card); color: var(--ink); border:
 /* ---------- Turno 52: journal des paquets, brouillon auto et reprise ---------- */
 .buddy-continuar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 10px 0 12px; padding: 8px 10px; border: 1px dashed var(--accent-line); background: var(--accent-soft); border-radius: 10px; }
 .buddy-continuar .muted { font-size: .8rem; }
-.buddy-jrn-item { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: .45rem .4rem; border-bottom: 1px solid var(--line); cursor: pointer; font-size: .88rem; }
-.buddy-jrn-item:hover { background: var(--bg-inset); }
-.buddy-jrn-dir { font-weight: 600; min-width: 90px; }
-.buddy-jrn-dir.out { color: #3fb950; }
-.buddy-jrn-dir.in { color: #d29922; }
-.buddy-jrn-fecha { color: var(--ink-soft); font-size: .8rem; }
-.buddy-jrn-n { flex: 1 1 auto; min-width: 0; }
-.buddy-jrn-det { padding: .3rem .4rem .7rem; border-bottom: 1px solid var(--line); font-size: .85rem; }
-.buddy-jrn-det p { margin: .2rem 0; }
 
 /* ---------- Turno 52 parte 2: filtros, busqueda y corresponsales ---------- */
 .buddy-filtros { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
@@ -962,8 +953,6 @@ body.tema-oscuro .toast { background: var(--bg-card); color: var(--ink); border:
 .buddy-filtro-chips { display: flex; gap: 6px; flex-wrap: wrap; }
 .buddy-filtros .btn.activa { border-color: var(--accent-line); background: var(--accent-soft); }
 .buddy-filtro-activo { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; font-size: .85rem; }
-.buddy-contacto { cursor: pointer; }
-.buddy-contacto:hover { background: var(--bg-inset); }
 
 /* ---------- Turno 52 parte 3: resumen Nanard, sugerencias y zona Buddy ---------- */
 .buddy-resumen { margin: 10px 0 12px; padding: .55rem .7rem; border: 1px solid var(--accent-line); background: var(--accent-soft); border-radius: 10px; font-size: .88rem; }
@@ -2194,7 +2183,8 @@ body.tema-oscuro .bit-slot-ten { color: var(--ink-soft); }
 .buddy-pila .buddy-pila-linea.ins { background: rgba(46, 160, 67, .07); }
 .buddy-cita-rec { background: rgba(255, 193, 7, .35); color: inherit; border-radius: 3px; padding: 0 1px; cursor: help; }
 .buddy-chip-ok { border-color: var(--ok); color: var(--ok); }
-.buddy-sel-btn { position: fixed; z-index: 60; box-shadow: 0 4px 14px rgba(0, 0, 0, .18); }
+.buddy-sel-pop { position: fixed; z-index: 60; display: flex; gap: 6px; align-items: center; background: var(--bg-card); border: 1px solid var(--accent-line); border-radius: 10px; box-shadow: 0 6px 18px rgba(0,0,0,.18); padding: 6px 8px; }
+.buddy-sel-pop input { min-width: 180px; }
 .buddy-diff-ok { color: var(--ok); font-weight: 600; }
 .buddy-chg-nav { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 0 0 10px; font-size: .88rem; }
 #buddy-chg-n { font-weight: 600; }
