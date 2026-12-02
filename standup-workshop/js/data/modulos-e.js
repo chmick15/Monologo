@@ -521,7 +521,7 @@ window.DATA.modulos.push(
       criterios: ['¿Las tres piezas tienen historia identificable o el déficit documentado?', '¿El hábito define qué, cuándo y regla de inicio fácil?', '¿El marcado de la cadena es visible y con tolerancia realista?']
     },
 
-    { id: 'm14-incidentes', titulo: 'E · Mi protocolo de incidentes',
+    { id: 'm14-incidentes', titulo: 'Mi protocolo de incidentes',
       objetivo: 'Escribir por adelantado tu respuesta a los tres incidentes de sala, con frases propias ensayadas.',
       duracion: '20–30 min',
       consigna: `<p>Para cada incidente (heckler, público que habla, noche imposible) escribe: tu frase de respuesta preparada (una sola, corta, en tu registro), la señal de escalada (cuándo dejas de gestionarlo tú) y la regla de vuelta (qué haces justo después para volver a tu texto). Después ensáyalo en voz alta: las tres frases dichas en voz alta, con calma, dos veces cada una. Un protocolo no ensayado es una idea, no un protocolo.</p>`,

@@ -177,11 +177,11 @@ deviensMarrant: {
         },
         {
           t: '2. Interpretaciones pedagógicas propias',
-          h: 'La organización en módulos y sesiones, la progresión OBSERVAR → ... → PROBAR EN ESCENA, los criterios de autoevaluación de 1 a 5 y las definiciones simplificadas (por ejemplo, presentar 24 "mecanismos del humor" como herramientas de escritura y no como teorías psicológicas) son decisiones de diseño didáctico de este taller.'
+          h: 'La organización en módulos y sesiones, la progresión OBSERVAR → ... → PROBAR EN ESCENA, los criterios de autoevaluación de 1 a 5 y las definiciones simplificadas (por ejemplo, presentar 31 "mecanismos del humor" como herramientas de escritura y no como teorías psicológicas) son decisiones de diseño didáctico de este taller.'
         },
         {
           t: '3. Ejercicios originales y adaptaciones',
-          h: 'Los ejercicios de los módulos, de las sesiones y del laboratorio de creatividad son redacciones originales en español. Cuando un ejercicio parte de una idea ya existente (por ejemplo, el "retournement" o la "survanne"), se indica en la sección de fuentes de Standup France qué ejercicio lo inspiró. Las consignas, los pasos, las variantes y los consejos son propios.'
+          h: 'Los ejercicios de los módulos, de las sesiones y del laboratorio de creatividad son redacciones originales en español. Cuando un ejercicio parte de una idea ya existente (por ejemplo, el "retournement" o la "survanne"), se indica en las secciones de fuentes (Standup France, Deviens-marrant, La Llama School y Fundación SGAE) qué ejercicio o lección lo inspiró. Las consignas, los pasos, las variantes y los consejos son propios.'
         },
         {
           t: '4. Ejemplos ficticios',

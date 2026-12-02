@@ -178,7 +178,7 @@
       : '';
 
     view.innerHTML =
-      head('Fase ' + (parseInt(m.num, 10) >= 14 ? 'IV' : parseInt(m.num, 10) >= 9 ? 'III' : parseInt(m.num, 10) >= 5 ? 'II' : 'I') + ' · Módulo ' + UTIL.numModulo(m) + ' (n.º ' + parseInt(m.num, 10) + ')', m.titulo, m.sub) +
+      head('Fase ' + (function (n) { var f = FASES.find(function (x) { return n >= x.desde && n <= x.hasta; }); return f ? f.nombre.split('·')[0].replace('Fase', '').trim() : 'I'; })(parseInt(m.num, 10)) + ' · Módulo ' + UTIL.numModulo(m) + ' (n.º ' + parseInt(m.num, 10) + ')', m.titulo, m.sub) +
       '<div class="page-intro"><p><strong>Objetivo del módulo:</strong> ' + m.objetivo + '</p>' +
       (m.comoUsarlo ? '<p><strong>Cómo usarlo:</strong> ' + m.comoUsarlo + '</p>' : '') +
       rutasHTML +

@@ -112,6 +112,13 @@ window.EJ_SECCION = {
   'm18-bloques': [3],
   'm18-hora': [5],
   'm18-estreno': [6],
+  'm21-tesis': [0, 1],
+  'm21-costumbre': [2],
+  'm22-sinpalabras': [0],
+  'm22-dialogo': [1],
+  'm22-comprometida': [2],
+  'm22-sinsentido': [3],
+  'm22-limites': [4],
   /* m19 · Grabación */
   'm19-protocolo': [0],
   'm19-escucha': [1],
