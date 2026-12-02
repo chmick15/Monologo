@@ -960,6 +960,9 @@ body.tema-oscuro .toast { background: var(--bg-card); color: var(--ink); border:
 .buddy-rec-progress { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0 10px; }
 .buddy-rec-sel { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
 .buddy-rec-sel .btn.activa { border-color: var(--accent); color: var(--accent); }
+.buddy-com-gen { display: flex; gap: 8px; align-items: stretch; margin-top: 10px; }
+.buddy-com-gen input { flex: 1 1 auto; min-width: 0; }
+.buddy-com-gen .btn { flex: 0 0 auto; white-space: nowrap; }
 .buddy-suger { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin: 8px 0 0; }
 .buddy-suger .btn { font-size: .78rem; padding: .25rem .55rem; }
 .buddy-zona-actions { align-items: center; margin-top: 10px; }
