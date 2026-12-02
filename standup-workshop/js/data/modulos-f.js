@@ -175,8 +175,16 @@ window.DATA.modulos.push(
         <li><strong>La distancia al mic:</strong> puño + muñeca entre la rejilla y tu boca. Más cerca satura; más lejos te obliga a gritar y pierdes matices. Cuando gires la cabeza para un act-out, gira con el mic: el volumen del personaje no debe depender de dónde miras.</li>
         <li><strong>El pie y el cable:</strong> ocupa tu espacio en los primeros segundos (dónde está el pie, por dónde baja el cable). Decidirlo antes de la primera frase libera la cabeza para el texto; descubrirlo en pleno bit produce mudanzas incómodas y chistes pisados.</li>
       </ul>
-      <p>Y la regla general: cada sala es distinta (altura del mic, sonido, monitores). Antes de tu turno, mira cómo suenan los demás y ajusta tu distancia mental. Preguntar al técnico nunca resta profesionalidad (módulo 14: etiqueta del circuito).</p>` }
+      <p>Y la regla general: cada sala es distinta (altura del mic, sonido, monitores). Antes de tu turno, mira cómo suenan los demás y ajusta tu distancia mental. Preguntar al técnico nunca resta profesionalidad (módulo 14: etiqueta del circuito).</p>` },
+    { t: 'Autoficción y cuarta pared: tú eres el personaje', h: `
+      <p>El stand-up no representa a un personaje: <strong>exhibe una versión acentuada de ti</strong>. Eso es la autoficción: tu vida real, ordenada con criterio dramático. De ahí salen dos herramientas de interpretación avanzada:</p>
+      <ul class="compact">
+        <li><strong>Actuar la actitud, no la emoción:</strong> no "pongas tristeza": adopta la actitud del personaje que tú eres en el bit (el que siempre paga, el que no se entera, el experto de nada). La actitud dirige el cuerpo y la voz sin que tengas que pensar en ellos.</li>
+        <li><strong>Romper la cuarta pared con intención:</strong> mirar al público de frente, señalar el propio chiste, comentar la sala en directo. La rotura funciona cuando es deliberada y escasa: un guiño por bit. Si rompes la pared constantemente, no hay pared y por tanto no hay rotura.</li>
+      </ul>
+      <p>Y la regla que lo ordena todo: <strong>tú ya eres una incongruencia</strong>. Tu cuerpo, tu voz y tu tema no encajan del todo (y esa es la gracia). La interpretación no consiste en esconderlo: consiste en dirigirlo.</p>` }
   ],
+
   ejercicios: [
     { id: 'm16-cuerpo', titulo: 'A · Los tres puntos del escenario',
       objetivo: 'Convertir un bit existente en bit corporativo: zonas escénicas, cuerpo de personaje y quietud en los remates.',
@@ -217,8 +225,22 @@ window.DATA.modulos.push(
       ],
       ejemplo: [{ label: 'Muestra (inventada para este curso)', text: '«Mi padre me enseñó a nadar | (instalación, 1 s) tirándome del barco. | Ese fue el tutorial entero. | (diferida, 2 s) Aprendí a nadar | (gestión: hasta que baje) y a no confiar en la pédagogía familiar.»\nRespiración marcada antes de «Aprendí», porque la frase final necesita aire para salir lenta.' }],
       consejos: ['El silencio es una decisión escrita, no un accidente de nervios: si no está en la partitura, no existe.', 'Si una risa diferida no funciona, no la recortes: comprueba si el remate llegó demasiado rápido para empezar.'],
-      criterios: ['¿Las pausas tienen tipo y duración (no solo barras)?', '¿Hay respiraciones marcadas antes de las frases largas?', '¿Ensayaste la partitura tres veces y anotaste los ajustes?'] }
+      criterios: ['¿Las pausas tienen tipo y duración (no solo barras)?', '¿Hay respiraciones marcadas antes de las frases largas?', '¿Ensayaste la partitura tres veces y anotaste los ajustes?'] },
+
+    { id: 'm16-autoficcion', titulo: 'D · Autoficción y cuarta pared',
+      objetivo: 'Definir la actitud de tu personaje real y escribir dos roturas de cuarta pared con intención.',
+      duracion: '25–35 min',
+      consigna: `<p>Elige un bit tuyo que ya funcione. Primero, nombra tu actitud dominante en ese bit (una sola: el que paga, el que no se entera, el experto accident…) y qué hace tu cuerpo y tu voz cuando la actitud manda (módulo 16: cuerpo y voz). Después escribe dos roturas de cuarta pared con sitio y hora exactos: qué dices mirando al público y en qué minuto del bit. Graba el bit con las dos roturas y decide si se quedan, se mueven o se quitan.</p>`,
+      fields: [
+        { key: 'actitud', label: 'Mi actitud dominante en el bit (y cómo la llevan cuerpo y voz)', ph: '', tall: true },
+        { key: 'roturas', label: 'Las dos roturas de cuarta pared (qué dices y en qué minuto)', ph: '', tall: true },
+        { key: 'prueba', label: 'Resultado de la grabación: se quedan, se mueven o se quitan', ph: '', tall: true }
+      ],
+      ejemplo: [{ label: 'Muestra (inventada para este curso)', text: 'Bit: el del gimnasio y la racha de 3 visitas.\nActitud: el alumno modelo que presume de lo mínimo. Cuerpo: pecho fuera, pasos cortos de victoria. Voz: anuncios de supermercado.\nRoturas: 1) minuto 0:40 — mirada directa: «sí, esta racha también va a acabar, aguantad». 2) minuto 1:30 — señalar el propio chiste: «ese remate lleva tres años en el gimnasio conmigo».\nPrueba: la 1 se queda (la sala rió antes del remate); la 2 se quita (avisaba del golpe, lo desactivaba).' }],
+      consejos: ['Una rotura por bit, máximo dos: la escasez es el efecto.', 'La actitud debe salir sola del cuerpo: si tienes que pensarla en escena, el bit no está montado.'],
+      criterios: ['¿La actitud es una sola y describle en una palabra o dos?', '¿Cada rotura tiene minuto, frase y veredicto tras la grabación?'] }
   ],
+
   resultado: 'Un bit convertido en bit corporativo con zonas escénicas y seguimiento de tres semanas, cinco grabaciones con diagnóstico por palancas y una definición de tu voz por defecto, y un bit con partitura de silencios ensayada. Más una destreza: distinguir movimiento narrativo de movimiento nervioso, en tu propio vídeo.'
 },
 

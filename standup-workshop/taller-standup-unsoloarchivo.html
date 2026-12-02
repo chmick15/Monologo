@@ -2207,7 +2207,6 @@ body.tema-oscuro .bit-slot-ten { color: var(--ink-soft); }
 .buddy-recap-list { margin: 6px 0 12px; padding-left: 1.2rem; font-size: .9rem; }
 .buddy-recap-list li { margin: .25rem 0; }
 #buddy-pack-badge { font-size: .78rem; }
-
 </style>
 </head>
 <body>
@@ -2396,7 +2395,15 @@ Realidad: tengo una caja de cables «por si acaso» que me he mudado a tres piso
     { t: 'El raye: la herida que se convierte en material', h: `
       <p>El monologuista colombiano Gonzalo Valderrama, en <em>Del Raye a la Rutina</em>, pone nombre a la materia prima más honesta del stand-up: <strong>el raye</strong>. Un raye es la fisura que dejan en la cabeza los dolores cotidianos —la rabia, el desamor, el olvido, la frustración que no se resolvió— esa cosa que te sigue rondando meses después y que ya no puedes contar en una cena porque «sigue vivo» (ver bibliografía).</p>
       <p>La tesis de Valderrama invierte el orden habitual del taller: no buscas material en tu vida y ya; <strong>empiezas por lo que te duele</strong>, porque el raye reúne las tres condiciones del mejor material: te obsesiona (tendrás versiones nuevas durante años), te importa de verdad (la sala lo nota) y tiene punto de vista natural (nadie es neutro con su propio raye). La rutina, en este marco, no es «contar un chiste sobre algo»: es <strong>convertir el raye en algo que puedes sostener, mirar y rematar</strong> — la comedia como forma de hablar a través de los demonios interiores en vez de hablar de ellos.</p>
-      <div class="inset"><strong>Diferencia con la queja:</strong> el raye contado como queja pide permiso a la sala («no soy yo, es él»); el raye convertido en rutina se hace cargo («esto me pasa, así reacciono, así de absurdo es»). La queja busca aliados; la rutina, complicidad. El mismo contenido, dos relaciones distintas con el público.</div>` }
+      <div class="inset"><strong>Diferencia con la queja:</strong> el raye contado como queja pide permiso a la sala («no soy yo, es él»); el raye convertido en rutina se hace cargo («esto me pasa, así reacciono, así de absurdo es»). La queja busca aliados; la rutina, complicidad. El mismo contenido, dos relaciones distintas con el público.</div>` },
+    { t: 'Tu rutina diaria: el plan de 5, 10 y 15 minutos', h: `
+      <p>La materia prima no se encuentra: se <strong>visita</strong>. Un plan diario breve hace por tu inventario más que una tarde de inspiración al mes, porque el humor es un músculo de mirada, no de talento. El esquema clásico de los cuadernos de humor (ver bibliografía: ejercicios diarios para desarrollar el humor) se adapta así:</p>
+      <ul class="compact">
+        <li><strong>5 minutos (nivel mínimo, para días imposibles):</strong> anota una sola cosa que te haya llamado la atención hoy. Una frase, sin pulir. La cadena importa más que el contenido.</li>
+        <li><strong>10 minutos (nivel por defecto):</strong> tres notas + una con su ángulo: qué opinas tú. Esto ya es materia del módulo 02.</li>
+        <li><strong>15 minutos (nivel de avance):</strong> las tres notas + una convertida en observación cómica completa (hecho, opinión, premisa) y reutilizable como ejercicio del laboratorio de creatividad.</li>
+      </ul>
+      <p>La regla de supervivencia: el mínimo es 5 minutos y los 5 minutos cuentan. Una racha rota se reanuda sin castigo; una cuaderno diario se convierte en cantera (módulo 04) y en radar de rayes (módulo 01).</p>` }
   ],
 
   ejercicios: [
@@ -2466,6 +2473,19 @@ Realidad: tengo una caja de cables «por si acaso» que me he mudado a tres piso
       ejemplo: [{ label: 'Muestra (inventada para este curso)', text: 'Raye elegido: mi grupo de amigos del barrio organiza planes y los cancela. Edad: 7 años, activísimo.\nPatrón: sigo proponiendo planes y preparándome como si fuera el primero.\nPrimera frase: «Mi plan de sábado lleva siete años en producción. Es el proyecto más ambicioso de mi grupo de amigos y el único que nunca sale.»' }],
       consejos: ['Un raye con más de dos años de antigüedad es mejor material que uno reciente: tiene capas y tiene obsesión.', 'Si un raye duele demasiado para contarlo hoy, anótalo igual: está en la lista y la lista espera.'],
       criterios: ['¿Hay al menos seis rayes con edad y estado?', '¿El raye elegido tiene hechos y patrón (no solo emoción)?', '¿La primera frase te hace cargo del problema en vez de pedir permiso?'] },
+
+    { id: 'm01-rutina', titulo: 'F · Mi plan diario de materia prima',
+      objetivo: 'Diseñar y arrancar tu rutina diaria de notas: 5, 10 o 15 minutos según el día.',
+      duracion: '15–20 min',
+      consigna: `<p>Elige tu nivel por defecto (5, 10 o 15 minutos) y a qué hora lo encaja tu día real, no tu día ideal. Escribe la regla de inicio fácil (qué haces exactamente en los primeros 30 segundos: abrir la nota del móvil, el cuaderno, la app) y la regla de racha (qué cuenta como día hecho y qué pasa si lo rompes). Después, hazlo hoy: escribe tus primeras notas de nivel mínimo en el último campo.</p>`,
+      fields: [
+        { key: 'nivel', label: 'Mi nivel por defecto y mi hora real', ph: '', tall: false },
+        { key: 'reglas', label: 'Regla de inicio fácil y regla de racha', ph: '', tall: true },
+        { key: 'hoy', label: 'Las notas de hoy (nivel mínimo ya cumplido)', ph: '', tall: true }
+      ],
+      ejemplo: [{ label: 'Muestra (inventada para este curso)', text: 'Nivel: 10 minutos, con el café de las 8:40, en la nota del móvil titulada "mina".\nInicio fácil: abrir la nota y escribir la primera palabra que me vino hoy. Sin borrar.\nRacha: día hecho = nota abierta, aunque sea una línea. Rota = se reanuda mañana sin letra pequeña.\nNotas de hoy: 1) El ascensor del gimnasio huele a logro. 2) Mi barrio tiene tres panaderías y ninguna abre cuando trabajo. 3) La caja del super pregunta si todo bien y nadie responde de verdad.' }],
+      consejos: ['La nota se escribe, no se juzga: juzgar es del módulo 02.', 'Si un día no sale nada, escribe por qué no salió: también es dato de materia prima.'],
+      criterios: ['¿El nivel elegido encaja con tu día real (no el ideal)?', '¿La regla de racha tolera un día malo?', '¿Hay notas escritas hoy mismo?'] }
   ],
 
   resultado: 'Una biblioteca inicial con al menos 20–50 ideas personales clasificadas (vergonzosos, absurdos, frustraciones, hábitos, contradicciones, obsesiones y tres historias candidatas a bit). Guarda todo: lo usarás en los módulos 02, 04, 05 y 06.'
@@ -2593,7 +2613,6 @@ Realidad: tengo una caja de cables «por si acaso» que me he mudado a tres piso
   resultado: 'Un catálogo personal de ángulos: cinco por cada tema trabajado, tu "mundo en una frase", las ocho premisas de actitud sobre un tópico y al menos dos textos argumentales (opinión desproporcionada y abogado del diablo) que ya se pueden empezar a recortar en chistes.'
 }
 );
-
 </script>
 <script>
 /* ============================================================
@@ -2829,6 +2848,72 @@ mech(24, 'Reverso (cambio de eje)',
   'Toma tres anécdotas tuyas y cuenta cada una desde el punto de vista del elemento que no tenía voz.',
   'El reverso sin inversión real: si el punto de vista nuevo acaba pensando igual que el original, no hay reverso, hay una frase más larga.');
 
+/* ---------- Grupo añadido (Turno 65): mecanismos del misdirection y de las figuras retóricas ----------
+   Redacciones originales; inspiración documentada en la bibliografía:
+   Las fórmulas del chiste, con David Martos (La Llama School), lecciones 2, 3, 5, 6 y 8. */
+
+mech(25, 'Misdirection',
+  'Desviar la atención durante el setup para que el remate golpee donde nadie miraba.',
+  'El misdirection es el truco de cámara del prestidigitador aplicado a la frase: quien habla dirige la mirada del público hacia un detalle inocente mientras prepara, fuera de campo, el remate de verdad. No es la sorpresa genérica del mecanismo 02: aquí el desvío es el oficio. Hay dos tipos clásicos: el de contexto (la situación que describes induce una suposición equivocada) y el de acción (es el verbo o el gesto quien lleva la mirada a otro lado). En la escuela de Anthony Jeselnik el desvío se apoya en el tono: cuanto más grave suena la voz, más lejos mira el público.',
+  '«En el funeral de mi tío, mi prima me abrazó y me dijo: "está en un lugar mejor". Le pregunté cuál. "En el testamento", contestó: por lo visto dejó la casa a los sobrinos que no preguntan.»',
+  'La frase "está en un lugar mejor" activa la suposición religiosa (el cielo). El remate reubica el "lugar" en un documento legal y añade una segunda sorpresa gratis: los herederos premiados son los que no preguntan. El desvío es de contexto: el funeral induce el marco equivocado.',
+  'Practica los dos tipos: de contexto (cambia la situación que induce la suposición) y de acción (cambia el verbo que lleva la mirada). Estudia el valor del tono serio: la calma del narrador es parte del desvío.',
+  'Escribe tres frases donde la primera mitad induzca una suposición obvia y el remate la reubique en otro ámbito (dinero, burocracia, familia). Subraya la palabra exacta que hace el desvío.',
+  'Telegrafiar el desvío: si el setup sonríe antes de tiempo o el remate tarda más de una respiración en llegar, el público ya está en otro sitio y el golpe no encuentra a nadie.');
+
+mech(26, 'Pullback and reveal',
+  'Contar primero el plano inocente y abrir el encuadre al final para revelar lo que estaba al lado.',
+  'Recurso traído del cine (la Llama School lo estudia también en la comedia): la cámara empieza pegada a un detalle inofensivo y, al alejarse, descubre que la escena era otra. En stand-up, la frase describe primero una imagen tranquila y la última parte cambia de escala: aparece el detalle absurdo, escabroso o incómodo que llevaba todo el tiempo en el mismo plano. La risa viene del reencuadre: nada de lo dicho era falso, solo faltaba ver el conjunto.',
+  '«Mi abuela nos leía cuentos cada noche con una voz preciosa. Años después entendí por qué las historias acababan tan rápido: leía la primera página y la última. El argumento corría de nuestra cuenta.»',
+  'El plano inicial (la voz preciosa, el ritual nocturno) es verdadero y nunca se contradice: el reencuadre solo añade información (primera y última página). El remate traduce el ahorro a un idioma doméstico: el argumento como gasto.',
+  'Ejercítalo en dos tiempos: tres detalles inocentes reales primero y el cuarto guardado para el final. El mismo reencuadre sirve hacia lo emotivo (la chuta emocional del módulo 16): abre la risa y cierra en silencio.',
+  'Escribe dos escenas con estructura de plano y reencuadre: tres frases serias de descripción y una última que cambie la escala de todo lo anterior.',
+  'Revelar algo que contradice lo anterior en vez de completarlo: el pullback no desmiente el plano inocente, lo agranda. Si el público siente que le mintieron, el reencuadre se convierte en trampa.');
+
+mech(27, 'Antonomasia',
+  'Sustituir un nombre por su rasgo más famoso (o un nombre propio por categoría) para bautizar con juicio.',
+  'Figura retórica clásica convertida en etiqueta cómica: llamar a alguien por lo que lo define ("el que responde a todos", "la LeBron de la oficina") o usar un nombre propio como categoría universal ("no seas el Alberto de la reunión"). La fuerza está en el juicio escondido dentro del apodo: la antonomasia no describe, sentencia. Es la herramienta natural para los personajes recurrentes de tu material: un buen epíteto ahorra diez frases de presentación y garantiza que el público lleve la cuenta.',
+  '«En mi familia no se dan nombres: están "el del examen repetido", "la que apaga las velas ajenas" y yo, "el que vuelve a las diez". Ningún cargo público tiene tanta estabilidad: esos títulos no se eligen, se heredan.»',
+  'Cada epíteto esconde una sentencia: "el del examen repetido" cuenta un historial, "la que apaga las velas ajenas" delata una conducta, "el que vuelve a las diez" firma un veredicto. El remate sube la escala (cargos públicos) para medir el peso de los títulos.',
+  'Bautiza a los personajes de tus anécdotas con su antonomasia y reescríbelas usándola desde la primera aparición. Prueba la versión inversa: nombres propios empleados como categoría general.',
+  'Escribe cinco antonomasias de gente de tu entorno (sin nombres reales), elige la que más juicio condensa y escribe una escena de tres líneas donde el apodo haga el trabajo de la presentación.',
+  'El apodo sin juicio: si el epíteto solo describe ("el de las gafas") no hay antonomasia cómica, hay registro de datos. El epíteto tiene que opinar.');
+
+mech(28, 'Calambur y paranomasia',
+  'Jugar con la frontera de las sílabas o con palabras casi gemelas para que el oído escuche otra frase.',
+  'Dos hermanas con mala fama. El calambur reúne o separa sílabas para que una frase suene como otra: la palabra se rompe donde no debía y aparece un segundo sentido. La paranomasia acerca dos palabras distintas por el sonido y deja que la mínima diferencia haga el chiste. Tienen fama de juego fácil porque suelen usarse sueltas; bien colocadas (al inicio, en el remate o como cierre de bloque) funcionan como un truco de magia verbal: el público ve la costura y aplaude la audacia.',
+  '«Mi abuela remataba las discusiones con un "en fin" seco. Yo de niño oía "en Fen" y creía que Fen era el sitio adonde iban las conversaciones a morir. De adulto entiendo que no iba mal encaminado: mi familia tiene un Fen particular y se llama grupo de WhatsApp.»',
+  'El calambur divide "en fin" en "en Fen" y convierte la muletilla en lugar geográfico ficticio. El remate sostiene la bautizada con un mundo propio: el grupo de WhatsApp como provincia de destino final.',
+  'Caza paranomasias en titulares y publicidad (donde ya las usan a diario). Prueba el calambur para bautizar personajes, la tradición del albur. Y recuerda la regla de colocación: al inicio gana atención, en el remate cierra, en medio estorba.',
+  'Escribe tres pares de frases que solo se distingan por la frontera de una sílaba o por una letra, y convierte el mejor par en un chiste de dos líneas.',
+  'El juego de palabras por el juego de palabras: si el chiste se agota en el hallazgo sonoro y no dice nada sobre el mundo, es un acertijo. La segunda frase tiene que opinar.');
+
+mech(29, 'Eufemismo y disfemismo',
+  'Suavizar lo duro hasta el ridículo (eufemismo) o agravarlo hasta lo cómico (disfemismo).',
+  'Dos direcciones contrarias sobre el mismo hecho. El eufemismo tiende un velo elegante sobre lo incómodo; el disfemismo elige la palabra más bruta disponible. La comedia vive en la distancia entre el hecho y la palabra elegida: si el lenguaje oficial maquilla demasiado, nombra el hecho entero; si ya es brutal, vístelo de terciopelo. El eufemismo lleva al absurdo declarado es una de las escuelas más rentables: citar el velo con respeto burocrático y luego tomarlo al pie de la letra.',
+  '«En mi empresa ya no despiden: "se produce una separación de caminos". Mi separación llegó con caja y escolta. Caminos distintos, horario idéntico de salida, y por lo visto la puerta también era un camino.»',
+  'El eufemismo oficial ("separación de caminos") se cita con respeto burocrático y después se toma literalmente: la caja, la escolta y la puerta. La literalidad desmonta el velo y exhibe el maquillaje.',
+  'Traduce el lenguaje institucional a su versión franca (anuncios, manuales, partes médicos). Y al revés: coge un hecho doméstico insignificante y dale tratamiento disfemista de catástrofe nacional.',
+  'Escribe dos versiones de la misma mala noticia: una en lenguaje institucional máximo y otra en lenguaje franco máximo. Remata la escena con la reacción del público que escucha cada versión.',
+  'Confundir eufemismo con mentira: el público sabe lo que pasó; el chiste no consiste en disimular el hecho, sino en exhibir el maquillaje que pusieron encima.');
+
+mech(30, 'Oxímoron y paradoja',
+  'Unir dos contrarios en una frase (oxímoron) o seguir una lógica que se muerde la cola (paradoja).',
+  'La contradicción comprimida. El oxímoron junta dos palabras que no pueden convivir ("silencio ensordecedor", "soledad compartida") y deja que el choque resuma un mundo entero. La paradoja desarrolla esa contradicción en una frase completa con lógica impecable y conclusión imposible. Es un recurso casi infalible cuando la contradicción es real y no solo verbal: el público reconoce su propia vida dentro de la frase. Es hermana del mecanismo 18 (contraste): allí los opuestos se comparan a distancia; aquí se casan dentro de la misma palabra.',
+  '«Soy una persona muy constante en mi inconstancia: llevo ocho años abandonando aficiones con puntualidad suiza. Enero es mi mes de gimnasio, febrero mi mes de nostalgia del sofá y marzo, el archivo histórico.»',
+  'La fórmula oxímoron ("constante en mi inconstancia") abre el contrato. La paradoja lo desarrolla con un calendario que cumple escrupulosamente la única regla: abandonar a tiempo. El remate burocrático (archivo histórico) mantiene el registro formal hasta el final.',
+  'Extrae oxímorons de tu vida real (rutinas contradictorias, creencias en disputa) en vez de buscarlos en el diccionario. Prueba la paradoja de tres pasos: regla, cumplimiento exacto, consecuencia imposible.',
+  'Escribe tres oxímorons autobiográficos ("mi X compartida", "mi Y organizada") y desarrolla el mejor en una paradoja de dos frases.',
+  'La contradicción solo verbal: "el silencio más ruidoso" suena a chiste pero no cuenta nada. Los contrarios deben describir una verdad reconocible.');
+
+mech(31, 'El «qué será lo próximo»',
+  'Contar el futuro de una tendencia como si ya estuviera firmado y entregar el paso siguiente.',
+  'Recurso de entrevista y de monólogo (la Llama School lo recoge entre las estructuras útiles): tomas algo que acaba de pasar, aceptas su lógica con total seriedad y anuncias el paso siguiente con la seguridad de un jefe de producto. El público ríe porque la predicción es absurda y, a la vez, perfectamente razonable: nadie puede demostrar que no ocurrirá. Es primo del mecanismo 22 (extrapolación): allí la consecuencia es extrema; aquí es inminente.',
+  '«Mi frigorífico ya manda la lista de la compra al móvil. El siguiente paso es evidente: la nevera vendrá a las bodas, dará su discurso y llorará en el brindis. Sé lo que digo: mi nevera ya me tacha del plan de semana.»',
+  'El hecho presente (la lista al móvil) se acepta sin discusión. El futuro anunciado (la nevera social) exagera una sola dimensión: la intimidad doméstica. El remate aporta "pruebas" que confirman la predicción en presente.',
+  'Aplícalo a tecnología, normativa y costumbres de oficina o de colegio: cualquier cosa que cambie cada año. Prueba la cadena de tres futuros: el previsible, el absurdo y el que a tu familia ya le pasó.',
+  'Elige tres novedades de tu vida cotidiana y escribe para cada una su "próximo paso" anunciado con seguridad total. El mejor se convierte en remate de un mini bit de treinta segundos.',
+  'Predecir lo que ya existe: si el paso siguiente es real, es una noticia, no un chiste. La predicción debe seguir siendo imposible (por ahora).');
 </script>
 <script>
 /* ============================================================
@@ -2844,8 +2929,8 @@ window.DATA.modulos.push(
   num: '03',
   titulo: 'Mecanismos del humor',
   sub: 'Por qué una situación puede provocar risa: el catálogo de herramientas.',
-  objetivo: 'Entender y manejar 24 mecanismos prácticos de generación de humor, distinguiendo claramente entre teorías psicológicas (contexto) y técnicas de escritura (herramientas de trabajo).',
-  comoUsarlo: 'No intentes aprender los 24 mecanismos de un tirón. Trabájalos como un catálogo: cada semana, elige dos y pruébalos sobre temas de tu inventario. Al final del módulo hay un laboratorio de asociaciones para entrenar el motor generador.',
+  objetivo: 'Entender y manejar 31 mecanismos prácticos de generación de humor, distinguiendo claramente entre teorías psicológicas (contexto) y técnicas de escritura (herramientas de trabajo).',
+  comoUsarlo: 'No intentes aprender los 31 mecanismos de un tirón. Trabájalos como un catálogo: cada semana, elige dos y pruébalos sobre temas de tu inventario. Al final del módulo hay un laboratorio de asociaciones para entrenar el motor generador.',
 
   secciones: [
     { t: 'Teorías del humor y técnicas de escritura: no es lo mismo', h: `
@@ -2856,12 +2941,13 @@ window.DATA.modulos.push(
       <p>Para no perderte en el catálogo, piensa en tres familias:</p>
       <ul class="compact">
         <li><strong>La sorpresa</strong> (incongruencia, expectativa rota, contradicción, exageración, subestimación): cambian el tamaño o el marco de lo esperado.</li>
-        <li><strong>Los giros de sentido</strong> (inversión, ironía, doble sentido, literalidad, falsa lógica, analogía, asociación, autodesprecio): cambian el significado sin cambiar el tamaño.</li>
-        <li><strong>El ritmo y la estructura</strong> (repetición, regla de tres, escalada, absurdo, especificidad, contraste, observación social): organizan el material en el tiempo.</li>
+        <li><strong>Los giros de sentido</strong> (inversión, ironía, doble sentido, literalidad, falsa lógica, analogía, asociación, autodesprecio, misdirection, pullback and reveal, reverso): cambian el significado sin cambiar el tamaño.</li>
+        <li><strong>El ritmo y la estructura</strong> (repetición, regla de tres, escalada, absurdo, especificidad, contraste, observación social, extrapolación, listas y números, «qué será lo próximo»): organizan el material en el tiempo.</li>
+        <li><strong>Las figuras de lenguaje</strong> (antonomasia, calambur, paranomasia, eufemismo, disfemismo, oxímoron, paradoja): trabajan con la palabra misma como material.</li>
       </ul>
       <p>Los chistes completos suelen combinar dos o tres mecanismos a la vez. Descomponer chistes ajenos (y los tuyos) en mecanismos es uno de los entrenamientos más rentables que existen.</p>` },
-    { t: 'El catálogo: 24 mecanismos', h: `
-      <p>Despliega cada mecanismo. Cada uno incluye: explicación, ejemplo original, descomposición del ejemplo, variaciones, un ejercicio rápido y el error más frecuente.</p>
+    { t: 'El catálogo: 31 mecanismos', h: `
+      <p>Despliega cada mecanismo. Cada uno incluye: explicación, ejemplo original, descomposición del ejemplo, variaciones, un ejercicio rápido y el error más frecuente. Los mecanismos 25 a 31 cubren el misdirection y sus dos tipos (contexto y acción), el pullback and reveal, la antonomasia, el calambur y la paranomasia, el eufemismo y el disfemismo, el oxímoron y la paradoja, y el recurso del «qué será lo próximo».</p>
       <div id="mech-list"></div>` }
   ],
 
@@ -2889,7 +2975,7 @@ window.DATA.modulos.push(
       criterios: ['¿Completaste los seis bloques?', '¿Hay al menos dos frases que reutilizarías en un texto real?'] }
   ],
 
-  resultado: 'Un catálogo de 24 mecanismos comprendidos y probados, más un lote de material del laboratorio de asociaciones. Guarda las mejores conexiones: son ladrillos para los chistes del módulo 04.'
+  resultado: 'Un catálogo de 31 mecanismos comprendidos y probados, más un lote de material del laboratorio de asociaciones. Guarda las mejores conexiones: son ladrillos para los chistes del módulo 04.'
 },
 
 {
@@ -3127,7 +3213,6 @@ window.DATA.modulos.push(
   resultado: 'Una anécdota estructurada en cinco etapas, una cadena de escalada, una survanne completa y un par de temas conectados con seis transiciones. Tienes los ladrillos de tu primer set de 5 minutos.'
 }
 );
-
 </script>
 <script>
 /* ============================================================
@@ -3342,7 +3427,6 @@ window.DATA.modulos.push(
   resultado: 'Un autoanálisis de estilo: tres estilos probados sobre un tema, técnicas dominantes detectadas, cinco temas recurrentes, un manifiesto personal y un plan de firmas (conservar/romper). Rehazlo cada trimestre.'
 }
 );
-
 </script>
 <script>
 /* ============================================================
@@ -3661,7 +3745,6 @@ window.DATA.modulos.push(
   resultado: 'Un set de 2 minutos cronometrado, uno de 5 con plan B, uno de 10 con callbacks y el mapa honesto de 15 minutos. Más el hábito definitivo: probar en público y reescribir después.'
 }
 );
-
 </script>
 <script>
 /* ============================================================
@@ -4091,8 +4174,17 @@ window.DATA.modulos.push(
       <p>Dos ideas de Nihill que transforman la relación con el circuito:</p>
       <p><strong>La historia primero.</strong> Nihill cuenta que su mejor material no nació buscando ser gracioso, sino al convertir su vida real (su tartamudez, sus viajes, sus vergüenzas) en materia narrativa y dejar que la comedia apareciera encima. En el circuito esto se traduce en una regla de selección: antes de aceptar un turno, pregúntate «¿tengo una historia que contar o solo chistes que soltar?». Las salas perdonan a quien cuenta algo; castigan a quien recita.</p>
       <p><strong>El hábito de los dos minutos.</strong> Nihill atribuye su progreso acelerado a un compromiso mínimo e innegociable: dos minutos al día trabajando la comedia, sea escribiendo, ensayando, viendo un set analíticamente o editando un chiste. Dos minutos suenan inofensivos, y esa es la trampa generosa del hábito: casi nunca son solo dos, pero nunca son cero. El calendario del mapa de circuito de este módulo se alimenta de ese hábito: un mic cada dos semanas solo es realista si los días intermedios tienen sus dos minutos.</p>
-      <p>Cómo instalarlo: misma hora, mismo sitio, y una regla de inicio ridículamente fácil (abrir la app y escribir una frase). La cadena de días es el marcador, no la calidad de la sesión: una sesión floja protege la cadena; un día en blanco la rompe.</p>` }
+      <p>Cómo instalarlo: misma hora, mismo sitio, y una regla de inicio ridículamente fácil (abrir la app y escribir una frase). La cadena de días es el marcador, no la calidad de la sesión: una sesión floja protege la cadena; un día en blanco la rompe.</p>` },
+    { t: 'Incidentes de sala: hecklers, público que habla y noches imposibles', h: `
+      <p>El incidente no es un fracaso de tu material: es parte del formato. Tres familias y su protocolo:</p>
+      <ul class="compact">
+        <li><strong>El heckler</strong> (alguien te interrumpe para superarte o molestar): la regla del circuito es responder una vez, corto, sin crueldad y volver a tu texto. Si repite, el problema es de la sala y del local, no tuyo: pide ayuda al organizador con normalidad. Nunca entres a un duelo de second: el heckler ensaya cada semana y tú esa noche no.</li>
+        <li><strong>El público que habla</strong> (conversaciones cruzadas, barra activa): no es contra ti hasta que lo demuestras. Baja el volumen de tu pelea: acércate al ruido, baja la intensidad, usa una frase directa ("esto es mejor si se escucha") y sigue. Nombrar el problema gasta menos material que combatirlo.</li>
+        <li><strong>La noche imposible</strong> (nada funciona, sala fría, formato roto): acuérdate del objetivo real de un mic (módulo 14: probar material). Cierra el set por el texto (tu cierre ensayado), agradece y apunta las causas en el diario. Bajarse del escenario es un derecho extremo: se usa cuando la sala es hostil o insegura, no cuando el material no rinde.</li>
+      </ul>
+      <div class="inset"><strong>Regla general:</strong> el incidente se gestiona con menos palabras que tu chiste medio. Quien habla mucho en un incidente, pierde el set entero: el público recuerda la pelea, no el material.</div>` }
   ],
+
   ejercicios: [
     {
       id: 'm14-plan',
@@ -4176,12 +4268,25 @@ window.DATA.modulos.push(
       ejemplo: [{ label: 'Ejemplo desarrollado', text: 'Historia 1 (reloj inteligente): cuento cómo mi propio cuerpo dejó de ser de fiar y un aparato tomó el mando; tiene objetivo (recuperar autonomía) y obstáculo (el aparato tiene razón). Completa.\nHistoria 2 (ascensor del edificio): ahora mismo son tres chistes sueltos sobre vecinos; falta el objetivo (ser aceptado en la comunidad) y un cambio. Anotado para el módulo 05.\nHistoria 3 (cena de Navidad): la historia existe pero la cuento desde el final; falta el contexto mínimo.\nHábito: dos minutos al cerrar el ordenador del trabajo, con la cena aún en la mesa; inicio fácil: abrir la app y escribir una frase de cualquier campo.\nCadena: X en el calendario de la pared, junto al café; la semana vale si tiene cinco X, no siete.' }],
       consejos: ['El hábito se diseña para el peor día, no para el mejor: si tu plan necesita cuarenta minutos de paz, no es un hábito, es un deseo.', 'Una pieza sin historia no se tira: se anota lo que le falta, porque suele ser una sesión de dos minutos, no un problema de talento.'],
       criterios: ['¿Las tres piezas tienen historia identificable o el déficit documentado?', '¿El hábito define qué, cuándo y regla de inicio fácil?', '¿El marcado de la cadena es visible y con tolerancia realista?']
-    }
+    },
+
+    { id: 'm14-incidentes', titulo: 'E · Mi protocolo de incidentes',
+      objetivo: 'Escribir por adelantado tu respuesta a los tres incidentes de sala, con frases propias ensayadas.',
+      duracion: '20–30 min',
+      consigna: `<p>Para cada incidente (heckler, público que habla, noche imposible) escribe: tu frase de respuesta preparada (una sola, corta, en tu registro), la señal de escalada (cuándo dejas de gestionarlo tú) y la regla de vuelta (qué haces justo después para volver a tu texto). Después ensáyalo en voz alta: las tres frases dichas en voz alta, con calma, dos veces cada una. Un protocolo no ensayado es una idea, no un protocolo.</p>`,
+      fields: [
+        { key: 'heckler', label: 'Heckler: frase, señal de escalada y vuelta al texto', ph: '', tall: true },
+        { key: 'ruido', label: 'Público que habla: frase, señal y vuelta', ph: '', tall: true },
+        { key: 'noche', label: 'Noche imposible: mi regla de cierre y qué apunto en el diario', ph: '', tall: true }
+      ],
+      ejemplo: [{ label: 'Muestra (inventada para este curso)', text: 'Heckler: frase «gracias por el ensayo, yo también ensayo, pero gratis». Escalada: segunda intervención del mismo → organizador. Vuelta: retomar la última frase de mi texto antes de la interrupción.\nPúblico que habla: frase «esto es mejor si se escucha: lo repito una vez». Escalada: si sigue tras dos frases → acercarme al ruido y bajar intensidad. Vuelta: el siguiente chiste más fuerte del set.\nNoche imposible: regla de cierre «termino con el cierre ensayado, agradezco, apunto causas». En el diario: causa (formato / sala / material), una cosa aprendida, fecha del siguiente mic.' }],
+      consejos: ['La frase de respuesta debe sonar a ti, no a un manual: si no la dirías, no la ensayes.', 'El protocolo se revisa después de cada mic real: cada incidente enseña una frase mejor.'],
+      criterios: ['¿Cada incidente tiene frase propia, señal de escalada y vuelta?', '¿Las frases están ensayadas en voz alta?'] }
   ],
+
   resultado: 'Un plan de mic con fecha real, la plantilla de diario instalada como hábito, una página de 5 minutos cronometrada y un mapa vivo de tu circuito con calendario. Más el cambio de régimen: el material se escribe en casa, pero se termina en la sala — y cada mic devuelve al cuaderno más material del que se llevó.'
 }
 );
-
 </script>
 <script>
 /* ============================================================
@@ -4361,8 +4466,16 @@ window.DATA.modulos.push(
         <li><strong>La distancia al mic:</strong> puño + muñeca entre la rejilla y tu boca. Más cerca satura; más lejos te obliga a gritar y pierdes matices. Cuando gires la cabeza para un act-out, gira con el mic: el volumen del personaje no debe depender de dónde miras.</li>
         <li><strong>El pie y el cable:</strong> ocupa tu espacio en los primeros segundos (dónde está el pie, por dónde baja el cable). Decidirlo antes de la primera frase libera la cabeza para el texto; descubrirlo en pleno bit produce mudanzas incómodas y chistes pisados.</li>
       </ul>
-      <p>Y la regla general: cada sala es distinta (altura del mic, sonido, monitores). Antes de tu turno, mira cómo suenan los demás y ajusta tu distancia mental. Preguntar al técnico nunca resta profesionalidad (módulo 14: etiqueta del circuito).</p>` }
+      <p>Y la regla general: cada sala es distinta (altura del mic, sonido, monitores). Antes de tu turno, mira cómo suenan los demás y ajusta tu distancia mental. Preguntar al técnico nunca resta profesionalidad (módulo 14: etiqueta del circuito).</p>` },
+    { t: 'Autoficción y cuarta pared: tú eres el personaje', h: `
+      <p>El stand-up no representa a un personaje: <strong>exhibe una versión acentuada de ti</strong>. Eso es la autoficción: tu vida real, ordenada con criterio dramático. De ahí salen dos herramientas de interpretación avanzada:</p>
+      <ul class="compact">
+        <li><strong>Actuar la actitud, no la emoción:</strong> no "pongas tristeza": adopta la actitud del personaje que tú eres en el bit (el que siempre paga, el que no se entera, el experto de nada). La actitud dirige el cuerpo y la voz sin que tengas que pensar en ellos.</li>
+        <li><strong>Romper la cuarta pared con intención:</strong> mirar al público de frente, señalar el propio chiste, comentar la sala en directo. La rotura funciona cuando es deliberada y escasa: un guiño por bit. Si rompes la pared constantemente, no hay pared y por tanto no hay rotura.</li>
+      </ul>
+      <p>Y la regla que lo ordena todo: <strong>tú ya eres una incongruencia</strong>. Tu cuerpo, tu voz y tu tema no encajan del todo (y esa es la gracia). La interpretación no consiste en esconderlo: consiste en dirigirlo.</p>` }
   ],
+
   ejercicios: [
     { id: 'm16-cuerpo', titulo: 'A · Los tres puntos del escenario',
       objetivo: 'Convertir un bit existente en bit corporativo: zonas escénicas, cuerpo de personaje y quietud en los remates.',
@@ -4403,8 +4516,22 @@ window.DATA.modulos.push(
       ],
       ejemplo: [{ label: 'Muestra (inventada para este curso)', text: '«Mi padre me enseñó a nadar | (instalación, 1 s) tirándome del barco. | Ese fue el tutorial entero. | (diferida, 2 s) Aprendí a nadar | (gestión: hasta que baje) y a no confiar en la pédagogía familiar.»\nRespiración marcada antes de «Aprendí», porque la frase final necesita aire para salir lenta.' }],
       consejos: ['El silencio es una decisión escrita, no un accidente de nervios: si no está en la partitura, no existe.', 'Si una risa diferida no funciona, no la recortes: comprueba si el remate llegó demasiado rápido para empezar.'],
-      criterios: ['¿Las pausas tienen tipo y duración (no solo barras)?', '¿Hay respiraciones marcadas antes de las frases largas?', '¿Ensayaste la partitura tres veces y anotaste los ajustes?'] }
+      criterios: ['¿Las pausas tienen tipo y duración (no solo barras)?', '¿Hay respiraciones marcadas antes de las frases largas?', '¿Ensayaste la partitura tres veces y anotaste los ajustes?'] },
+
+    { id: 'm16-autoficcion', titulo: 'D · Autoficción y cuarta pared',
+      objetivo: 'Definir la actitud de tu personaje real y escribir dos roturas de cuarta pared con intención.',
+      duracion: '25–35 min',
+      consigna: `<p>Elige un bit tuyo que ya funcione. Primero, nombra tu actitud dominante en ese bit (una sola: el que paga, el que no se entera, el experto accident…) y qué hace tu cuerpo y tu voz cuando la actitud manda (módulo 16: cuerpo y voz). Después escribe dos roturas de cuarta pared con sitio y hora exactos: qué dices mirando al público y en qué minuto del bit. Graba el bit con las dos roturas y decide si se quedan, se mueven o se quitan.</p>`,
+      fields: [
+        { key: 'actitud', label: 'Mi actitud dominante en el bit (y cómo la llevan cuerpo y voz)', ph: '', tall: true },
+        { key: 'roturas', label: 'Las dos roturas de cuarta pared (qué dices y en qué minuto)', ph: '', tall: true },
+        { key: 'prueba', label: 'Resultado de la grabación: se quedan, se mueven o se quitan', ph: '', tall: true }
+      ],
+      ejemplo: [{ label: 'Muestra (inventada para este curso)', text: 'Bit: el del gimnasio y la racha de 3 visitas.\nActitud: el alumno modelo que presume de lo mínimo. Cuerpo: pecho fuera, pasos cortos de victoria. Voz: anuncios de supermercado.\nRoturas: 1) minuto 0:40 — mirada directa: «sí, esta racha también va a acabar, aguantad». 2) minuto 1:30 — señalar el propio chiste: «ese remate lleva tres años en el gimnasio conmigo».\nPrueba: la 1 se queda (la sala rió antes del remate); la 2 se quita (avisaba del golpe, lo desactivaba).' }],
+      consejos: ['Una rotura por bit, máximo dos: la escasez es el efecto.', 'La actitud debe salir sola del cuerpo: si tienes que pensarla en escena, el bit no está montado.'],
+      criterios: ['¿La actitud es una sola y describle en una palabra o dos?', '¿Cada rotura tiene minuto, frase y veredicto tras la grabación?'] }
   ],
+
   resultado: 'Un bit convertido en bit corporativo con zonas escénicas y seguimiento de tres semanas, cinco grabaciones con diagnóstico por palancas y una definición de tu voz por defecto, y un bit con partitura de silencios ensayada. Más una destreza: distinguir movimiento narrativo de movimiento nervioso, en tu propio vídeo.'
 },
 
@@ -4536,7 +4663,6 @@ window.DATA.modulos.push(
   resultado: 'Un kit de MC completo y cronometrado, un protocolo de interacción con plan B probado con personas reales, tres chistes adaptados a un evento con blanco justificado, el dossier completo de un unipersonal (material, sala, presupuesto, título y contrato) y el pitch de tu humor en tres formatos. Más un cambio de criterio: el nivel profesional se sube con material verificado, no con material nuevo.'
 }
 );
-
 </script>
 <script>
 /* ============================================================
@@ -4599,8 +4725,21 @@ window.DATA.modulos.push(
         <li><strong>Por callback:</strong> la transición dispara un eco del material anterior y el nuevo tema sale de ahí. La más elegante, la más difícil.</li>
         <li><strong>Por gesto:</strong> cambio físico de zona escénica (módulo 16) sin palabra: la sala entiende que empieza otro capítulo.</li>
       </ul>
-      <p>Micholt recomienda escribir las transiciones completas, igual que los chistes: son las frases que más veces dices en una noche y las que se memorizan peor. En el mapa del show, cada costura se escribe: una transición improvisada se nota.</p>` }
+      <p>Micholt recomienda escribir las transiciones completas, igual que los chistes: son las frases que más veces dices en una noche y las que se memorizan peor. En el mapa del show, cada costura se escribe: una transición improvisada se nota.</p>` },
+    { t: 'Elegir y ordenar los bloques de una hora', h: `
+      <p>Una hora no se rellena: se <strong>elige</strong>. El método del diario de un primer show (David Arnau, ver bibliografía) es el mapa: primero mide lo que tienes de verdad (minutos reales grabados, no "más o menos una hora"), después decide qué entra.</p>
+      <p><strong>Elegir:</strong> tres criterios en orden. 1) Verificado: solo entra lo que ya funcionó delante de público desconocido (módulo 10). 2) Variedad: alternar temas, energías y formatos (narración, one liners, act-out, chuta emocional) para que la hora no sea una canción única. 3) Hito: cada bloque fuerte se sostiene sobre uno pequeño que lo prepara; si todo es pico, nada lo es.</p>
+      <p><strong>Ordenar:</strong> la energía del show es una curva, no una línea: apertura local y rápida, primer pico antes del minuto cinco, valle deliberado a mitad (dónde pones el bloque lento decide si la hora respira), escalada final y cierre ensayado. Y la regla de cohesión: bloques distintos se sienten un espectáculo si comparten tu punto de vista (módulo 21) — la cohesión no la dan los temas, la da la tesis.</p>` },
+    { t: 'Ensayar la hora antes del estreno (sin estrenarla)', h: `
+      <p>El estreno de una hora no es el primer ensayo: es el último. Antes hay tres niveles de prueba que no gastan el estreno:</p>
+      <ol class="compact">
+        <li><strong>Ensayo de escritorio:</strong> la hora entera de pie, cronómetro, sin público. Objetivo: duración real y costuras (transiciones) escritas.</li>
+        <li><strong>Ensayo con público amable:</strong> tres o cuatro personas de confianza. Objetivo: detectar dónde te aceleras y dónde te pierdes — no pedir risas (no las darán de verdad) sino medir atención.</li>
+        <li><strong>Bloques sueltos en mics normales:</strong> estrenas piezas de la hora en tus mics de siempre, como siempre has hecho (módulo 10). La hora entera solo se entera ante el estreno; los bloques ya pagaron su entrada.</li>
+      </ol>
+      <div class="inset"><strong>Último consejo del diario:</strong> después del estreno empieza la segunda vida de la hora — reescribir lo que no funcionó y decidir qué bloque muere. Una hora no se termina: se mantiene.</div>` }
   ],
+
   ejercicios: [
     { id: 'm18-arco', titulo: 'A · El mapa del arco',
       objetivo: 'Dibujar el arco de tu próximo set (5, 15 o 45 min) con piezas reales de tu cuaderno.',
@@ -4653,8 +4792,34 @@ window.DATA.modulos.push(
       ],
       ejemplo: [{ label: 'Muestra (inventada para este curso)', text: 'Candidatos: «dieta del chiste» 9/11 · «taxi» 8/9 · «dentista» 5/12 · «gimnasio» 10/12 · «terapeuta» 6/8.\nElegido: gimnasio (10/12 y me sigue gustando decirlo; el terapeuta falla en salas jóvenes).\nChuta (para el show de 45): «Entreno para poder cargar con la vida. De momento solo cargo con la barra… y con los audios de mi madre.»' }],
       consejos: ['El porcentaje se estima honesto del diario, no deseado: el cierre es matemática con cariño.', 'Si tu mejor remate es también el más valiente, prepara los dos cierres y decide según la sala antes de salir.'],
-      criterios: ['¿Los porcentajes vienen del diario de mics (no de la memoria)?', '¿El cierre elegido es el de mejor porcentaje entre los que aún te gustan?', '¿El elemento de cierre está marcado en el set list?'] }
+      criterios: ['¿Los porcentajes vienen del diario de mics (no de la memoria)?', '¿El cierre elegido es el de mejor porcentaje entre los que aún te gustan?', '¿El elemento de cierre está marcado en el set list?'] },
+
+    { id: 'm18-hora', titulo: 'E · La selección y el orden de mi hora',
+      objetivo: 'Pasar del catálogo de bits al plan de una hora: qué entra, en qué orden y por qué.',
+      duracion: '35–50 min',
+      consigna: `<p>Inventaría tu material verificado con minutos reales (del cuaderno o de las grabaciones del módulo 19). Aplica los tres criterios de selección (verificado, variedad, hito) y descarta con motivo lo que no entra. Después ordena la curva: apertura, primer pico, valle deliberado, escalada, cierre, con minutos estimados por bloque y las costuras (transiciones) escritas entre bloques.</p>`,
+      fields: [
+        { key: 'inventario', label: 'Inventario de material verificado (minutos reales por pieza)', ph: '', tall: true },
+        { key: 'descartes', label: 'Descartes con motivo (qué no entra y por qué)', ph: '', tall: true },
+        { key: 'curva', label: 'La curva de mi hora: bloques, minutos y transiciones', ph: '', tall: true }
+      ],
+      ejemplo: [{ label: 'Muestra (inventada para este curso)', text: 'Inventario verificado: 52 min (gimnasio 9, mudanzas 8, WhatsApp familiar 12, ascensores 5, dentista 6, sobremesa 7, app del banco 5).\nDescartes: app del banco (actualidad, caduca antes del final del giro); sobremesa (repite energía con WhatsApp familiar, mismo tipo de chiste).\nCurva: apertura local (3) → WhatsApp familiar (12, primer pico) → ascensores (5, respiro) → mudanzas (8) → dentista (6, valle deliberado) → gimnasio (9, escalada) → cierre nuevo (4) = 47 min + margen.\nCosturas: la nevera del WhatsApp conduce a la mudanza de la nevera; el dentista termina en "menos agujeros" y abre el gimnasio.' }],
+      consejos: ['Descartar con motivo escrito es lo que evita el remordimiento del mes que viene.', 'La hora debe caber en 50–55 minutos: el público también ríe más lento que tu ensayo.'],
+      criterios: ['¿Los minutos son reales (grabados), no estimados a ojo?', '¿Cada descarte tiene motivo?', '¿La curva tiene pico, valle deliberado y cierre?'] },
+
+    { id: 'm18-estreno', titulo: 'F · El ensayo general del estreno',
+      objetivo: 'Diseñar y ejecutar el plan de pruebas de tu hora antes del estreno real.',
+      duracion: '2–3 semanas (plan) · 60 min (ensayo de escritorio)',
+      consigna: `<p>Escribe tu plan de pre-estreno con los tres niveles (escritorio, público amable, bloques en mics) con fechas reales: cuándo ensayas la hora entera de pie, a quién reunes para el ensayo amable y qué piezas estrenas en qué mics de tu calendario. Después haz ya el nivel 1: la hora completa de pie, cronómetro, anotando los tres puntos donde te pierdes o aceleras y la duración real.</p>`,
+      fields: [
+        { key: 'plan', label: 'El plan de tres niveles con fechas', ph: '', tall: true },
+        { key: 'escritorio', label: 'Resultado del ensayo de escritorio (duración real + 3 puntos débiles)', ph: '', tall: true }
+      ],
+      ejemplo: [{ label: 'Muestra (inventada para este curso)', text: 'Plan: 1) 12 de mayo, hora entera de pie en casa. 2) 19 de mayo, cuatro amigos, medir atención (sin pedir risas). 3) 23 y 30 de mayo: mudanzas y dentista en mics de siempre; apertura local escrita el día del mic.\nEscritorio: 54:20 real (bien, margen de 6 min). Puntos: acelero en la costura mudanzas→dentista (la transición no está escrita); me pierdo en el minuto 30 (falta el respiro anotado); el cierre nuevo se nota nuevo (lo grabaré en el mic del 30).' }],
+      consejos: ['El ensayo amable mide atención, no risas: pedir risas a amigos enseña datos falsos.', 'Lo que notas en el ensayo de escritorio se arregla por escrito, no repitiendo de memoria.'],
+      criterios: ['¿El plan tiene fechas reales para los tres niveles?', '¿Hay duración real medida y tres puntos débiles anotados?'] }
   ],
+
   resultado: 'El mapa del arco de tu próximo set con material real, una ficha de apertura elegida entre tres, el material organizado en bloques con transiciones escritas y curva de energía revisada, y un cierre elegido por datos del diario de mics. Más un documento nuevo: tu apertura por defecto, guardada y viva.'
 }
 );
@@ -4832,9 +4997,156 @@ window.DATA.modulos.push(
       criterios: ['\u00bfCada visionado tiene UNA pregunta?', '\u00bfHay una entrega concreta al final del mes?'] }
   ],
   resultado: 'Un especial analizado con la ficha completa (estructura, persona, mecanismos y eco con marcas de tiempo), una comparación de dos maestros sobre el mismo mecanismo, un chiste propio construido como homenaje estructural que pasa el test de las dos preguntas, y una ruta de visionado para el próximo mes. Los maestros dejan de ser ídolos y se convierten en profesores.'
+},
+{
+  id: 'm21',
+  slug: 'tema-tesis-punto-vista',
+  num: '21',
+  titulo: 'Tema, tesis y punto de vista',
+  sub: 'Un tema es de lo que hablas. Una tesis es lo que defiendes. Un monólogo sin tesis es una lista de chistes; con tesis, es un punto de vista con chistes dentro.',
+  objetivo: 'Distinguir tema, tesis y punto de vista (la lección central del monólogo de stand-up), decidir en qué bando del tema estás dispuesto a quedar, y elegir conscientemente entre comedia costumbrista y comedia de actualidad según tu material. Refuerza los módulos 02 (ángulo) y 07 (estilo).',
+  comoUsarlo: 'Trabájalo con un tema que ya tengas en desarrollo. El módulo es corto pero exige honestidad: la tesis no se inventa, se descubre escribiendo. Si al terminar no puedes decir tu tesis en una frase con verbo, todavía no la tienes.',
+
+  secciones: [
+    { t: 'Tema no es tesis: la diferencia que ordena el monólogo', h: `
+      <p><strong>Tema</strong> es el área de la que hablas: «los cumpleaños familiares», «el trabajo de oficina», «mi madre y la tecnología». <strong>Tesis</strong> es lo que defiendes sobre ese tema, dicho como enunciado discutible: «en esta familia los cumpleaños son un trámite de lealtad, no una fiesta», «el trabajo de oficina entrena para nada: es el ensayo general de una obra que nunca se estrena», «mi madre no usa la tecnología, la negocia».</p>
+      <p>La diferencia es operativa. El tema organiza los bloques; la tesis decide <strong>qué chistes entran</strong>: si un chiste no defiende (ni ataca) tu tesis, sobra aunque sea gracioso. En el monólogo clásico de tres actos (curso de Tomàs Fuentes, ver bibliografía), la tesis es lo que sostiene el segundo acto: cuando los chistes flaquean, es el punto de vista el que mantiene al público en tu bando.</p>
+      <div class="inset"><strong>Prueba de la frase con verbo:</strong> «los cumpleaños de mi familia» es un tema. «En mi familia los cumpleaños son censos con tarta» es una tesis: tiene verbo, tiene juicio y alguien podría discutirla. Si tu frase no molestaría a nadie de tu familia, probablemente sigue siendo un tema.</div>` },
+    { t: 'El punto de vista fuerte: el bando donde quedas', h: `
+      <p>El punto de vista es la tesis dicha con tu carácter. Esther Gimeno lo plantea sin rodeos (ver bibliografía): escribe sobre ti, con tu opinión fuerte, y elige ser genuino antes que original. Un punto de vista fuerte tiene tres rasgos:</p>
+      <ul class="compact">
+        <li><strong>Está de parte de alguien</strong> (tú, casi siempre): no describe el conflicto, tiene un ganador.</li>
+        <li><strong>Se puede discutir</strong>: si nadie del público pensaría lo contrario, no es fuerte, es ambiente.</li>
+        <li><strong>Sobrevive a sus peores defensores</strong>: puedes decirlo mal, con prisa y con miedo, y la frase sigue sosteniendo el bit.</li>
+      </ul>
+      <p>Ojo con la trampa del impopular de adorno: la opinión fuerte no es la más polémica, es la más tuya. Una tesis moderada pero exacta gana a una polémica destruida por falsa.</p>` },
+    { t: 'Costumbrismo y actualidad: dos calendarios distintos', h: `
+      <p>La comedia <strong>costumbrista</strong> habla de costumbres que apenas cambian: la sobremesa, los grupos de WhatsApp, las compras de Navidad, el dentista. Ventajas: el material envejece bien, el público lo reconoce siempre y puedes reutilizarlo durante años. Inconvenientes: competirás contra mil versiones de la misma observación, y la tuya necesita un detalle propio que la distinga.</p>
+      <p>La comedia de <strong>actualidad</strong> habla de lo que pasó esta semana. Ventajas: la urgencia multiplica la risa (el público ya viene predispuesto) y hay menos competencia directa. Inconvenientes: caduca rápido, exige reescritura constante y a veces el tema no es divertido por sí mismo — si la noticia no ha dejado rabia, miedo o absurdo en ti, no hay ángulo: hay crónica.</p>
+      <p>La pregunta práctica no es «cuál es mejor» sino <strong>«¿qué calendario quiero para mi show?»</strong>: una hora costumbrista se puede girar años; una hora de actualidad obliga a un mantenimiento continuo. Muchos monologuistas mezclan: bloque costumbrista como columna vertebral, bloque de actualidad como apertura renovable.</p>` }
+  ],
+
+  ejercicios: [
+    { id: 'm21-tesis', titulo: 'A · Del tema a la tesis (con verbo y bando)',
+      objetivo: 'Convertir tres temas tuyos en tesis discutibles y elegir la que aguanta un bit completo.',
+      duracion: '25–35 min',
+      consigna: `<p>Toma tres temas de tu inventario (módulo 01). Para cada uno escribe: el tema en tres palabras, la tesis en una frase con verbo y bando (que alguien de tu vida podría discutir), tu punto de vista en una frase más (por qué tú, por qué ahora) y tres chistes o ideas que <strong>defiendan</strong> esa tesis — no que hablen del tema: que defiendan el enunciado. Después, el test: tacha cada idea que funcione igual con otra tesis; lo que sobrevive es tuyo.</p>`,
+      fields: [
+        { key: 't1', label: 'Tema 1: tema / tesis / punto de vista / tres chistes que la defienden', ph: 'Tema: …\nTesis: … (con verbo y bando)\nPunto de vista: …\nChistes: 1) 2) 3)', tall: true },
+        { key: 't2', label: 'Tema 2', ph: '', tall: true },
+        { key: 't3', label: 'Tema 3', ph: '', tall: true },
+        { key: 'elegida', label: 'La tesis elegida y por qué (test del tachado incluido)', ph: '', tall: true }
+      ],
+      ejemplo: [{ label: 'Muestra (inventada para este curso)', text: 'Tema: los cumpleaños familiares.\nTesis: en mi familia los cumpleaños son censos con tarta: nadie celebra, todos registran.\nPunto de vista: yo soy el que apunta, así que soy cómplice y víctima a la vez.\nChistes: 1) «Mi tía pregunta por mi vida con formato de encuesta: trabajo, pareja, vivienda. Si contesto rápido me deja ir al baño.» 2) «La tarta aquí no se corta: se reparte por orden de mérito.» 3) «Mi abuela sopla las velas y dice "por si acaso": es la única del pueblo con seguro de vida ritual.»\nTest: la 3 funciona igual con cualquier familia de tesis distinta; la tacho. Sobreviven 1 y 2: la tesis aguanta.' }],
+      consejos: ['Si tu tesis no molesta a nadie concreto, sigue siendo tema.', 'Los chistes de tesis discuten con la realidad, no decoran el tema.'],
+      criterios: ['\u00bfCada tesis tiene verbo, bando y alguien real que la discutiría?', '\u00bfAl menos dos chistes sobreviven al test del tachado?'] },
+    { id: 'm21-costumbre', titulo: 'B · Costumbre o actualidad: el calendario de mi material',
+      objetivo: 'Clasificar tu material por calendario y decidir conscientemente tu mezcla.',
+      duracion: '20–30 min',
+      consigna: `<p>Lista diez piezas tuyas (chistes, bits, ideas). Clasifica cada una: costumbre (funcionará igual en cinco años), actualidad (caduca en meses) o mixta. Para las de actualidad anota su fecha de caducidad estimada y qué haría falta para renovarlas. Después decide tu calendario: ¿columna costumbrista con apertura renovable, hora de actualidad con mantenimiento continuo, o costumbrismo puro? Escribe la decisión y la regla de mantenimiento que se deriva (cuánto material nuevo por mes).</p>`,
+      fields: [
+        { key: 'clasificacion', label: 'Las diez piezas clasificadas (costumbre / actualidad / mixta + caducidad)', ph: '', tall: true },
+        { key: 'decision', label: 'Mi calendario y su regla de mantenimiento', ph: '', tall: true }
+      ],
+      ejemplo: [{ label: 'Muestra (inventada para este curso)', text: 'Costumbre (7): sobremesa, grupos de WhatsApp, dentista, compras de Navidad, ascensores, el tío de los remates, la siesta del domingo.\nActualidad (2): la app del banco que me bloquea por seguridad (caduca cuando cambien la app; renovable cambiando el nombre del obstáculo), las llamadas de ofertas.\nMixta (1): los aniversarios en redes.\nDecisión: columna costumbrista; la actualidad solo como apertura renovable, 30 minutos el primer domingo de cada mes.' }],
+      consejos: ['Una pieza de actualidad sin fecha de caducidad escrita es una pieza olvidada que volverá a morder.', 'El material mixto es oro: caduca a medias y se renueva con una frase.'],
+      criterios: ['\u00bfLas diez piezas están clasificadas con caducidad realista?', '\u00bfLa decisión de calendario incluye una regla de mantenimiento concreta?'] }
+  ],
+  resultado: 'Tres temas convertidos en tesis discutibles con chistes que las defienden, una tesis elegida que sobrevive al test del tachado, y tu calendario decidido (costumbre, actualidad o mezcla) con una regla de mantenimiento por escrito. Tu monólogo pasa de lista de chistes a punto de vista con chistes dentro.'
+},
+
+{
+  id: 'm22',
+  slug: 'historia-standup',
+  num: '22',
+  titulo: 'Una pequeña historia del stand-up',
+  sub: 'Del vodevil a la comedia 2.0: un siglo de gente haciendo reír de pie, contado para usarlo, no para memorizarlo.',
+  objetivo: 'Recorrer las cinco etapas de la historia del stand-up (el programa de escritura de monólogos cómicos de Pepe Macías, Fundación SGAE, ver bibliografía) y entrenar con un ejercicio práctico por época: reír sin palabras, pasar del diálogo al monólogo, la comedia comprometida, el sinsentido y los límites de lo decible.',
+  comoUsarlo: 'Este módulo se puede leer como contexto o trabajar como entrenamiento: cada época incluye su ejercicio práctico original. No es historia para citar en escena; es historia para entender de dónde viene cada herramienta que ya usas sin saberlo.',
+
+  secciones: [
+    { t: 'El principio: vodevil y contar sin palabras (Chaplin contra Keaton)', h: `
+      <p>El stand-up no nace del micrófono: nace del vodevil, el teatro de variedades donde cada número tenía que ganarse a una sala ruidosa en pocos minutos. De ahí vienen dos tradiciones que aún conviven: el cómico que <strong>habla</strong> (la anécdota, el chiste de estructura) y el cómico que <strong>hace</strong> (el gag físico, la pantomima). El cine mudo llevó la segunda al extremo: Charles Chaplin construía la escena para que el público supiera lo que el personaje siente, mientras Buster Keaton mantenía la cara imperturbable dentro de un mundo que se derrumbaba — dos maneras opuestas y complementarias de gestionar la distancia entre el personaje y el desastre.</p>
+      <p>Lo que queda para ti: la risa sin palabras existe y se entrena. El cuerpo narra antes de que la boca abra (módulo 16), y un gag físico bien construido se entiende en cualquier idioma y en cualquier década.</p>` },
+    { t: 'Los clásicos: ritmo, screwball y sitcom (Plauto incluido)', h: `
+      <p>La comedia clásica de Hollywood — el screwball de los años treinta y cuarenta, la esgrima verbal de Ernst Lubitsch, la construcción quirúrgica de Billy Wilder — fijó el modelo del diálogo como combate: dos personajes con intenciones opuestas intercambiando frases a velocidad de duelo. Y el modelo es más viejo de lo que parece: la comedia de situación desciende directamente de Plauto — personajes arquetípicos, equívocos acumulados y un final que lo ordena todo.</p>
+      <p>Lo que queda para ti: el ritmo es estructural, no decorativo. Y la sitcom enseña la mecánica del personaje recurrente: un carácter fijo que reacciona siempre igual ante situaciones distintas. Esa fórmula (personaje fijo + situaciones cambiantes) es la misma de tu persona escénica (módulo 06).</p>` },
+    { t: 'La nueva comedia: de Allen a Pryor pasando por Lenny y Carlin', h: `
+      <p>En los años sesenta y setenta, el stand-up dejó de ser un número de variedades y se convirtió en un punto de vista. Lenny Bruce habló de lo que no se hablaba y pagó el precio legal; George Carlin convirtió la rabia en arquitectura verbal; Richard Pryor puso su vida entera — con sus heridas — sobre el escenario. En paralelo, Woody Allen demostró que el neurótico urbano también es material de primera. La fórmula del período la resume la ecuación clásica de los talleres: comedia es tragedia más tiempo — la pregunta es cuánto tiempo.</p>
+      <p>Lo que queda para ti: los temas políticos, raciales y de humor sexual no son temas prohibidos; son temas donde el blanco correcto y la distancia (módulo 12) importan el doble. Y la ecuación «tragedia más tiempo» es literal: el mismo hecho, contado demasiado pronto, duele; contado con la distancia justa, ríe (el raye del módulo 01 es exactamente eso).</p>` },
+    { t: 'El off comedy: el absurdo como crítica (Andy Kaufman y Gila)', h: `
+      <p>Fuera del circuito comercial nació una comedia que no pedía risa inmediata: el absurdo como forma de crítica. Andy Kaufman defendía personajes que no sabías si eran reales y convertía la incomodidad del público en el espectáculo; Miguel Gila hacía lo propio desde la llamada de teléfono más famosa de España: ¿es el enemigo? La tradición del naturalismo surrealista — explicar lo imposible con todo el detalle de lo cotidiano — sigue viva en buena parte del alternative comedy inglés y en media escena actual.</p>
+      <p>Lo que queda para ti: la risa no siempre llega en el momento exacto. Un bit sinsentido bien construido sostiene la tensión y paga tarde; el público que confía en ti te concede una lógica interna aunque todavía no la entienda.</p>` },
+    { t: 'La nueva comedia 2.0: el humor inglés, USA contraataca y lo políticamente incorrecto', h: `
+      <p>Los años 2000 reordenaron el mapa. El humor inglés (Ricky Gervais, Little Britain) trajo la vergüenza como motor y la incomodidad sostenida como forma; USA contraatacó con series de autor (Larry David y la conversación imposible, Louis C.K. y el monólogo como confesión incómoda). En paralelo, el debate sobre lo políticamente incorrecto — qué se puede decir, quién puede decirlo y qué pasa cuando el público cambia — se volvió parte del oficio, no un apéndice.</p>
+      <p>Lo que queda para ti: el test del tiempo (curso de Denny Horror, ver bibliografía) — antes de defender un chiste incómodo, pregúntate si sobrevivirá al público de dentro de diez años. Y la regla del blanco correcto: poder, no vulnerabilidad (módulo 12).</p>` }
+  ],
+
+  ejercicios: [
+    { id: 'm22-sinpalabras', titulo: 'A · Hacer reír sin palabras',
+      objetivo: 'Construir un gag físico de treinta segundos legible sin una sola palabra (vodevil, Chaplin y Keaton).',
+      duracion: '25–35 min',
+      consigna: `<p>Elige una tarea doméstica concreta (abrir un paquete, hacer la cama, encontrar las llaves) y escribe su guion de acción: paso a paso, sin palabras, con un solo desastre lógico (algo va mal de forma progresiva y el personaje intenta resolverlo con más de lo mismo). Decide tu escuela: Chaplin (el público sabe lo que sientes) o Keaton (tú no sabes nada y el mundo se derrumba). Grábalo en vídeo sin sonido y pásalo a tres personas: si describen el desastre sin que se los digas, funciona.</p>`,
+      fields: [
+        { key: 'gag', label: 'El guion de acción del gag (paso a paso, sin palabras)', ph: '', tall: true },
+        { key: 'escuela', label: 'Mi escuela y por qué: Chaplin o Keaton', ph: '', tall: true },
+        { key: 'test', label: 'Resultado del test de las tres personas', ph: '', tall: true }
+      ],
+      ejemplo: [{ label: 'Muestra (inventada para este curso)', text: 'Tarea: abrir un paquete con cuchillo de cocina.\nGag: corta la cinta (1), abre la caja (2), la espuma de dentro salta (3), pelea con la espuma (4), la espuma gana (5), usa un cuchillo más grande (6), la caja gana (7), se sienta sobre la caja (8), llamada al vendedor: «¿se abre solo?» (9).\nEscuela: Keaton — cara seria, el mundo incrementa.\nTest: dos de tres dijeron «la caja manda»; el tercero dijo «la espuma está viva». Aprobado.' }],
+      consejos: ['Un desastre que escala es más gracioso que cinco desastres distintos.', 'El plano importa: grábalo de cuerpo entero o el gag no existe.'],
+      criterios: ['\u00bfEl guion es ejecutable sin una palabra?', '\u00bfEl desastre escala en vez de repetirse?', '\u00bfDos de tres testigos describen el gag?'] },
+    { id: 'm22-dialogo', titulo: 'B · Del diálogo al monólogo',
+      objetivo: 'Convertir una escena de diálogo clásica (screwball o sitcom) en un monólogo en primera persona.',
+      duracion: '30–40 min',
+      consigna: `<p>Coge una escena de diálogo cómico que admires (una sitcom, una película clásica) y extrae su esqueleto: quién quiere qué, quién se opone, dónde está la escalada. Reescríbela como monólogo en primera persona: tú haces a los dos personajes (act-out, módulo 05), la escalada sobrevive y el remate cierra. Reglas: ningún diálogo narrado («y entonces él dijo» no vale salvo en act-out) y la escena debe acabar con una conclusión tuya — qué aprendiste de forma absurda.</p>`,
+      fields: [
+        { key: 'escena', label: 'La escena elegida y su esqueleto (quién quiere qué, oposición, escalada)', ph: '', tall: true },
+        { key: 'monologo', label: 'Tu monólogo en primera persona', ph: '', tall: true },
+        { key: 'cierre', label: 'La conclusión absurda (qué aprendí)', ph: '', tall: true }
+      ],
+      ejemplo: [{ label: 'Muestra (inventada para este curso)', text: 'Escena elegida: discusión de pareja sobre quién dejó abierta la nevera (sitcom genérica). Esqueleto: ella quiere una confesión; él quiere sobrevivir; escalada por evidencias (las huellas en el bote de pepinillos).\nMonólogo: «Mi pareja y yo tenemos el sistema forense más avanzado del barrio…» — los dos personajes en act-out, la escalada de evidencias intacta.\nCierre: «Aprendí que en esta casa la verdad se sabe, pero el bote de pepinillos pesa más.»' }],
+      consejos: ['La escalada del diálogo original es la parte que mejor sobrevive al trasplante: consérvala entera.', 'Si el monólogo necesita a los dos personajes en cada frase, es una obra de teatro: deja respirar tu versión.'],
+      criterios: ['\u00bfEl esqueleto está escrito aparte, antes de la reescritura?', '\u00bfLa escalada original sobrevive y hay conclusión en primera persona?'] },
+    { id: 'm22-comprometida', titulo: 'C · La comedia comprometida',
+      objetivo: 'Escribir un mini bit con un tema serio y un blanco correcto (poder, no vulnerabilidad).',
+      duracion: '30–40 min',
+      consigna: `<p>Elige un tema que te importe de verdad (algo político, social o de tu vida que te enfada). Escribe un bit de un minuto con las reglas del período de la nueva comedia: tu punto de vista explícito (módulo 21), el blanco del chiste es el poder o el sistema — nunca el más vulnerable de la escena — y la distancia justa: «tragedia más tiempo», tu tiempo medido. Si el tema duele todavía, dilo dentro del bit: la honestidad también es estructura.</p>`,
+      fields: [
+        { key: 'tema', label: 'El tema serio y por qué te importa', ph: '', tall: true },
+        { key: 'blanco', label: 'El blanco del bit (poder o sistema) y la distancia elegida', ph: '', tall: true },
+        { key: 'bit', label: 'El bit de un minuto', ph: '', tall: true }
+      ],
+      ejemplo: [{ label: 'Muestra (inventada para este curso)', text: 'Tema: los alquileres. Por qué: llevo tres mudanzas en dos años y ya mudo con método.\nBlanco: el mercado y sus fotos de «luminoso». Distancia: seis años (la primera no me ríe todavía; la última sí).\nBit: «Buscaba piso y "luminoso" significa que la luz entra: por el agujero del techo. El agente me dijo "se respira tranquilidad". Sí: nadie ha vivido nunca aquí.»' }],
+      consejos: ['Si tu blanco es un colectivo y no un sistema, reescribe: el sistema siempre da más juego y menos daño.', 'La rabia sostiene el bit solo si la estructura la ordena: enfadarse no es un mecanismo.'],
+      criterios: ['\u00bfEl blanco es poder o sistema, no vulnerabilidad?', '\u00bfLa distancia está medida y dicha dentro del bit?'] },
+    { id: 'm22-sinsentido', titulo: 'D · El sinsentido de la risa',
+      objetivo: 'Construir un bit absurdo con lógica interna completa (off comedy: Kaufman y Gila).',
+      duracion: '25–35 min',
+      consigna: `<p>Inventa una premisa imposible y trátala con naturalismo total: una llamada a un servicio imposible (la línea de atención al cliente del destino, el soporte técnico del tiempo), un trámite absurdo llevado con papeles serios, una queja formal por algo que no existe. Reglas del naturalismo surrealista: ningún guiño al público («esto es una locura, ¿verdad?» está prohibido), la lógica interna se respeta de principio a fin y los detalles son de lo cotidiano (horarios, tasas, música de espera).</p>`,
+      fields: [
+        { key: 'premisa', label: 'La premisa imposible', ph: '', tall: true },
+        { key: 'bit', label: 'El bit con naturalismo total (sin guiños)', ph: '', tall: true },
+        { key: 'logica', label: 'Las reglas de mi lógica interna (por qué todo funciona dentro del bit)', ph: '', tall: true }
+      ],
+      ejemplo: [{ label: 'Muestra (inventada para este curso)', text: 'Premisa: la línea de atención al cliente del lunes.\nBit: «Llamé al lunes para reclamar. Me dijo que los lunes no atendemos llamadas de nadie sin cita previa. Pedí cita y me dijo que las citas de lunes se dan los martes, pero solo por la mañana, cuando el lunes no está.»\nLógica interna: el lunes es una persona con horario de oficina; nadie lo admite y todo funciona con papeles.' }],
+      consejos: ['La música de espera y los horarios son el uniforme del absurdo: cuanta más burocracia, más naturalismo.', 'Si te ríes de tu propia premisa en escena, el bit muere: el uniforme del sinsentido es la cara seria.'],
+      criterios: ['\u00bfNo hay ningún guiño al público?', '\u00bfLa lógica interna se respeta hasta el final?'] },
+    { id: 'm22-limites', titulo: 'E · ¿De qué no nos podemos reír?',
+      objetivo: 'Escribir tu criterio personal de límites y probarlo con tres casos reales.',
+      duracion: '25–35 min',
+      consigna: `<p>A partir de la etapa 2.0 (lo políticamente incorrecto como parte del oficio), escribe tu criterio: tres preguntas que le harías a cualquier chiste tuyo antes de defenderlo (por ejemplo: ¿quién paga el precio del chiste?, ¿seguiría siendo verdad en diez años?, ¿lo contaría igual delante de quien aparece en él?). Después pruébalo con tres chistes: uno tuyo que dudaste, uno ajeno que te incomodó y uno que hoy te parecería distinto que hace cinco años. Escribe el veredicto de cada uno con tu criterio — no con el de la moda ni el del miedo.</p>`,
+      fields: [
+        { key: 'criterio', label: 'Mis tres preguntas de límite', ph: '', tall: true },
+        { key: 'casos', label: 'Los tres casos probados y sus veredictos', ph: '', tall: true },
+        { key: 'decision', label: 'Qué haré con lo que no pasó el filtro (reescribir, retirar, reformular)', ph: '', tall: true }
+      ],
+      ejemplo: [{ label: 'Muestra (inventada para este curso)', text: 'Criterio: 1) ¿quién paga el chiste (yo, un sistema o el más débil de la escena)? 2) ¿sigue siendo verdad con el público que no eligió venir? 3) ¿lo cuento igual si aparece la persona que aparece en él?\nCasos: mi chiste del gimnasio (pago yo: pasa); un chiste ajeno sobre despidos (paga el despedido: no pasa, pero el sistema sí puede); un chiste mío de 2021 sobre mascarillas (deja de ser verdad: reformular como época).\nDecisión: el de despidos lo reescribo con el sistema como blanco; el de mascarillas se jubila con honores.' }],
+      consejos: ['Un criterio escrito sobrevive al nervio del mic; los reflejos de sala, no.', 'Lo que no pasa el filtro no siempre se retira: a veces solo necesita cambiar de blanco.'],
+      criterios: ['\u00bfLas tres preguntas son tuyas (no copiadas del miedo ni de la moda)?', '\u00bfCada caso tiene veredicto y decisión concreta?'] }
+  ],
+  resultado: 'Un gag mudo que pasa el test de las tres personas, una escena clásica convertida en monólogo con su escalada intacta, un bit comprometido con blanco correcto y distancia medida, un bit de naturalismo surrealista sin guiños, y tu criterio escrito de límites probado con tres casos reales. La historia del stand-up deja de ser museo y pasa a ser caja de herramientas.'
 }
 );
-
 </script>
 <script>
 /* ============================================================
@@ -5302,7 +5614,6 @@ window.DATA.sesiones = [
   siguiente: 'Actúa. Anota justo después. Reescribe. Y vuelve a empezar: la sesión 1, un mes después, con mejor material.'
 }
 ];
-
 </script>
 <script>
 /* ============================================================
@@ -5823,9 +6134,95 @@ window.DATA.creatividad = [
   ejemplo:'1. No puedo empezar un libro si la página 7 tiene errata. Justificación: «Un libro con errata en la 7 no te va a cuidar después.» / 2. Compro el pan a diario aunque se seque. Justificación: «El pan de ayer es otra persona, y no me fío de él.» / 3. guardo cables de aparatos que ya no tengo. Justificación: «Por si el aparato vuelve, no encontrar su cable sería crueldad innecesaria.»',
   variantes:['Los absurdos de tu familia, contados como tradiciones nacionales.','El absurdo invertido: algo racional que haces y parecería absurdo si lo explicaras.','Convierte el absurdo más fuerte en premisa de módulo 04 y escribe el chiste completo.'],
   consejos:['La justificación en voz alta con cara seria ES el mecanismo del chiste: si la escribes, ya tienes el remate.','Etiqueta las entradas con el tema: el catálogo se filtra y reutiliza después.'],
-  fields:[{key:'ocho',label:'Ocho absurdos (regla + justificación con cara seria)',ph:'',tall:true},{key:'fuerte',label:'El absurdo más fuerte convertido en premisa',ph:'',tall:true}] }
-];
+  fields:[{key:'ocho',label:'Ocho absurdos (regla + justificación con cara seria)',ph:'',tall:true},{key:'fuerte',label:'El absurdo más fuerte convertido en premisa',ph:'',tall:true}] },
+{ id:'c63', titulo:'El cuaderno de la réplica tardía', cat:'Vida diaria', nivel:'Principiante', duracion:'5 min/día',
+  explicacion:'El primer ejercicio del humor diario (escuela de los cuadernos de répartie, ver bibliografía: ejercicios para desarrollar el humor): la réplica buena siempre llega tarde. En vez de lamentarlo, se cosecha. Este cuaderno convierte cada conversación perdida en material: lo que dijiste, lo que debiste decir y por qué la versión tardía es mejor. En dos semanas tienes un archivo de remates y, sobre todo, la cabeza entrenada a buscar el ángulo en el momento.',
+  consigna:'Cada noche, durante una semana, escribe una réplica tardía del día: la situación en una línea, lo que dijiste de verdad, y la réplica que se te ocurre ahora (la buena). La réplica buena debe ser más corta y más injusta con el contrario que la original. El séptimo día, elige la mejor y conviértela en un chiste de dos líneas con premisa.',
+  ejemplo:'Situación: mi tío me explicó su teoría del betting en bodas. Lo que dije: «ya, claro». Réplica tardía: «el único sistema de apuestas donde el que pierde siempre es el que escucha». Séptimo día, chiste: «Mi tío apuesta en todo: bodas, lluvia, penaltis. Lleva veinte años perdiendo dinero y afliciones: las dos cosas se las apostó a la familia.»',
+  variantes:['Hazlo con una conversación de trabajo: la réplica tardía del jefe.','Versión pareja: dos alumnos se cuentan su réplica tardía y votan la mejor.','Convierte tres réplicas tardías del mismo enemigo (tu cuñado, el sistema) en un mini bit.'],
+  consejos:['La réplica tardía gana por concisión: si necesita contexto, no es réplica.','No la uses en la próxima cena: es material, no venganza.'],
+  fields:[{key:'semana',label:'Las siete réplicas tardías (situación / lo que dije / la buena)',ph:'',tall:true},{key:'chiste',label:'El chiste del séptimo día',ph:'',tall:true}] },
 
+{ id:'c64', titulo:'La regla de las tres reformulaciones', cat:'Reescritura', nivel:'Intermedio', duracion:'12 min',
+  explicacion:'Ejercicio clásico de los talleres de escritura con humor (ver bibliografía: 10 ejercicios para desarrollar tu humor): obligar a la misma idea a decirse de tres maneras distintas. La primera versión es casi siempre la obvia; la segunda borra lo accesorio; la tercera encuentra el ángulo que no habías visto. Entrena el músculo más rentable del oficio: la reescritura sin piedad (módulo 08).',
+  consigna:'Toma un chiste o una idea tuya que te guste "más o menos". Reescríbela tres veces con una regla cada vez: 1) la mitad de palabras; 2) cambiando de quién es el problema; 3) contada en futuro («lo que me pasará si sigo así»). Lee las cuatro versiones en voz alta y marca la que suena más a ti. La elegida casi nunca es la original.',
+  ejemplo:'Original: «Mi gimnasio me felicita por mi constancia. He ido cuatro veces este año.»\nMitad de palabras: «Mi gimnasio me felicita por ir: cuatro veces este año.»\nOtro culpable: «No es que falte al gimnasio: es que el gimnasio no me busca.»\nFuturo: «Dentro de diez años mi gimnasio me escribirá un diploma: por fidelidad a distancia.»\nMarcada: la del futuro. Sonaba a mí.',
+  variantes:['La misma idea en registro formal y en registro de barra.','Tres versiones, pero solo con preguntas (ninguna frase declarativa).','Aplica las tres reglas al peor chiste de tu cuaderno: entrena mejor.'],
+  consejos:['La primera versión miente: no es "tu voz", es tu primer borrador.','Si la tercera versión te sorprende, es la buena: la sorpresa propia es el mejor termómetro.'],
+  fields:[{key:'versiones',label:'Original + las tres reformulaciones',ph:'',tall:true},{key:'elegida',label:'La marcada y por qué',ph:'',tall:true}] },
+
+{ id:'c65', titulo:'El radar de los diez minutos', cat:'Vida diaria', nivel:'Principiante', duracion:'10 min/día',
+  explicacion:'La observación cotidiana (módulo 01, mecanismo 19) no se hace en el escenario: se hace andando. Este ejercicio, adaptado de los consejos de observación de los manuales de humor (ver bibliografía), instala un radar diario de diez minutos: un tramo de tu rutina donde solo miras. El objetivo no es escribir chistes: es acumular hechos exactos. Los chistes llegan después, solos, cuando el archivo está lleno.',
+  consigna:'Elige un tramo diario fijo (el trayecto, la cola del supermercado, la sobremesa). Durante una semana, dedica diez minutos a anotar tres cosas exactas que hayas visto u oído: una frase literal dicha por alguien, un objeto fuera de su sitio y un comportamiento repetido que nadie nombra. Sin opinión todavía: hechos. El séptimo día, relee las 21 notas y marca las tres que podrían ser de alguien más: esas son las universales.',
+  ejemplo:'Frases literales: «tú también, gracias» (contestando al cajero que dijo «que lo pases bien»). Objeto fuera de sitio: un calcetín en la zona de frutas. Comportamiento sin nombre: la gente que sube el volumen del móvil en el ascensor como si el viaje fuera suyo.\nUniversales marcadas: las tres. La del ascensor ya tiene bit.',
+  variantes:['Haz el radar en un sitio nuevo cada día (la regla de lo local: ejercicio c61).','Versión sonora: solo frases oídas, siete por día.','Dale la vuelta: busca en tus propias notas de la semana qué comportamiento TUYO habría captado el radar de otro.'],
+  consejos:['El radar escribe, no juzga: la opinión la pones el séptimo día.','Si un día no ves nada, es que mirabas el móvil: nota también eso, cuenta.'],
+  fields:[{key:'notas',label:'Las 21 notas de la semana (frase / objeto / comportamiento)',ph:'',tall:true},{key:'universales',label:'Las tres universales marcadas',ph:'',tall:true}] },
+
+{ id:'c66', titulo:'El cumplido imposible', cat:'Asociaciones improbables', nivel:'Principiante', duracion:'8 min',
+  explicacion:'Ejercicio de socialización cómica de los manuales de humor en francés (ver bibliografía: complimenter de manière originale): decir algo amable de forma tan inesperada que la sorpresa hace el resto. Entrena la asociación improbable (módulo 03) con regla de seguridad incorporada: el blanco es siempre el otro, pero solo para darle. Es el ejercicio más social del laboratorio: se ensaya solo y se gasta en la calle.',
+  consigna:'Escribe diez cumplidos imposibles sobre personas que te caen bien: el cumplido debe ser sincero en el fondo y absurdo en la forma (comparar a alguien con algo improbable que lo retrate). Reglas: nada de apariencia física, nada que no dirías delante de su madre, y la comparación debe ser específica de esa persona. Marca el mejor: problo en la próxima ocasión real.',
+  ejemplo:'«Tienes la puntualidad de un tren que no existe: siempre llegas, nadie sabe de dónde.» / «Eres la única persona que hace las listas de la compra con arco narrativo.» / «Escucharte es como un manual de instrucciones escrito por alguien que de verdad quiere que funcione.»',
+  variantes:['Versión enemigos: el cumplido imposible para alguien que te cae regular (más difícil, más honesto).','Cumplidos imposibles a objetos de tu casa (entrenamiento sin riesgo).','Hazlo en pareja: cada uno escribe cinco para el otro, se leen y se quedan los que son verdad.'],
+  consejos:['El cumplido imposible falla si explica: se dice y se cambia de tema.','Si dudas entre dos, elige el más específico: lo genérico no retrata.'],
+  fields:[{key:'diez',label:'Los diez cumplidos imposibles',ph:'',tall:true},{key:'elegido',label:'El elegido y a quién se lo vas a decir',ph:'',tall:true}] },
+
+{ id:'c67', titulo:'El ping-pong verbal', cat:'A dos', nivel:'Intermedio', duracion:'15 min',
+  explicacion:'Ejercicio de impro a dos (tradición del sí, y… del módulo 11 y de los juegos de asociación rápida, ver bibliografía): dos personas construyen una escena a base de frases alternas de una sola línea, cada una aceptando lo que dijo la anterior y añadiendo una pieza más absurda pero coherente. Entrena lo que más se echa en falta en escena: escuchar de verdad y construir sobre lo del otro en vez de sobre lo que tenías pensado.',
+  consigna:'Con una pareja (o con el cuaderno alternando manos si estás solo), elegid una situación banal (una tienda, una espera, una cita con el casero). Alternad frases de una línea durante 20 turnos: regla 1, no se niega nada de lo dicho; regla 2, cada frase añade un elemento nuevo; regla 3, el que repite un elemento anterior paga una penalización (se cambia de situación). Al terminar, cada uno escribe el mejor momento de la escena y por qué funcionó.',
+  ejemplo:'A: «Bienvenida a la única tienda del mundo que solo vende tapacubos.»\nB: «¿Tienen en color arrepentimiento?»\nA: «Se nos acabó la semana pasada: la gente lo usa demasiado.»\nB: «Entonces me llevo dos de duda, para regalo.»',
+  variantes:['Ping-pong a tres: el tercero apunta los elementos y hace de árbitro de repeticiones.','Versión telefónica: la escena es una llamada de atención al cliente (ejercicio m22-sinsentido).','Solo: alterna las dos voces por escrito, 20 líneas, sin corregir la anterior.'],
+  consejos:['Escuchar es el 80 % del juego: si preparas tu frase mientras el otro habla, ya perdiste el turno.','La escalada funciona por suma, no por contraste: sube la apuesta de lo que hay, no cambies de mundo.'],
+  fields:[{key:'escena',label:'La escena (20 turnos)',ph:'',tall:true},{key:'momento',label:'El mejor momento de cada uno y por qué funcionó',ph:'',tall:true}] },
+
+{ id:'c68', titulo:'El titular como remate', cat:'Minería de prensa', nivel:'Intermedio', duracion:'15 min',
+  explicacion:'De la lección de formatear chistes de la Llama School (ver bibliografía): la estructura de noticia inversa. Aquí no usas la noticia como premisa (eso es el ejercicio c41): construyes el chiste al revés — primero el titular falso que sería el remate perfecto, después la historia que lo produce. El titular impone la economía: si tu historia no llega al titular, la historia sobra.',
+  consigna:'Escribe tres titulares falsos de tu vida con formato de periódico (substantivo + verbo + giro): «Hallan vivo al hombre que había ido a comprar pan en 2019». Elige el mejor y escribe la historia real (o creíble) que acaba en ese titular. La historia debe durar menos de un minuto y el titular cierra el bit literalmente.',
+  ejemplo:'Titular: «Localizado el adulto que entendía su contrato de alquiler». Historia: la firma del contrato con treinta páginas y la cláusula de la nevera. Cierre: el titular, dicho en voz alta con cara de teletipo.',
+  variantes:['Titulares de tu barrio: el informativo local de cosas que no saldrán en ningún telediario.','Versión sección deportes: tu semana con marcadores («yo 1 — mobiliario 3»).','Titular de línea 4: la noticia completa cabe en el titular y la historia es el comentario.'],
+  consejos:['El titular miente con estilo: si se lee como verdadero, no hay chiste; si se lee como imposible, tampoco.','La historia es el trayecto al titular: cada frase que no acerque al titular se corta.'],
+  fields:[{key:'titulares',label:'Los tres titulares falsos',ph:'',tall:true},{key:'historia',label:'La historia elegida (menos de un minuto)',ph:'',tall:true}] },
+
+{ id:'c69', titulo:'El informativo absurdo', cat:'Improvisación escrita', nivel:'Avanzado', duracion:'20 min',
+  explicacion:'De la lección de agrupar noticias (parodia de informativo, Llama School; la tradición de El Mundo Today y Pantomima Full, ver bibliografía): juntar varias noticias reales bajo un mismo criterio absurdo y presentarlas como boletín. El agrupamiento hace el chiste: dos noticias juntas son casualidad, cinco con el mismo tratamiento son una tesis. Es el ejercicio más completo del laboratorio: premisa, listas, misdirection y remate a la vez.',
+  consigna:'Recoge cinco noticias reales de esta semana (de cualquier medio). Elige un criterio absurdo que las agrupe (todas son decisiones de alguien que nunca fue a ese sitio, todas las firma la misma burocracia, todas se podrían resolver con un tiro de red). Escribe un boletín de 60 segundos: titular de apertura, las cinco noticias con el mismo tratamiento y cierre de locutor. El tratamiento absurdo debe ser el mismo para las cinco: es la repetición la que construye la parodia.',
+  ejemplo:'Criterio: noticias firmadas por nadie. Apertura: «Comienza el boletín de las decisiones que tomó alguien». 1) «El semáforo del barrio ahora dura 40 segundos: alguien lo decidió y no lo conoce ni su familia». 2) «El centro comercial prohíbe beber agua: no es una persona, es un acuerdo». Cierre: «Y mañana más, si alguien vuelve a decidir algo».',
+  variantes:['Boletín del futuro: las noticias de tu vida dentro de veinte años (mecanismo 31).','Boletín inverso: noticias reales presentadas con la seriedad con la que tu familia cuenta chismes.','Boletín de una sola noticia: la misma noticia en cinco formatos (nacional, local, deportivo, corazón, meteorológico).'],
+  consejos:['Si el criterio absurdo necesita explicarse, es que no agrupa: cambia de criterio, no de noticias.','El cierre de locutor es sagrado: la parodia muere sin desenlace de formato.'],
+  fields:[{key:'criterio',label:'El criterio absurdo que agrupa',ph:'',tall:true},{key:'boletin',label:'El boletín de 60 segundos',ph:'',tall:true}] },
+
+{ id:'c70', titulo:'¿Y si pasara algo más?', cat:'Historias absurdas', nivel:'Intermedio', duracion:'12 min',
+  explicacion:'Ejercicio de escalada narrativa: tomar un incidente real pequeño y preguntar, seis veces seguidas, «¿y si pasara algo más?». Cada respuesta debe ser una consecuencia lógica de la anterior (no un absurdo nuevo). Es el motor del cuento que se descontrola (la tradición del cuento absurdo de los manuales de escritura, ver bibliografía) y el mejor entrenamiento para la escalada de bits del módulo 05: el público no ríe del absurdo, ríe de la lógica que conduce al absurdo.',
+  consigna:'Escribe un incidente real tuyo en una línea (se atascó el ascensor, se acabó el papel higiénico, llegó un paquete equivocado). Después, seis «¿y si pasara algo más?» seguidos: cada uno acepta el anterior y sube la apuesta un grado, sin saltos. Al final, escribe la versión completa del incidente escalado en menos de 150 palabras. La gracia está en que la escalada parezca inevitable.',
+  ejemplo:'Incidente: llegó un paquete equivocado.\n1) ¿Y si pasara algo más? El paquete era para el anterior inquilino.\n2) … El anterior inquilino llevaba dos años sin recoger sus paquetes.\n3) … Ahora hay siete.\n4) … Los vecinos empezaron a intercambiárselos entre ellos.\n5) … El portal ya tiene un comité de paquetes con acta.\n6) … Y yo soy el secretario, por casa.\nVersión completa: el relato de cómo llegué a ser secretario de un comité de paquetes fantasma.',
+  variantes:['Hazlo con una decisión tuya (¿y si sigo así seis años más?): la escalada autobiográfica.','Escalada en negativo: seis «¿y si no hubiera pasado nada?» sobre un desastre.','La escalada en una sola frase: todas las respuestas separadas por comas, con el absurdo final al final.'],
+  consejos:['La escalada es una escalera, no un ascensor: cada peldaño se apoya en el anterior.','Si un «¿y si…?» cambia de mundo, baja un peldaño y busca el grado siguiente del mismo mundo.'],
+  fields:[{key:'escalada',label:'El incidente + los seis «¿y si pasara algo más?»',ph:'',tall:true},{key:'version',label:'La versión completa (menos de 150 palabras)',ph:'',tall:true}] },
+
+{ id:'c71', titulo:'La analogía por contraposición', cat:'Comparaciones', nivel:'Avanzado', duracion:'12 min',
+  explicacion:'De la lección de la analogía de la Llama School (ver bibliografía): la analogía más potente no compara dos cosas parecidas, sino dos cosas que comparten estructura y se contradicen en todo lo demás («mi jefe gestiona el equipo como yo gestiono el frigorífico: con fe y sin abrirlo»). Entrena la comparación por contraposición: encontrar el par que nadie habría unido y demostrar que la estructura es la misma. Requiere el mecanismo 33 del curso (comparación) llevado al grado 2.',
+  consigna:'Elige un área seria de tu vida (trabajo, familia, dinero). Escribe tres analogías por contraposición: A funciona como B, donde A y B no comparten absolutamente nada aparente (el ayuntamiento y tu grupo de WhatsApp; tu escuela y un software antiguo; el matrimonio y una suscripción). Cada analogía debe desarrollar la estructura con dos o tres puntos concretos (no solo el titular) y acabar en una frase de juicio. Marca la que suene más a ti.',
+  ejemplo:'«Mi banco me trata como trato yo a las plantas: con buenas intenciones, avisos que no leo y la certeza de que si algo muere fue por el clima.» — Estructura compartida: cuidado pasivo + culpa externa. Juicio: «y como con las plantas, el problema no es el abono: es que no hay nadie en casa».',
+  variantes:['La analogía invertida: dos cosas idénticas por fuera y opuestas por dentro.','Contraposición de épocas: tu oficio explicado con la estructura de otro siglo.','Hazlo en versión doméstica: explica una relación tuya con la estructura de un electrodoméstico.'],
+  consejos:['La estructura compartida se demuestra, no se declara: dos puntos concretos mínimo.','Si el público puede seguir la analogía sin que la expliques, has acertado el par.'],
+  fields:[{key:'analogias',label:'Las tres analogías por contraposición',ph:'',tall:true},{key:'elegida',label:'La marcada y por qué',ph:'',tall:true}] },
+
+{ id:'c72', titulo:'El silencio como herramienta', cat:'Escena', nivel:'Intermedio', duracion:'10 min',
+  explicacion:'De la lección del one-liner y recomendaciones de la Llama School (ver bibliografía): el silencio no es la ausencia del chiste, es parte de la mecánica. La pausa antes del remate crea la tensión; la pausa después del remate le da espacio a la risa; el silencio dentro del relato (mirar al público, no decir nada) es en sí un gag. Este ejercicio lo entrena por escrito: marcar las pausas como parte del texto, no como interpretación posterior.',
+  consigna:'Toma un bit tuyo de un minuto y márcalo como partitura de silencios: ⏸ antes del remate (segundos exactos), ⏸ después de cada remate (espacio de risa) y un silencio gag en medio del bit (dos segundos mirando al público, sin texto). Escribe al lado de cada marca qué gana ese silencio (tensión, espacio, gag). Después léelo en voz alta respetando las marcas y reajústalas: la marca que no gana nada, se quita.',
+  ejemplo:'«El gimnasio me mandó un correo de felicitación… ⏸(1 s)… por mi constancia. ⏸(espacio risa) He ido cuatro veces este año. Dos son a despedirme. ⏸gag (2 s, mirada al público) El gimnasio también me manda felicitaciones por navidad: son su forma de contar. ⏸(espacio)»',
+  variantes:['Partitura del silencio para un one-liner: dónde va la única pausa y cuánto dura.','Silencio de apertura: entra al escenario y aguanta tres segundos antes de hablar (ensájalo con cronómetro).','Versión grabada: grábate dos versiones, con y sin las marcas, y decide por escucha.'],
+  consejos:['La pausa pre-remate es corta: más de un segundo es una duda, no una tensión.','El silencio gag se usa una vez por bit: dos veces y el público espera que rescates tú.'],
+  fields:[{key:'partitura',label:'El bit con la partitura de silencios',ph:'',tall:true},{key:'ajustes',label:'Qué gana cada silencio y qué marcas quitaste',ph:'',tall:true}] },
+
+{ id:'c73', titulo:'Mi epitafio cómico', cat:'Escritura autobiográfica', nivel:'Intermedio', duracion:'15 min',
+  explicacion:'Ejercicio de mirada global de los manuales de humor personal (ver bibliografía: escribir tu propio elogio fúnebre en clave cómica): contar tu vida como si la contara otra persona, con cariño y con tus contradicciones visibles. Es el ejercicio más honesto del laboratorio: obliga a separar lo que haces de lo que eres, y de ahí salen las tesis del módulo 21 y la persona escénica del módulo 06. Se escribe una vez al año: la diferencia entre versiones es tu evolución real.',
+  consigna:'Escribe tu epitafio cómico en menos de 100 palabras: cómo te recordaría alguien que te quiere, con tus dos o tres contradicciones centrales visibles (lo que decías y lo que hacías), tu acto más absurdo y tu tesis vital en una frase con verbo. Reglas: nada de falsa modestia, nada de lista de logros, y el humor se permite solo si también es verdad. Léelo en voz alta: si te emociona y te ríes a la vez, está bien.',
+  ejemplo:'«Aquí yace alguien que defendió el descanso con la intensidad de quien nunca descansa. Decía odiar los grupos de familia y los administró siete años. Su acto más absurdo: compró un cuaderno para anotar que no tenía nada que anotar. Su tesis: la vida es un gimnasio pagado a destiempo — y aun así, lo visitaba.»',
+  variantes:['Versión tercer anno: el epitafio que escribirá tu peor enemigo cariñoso (cuidado con la crueldad: el blanco eres tú).','Epitafio de tu persona escénica (módulo 06): qué recordará el público, no tu familia.','Versión corta: el epitafio en un solo one-liner (mecanismo 21).'],
+  consejos:['Si no puedes reírte de una contradicción tuya aquí, tampoco podrás en escena: este es el lugar seguro.','El epitafio se guarda y se relee cada año: es el único ejercicio que mejora con la distancia.'],
+  fields:[{key:'epitafio',label:'Mi epitafio cómico (menos de 100 palabras)',ph:'',tall:true},{key:'tesis',label:'La tesis vital en una frase con verbo',ph:'',tall:true}] }
+];
 </script>
 <script>
 (function () {
@@ -5961,6 +6358,43 @@ window.DATA.creatividad = [
         { tema: 'Las siete edades → creatividad c56', nota: 'Inspirado en el ejercicio «les sept âges» listado en la biblioteca de ejercicios de Standup France.' }
       ]
     },
+deviensMarrant: {
+      intro: 'Deviens-marrant.fr (FR) publica ejercicios y métodos de humor en francés. Este taller usa su blog de ejercicios como inspiración pedagógica, igual que Standup France: cada adopción es una redacción original en español, integrada en la progresión del curso. Ningún texto, consigna ni ejemplo se ha copiado.',
+      fuentes: [
+        { titulo: '10 exercices pour développer ton humour (blog, índice de ejercicios diarios)', url: 'https://deviens-marrant.fr/blog/exercices-developper-humour/', inspira: ['m01-rutina', 'c63', 'c64', 'c65', 'c66', 'c73'] },
+        { titulo: 'Método del cuaderno de humor diario (réplica tardía, radar de observación)', url: 'https://deviens-marrant.fr/', inspira: ['c63', 'c65'] }
+      ]
+    },
+    lallamaSchool: {
+      intro: 'La Llama School (ES) publica cursos de comedia con temarios públicos (Las fórmulas del chiste con David Martos; monólogos con Tomàs Fuentes; tu voz con Esther Gimeno; iniciación con Denny Horror; monólogos cómicos con Martín Piñol; el primer show con David Arnau). Este taller no reproduce sus lecciones: usa los temarios como mapa de temas del oficio y redacta sus propias lecciones y ejercicios. Síntesis documentada de lo que aporta cada curso:',
+      cursos: [
+        { t: 'Las fórmulas del chiste, con David Martos', url: 'https://lallamaschool.com/curso-formulas-del-chiste/',
+          lecciones: ['La base del chiste: premisa y remate, planteamiento, nudo y desenlace, el timing en directo', 'Estructuras útiles: la comparación como motor, sacar un chiste de cualquier objeto, la escala, el «qué será lo próximo»', 'El misdirection: qué es, el pullback and reveal, Anthony Jeselnik y el humor negro, los dos tipos (contexto y acción)', 'Los juegos de palabras: por qué tienen mala fama, dónde colocarlos, los tres tipos, ejemplos de televisión', 'Figuras retóricas (I): el calambur, el albur, la condensación, la paranomasia', 'Figuras retóricas (II): la antonomasia, el eufemismo, el disfemismo, el welerismo', 'La analogía: diferencia con la comparación, la analogía por contraposición', 'La contradicción: el oxímoron, la paradoja, el contraste entre lo que dices y lo que haces', 'Formatear chistes: el titular como remate, agrupar noticias, la parodia de informativo', 'El one-liner: cómicos del chiste corto, libros recomendados, el silencio como herramienta'] },
+        { t: 'Cómo escribir un monólogo, con Tomàs Fuentes', url: 'https://lallamaschool.com/como-escribir-un-monologo-con-tomas-fuentes/',
+          lecciones: ['La sorpresa y la estructura de tres actos', 'El chiste: setup y punch line, chiste frente a observación divertida', 'El tema y la tesis del monólogo', 'Por qué hace reír un buen monólogo: sorpresa, incongruencia, exageración, verdad, reconocimiento, callback, running gag, patetismo, cultura popular, acting, juegos de palabras', 'Consejos de escritura: lenguaje directo, palabras divertidas, el tipo de público', 'El brainstorming y la elección del tema', 'Costumbrismo y actualidad', 'El oficio de guionista: escribir y reescribir, trabajar en equipo'] },
+        { t: 'Cómo encontrar tu voz, con Esther Gimeno', url: 'https://lallamaschool.com/encontrar-tu-voz-stand-up-esther-gimeno/',
+          lecciones: ['Escribe sobre ti: si sufren contigo, gozarán más', 'Tu punto de vista y la opinión fuerte; original frente a genuino', 'Estructura del texto: presentarse o no, ordenar temas y chistes', 'Preparación para el bolo: reescribir, ensayar, tu comedy buddy, selección de material', 'Acting: actitud y ritmo, el monólogo como autoficción, estilo directo y gesto', 'Relación con el público: caer bien, aquí y ahora, improvisar con el público', 'Consejos finales: probar en bares, los públicos, la carretera'] },
+        { t: 'Cómo empezar a hacer stand-up, con Denny Horror', url: 'https://lallamaschool.com/curso-iniciacion-stand-up-denny-horror/',
+          lecciones: ['Primeros pasos e introducción al stand-up', 'Interpretación: técnica, personaje, delivery, limpieza', 'Estructura: el set, probar chistes, del open a la hora, el final', 'Cómo abrir tu show: objetivo, telonero, hablar del sitio, la apariencia', 'Subiendo al escenario: preparación, ensayo, el miedo, el público que habla, la hojita', 'Actuando: adaptar el show, humor negro y colectivos, el heckler, el plan B, bajarse del escenario', 'Lo que dices importa: el test del tiempo', 'El paso siguiente: crecer en el escenario, renovar el material, olvidar las reglas'] },
+        { t: 'Monólogos cómicos, con Martín Piñol', url: 'https://lallamaschool.com/curso-monologos-comicos/',
+          lecciones: ['Elegir el tema: de dónde salen las ideas, documentarse, los detalles', 'Encontrar tu voz: el quién y el cómo, chistes a medida, personajes, tono, obsesiones', 'Cómo escribir un chiste: estructura, la sorpresa, la expectativa', 'Técnicas (1): comparaciones, exageraciones, la regla del tres, juegos de palabras', 'Técnicas (2): running gag, ironía, parodia, observación, verdad, acting', 'Consejos: disciplina, ordenar el material, tensión dramática, escribir y reescribir', 'Técnicas de revisión: sinceridad con uno mismo, preguntas clave sobre el texto'] },
+        { t: 'Tu primer show de stand-up, diario de David Arnau', url: 'https://lallamaschool.com/tu-primer-show-stand-up/',
+          lecciones: ['¿Qué necesitas para tener una hora?', 'El criterio para elegir los bloques', 'Cómo ordenar los bloques', 'El ritmo en una hora', 'Hacer que los bloques se perciban compactos', 'Ensayar una hora antes del estreno', 'Últimos consejos de gente que ya lo hizo', 'Después de estrenar la hora'] }
+      ],
+      inspiraNota: 'Dónde aterriza en este taller: mecanismos 25 a 31 (misdirection, pullback, antonomasia, calambur, eufemismo, oxímoron, «qué será lo próximo»), módulo 21 (tema, tesis y punto de vista, costumbrismo y actualidad), módulo 18 (elegir y ordenar una hora, ensayo del estreno), módulo 14 (incidentes de sala) y módulo 16 (autoficción y cuarta pared), más los ejercicios c68, c69, c71 y c72 del laboratorio.'
+    },
+    fundacionSgae: {
+      intro: 'Escritura de monólogos cómicos — programa del curso de Pepe Macías (Fundación SGAE, Andalucía), PDF público. Es la fuente histórica de este taller en su parte de historia del stand-up: el módulo 22 sigue sus cinco etapas con redacción propia y ejercicios originales.',
+      pdf: 'https://s3.amazonaws.com/fundacion-sgae/formacion/andalucia/Escritura_de_Monologos_Pepe_Macias.pdf',
+      programa: [
+        '1. El principio — qué, de qué, por qué; escribir actuando o actuar escribiendo; los inicios del stand up y el vodevil; contar sin palabras: slapstick, Chaplin vs Keaton. Ejercicio: hacer reír sin palabras.',
+        '2. Los clásicos — lo complicado de lo simple; el ritmo; el screwball comedy (Lubitsch, Wilder); la comedia de situación desde Plauto. Ejercicio: del diálogo al monólogo.',
+        '3. La nueva comedia — el renacer; de Allen a Pryor pasando por Lenny y Carlin; comedia es tragedia más tiempo; temas políticos, raciales y humor sexual. Ejercicio: la comedia comprometida.',
+        '4. El off comedy — el absurdo como crítica; Andy Kaufman y Gila; el naturalismo del surrealismo. Ejercicio: el sinsentido de la risa.',
+        '5. La nueva comedia 2.0 — el nuevo humor inglés (Gervais, Little Britain); USA contraataca (Larry David, Louis C.K.); lo políticamente incorrecto. Ejercicio: ¿de qué no nos podemos reír?'
+      ],
+      inspiraNota: 'Dónde aterriza en este taller: el módulo 22 completo (cinco secciones y cinco ejercicios, uno por etapa).'
+    },
     comoEstaConstruido: {
       intro: 'Este taller no es un curso oficial de ninguno de los autores o sitios citados. Es una herramienta pedagógica original, construida a partir de conceptos ampliamente difundidos en la enseñanza del stand-up y de una didáctica propia. Esta sección explica, con transparencia, de dónde sale cada capa de contenido.',
       capas: [
@@ -5989,7 +6423,6 @@ window.DATA.creatividad = [
     }
   };
 })();
-
 </script>
 <script>
 /* ============================================================
@@ -6007,6 +6440,7 @@ window.EJ_SECCION = {
   'm01-detalle': [5],
   'm01-mina': [2, 6],
   'm01-raye': [7],
+  'm01-rutina': [8],
   /* m02 · Mirada cómica */
   'm02-cinco': [0],
   'm02-twiste': [0],
@@ -6081,6 +6515,7 @@ window.EJ_SECCION = {
   'm14-set5': [3],
   'm14-red': [0, 4],
   'm14-habito': [5],
+  'm14-incidentes': [6],
   /* m15 · Ritmo */
   'm15-anatomia': [1],
   'm15-beat': [0],
@@ -6090,6 +6525,7 @@ window.EJ_SECCION = {
   'm16-cuerpo': [0],
   'm16-grabacion': [1],
   'm16-silencios': [2],
+  'm16-autoficcion': [5],
   /* m17 · Vivir del stand-up */
   'm17-pitch': [0],
   'm17-mc': [1],
@@ -6101,6 +6537,8 @@ window.EJ_SECCION = {
   'm18-opener': [1],
   'm18-cierre': [2],
   'm18-bloques': [3],
+  'm18-hora': [5],
+  'm18-estreno': [6],
   /* m19 · Grabación */
   'm19-protocolo': [0],
   'm19-escucha': [1],
@@ -6112,7 +6550,6 @@ window.EJ_SECCION = {
   'm20-comparar': [1, 2],
   'm20-homenaje': [3]
 };
-
 </script>
 <script>
 /* Persistencia local: un único objeto de estado en localStorage ("sw:data").
@@ -7154,7 +7591,6 @@ window.EJ_SECCION = {
   window.STORE = store;
   window.EVAL_CRITERIOS = { o: 'Originalidad', c: 'Claridad', p: 'Potencial cómico', s: 'Sorpresa', d: 'Desarrollo', pe: 'Personalidad', n: 'Naturalidad oral' };
 })();
-
 </script>
 <script>
 /* Carrera de comediante: XP, niveles, logros, nivel de formación y misión semanal.
@@ -7291,7 +7727,6 @@ window.EJ_SECCION = {
     try { window.STORE.checkCarrera(); } catch (e) { /* el store aún no está listo: no pasa nada */ }
   }
 })();
-
 </script>
 <script>
 /* Motor de tarjetas de ejercicio, usado por curso, sesiones y creatividad.
@@ -7631,7 +8066,6 @@ window.EJ_SECCION = {
 
   window.RENDER = R;
 })();
-
 </script>
 <script>
 /* Vistas del curso: módulos, mecanismos, sesiones y bibliografía. */
@@ -7650,7 +8084,8 @@ window.EJ_SECCION = {
     { nombre: 'Fase I · Fundamentos', desc: 'De dónde sale el material y cómo se construye un chiste.', desde: 1, hasta: 4 },
     { nombre: 'Fase II · Escritura', desc: 'Bits, persona escénica, estilo y reescritura.', desde: 5, hasta: 8 },
     { nombre: 'Fase III · Escena', desc: 'Interpretación, sets, impro, especializaciones y circuito.', desde: 9, hasta: 13 },
-    { nombre: 'Fase IV · Carrera y oficio', desc: 'Ritmo, voz, vivir de esto, show completo y registro propio.', desde: 14, hasta: 99 }
+    { nombre: 'Fase IV · Carrera y oficio', desc: 'Ritmo, voz, vivir de esto, show completo, registro propio y maestros.', desde: 14, hasta: 20 },
+    { nombre: 'Fase V · Contexto y horizonte', desc: 'Tema, tesis y punto de vista, y una pequeña historia del stand-up.', desde: 21, hasta: 99 }
   ];
 
   function pctModulo(m) {
@@ -8121,6 +8556,21 @@ window.EJ_SECCION = {
       '<ul class="fuente-list">' + b.standupFrance.otros.map(function (o) {
         return '<li>' + o.tema + '<span class="muted"> — ' + o.nota + '</span></li>';
       }).join('') + '</ul></div></section>' +
+      '<section class="section"><h3>Deviens-marrant (FR) — inspiración pedagógica</h3><div class="section-body"><p>' + b.deviensMarrant.intro + '</p>' +
+      '<ul class="fuente-list">' + b.deviensMarrant.fuentes.map(function (f) {
+        return '<li><a href="' + f.url + '" target="_blank" rel="noopener noreferrer">' + UTIL.esc(f.titulo) + ' ↗</a>' +
+          (f.inspira ? '<span class="muted"> — inspiró: ' + f.inspira.join(', ') + '</span>' : '') + '</li>';
+      }).join('') + '</ul></div></section>' +
+      '<section class="section"><h3>La Llama School (ES) — cursos consultados</h3><div class="section-body"><p>' + b.lallamaSchool.intro + '</p>' +
+      b.lallamaSchool.cursos.map(function (c) {
+        return '<h4><a href="' + c.url + '" target="_blank" rel="noopener noreferrer">' + UTIL.esc(c.t) + ' ↗</a></h4>' +
+          '<ul class="fuente-list">' + c.lecciones.map(function (l) { return '<li>' + UTIL.esc(l) + '</li>'; }).join('') + '</ul>';
+      }).join('') +
+      '<p class="aviso">' + b.lallamaSchool.inspiraNota + '</p></div></section>' +
+      '<section class="section"><h3>Fundación SGAE — Escritura de monólogos cómicos (Pepe Macías)</h3><div class="section-body"><p>' + b.fundacionSgae.intro + '</p>' +
+      '<ol class="fuente-list">' + b.fundacionSgae.programa.map(function (t) { return '<li>' + UTIL.esc(t) + '</li>'; }).join('') + '</ol>' +
+      '<p><a href="' + b.fundacionSgae.pdf + '" target="_blank" rel="noopener noreferrer">Programa completo (PDF) ↗</a></p>' +
+      '<p class="aviso">' + b.fundacionSgae.inspiraNota + '</p></div></section>' +
       '<section class="section"><h3>Cómo está construido este curso</h3><div class="section-body"><p>' + b.comoEstaConstruido.intro + '</p>' +
       b.comoEstaConstruido.capas.map(function (c) { return '<h4>' + c.t + '</h4><p>' + c.h + '</p>'; }).join('') +
       '<p class="aviso">' + b.comoEstaConstruido.advertencia + '</p></div></section>';
@@ -8130,14 +8580,13 @@ window.EJ_SECCION = {
 
   window.COURSE = C;
 })();
-
 </script>
 <script>
 /* Glosario técnico del taller: términos de stand-up con definición breve,
    agrupados por categoría. Fuente de las definiciones: Judy Carter (The New
    Comedy Bible), Greg Dean (Step by Step to Stand-Up Comedy), Sally Holloway
    (The Serious Guide to Joke Writing), Kristof Micholt (Manual de Stand Up),
-   Ross Nihill (Do You Talk Funny) y el curso Referentes del Stand Up
+   David Nihill (Do You Talk Funny) y el curso Referentes del Stand Up
    (Pugliese/D'Agostino). Redacción original en español. */
 (function () {
   'use strict';
@@ -8156,7 +8605,7 @@ window.EJ_SECCION = {
     { cat: 'Escritura', t: 'Tag', def: 'Remate extra sobre la misma sorpresa: segunda, tercera aportación sobre el mismo chiste sin nuevo setup. Risa gratuita: ya pagaste el setup.' },
     { cat: 'Escritura', t: 'Topper', def: 'Último remate de una cadena de tags, el más fuerte o el más absurdo. Cerrar en el pico, no después.' },
     { cat: 'Escritura', t: 'Actitud', def: 'Emoción que atraviesa la premisa (enojado, asustado, enamorado, extrañado...). El curso de Pugliese: tópico → actitud → premisa. La actitud se ve antes que el chiste.' },
-    { cat: 'Escritura', t: 'Mecanismo', def: 'La operación que produce la sorpresa: exageración, ironía, absurdo, autodesprecio, mala fe, analogía... La lista de 24 del módulo 03 es tu caja de herramientas.' },
+    { cat: 'Escritura', t: 'Mecanismo', def: 'La operación que produce la sorpresa: exageración, ironía, absurdo, autodesprecio, misdirection, analogía... La lista de 31 del módulo 03 es tu caja de herramientas.' },
     { cat: 'Escritura', t: 'Regla de tres', def: 'Dos elementos normales y el tercero roto con el mecanismo. El cerebro espera el patrón; la risa vive en la ruptura.' },
     { cat: 'Escritura', t: 'Doble sentido', def: 'Palabra o frase con dos interpretaciones: el setup activa una, el remate revela la otra. Escribir el chiste evitando la palabra del segundo sentido en el setup.' },
     { cat: 'Escritura', t: 'Reverso', def: 'Cambio de eje: el chiste parece ir hacia A y aterriza en B por una relectura legítima de lo ya dicho (mecanismo del one liner).' },
@@ -8184,7 +8633,24 @@ window.EJ_SECCION = {
     { cat: 'Carrera', t: 'Racha', def: 'Días consecutivos de práctica registrada. Nihill: la consistencia diaria supera al talento esporádico; el hábito se protege bajando el listón, no rompiendo la cadena.' },
     { cat: 'Carrera', t: 'Reescritura', def: 'La escritura real: un chiste se mejora en la cuarta versión, no en la primera. El cuaderno de textos guarda versiones para comparar y restaurar (módulo 08).' },
     { cat: 'Carrera', t: 'Chuta emocional', def: 'Momento del set donde dejas caer la máscara: una frase honesta sobre por qué te importa ese tema. Eleva la comedia a algo memorable (módulo 12, dosificación).' },
-    { cat: 'Carrera', t: 'Densidad de risa', def: 'Risas por minuto del material. Métrica honesta para decidir qué entra en un showcase: mejor 5 minutos densos que 10 con baches.' }
+    { cat: 'Carrera', t: 'Densidad de risa', def: 'Risas por minuto del material. Métrica honesta para decidir qué entra en un showcase: mejor 5 minutos densos que 10 con baches.' },
+    { cat: 'Materia prima', t: 'Tema', def: 'El área general de la que hablas (los cumpleaños, el trabajo, la tecnología). El tema organiza los bloques; no defiende nada por sí solo.' },
+    { cat: 'Materia prima', t: 'Punto de vista', def: 'La tesis dicha con tu carácter: de parte de quién estás y por qué tú. Gimeno: escribe sobre ti y elige ser genuino antes que original.' },
+    { cat: 'Materia prima', t: 'Costumbrismo', def: 'Comedia de costumbres que apenas cambian (sobremesa, grupos de WhatsApp, dentista). Envejece bien y compite con mil versiones: gana el detalle propio.' },
+    { cat: 'Escritura', t: 'Tesis', def: 'Lo que defiendes sobre tu tema, enunciado con verbo y bando: alguien podría discutirla. Sin tesis, el monólogo es una lista de chistes (módulo 21).' },
+    { cat: 'Escritura', t: 'Misdirection', def: 'Desviar la atención del público durante el setup para que el remate golpee donde nadie miraba. Dos tipos: de contexto y de acción. Escuela Jeselnik: el tono serio es parte del desvío.' },
+    { cat: 'Escritura', t: 'Pullback and reveal', def: 'Empezar por el plano inocente y abrir el encuadre al final: aparece el detalle que estaba al lado. El reencuadre completa, nunca desmiente.' },
+    { cat: 'Escritura', t: 'Antonomasia', def: 'Sustituir el nombre por el rasgo que define ("el que responde a todos") o usar un nombre propio como categoría. El epíteto no describe: sentencia.' },
+    { cat: 'Escritura', t: 'Calambur', def: 'Reunir o separar sílabas para que una frase suene como otra. Funciona al inicio, en el remate o como cierre; en medio, estorba.' },
+    { cat: 'Escritura', t: 'Paranomasia', def: 'Acerca dos palabras distintas por el sonido y deja que la mínima diferencia haga el chiste. Prima hermana del calambur.' },
+    { cat: 'Escritura', t: 'Eufemismo', def: 'Suavizar lo duro con lenguaje elegante ("separación de caminos"). El chiste lo demuestra tomando el velo al pie de la letra.' },
+    { cat: 'Escritura', t: 'Disfemismo', def: 'Lo contrario del eufemismo: elegir la palabra más bruta disponible para un hecho pequeño. La distancia entre hecho y palabra hace la risa.' },
+    { cat: 'Escritura', t: 'Oxímoron', def: 'Dos contrarios casados en la misma frase ("soledad compartida"). Funciona solo si la contradicción es verdad reconocible, no solo verbal.' },
+    { cat: 'Escritura', t: 'Paradoja', def: 'Una lógica impecable con conclusión imposible, desarrollada en una frase o más. Versión extendida del oxímoron.' },
+    { cat: 'Escena', t: 'Autoficción', def: 'El stand-up no representa un personaje: exhibe una versión acentuada de ti, ordenada con criterio dramático. Se actúa la actitud, no la emoción (módulo 16).' },
+    { cat: 'Escena', t: 'Cuarta pared', def: 'La pared imaginaria entre escena y público. Romperla (mirar de frente, comentar la sala) funciona deliberada y escasa: un guiño por bit.' },
+    { cat: 'Escena', t: 'Running gag', def: 'Un chiste que vuelve varias veces durante el show con variaciones. Pariente del callback: el primero repite el tema, el segundo revive un original puntual.' },
+    { cat: 'Escena', t: 'Silencio gag', def: 'Una pausa sin texto usada como chiste (dos segundos mirando al público). Una por bit, máximo dos: la escasez es el efecto.' }
   ];
 
   var V = {};
@@ -8238,7 +8704,6 @@ window.EJ_SECCION = {
 
   window.GLOSARIOVIEW = V;
 })();
-
 </script>
 <script>
 /* Laboratorio de creatividad diaria: filtros (incluido estado hecho/pendiente),
@@ -8376,7 +8841,6 @@ window.EJ_SECCION = {
     }
   };
 })();
-
 </script>
 <script>
 /* Cuaderno personal: banco de ideas, chistes, bits, persona escénica y textos con versiones. */
@@ -10924,7 +11388,6 @@ window.EJ_SECCION = {
 
   window.NOTEBOOK = N;
 })();
-
 </script>
 <script>
 /* Mis escritos: vistas puras sobre el cuaderno (textos, bits, chistes).
@@ -11082,7 +11545,6 @@ window.EJ_SECCION = {
   E.esValidado = esValidado;
   window.ESCRITOS = E;
 })();
-
 </script>
 <script>
 /* Comedy Buddy: taller de trabajo sobre el contenido de un perfil .nrd importado.
@@ -12792,7 +13254,6 @@ window.EJ_SECCION = {
   B.diffLineas = diffLineas;
   window.BUDDY = B;
 })();
-
 </script>
 <script>
 /* Analizador de textos: etiqueta fragmentos con pastillas estructurales
@@ -13214,7 +13675,6 @@ window.EJ_SECCION = {
   A.metricas = metricas;
   window.ANALYSIS = A;
 })();
-
 </script>
 <script>
 /* Joke Web: herramienta interactiva basada en el método de Sally Holloway
@@ -13468,7 +13928,6 @@ window.EJ_SECCION = {
 
   window.JOKEWEB = J;
 })();
-
 </script>
 <script>
 /* ============================================================
@@ -13486,7 +13945,7 @@ window.RUTAS.push(
     emoji: '🧭',
     titulo: 'Camino desde cero',
     duracion: '12 semanas · 3–5 h/semana',
-    sub: 'El recorrido completo por los 18 módulos, con hito semanal.',
+    sub: 'El recorrido completo por los 22 módulos, con hito semanal.',
     paraQuien: 'Para quien empieza sin prisa y quiere una base sólida: cada semana cierra con algo escrito y revisado.',
     pasos: [
       { k: 's1', tipo: 'Módulo', ref: 'm01', titulo: 'Semana 1 · Materia prima: tu vida y tu raye', accion: 'Lee las secciones y haz los ejercicios m01-temas y m01-raye.', hito: 'Inventario de 10–15 temas con su raye identificado.' },
@@ -13784,7 +14243,6 @@ window.RUTAS.push(
 
   window.RUTAVIEW = V;
 })();
-
 </script>
 <script>
 /* Seguimiento: Mi evolución (gráficas locales). La consulta libre vive en Cursos. */
@@ -14068,7 +14526,6 @@ window.RUTAS.push(
 
   window.PROGRESS = P;
 })();
-
 </script>
 <script>
 /* Estadísticas del taller: producción, oficio, actividad diaria y material por estado. */
@@ -14209,7 +14666,6 @@ window.RUTAS.push(
     }
   };
 })();
-
 </script>
 <script>
 /* Exportación PDF: construye una vista editorial A4 en #print-root y llama a window.print().
@@ -14534,7 +14990,6 @@ window.RUTAS.push(
 
   window.EXPORTER = E;
 })();
-
 </script>
 <script>
 /* Nanard: compañero de taller. Consejos contextuales por página, panel flotante
@@ -14770,7 +15225,6 @@ window.RUTAS.push(
     }
   };
 })();
-
 </script>
 <script>
 /* Aplicación: enrutado por hash, temporizador, búsqueda, modos, inicio y ajustes. */
@@ -15906,7 +16360,7 @@ window.RUTAS.push(
       '<div class="onb-logo">' + beret + '</div>' +
       '<p class="page-kicker">Bienvenida o bienvenido al</p>' +
       '<h2>Taller de Nanard</h2>' +
-      '<p class="onb-txt">Un laboratorio local para escribir stand-up: 20 módulos, 8 sesiones guiadas, 90 ejercicios y un cuaderno con historial de versiones. Todo se guarda solo en este navegador.</p>' +
+      '<p class="onb-txt">Un laboratorio local para escribir stand-up: 22 módulos, 8 sesiones guiadas, 102 ejercicios de curso, 73 del laboratorio de creatividad y un cuaderno con historial de versiones. Todo se guarda solo en este navegador.</p>' +
       '<div class="onb-eleccion" id="onb-eleccion">' +
       '<button type="button" class="btn" id="onb-crear">✍ Crear un perfil nuevo</button>' +
       '<button type="button" class="btn btn-ghost" id="onb-cargar">⬆ Abrir un perfil .nrd guardado</button>' +
@@ -16042,7 +16496,6 @@ window.RUTAS.push(
     A.init();
   }
 })();
-
 </script>
 </body>
 </html>

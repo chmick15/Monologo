@@ -131,6 +131,43 @@
         { tema: 'Las siete edades → creatividad c56', nota: 'Inspirado en el ejercicio «les sept âges» listado en la biblioteca de ejercicios de Standup France.' }
       ]
     },
+deviensMarrant: {
+      intro: 'Deviens-marrant.fr (FR) publica ejercicios y métodos de humor en francés. Este taller usa su blog de ejercicios como inspiración pedagógica, igual que Standup France: cada adopción es una redacción original en español, integrada en la progresión del curso. Ningún texto, consigna ni ejemplo se ha copiado.',
+      fuentes: [
+        { titulo: '10 exercices pour développer ton humour (blog, índice de ejercicios diarios)', url: 'https://deviens-marrant.fr/blog/exercices-developper-humour/', inspira: ['m01-rutina', 'c63', 'c64', 'c65', 'c66', 'c73'] },
+        { titulo: 'Método del cuaderno de humor diario (réplica tardía, radar de observación)', url: 'https://deviens-marrant.fr/', inspira: ['c63', 'c65'] }
+      ]
+    },
+    lallamaSchool: {
+      intro: 'La Llama School (ES) publica cursos de comedia con temarios públicos (Las fórmulas del chiste con David Martos; monólogos con Tomàs Fuentes; tu voz con Esther Gimeno; iniciación con Denny Horror; monólogos cómicos con Martín Piñol; el primer show con David Arnau). Este taller no reproduce sus lecciones: usa los temarios como mapa de temas del oficio y redacta sus propias lecciones y ejercicios. Síntesis documentada de lo que aporta cada curso:',
+      cursos: [
+        { t: 'Las fórmulas del chiste, con David Martos', url: 'https://lallamaschool.com/curso-formulas-del-chiste/',
+          lecciones: ['La base del chiste: premisa y remate, planteamiento, nudo y desenlace, el timing en directo', 'Estructuras útiles: la comparación como motor, sacar un chiste de cualquier objeto, la escala, el «qué será lo próximo»', 'El misdirection: qué es, el pullback and reveal, Anthony Jeselnik y el humor negro, los dos tipos (contexto y acción)', 'Los juegos de palabras: por qué tienen mala fama, dónde colocarlos, los tres tipos, ejemplos de televisión', 'Figuras retóricas (I): el calambur, el albur, la condensación, la paranomasia', 'Figuras retóricas (II): la antonomasia, el eufemismo, el disfemismo, el welerismo', 'La analogía: diferencia con la comparación, la analogía por contraposición', 'La contradicción: el oxímoron, la paradoja, el contraste entre lo que dices y lo que haces', 'Formatear chistes: el titular como remate, agrupar noticias, la parodia de informativo', 'El one-liner: cómicos del chiste corto, libros recomendados, el silencio como herramienta'] },
+        { t: 'Cómo escribir un monólogo, con Tomàs Fuentes', url: 'https://lallamaschool.com/como-escribir-un-monologo-con-tomas-fuentes/',
+          lecciones: ['La sorpresa y la estructura de tres actos', 'El chiste: setup y punch line, chiste frente a observación divertida', 'El tema y la tesis del monólogo', 'Por qué hace reír un buen monólogo: sorpresa, incongruencia, exageración, verdad, reconocimiento, callback, running gag, patetismo, cultura popular, acting, juegos de palabras', 'Consejos de escritura: lenguaje directo, palabras divertidas, el tipo de público', 'El brainstorming y la elección del tema', 'Costumbrismo y actualidad', 'El oficio de guionista: escribir y reescribir, trabajar en equipo'] },
+        { t: 'Cómo encontrar tu voz, con Esther Gimeno', url: 'https://lallamaschool.com/encontrar-tu-voz-stand-up-esther-gimeno/',
+          lecciones: ['Escribe sobre ti: si sufren contigo, gozarán más', 'Tu punto de vista y la opinión fuerte; original frente a genuino', 'Estructura del texto: presentarse o no, ordenar temas y chistes', 'Preparación para el bolo: reescribir, ensayar, tu comedy buddy, selección de material', 'Acting: actitud y ritmo, el monólogo como autoficción, estilo directo y gesto', 'Relación con el público: caer bien, aquí y ahora, improvisar con el público', 'Consejos finales: probar en bares, los públicos, la carretera'] },
+        { t: 'Cómo empezar a hacer stand-up, con Denny Horror', url: 'https://lallamaschool.com/curso-iniciacion-stand-up-denny-horror/',
+          lecciones: ['Primeros pasos e introducción al stand-up', 'Interpretación: técnica, personaje, delivery, limpieza', 'Estructura: el set, probar chistes, del open a la hora, el final', 'Cómo abrir tu show: objetivo, telonero, hablar del sitio, la apariencia', 'Subiendo al escenario: preparación, ensayo, el miedo, el público que habla, la hojita', 'Actuando: adaptar el show, humor negro y colectivos, el heckler, el plan B, bajarse del escenario', 'Lo que dices importa: el test del tiempo', 'El paso siguiente: crecer en el escenario, renovar el material, olvidar las reglas'] },
+        { t: 'Monólogos cómicos, con Martín Piñol', url: 'https://lallamaschool.com/curso-monologos-comicos/',
+          lecciones: ['Elegir el tema: de dónde salen las ideas, documentarse, los detalles', 'Encontrar tu voz: el quién y el cómo, chistes a medida, personajes, tono, obsesiones', 'Cómo escribir un chiste: estructura, la sorpresa, la expectativa', 'Técnicas (1): comparaciones, exageraciones, la regla del tres, juegos de palabras', 'Técnicas (2): running gag, ironía, parodia, observación, verdad, acting', 'Consejos: disciplina, ordenar el material, tensión dramática, escribir y reescribir', 'Técnicas de revisión: sinceridad con uno mismo, preguntas clave sobre el texto'] },
+        { t: 'Tu primer show de stand-up, diario de David Arnau', url: 'https://lallamaschool.com/tu-primer-show-stand-up/',
+          lecciones: ['¿Qué necesitas para tener una hora?', 'El criterio para elegir los bloques', 'Cómo ordenar los bloques', 'El ritmo en una hora', 'Hacer que los bloques se perciban compactos', 'Ensayar una hora antes del estreno', 'Últimos consejos de gente que ya lo hizo', 'Después de estrenar la hora'] }
+      ],
+      inspiraNota: 'Dónde aterriza en este taller: mecanismos 25 a 31 (misdirection, pullback, antonomasia, calambur, eufemismo, oxímoron, «qué será lo próximo»), módulo 21 (tema, tesis y punto de vista, costumbrismo y actualidad), módulo 18 (elegir y ordenar una hora, ensayo del estreno), módulo 14 (incidentes de sala) y módulo 16 (autoficción y cuarta pared), más los ejercicios c68, c69, c71 y c72 del laboratorio.'
+    },
+    fundacionSgae: {
+      intro: 'Escritura de monólogos cómicos — programa del curso de Pepe Macías (Fundación SGAE, Andalucía), PDF público. Es la fuente histórica de este taller en su parte de historia del stand-up: el módulo 22 sigue sus cinco etapas con redacción propia y ejercicios originales.',
+      pdf: 'https://s3.amazonaws.com/fundacion-sgae/formacion/andalucia/Escritura_de_Monologos_Pepe_Macias.pdf',
+      programa: [
+        '1. El principio — qué, de qué, por qué; escribir actuando o actuar escribiendo; los inicios del stand up y el vodevil; contar sin palabras: slapstick, Chaplin vs Keaton. Ejercicio: hacer reír sin palabras.',
+        '2. Los clásicos — lo complicado de lo simple; el ritmo; el screwball comedy (Lubitsch, Wilder); la comedia de situación desde Plauto. Ejercicio: del diálogo al monólogo.',
+        '3. La nueva comedia — el renacer; de Allen a Pryor pasando por Lenny y Carlin; comedia es tragedia más tiempo; temas políticos, raciales y humor sexual. Ejercicio: la comedia comprometida.',
+        '4. El off comedy — el absurdo como crítica; Andy Kaufman y Gila; el naturalismo del surrealismo. Ejercicio: el sinsentido de la risa.',
+        '5. La nueva comedia 2.0 — el nuevo humor inglés (Gervais, Little Britain); USA contraataca (Larry David, Louis C.K.); lo políticamente incorrecto. Ejercicio: ¿de qué no nos podemos reír?'
+      ],
+      inspiraNota: 'Dónde aterriza en este taller: el módulo 22 completo (cinco secciones y cinco ejercicios, uno por etapa).'
+    },
     comoEstaConstruido: {
       intro: 'Este taller no es un curso oficial de ninguno de los autores o sitios citados. Es una herramienta pedagógica original, construida a partir de conceptos ampliamente difundidos en la enseñanza del stand-up y de una didáctica propia. Esta sección explica, con transparencia, de dónde sale cada capa de contenido.',
       capas: [

@@ -230,3 +230,70 @@ mech(24, 'Reverso (cambio de eje)',
   'Reescribe una escena tuya desde el punto de vista del objeto, del otro, del testigo silencioso. Prueba el reverso intrafrase: declara algo y niega su premisa en la misma línea.',
   'Toma tres anécdotas tuyas y cuenta cada una desde el punto de vista del elemento que no tenía voz.',
   'El reverso sin inversión real: si el punto de vista nuevo acaba pensando igual que el original, no hay reverso, hay una frase más larga.');
+
+/* ---------- Grupo añadido (Turno 65): mecanismos del misdirection y de las figuras retóricas ----------
+   Redacciones originales; inspiración documentada en la bibliografía:
+   Las fórmulas del chiste, con David Martos (La Llama School), lecciones 2, 3, 5, 6 y 8. */
+
+mech(25, 'Misdirection',
+  'Desviar la atención durante el setup para que el remate golpee donde nadie miraba.',
+  'El misdirection es el truco de cámara del prestidigitador aplicado a la frase: quien habla dirige la mirada del público hacia un detalle inocente mientras prepara, fuera de campo, el remate de verdad. No es la sorpresa genérica del mecanismo 02: aquí el desvío es el oficio. Hay dos tipos clásicos: el de contexto (la situación que describes induce una suposición equivocada) y el de acción (es el verbo o el gesto quien lleva la mirada a otro lado). En la escuela de Anthony Jeselnik el desvío se apoya en el tono: cuanto más grave suena la voz, más lejos mira el público.',
+  '«En el funeral de mi tío, mi prima me abrazó y me dijo: "está en un lugar mejor". Le pregunté cuál. "En el testamento", contestó: por lo visto dejó la casa a los sobrinos que no preguntan.»',
+  'La frase "está en un lugar mejor" activa la suposición religiosa (el cielo). El remate reubica el "lugar" en un documento legal y añade una segunda sorpresa gratis: los herederos premiados son los que no preguntan. El desvío es de contexto: el funeral induce el marco equivocado.',
+  'Practica los dos tipos: de contexto (cambia la situación que induce la suposición) y de acción (cambia el verbo que lleva la mirada). Estudia el valor del tono serio: la calma del narrador es parte del desvío.',
+  'Escribe tres frases donde la primera mitad induzca una suposición obvia y el remate la reubique en otro ámbito (dinero, burocracia, familia). Subraya la palabra exacta que hace el desvío.',
+  'Telegrafiar el desvío: si el setup sonríe antes de tiempo o el remate tarda más de una respiración en llegar, el público ya está en otro sitio y el golpe no encuentra a nadie.');
+
+mech(26, 'Pullback and reveal',
+  'Contar primero el plano inocente y abrir el encuadre al final para revelar lo que estaba al lado.',
+  'Recurso traído del cine (la Llama School lo estudia también en la comedia): la cámara empieza pegada a un detalle inofensivo y, al alejarse, descubre que la escena era otra. En stand-up, la frase describe primero una imagen tranquila y la última parte cambia de escala: aparece el detalle absurdo, escabroso o incómodo que llevaba todo el tiempo en el mismo plano. La risa viene del reencuadre: nada de lo dicho era falso, solo faltaba ver el conjunto.',
+  '«Mi abuela nos leía cuentos cada noche con una voz preciosa. Años después entendí por qué las historias acababan tan rápido: leía la primera página y la última. El argumento corría de nuestra cuenta.»',
+  'El plano inicial (la voz preciosa, el ritual nocturno) es verdadero y nunca se contradice: el reencuadre solo añade información (primera y última página). El remate traduce el ahorro a un idioma doméstico: el argumento como gasto.',
+  'Ejercítalo en dos tiempos: tres detalles inocentes reales primero y el cuarto guardado para el final. El mismo reencuadre sirve hacia lo emotivo (la chuta emocional del módulo 16): abre la risa y cierra en silencio.',
+  'Escribe dos escenas con estructura de plano y reencuadre: tres frases serias de descripción y una última que cambie la escala de todo lo anterior.',
+  'Revelar algo que contradice lo anterior en vez de completarlo: el pullback no desmiente el plano inocente, lo agranda. Si el público siente que le mintieron, el reencuadre se convierte en trampa.');
+
+mech(27, 'Antonomasia',
+  'Sustituir un nombre por su rasgo más famoso (o un nombre propio por categoría) para bautizar con juicio.',
+  'Figura retórica clásica convertida en etiqueta cómica: llamar a alguien por lo que lo define ("el que responde a todos", "la LeBron de la oficina") o usar un nombre propio como categoría universal ("no seas el Alberto de la reunión"). La fuerza está en el juicio escondido dentro del apodo: la antonomasia no describe, sentencia. Es la herramienta natural para los personajes recurrentes de tu material: un buen epíteto ahorra diez frases de presentación y garantiza que el público lleve la cuenta.',
+  '«En mi familia no se dan nombres: están "el del examen repetido", "la que apaga las velas ajenas" y yo, "el que vuelve a las diez". Ningún cargo público tiene tanta estabilidad: esos títulos no se eligen, se heredan.»',
+  'Cada epíteto esconde una sentencia: "el del examen repetido" cuenta un historial, "la que apaga las velas ajenas" delata una conducta, "el que vuelve a las diez" firma un veredicto. El remate sube la escala (cargos públicos) para medir el peso de los títulos.',
+  'Bautiza a los personajes de tus anécdotas con su antonomasia y reescríbelas usándola desde la primera aparición. Prueba la versión inversa: nombres propios empleados como categoría general.',
+  'Escribe cinco antonomasias de gente de tu entorno (sin nombres reales), elige la que más juicio condensa y escribe una escena de tres líneas donde el apodo haga el trabajo de la presentación.',
+  'El apodo sin juicio: si el epíteto solo describe ("el de las gafas") no hay antonomasia cómica, hay registro de datos. El epíteto tiene que opinar.');
+
+mech(28, 'Calambur y paranomasia',
+  'Jugar con la frontera de las sílabas o con palabras casi gemelas para que el oído escuche otra frase.',
+  'Dos hermanas con mala fama. El calambur reúne o separa sílabas para que una frase suene como otra: la palabra se rompe donde no debía y aparece un segundo sentido. La paranomasia acerca dos palabras distintas por el sonido y deja que la mínima diferencia haga el chiste. Tienen fama de juego fácil porque suelen usarse sueltas; bien colocadas (al inicio, en el remate o como cierre de bloque) funcionan como un truco de magia verbal: el público ve la costura y aplaude la audacia.',
+  '«Mi abuela remataba las discusiones con un "en fin" seco. Yo de niño oía "en Fen" y creía que Fen era el sitio adonde iban las conversaciones a morir. De adulto entiendo que no iba mal encaminado: mi familia tiene un Fen particular y se llama grupo de WhatsApp.»',
+  'El calambur divide "en fin" en "en Fen" y convierte la muletilla en lugar geográfico ficticio. El remate sostiene la bautizada con un mundo propio: el grupo de WhatsApp como provincia de destino final.',
+  'Caza paranomasias en titulares y publicidad (donde ya las usan a diario). Prueba el calambur para bautizar personajes, la tradición del albur. Y recuerda la regla de colocación: al inicio gana atención, en el remate cierra, en medio estorba.',
+  'Escribe tres pares de frases que solo se distingan por la frontera de una sílaba o por una letra, y convierte el mejor par en un chiste de dos líneas.',
+  'El juego de palabras por el juego de palabras: si el chiste se agota en el hallazgo sonoro y no dice nada sobre el mundo, es un acertijo. La segunda frase tiene que opinar.');
+
+mech(29, 'Eufemismo y disfemismo',
+  'Suavizar lo duro hasta el ridículo (eufemismo) o agravarlo hasta lo cómico (disfemismo).',
+  'Dos direcciones contrarias sobre el mismo hecho. El eufemismo tiende un velo elegante sobre lo incómodo; el disfemismo elige la palabra más bruta disponible. La comedia vive en la distancia entre el hecho y la palabra elegida: si el lenguaje oficial maquilla demasiado, nombra el hecho entero; si ya es brutal, vístelo de terciopelo. El eufemismo lleva al absurdo declarado es una de las escuelas más rentables: citar el velo con respeto burocrático y luego tomarlo al pie de la letra.',
+  '«En mi empresa ya no despiden: "se produce una separación de caminos". Mi separación llegó con caja y escolta. Caminos distintos, horario idéntico de salida, y por lo visto la puerta también era un camino.»',
+  'El eufemismo oficial ("separación de caminos") se cita con respeto burocrático y después se toma literalmente: la caja, la escolta y la puerta. La literalidad desmonta el velo y exhibe el maquillaje.',
+  'Traduce el lenguaje institucional a su versión franca (anuncios, manuales, partes médicos). Y al revés: coge un hecho doméstico insignificante y dale tratamiento disfemista de catástrofe nacional.',
+  'Escribe dos versiones de la misma mala noticia: una en lenguaje institucional máximo y otra en lenguaje franco máximo. Remata la escena con la reacción del público que escucha cada versión.',
+  'Confundir eufemismo con mentira: el público sabe lo que pasó; el chiste no consiste en disimular el hecho, sino en exhibir el maquillaje que pusieron encima.');
+
+mech(30, 'Oxímoron y paradoja',
+  'Unir dos contrarios en una frase (oxímoron) o seguir una lógica que se muerde la cola (paradoja).',
+  'La contradicción comprimida. El oxímoron junta dos palabras que no pueden convivir ("silencio ensordecedor", "soledad compartida") y deja que el choque resuma un mundo entero. La paradoja desarrolla esa contradicción en una frase completa con lógica impecable y conclusión imposible. Es un recurso casi infalible cuando la contradicción es real y no solo verbal: el público reconoce su propia vida dentro de la frase. Es hermana del mecanismo 18 (contraste): allí los opuestos se comparan a distancia; aquí se casan dentro de la misma palabra.',
+  '«Soy una persona muy constante en mi inconstancia: llevo ocho años abandonando aficiones con puntualidad suiza. Enero es mi mes de gimnasio, febrero mi mes de nostalgia del sofá y marzo, el archivo histórico.»',
+  'La fórmula oxímoron ("constante en mi inconstancia") abre el contrato. La paradoja lo desarrolla con un calendario que cumple escrupulosamente la única regla: abandonar a tiempo. El remate burocrático (archivo histórico) mantiene el registro formal hasta el final.',
+  'Extrae oxímorons de tu vida real (rutinas contradictorias, creencias en disputa) en vez de buscarlos en el diccionario. Prueba la paradoja de tres pasos: regla, cumplimiento exacto, consecuencia imposible.',
+  'Escribe tres oxímorons autobiográficos ("mi X compartida", "mi Y organizada") y desarrolla el mejor en una paradoja de dos frases.',
+  'La contradicción solo verbal: "el silencio más ruidoso" suena a chiste pero no cuenta nada. Los contrarios deben describir una verdad reconocible.');
+
+mech(31, 'El «qué será lo próximo»',
+  'Contar el futuro de una tendencia como si ya estuviera firmado y entregar el paso siguiente.',
+  'Recurso de entrevista y de monólogo (la Llama School lo recoge entre las estructuras útiles): tomas algo que acaba de pasar, aceptas su lógica con total seriedad y anuncias el paso siguiente con la seguridad de un jefe de producto. El público ríe porque la predicción es absurda y, a la vez, perfectamente razonable: nadie puede demostrar que no ocurrirá. Es primo del mecanismo 22 (extrapolación): allí la consecuencia es extrema; aquí es inminente.',
+  '«Mi frigorífico ya manda la lista de la compra al móvil. El siguiente paso es evidente: la nevera vendrá a las bodas, dará su discurso y llorará en el brindis. Sé lo que digo: mi nevera ya me tacha del plan de semana.»',
+  'El hecho presente (la lista al móvil) se acepta sin discusión. El futuro anunciado (la nevera social) exagera una sola dimensión: la intimidad doméstica. El remate aporta "pruebas" que confirman la predicción en presente.',
+  'Aplícalo a tecnología, normativa y costumbres de oficina o de colegio: cualquier cosa que cambie cada año. Prueba la cadena de tres futuros: el previsible, el absurdo y el que a tu familia ya le pasó.',
+  'Elige tres novedades de tu vida cotidiana y escribe para cada una su "próximo paso" anunciado con seguridad total. El mejor se convierte en remate de un mini bit de treinta segundos.',
+  'Predecir lo que ya existe: si el paso siguiente es real, es una noticia, no un chiste. La predicción debe seguir siendo imposible (por ahora).');

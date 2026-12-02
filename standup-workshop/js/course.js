@@ -14,7 +14,8 @@
     { nombre: 'Fase I · Fundamentos', desc: 'De dónde sale el material y cómo se construye un chiste.', desde: 1, hasta: 4 },
     { nombre: 'Fase II · Escritura', desc: 'Bits, persona escénica, estilo y reescritura.', desde: 5, hasta: 8 },
     { nombre: 'Fase III · Escena', desc: 'Interpretación, sets, impro, especializaciones y circuito.', desde: 9, hasta: 13 },
-    { nombre: 'Fase IV · Carrera y oficio', desc: 'Ritmo, voz, vivir de esto, show completo y registro propio.', desde: 14, hasta: 99 }
+    { nombre: 'Fase IV · Carrera y oficio', desc: 'Ritmo, voz, vivir de esto, show completo, registro propio y maestros.', desde: 14, hasta: 20 },
+    { nombre: 'Fase V · Contexto y horizonte', desc: 'Tema, tesis y punto de vista, y una pequeña historia del stand-up.', desde: 21, hasta: 99 }
   ];
 
   function pctModulo(m) {
@@ -485,6 +486,21 @@
       '<ul class="fuente-list">' + b.standupFrance.otros.map(function (o) {
         return '<li>' + o.tema + '<span class="muted"> — ' + o.nota + '</span></li>';
       }).join('') + '</ul></div></section>' +
+      '<section class="section"><h3>Deviens-marrant (FR) — inspiración pedagógica</h3><div class="section-body"><p>' + b.deviensMarrant.intro + '</p>' +
+      '<ul class="fuente-list">' + b.deviensMarrant.fuentes.map(function (f) {
+        return '<li><a href="' + f.url + '" target="_blank" rel="noopener noreferrer">' + UTIL.esc(f.titulo) + ' ↗</a>' +
+          (f.inspira ? '<span class="muted"> — inspiró: ' + f.inspira.join(', ') + '</span>' : '') + '</li>';
+      }).join('') + '</ul></div></section>' +
+      '<section class="section"><h3>La Llama School (ES) — cursos consultados</h3><div class="section-body"><p>' + b.lallamaSchool.intro + '</p>' +
+      b.lallamaSchool.cursos.map(function (c) {
+        return '<h4><a href="' + c.url + '" target="_blank" rel="noopener noreferrer">' + UTIL.esc(c.t) + ' ↗</a></h4>' +
+          '<ul class="fuente-list">' + c.lecciones.map(function (l) { return '<li>' + UTIL.esc(l) + '</li>'; }).join('') + '</ul>';
+      }).join('') +
+      '<p class="aviso">' + b.lallamaSchool.inspiraNota + '</p></div></section>' +
+      '<section class="section"><h3>Fundación SGAE — Escritura de monólogos cómicos (Pepe Macías)</h3><div class="section-body"><p>' + b.fundacionSgae.intro + '</p>' +
+      '<ol class="fuente-list">' + b.fundacionSgae.programa.map(function (t) { return '<li>' + UTIL.esc(t) + '</li>'; }).join('') + '</ol>' +
+      '<p><a href="' + b.fundacionSgae.pdf + '" target="_blank" rel="noopener noreferrer">Programa completo (PDF) ↗</a></p>' +
+      '<p class="aviso">' + b.fundacionSgae.inspiraNota + '</p></div></section>' +
       '<section class="section"><h3>Cómo está construido este curso</h3><div class="section-body"><p>' + b.comoEstaConstruido.intro + '</p>' +
       b.comoEstaConstruido.capas.map(function (c) { return '<h4>' + c.t + '</h4><p>' + c.h + '</p>'; }).join('') +
       '<p class="aviso">' + b.comoEstaConstruido.advertencia + '</p></div></section>';

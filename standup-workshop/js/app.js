@@ -1131,7 +1131,7 @@
       '<div class="onb-logo">' + beret + '</div>' +
       '<p class="page-kicker">Bienvenida o bienvenido al</p>' +
       '<h2>Taller de Nanard</h2>' +
-      '<p class="onb-txt">Un laboratorio local para escribir stand-up: 20 módulos, 8 sesiones guiadas, 90 ejercicios y un cuaderno con historial de versiones. Todo se guarda solo en este navegador.</p>' +
+      '<p class="onb-txt">Un laboratorio local para escribir stand-up: 22 módulos, 8 sesiones guiadas, 102 ejercicios de curso, 73 del laboratorio de creatividad y un cuaderno con historial de versiones. Todo se guarda solo en este navegador.</p>' +
       '<div class="onb-eleccion" id="onb-eleccion">' +
       '<button type="button" class="btn" id="onb-crear">✍ Crear un perfil nuevo</button>' +
       '<button type="button" class="btn btn-ghost" id="onb-cargar">⬆ Abrir un perfil .nrd guardado</button>' +

@@ -13,7 +13,7 @@ window.RUTAS.push(
     emoji: '🧭',
     titulo: 'Camino desde cero',
     duracion: '12 semanas · 3–5 h/semana',
-    sub: 'El recorrido completo por los 18 módulos, con hito semanal.',
+    sub: 'El recorrido completo por los 22 módulos, con hito semanal.',
     paraQuien: 'Para quien empieza sin prisa y quiere una base sólida: cada semana cierra con algo escrito y revisado.',
     pasos: [
       { k: 's1', tipo: 'Módulo', ref: 'm01', titulo: 'Semana 1 · Materia prima: tu vida y tu raye', accion: 'Lee las secciones y haz los ejercicios m01-temas y m01-raye.', hito: 'Inventario de 10–15 temas con su raye identificado.' },
