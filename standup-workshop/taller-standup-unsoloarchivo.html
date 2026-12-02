@@ -34,7 +34,7 @@
   --mono: "SF Mono", "Cascadia Mono", Consolas, "Liberation Mono", Menlo, monospace;
   --radius: 10px;
   --shadow: 0 1px 3px rgba(60, 50, 30, .08), 0 4px 14px rgba(60, 50, 30, .06);
-  --maxw: 880px;
+  --maxw: none;
 }
 
 * { box-sizing: border-box; }
@@ -931,7 +931,7 @@ body.tema-oscuro .toast { background: var(--bg-card); color: var(--ink); border:
 .buddy-panel h4 { margin: 0 0 6px; }
 .buddy-origen-txt { white-space: pre-wrap; font-size: .95rem; line-height: 1.45; margin: 0; overflow-wrap: anywhere; }
 .buddy-copia textarea { width: 100%; min-height: 200px; }
-.buddy-diff { font-family: var(--mono); font-size: .82rem; border-radius: 8px; border: 1px solid var(--line); background: var(--bg-inset); padding: .5rem .6rem; margin-top: 6px; max-height: 240px; overflow: auto; white-space: pre-wrap; }
+.buddy-diff { font-family: var(--mono); font-size: .95rem; line-height: 1.6; border-radius: 8px; border: 1px solid var(--line); background: var(--bg-inset); padding: .5rem .6rem; margin-top: 6px; max-height: 240px; overflow: auto; white-space: pre-wrap; }
 .buddy-diff .d-ins { display: block; background: rgba(46, 160, 67, .18); }
 .buddy-diff .d-del { display: block; background: rgba(248, 81, 73, .18); text-decoration: line-through; }
 .buddy-diff .d-eq { display: block; color: var(--ink-soft); }
@@ -2190,12 +2190,15 @@ body.tema-oscuro .bit-slot-ten { color: var(--ink-soft); }
 .buddy-pila-bloc.copia { background: var(--bg-card); }
 .buddy-pila-tit { display: block; font-size: .72rem; text-transform: uppercase; letter-spacing: .04em; color: var(--ink-soft); margin-bottom: 4px; }
 .buddy-pila-linea { font-size: .9rem; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; padding: .1rem 0; }
+.buddy-pila-texto { font-size: 1.02rem; line-height: 1.65; white-space: pre-wrap; overflow-wrap: anywhere; }
 .buddy-pila del.d-wdel { background: rgba(248, 81, 73, .45); text-decoration: line-through; border-radius: 2px; padding: 0 1px; }
 .buddy-pila ins.d-wins { background: rgba(46, 160, 67, .45); text-decoration: none; border-radius: 2px; padding: 0 1px; }
 .buddy-pila .buddy-pila-linea.del { background: rgba(248, 81, 73, .07); }
 .buddy-pila .buddy-pila-linea.ins { background: rgba(46, 160, 67, .07); }
 .buddy-cita-rec { background: rgba(255, 193, 7, .35); color: inherit; border-radius: 3px; padding: 0 1px; cursor: help; }
 .buddy-chip-ok { border-color: var(--ok); color: var(--ok); }
+.buddy-sel-btn { position: fixed; z-index: 60; box-shadow: 0 4px 14px rgba(0, 0, 0, .18); }
+.buddy-diff-ok { color: var(--ok); font-weight: 600; }
 .buddy-chg-nav { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 0 0 10px; font-size: .88rem; }
 #buddy-chg-n { font-weight: 600; }
 .buddy-chg-activa { outline: 2px solid var(--accent); outline-offset: 1px; border-radius: 3px; }
@@ -11150,6 +11153,7 @@ window.EJ_SECCION = {
   B._chgIdx = 0;
   B._packAbierto = false;
   B._guardado = '';
+  B._selPend = null;
 
   function norm(t) {
     return String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
@@ -11382,24 +11386,80 @@ window.EJ_SECCION = {
     return { pre: a.slice(0, p), suf: a.slice(p, a.length - s), del: a.slice(p, a.length - s), ins: b.slice(p, b.length - s) };
   }
 
-  function diffHTML(orig, copia) {
-    var lineas = diffLineas(orig, copia);
-    var cambios = lineas.filter(function (l) { return l.t !== ' '; }).length;
-    if (!cambios) return '<div class="buddy-diff"><span class="d-eq">Sin cambios respecto al original.</span></div>';
-    var out = [], i = 0;
-    while (i < lineas.length) {
-      if (lineas[i].t === ' ') { out.push('<span class="d-eq">  ' + marcarReperes(U.esc(lineas[i].s)) + '</span>'); i++; continue; }
-      var dels = [], inss = [];
-      while (i < lineas.length && lineas[i].t === '-') { dels.push(lineas[i].s); i++; }
-      while (i < lineas.length && lineas[i].t === '+') { inss.push(lineas[i].s); i++; }
-      var n = Math.max(dels.length, inss.length);
-      for (var j = 0; j < n; j++) {
-        var t = trocHTML(dels[j] !== undefined ? dels[j] : '', inss[j] !== undefined ? inss[j] : '');
-        if (t.del) out.push('<span class="d-del">\u2212 ' + U.esc(t.pre) + '<del class="d-wdel">' + marcarReperes(U.esc(t.del)) + '</del>' + U.esc(t.suf) + '</span>');
-        if (t.ins) out.push('<span class="d-ins">+ ' + U.esc(t.pre) + '<ins class="d-wins">' + marcarReperes(U.esc(t.ins)) + '</ins>' + U.esc(t.suf) + '</span>');
+  /* ---------- Diff caracter a caracter (LCS sobre el unico trozo cambiado) ---------- */
+  function lcsRuns(a, b) {
+    var n = a.length, m = b.length;
+    if (!n) return b ? [{ t: '+', s: b }] : [];
+    if (!m) return [{ t: '-', s: a }];
+    if (n * m > 2000000) return [{ t: '-', s: a }, { t: '+', s: b }];
+    var dp = [], i, j;
+    for (i = 0; i <= n; i++) dp.push(new Int32Array(m + 1));
+    for (i = n - 1; i >= 0; i--) {
+      for (j = m - 1; j >= 0; j--) {
+        dp[i][j] = a[i] === b[j] ? dp[i + 1][j + 1] + 1 : (dp[i + 1][j] >= dp[i][j + 1] ? dp[i + 1][j] : dp[i][j + 1]);
       }
     }
-    return '<div class="buddy-diff">' + out.join('') + '</div>';
+    var ops = [], x = 0, y = 0;
+    function empujar(t, ch) {
+      var last = ops[ops.length - 1];
+      if (last && last.t === t) last.s += ch; else ops.push({ t: t, s: ch });
+    }
+    while (x < n && y < m) {
+      if (a[x] === b[y]) { empujar('=', a[x]); x++; y++; }
+      else if (dp[x + 1][y] >= dp[x][y + 1]) { empujar('-', a[x]); x++; }
+      else { empujar('+', b[y]); y++; }
+    }
+    while (x < n) { empujar('-', a[x]); x++; }
+    while (y < m) { empujar('+', b[y]); y++; }
+    return ops;
+  }
+  /* Runs '=' / '-' / '+' sobre el texto entero: el prefijo y el sufijo comunes
+     salen de oficio y el LCS solo trabaja sobre el trozo realmente modificado:
+     "Salut c'est Miko" -> "Salut c'est Nico" marca solo Miko/Nico, nunca la
+     frase entera. */
+  function diffRuns(orig, copia) {
+    var a = String(orig || ''), b = String(copia || '');
+    if (a === b) return [];
+    var p = 0;
+    while (p < a.length && p < b.length && a[p] === b[p]) p++;
+    var s = 0;
+    while (s < a.length - p && s < b.length - p && a[a.length - 1 - s] === b[b.length - 1 - s]) s++;
+    var ops = [];
+    if (p) ops.push({ t: '=', s: a.slice(0, p) });
+    lcsRuns(a.slice(p, a.length - s), b.slice(p, b.length - s)).forEach(function (o) { ops.push(o); });
+    if (s) ops.push({ t: '=', s: a.slice(a.length - s) });
+    /* Lissage: un micro-passage commun (<= 2 caracteres) coince entre deux
+       changements rejoint la zone de changement, pour lire "Salut c'est
+       ~~Miko~~Nico" au lieu d'un caméléon de micro-fragments. */
+    var out = [], del = '', ins = '';
+    function flush() {
+      if (del) out.push({ t: '-', s: del });
+      if (ins) out.push({ t: '+', s: ins });
+      del = ''; ins = '';
+    }
+    for (var i = 0; i < ops.length; i++) {
+      var o = ops[i];
+      var prev = ops[i - 1], next = ops[i + 1];
+      var entreCambios = o.t === '=' && o.s.length <= 2 && prev && next && prev.t !== '=' && next.t !== '=';
+      if (o.t === '=' && !entreCambios) { flush(); out.push(o); }
+      else if (o.t === '=') { del += o.s; ins += o.s; }
+      else if (o.t === '-') del += o.s;
+      else ins += o.s;
+    }
+    flush();
+    return out;
+  }
+
+  function diffHTML(orig, copia) {
+    var ops = diffRuns(orig, copia);
+    if (!ops.length) return '<div class="buddy-diff buddy-diff-ok">Sin cambios \u2713</div>';
+    var out = '';
+    ops.forEach(function (o) {
+      if (o.t === '=') out += marcarReperes(U.esc(o.s));
+      else if (o.t === '-') out += '<del class="d-wdel">' + marcarReperes(U.esc(o.s)) + '</del>';
+      else out += '<ins class="d-wins">' + marcarReperes(U.esc(o.s)) + '</ins>';
+    });
+    return '<div class="buddy-diff">' + out + '</div>';
   }
 
   /* Recalcula la posicion real de un ancla tras ediciones del texto: si el
@@ -11516,42 +11576,34 @@ window.EJ_SECCION = {
   }
 
   /* Diff de verificacion en bloques superpuestos: Original arriba, tu copia
-     debajo, cambios marcados caracter a caracter y navegables (data-chg). */
+     debajo, mismo motor caracter a caracter que Corregir, cambios navegables
+     (data-chg) y pasajes anclados a comentarios resaltados. */
   function diffPilaHTML(orig, copia, arranque, campo, comentarios) {
-    var lineas = diffLineas(orig, copia);
-    var cambios = lineas.filter(function (l) { return l.t !== ' '; }).length;
-    if (!cambios) return { html: '', n: 0 };
-    var origRows = [], copRows = [], chg = arranque, i = 0;
-    while (i < lineas.length) {
-      if (lineas[i].t === ' ') {
-        origRows.push('<div class="buddy-pila-linea">' + textoConCitas(lineas[i].s, campo, comentarios) + '</div>');
-        copRows.push('<div class="buddy-pila-linea">' + textoConCitas(lineas[i].s, campo, comentarios) + '</div>');
-        i++; continue;
+    var ops = diffRuns(orig, copia);
+    if (!ops.length) return { html: '', n: 0 };
+    var grupos = [], idg = arranque, anterior = '=';
+    ops.forEach(function (o) {
+      if (o.t !== '=' && anterior === '=') idg++;
+      grupos.push(o.t === '=' ? 0 : idg);
+      anterior = o.t;
+    });
+    var origHTML = '', copHTML = '';
+    ops.forEach(function (o, i) {
+      if (o.t === '=') {
+        var txt = textoConCitas(o.s, campo, comentarios);
+        origHTML += txt;
+        copHTML += txt;
+      } else if (o.t === '-') {
+        origHTML += '<del class="d-wdel" data-chg="' + grupos[i] + '">' + marcarReperes(U.esc(o.s)) + '</del>';
+      } else {
+        copHTML += '<ins class="d-wins" data-chg="' + grupos[i] + '">' + marcarReperes(U.esc(o.s)) + '</ins>';
       }
-      var dels = [], inss = [];
-      while (i < lineas.length && lineas[i].t === '-') { dels.push(lineas[i].s); i++; }
-      while (i < lineas.length && lineas[i].t === '+') { inss.push(lineas[i].s); i++; }
-      var n = Math.max(dels.length, inss.length);
-      for (var j = 0; j < n; j++) {
-        var t = trocHTML(dels[j] !== undefined ? dels[j] : '', inss[j] !== undefined ? inss[j] : '');
-        var idv = chg++;
-        if (dels[j] !== undefined) {
-          origRows.push('<div class="buddy-pila-linea del">' + (t.del
-            ? U.esc(t.pre) + '<del class="d-wdel" data-chg="' + idv + '">' + marcarReperes(U.esc(t.del)) + '</del>' + U.esc(t.suf)
-            : marcarReperes(U.esc(dels[j]))) + '</div>');
-        }
-        if (inss[j] !== undefined) {
-          copRows.push('<div class="buddy-pila-linea ins">' + (t.ins
-            ? U.esc(t.pre) + '<ins class="d-wins" data-chg="' + idv + '">' + marcarReperes(U.esc(t.ins)) + '</ins>' + U.esc(t.suf)
-            : marcarReperes(U.esc(inss[j]))) + '</div>');
-        }
-      }
-    }
+    });
     var html = '<div class="buddy-pila">' +
-      '<div class="buddy-pila-bloc orig"><span class="buddy-pila-tit">Original</span>' + origRows.join('') + '</div>' +
-      '<div class="buddy-pila-bloc copia"><span class="buddy-pila-tit">Tu copia</span>' + copRows.join('') + '</div>' +
+      '<div class="buddy-pila-bloc orig"><span class="buddy-pila-tit">Original</span><div class="buddy-pila-texto">' + (origHTML || '<span class="muted">(vac\u00edo)</span>') + '</div></div>' +
+      '<div class="buddy-pila-bloc copia"><span class="buddy-pila-tit">Tu copia</span><div class="buddy-pila-texto">' + (copHTML || '<span class="muted">(vac\u00edo)</span>') + '</div></div>' +
       '</div>';
-    return { html: html, n: chg - arranque };
+    return { html: html, n: idg - arranque };
   }
 
   /* Bloque unico para un campo sin cambios: badge + texto completo mostrado. */
@@ -11590,6 +11642,19 @@ window.EJ_SECCION = {
     if (d < 0 || h < 0 || h <= d) return null;
     var fuente = cont.textContent || '';
     return { campo: campo, desde: d, hasta: h, cita: fuente.slice(d, h) };
+  }
+
+  /* Coloca el boton flottante "Comentar" justo debajo del pasaje seleccionado. */
+  function moverBotonSel(view) {
+    var btn = view.querySelector('#buddy-sel-btn');
+    if (!btn) return;
+    var sel = window.getSelection ? window.getSelection() : null;
+    var r = (sel && sel.rangeCount && !sel.isCollapsed) ? sel.getRangeAt(0).getBoundingClientRect() : null;
+    if (!r || (!r.width && !r.height)) { btn.hidden = true; return; }
+    btn.hidden = false;
+    var alto = window.innerHeight || 800, ancho = window.innerWidth || 1200;
+    btn.style.top = Math.min(Math.max(r.bottom + 6, 8), alto - 46) + 'px';
+    btn.style.left = Math.min(Math.max(r.left, 8), ancho - 160) + 'px';
   }
 
   /* Vista de solo lectura de un campo con los comentarios anclados resaltados. */
@@ -11941,6 +12006,7 @@ window.EJ_SECCION = {
     }
     if (B._etapa < 1 || B._etapa > 5) B._etapa = 1;
     if (B._etapa > B._etapaMax) B._etapaMax = B._etapa;
+    B._selPend = null;
     var camposOrig = {};
     CAMPOS[tipo].forEach(function (c) { camposOrig[c.k] = textoCampo(it, c.k); });
     var pend = comentarios.filter(function (c) { return !c.hecho; }).length;
@@ -12036,14 +12102,13 @@ window.EJ_SECCION = {
       var panelCom = '<div class="buddy-panel buddy-panel-com buddy-panel-abajo"><h4>Comentarios (' + comentarios.length + ', ' + pend + ' a tratar)</h4>' +
         '<div class="buddy-com">' + comHTML +
         '<div class="buddy-com-ancla"' + (B._ancla ? '' : ' hidden') + '><span>\u270e anclado a: \u00ab' + U.esc(B._ancla ? String(B._ancla.cita).slice(0, 120) : '') + '\u00bb</span><button type="button" class="btn btn-sm btn-ghost" data-buddy-ancla-x>\u2715</button></div>' +
-        '<div class="form-grid"><label>Nuevo comentario<input id="buddy-com-txt" type="text" placeholder="' + (B._ancla ? 'Comentario sobre el pasaje seleccionado...' : '\u00bfQu\u00e9 probar aqu\u00ed?') + '"></label></div>' +
-        '<p class="buddy-hint">\uD83D\uDCA1 Selecciona texto en tu copia (vista de solo lectura) y pulsa \u00abComentar selecci\u00f3n\u00bb para anclarlo a ese punto exacto. Enter a\u00f1ade el comentario, Esc suelta el ancla, y los pasajes anclados quedan resaltados. El texto se corrige en la etapa Corregir.</p>' +
+        '<div class="form-grid"><label>Nuevo comentario<input id="buddy-com-txt" type="text" placeholder="' + (B._ancla ? 'Comentario sobre el pasaje seleccionado...' : 'Selecciona un pasaje arriba y comenta') + '"></label></div>' +
+        '<p class="buddy-hint">\uD83D\uDCA1 Selecciona un pasaje \u2192 pulsa \u00abComentar\u00bb \u2192 escribe y pulsa Enter. Esc suelta el ancla. El texto se corrige en la etapa Corregir.</p>' +
         '<div class="buddy-suger">' + SUGER[tipo].map(function (s) { return '<button type="button" class="btn btn-sm btn-ghost" data-buddy-suger="' + U.esc(s) + '">' + U.esc(s) + '</button>'; }).join('') + '</div>' +
         '<div class="nb-actions">' +
         '<button type="button" class="btn btn-ghost" data-buddy-com-add>A\u00f1adir comentario</button>' +
-        '<button type="button" class="btn btn-ghost" data-buddy-com-sel>\uD83D\uDCAC Comentar selecci\u00f3n</button>' +
         '</div></div></div>';
-      cuerpo = soloLectura + panelCom + nanoReac;
+      cuerpo = soloLectura + panelCom + '<button type="button" class="btn btn-sm buddy-sel-btn" id="buddy-sel-btn" data-buddy-com-sel hidden>\uD83D\uDCAC Comentar</button>' + nanoReac;
     } else if (B._etapa === 3) {
       var colIzq = CAMPOS[tipo].map(function (c) {
         var cuerpoC = B._prev[c.k]
@@ -12264,16 +12329,8 @@ window.EJ_SECCION = {
     if (packT) packT.addEventListener('click', function () { B._packAbierto = !B._packAbierto; B.render(view); });
     var selBtn = view.querySelector('[data-buddy-com-sel]');
     if (selBtn) selBtn.addEventListener('click', function () {
-      var elegido = seleccionEnVista(view);
-      if (!elegido) {
-        view.querySelectorAll('[data-buddy-campo]').forEach(function (ta) {
-          if (elegido) return;
-          var d = ta.selectionStart, h = ta.selectionEnd;
-          if (typeof d === 'number' && typeof h === 'number' && h > d) {
-            elegido = { campo: ta.getAttribute('data-buddy-campo'), desde: d, hasta: h, cita: ta.value.slice(d, h) };
-          }
-        });
-      }
+      var elegido = B._selPend || seleccionEnVista(view);
+      B._selPend = null;
       if (!elegido) {
         U.toast('Selecciona primero un trozo de texto de tu copia (con el rat\u00f3n): te lo se\u00f1alo.', 'err');
         var campo0 = view.querySelector('[data-buddy-ro]') || view.querySelector('[data-buddy-campo]');
@@ -12285,6 +12342,14 @@ window.EJ_SECCION = {
       B.render(view);
       var inp1 = view.querySelector('#buddy-com-txt');
       if (inp1) inp1.focus();
+    });
+    view.querySelectorAll('[data-buddy-ro]').forEach(function (cont) {
+      cont.addEventListener('pointerup', function () {
+        setTimeout(function () {
+          B._selPend = seleccionEnVista(view);
+          moverBotonSel(view);
+        }, 0);
+      });
     });
     var anclaX = view.querySelector('[data-buddy-ancla-x]');
     if (anclaX) anclaX.addEventListener('click', function () { B._ancla = null; guardarBorradorTaller(); B.render(view); });

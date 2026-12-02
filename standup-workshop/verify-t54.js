@@ -34,7 +34,7 @@ check('T54-07', 'sin textarea editable ni repertos en la etapa Comentar', (funct
   var etapa2 = t.split('} else if (B._etapa === 2) {')[1].split('} else if (B._etapa === 3) {')[0];
   return etapa2.indexOf('<textarea') === -1 && etapa2.indexOf('data-buddy-rep=') === -1;
 })());
-check('T54-08', 'seleccion en texto no editable traducida a offsets (anclaje)', HAS('js/buddy.js', 'function seleccionEnVista(view)') && HAS('js/buddy.js', 'var elegido = seleccionEnVista(view);'));
+check('T54-08', 'seleccion en texto no editable traducida a offsets (anclaje)', HAS('js/buddy.js', 'function seleccionEnVista(view)') && HAS('js/buddy.js', 'B._selPend || seleccionEnVista(view);'));
 check('T54-09', 'panel de comentarios debajo del texto en la etapa Comentar', HAS('js/buddy.js', 'buddy-panel-com buddy-panel-abajo') && HAS('styles.css', '.buddy-panel-abajo { position: static;'));
 check('T54-10', 'aviso: el texto se corrige en la etapa Corregir', HAS('js/buddy.js', 'El texto se corrige en la etapa Corregir.'));
 check('T54-11', 'sin botones de repertos de juego en Comentar', (function () {
@@ -47,7 +47,7 @@ check('T54-11', 'sin botones de repertos de juego en Comentar', (function () {
 check('T54-12', 'panel derecho de Corregir = cambios caracter a caracter', HAS('js/buddy.js', 'Cambios respecto al original \\u00b7 car\\u00e1cter a car\\u00e1cter') && HAS('js/buddy.js', "var colDiff = CAMPOS[tipo].map(function (c) {"));
 check('T54-13', 'diff vivo actualizado en el panel al escribir', HAS('js/buddy.js', "view.querySelector('[data-buddy-diff=\"' + k + '\"]')") && HAS('js/buddy.js', 'zona.innerHTML = diffHTML(textoCampo(it, k), ta.value);'));
 check('T54-14', 'comentarios en solo lectura dentro de Corregir', HAS('js/buddy.js', 'var comRoHTML = comentarios.length') && HAS('js/buddy.js', 'solo lectura: se comentan en la etapa Comentar'));
-check('T54-15', 'un solo formulario de comentario (en Comentar, no en Corregir)', COUNT('js/buddy.js', 'id="buddy-com-txt" type="text"') === 1 && COUNT('js/buddy.js', 'data-buddy-com-add>A\\u00f1adir comentario</button>') === 1 && COUNT('js/buddy.js', '\\uD83D\\uDCAC Comentar selecci\\u00f3n</button>') === 1);
+check('T54-15', 'un solo formulario de comentario (en Comentar, no en Corregir)', COUNT('js/buddy.js', 'id="buddy-com-txt" type="text"') === 1 && COUNT('js/buddy.js', 'data-buddy-com-add>A\\u00f1adir comentario</button>') === 1 && COUNT('js/buddy.js', '\\uD83D\\uDCAC Comentar</button>') === 1);
 check('T54-16', 'repertos de juego conservados en Corregir', HAS('js/buddy.js', 'data-buddy-rep-campo=') && HAS('js/buddy.js', "ta.value = pre + sep + rep + colar + post;"));
 
 /* ---------- 4. Etapa 4 Verificar: bloques superpuestos + badge ---------- */
