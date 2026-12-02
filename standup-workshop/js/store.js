@@ -90,6 +90,7 @@
       personas: [],
       personaActiva: null,
       perfil: { nombre: '', creado: null },
+      tourVisto: false,
       sets: [],
       analisis: [],
       setlists: [],
