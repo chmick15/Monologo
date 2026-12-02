@@ -1009,8 +1009,9 @@
       }).join('');
       var panelCom = '<div class="buddy-panel buddy-panel-com buddy-panel-abajo"><h4>Comentarios (' + comentarios.length + ', ' + pend + ' a tratar)</h4>' +
         '<div class="buddy-com">' + comHTML +
-        '<p class="buddy-hint">\uD83D\uDCA1 Selecciona un pasaje de tu copia \u2192 escribe en la burbuja que aparece justo al lado del pasaje (queda resaltado) \u2192 Enter o el bot\u00f3n guarda el comentario. Esc cierra la burbuja. El texto se corrige en la etapa Corregir.</p>' +
+        '<p class="buddy-hint">\uD83D\uDCA1 Selecciona un pasaje de tu copia \u2192 escribe en la burbuja que aparece justo al lado del pasaje (queda resaltado) \u2192 Enter o el bot\u00f3n guarda el comentario. Esc cierra la burbuja. Para un comentario general, usa el campo de abajo. El texto se corrige en la etapa Corregir.</p>' +
         '<div class="buddy-suger">' + SUGER[tipo].map(function (s) { return '<button type="button" class="btn btn-sm btn-ghost" data-buddy-suger="' + U.esc(s) + '">' + U.esc(s) + '</button>'; }).join('') + '</div>' +
+        '<div class="buddy-com-gen"><input id="buddy-com-gen-txt" type="text" placeholder="Comentario general (sin anclar a un pasaje)..."><button type="button" class="btn" data-buddy-com-gen>\uD83D\uDCAC Comentar</button></div>' +
         '</div></div>';
       cuerpo = soloLectura + panelCom + '<div class="buddy-sel-pop" id="buddy-sel-pop" hidden>' +
         '<input id="buddy-pop-txt" type="text" placeholder="Comentario sobre el pasaje...">' +
@@ -1298,6 +1299,24 @@
       inp.value = '';
       B.render(view);
     }
+    function anadirComentarioGeneral() {
+      var inp = view.querySelector('#buddy-com-gen-txt');
+      if (!inp) return;
+      var txt = inp.value.trim();
+      if (!txt) { U.toast('Escribe el comentario general antes de añadirlo.', 'err'); inp.focus(); return; }
+      var actual = entrada(tipo, it.id) || { tipo: tipo, refId: it.id, titulo: tituloDe(tipo, it), comentarios: [], creado: U.nowISO(), origen: {}, campos: camposDeVista() };
+      actual.comentarios = actual.comentarios || [];
+      actual.comentarios.push({ texto: txt, hecho: false, fecha: U.nowISO() });
+      window.STORE.buddySave(entryKey(tipo, it.id), actual);
+      inp.value = '';
+      B.render(view);
+    }
+    var genBtn = view.querySelector('[data-buddy-com-gen]');
+    if (genBtn) genBtn.addEventListener('click', anadirComentarioGeneral);
+    var genIn = view.querySelector('#buddy-com-gen-txt');
+    if (genIn) genIn.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Enter') { ev.preventDefault(); anadirComentarioGeneral(); }
+    });
     view.querySelectorAll('[data-buddy-com-del]').forEach(function (b) {
       b.addEventListener('click', function () {
         var actual = entrada(tipo, it.id);
