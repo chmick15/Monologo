@@ -22,11 +22,11 @@ var soloPath = DIR + '/taller-standup-unsoloarchivo.html';
 var solo = fs.existsSync(soloPath) ? fs.readFileSync(soloPath, 'utf8') : '';
 
 /* ---------- 1. Comentar: boton junto al input + flottante que valida ---------- */
-check('T56-01', 'boton Comentar junto al input (buddy-com-nueva), sin boton Añadir del fondo', HAS('js/buddy.js', '<div class="buddy-com-nueva"><input id="buddy-com-txt"') && HAS('js/buddy.js', 'data-buddy-com-add>\\uD83D\\uDCAC Comentar</button>') && COUNT('js/buddy.js', 'A\\u00f1adir comentario</button>') === 0);
-check('T56-02', 'CSS del grupo input + boton', HAS('styles.css', '.buddy-com-nueva') && HAS('styles.css', '.buddy-com-nueva input'));
-check('T56-03', 'el flottante valida: copia el texto del recuadro en el panel y anade el comentario', HAS('js/buddy.js', "popAdd.addEventListener('click'") && HAS('js/buddy.js', 'panelIn.value = popIn.value;') && HAS('js/buddy.js', 'anadirComentario();'));
-check('T56-04', 'anadirComentario es una funcion compartida (input + flottante)', HAS('js/buddy.js', 'function anadirComentario()') && HAS('js/buddy.js', "addBtn.addEventListener('click', anadirComentario)"));
-check('T56-05', 'Enter sigue guardando el comentario', HAS('js/buddy.js', "if (ev.key === 'Enter') { ev.preventDefault(); view.querySelector('[data-buddy-com-add]').click(); }"));
+check('T56-01', 'sin campo de comentario en el panel de abajo: solo la burbuja flottante', NOT('js/buddy.js', 'buddy-com-nueva') && NOT('js/buddy.js', 'id="buddy-com-txt"') && NOT('js/buddy.js', 'data-buddy-com-add') && COUNT('js/buddy.js', 'A\\u00f1adir comentario</button>') === 0);
+check('T56-02', 'CSS del grupo input retirado con el campo', NOT('styles.css', '.buddy-com-nueva'));
+check('T56-03', 'el flottante valida: anade el comentario desde la burbuja', HAS('js/buddy.js', "popAdd.addEventListener('click'") && HAS('js/buddy.js', 'B._ancla = elegido;') && HAS('js/buddy.js', 'anadirComentario();'));
+check('T56-04', 'anadirComentario lee la burbuja flottante', HAS('js/buddy.js', 'function anadirComentario()') && HAS('js/buddy.js', "var inp = view.querySelector('#buddy-pop-txt');"));
+check('T56-05', 'Enter sigue guardando el comentario', HAS('js/buddy.js', 'if (add) add.click();'));
 
 /* ---------- 2. Corregir: siempre editable, sin anclas ---------- */
 check('T56-06', 'sin bascule Ver anclas / Editar el texto en Corregir', NOT('js/buddy.js', 'data-buddy-preview=') && NOT('js/buddy.js', 'Ver anclas') && NOT('js/buddy.js', 'Editar el texto'));
@@ -51,8 +51,8 @@ check('T56-22', 'importar una devolucion abre el modo revision directamente', HA
 check('T56-23', 'banner de la portada abre la revision en el taller', HAS('js/buddy.js', 'data-buddy-rev-abrir') && HAS('js/buddy.js', 'Revisar en el taller') && NOT('js/buddy.js', 'data-buddy-rec-abrir'));
 
 /* ---------- 4. CSS y archivo unico ---------- */
-check('T56-24', 'CSS del turno 56', HAS('styles.css', '.buddy-com-nueva { display: flex;') && HAS('styles.css', '.buddy-rec-progress { display: flex;'));
-check('T56-25', 'archivo unico regenerado con el Turno 56', solo.indexOf('renderRevision') !== -1 && solo.indexOf('buddy-com-nueva') !== -1 && solo.indexOf('data-buddy-rev-validar') !== -1);
+check('T56-24', 'CSS del turno 56', HAS('styles.css', '.buddy-rec-progress { display: flex;'));
+check('T56-25', 'archivo unico regenerado con el Turno 56', solo.indexOf('renderRevision') !== -1 && solo.indexOf('buddy-pop-txt') !== -1 && solo.indexOf('data-buddy-rev-validar') !== -1);
 check('T56-26', 'sin restos de la antigua vista recibidos', NOT('js/buddy.js', 'data-buddy-rec-ok') && NOT('js/buddy.js', 'data-buddy-resp-in') && NOT('js/buddy.js', 'cambiosReales'));
 
 console.log('---');

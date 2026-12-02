@@ -25,7 +25,7 @@ check('T61-02', 'pointerup sans selection valide: bulle cachee et marque nettoye
 check('T61-03', 'seule une selection valide rouvre la bulle (a cote du pasaje, en dessous)', HAS('js/buddy.js', 'B._selPend = seleccionEnVista(view);') && HAS('js/buddy.js', 'marcarSel();') && HAS('js/buddy.js', 'var top = r.bottom + 8;'));
 
 /* ---------- 2. JAMAIS en bas ---------- */
-check('T61-04', 'la bulle evite le panneau de commentaires du bas (repli au-dessus du pasaje)', HAS('js/buddy.js', "var abajo = view.querySelector('.buddy-panel-abajo');") && HAS('js/buddy.js', 'top = Math.max(8, pb.top - 62);'));
+check('T61-04', 'la bulle reste toujours a cote du passage, jamais en bas du panneau', HAS('js/buddy.js', 'var top = r.bottom + 8;') && HAS('js/buddy.js', 'if (top + 54 > alto) top = Math.max(8, r.top - 54);'));
 
 /* ---------- 3. Sintaxis + archivo unico ---------- */
 check('T61-05', 'sintaxis valida en js/', (function () {

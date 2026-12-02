@@ -21,11 +21,11 @@ check('T51-04', 'constantes de presentacion NANARD_LISTA / NANARD_TALLER / NANAR
 check('T51-05', 'Nanard presenta la lista de Buddy', HAS('js/buddy.js', '<strong>Nanard te presenta el taller:</strong> \' + NANARD_LISTA') && HAS('js/buddy.js', 'buddy-nanard-intro'));
 check('T51-06', 'Nanard explica el objetivo del taller (retrabajar y comentar)', HAS('js/buddy.js', '<strong>Nanard:</strong> \' + NANARD_TALLER') && HAS('js/buddy.js', 'retrabajar y comentar'));
 check('T51-07', 'Nanard acompana la vista Cambios recibidos', HAS('js/buddy.js', '<strong>Nanard:</strong> \' + NANARD_REC'));
-check('T51-08', 'placeholder contextual cuando hay un ancla activa', HAS('js/buddy.js', "(B._ancla ? 'Comentario sobre el pasaje seleccionado...' : 'Selecciona un pasaje arriba y comenta')"));
-check('T51-09', 'pista de uso del comentario (buddy-hint)', HAS('js/buddy.js', 'buddy-hint') && HAS('js/buddy.js', '\\uD83D\\uDCA1 Selecciona un pasaje \\u2192 escribe en el recuadro que aparece debajo (el pasaje queda resaltado)'));
-check('T51-10', 'Enter anade el comentario y Esc suelta el ancla (keydown)', HAS('js/buddy.js', "inpEnter.addEventListener('keydown'") && HAS('js/buddy.js', "ev.key === 'Enter'") && HAS('js/buddy.js', "ev.key === 'Escape' && B._ancla"));
-check('T51-11', 'foco automatico: al seleccionar, en el recuadro y tras anadir', HAS('js/buddy.js', 'if (popIn) popIn.focus();') && HAS('js/buddy.js', 'if (inp2) inp2.focus();') && HAS('js/buddy.js', "inp.focus(); return;"));
-check('T51-12', 'archivo unico regenerado con el turno 51', solo.indexOf('d-wdel') !== -1 && solo.indexOf('d-wins') !== -1 && solo.indexOf('Nanard te presenta el taller') !== -1 && solo.indexOf('buddy-hint') !== -1 && solo.indexOf('Comentario sobre el pasaje seleccionado') !== -1);
+check('T51-08', 'placeholder de la burbuja de comentario', HAS('js/buddy.js', 'placeholder="Comentario sobre el pasaje..."'));
+check('T51-09', 'pista de uso del comentario (buddy-hint)', HAS('js/buddy.js', 'buddy-hint') && HAS('js/buddy.js', '\\uD83D\\uDCA1 Selecciona un pasaje de tu copia \\u2192 escribe en la burbuja que aparece justo al lado del pasaje'));
+check('T51-10', 'Enter anade el comentario y Esc cierra la burbuja (keydown)', HAS('js/buddy.js', "popInp.addEventListener('keydown'") && HAS('js/buddy.js', "if (add) add.click();") && HAS('js/buddy.js', "ev.key === 'Escape'"));
+check('T51-11', 'foco automatico: al seleccionar y en el recuadro', HAS('js/buddy.js', 'if (popIn) popIn.focus();') && HAS('js/buddy.js', "inp.focus(); return;"));
+check('T51-12', 'archivo unico regenerado con el turno 51', solo.indexOf('d-wdel') !== -1 && solo.indexOf('d-wins') !== -1 && solo.indexOf('Nanard te presenta el taller') !== -1 && solo.indexOf('buddy-hint') !== -1 && solo.indexOf('Comentario sobre el pasaje...') !== -1);
 
 console.log('---');
 console.log('VERIFY-T51: ' + (total - fails) + '/' + total + ' OK');

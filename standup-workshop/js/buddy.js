@@ -466,7 +466,7 @@
       var r = contarTrozos(textoCampo(it, c.k), campos[c.k]);
       add += r.add; del += r.del;
     });
-    if (B._ancla) return 'Pasaje anclado: escribe el comentario y pulsa A\u00f1adir (Enter lo guarda, Esc suelta el ancla).';
+    if (B._ancla) return 'Pasaje anclado: escribe el comentario en la burbuja junto al pasaje (Enter lo guarda, Esc la cierra).';
     if (pend) return 'Tienes ' + pend + ' comentario(s) a tratar. Pulsa \u25b8 en un comentario del panel: el pasaje se resalta en tu copia, y con \u270e saltas a corregirlo.';
     if (del > 20 && del >= add) return 'Est\u00e1s recortando (' + del + ' palabras fuera): buen instinto, en stand-up recortar es editar. Verifica que el remate siga siendo la \u00faltima palabra.';
     if (add) return 'Has a\u00f1adido ' + add + ' palabra(s). Lee tu copia en voz alta: donde tropieces es donde hay que cortar.';
@@ -579,8 +579,8 @@
     return { campo: campo, desde: d, hasta: h, cita: fuente.slice(d, h) };
   }
 
-  /* Coloca el recuadro de comentario debajo del pasaje seleccionado, sin pisar
-     nunca el panel de comentarios de abajo (si toca, pasa encima del pasaje). */
+  /* Coloca el recuadro de comentario justo al lado del pasaje seleccionado
+     (debajo; si no cabe en pantalla, encima). Nunca queda anclado al fondo. */
   function moverPopSel(view) {
     var pop = view.querySelector('#buddy-sel-pop');
     if (!pop) return;
@@ -590,10 +590,7 @@
     pop.hidden = false;
     var alto = window.innerHeight || 800, ancho = window.innerWidth || 1200;
     var top = r.bottom + 8;
-    var abajo = view.querySelector('.buddy-panel-abajo');
-    var pb = abajo ? abajo.getBoundingClientRect() : null;
-    if ((pb && pb.bottom > pb.top && top + 54 > pb.top) || top + 54 > alto) top = Math.max(8, r.top - 54);
-    if (pb && pb.bottom > pb.top && top + 54 > pb.top) top = Math.max(8, pb.top - 62);
+    if (top + 54 > alto) top = Math.max(8, r.top - 54);
     pop.style.top = top + 'px';
     pop.style.left = Math.min(Math.max(r.left, 8), Math.max(8, ancho - 320)) + 'px';
   }
@@ -1012,9 +1009,7 @@
       }).join('');
       var panelCom = '<div class="buddy-panel buddy-panel-com buddy-panel-abajo"><h4>Comentarios (' + comentarios.length + ', ' + pend + ' a tratar)</h4>' +
         '<div class="buddy-com">' + comHTML +
-        '<div class="buddy-com-ancla"' + (B._ancla ? '' : ' hidden') + '><span>\u270e anclado a: \u00ab' + U.esc(B._ancla ? String(B._ancla.cita).slice(0, 120) : '') + '\u00bb</span><button type="button" class="btn btn-sm btn-ghost" data-buddy-ancla-x>\u2715</button></div>' +
-        '<div class="buddy-com-nueva"><input id="buddy-com-txt" type="text" placeholder="' + (B._ancla ? 'Comentario sobre el pasaje seleccionado...' : 'Selecciona un pasaje arriba y comenta') + '"><button type="button" class="btn" data-buddy-com-add>\uD83D\uDCAC Comentar</button></div>' +
-        '<p class="buddy-hint">\uD83D\uDCA1 Selecciona un pasaje \u2192 escribe en el recuadro que aparece debajo (el pasaje queda resaltado) \u2192 Enter o el bot\u00f3n guarda. Esc cierra el recuadro. El texto se corrige en la etapa Corregir.</p>' +
+        '<p class="buddy-hint">\uD83D\uDCA1 Selecciona un pasaje de tu copia \u2192 escribe en la burbuja que aparece justo al lado del pasaje (queda resaltado) \u2192 Enter o el bot\u00f3n guarda el comentario. Esc cierra la burbuja. El texto se corrige en la etapa Corregir.</p>' +
         '<div class="buddy-suger">' + SUGER[tipo].map(function (s) { return '<button type="button" class="btn btn-sm btn-ghost" data-buddy-suger="' + U.esc(s) + '">' + U.esc(s) + '</button>'; }).join('') + '</div>' +
         '</div></div>';
       cuerpo = soloLectura + panelCom + '<div class="buddy-sel-pop" id="buddy-sel-pop" hidden>' +
@@ -1231,12 +1226,9 @@
       var elegido = B._selPend || seleccionEnVista(view);
       B._selPend = null;
       var pop = view.querySelector('#buddy-sel-pop');
-      var popIn = view.querySelector('#buddy-pop-txt');
-      var panelIn = view.querySelector('#buddy-com-txt');
       limpiarMarcaSel();
       if (!elegido) { U.toast('Selecciona primero un trozo de texto de tu copia.', 'err'); if (pop) pop.hidden = true; return; }
       B._ancla = elegido;
-      if (panelIn && popIn) panelIn.value = popIn.value;
       anadirComentario();
     });
     var popInp = view.querySelector('#buddy-pop-txt');
@@ -1258,10 +1250,8 @@
           moverPopSel(view);
           var pop = view.querySelector('#buddy-sel-pop');
           var popIn = view.querySelector('#buddy-pop-txt');
-          var panelIn = view.querySelector('#buddy-com-txt');
           if (pop && !pop.hidden) {
             marcarSel();
-            if (popIn && panelIn && !popIn.value) popIn.value = panelIn.value;
             if (popIn) popIn.focus();
           } else {
             limpiarMarcaSel();
@@ -1269,12 +1259,11 @@
         }, 0);
       });
     });
-    var anclaX = view.querySelector('[data-buddy-ancla-x]');
-    if (anclaX) anclaX.addEventListener('click', function () { B._ancla = null; guardarBorradorTaller(); B.render(view); });
     view.querySelectorAll('[data-buddy-suger]').forEach(function (b) {
       b.addEventListener('click', function () {
-        var inp = view.querySelector('#buddy-com-txt');
-        if (!inp) return;
+        var inp = view.querySelector('#buddy-pop-txt');
+        var popS = view.querySelector('#buddy-sel-pop');
+        if (!inp || !popS || popS.hidden) { U.toast('Selecciona primero un pasaje de tu copia.', 'err'); return; }
         inp.value = inp.value ? inp.value + ' ' + b.getAttribute('data-buddy-suger') : b.getAttribute('data-buddy-suger');
         inp.focus();
       });
@@ -1289,7 +1278,7 @@
       });
     });
     function anadirComentario() {
-      var inp = view.querySelector('#buddy-com-txt');
+      var inp = view.querySelector('#buddy-pop-txt');
       if (!inp) return;
       var txt = inp.value.trim();
       if (!txt) { U.toast('Escribe el comentario antes de a\u00f1adirlo.', 'err'); inp.focus(); return; }
@@ -1308,16 +1297,7 @@
       window.STORE.buddySave(entryKey(tipo, it.id), actual);
       inp.value = '';
       B.render(view);
-      var inp2 = view.querySelector('#buddy-com-txt');
-      if (inp2) inp2.focus();
     }
-    var addBtn = view.querySelector('[data-buddy-com-add]');
-    if (addBtn) addBtn.addEventListener('click', anadirComentario);
-    var inpEnter = view.querySelector('#buddy-com-txt');
-    if (inpEnter) inpEnter.addEventListener('keydown', function (ev) {
-      if (ev.key === 'Enter') { ev.preventDefault(); view.querySelector('[data-buddy-com-add]').click(); }
-      if (ev.key === 'Escape' && B._ancla) { B._ancla = null; guardarBorradorTaller(); B.render(view); var inp3 = view.querySelector('#buddy-com-txt'); if (inp3) inp3.focus(); }
-    });
     view.querySelectorAll('[data-buddy-com-del]').forEach(function (b) {
       b.addEventListener('click', function () {
         var actual = entrada(tipo, it.id);

@@ -19,7 +19,7 @@ var soloPath = DIR + '/taller-standup-unsoloarchivo.html';
 var solo = fs.existsSync(soloPath) ? fs.readFileSync(soloPath, 'utf8') : '';
 
 /* ---------- 1. Recuadro debajo de la seleccion ---------- */
-check('T59-01', 'el recuadro se coloca debajo de la seleccion (repli encima si no cabe)', HAS('js/buddy.js', 'var top = r.bottom + 8;') && HAS('js/buddy.js', 'if ((pb && pb.bottom > pb.top && top + 54 > pb.top) || top + 54 > alto) top = Math.max(8, r.top - 54);') && NOT('js/buddy.js', 'var top = r.top - 54;') && NOT('js/buddy.js', 'data-buddy-com-toggle'));
+check('T59-01', 'el recuadro se coloca debajo de la seleccion (repli encima si no cabe)', HAS('js/buddy.js', 'var top = r.bottom + 8;') && HAS('js/buddy.js', 'if (top + 54 > alto) top = Math.max(8, r.top - 54);') && NOT('js/buddy.js', 'var top = r.top - 54;') && NOT('js/buddy.js', 'data-buddy-com-toggle'));
 
 /* ---------- 2. Resaltado persistente mientras se escribe ---------- */
 check('T59-02', 'marcas visuales del pasaje (marcarSel sobre las rects de la seleccion)', HAS('js/buddy.js', 'function marcarSel()') && HAS('js/buddy.js', 'function limpiarMarcaSel()') && HAS('js/buddy.js', "m.className = 'buddy-sel-marca';") && HAS('js/buddy.js', 'var rects = sel.getRangeAt(0).getClientRects();'));
@@ -28,7 +28,7 @@ check('T59-04', 'al validar el comentario la marca se limpia y el recuadro desap
 check('T59-05', 'Esc, scroll y clic fuera limpian la marca', HAS('js/buddy.js', "if (pop2) pop2.hidden = true;\n        limpiarMarcaSel();") && HAS('js/buddy.js', "if (p && !p.hidden) p.hidden = true;\n      limpiarMarcaSel();") && HAS('js/buddy.js', "p.hidden = true;\n      limpiarMarcaSel();"));
 
 /* ---------- 3. Pista + CSS + sintaxis + archivo unico ---------- */
-check('T59-06', 'pista actualizada: recuadro debajo y pasaje resaltado', HAS('js/buddy.js', 'escribe en el recuadro que aparece debajo (el pasaje queda resaltado)') && NOT('js/buddy.js', 'recuadro que aparece encima'));
+check('T59-06', 'pista actualizada: burbuja junto al pasaje y pasaje resaltado', HAS('js/buddy.js', 'escribe en la burbuja que aparece justo al lado del pasaje (queda resaltado)') && NOT('js/buddy.js', 'recuadro que aparece encima'));
 check('T59-07', 'CSS de la marca (amarillo translucido, sin eventos de puntero)', HAS('styles.css', '.buddy-sel-marca { position: absolute;') && HAS('styles.css', 'background: rgba(255, 213, 79, .45);') && HAS('styles.css', 'pointer-events: none;'));
 check('T59-08', 'sintaxis valida en js/', (function () {
   var archivos = fs.readdirSync(DIR + '/js').filter(function (f) { return f.slice(-3) === '.js'; });
