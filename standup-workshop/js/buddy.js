@@ -63,7 +63,6 @@
   B._packFrase = '';
   B._borrCargado = false;
   B._filtro = { q: '', estado: '', tipo: '' };
-  B._jrnFiltro = '';
   B._correspondiente = '';
   B._etapa = 1;
   B._etapaMax = 1;
@@ -71,6 +70,22 @@
   B._packAbierto = false;
   B._guardado = '';
   B._selPend = null;
+  B._popBound = false;
+
+  if (!B._popBound && typeof window.addEventListener === 'function' && typeof document.addEventListener === 'function') {
+    B._popBound = true;
+    window.addEventListener('scroll', function () {
+      var p = document.getElementById('buddy-sel-pop');
+      if (p && !p.hidden) p.hidden = true;
+    }, true);
+    document.addEventListener('pointerdown', function (ev) {
+      var p = document.getElementById('buddy-sel-pop');
+      if (!p || p.hidden) return;
+      if (p.contains(ev.target)) return;
+      if (ev.target && ev.target.closest && ev.target.closest('[data-buddy-ro]')) return;
+      p.hidden = true;
+    }, true);
+  }
 
   function norm(t) {
     return String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
@@ -563,17 +578,19 @@
     return { campo: campo, desde: d, hasta: h, cita: fuente.slice(d, h) };
   }
 
-  /* Coloca el boton flottante "Comentar" justo debajo del pasaje seleccionado. */
-  function moverBotonSel(view) {
-    var btn = view.querySelector('#buddy-sel-btn');
-    if (!btn) return;
+  /* Coloca el recuadro de comentario justo encima del pasaje seleccionado. */
+  function moverPopSel(view) {
+    var pop = view.querySelector('#buddy-sel-pop');
+    if (!pop) return;
     var sel = window.getSelection ? window.getSelection() : null;
     var r = (sel && sel.rangeCount && !sel.isCollapsed) ? sel.getRangeAt(0).getBoundingClientRect() : null;
-    if (!r || (!r.width && !r.height)) { btn.hidden = true; return; }
-    btn.hidden = false;
+    if (!r || (!r.width && !r.height)) { pop.hidden = true; return; }
+    pop.hidden = false;
     var alto = window.innerHeight || 800, ancho = window.innerWidth || 1200;
-    btn.style.top = Math.min(Math.max(r.bottom + 6, 8), alto - 46) + 'px';
-    btn.style.left = Math.min(Math.max(r.left, 8), ancho - 160) + 'px';
+    var top = r.top - 54;
+    if (top < 8) top = Math.min(r.bottom + 8, alto - 54);
+    pop.style.top = Math.max(8, top) + 'px';
+    pop.style.left = Math.min(Math.max(r.left, 8), Math.max(8, ancho - 320)) + 'px';
   }
 
   /* Vista de solo lectura de un campo con los comentarios anclados resaltados. */
@@ -678,46 +695,6 @@
       var lastIt = itemsDe(last.tipo, B._data).filter(function (x) { return x.id === last.id; })[0];
       if (lastIt) continuar = '<button type="button" class="btn" data-buddy-continuar>' + EMOJI[last.tipo] + ' Continuar donde lo dejaste: ' + U.esc(tituloDe(last.tipo, lastIt)) + '</button><span class="muted">\u00faltimo taller: ' + U.esc(String(last.fecha || '').slice(0, 10)) + '</span>';
     }
-    var jrn = window.STORE.buddyJournalList();
-    var jrnF = B._jrnFiltro ? jrn.filter(function (j) { return j.correspondiente === B._jrnFiltro; }) : jrn;
-    var jrnHTML = '';
-    if (jrn.length) {
-      jrnHTML = '<section class="section"><h3>\uD83D\uDCDC Historial de paquetes</h3><div class="section-body">' +
-        (B._jrnFiltro ? '<div class="buddy-filtro-activo"><span>Filtrado por corresponsal: <strong>' + U.esc(B._jrnFiltro) + '</strong></span><button type="button" class="btn btn-sm btn-ghost" data-buddy-jrn-todos>Ver todos</button></div>' : '') +
-        (jrnF.length ? jrnF.map(function (j, i) {
-          return '<div class="buddy-jrn-item" data-buddy-jrn="' + i + '">' +
-            '<span class="buddy-jrn-dir ' + (j.dir === 'enviado' ? 'out' : 'in') + '">' + (j.dir === 'enviado' ? '\u2197 enviado' : '\u2193 recibido') + '</span>' +
-            '<span class="buddy-jrn-fecha">' + U.esc(String(j.fecha || '').slice(0, 10)) + '</span>' +
-            '<span class="buddy-jrn-n">' + j.n + ' elemento' + (j.n === 1 ? '' : 's') + '</span>' +
-            (j.correspondiente ? '<span class="chip">' + U.esc(j.correspondiente) + '</span>' : '') +
-            (j.cifrado ? '<span class="chip">\uD83D\uDD10</span>' : '') +
-            '</div>' +
-            '<div class="buddy-jrn-det" id="buddy-jrn-det-' + i + '" hidden>' +
-            '<p>' + (j.elementos || []).map(function (el) { return (EMOJI[el.tipo] || '') + ' ' + U.esc(el.titulo || el.refId); }).join(' \u00b7 ') + '</p>' +
-            (j.correspondiente ? '<p class="muted">Corresponsal: ' + U.esc(j.correspondiente) + '</p>' : '') +
-            (j.mensaje ? '<p class="muted">Mensaje: ' + U.esc(j.mensaje) + '</p>' : '') +
-            (j.observaciones ? '<p class="muted">Observaciones: ' + U.esc(j.observaciones) + '</p>' : '') +
-            '</div>';
-        }).join('') : '<p class="muted">Sin paquetes de este corresponsal todav\u00eda.</p>') + '</div></section>';
-    }
-    var contactos = window.STORE.buddyContactList();
-    var carnHTML = '';
-    if (contactos.length) {
-      carnHTML = '<section class="section"><h3>\uD83D\uDC65 Corresponsales</h3><div class="section-body">' +
-        contactos.map(function (c) {
-          var env = jrn.filter(function (j) { return j.dir === 'enviado' && j.correspondiente === c.nombre; }).length;
-          var rec = jrn.filter(function (j) { return j.dir === 'recibido' && j.correspondiente === c.nombre; }).length;
-          var ultima = jrn.filter(function (j) { return j.correspondiente === c.nombre; })[0];
-          return '<div class="esc-fila buddy-contacto" data-buddy-contacto="' + U.esc(c.nombre) + '">' +
-            '<span class="esc-tit">' + U.esc(c.nombre) + '</span>' +
-            '<span class="chip">' + env + ' enviado' + (env === 1 ? '' : 's') + '</span>' +
-            '<span class="chip">' + rec + ' recibido' + (rec === 1 ? '' : 's') + '</span>' +
-            (ultima ? '<span class="muted">\u00faltimo: ' + U.esc(String(ultima.fecha || '').slice(0, 10)) + '</span>' : '') +
-            '</div>';
-        }).join('') +
-        '<p class="muted">Clic en un corresponsal para filtrar el historial de paquetes.</p></div></section>';
-    }
-
     var estadoCounts = { modificada: 0, enviada: 0, original: 0 };
     if (hay) {
       Object.keys(PLURAL).forEach(function (t) {
@@ -807,8 +784,9 @@
       '</div>' +
       '</div></section>' +
       (hay ? '<section class="section"><h3>2 \u00b7 Elige qu\u00e9 trabajar</h3><div class="section-body">' + filtroHTML + barPack + grupos + '</div></section>'
-           : '<section class="section"><h3>2 \u00b7 Elige qu\u00e9 trabajar</h3><div class="section-body"><p class="muted">Importa un perfil .nrd para ver aqu\u00ed sus ideas, chistes, bits y textos, detectados autom\u00e1ticamente.</p></div></section>') +
-      jrnHTML + carnHTML;
+           : '<section class="section"><h3>2 \u00b7 Elige qu\u00e9 trabajar</h3><div class="section-body"><p class="muted">Importa un perfil .nrd para ver aqu\u00ed sus ideas, chistes, bits y textos, detectados autom\u00e1ticamente.</p>' +
+      (rec ? '<p class="muted">\u2713 El paquete recibido se revisa sin cargar nada: pulsa \u00abRevisar en el taller\u00bb arriba. Solo el taller de creaci\u00f3n (copias y comentarios sobre un perfil) necesita el archivo .nrd.</p>' : '') +
+      '</div></section>');
 
     var file = view.querySelector('#buddy-file');
     file.addEventListener('change', function () {
@@ -833,12 +811,6 @@
       B._sel = { tipo: last.tipo, id: last.id };
       B._etapa = 1; B._etapaMax = 1; B._chgIdx = 0; B._packAbierto = false;
       B.render(view);
-    });
-    view.querySelectorAll('[data-buddy-jrn]').forEach(function (row) {
-      row.addEventListener('click', function () {
-        var det = view.querySelector('#buddy-jrn-det-' + row.getAttribute('data-buddy-jrn'));
-        if (det) det.hidden = !det.hidden;
-      });
     });
     view.querySelectorAll('[data-buddy-pack]').forEach(function (cb) {
       cb.addEventListener('change', function () {
@@ -867,15 +839,6 @@
     view.querySelectorAll('[data-buddy-ftipo]').forEach(function (b) {
       b.addEventListener('click', function () { B._filtro.tipo = b.getAttribute('data-buddy-ftipo'); B.render(view); });
     });
-    view.querySelectorAll('[data-buddy-contacto]').forEach(function (row) {
-      row.addEventListener('click', function () {
-        var n = row.getAttribute('data-buddy-contacto');
-        B._jrnFiltro = B._jrnFiltro === n ? '' : n;
-        B.render(view);
-      });
-    });
-    var jrnTodos = view.querySelector('[data-buddy-jrn-todos]');
-    if (jrnTodos) jrnTodos.addEventListener('click', function () { B._jrnFiltro = ''; B.render(view); });
     var zonaBtn = view.querySelector('[data-buddy-zona-exp]');
     if (zonaBtn) zonaBtn.addEventListener('click', function () {
       var fraseZ = view.querySelector('#buddy-frase').value;
@@ -1022,10 +985,13 @@
         '<div class="buddy-com">' + comHTML +
         '<div class="buddy-com-ancla"' + (B._ancla ? '' : ' hidden') + '><span>\u270e anclado a: \u00ab' + U.esc(B._ancla ? String(B._ancla.cita).slice(0, 120) : '') + '\u00bb</span><button type="button" class="btn btn-sm btn-ghost" data-buddy-ancla-x>\u2715</button></div>' +
         '<div class="buddy-com-nueva"><input id="buddy-com-txt" type="text" placeholder="' + (B._ancla ? 'Comentario sobre el pasaje seleccionado...' : 'Selecciona un pasaje arriba y comenta') + '"><button type="button" class="btn" data-buddy-com-add>\uD83D\uDCAC Comentar</button></div>' +
-        '<p class="buddy-hint">\uD83D\uDCA1 Selecciona un pasaje \u2192 pulsa el bot\u00f3n flottante \u00ab\uD83D\uDCAC Comentar\u00bb \u2192 escribe \u2192 Enter o el bot\u00f3n \u00abComentar\u00bb guarda. Esc suelta el ancla. El texto se corrige en la etapa Corregir.</p>' +
+        '<p class="buddy-hint">\uD83D\uDCA1 Selecciona un pasaje \u2192 escribe en el recuadro que aparece encima \u2192 Enter o el bot\u00f3n guarda. Esc cierra el recuadro. El texto se corrige en la etapa Corregir.</p>' +
         '<div class="buddy-suger">' + SUGER[tipo].map(function (s) { return '<button type="button" class="btn btn-sm btn-ghost" data-buddy-suger="' + U.esc(s) + '">' + U.esc(s) + '</button>'; }).join('') + '</div>' +
         '</div></div>';
-      cuerpo = soloLectura + panelCom + '<button type="button" class="btn btn-sm buddy-sel-btn" id="buddy-sel-btn" data-buddy-com-sel hidden>\uD83D\uDCAC Comentar</button>' + nanoReac;
+      cuerpo = soloLectura + panelCom + '<div class="buddy-sel-pop" id="buddy-sel-pop" hidden>' +
+        '<input id="buddy-pop-txt" type="text" placeholder="Comentario sobre el pasaje...">' +
+        '<button type="button" class="btn btn-sm" data-buddy-pop-add>\uD83D\uDCAC Comentar</button>' +
+        '</div>' + nanoReac;
     } else if (B._etapa === 3) {
       var colIzq = CAMPOS[tipo].map(function (c) {
         var cuerpoC = '<div class="buddy-copia"><textarea id="buddy-campo-' + c.k + '" data-buddy-campo="' + c.k + '">' + U.esc(campos[c.k]) + '</textarea></div>';
@@ -1231,32 +1197,39 @@
     });
     var packT = view.querySelector('[data-buddy-pack-toggle]');
     if (packT) packT.addEventListener('click', function () { B._packAbierto = !B._packAbierto; B.render(view); });
-    var selBtn = view.querySelector('[data-buddy-com-sel]');
-    if (selBtn) selBtn.addEventListener('click', function () {
-      var inp0 = view.querySelector('#buddy-com-txt');
-      var yaEscrito = inp0 && inp0.value.trim();
+    var popAdd = view.querySelector('[data-buddy-pop-add]');
+    if (popAdd) popAdd.addEventListener('click', function () {
       var elegido = B._selPend || seleccionEnVista(view);
       B._selPend = null;
-      if (elegido) {
-        B._ancla = elegido;
-        guardarBorradorTaller();
+      var pop = view.querySelector('#buddy-sel-pop');
+      var popIn = view.querySelector('#buddy-pop-txt');
+      var panelIn = view.querySelector('#buddy-com-txt');
+      if (!elegido) { U.toast('Selecciona primero un trozo de texto de tu copia.', 'err'); if (pop) pop.hidden = true; return; }
+      B._ancla = elegido;
+      if (panelIn && popIn) panelIn.value = popIn.value;
+      anadirComentario();
+    });
+    var popInp = view.querySelector('#buddy-pop-txt');
+    if (popInp) popInp.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Enter') {
+        ev.preventDefault();
+        var add = view.querySelector('[data-buddy-pop-add]');
+        if (add) add.click();
+      } else if (ev.key === 'Escape') {
+        var pop2 = view.querySelector('#buddy-sel-pop');
+        if (pop2) pop2.hidden = true;
       }
-      if (yaEscrito && B._ancla) { anadirComentario(); return; }
-      if (!B._ancla) {
-        U.toast('Selecciona primero un trozo de texto de tu copia (con el rat\u00f3n): te lo se\u00f1alo.', 'err');
-        var campo0 = view.querySelector('[data-buddy-ro]') || view.querySelector('[data-buddy-campo]');
-        if (campo0) campo0.focus();
-        return;
-      }
-      B.render(view);
-      var inp1 = view.querySelector('#buddy-com-txt');
-      if (inp1) inp1.focus();
     });
     view.querySelectorAll('[data-buddy-ro]').forEach(function (cont) {
       cont.addEventListener('pointerup', function () {
         setTimeout(function () {
           B._selPend = seleccionEnVista(view);
-          moverBotonSel(view);
+          moverPopSel(view);
+          var pop = view.querySelector('#buddy-sel-pop');
+          var popIn = view.querySelector('#buddy-pop-txt');
+          var panelIn = view.querySelector('#buddy-com-txt');
+          if (pop && !pop.hidden && popIn && panelIn && !popIn.value) popIn.value = panelIn.value;
+          if (pop && !pop.hidden && popIn) popIn.focus();
         }, 0);
       });
     });

@@ -24,7 +24,7 @@ var solo = fs.existsSync(soloPath) ? fs.readFileSync(soloPath, 'utf8') : '';
 /* ---------- 1. Comentar: boton junto al input + flottante que valida ---------- */
 check('T56-01', 'boton Comentar junto al input (buddy-com-nueva), sin boton Añadir del fondo', HAS('js/buddy.js', '<div class="buddy-com-nueva"><input id="buddy-com-txt"') && HAS('js/buddy.js', 'data-buddy-com-add>\\uD83D\\uDCAC Comentar</button>') && COUNT('js/buddy.js', 'A\\u00f1adir comentario</button>') === 0);
 check('T56-02', 'CSS del grupo input + boton', HAS('styles.css', '.buddy-com-nueva') && HAS('styles.css', '.buddy-com-nueva input'));
-check('T56-03', 'el flottante valida directamente si ya hay texto escrito', HAS('js/buddy.js', 'if (yaEscrito && B._ancla) { anadirComentario(); return; }'));
+check('T56-03', 'el flottante valida: copia el texto del recuadro en el panel y anade el comentario', HAS('js/buddy.js', "popAdd.addEventListener('click'") && HAS('js/buddy.js', 'panelIn.value = popIn.value;') && HAS('js/buddy.js', 'anadirComentario();'));
 check('T56-04', 'anadirComentario es una funcion compartida (input + flottante)', HAS('js/buddy.js', 'function anadirComentario()') && HAS('js/buddy.js', "addBtn.addEventListener('click', anadirComentario)"));
 check('T56-05', 'Enter sigue guardando el comentario', HAS('js/buddy.js', "if (ev.key === 'Enter') { ev.preventDefault(); view.querySelector('[data-buddy-com-add]').click(); }"));
 
