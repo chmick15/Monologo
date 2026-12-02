@@ -88,7 +88,7 @@
         }
     ],
     standupFrance: {
-      intro: 'Standup France (FR) publica fichas de ejercicios de stand-up en francés. Este proyecto las usa únicamente como fuente de inspiración pedagógica: cada ejercicio de este curso es una redacción original en español, ampliada y adaptada al programa (objetivos propios, teoría propia, ejemplos ficticios propios, campos de escritura y evaluación). No se ha copiado ningún texto, consigna ni ejemplo de esas páginas.',
+      intro: 'Standup France (FR) publica fichas de ejercicios de stand-up en francés. Este proyecto las usa únicamente como fuente de inspiración pedagógica: cada ejercicio de este curso es una redacción original en español, ampliada y adaptada al programa (objetivos propios, teoría propia, ejemplos ficticios propios, campos de escritura y evaluación). No se ha copiado ningún texto, consigna ni ejemplo de esas páginas. Biblioteca revisada al completo (páginas 1 a 6) en el Turno 65: cada fiche listada arriba fue resuelta con su URL real vía la API pública del sitio.',
       fuentes: [
         { titulo: 'Biblioteca de ejercicios (índice general)', url: 'https://standupfrance.fr/exercices-de-stand-up/' },
         { titulo: 'Atelier Sujet — 5 sujets de sketchs tirés de ta propre vie', url: 'https://standupfrance.fr/2025/10/atelier-sujet-5-sujets-de-sketchs-tires-de-ta-propre-vie/', inspira: ['m01-temas', 's01-c'] },
@@ -102,15 +102,34 @@
         { titulo: 'Exercice : l\'attitude avant le texte', url: 'https://standupfrance.fr/2025/12/exercice-lattitude-avant-le-texte/', inspira: ['m09-actitud'] },
         { titulo: 'Exercice : le rire différé — créer la seconde de silence', url: 'https://standupfrance.fr/2025/12/exercice-le-rire-differe-creer-la-seconde-de-silence/', inspira: ['m09-diferida'] },
         { titulo: 'Exercice : la survanne — faire durer le rire', url: 'https://standupfrance.fr/2025/12/exercice-la-survanne-faire-durer-le-rire/', inspira: ['m05-survanne'] },
-        { titulo: 'Exercice : jouer les silences comme des répliques', url: 'https://standupfrance.fr/2025/12/exercice-jouer-les-silences-comme-des-repliques/', inspira: ['m09-silencios'] }
+        { titulo: 'Exercice : jouer les silences comme des répliques', url: 'https://standupfrance.fr/2025/12/exercice-jouer-les-silences-comme-des-repliques/', inspira: ['m09-silencios'] },
+        { titulo: 'Exercice : travailler la voix', url: 'https://standupfrance.fr/2026/01/exercice-travailler-la-voix/', inspira: ['m09-voz'] },
+        { titulo: 'Exercice : le mouvement scénique au service du texte', url: 'https://standupfrance.fr/2026/01/exercice-le-mouvement-scenique-au-service-du-texte/', inspira: ['m09-movimiento'] },
+        { titulo: 'Exercice : améliorer un sketch déjà bien établi', url: 'https://standupfrance.fr/2025/11/exercice-ameliorer-un-sketch-deja-bien-etabli/', inspira: ['m08-sketch'] },
+        { titulo: 'Exercice pratique : Ton monde en une phrase', url: 'https://standupfrance.fr/2025/06/exercice-pratique-ton-monde-en-une-phrase/', inspira: ['m02-mundo'] },
+        { titulo: 'Exercice : Testez votre sincérité', url: 'https://standupfrance.fr/2025/06/exercice-testez-votre-sincerite/', inspira: ['m06-autorretrato', 'm07-manifiesto'] },
+        { titulo: 'Exercice : Qui n’êtes vous pas?', url: 'https://standupfrance.fr/2020/09/exercice-qui-netes-vous-pas/', inspira: ['m06-nosoy'] },
+        { titulo: 'Exercice : Préparez et testez votre première demi-heure', url: 'https://standupfrance.fr/2025/05/exercice-preparez-et-testez-votre-premiere-demi-heure/', inspira: ['m10-set10', 'm10-set15'] },
+        { titulo: 'Exercice : Repenser ton rôle de MC', url: 'https://standupfrance.fr/2025/11/exercice-repenser-ton-role-de-mc/', inspira: ['m17-mc'] },
+        { titulo: 'Exercice : Apprenez à Résumer Votre Humour', url: 'https://standupfrance.fr/2024/09/exercice-apprenez-a-resumer-votre-humour/', inspira: ['m17-pitch'] },
+        { titulo: 'Exercice d’écriture : le pitch version twitter', url: 'https://standupfrance.fr/2019/09/exercice-decriture-le-pitch-version-twitter/', inspira: ['m17-pitch'] },
+        { titulo: 'Exercice : le roast express', url: 'https://standupfrance.fr/2020/12/exercice-le-roast-express/', inspira: ['m12-roast'] },
+        { titulo: 'Exercice : Points de Vue Multiples', url: 'https://standupfrance.fr/2024/06/exercice-points-de-vue-multiples/', inspira: ['m12-distancia'] },
+        { titulo: 'Exercice d’écriture : la pire version', url: 'https://standupfrance.fr/2020/12/exercice-decriture-la-pire-version/', inspira: ['m08-peor'] },
+        { titulo: 'Exercice : Créez votre propre blague en rythme ternaire', url: 'https://standupfrance.fr/2024/10/exercice-creez-votre-propre-blague-en-rythme-ternaire/', inspira: ['m15-tres', 'm04-regla3'] },
+        { titulo: 'Exercice : Une punchline, trois rires supplémentaires', url: 'https://standupfrance.fr/2026/11/exercice-une-punchline-trois-rires-supplementaires/', inspira: ['m05-callbacks', 'm11-tags'] },
+        { titulo: 'Exercice d’écriture : le détournement de news', url: 'https://standupfrance.fr/2019/09/exercice-decriture-le-detournement-de-news/', inspira: ['c69'] },
+        { titulo: 'Exercice de créativité : l’épitaphe', url: 'https://standupfrance.fr/2019/07/exercice-de-creativite-lepitaphe/', inspira: ['c73'] },
+        { titulo: 'Exercice à 2 : que des questions', url: 'https://standupfrance.fr/2020/09/exercice-a-2-que-des-questions/', inspira: ['c67'] },
+        { titulo: 'Exercice de créativité : Il se passerait quoi si?', url: 'https://standupfrance.fr/2019/07/exercice-de-creativite-il-se-passerait-quoi-si/', inspira: ['c70'] },
+        { titulo: 'Exercice de créativité : le point de vue extraterrestre', url: 'https://standupfrance.fr/2019/07/exercice-de-creativite-le-point-de-vue-extraterrestre/', inspira: ['c50'] },
+        { titulo: 'Exercice de créativité : l’histoire qui rétrécit', url: 'https://standupfrance.fr/2019/07/exercice-de-creativite-lhistoire-qui-retrecit/', inspira: ['c51'] },
+        { titulo: 'L’Objet Inattendu', url: 'https://standupfrance.fr/2024/08/lobjet-inattendu/', inspira: ['c52'] },
+        { titulo: 'Exercice : Le Voyage Temporel', url: 'https://standupfrance.fr/2024/06/exercice-le-voyage-temporel/', inspira: ['c53'] },
+        { titulo: 'Exercice d’écriture : l’angle familial', url: 'https://standupfrance.fr/2023/09/exercice-decriture-langle-familial/', inspira: ['c54'] },
+        { titulo: 'Exercice de créativité : les 7 âges', url: 'https://standupfrance.fr/2020/01/exercice-de-creativite-les-7-ages/', inspira: ['c56'] }
       ],
       otros: [
-        { tema: 'Trabajar la voz → ejercicio m09-voz', nota: 'Inspirado en el ejercicio «travailler la voix» listado en la biblioteca de ejercicios de Standup France.' },
-        { tema: 'El movimiento escénico → ejercicio m09-movimiento', nota: 'Inspirado en el ejercicio «le mouvement scénique au service du texte» listado en la biblioteca de ejercicios de Standup France.' },
-        { tema: 'Mejorar un sketch establecido → ejercicio m08-sketch', nota: 'Inspirado en el ejercicio «améliorer un sketch déjà bien établi» listado en la biblioteca de ejercicios de Standup France.' },
-        { tema: 'Mi mundo en una frase → ejercicio m02-mundo', nota: 'Inspirado en el ejercicio «Ton monde en une phrase» listado en la biblioteca de ejercicios de Standup France.' },
-        { tema: 'Preparar un set largo → m10-set10 / m10-set15', nota: 'Inspirado en el ejercicio «Préparez et testez votre première demi-heure» listado en la biblioteca de ejercicios de Standup France.' },
-        { tema: 'Sinceridad en escena → ejercicios m06-autorretrato y m07-manifiesto', nota: 'Inspirado en el ejercicio «Testez votre sincérité» listado en la biblioteca de ejercicios de Standup France.' },
         { tema: 'Ritmo ternario y regla de tres → ejercicio m15-tres', nota: 'Inspirado en los artículos «La règle des triples» y «L’art du rythme ternaire en stand-up» listados en la sección Débutants de Standup France.' },
         { tema: 'Economía de texto → ejercicio m15-dieta', nota: 'Inspirado en el principio «chaque mot inutile affaiblit la blague» publicado por Standup France.' },
         { tema: 'Cuerpo cómico → ejercicio m16-cuerpo', nota: 'Inspirado en el artículo «Le corps comique — faire rire avant même de parler» listado en la sección Avancés de Standup France.' },
@@ -119,19 +138,10 @@
         { tema: 'El roast → sección y ejercicio de m12', nota: 'Inspirado en el artículo «Les 5 qualités d’une bonne blague de roast» y en las reglas del roast battle publicadas por Standup France («on ne roast que ceux que l’on aime»).' },
         { tema: 'El MC → sección de m17 y ejercicio m17-mc', nota: 'Inspirado en los artículos «Le MC n’est pas là pour briller, il est là pour faire briller» y «Et si tu cassais la routine du MC ?» de Standup France.' },
         { tema: 'Contratos y cachets → ejercicio m17-produccion', nota: 'Inspirado en los artículos «Comment Négocier un Contrat avec son Producteur» y «La Négociation des Cachets» de Standup France.' },
-        { tema: 'Quién no soy → ejercicio m06-nosoy', nota: 'Inspirado en el ejercicio «Qui n’êtes-vous pas?» listado en la biblioteca de ejercicios de Standup France.' },
-        { tema: 'La peor versión → ejercicio m08-peor', nota: 'Inspirado en el ejercicio «la pire version» listado en la biblioteca de ejercicios de Standup France.' },
-        { tema: 'El pitch de tu humor → ejercicio m17-pitch', nota: 'Inspirado en los ejercicios «Résumer son spectacle», «Résumez votre humour» y «le pitch version twitter» listados en la biblioteca de ejercicios de Standup France.' },
-        { tema: 'El punto de vista extraterrestre → creatividad c50', nota: 'Inspirado en el ejercicio «L’extraterrestre» listado en la biblioteca de ejercicios de Standup France.' },
-        { tema: 'La historia que se encoge → creatividad c51', nota: 'Inspirado en el ejercicio «l’histoire qui rétrécit» listado en la biblioteca de ejercicios de Standup France.' },
-        { tema: 'El objeto inesperado → creatividad c52', nota: 'Inspirado en el ejercicio «L’Objet Inattendu» listado en la biblioteca de ejercicios de Standup France.' },
-        { tema: 'Viaje temporal → creatividad c53', nota: 'Inspirado en el ejercicio «Voyage Temporel» listado en la biblioteca de ejercicios de Standup France.' },
-        { tema: 'El ángulo familiar → creatividad c54', nota: 'Inspirado en el ejercicio «l’angle familial» listado en la biblioteca de ejercicios de Standup France.' },
-        { tema: 'El meme → creatividad c55', nota: 'Inspirado en los ejercicios sobre memes y formatos replicables de la biblioteca de ejercicios de Standup France.' },
-        { tema: 'Las siete edades → creatividad c56', nota: 'Inspirado en el ejercicio «les sept âges» listado en la biblioteca de ejercicios de Standup France.' }
+        { tema: 'El meme → creatividad c55', nota: 'Inspirado en los ejercicios sobre memes y formatos replicables de la biblioteca de ejercicios de Standup France.' }
       ]
     },
-deviensMarrant: {
+    deviensMarrant: {
       intro: 'Deviens-marrant.fr (FR) publica ejercicios y métodos de humor en francés. Este taller usa su blog de ejercicios como inspiración pedagógica, igual que Standup France: cada adopción es una redacción original en español, integrada en la progresión del curso. Ningún texto, consigna ni ejemplo se ha copiado.',
       fuentes: [
         { titulo: '10 exercices pour développer ton humour (blog, índice de ejercicios diarios)', url: 'https://deviens-marrant.fr/blog/exercices-developper-humour/', inspira: ['m01-rutina', 'c63', 'c64', 'c65', 'c66', 'c73'] },
