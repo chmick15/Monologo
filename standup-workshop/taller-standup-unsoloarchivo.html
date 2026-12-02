@@ -11669,7 +11669,8 @@ window.EJ_SECCION = {
     return { campo: campo, desde: d, hasta: h, cita: fuente.slice(d, h) };
   }
 
-  /* Coloca el recuadro de comentario justo debajo del pasaje seleccionado. */
+  /* Coloca el recuadro de comentario debajo del pasaje seleccionado, sin pisar
+     nunca el panel de comentarios de abajo (si toca, pasa encima del pasaje). */
   function moverPopSel(view) {
     var pop = view.querySelector('#buddy-sel-pop');
     if (!pop) return;
@@ -11679,7 +11680,10 @@ window.EJ_SECCION = {
     pop.hidden = false;
     var alto = window.innerHeight || 800, ancho = window.innerWidth || 1200;
     var top = r.bottom + 8;
-    if (top + 54 > alto) top = Math.max(8, r.top - 54);
+    var abajo = view.querySelector('.buddy-panel-abajo');
+    var pb = abajo ? abajo.getBoundingClientRect() : null;
+    if ((pb && pb.bottom > pb.top && top + 54 > pb.top) || top + 54 > alto) top = Math.max(8, r.top - 54);
+    if (pb && pb.bottom > pb.top && top + 54 > pb.top) top = Math.max(8, pb.top - 62);
     pop.style.top = top + 'px';
     pop.style.left = Math.min(Math.max(r.left, 8), Math.max(8, ancho - 320)) + 'px';
   }
@@ -12034,14 +12038,14 @@ window.EJ_SECCION = {
     var comHTML = comentarios.length
       ? comentarios.map(function (c, idx) {
           return '<div class="buddy-com-item' + (c.hecho ? ' hecho' : '') + '" id="buddy-com-' + idx + '">' +
-            '<button type="button" class="btn btn-sm btn-ghost" data-buddy-com-toggle="' + idx + '">' + (c.hecho ? '\u2713 tratado' : '\u25cb a tratar') + '</button>' +
             (c.cita && !c.hecho ? '<button type="button" class="btn btn-sm btn-ghost" data-buddy-com-ir="' + idx + '" title="Ir al pasaje en la copia">\u25b8</button>' : '') +
             (c.cita && !c.hecho ? '<button type="button" class="btn btn-sm btn-ghost" data-buddy-com-corr="' + idx + '" title="Corregir este pasaje">\u270e</button>' : '') +
-            '<span class="buddy-com-txt">' + U.esc(c.texto) + ' <em class="muted">\u00b7 ' + U.esc(String(c.fecha || '').slice(0, 10)) + '</em>' +
+            '<span class="buddy-com-txt">' + U.esc(c.texto) + ' <em class="muted">\u00b7 ' + U.esc(String(c.fecha || '').slice(0, 10)) + ' \u00b7 ' + (c.hecho ? '\u2713 tratado' : '\u25cb a tratar') + '</em>' +
             (c.cita ? '<em class="buddy-com-cita">\u00ab' + U.esc(String(c.cita).slice(0, 160)) + '\u00bb</em>' : '') +
             (c.cita && c.campo && campos[c.campo] !== undefined && !anclaViva(c, campos[c.campo]).ok ? '<em class="buddy-com-cita buddy-ancla-perdida">\u26a0 la cita ya no est\u00e1 en el texto (pasaje modificado o eliminado)</em>' : '') +
             (c.respuesta ? '<em class="buddy-com-resp">\u21a9 respuesta: ' + U.esc(c.respuesta) + '</em>' : '') +
             '</span>' +
+            '<button type="button" class="btn btn-sm btn-ghost" data-buddy-com-del="' + idx + '" title="Borrar este comentario">\u2715</button>' +
             '</div>';
         }).join('')
       : '<p class="muted">Sin comentarios todav\u00eda: apunta lo que quieras corregir o probar.</p>';
@@ -12404,12 +12408,13 @@ window.EJ_SECCION = {
       if (ev.key === 'Enter') { ev.preventDefault(); view.querySelector('[data-buddy-com-add]').click(); }
       if (ev.key === 'Escape' && B._ancla) { B._ancla = null; guardarBorradorTaller(); B.render(view); var inp3 = view.querySelector('#buddy-com-txt'); if (inp3) inp3.focus(); }
     });
-    view.querySelectorAll('[data-buddy-com-toggle]').forEach(function (b) {
+    view.querySelectorAll('[data-buddy-com-del]').forEach(function (b) {
       b.addEventListener('click', function () {
         var actual = entrada(tipo, it.id);
-        if (!actual || !actual.comentarios[Number(b.getAttribute('data-buddy-com-toggle'))]) return;
-        var c = actual.comentarios[Number(b.getAttribute('data-buddy-com-toggle'))];
-        c.hecho = !c.hecho;
+        var idx2 = Number(b.getAttribute('data-buddy-com-del'));
+        if (!actual || !actual.comentarios[idx2]) return;
+        if (!window.confirm('\u00bfBorrar este comentario?')) return;
+        actual.comentarios.splice(idx2, 1);
         window.STORE.buddySave(entryKey(tipo, it.id), actual);
         B.render(view);
       });

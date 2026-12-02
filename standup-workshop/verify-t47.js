@@ -3,6 +3,7 @@
    comentarios con estado y Nanard, envio update-o-crear sin duplicar). */
 var fs = require('fs');
 function HAS(f, needle) { return fs.readFileSync(f, 'utf8').indexOf(needle) !== -1; }
+function NOT(f, needle) { return fs.readFileSync(f, 'utf8').indexOf(needle) === -1; }
 var soloPath = 'taller-standup-unsoloarchivo.html';
 var solo = fs.existsSync(soloPath) ? fs.readFileSync(soloPath, 'utf8') : '';
 
@@ -24,7 +25,7 @@ check('T47-07', 'Buddy: usa importNRD, nunca fusiona solo', HAS('js/buddy.js', '
 check('T47-08', 'Buddy: copia en zona buddy separada del store', HAS('js/store.js', 'buddySave: function') && HAS('js/store.js', 'buddyGet: function') && HAS('js/store.js', 'buddy: {},'));
 check('T47-09', 'Buddy: dos columnas original / copia', HAS('js/buddy.js', 'buddy-cols') && HAS('js/buddy.js', 'buddy-origen') && HAS('js/buddy.js', 'data-buddy-campo'));
 check('T47-10', 'Buddy: diff resaltado (añadido / eliminado)', HAS('js/buddy.js', 'd-wins') && HAS('js/buddy.js', 'd-wdel') && HAS('js/buddy.js', 'function diffLineas'));
-check('T47-11', 'Buddy: comentarios con estado a tratar / tratado', HAS('js/buddy.js', 'data-buddy-com-toggle') && HAS('js/buddy.js', 'a tratar') && HAS('js/buddy.js', 'tratado'));
+check('T47-11', 'Buddy: estado a tratar / tratado mostrado en lectura sola (bascule retirada en T60, queda la del modo revision)', HAS('js/buddy.js', '\\u2713 tratado') && HAS('js/buddy.js', '\\u25cb a tratar') && NOT('js/buddy.js', 'data-buddy-com-toggle') && HAS('js/buddy.js', 'data-buddy-rev-com-toggle'));
 check('T47-12', 'Buddy: consejo de Nanard por tipo', HAS('js/buddy.js', 'NANARD_TIP') && HAS('js/buddy.js', 'buddy-nanard'));
 check('T47-13', 'envío update-o-crear: texto existente guarda versión, no duplica', HAS('js/buddy.js', 'STORE.saveTexto(it.id, { contenido: campos.contenido })') && HAS('js/buddy.js', 'addTexto({ titulo: titulo, contenido: campos.contenido'));
 check('T47-14', 'envío update-o-crear para bit / chiste / idea', HAS('js/buddy.js', 'updateBit(it.id, { texto: campos.texto })') && HAS('js/buddy.js', 'updateChiste(it.id, { setup: campos.setup, punchline: campos.punchline })') && HAS('js/buddy.js', 'updateIdea(it.id, { idea: campos.idea })'));
