@@ -144,7 +144,7 @@
     deviensMarrant: {
       intro: 'Deviens-marrant.fr (FR) publica ejercicios y métodos de humor en francés. Este taller usa su blog de ejercicios como inspiración pedagógica, igual que Standup France: cada adopción es una redacción original en español, integrada en la progresión del curso. Ningún texto, consigna ni ejemplo se ha copiado.',
       fuentes: [
-        { titulo: '10 exercices pour développer ton humour (blog, índice de ejercicios diarios)', url: 'https://deviens-marrant.fr/blog/exercices-developper-humour/', inspira: ['m01-rutina', 'c63', 'c64', 'c65', 'c66', 'c73'] },
+        { titulo: '10 exercices pour développer ton humour (blog, índice de ejercicios diarios)', url: 'https://deviens-marrant.fr/blog/exercices-developper-humour/', inspira: ['m01-rutina', 'c63', 'c64', 'c65', 'c66', 'c67', 'c73'] },
         { titulo: 'Método del cuaderno de humor diario (réplica tardía, radar de observación)', url: 'https://deviens-marrant.fr/', inspira: ['c63', 'c65'] }
       ]
     },
