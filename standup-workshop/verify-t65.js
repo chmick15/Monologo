@@ -68,7 +68,7 @@ check('T65-27', 'glosario: 58 términos con los 16 nuevos (Misdirection, Tesis, 
 check('T65-28', 'glosario: David Nihill (era Ross Nihill) y mecanismo pasa de 24 a 31', HAS('js/glosario.js', 'David Nihill (Do You Talk Funny)') && NOT('js/glosario.js', 'Ross Nihill') && HAS('js/glosario.js', 'La lista de 31 del módulo 03'));
 
 /* ---------- 7. Contadores + archivo único ---------- */
-check('T65-29', 'rutas: 22 módulos; onboarding: 22 módulos, 102+73 ejercicios', HAS('js/rutas.js', 'El recorrido completo por los 22 módulos') && HAS('js/app.js', '22 módulos, 8 sesiones guiadas, 102 ejercicios de curso, 73 del laboratorio de creatividad'));
+check('T65-29', 'rutas: recorrido base veraz (sin promesa de 22 módulos); onboarding: 22 módulos, 102+73 ejercicios', HAS('js/rutas.js', 'El recorrido base del curso en 12 semanas, de la materia prima al circuito, con hito semanal.') && HAS('js/app.js', '22 módulos, 8 sesiones guiadas, 102 ejercicios de curso, 73 del laboratorio de creatividad'));
 check('T65-30', 'sintaxis válida en js/ (incluidos los 7 ficheros tocados)', (function () {
   var archivos = ['js/data/mechanisms.js', 'js/data/modulos-a.js', 'js/data/modulos-b.js', 'js/data/modulos-e.js', 'js/data/modulos-f.js', 'js/data/modulos-g.js', 'js/data/creatividad.js', 'js/data/biblio.js', 'js/data/lecciones-ej.js', 'js/glosario.js', 'js/course.js', 'js/app.js', 'js/rutas.js'];
   var bien = true;
@@ -79,6 +79,11 @@ check('T65-30', 'sintaxis válida en js/ (incluidos los 7 ficheros tocados)', (f
 })());
 check('T65-31', 'archivo único regenerado (m22, mech 31, c73, Fase V, 58 términos)', solo.indexOf("id: 'm22'") !== -1 && solo.indexOf("mech(31, 'El «qué será lo próximo»'") !== -1 && solo.indexOf("id:'c73'") !== -1 && solo.indexOf('Fase V · Contexto y horizonte') !== -1);
 check('T65-32', 'README actualizado (22 módulos, 5 fases, 31 mecanismos, 73 ejercicios)', HAS('../standup-workshop/README.md', 'curso de 22 módulos organizados en 5 fases') && HAS('../standup-workshop/README.md', '31 mecanismos del humor') && HAS('../standup-workshop/README.md', '73 ejercicios originales en 27 categorías'));
+
+/* ---------- 8. Revisión del Turno 65 (correcciones post-entrega) ---------- */
+check('T65-33', 'EJ_SECCION completo: los 7 ejercicios de m21/m22 apuntan a su lección', HAS('js/data/lecciones-ej.js', "'m21-tesis': [0, 1],") && HAS('js/data/lecciones-ej.js', "'m21-costumbre': [2],") && HAS('js/data/lecciones-ej.js', "'m22-sinpalabras': [0],") && HAS('js/data/lecciones-ej.js', "'m22-dialogo': [1],") && HAS('js/data/lecciones-ej.js', "'m22-comprometida': [2],") && HAS('js/data/lecciones-ej.js', "'m22-sinsentido': [3],") && HAS('js/data/lecciones-ej.js', "'m22-limites': [4],"));
+check('T65-34', 'badge de fase derivado de FASES (m21/m22 en Fase V) y m14-incidentes sin prefijo de letra falso', HAS('js/course.js', "f.nombre.split('·')[0].replace('Fase', '').trim()") && NOT('js/data/modulos-e.js', "titulo: 'E · Mi protocolo de incidentes'"));
+check('T65-35', 'transparencia al día: 31 mecanismos en cómo está construido, fuentes nuevas citadas y ruta sin promesa falsa', HAS('js/data/biblio.js', 'presentar 31 "mecanismos del humor"') && HAS('js/data/biblio.js', 'Deviens-marrant, La Llama School y Fundación SGAE') && NOT('js/rutas.js', 'El recorrido completo por los 22 módulos'));
 
 console.log('---');
 console.log('VERIFY-T65: ' + (total - fails) + '/' + total + ' OK');
