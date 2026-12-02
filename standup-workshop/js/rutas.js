@@ -12,8 +12,8 @@ window.RUTAS.push(
     id: 'desde-cero',
     emoji: '🧭',
     titulo: 'Camino desde cero',
-    duracion: '12 semanas · 3–5 h/semana',
-    sub: 'El recorrido completo por los 22 módulos, con hito semanal.',
+    duracion: '16 semanas · 3–5 h/semana',
+    sub: 'El recorrido del curso en 16 semanas, de la materia prima a la historia del stand-up, con hito semanal.',
     paraQuien: 'Para quien empieza sin prisa y quiere una base sólida: cada semana cierra con algo escrito y revisado.',
     pasos: [
       { k: 's1', tipo: 'Módulo', ref: 'm01', titulo: 'Semana 1 · Materia prima: tu vida y tu raye', accion: 'Lee las secciones y haz los ejercicios m01-temas y m01-raye.', hito: 'Inventario de 10–15 temas con su raye identificado.' },
@@ -27,7 +27,11 @@ window.RUTAS.push(
       { k: 's9', tipo: 'Módulo', ref: 'm10', titulo: 'Semana 9 · Tu primer set', accion: 'm10-set5: monta el set ordenando tus bits y textos y cronométralo en voz alta.', hito: 'Set de 5 minutos montado y cronometrado.' },
       { k: 's10', tipo: 'Módulo', ref: 'm15', titulo: 'Semana 10 · Ritmo y voz', accion: 'm15-beat y m15-dieta; m16-grabacion para comparar tomas.', hito: 'El mismo bit, una versión más rápida y más limpia.' },
       { k: 's11', tipo: 'Módulo', ref: 'm11', titulo: 'Semana 11 · Improvisación y desastres', accion: 'm11-siy, m11-tags y m11-desastres.', hito: 'Protocolos de rescate ensayados en voz alta.' },
-      { k: 's12', tipo: 'Módulo', ref: 'm14', titulo: 'Semana 12 · El circuito', accion: 'm14-plan, m14-set5 y m14-habito. Marca tu mic en el calendario.', hito: 'Primer mic agendado y hábito de los dos minutos instalado.' }
+      { k: 's12', tipo: 'Módulo', ref: 'm14', titulo: 'Semana 12 · El circuito', accion: 'm14-plan, m14-set5 y m14-habito. Marca tu mic en el calendario.', hito: 'Primer mic agendado y hábito de los dos minutos instalado.' },
+      { k: 's13', tipo: 'Módulo', ref: 'm19', titulo: 'Semana 13 · Grabación y autoevaluación', accion: 'm19-protocolo y m19-escucha: graba tu próximo set y haz las tres escuchas con método.', hito: 'Archivo grabado y diagnosticado con las tres escuchas.' },
+      { k: 's14', tipo: 'Módulo', ref: 'm20', titulo: 'Semana 14 · Aprender de los maestros', accion: 'm20-ficha: visionado activo de un especial clásico con ficha, lápiz y preguntas.', hito: 'Una ficha de análisis completa de un especial.' },
+      { k: 's15', tipo: 'Módulo', ref: 'm21', titulo: 'Semana 15 · Tema, tesis y punto de vista', accion: 'm21-tesis y m21-costumbre: convierte tus temas en tesis con bando y elige el calendario de tu material.', hito: 'Tres tesis discutibles con tu punto de vista explicitado.' },
+      { k: 's16', tipo: 'Módulo', ref: 'm22', titulo: 'Semana 16 · La historia del stand-up', accion: 'Lee las cinco épocas de m22 y haz m22-sinpalabras y m22-dialogo: prueba los ejercicios de los orígenes.', hito: 'Dos ejercicios históricos hechos y tu genealogía cómica anotada.' }
     ]
   },
   {
@@ -56,10 +60,11 @@ window.RUTAS.push(
     sub: 'Los recorridos por color del método Pugliese/D\'Agostino aplicados a este taller: cada hilo desarrolla UN eje de punta a punta, sin mezclar conceptos.',
     paraQuien: 'Para quien ya recorrió el curso una vez y quiere profundizar por eje, o para quien siente que un solo eje le freina.',
     pasos: [
-      { k: 'h1', tipo: 'Hilo verde · Actitud', ref: 'm02', titulo: 'Hilo verde 1/3 · La actitud', accion: 'm02-actitudes: las ocho actitudes básicas sobre tus temas.', hito: 'Tu actitud dominante identificada.' },
-      { k: 'h2', tipo: 'Hilo verde · Actitud', ref: 'm06', titulo: 'Hilo verde 2/3 · Persona escénica', accion: 'm06-autorretrato y m06-nosoy.', hito: 'Persona escénica coherente con tu actitud.' },
-      { k: 'h3', tipo: 'Hilo verde · Actitud', ref: 'm12', titulo: 'Hilo verde 3/3 · Actitud y límites', accion: 'm12-distancias: la actitud frente al tema oscuro.', hito: 'Manifiesto personal de límites.' },
-      { k: 'h4', tipo: 'Hilo azul · El chiste', ref: 'm03', titulo: 'Hilo azul 1/4 · Mecanismos', accion: 'Catálogo completo (26 mecanismos) probado sobre tus temas.', hito: 'Tus cuatro mecanismos naturales identificados.' },
+      { k: 'h1', tipo: 'Hilo verde · Actitud', ref: 'm02', titulo: 'Hilo verde 1/4 · La actitud', accion: 'm02-actitudes: las ocho actitudes básicas sobre tus temas.', hito: 'Tu actitud dominante identificada.' },
+      { k: 'h2', tipo: 'Hilo verde · Actitud', ref: 'm06', titulo: 'Hilo verde 2/4 · Persona escénica', accion: 'm06-autorretrato y m06-nosoy.', hito: 'Persona escénica coherente con tu actitud.' },
+      { k: 'h3', tipo: 'Hilo verde · Actitud', ref: 'm12', titulo: 'Hilo verde 3/4 · Actitud y límites', accion: 'm12-distancia: la actitud frente al tema oscuro.', hito: 'Manifiesto personal de límites.' },
+      { k: 'h3b', tipo: 'Hilo verde · Actitud', ref: 'm21', titulo: 'Hilo verde 4/4 · Tema, tesis y punto de vista', accion: 'm21-tesis y m21-costumbre: convierte tus temas en tesis con bando y elige el calendario de tu material.', hito: 'Tres tesis discutibles con tu punto de vista explicitado.' },
+      { k: 'h4', tipo: 'Hilo azul · El chiste', ref: 'm03', titulo: 'Hilo azul 1/4 · Mecanismos', accion: 'Catálogo completo (31 mecanismos) probado sobre tus temas.', hito: 'Tus cuatro mecanismos naturales identificados.' },
       { k: 'h5', tipo: 'Hilo azul · El chiste', ref: 'm04', titulo: 'Hilo azul 2/4 · La máquina de chistes', accion: 'm04-maquina y m04-retournement.', hito: 'Chistes completos con las dos direcciones de escritura.' },
       { k: 'h6', tipo: 'Hilo azul · El chiste', ref: 'm15', titulo: 'Hilo azul 3/4 · Ritmo', accion: 'm15-beat, m15-tres y m15-dieta.', hito: 'Chistes con ritmo medido (~92 bpm de referencia).' },
       { k: 'h7', tipo: 'Hilo azul · El chiste', ref: 'm08', titulo: 'Hilo azul 4/4 · Reescritura', accion: 'm08-tres y m08-peor.', hito: 'Tres versiones comparadas de tu mejor chiste.' },
@@ -68,7 +73,8 @@ window.RUTAS.push(
       { k: 'h10', tipo: 'Hilo violeta · La escena', ref: 'm11', titulo: 'Hilo violeta 3/3 · Improvisación', accion: 'm11-siy y m11-publico.', hito: 'Juego con el público ensayado.' },
       { k: 'h11', tipo: 'Hilo naranja · La carrera', ref: 'm14', titulo: 'Hilo naranja 1/3 · El circuito', accion: 'm14-red y m14-habito.', hito: 'Mapa vivo de mics y hábito diario.' },
       { k: 'h12', tipo: 'Hilo naranja · La carrera', ref: 'm17', titulo: 'Hilo naranja 2/3 · Profesionalización', accion: 'm17-pitch, m17-mc y m17-evento.', hito: 'Pitch de tu humor en tres formatos.' },
-      { k: 'h13', tipo: 'Hilo naranja · La carrera', ref: 'm18', titulo: 'Hilo naranja 3/3 · Estructura del show', accion: 'm18-arco, m18-opener, m18-bloques, m18-cierre.', hito: 'Arco completo de tu primer show de 15 minutos.' }
+      { k: 'h13', tipo: 'Hilo naranja · La carrera', ref: 'm18', titulo: 'Hilo naranja 3/3 · Estructura del show', accion: 'm18-arco, m18-opener, m18-bloques, m18-cierre.', hito: 'Arco completo de tu primer show de 15 minutos.' },
+      { k: 'h14', tipo: 'Hilo dorado · Raíces', ref: 'm22', titulo: 'Hilo dorado 1/1 · Raíces del stand-up', accion: 'Lee las cinco épocas de m22 y haz uno de sus ejercicios: elige la época que más te alimenta.', hito: 'Tu genealogía cómica escrita y un ejercicio histórico hecho.' }
     ]
   },
   {
