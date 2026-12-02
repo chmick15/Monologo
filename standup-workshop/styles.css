@@ -2192,6 +2192,7 @@ body.tema-oscuro .bit-slot-ten { color: var(--ink-soft); }
 .buddy-chip-ok { border-color: var(--ok); color: var(--ok); }
 .buddy-sel-pop { position: fixed; z-index: 60; display: flex; gap: 6px; align-items: center; background: var(--bg-card); border: 1px solid var(--accent-line); border-radius: 10px; box-shadow: 0 6px 18px rgba(0,0,0,.18); padding: 6px 8px; }
 .buddy-sel-pop input { min-width: 180px; }
+.buddy-sel-marca { position: absolute; z-index: 55; background: rgba(255, 213, 79, .45); border-radius: 2px; pointer-events: none; }
 .buddy-diff-ok { color: var(--ok); font-weight: 600; }
 .buddy-chg-nav { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 0 0 10px; font-size: .88rem; }
 #buddy-chg-n { font-weight: 600; }
