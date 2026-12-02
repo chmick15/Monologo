@@ -71,12 +71,12 @@ check('T66-09', 's02 abre con s01-j/k/l (ids intactos) seguidos de s02-a/b/c', (
   var ids = s2.ejercicios.map(function (e) { return e.id; });
   return ids.join(',') === 's01-j,s01-k,s01-l,s02-a,s02-b,s02-c';
 })());
-check('T66-10', 'letras A-F renumeradas en s02 (sin huecos ni duplicados)', (function () {
+check('T66-10', 'pasos A-F renumerados en s02 con prefijo Paso (continuidad con s01, sin huecos ni duplicados)', (function () {
   var L = 'ABCDEF'.split('');
-  return s2.ejercicios.every(function (e, i) { return e.titulo.indexOf(L[i] + ' \u00b7 ') === 0; });
+  return s2.ejercicios.every(function (e, i) { return e.titulo.indexOf('Paso ' + L[i] + ' \u00b7 ') === 0; });
 })());
 check('T66-11', 'duraciones coherentes: s01 90-105 min, s02 75-90 min', s1.duracion === '90\u2013105 min' && s2.duracion === '75\u201390 min' && HAS('js/data/sesiones.js', 'desarrollada a fondo (90\u2013105 min)'));
-check('T66-12', 'títulos y textos de cierre actualizados (teoría, resultado, autoeval, siguiente)', HAS('js/data/sesiones.js', 'Sesi\u00f3n 02 \u00b7 Cerrar el primer texto y desarrollar premisas') && HAS('js/data/sesiones.js', 'la relectura y la edici\u00f3n llegan en la Sesi\u00f3n 02') && HAS('js/data/sesiones.js', 'un bit de 1 minuto listo para la Sesi\u00f3n 02') && HAS('js/data/sesiones.js', 'Cerr\u00e9 el texto de la Sesi\u00f3n 01'));
+check('T66-12', 'títulos y textos de cierre actualizados (teoría, resultado, autoeval, siguiente)', HAS('js/data/sesiones.js', 'Sesi\u00f3n 02 \u00b7 Cerrar el primer texto y desarrollar premisas') && HAS('js/data/sesiones.js', 'la relectura y la edici\u00f3n llegan en la Sesi\u00f3n 02') && HAS('js/data/sesiones.js', 'un bit de 1 minuto listo para la Sesi\u00f3n 02') && HAS('js/data/sesiones.js', 'Cerr\u00e9 el texto de la Sesi\u00f3n 01') && SES.every(function (s) { return s.autoeval.length === 5; }) && HAS('js/data/sesiones.js', 'esta primera sesi\u00f3n de escritura') && HAS('js/data/sesiones.js', 'Paso I (Sesi\u00f3n 01)'));
 
 /* ---------- 4. Coherencia global + archivo único ---------- */
 check('T66-13', 'onboarding sin cambios (22 módulos, 102+73, 8 sesiones)', HAS('js/app.js', '22 m\u00f3dulos, 8 sesiones guiadas, 102 ejercicios de curso, 73 del laboratorio de creatividad'));
