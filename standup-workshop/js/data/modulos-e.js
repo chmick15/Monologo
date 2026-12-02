@@ -425,8 +425,17 @@ window.DATA.modulos.push(
       <p>Dos ideas de Nihill que transforman la relación con el circuito:</p>
       <p><strong>La historia primero.</strong> Nihill cuenta que su mejor material no nació buscando ser gracioso, sino al convertir su vida real (su tartamudez, sus viajes, sus vergüenzas) en materia narrativa y dejar que la comedia apareciera encima. En el circuito esto se traduce en una regla de selección: antes de aceptar un turno, pregúntate «¿tengo una historia que contar o solo chistes que soltar?». Las salas perdonan a quien cuenta algo; castigan a quien recita.</p>
       <p><strong>El hábito de los dos minutos.</strong> Nihill atribuye su progreso acelerado a un compromiso mínimo e innegociable: dos minutos al día trabajando la comedia, sea escribiendo, ensayando, viendo un set analíticamente o editando un chiste. Dos minutos suenan inofensivos, y esa es la trampa generosa del hábito: casi nunca son solo dos, pero nunca son cero. El calendario del mapa de circuito de este módulo se alimenta de ese hábito: un mic cada dos semanas solo es realista si los días intermedios tienen sus dos minutos.</p>
-      <p>Cómo instalarlo: misma hora, mismo sitio, y una regla de inicio ridículamente fácil (abrir la app y escribir una frase). La cadena de días es el marcador, no la calidad de la sesión: una sesión floja protege la cadena; un día en blanco la rompe.</p>` }
+      <p>Cómo instalarlo: misma hora, mismo sitio, y una regla de inicio ridículamente fácil (abrir la app y escribir una frase). La cadena de días es el marcador, no la calidad de la sesión: una sesión floja protege la cadena; un día en blanco la rompe.</p>` },
+    { t: 'Incidentes de sala: hecklers, público que habla y noches imposibles', h: `
+      <p>El incidente no es un fracaso de tu material: es parte del formato. Tres familias y su protocolo:</p>
+      <ul class="compact">
+        <li><strong>El heckler</strong> (alguien te interrumpe para superarte o molestar): la regla del circuito es responder una vez, corto, sin crueldad y volver a tu texto. Si repite, el problema es de la sala y del local, no tuyo: pide ayuda al organizador con normalidad. Nunca entres a un duelo de second: el heckler ensaya cada semana y tú esa noche no.</li>
+        <li><strong>El público que habla</strong> (conversaciones cruzadas, barra activa): no es contra ti hasta que lo demuestras. Baja el volumen de tu pelea: acércate al ruido, baja la intensidad, usa una frase directa ("esto es mejor si se escucha") y sigue. Nombrar el problema gasta menos material que combatirlo.</li>
+        <li><strong>La noche imposible</strong> (nada funciona, sala fría, formato roto): acuérdate del objetivo real de un mic (módulo 14: probar material). Cierra el set por el texto (tu cierre ensayado), agradece y apunta las causas en el diario. Bajarse del escenario es un derecho extremo: se usa cuando la sala es hostil o insegura, no cuando el material no rinde.</li>
+      </ul>
+      <div class="inset"><strong>Regla general:</strong> el incidente se gestiona con menos palabras que tu chiste medio. Quien habla mucho en un incidente, pierde el set entero: el público recuerda la pelea, no el material.</div>` }
   ],
+
   ejercicios: [
     {
       id: 'm14-plan',
@@ -510,8 +519,22 @@ window.DATA.modulos.push(
       ejemplo: [{ label: 'Ejemplo desarrollado', text: 'Historia 1 (reloj inteligente): cuento cómo mi propio cuerpo dejó de ser de fiar y un aparato tomó el mando; tiene objetivo (recuperar autonomía) y obstáculo (el aparato tiene razón). Completa.\nHistoria 2 (ascensor del edificio): ahora mismo son tres chistes sueltos sobre vecinos; falta el objetivo (ser aceptado en la comunidad) y un cambio. Anotado para el módulo 05.\nHistoria 3 (cena de Navidad): la historia existe pero la cuento desde el final; falta el contexto mínimo.\nHábito: dos minutos al cerrar el ordenador del trabajo, con la cena aún en la mesa; inicio fácil: abrir la app y escribir una frase de cualquier campo.\nCadena: X en el calendario de la pared, junto al café; la semana vale si tiene cinco X, no siete.' }],
       consejos: ['El hábito se diseña para el peor día, no para el mejor: si tu plan necesita cuarenta minutos de paz, no es un hábito, es un deseo.', 'Una pieza sin historia no se tira: se anota lo que le falta, porque suele ser una sesión de dos minutos, no un problema de talento.'],
       criterios: ['¿Las tres piezas tienen historia identificable o el déficit documentado?', '¿El hábito define qué, cuándo y regla de inicio fácil?', '¿El marcado de la cadena es visible y con tolerancia realista?']
-    }
+    },
+
+    { id: 'm14-incidentes', titulo: 'E · Mi protocolo de incidentes',
+      objetivo: 'Escribir por adelantado tu respuesta a los tres incidentes de sala, con frases propias ensayadas.',
+      duracion: '20–30 min',
+      consigna: `<p>Para cada incidente (heckler, público que habla, noche imposible) escribe: tu frase de respuesta preparada (una sola, corta, en tu registro), la señal de escalada (cuándo dejas de gestionarlo tú) y la regla de vuelta (qué haces justo después para volver a tu texto). Después ensáyalo en voz alta: las tres frases dichas en voz alta, con calma, dos veces cada una. Un protocolo no ensayado es una idea, no un protocolo.</p>`,
+      fields: [
+        { key: 'heckler', label: 'Heckler: frase, señal de escalada y vuelta al texto', ph: '', tall: true },
+        { key: 'ruido', label: 'Público que habla: frase, señal y vuelta', ph: '', tall: true },
+        { key: 'noche', label: 'Noche imposible: mi regla de cierre y qué apunto en el diario', ph: '', tall: true }
+      ],
+      ejemplo: [{ label: 'Muestra (inventada para este curso)', text: 'Heckler: frase «gracias por el ensayo, yo también ensayo, pero gratis». Escalada: segunda intervención del mismo → organizador. Vuelta: retomar la última frase de mi texto antes de la interrupción.\nPúblico que habla: frase «esto es mejor si se escucha: lo repito una vez». Escalada: si sigue tras dos frases → acercarme al ruido y bajar intensidad. Vuelta: el siguiente chiste más fuerte del set.\nNoche imposible: regla de cierre «termino con el cierre ensayado, agradezco, apunto causas». En el diario: causa (formato / sala / material), una cosa aprendida, fecha del siguiente mic.' }],
+      consejos: ['La frase de respuesta debe sonar a ti, no a un manual: si no la dirías, no la ensayes.', 'El protocolo se revisa después de cada mic real: cada incidente enseña una frase mejor.'],
+      criterios: ['¿Cada incidente tiene frase propia, señal de escalada y vuelta?', '¿Las frases están ensayadas en voz alta?'] }
   ],
+
   resultado: 'Un plan de mic con fecha real, la plantilla de diario instalada como hábito, una página de 5 minutos cronometrada y un mapa vivo de tu circuito con calendario. Más el cambio de régimen: el material se escribe en casa, pero se termina en la sala — y cada mic devuelve al cuaderno más material del que se llevó.'
 }
 );

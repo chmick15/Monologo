@@ -13,6 +13,7 @@ window.EJ_SECCION = {
   'm01-detalle': [5],
   'm01-mina': [2, 6],
   'm01-raye': [7],
+  'm01-rutina': [8],
   /* m02 · Mirada cómica */
   'm02-cinco': [0],
   'm02-twiste': [0],
@@ -87,6 +88,7 @@ window.EJ_SECCION = {
   'm14-set5': [3],
   'm14-red': [0, 4],
   'm14-habito': [5],
+  'm14-incidentes': [6],
   /* m15 · Ritmo */
   'm15-anatomia': [1],
   'm15-beat': [0],
@@ -96,6 +98,7 @@ window.EJ_SECCION = {
   'm16-cuerpo': [0],
   'm16-grabacion': [1],
   'm16-silencios': [2],
+  'm16-autoficcion': [5],
   /* m17 · Vivir del stand-up */
   'm17-pitch': [0],
   'm17-mc': [1],
@@ -107,6 +110,8 @@ window.EJ_SECCION = {
   'm18-opener': [1],
   'm18-cierre': [2],
   'm18-bloques': [3],
+  'm18-hora': [5],
+  'm18-estreno': [6],
   /* m19 · Grabación */
   'm19-protocolo': [0],
   'm19-escucha': [1],

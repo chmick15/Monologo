@@ -58,8 +58,21 @@ window.DATA.modulos.push(
         <li><strong>Por callback:</strong> la transición dispara un eco del material anterior y el nuevo tema sale de ahí. La más elegante, la más difícil.</li>
         <li><strong>Por gesto:</strong> cambio físico de zona escénica (módulo 16) sin palabra: la sala entiende que empieza otro capítulo.</li>
       </ul>
-      <p>Micholt recomienda escribir las transiciones completas, igual que los chistes: son las frases que más veces dices en una noche y las que se memorizan peor. En el mapa del show, cada costura se escribe: una transición improvisada se nota.</p>` }
+      <p>Micholt recomienda escribir las transiciones completas, igual que los chistes: son las frases que más veces dices en una noche y las que se memorizan peor. En el mapa del show, cada costura se escribe: una transición improvisada se nota.</p>` },
+    { t: 'Elegir y ordenar los bloques de una hora', h: `
+      <p>Una hora no se rellena: se <strong>elige</strong>. El método del diario de un primer show (David Arnau, ver bibliografía) es el mapa: primero mide lo que tienes de verdad (minutos reales grabados, no "más o menos una hora"), después decide qué entra.</p>
+      <p><strong>Elegir:</strong> tres criterios en orden. 1) Verificado: solo entra lo que ya funcionó delante de público desconocido (módulo 10). 2) Variedad: alternar temas, energías y formatos (narración, one liners, act-out, chuta emocional) para que la hora no sea una canción única. 3) Hito: cada bloque fuerte se sostiene sobre uno pequeño que lo prepara; si todo es pico, nada lo es.</p>
+      <p><strong>Ordenar:</strong> la energía del show es una curva, no una línea: apertura local y rápida, primer pico antes del minuto cinco, valle deliberado a mitad (dónde pones el bloque lento decide si la hora respira), escalada final y cierre ensayado. Y la regla de cohesión: bloques distintos se sienten un espectáculo si comparten tu punto de vista (módulo 21) — la cohesión no la dan los temas, la da la tesis.</p>` },
+    { t: 'Ensayar la hora antes del estreno (sin estrenarla)', h: `
+      <p>El estreno de una hora no es el primer ensayo: es el último. Antes hay tres niveles de prueba que no gastan el estreno:</p>
+      <ol class="compact">
+        <li><strong>Ensayo de escritorio:</strong> la hora entera de pie, cronómetro, sin público. Objetivo: duración real y costuras (transiciones) escritas.</li>
+        <li><strong>Ensayo con público amable:</strong> tres o cuatro personas de confianza. Objetivo: detectar dónde te aceleras y dónde te pierdes — no pedir risas (no las darán de verdad) sino medir atención.</li>
+        <li><strong>Bloques sueltos en mics normales:</strong> estrenas piezas de la hora en tus mics de siempre, como siempre has hecho (módulo 10). La hora entera solo se entera ante el estreno; los bloques ya pagaron su entrada.</li>
+      </ol>
+      <div class="inset"><strong>Último consejo del diario:</strong> después del estreno empieza la segunda vida de la hora — reescribir lo que no funcionó y decidir qué bloque muere. Una hora no se termina: se mantiene.</div>` }
   ],
+
   ejercicios: [
     { id: 'm18-arco', titulo: 'A · El mapa del arco',
       objetivo: 'Dibujar el arco de tu próximo set (5, 15 o 45 min) con piezas reales de tu cuaderno.',
@@ -112,8 +125,34 @@ window.DATA.modulos.push(
       ],
       ejemplo: [{ label: 'Muestra (inventada para este curso)', text: 'Candidatos: «dieta del chiste» 9/11 · «taxi» 8/9 · «dentista» 5/12 · «gimnasio» 10/12 · «terapeuta» 6/8.\nElegido: gimnasio (10/12 y me sigue gustando decirlo; el terapeuta falla en salas jóvenes).\nChuta (para el show de 45): «Entreno para poder cargar con la vida. De momento solo cargo con la barra… y con los audios de mi madre.»' }],
       consejos: ['El porcentaje se estima honesto del diario, no deseado: el cierre es matemática con cariño.', 'Si tu mejor remate es también el más valiente, prepara los dos cierres y decide según la sala antes de salir.'],
-      criterios: ['¿Los porcentajes vienen del diario de mics (no de la memoria)?', '¿El cierre elegido es el de mejor porcentaje entre los que aún te gustan?', '¿El elemento de cierre está marcado en el set list?'] }
+      criterios: ['¿Los porcentajes vienen del diario de mics (no de la memoria)?', '¿El cierre elegido es el de mejor porcentaje entre los que aún te gustan?', '¿El elemento de cierre está marcado en el set list?'] },
+
+    { id: 'm18-hora', titulo: 'E · La selección y el orden de mi hora',
+      objetivo: 'Pasar del catálogo de bits al plan de una hora: qué entra, en qué orden y por qué.',
+      duracion: '35–50 min',
+      consigna: `<p>Inventaría tu material verificado con minutos reales (del cuaderno o de las grabaciones del módulo 19). Aplica los tres criterios de selección (verificado, variedad, hito) y descarta con motivo lo que no entra. Después ordena la curva: apertura, primer pico, valle deliberado, escalada, cierre, con minutos estimados por bloque y las costuras (transiciones) escritas entre bloques.</p>`,
+      fields: [
+        { key: 'inventario', label: 'Inventario de material verificado (minutos reales por pieza)', ph: '', tall: true },
+        { key: 'descartes', label: 'Descartes con motivo (qué no entra y por qué)', ph: '', tall: true },
+        { key: 'curva', label: 'La curva de mi hora: bloques, minutos y transiciones', ph: '', tall: true }
+      ],
+      ejemplo: [{ label: 'Muestra (inventada para este curso)', text: 'Inventario verificado: 52 min (gimnasio 9, mudanzas 8, WhatsApp familiar 12, ascensores 5, dentista 6, sobremesa 7, app del banco 5).\nDescartes: app del banco (actualidad, caduca antes del final del giro); sobremesa (repite energía con WhatsApp familiar, mismo tipo de chiste).\nCurva: apertura local (3) → WhatsApp familiar (12, primer pico) → ascensores (5, respiro) → mudanzas (8) → dentista (6, valle deliberado) → gimnasio (9, escalada) → cierre nuevo (4) = 47 min + margen.\nCosturas: la nevera del WhatsApp conduce a la mudanza de la nevera; el dentista termina en "menos agujeros" y abre el gimnasio.' }],
+      consejos: ['Descartar con motivo escrito es lo que evita el remordimiento del mes que viene.', 'La hora debe caber en 50–55 minutos: el público también ríe más lento que tu ensayo.'],
+      criterios: ['¿Los minutos son reales (grabados), no estimados a ojo?', '¿Cada descarte tiene motivo?', '¿La curva tiene pico, valle deliberado y cierre?'] },
+
+    { id: 'm18-estreno', titulo: 'F · El ensayo general del estreno',
+      objetivo: 'Diseñar y ejecutar el plan de pruebas de tu hora antes del estreno real.',
+      duracion: '2–3 semanas (plan) · 60 min (ensayo de escritorio)',
+      consigna: `<p>Escribe tu plan de pre-estreno con los tres niveles (escritorio, público amable, bloques en mics) con fechas reales: cuándo ensayas la hora entera de pie, a quién reunes para el ensayo amable y qué piezas estrenas en qué mics de tu calendario. Después haz ya el nivel 1: la hora completa de pie, cronómetro, anotando los tres puntos donde te pierdes o aceleras y la duración real.</p>`,
+      fields: [
+        { key: 'plan', label: 'El plan de tres niveles con fechas', ph: '', tall: true },
+        { key: 'escritorio', label: 'Resultado del ensayo de escritorio (duración real + 3 puntos débiles)', ph: '', tall: true }
+      ],
+      ejemplo: [{ label: 'Muestra (inventada para este curso)', text: 'Plan: 1) 12 de mayo, hora entera de pie en casa. 2) 19 de mayo, cuatro amigos, medir atención (sin pedir risas). 3) 23 y 30 de mayo: mudanzas y dentista en mics de siempre; apertura local escrita el día del mic.\nEscritorio: 54:20 real (bien, margen de 6 min). Puntos: acelero en la costura mudanzas→dentista (la transición no está escrita); me pierdo en el minuto 30 (falta el respiro anotado); el cierre nuevo se nota nuevo (lo grabaré en el mic del 30).' }],
+      consejos: ['El ensayo amable mide atención, no risas: pedir risas a amigos enseña datos falsos.', 'Lo que notas en el ensayo de escritorio se arregla por escrito, no repitiendo de memoria.'],
+      criterios: ['¿El plan tiene fechas reales para los tres niveles?', '¿Hay duración real medida y tres puntos débiles anotados?'] }
   ],
+
   resultado: 'El mapa del arco de tu próximo set con material real, una ficha de apertura elegida entre tres, el material organizado en bloques con transiciones escritas y curva de energía revisada, y un cierre elegido por datos del diario de mics. Más un documento nuevo: tu apertura por defecto, guardada y viva.'
 }
 );
@@ -291,5 +330,154 @@ window.DATA.modulos.push(
       criterios: ['\u00bfCada visionado tiene UNA pregunta?', '\u00bfHay una entrega concreta al final del mes?'] }
   ],
   resultado: 'Un especial analizado con la ficha completa (estructura, persona, mecanismos y eco con marcas de tiempo), una comparación de dos maestros sobre el mismo mecanismo, un chiste propio construido como homenaje estructural que pasa el test de las dos preguntas, y una ruta de visionado para el próximo mes. Los maestros dejan de ser ídolos y se convierten en profesores.'
+},
+{
+  id: 'm21',
+  slug: 'tema-tesis-punto-vista',
+  num: '21',
+  titulo: 'Tema, tesis y punto de vista',
+  sub: 'Un tema es de lo que hablas. Una tesis es lo que defiendes. Un monólogo sin tesis es una lista de chistes; con tesis, es un punto de vista con chistes dentro.',
+  objetivo: 'Distinguir tema, tesis y punto de vista (la lección central del monólogo de stand-up), decidir en qué bando del tema estás dispuesto a quedar, y elegir conscientemente entre comedia costumbrista y comedia de actualidad según tu material. Refuerza los módulos 02 (ángulo) y 07 (estilo).',
+  comoUsarlo: 'Trabájalo con un tema que ya tengas en desarrollo. El módulo es corto pero exige honestidad: la tesis no se inventa, se descubre escribiendo. Si al terminar no puedes decir tu tesis en una frase con verbo, todavía no la tienes.',
+
+  secciones: [
+    { t: 'Tema no es tesis: la diferencia que ordena el monólogo', h: `
+      <p><strong>Tema</strong> es el área de la que hablas: «los cumpleaños familiares», «el trabajo de oficina», «mi madre y la tecnología». <strong>Tesis</strong> es lo que defiendes sobre ese tema, dicho como enunciado discutible: «en esta familia los cumpleaños son un trámite de lealtad, no una fiesta», «el trabajo de oficina entrena para nada: es el ensayo general de una obra que nunca se estrena», «mi madre no usa la tecnología, la negocia».</p>
+      <p>La diferencia es operativa. El tema organiza los bloques; la tesis decide <strong>qué chistes entran</strong>: si un chiste no defiende (ni ataca) tu tesis, sobra aunque sea gracioso. En el monólogo clásico de tres actos (curso de Tomàs Fuentes, ver bibliografía), la tesis es lo que sostiene el segundo acto: cuando los chistes flaquean, es el punto de vista el que mantiene al público en tu bando.</p>
+      <div class="inset"><strong>Prueba de la frase con verbo:</strong> «los cumpleaños de mi familia» es un tema. «En mi familia los cumpleaños son censos con tarta» es una tesis: tiene verbo, tiene juicio y alguien podría discutirla. Si tu frase no molestaría a nadie de tu familia, probablemente sigue siendo un tema.</div>` },
+    { t: 'El punto de vista fuerte: el bando donde quedas', h: `
+      <p>El punto de vista es la tesis dicha con tu carácter. Esther Gimeno lo plantea sin rodeos (ver bibliografía): escribe sobre ti, con tu opinión fuerte, y elige ser genuino antes que original. Un punto de vista fuerte tiene tres rasgos:</p>
+      <ul class="compact">
+        <li><strong>Está de parte de alguien</strong> (tú, casi siempre): no describe el conflicto, tiene un ganador.</li>
+        <li><strong>Se puede discutir</strong>: si nadie del público pensaría lo contrario, no es fuerte, es ambiente.</li>
+        <li><strong>Sobrevive a sus peores defensores</strong>: puedes decirlo mal, con prisa y con miedo, y la frase sigue sosteniendo el bit.</li>
+      </ul>
+      <p>Ojo con la trampa del impopular de adorno: la opinión fuerte no es la más polémica, es la más tuya. Una tesis moderada pero exacta gana a una polémica destruida por falsa.</p>` },
+    { t: 'Costumbrismo y actualidad: dos calendarios distintos', h: `
+      <p>La comedia <strong>costumbrista</strong> habla de costumbres que apenas cambian: la sobremesa, los grupos de WhatsApp, las compras de Navidad, el dentista. Ventajas: el material envejece bien, el público lo reconoce siempre y puedes reutilizarlo durante años. Inconvenientes: competirás contra mil versiones de la misma observación, y la tuya necesita un detalle propio que la distinga.</p>
+      <p>La comedia de <strong>actualidad</strong> habla de lo que pasó esta semana. Ventajas: la urgencia multiplica la risa (el público ya viene predispuesto) y hay menos competencia directa. Inconvenientes: caduca rápido, exige reescritura constante y a veces el tema no es divertido por sí mismo — si la noticia no ha dejado rabia, miedo o absurdo en ti, no hay ángulo: hay crónica.</p>
+      <p>La pregunta práctica no es «cuál es mejor» sino <strong>«¿qué calendario quiero para mi show?»</strong>: una hora costumbrista se puede girar años; una hora de actualidad obliga a un mantenimiento continuo. Muchos monologuistas mezclan: bloque costumbrista como columna vertebral, bloque de actualidad como apertura renovable.</p>` }
+  ],
+
+  ejercicios: [
+    { id: 'm21-tesis', titulo: 'A · Del tema a la tesis (con verbo y bando)',
+      objetivo: 'Convertir tres temas tuyos en tesis discutibles y elegir la que aguanta un bit completo.',
+      duracion: '25–35 min',
+      consigna: `<p>Toma tres temas de tu inventario (módulo 01). Para cada uno escribe: el tema en tres palabras, la tesis en una frase con verbo y bando (que alguien de tu vida podría discutir), tu punto de vista en una frase más (por qué tú, por qué ahora) y tres chistes o ideas que <strong>defiendan</strong> esa tesis — no que hablen del tema: que defiendan el enunciado. Después, el test: tacha cada idea que funcione igual con otra tesis; lo que sobrevive es tuyo.</p>`,
+      fields: [
+        { key: 't1', label: 'Tema 1: tema / tesis / punto de vista / tres chistes que la defienden', ph: 'Tema: …\nTesis: … (con verbo y bando)\nPunto de vista: …\nChistes: 1) 2) 3)', tall: true },
+        { key: 't2', label: 'Tema 2', ph: '', tall: true },
+        { key: 't3', label: 'Tema 3', ph: '', tall: true },
+        { key: 'elegida', label: 'La tesis elegida y por qué (test del tachado incluido)', ph: '', tall: true }
+      ],
+      ejemplo: [{ label: 'Muestra (inventada para este curso)', text: 'Tema: los cumpleaños familiares.\nTesis: en mi familia los cumpleaños son censos con tarta: nadie celebra, todos registran.\nPunto de vista: yo soy el que apunta, así que soy cómplice y víctima a la vez.\nChistes: 1) «Mi tía pregunta por mi vida con formato de encuesta: trabajo, pareja, vivienda. Si contesto rápido me deja ir al baño.» 2) «La tarta aquí no se corta: se reparte por orden de mérito.» 3) «Mi abuela sopla las velas y dice "por si acaso": es la única del pueblo con seguro de vida ritual.»\nTest: la 3 funciona igual con cualquier familia de tesis distinta; la tacho. Sobreviven 1 y 2: la tesis aguanta.' }],
+      consejos: ['Si tu tesis no molesta a nadie concreto, sigue siendo tema.', 'Los chistes de tesis discuten con la realidad, no decoran el tema.'],
+      criterios: ['\u00bfCada tesis tiene verbo, bando y alguien real que la discutiría?', '\u00bfAl menos dos chistes sobreviven al test del tachado?'] },
+    { id: 'm21-costumbre', titulo: 'B · Costumbre o actualidad: el calendario de mi material',
+      objetivo: 'Clasificar tu material por calendario y decidir conscientemente tu mezcla.',
+      duracion: '20–30 min',
+      consigna: `<p>Lista diez piezas tuyas (chistes, bits, ideas). Clasifica cada una: costumbre (funcionará igual en cinco años), actualidad (caduca en meses) o mixta. Para las de actualidad anota su fecha de caducidad estimada y qué haría falta para renovarlas. Después decide tu calendario: ¿columna costumbrista con apertura renovable, hora de actualidad con mantenimiento continuo, o costumbrismo puro? Escribe la decisión y la regla de mantenimiento que se deriva (cuánto material nuevo por mes).</p>`,
+      fields: [
+        { key: 'clasificacion', label: 'Las diez piezas clasificadas (costumbre / actualidad / mixta + caducidad)', ph: '', tall: true },
+        { key: 'decision', label: 'Mi calendario y su regla de mantenimiento', ph: '', tall: true }
+      ],
+      ejemplo: [{ label: 'Muestra (inventada para este curso)', text: 'Costumbre (7): sobremesa, grupos de WhatsApp, dentista, compras de Navidad, ascensores, el tío de los remates, la siesta del domingo.\nActualidad (2): la app del banco que me bloquea por seguridad (caduca cuando cambien la app; renovable cambiando el nombre del obstáculo), las llamadas de ofertas.\nMixta (1): los aniversarios en redes.\nDecisión: columna costumbrista; la actualidad solo como apertura renovable, 30 minutos el primer domingo de cada mes.' }],
+      consejos: ['Una pieza de actualidad sin fecha de caducidad escrita es una pieza olvidada que volverá a morder.', 'El material mixto es oro: caduca a medias y se renueva con una frase.'],
+      criterios: ['\u00bfLas diez piezas están clasificadas con caducidad realista?', '\u00bfLa decisión de calendario incluye una regla de mantenimiento concreta?'] }
+  ],
+  resultado: 'Tres temas convertidos en tesis discutibles con chistes que las defienden, una tesis elegida que sobrevive al test del tachado, y tu calendario decidido (costumbre, actualidad o mezcla) con una regla de mantenimiento por escrito. Tu monólogo pasa de lista de chistes a punto de vista con chistes dentro.'
+},
+
+{
+  id: 'm22',
+  slug: 'historia-standup',
+  num: '22',
+  titulo: 'Una pequeña historia del stand-up',
+  sub: 'Del vodevil a la comedia 2.0: un siglo de gente haciendo reír de pie, contado para usarlo, no para memorizarlo.',
+  objetivo: 'Recorrer las cinco etapas de la historia del stand-up (el programa de escritura de monólogos cómicos de Pepe Macías, Fundación SGAE, ver bibliografía) y entrenar con un ejercicio práctico por época: reír sin palabras, pasar del diálogo al monólogo, la comedia comprometida, el sinsentido y los límites de lo decible.',
+  comoUsarlo: 'Este módulo se puede leer como contexto o trabajar como entrenamiento: cada época incluye su ejercicio práctico original. No es historia para citar en escena; es historia para entender de dónde viene cada herramienta que ya usas sin saberlo.',
+
+  secciones: [
+    { t: 'El principio: vodevil y contar sin palabras (Chaplin contra Keaton)', h: `
+      <p>El stand-up no nace del micrófono: nace del vodevil, el teatro de variedades donde cada número tenía que ganarse a una sala ruidosa en pocos minutos. De ahí vienen dos tradiciones que aún conviven: el cómico que <strong>habla</strong> (la anécdota, el chiste de estructura) y el cómico que <strong>hace</strong> (el gag físico, la pantomima). El cine mudo llevó la segunda al extremo: Charles Chaplin construía la escena para que el público supiera lo que el personaje siente, mientras Buster Keaton mantenía la cara imperturbable dentro de un mundo que se derrumbaba — dos maneras opuestas y complementarias de gestionar la distancia entre el personaje y el desastre.</p>
+      <p>Lo que queda para ti: la risa sin palabras existe y se entrena. El cuerpo narra antes de que la boca abra (módulo 16), y un gag físico bien construido se entiende en cualquier idioma y en cualquier década.</p>` },
+    { t: 'Los clásicos: ritmo, screwball y sitcom (Plauto incluido)', h: `
+      <p>La comedia clásica de Hollywood — el screwball de los años treinta y cuarenta, la esgrima verbal de Ernst Lubitsch, la construcción quirúrgica de Billy Wilder — fijó el modelo del diálogo como combate: dos personajes con intenciones opuestas intercambiando frases a velocidad de duelo. Y el modelo es más viejo de lo que parece: la comedia de situación desciende directamente de Plauto — personajes arquetípicos, equívocos acumulados y un final que lo ordena todo.</p>
+      <p>Lo que queda para ti: el ritmo es estructural, no decorativo. Y la sitcom enseña la mecánica del personaje recurrente: un carácter fijo que reacciona siempre igual ante situaciones distintas. Esa fórmula (personaje fijo + situaciones cambiantes) es la misma de tu persona escénica (módulo 06).</p>` },
+    { t: 'La nueva comedia: de Allen a Pryor pasando por Lenny y Carlin', h: `
+      <p>En los años sesenta y setenta, el stand-up dejó de ser un número de variedades y se convirtió en un punto de vista. Lenny Bruce habló de lo que no se hablaba y pagó el precio legal; George Carlin convirtió la rabia en arquitectura verbal; Richard Pryor puso su vida entera — con sus heridas — sobre el escenario. En paralelo, Woody Allen demostró que el neurótico urbano también es material de primera. La fórmula del período la resume la ecuación clásica de los talleres: comedia es tragedia más tiempo — la pregunta es cuánto tiempo.</p>
+      <p>Lo que queda para ti: los temas políticos, raciales y de humor sexual no son temas prohibidos; son temas donde el blanco correcto y la distancia (módulo 12) importan el doble. Y la ecuación «tragedia más tiempo» es literal: el mismo hecho, contado demasiado pronto, duele; contado con la distancia justa, ríe (el raye del módulo 01 es exactamente eso).</p>` },
+    { t: 'El off comedy: el absurdo como crítica (Andy Kaufman y Gila)', h: `
+      <p>Fuera del circuito comercial nació una comedia que no pedía risa inmediata: el absurdo como forma de crítica. Andy Kaufman defendía personajes que no sabías si eran reales y convertía la incomodidad del público en el espectáculo; Miguel Gila hacía lo propio desde la llamada de teléfono más famosa de España: ¿es el enemigo? La tradición del naturalismo surrealista — explicar lo imposible con todo el detalle de lo cotidiano — sigue viva en buena parte del alternative comedy inglés y en media escena actual.</p>
+      <p>Lo que queda para ti: la risa no siempre llega en el momento exacto. Un bit sinsentido bien construido sostiene la tensión y paga tarde; el público que confía en ti te concede una lógica interna aunque todavía no la entienda.</p>` },
+    { t: 'La nueva comedia 2.0: el humor inglés, USA contraataca y lo políticamente incorrecto', h: `
+      <p>Los años 2000 reordenaron el mapa. El humor inglés (Ricky Gervais, Little Britain) trajo la vergüenza como motor y la incomodidad sostenida como forma; USA contraatacó con series de autor (Larry David y la conversación imposible, Louis C.K. y el monólogo como confesión incómoda). En paralelo, el debate sobre lo políticamente incorrecto — qué se puede decir, quién puede decirlo y qué pasa cuando el público cambia — se volvió parte del oficio, no un apéndice.</p>
+      <p>Lo que queda para ti: el test del tiempo (curso de Denny Horror, ver bibliografía) — antes de defender un chiste incómodo, pregúntate si sobrevivirá al público de dentro de diez años. Y la regla del blanco correcto: poder, no vulnerabilidad (módulo 12).</p>` }
+  ],
+
+  ejercicios: [
+    { id: 'm22-sinpalabras', titulo: 'A · Hacer reír sin palabras',
+      objetivo: 'Construir un gag físico de treinta segundos legible sin una sola palabra (vodevil, Chaplin y Keaton).',
+      duracion: '25–35 min',
+      consigna: `<p>Elige una tarea doméstica concreta (abrir un paquete, hacer la cama, encontrar las llaves) y escribe su guion de acción: paso a paso, sin palabras, con un solo desastre lógico (algo va mal de forma progresiva y el personaje intenta resolverlo con más de lo mismo). Decide tu escuela: Chaplin (el público sabe lo que sientes) o Keaton (tú no sabes nada y el mundo se derrumba). Grábalo en vídeo sin sonido y pásalo a tres personas: si describen el desastre sin que se los digas, funciona.</p>`,
+      fields: [
+        { key: 'gag', label: 'El guion de acción del gag (paso a paso, sin palabras)', ph: '', tall: true },
+        { key: 'escuela', label: 'Mi escuela y por qué: Chaplin o Keaton', ph: '', tall: true },
+        { key: 'test', label: 'Resultado del test de las tres personas', ph: '', tall: true }
+      ],
+      ejemplo: [{ label: 'Muestra (inventada para este curso)', text: 'Tarea: abrir un paquete con cuchillo de cocina.\nGag: corta la cinta (1), abre la caja (2), la espuma de dentro salta (3), pelea con la espuma (4), la espuma gana (5), usa un cuchillo más grande (6), la caja gana (7), se sienta sobre la caja (8), llamada al vendedor: «¿se abre solo?» (9).\nEscuela: Keaton — cara seria, el mundo incrementa.\nTest: dos de tres dijeron «la caja manda»; el tercero dijo «la espuma está viva». Aprobado.' }],
+      consejos: ['Un desastre que escala es más gracioso que cinco desastres distintos.', 'El plano importa: grábalo de cuerpo entero o el gag no existe.'],
+      criterios: ['\u00bfEl guion es ejecutable sin una palabra?', '\u00bfEl desastre escala en vez de repetirse?', '\u00bfDos de tres testigos describen el gag?'] },
+    { id: 'm22-dialogo', titulo: 'B · Del diálogo al monólogo',
+      objetivo: 'Convertir una escena de diálogo clásica (screwball o sitcom) en un monólogo en primera persona.',
+      duracion: '30–40 min',
+      consigna: `<p>Coge una escena de diálogo cómico que admires (una sitcom, una película clásica) y extrae su esqueleto: quién quiere qué, quién se opone, dónde está la escalada. Reescríbela como monólogo en primera persona: tú haces a los dos personajes (act-out, módulo 05), la escalada sobrevive y el remate cierra. Reglas: ningún diálogo narrado («y entonces él dijo» no vale salvo en act-out) y la escena debe acabar con una conclusión tuya — qué aprendiste de forma absurda.</p>`,
+      fields: [
+        { key: 'escena', label: 'La escena elegida y su esqueleto (quién quiere qué, oposición, escalada)', ph: '', tall: true },
+        { key: 'monologo', label: 'Tu monólogo en primera persona', ph: '', tall: true },
+        { key: 'cierre', label: 'La conclusión absurda (qué aprendí)', ph: '', tall: true }
+      ],
+      ejemplo: [{ label: 'Muestra (inventada para este curso)', text: 'Escena elegida: discusión de pareja sobre quién dejó abierta la nevera (sitcom genérica). Esqueleto: ella quiere una confesión; él quiere sobrevivir; escalada por evidencias (las huellas en el bote de pepinillos).\nMonólogo: «Mi pareja y yo tenemos el sistema forense más avanzado del barrio…» — los dos personajes en act-out, la escalada de evidencias intacta.\nCierre: «Aprendí que en esta casa la verdad se sabe, pero el bote de pepinillos pesa más.»' }],
+      consejos: ['La escalada del diálogo original es la parte que mejor sobrevive al trasplante: consérvala entera.', 'Si el monólogo necesita a los dos personajes en cada frase, es una obra de teatro: deja respirar tu versión.'],
+      criterios: ['\u00bfEl esqueleto está escrito aparte, antes de la reescritura?', '\u00bfLa escalada original sobrevive y hay conclusión en primera persona?'] },
+    { id: 'm22-comprometida', titulo: 'C · La comedia comprometida',
+      objetivo: 'Escribir un mini bit con un tema serio y un blanco correcto (poder, no vulnerabilidad).',
+      duracion: '30–40 min',
+      consigna: `<p>Elige un tema que te importe de verdad (algo político, social o de tu vida que te enfada). Escribe un bit de un minuto con las reglas del período de la nueva comedia: tu punto de vista explícito (módulo 21), el blanco del chiste es el poder o el sistema — nunca el más vulnerable de la escena — y la distancia justa: «tragedia más tiempo», tu tiempo medido. Si el tema duele todavía, dilo dentro del bit: la honestidad también es estructura.</p>`,
+      fields: [
+        { key: 'tema', label: 'El tema serio y por qué te importa', ph: '', tall: true },
+        { key: 'blanco', label: 'El blanco del bit (poder o sistema) y la distancia elegida', ph: '', tall: true },
+        { key: 'bit', label: 'El bit de un minuto', ph: '', tall: true }
+      ],
+      ejemplo: [{ label: 'Muestra (inventada para este curso)', text: 'Tema: los alquileres. Por qué: llevo tres mudanzas en dos años y ya mudo con método.\nBlanco: el mercado y sus fotos de «luminoso». Distancia: seis años (la primera no me ríe todavía; la última sí).\nBit: «Buscaba piso y "luminoso" significa que la luz entra: por el agujero del techo. El agente me dijo "se respira tranquilidad". Sí: nadie ha vivido nunca aquí.»' }],
+      consejos: ['Si tu blanco es un colectivo y no un sistema, reescribe: el sistema siempre da más juego y menos daño.', 'La rabia sostiene el bit solo si la estructura la ordena: enfadarse no es un mecanismo.'],
+      criterios: ['\u00bfEl blanco es poder o sistema, no vulnerabilidad?', '\u00bfLa distancia está medida y dicha dentro del bit?'] },
+    { id: 'm22-sinsentido', titulo: 'D · El sinsentido de la risa',
+      objetivo: 'Construir un bit absurdo con lógica interna completa (off comedy: Kaufman y Gila).',
+      duracion: '25–35 min',
+      consigna: `<p>Inventa una premisa imposible y trátala con naturalismo total: una llamada a un servicio imposible (la línea de atención al cliente del destino, el soporte técnico del tiempo), un trámite absurdo llevado con papeles serios, una queja formal por algo que no existe. Reglas del naturalismo surrealista: ningún guiño al público («esto es una locura, ¿verdad?» está prohibido), la lógica interna se respeta de principio a fin y los detalles son de lo cotidiano (horarios, tasas, música de espera).</p>`,
+      fields: [
+        { key: 'premisa', label: 'La premisa imposible', ph: '', tall: true },
+        { key: 'bit', label: 'El bit con naturalismo total (sin guiños)', ph: '', tall: true },
+        { key: 'logica', label: 'Las reglas de mi lógica interna (por qué todo funciona dentro del bit)', ph: '', tall: true }
+      ],
+      ejemplo: [{ label: 'Muestra (inventada para este curso)', text: 'Premisa: la línea de atención al cliente del lunes.\nBit: «Llamé al lunes para reclamar. Me dijo que los lunes no atendemos llamadas de nadie sin cita previa. Pedí cita y me dijo que las citas de lunes se dan los martes, pero solo por la mañana, cuando el lunes no está.»\nLógica interna: el lunes es una persona con horario de oficina; nadie lo admite y todo funciona con papeles.' }],
+      consejos: ['La música de espera y los horarios son el uniforme del absurdo: cuanta más burocracia, más naturalismo.', 'Si te ríes de tu propia premisa en escena, el bit muere: el uniforme del sinsentido es la cara seria.'],
+      criterios: ['\u00bfNo hay ningún guiño al público?', '\u00bfLa lógica interna se respeta hasta el final?'] },
+    { id: 'm22-limites', titulo: 'E · ¿De qué no nos podemos reír?',
+      objetivo: 'Escribir tu criterio personal de límites y probarlo con tres casos reales.',
+      duracion: '25–35 min',
+      consigna: `<p>A partir de la etapa 2.0 (lo políticamente incorrecto como parte del oficio), escribe tu criterio: tres preguntas que le harías a cualquier chiste tuyo antes de defenderlo (por ejemplo: ¿quién paga el precio del chiste?, ¿seguiría siendo verdad en diez años?, ¿lo contaría igual delante de quien aparece en él?). Después pruébalo con tres chistes: uno tuyo que dudaste, uno ajeno que te incomodó y uno que hoy te parecería distinto que hace cinco años. Escribe el veredicto de cada uno con tu criterio — no con el de la moda ni el del miedo.</p>`,
+      fields: [
+        { key: 'criterio', label: 'Mis tres preguntas de límite', ph: '', tall: true },
+        { key: 'casos', label: 'Los tres casos probados y sus veredictos', ph: '', tall: true },
+        { key: 'decision', label: 'Qué haré con lo que no pasó el filtro (reescribir, retirar, reformular)', ph: '', tall: true }
+      ],
+      ejemplo: [{ label: 'Muestra (inventada para este curso)', text: 'Criterio: 1) ¿quién paga el chiste (yo, un sistema o el más débil de la escena)? 2) ¿sigue siendo verdad con el público que no eligió venir? 3) ¿lo cuento igual si aparece la persona que aparece en él?\nCasos: mi chiste del gimnasio (pago yo: pasa); un chiste ajeno sobre despidos (paga el despedido: no pasa, pero el sistema sí puede); un chiste mío de 2021 sobre mascarillas (deja de ser verdad: reformular como época).\nDecisión: el de despidos lo reescribo con el sistema como blanco; el de mascarillas se jubila con honores.' }],
+      consejos: ['Un criterio escrito sobrevive al nervio del mic; los reflejos de sala, no.', 'Lo que no pasa el filtro no siempre se retira: a veces solo necesita cambiar de blanco.'],
+      criterios: ['\u00bfLas tres preguntas son tuyas (no copiadas del miedo ni de la moda)?', '\u00bfCada caso tiene veredicto y decisión concreta?'] }
+  ],
+  resultado: 'Un gag mudo que pasa el test de las tres personas, una escena clásica convertida en monólogo con su escalada intacta, un bit comprometido con blanco correcto y distancia medida, un bit de naturalismo surrealista sin guiños, y tu criterio escrito de límites probado con tres casos reales. La historia del stand-up deja de ser museo y pasa a ser caja de herramientas.'
 }
 );
+

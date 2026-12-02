@@ -2,7 +2,7 @@
    agrupados por categoría. Fuente de las definiciones: Judy Carter (The New
    Comedy Bible), Greg Dean (Step by Step to Stand-Up Comedy), Sally Holloway
    (The Serious Guide to Joke Writing), Kristof Micholt (Manual de Stand Up),
-   Ross Nihill (Do You Talk Funny) y el curso Referentes del Stand Up
+   David Nihill (Do You Talk Funny) y el curso Referentes del Stand Up
    (Pugliese/D'Agostino). Redacción original en español. */
 (function () {
   'use strict';
@@ -21,7 +21,7 @@
     { cat: 'Escritura', t: 'Tag', def: 'Remate extra sobre la misma sorpresa: segunda, tercera aportación sobre el mismo chiste sin nuevo setup. Risa gratuita: ya pagaste el setup.' },
     { cat: 'Escritura', t: 'Topper', def: 'Último remate de una cadena de tags, el más fuerte o el más absurdo. Cerrar en el pico, no después.' },
     { cat: 'Escritura', t: 'Actitud', def: 'Emoción que atraviesa la premisa (enojado, asustado, enamorado, extrañado...). El curso de Pugliese: tópico → actitud → premisa. La actitud se ve antes que el chiste.' },
-    { cat: 'Escritura', t: 'Mecanismo', def: 'La operación que produce la sorpresa: exageración, ironía, absurdo, autodesprecio, mala fe, analogía... La lista de 24 del módulo 03 es tu caja de herramientas.' },
+    { cat: 'Escritura', t: 'Mecanismo', def: 'La operación que produce la sorpresa: exageración, ironía, absurdo, autodesprecio, misdirection, analogía... La lista de 31 del módulo 03 es tu caja de herramientas.' },
     { cat: 'Escritura', t: 'Regla de tres', def: 'Dos elementos normales y el tercero roto con el mecanismo. El cerebro espera el patrón; la risa vive en la ruptura.' },
     { cat: 'Escritura', t: 'Doble sentido', def: 'Palabra o frase con dos interpretaciones: el setup activa una, el remate revela la otra. Escribir el chiste evitando la palabra del segundo sentido en el setup.' },
     { cat: 'Escritura', t: 'Reverso', def: 'Cambio de eje: el chiste parece ir hacia A y aterriza en B por una relectura legítima de lo ya dicho (mecanismo del one liner).' },
@@ -49,7 +49,24 @@
     { cat: 'Carrera', t: 'Racha', def: 'Días consecutivos de práctica registrada. Nihill: la consistencia diaria supera al talento esporádico; el hábito se protege bajando el listón, no rompiendo la cadena.' },
     { cat: 'Carrera', t: 'Reescritura', def: 'La escritura real: un chiste se mejora en la cuarta versión, no en la primera. El cuaderno de textos guarda versiones para comparar y restaurar (módulo 08).' },
     { cat: 'Carrera', t: 'Chuta emocional', def: 'Momento del set donde dejas caer la máscara: una frase honesta sobre por qué te importa ese tema. Eleva la comedia a algo memorable (módulo 12, dosificación).' },
-    { cat: 'Carrera', t: 'Densidad de risa', def: 'Risas por minuto del material. Métrica honesta para decidir qué entra en un showcase: mejor 5 minutos densos que 10 con baches.' }
+    { cat: 'Carrera', t: 'Densidad de risa', def: 'Risas por minuto del material. Métrica honesta para decidir qué entra en un showcase: mejor 5 minutos densos que 10 con baches.' },
+    { cat: 'Materia prima', t: 'Tema', def: 'El área general de la que hablas (los cumpleaños, el trabajo, la tecnología). El tema organiza los bloques; no defiende nada por sí solo.' },
+    { cat: 'Materia prima', t: 'Punto de vista', def: 'La tesis dicha con tu carácter: de parte de quién estás y por qué tú. Gimeno: escribe sobre ti y elige ser genuino antes que original.' },
+    { cat: 'Materia prima', t: 'Costumbrismo', def: 'Comedia de costumbres que apenas cambian (sobremesa, grupos de WhatsApp, dentista). Envejece bien y compite con mil versiones: gana el detalle propio.' },
+    { cat: 'Escritura', t: 'Tesis', def: 'Lo que defiendes sobre tu tema, enunciado con verbo y bando: alguien podría discutirla. Sin tesis, el monólogo es una lista de chistes (módulo 21).' },
+    { cat: 'Escritura', t: 'Misdirection', def: 'Desviar la atención del público durante el setup para que el remate golpee donde nadie miraba. Dos tipos: de contexto y de acción. Escuela Jeselnik: el tono serio es parte del desvío.' },
+    { cat: 'Escritura', t: 'Pullback and reveal', def: 'Empezar por el plano inocente y abrir el encuadre al final: aparece el detalle que estaba al lado. El reencuadre completa, nunca desmiente.' },
+    { cat: 'Escritura', t: 'Antonomasia', def: 'Sustituir el nombre por el rasgo que define ("el que responde a todos") o usar un nombre propio como categoría. El epíteto no describe: sentencia.' },
+    { cat: 'Escritura', t: 'Calambur', def: 'Reunir o separar sílabas para que una frase suene como otra. Funciona al inicio, en el remate o como cierre; en medio, estorba.' },
+    { cat: 'Escritura', t: 'Paranomasia', def: 'Acerca dos palabras distintas por el sonido y deja que la mínima diferencia haga el chiste. Prima hermana del calambur.' },
+    { cat: 'Escritura', t: 'Eufemismo', def: 'Suavizar lo duro con lenguaje elegante ("separación de caminos"). El chiste lo demuestra tomando el velo al pie de la letra.' },
+    { cat: 'Escritura', t: 'Disfemismo', def: 'Lo contrario del eufemismo: elegir la palabra más bruta disponible para un hecho pequeño. La distancia entre hecho y palabra hace la risa.' },
+    { cat: 'Escritura', t: 'Oxímoron', def: 'Dos contrarios casados en la misma frase ("soledad compartida"). Funciona solo si la contradicción es verdad reconocible, no solo verbal.' },
+    { cat: 'Escritura', t: 'Paradoja', def: 'Una lógica impecable con conclusión imposible, desarrollada en una frase o más. Versión extendida del oxímoron.' },
+    { cat: 'Escena', t: 'Autoficción', def: 'El stand-up no representa un personaje: exhibe una versión acentuada de ti, ordenada con criterio dramático. Se actúa la actitud, no la emoción (módulo 16).' },
+    { cat: 'Escena', t: 'Cuarta pared', def: 'La pared imaginaria entre escena y público. Romperla (mirar de frente, comentar la sala) funciona deliberada y escasa: un guiño por bit.' },
+    { cat: 'Escena', t: 'Running gag', def: 'Un chiste que vuelve varias veces durante el show con variaciones. Pariente del callback: el primero repite el tema, el segundo revive un original puntual.' },
+    { cat: 'Escena', t: 'Silencio gag', def: 'Una pausa sin texto usada como chiste (dos segundos mirando al público). Una por bit, máximo dos: la escasez es el efecto.' }
   ];
 
   var V = {};

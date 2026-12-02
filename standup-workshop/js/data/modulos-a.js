@@ -68,7 +68,15 @@ Realidad: tengo una caja de cables «por si acaso» que me he mudado a tres piso
     { t: 'El raye: la herida que se convierte en material', h: `
       <p>El monologuista colombiano Gonzalo Valderrama, en <em>Del Raye a la Rutina</em>, pone nombre a la materia prima más honesta del stand-up: <strong>el raye</strong>. Un raye es la fisura que dejan en la cabeza los dolores cotidianos —la rabia, el desamor, el olvido, la frustración que no se resolvió— esa cosa que te sigue rondando meses después y que ya no puedes contar en una cena porque «sigue vivo» (ver bibliografía).</p>
       <p>La tesis de Valderrama invierte el orden habitual del taller: no buscas material en tu vida y ya; <strong>empiezas por lo que te duele</strong>, porque el raye reúne las tres condiciones del mejor material: te obsesiona (tendrás versiones nuevas durante años), te importa de verdad (la sala lo nota) y tiene punto de vista natural (nadie es neutro con su propio raye). La rutina, en este marco, no es «contar un chiste sobre algo»: es <strong>convertir el raye en algo que puedes sostener, mirar y rematar</strong> — la comedia como forma de hablar a través de los demonios interiores en vez de hablar de ellos.</p>
-      <div class="inset"><strong>Diferencia con la queja:</strong> el raye contado como queja pide permiso a la sala («no soy yo, es él»); el raye convertido en rutina se hace cargo («esto me pasa, así reacciono, así de absurdo es»). La queja busca aliados; la rutina, complicidad. El mismo contenido, dos relaciones distintas con el público.</div>` }
+      <div class="inset"><strong>Diferencia con la queja:</strong> el raye contado como queja pide permiso a la sala («no soy yo, es él»); el raye convertido en rutina se hace cargo («esto me pasa, así reacciono, así de absurdo es»). La queja busca aliados; la rutina, complicidad. El mismo contenido, dos relaciones distintas con el público.</div>` },
+    { t: 'Tu rutina diaria: el plan de 5, 10 y 15 minutos', h: `
+      <p>La materia prima no se encuentra: se <strong>visita</strong>. Un plan diario breve hace por tu inventario más que una tarde de inspiración al mes, porque el humor es un músculo de mirada, no de talento. El esquema clásico de los cuadernos de humor (ver bibliografía: ejercicios diarios para desarrollar el humor) se adapta así:</p>
+      <ul class="compact">
+        <li><strong>5 minutos (nivel mínimo, para días imposibles):</strong> anota una sola cosa que te haya llamado la atención hoy. Una frase, sin pulir. La cadena importa más que el contenido.</li>
+        <li><strong>10 minutos (nivel por defecto):</strong> tres notas + una con su ángulo: qué opinas tú. Esto ya es materia del módulo 02.</li>
+        <li><strong>15 minutos (nivel de avance):</strong> las tres notas + una convertida en observación cómica completa (hecho, opinión, premisa) y reutilizable como ejercicio del laboratorio de creatividad.</li>
+      </ul>
+      <p>La regla de supervivencia: el mínimo es 5 minutos y los 5 minutos cuentan. Una racha rota se reanuda sin castigo; una cuaderno diario se convierte en cantera (módulo 04) y en radar de rayes (módulo 01).</p>` }
   ],
 
   ejercicios: [
@@ -138,6 +146,19 @@ Realidad: tengo una caja de cables «por si acaso» que me he mudado a tres piso
       ejemplo: [{ label: 'Muestra (inventada para este curso)', text: 'Raye elegido: mi grupo de amigos del barrio organiza planes y los cancela. Edad: 7 años, activísimo.\nPatrón: sigo proponiendo planes y preparándome como si fuera el primero.\nPrimera frase: «Mi plan de sábado lleva siete años en producción. Es el proyecto más ambicioso de mi grupo de amigos y el único que nunca sale.»' }],
       consejos: ['Un raye con más de dos años de antigüedad es mejor material que uno reciente: tiene capas y tiene obsesión.', 'Si un raye duele demasiado para contarlo hoy, anótalo igual: está en la lista y la lista espera.'],
       criterios: ['¿Hay al menos seis rayes con edad y estado?', '¿El raye elegido tiene hechos y patrón (no solo emoción)?', '¿La primera frase te hace cargo del problema en vez de pedir permiso?'] },
+
+    { id: 'm01-rutina', titulo: 'F · Mi plan diario de materia prima',
+      objetivo: 'Diseñar y arrancar tu rutina diaria de notas: 5, 10 o 15 minutos según el día.',
+      duracion: '15–20 min',
+      consigna: `<p>Elige tu nivel por defecto (5, 10 o 15 minutos) y a qué hora lo encaja tu día real, no tu día ideal. Escribe la regla de inicio fácil (qué haces exactamente en los primeros 30 segundos: abrir la nota del móvil, el cuaderno, la app) y la regla de racha (qué cuenta como día hecho y qué pasa si lo rompes). Después, hazlo hoy: escribe tus primeras notas de nivel mínimo en el último campo.</p>`,
+      fields: [
+        { key: 'nivel', label: 'Mi nivel por defecto y mi hora real', ph: '', tall: false },
+        { key: 'reglas', label: 'Regla de inicio fácil y regla de racha', ph: '', tall: true },
+        { key: 'hoy', label: 'Las notas de hoy (nivel mínimo ya cumplido)', ph: '', tall: true }
+      ],
+      ejemplo: [{ label: 'Muestra (inventada para este curso)', text: 'Nivel: 10 minutos, con el café de las 8:40, en la nota del móvil titulada "mina".\nInicio fácil: abrir la nota y escribir la primera palabra que me vino hoy. Sin borrar.\nRacha: día hecho = nota abierta, aunque sea una línea. Rota = se reanuda mañana sin letra pequeña.\nNotas de hoy: 1) El ascensor del gimnasio huele a logro. 2) Mi barrio tiene tres panaderías y ninguna abre cuando trabajo. 3) La caja del super pregunta si todo bien y nadie responde de verdad.' }],
+      consejos: ['La nota se escribe, no se juzga: juzgar es del módulo 02.', 'Si un día no sale nada, escribe por qué no salió: también es dato de materia prima.'],
+      criterios: ['¿El nivel elegido encaja con tu día real (no el ideal)?', '¿La regla de racha tolera un día malo?', '¿Hay notas escritas hoy mismo?'] }
   ],
 
   resultado: 'Una biblioteca inicial con al menos 20–50 ideas personales clasificadas (vergonzosos, absurdos, frustraciones, hábitos, contradicciones, obsesiones y tres historias candidatas a bit). Guarda todo: lo usarás en los módulos 02, 04, 05 y 06.'
