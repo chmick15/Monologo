@@ -40,8 +40,8 @@ check('T57-10', 'el recuadro se coloca junto a la seleccion (debajo desde T59, n
 check('T57-11', 'Enter guarda y Esc cierra el recuadro', HAS('js/buddy.js', "popInp.addEventListener('keydown'") && HAS('js/buddy.js', "if (add) add.click();") && HAS('js/buddy.js', "if (pop2) pop2.hidden = true;"));
 check('T57-12', 'el recuadro se esconde al scroll o clic fuera (una sola vez, B._popBound)', HAS('js/buddy.js', 'B._popBound') && HAS('js/buddy.js', "window.addEventListener('scroll', function () {") && HAS('js/buddy.js', "document.addEventListener('pointerdown', function (ev) {"));
 check('T57-13', 'CSS del recuadro flottante (la del boton antiguo retirada)', HAS('styles.css', '.buddy-sel-pop { position: fixed;') && HAS('styles.css', '.buddy-sel-pop input { min-width: 180px; }') && NOT('styles.css', '.buddy-sel-btn'));
-check('T57-14', 'el texto del panel se prefiere en el recuadro y el foco va al mini-input', HAS('js/buddy.js', 'if (popIn && panelIn && !popIn.value) popIn.value = panelIn.value;') && HAS('js/buddy.js', 'if (popIn) popIn.focus();'));
-check('T57-15', 'la lista de comentarios sigue en el panel de abajo', HAS('js/buddy.js', 'buddy-panel-com buddy-panel-abajo') && HAS('js/buddy.js', 'data-buddy-com-add>\\uD83D\\uDCAC Comentar</button>'));
+check('T57-14', 'el foco va al mini-input de la burbuja al seleccionar', HAS('js/buddy.js', 'if (popIn) popIn.focus();') && NOT('js/buddy.js', 'panelIn'));
+check('T57-15', 'la lista de comentarios sigue en el panel de abajo', HAS('js/buddy.js', 'buddy-panel-com buddy-panel-abajo') && HAS('js/buddy.js', 'data-buddy-pop-add>\\uD83D\\uDCAC Comentar</button>'));
 
 /* ---------- 5. Sintaxis + archivo unico ---------- */
 (function () {
