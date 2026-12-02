@@ -19,7 +19,7 @@ var soloPath = DIR + '/taller-standup-unsoloarchivo.html';
 var solo = fs.existsSync(soloPath) ? fs.readFileSync(soloPath, 'utf8') : '';
 
 /* ---------- 1. Recuadro debajo de la seleccion ---------- */
-check('T59-01', 'el recuadro se coloca debajo de la seleccion (repli encima si no cabe)', HAS('js/buddy.js', 'var top = r.bottom + 8;') && HAS('js/buddy.js', 'if (top + 54 > alto) top = Math.max(8, r.top - 54);') && NOT('js/buddy.js', 'var top = r.top - 54;'));
+check('T59-01', 'el recuadro se coloca debajo de la seleccion (repli encima si no cabe)', HAS('js/buddy.js', 'var top = r.bottom + 8;') && HAS('js/buddy.js', 'if ((pb && pb.bottom > pb.top && top + 54 > pb.top) || top + 54 > alto) top = Math.max(8, r.top - 54);') && NOT('js/buddy.js', 'var top = r.top - 54;') && NOT('js/buddy.js', 'data-buddy-com-toggle'));
 
 /* ---------- 2. Resaltado persistente mientras se escribe ---------- */
 check('T59-02', 'marcas visuales del pasaje (marcarSel sobre las rects de la seleccion)', HAS('js/buddy.js', 'function marcarSel()') && HAS('js/buddy.js', 'function limpiarMarcaSel()') && HAS('js/buddy.js', "m.className = 'buddy-sel-marca';") && HAS('js/buddy.js', 'var rects = sel.getRangeAt(0).getClientRects();'));
