@@ -30,7 +30,7 @@ check('T55-04', 'campo sin cambios: mensaje corto Sin cambios', HAS('js/buddy.js
 check('T55-05', 'recuadro de comentario flottante aparece encima de la seleccion', HAS('js/buddy.js', 'id="buddy-sel-pop" hidden') && HAS('js/buddy.js', 'function moverPopSel(view)') && HAS('styles.css', '.buddy-sel-pop { position: fixed;'));
 check('T55-06', 'la seleccion queda memorizada (el clic no la pierde)', HAS('js/buddy.js', 'B._selPend = null;') && HAS('js/buddy.js', 'B._selPend = seleccionEnVista(view);') && HAS('js/buddy.js', 'var elegido = B._selPend || seleccionEnVista(view);'));
 check('T55-07', 'panel simplificado: boton Comentar junto al input, sin boton A\u00f1adir ni Comentar seleccion', COUNT('js/buddy.js', 'data-buddy-com-add>\\uD83D\\uDCAC Comentar</button>') === 1 && COUNT('js/buddy.js', 'data-buddy-pop-add>\\uD83D\\uDCAC Comentar</button>') === 1 && COUNT('js/buddy.js', 'data-buddy-com-sel hidden>\\uD83D\\uDCAC Comentar</button>') === 0 && COUNT('js/buddy.js', '\\uD83D\\uDCAC Comentar selecci\\u00f3n</button>') === 0);
-check('T55-08', 'pista corta de uso', HAS('js/buddy.js', '\\uD83D\\uDCA1 Selecciona un pasaje \\u2192 escribe en el recuadro que aparece encima'));
+check('T55-08', 'pista corta de uso', HAS('js/buddy.js', '\\uD83D\\uDCA1 Selecciona un pasaje \\u2192 escribe en el recuadro que aparece debajo'));
 
 /* ---------- 3. Aplicacion a todo el ancho ---------- */
 check('T55-09', 'sin limite de 880px: la vista ocupa el ancho disponible', HAS('styles.css', '--maxw: none;'));

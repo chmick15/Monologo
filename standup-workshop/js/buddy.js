@@ -77,6 +77,7 @@
     window.addEventListener('scroll', function () {
       var p = document.getElementById('buddy-sel-pop');
       if (p && !p.hidden) p.hidden = true;
+      limpiarMarcaSel();
     }, true);
     document.addEventListener('pointerdown', function (ev) {
       var p = document.getElementById('buddy-sel-pop');
@@ -84,6 +85,7 @@
       if (p.contains(ev.target)) return;
       if (ev.target && ev.target.closest && ev.target.closest('[data-buddy-ro]')) return;
       p.hidden = true;
+      limpiarMarcaSel();
     }, true);
   }
 
@@ -578,7 +580,7 @@
     return { campo: campo, desde: d, hasta: h, cita: fuente.slice(d, h) };
   }
 
-  /* Coloca el recuadro de comentario justo encima del pasaje seleccionado. */
+  /* Coloca el recuadro de comentario justo debajo del pasaje seleccionado. */
   function moverPopSel(view) {
     var pop = view.querySelector('#buddy-sel-pop');
     if (!pop) return;
@@ -587,10 +589,34 @@
     if (!r || (!r.width && !r.height)) { pop.hidden = true; return; }
     pop.hidden = false;
     var alto = window.innerHeight || 800, ancho = window.innerWidth || 1200;
-    var top = r.top - 54;
-    if (top < 8) top = Math.min(r.bottom + 8, alto - 54);
-    pop.style.top = Math.max(8, top) + 'px';
+    var top = r.bottom + 8;
+    if (top + 54 > alto) top = Math.max(8, r.top - 54);
+    pop.style.top = top + 'px';
     pop.style.left = Math.min(Math.max(r.left, 8), Math.max(8, ancho - 320)) + 'px';
+  }
+
+  /* Marca visual persistente del pasaje seleccionado mientras se escribe el comentario. */
+  function limpiarMarcaSel() {
+    var viejas = document.querySelectorAll('.buddy-sel-marca');
+    for (var i = 0; i < viejas.length; i++) viejas[i].parentNode.removeChild(viejas[i]);
+  }
+  function marcarSel() {
+    limpiarMarcaSel();
+    var sel = window.getSelection ? window.getSelection() : null;
+    if (!sel || !sel.rangeCount || sel.isCollapsed) return;
+    var rects = sel.getRangeAt(0).getClientRects();
+    var sy = window.scrollY || window.pageYOffset || 0, sx = window.scrollX || window.pageXOffset || 0;
+    for (var i = 0; i < rects.length; i++) {
+      var rc = rects[i];
+      if (!rc.width || !rc.height) continue;
+      var m = document.createElement('div');
+      m.className = 'buddy-sel-marca';
+      m.style.top = (rc.top + sy) + 'px';
+      m.style.left = (rc.left + sx) + 'px';
+      m.style.width = rc.width + 'px';
+      m.style.height = rc.height + 'px';
+      document.body.appendChild(m);
+    }
   }
 
   /* Vista de solo lectura de un campo con los comentarios anclados resaltados. */
@@ -985,7 +1011,7 @@
         '<div class="buddy-com">' + comHTML +
         '<div class="buddy-com-ancla"' + (B._ancla ? '' : ' hidden') + '><span>\u270e anclado a: \u00ab' + U.esc(B._ancla ? String(B._ancla.cita).slice(0, 120) : '') + '\u00bb</span><button type="button" class="btn btn-sm btn-ghost" data-buddy-ancla-x>\u2715</button></div>' +
         '<div class="buddy-com-nueva"><input id="buddy-com-txt" type="text" placeholder="' + (B._ancla ? 'Comentario sobre el pasaje seleccionado...' : 'Selecciona un pasaje arriba y comenta') + '"><button type="button" class="btn" data-buddy-com-add>\uD83D\uDCAC Comentar</button></div>' +
-        '<p class="buddy-hint">\uD83D\uDCA1 Selecciona un pasaje \u2192 escribe en el recuadro que aparece encima \u2192 Enter o el bot\u00f3n guarda. Esc cierra el recuadro. El texto se corrige en la etapa Corregir.</p>' +
+        '<p class="buddy-hint">\uD83D\uDCA1 Selecciona un pasaje \u2192 escribe en el recuadro que aparece debajo (el pasaje queda resaltado) \u2192 Enter o el bot\u00f3n guarda. Esc cierra el recuadro. El texto se corrige en la etapa Corregir.</p>' +
         '<div class="buddy-suger">' + SUGER[tipo].map(function (s) { return '<button type="button" class="btn btn-sm btn-ghost" data-buddy-suger="' + U.esc(s) + '">' + U.esc(s) + '</button>'; }).join('') + '</div>' +
         '</div></div>';
       cuerpo = soloLectura + panelCom + '<div class="buddy-sel-pop" id="buddy-sel-pop" hidden>' +
@@ -1204,6 +1230,7 @@
       var pop = view.querySelector('#buddy-sel-pop');
       var popIn = view.querySelector('#buddy-pop-txt');
       var panelIn = view.querySelector('#buddy-com-txt');
+      limpiarMarcaSel();
       if (!elegido) { U.toast('Selecciona primero un trozo de texto de tu copia.', 'err'); if (pop) pop.hidden = true; return; }
       B._ancla = elegido;
       if (panelIn && popIn) panelIn.value = popIn.value;
@@ -1218,6 +1245,7 @@
       } else if (ev.key === 'Escape') {
         var pop2 = view.querySelector('#buddy-sel-pop');
         if (pop2) pop2.hidden = true;
+        limpiarMarcaSel();
       }
     });
     view.querySelectorAll('[data-buddy-ro]').forEach(function (cont) {
@@ -1228,8 +1256,13 @@
           var pop = view.querySelector('#buddy-sel-pop');
           var popIn = view.querySelector('#buddy-pop-txt');
           var panelIn = view.querySelector('#buddy-com-txt');
-          if (pop && !pop.hidden && popIn && panelIn && !popIn.value) popIn.value = panelIn.value;
-          if (pop && !pop.hidden && popIn) popIn.focus();
+          if (pop && !pop.hidden) {
+            marcarSel();
+            if (popIn && panelIn && !popIn.value) popIn.value = panelIn.value;
+            if (popIn) popIn.focus();
+          } else {
+            limpiarMarcaSel();
+          }
         }, 0);
       });
     });
