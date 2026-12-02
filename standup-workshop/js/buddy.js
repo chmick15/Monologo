@@ -55,7 +55,8 @@
   B._view = null;
   B._ancla = null;
   B._rec = false;
-  B._prev = {};
+  B._recSel = 0;
+  B._recEtapa = 1;
   B._packSel = {};
   B._packMsg = '';
   B._packObs = '';
@@ -253,6 +254,8 @@
       window.STORE.buddyJournalAdd({ dir: 'recibido', fecha: U.nowISO(), n: p.elementos.length, elementos: p.elementos.map(function (el) { return { tipo: el.tipo, refId: el.refId, titulo: el.titulo }; }), mensaje: p.mensaje, observaciones: p.observaciones, cifrado: !!frase, correspondiente: String(B._correspondiente || '').trim() });
       if (String(B._correspondiente || '').trim()) window.STORE.buddyContactSave(String(B._correspondiente).trim());
       B._rec = true;
+      B._recSel = 0;
+      B._recEtapa = 1;
       B._data = null;
       B._sel = null;
       B._aviso = '';
@@ -654,7 +657,7 @@
   B.render = function (view) {
     B._view = view;
     var rec = window.STORE.getBuddyRecibido();
-    if (B._rec && rec) { renderRecibidos(view); return; }
+    if (B._rec && rec) { renderRevision(view); return; }
     if (B._rec && !rec) B._rec = false;
     if (B._sel) { renderTaller(view); return; }
     var conteo = B.conteo();
@@ -790,7 +793,7 @@
       (continuar ? '<div class="buddy-continuar">' + continuar + '</div>' : '') +
       (B._aviso ? '<div class="section"><div class="section-body"><p class="chip st-archivado">' + U.esc(B._aviso) + '</p></div></div>' : '') +
       (B._msg ? '<p class="muted" id="buddy-msg">' + U.esc(B._msg) + '</p>' : '') +
-      (rec ? '<section class="section"><h3>\uD83D\uDCE5 Cambios recibidos</h3><div class="section-body"><p class="muted">Paquete de vuelta recibido el ' + U.esc(String(rec.recibido || '').slice(0, 10)) + ' \u00b7 ' + recibidoPendientes() + ' elemento(s) con cambios propuestos por revisar.</p><button type="button" class="btn" data-buddy-rec-abrir>Ver los cambios recibidos</button></div></section>' : '') +
+      (rec ? '<section class="section"><h3>\uD83D\uDCE5 Cambios recibidos</h3><div class="section-body"><p class="muted">Paquete recibido el ' + U.esc(String(rec.recibido || '').slice(0, 10)) + ' \u00b7 ' + recibidoPendientes() + ' elemento(s) con cambios propuestos por revisar.</p><button type="button" class="btn" data-buddy-rev-abrir>Revisar en el taller</button></div></section>' : '') +
       '<section class="section"><h3>1 \u00b7 Abrir un perfil .nrd</h3><div class="section-body">' +
       '<div class="form-grid">' +
       '<label>Archivo .nrd<input type="file" id="buddy-file" accept=".nrd,.json,application/json"></label>' +
@@ -823,8 +826,8 @@
       };
       reader.readAsText(f);
     });
-    var recBtn = view.querySelector('[data-buddy-rec-abrir]');
-    if (recBtn) recBtn.addEventListener('click', function () { B._rec = true; B.render(view); });
+    var recBtn = view.querySelector('[data-buddy-rev-abrir]');
+    if (recBtn) recBtn.addEventListener('click', function () { B._rec = true; B._recSel = 0; B._recEtapa = 1; B.render(view); });
     var contBtn = view.querySelector('[data-buddy-continuar]');
     if (contBtn) contBtn.addEventListener('click', function () {
       B._sel = { tipo: last.tipo, id: last.id };
@@ -1018,26 +1021,19 @@
       var panelCom = '<div class="buddy-panel buddy-panel-com buddy-panel-abajo"><h4>Comentarios (' + comentarios.length + ', ' + pend + ' a tratar)</h4>' +
         '<div class="buddy-com">' + comHTML +
         '<div class="buddy-com-ancla"' + (B._ancla ? '' : ' hidden') + '><span>\u270e anclado a: \u00ab' + U.esc(B._ancla ? String(B._ancla.cita).slice(0, 120) : '') + '\u00bb</span><button type="button" class="btn btn-sm btn-ghost" data-buddy-ancla-x>\u2715</button></div>' +
-        '<div class="form-grid"><label>Nuevo comentario<input id="buddy-com-txt" type="text" placeholder="' + (B._ancla ? 'Comentario sobre el pasaje seleccionado...' : 'Selecciona un pasaje arriba y comenta') + '"></label></div>' +
-        '<p class="buddy-hint">\uD83D\uDCA1 Selecciona un pasaje \u2192 pulsa \u00abComentar\u00bb \u2192 escribe y pulsa Enter. Esc suelta el ancla. El texto se corrige en la etapa Corregir.</p>' +
+        '<div class="buddy-com-nueva"><input id="buddy-com-txt" type="text" placeholder="' + (B._ancla ? 'Comentario sobre el pasaje seleccionado...' : 'Selecciona un pasaje arriba y comenta') + '"><button type="button" class="btn" data-buddy-com-add>\uD83D\uDCAC Comentar</button></div>' +
+        '<p class="buddy-hint">\uD83D\uDCA1 Selecciona un pasaje \u2192 pulsa el bot\u00f3n flottante \u00ab\uD83D\uDCAC Comentar\u00bb \u2192 escribe \u2192 Enter o el bot\u00f3n \u00abComentar\u00bb guarda. Esc suelta el ancla. El texto se corrige en la etapa Corregir.</p>' +
         '<div class="buddy-suger">' + SUGER[tipo].map(function (s) { return '<button type="button" class="btn btn-sm btn-ghost" data-buddy-suger="' + U.esc(s) + '">' + U.esc(s) + '</button>'; }).join('') + '</div>' +
-        '<div class="nb-actions">' +
-        '<button type="button" class="btn btn-ghost" data-buddy-com-add>A\u00f1adir comentario</button>' +
-        '</div></div></div>';
+        '</div></div>';
       cuerpo = soloLectura + panelCom + '<button type="button" class="btn btn-sm buddy-sel-btn" id="buddy-sel-btn" data-buddy-com-sel hidden>\uD83D\uDCAC Comentar</button>' + nanoReac;
     } else if (B._etapa === 3) {
       var colIzq = CAMPOS[tipo].map(function (c) {
-        var cuerpoC = B._prev[c.k]
-          ? '<div class="buddy-copia">' + previewHTML(campos[c.k], c.k, comentarios) + '</div>'
-          : '<div class="buddy-copia"><textarea id="buddy-campo-' + c.k + '" data-buddy-campo="' + c.k + '">' + U.esc(campos[c.k]) + '</textarea></div>';
-        var repHTML = B._prev[c.k]
-          ? ''
-          : '<div class="buddy-campo-toolbar">' + REPERES.map(function (r) {
-              return '<button type="button" class="btn btn-sm btn-ghost" data-buddy-rep="' + U.esc(r) + '" data-buddy-rep-campo="' + c.k + '">' + U.esc(r) + '</button>';
-            }).join('') + '</div>';
+        var cuerpoC = '<div class="buddy-copia"><textarea id="buddy-campo-' + c.k + '" data-buddy-campo="' + c.k + '">' + U.esc(campos[c.k]) + '</textarea></div>';
+        var repHTML = '<div class="buddy-campo-toolbar">' + REPERES.map(function (r) {
+            return '<button type="button" class="btn btn-sm btn-ghost" data-buddy-rep="' + U.esc(r) + '" data-buddy-rep-campo="' + c.k + '">' + U.esc(r) + '</button>';
+          }).join('') + '</div>';
         return '<div class="buddy-panel"><h4>' + U.esc(c.etiqueta) + ' (tu copia) <span class="buddy-contador" data-buddy-cont="' + c.k + '">' + contadorTxt(campos[c.k], camposOrig[c.k]) + '</span></h4>' +
           repHTML + cuerpoC +
-          '<button type="button" class="btn btn-sm btn-ghost" data-buddy-preview="' + c.k + '">' + (B._prev[c.k] ? '\u270e Editar el texto' : '\uD83D\uDC41 Ver anclas') + '</button>' +
           '</div>';
       }).join('');
       var colDiff = CAMPOS[tipo].map(function (c) {
@@ -1148,14 +1144,6 @@
         try { ta.setSelectionRange(np, np); } catch (err) {}
       });
     });
-    view.querySelectorAll('[data-buddy-preview]').forEach(function (b) {
-      b.addEventListener('click', function () {
-        var k = b.getAttribute('data-buddy-preview');
-        if (!B._prev[k]) guardarCopia(tipo, it, camposDeVista());
-        B._prev[k] = !B._prev[k];
-        B.render(view);
-      });
-    });
     view.querySelectorAll('mark.buddy-anchor[data-buddy-ir]').forEach(function (m) {
       m.addEventListener('click', function () {
         var objetivo = view.querySelector('#buddy-com-' + m.getAttribute('data-buddy-ir'));
@@ -1245,16 +1233,21 @@
     if (packT) packT.addEventListener('click', function () { B._packAbierto = !B._packAbierto; B.render(view); });
     var selBtn = view.querySelector('[data-buddy-com-sel]');
     if (selBtn) selBtn.addEventListener('click', function () {
+      var inp0 = view.querySelector('#buddy-com-txt');
+      var yaEscrito = inp0 && inp0.value.trim();
       var elegido = B._selPend || seleccionEnVista(view);
       B._selPend = null;
-      if (!elegido) {
+      if (elegido) {
+        B._ancla = elegido;
+        guardarBorradorTaller();
+      }
+      if (yaEscrito && B._ancla) { anadirComentario(); return; }
+      if (!B._ancla) {
         U.toast('Selecciona primero un trozo de texto de tu copia (con el rat\u00f3n): te lo se\u00f1alo.', 'err');
         var campo0 = view.querySelector('[data-buddy-ro]') || view.querySelector('[data-buddy-campo]');
         if (campo0) campo0.focus();
         return;
       }
-      B._ancla = elegido;
-      guardarBorradorTaller();
       B.render(view);
       var inp1 = view.querySelector('#buddy-com-txt');
       if (inp1) inp1.focus();
@@ -1286,9 +1279,9 @@
         inp.focus();
       });
     });
-    var addBtn = view.querySelector('[data-buddy-com-add]');
-    if (addBtn) addBtn.addEventListener('click', function () {
+    function anadirComentario() {
       var inp = view.querySelector('#buddy-com-txt');
+      if (!inp) return;
       var txt = inp.value.trim();
       if (!txt) { U.toast('Escribe el comentario antes de a\u00f1adirlo.', 'err'); inp.focus(); return; }
       var actual = entrada(tipo, it.id) || { tipo: tipo, refId: it.id, titulo: tituloDe(tipo, it), comentarios: [], creado: U.nowISO(), origen: {}, campos: camposDeVista() };
@@ -1308,7 +1301,9 @@
       B.render(view);
       var inp2 = view.querySelector('#buddy-com-txt');
       if (inp2) inp2.focus();
-    });
+    }
+    var addBtn = view.querySelector('[data-buddy-com-add]');
+    if (addBtn) addBtn.addEventListener('click', anadirComentario);
     var inpEnter = view.querySelector('#buddy-com-txt');
     if (inpEnter) inpEnter.addEventListener('keydown', function (ev) {
       if (ev.key === 'Enter') { ev.preventDefault(); view.querySelector('[data-buddy-com-add]').click(); }
@@ -1352,162 +1347,349 @@
     }
   }
 
-  /* Un elemento propuesto solo cambia algo si algun campo de la copia difiere del original. */
-  function cambiosReales(el) {
-    return (CAMPOS[el.tipo] || []).some(function (c) {
-      var o = el.original && el.original[c.k] !== undefined ? el.original[c.k] : '';
-      var cp = el.copia && el.copia[c.k] !== undefined ? el.copia[c.k] : '';
-      return String(cp) !== String(o);
-    });
-  }
-
-  /* ---------- Paquete de vuelta recibido: revision y decision ---------- */
-  function renderRecibidos(view) {
+  /* ---------- Paquete de vuelta recibido: modo revision en el taller ----------
+     Mismo taller de 5 etapas, adaptado al retorno: Leer (original contra copia
+     recibida), Comentar (responder y marcar tratados), Corregir (retocar la
+     copia recibida), Verificar (decision campo por campo) y Enviar (validar en
+     el cuaderno, contra-paquete, archivar). Las decisiones viven en rec.decs. */
+  function renderRevision(view) {
     var rec = window.STORE.getBuddyRecibido();
-    if (!rec || !rec.paquete || !Array.isArray(rec.paquete.elementos)) { B._rec = false; B.render(view); return; }
+    if (!rec || !rec.paquete || !Array.isArray(rec.paquete.elementos) || !rec.paquete.elementos.length) { B._rec = false; B.render(view); return; }
     var p = rec.paquete;
+    if (B._recSel < 0 || B._recSel >= p.elementos.length) B._recSel = 0;
+    var idx = B._recSel;
+    var el = p.elementos[idx];
+    var tipo = el.tipo;
+    if (B._recEtapa < 1 || B._recEtapa > 5) B._recEtapa = 1;
+    B._selPend = null;
+    rec.decs = rec.decs || {};
+    var dec = rec.decs[idx] = rec.decs[idx] || { campos: {}, coms: {} };
+    var comentarios = el.comentarios || [];
+    var copia = {}, camposOrig = {};
+    CAMPOS[tipo].forEach(function (c) {
+      camposOrig[c.k] = el.original && el.original[c.k] !== undefined ? String(el.original[c.k]) : '';
+      copia[c.k] = el.copia && el.copia[c.k] !== undefined ? String(el.copia[c.k]) : camposOrig[c.k];
+    });
     var resueltas = rec.resueltas || {};
-
-    var avisos = (p.ilegibles ? '<p class="chip st-archivado">\u26a0 ' + p.ilegibles + ' elemento(s) del paquete no se pudieron leer y fueron descartados.</p>' : '');
-
-    var resumen = p.elementos.map(resumenDe).reduce(function (a, r) { return { add: a.add + r.add, del: a.del + r.del, pend: a.pend + r.pend }; }, { add: 0, del: 0, pend: 0 });
+    var decididos = p.elementos.filter(function (_, i2) { return resueltas[i2]; }).length;
+    var resumenG = p.elementos.map(resumenDe).reduce(function (a, r) { return { add: a.add + r.add, del: a.del + r.del, pend: a.pend + r.pend }; }, { add: 0, del: 0, pend: 0 });
     var resumenHTML = '<p class="buddy-resumen">\uD83E\uDDBE <strong>Nanard resume:</strong> ' + p.elementos.length + ' elemento(s) \u00b7 ' +
-      (resumen.add || resumen.del ? resumen.add + ' palabra(s) a\u00f1adida(s), ' + resumen.del + ' quitada(s) \u00b7 ' : 'sin cambios de texto \u00b7 ') +
-      resumen.pend + ' comentario(s) a tratar.</p>';
+      (resumenG.add || resumenG.del ? resumenG.add + ' palabra(s) a\u00f1adida(s), ' + resumenG.del + ' quitada(s) \u00b7 ' : 'sin cambios de texto \u00b7 ') +
+      resumenG.pend + ' comentario(s) a tratar.</p>';
+    var totalComs = 0, tratados = 0;
+    p.elementos.forEach(function (e2, i2) {
+      var d2 = (rec.decs || {})[i2] || {};
+      (e2.comentarios || []).forEach(function (c2, j2) {
+        totalComs++;
+        if (d2.coms[j2] !== undefined ? d2.coms[j2] === 'ok' : !!c2.hecho) tratados++;
+      });
+    });
 
-    var filas = p.elementos.map(function (el, idx) {
-      var estado = resueltas[idx];
-      var diffs = (CAMPOS[el.tipo] || []).map(function (c) {
-        var orig = el.original && el.original[c.k] !== undefined ? el.original[c.k] : '';
-        var copia = el.copia && el.copia[c.k] !== undefined ? el.copia[c.k] : '';
-        var d = diffPilaHTML(orig, copia, 0, c.k, el.comentarios);
+    function comTratada(c, j) { return dec.coms[j] !== undefined ? dec.coms[j] === 'ok' : !!c.hecho; }
+    function decCampo(k) {
+      if (dec.campos[k]) return dec.campos[k];
+      return copia[k] !== camposOrig[k] ? 'ok' : 'no';
+    }
+    function guardarRetoques() {
+      var tas = view.querySelectorAll('[data-buddy-campo]');
+      if (!tas.length) return false;
+      var r = window.STORE.getBuddyRecibido();
+      if (!r || !r.paquete || !r.paquete.elementos[B._recSel]) return false;
+      var e2 = r.paquete.elementos[B._recSel];
+      e2.copia = e2.copia || {};
+      tas.forEach(function (ta) { e2.copia[ta.getAttribute('data-buddy-campo')] = ta.value; });
+      window.STORE.setBuddyRecibido(r);
+      return true;
+    }
+    function irEtapa(n) {
+      if (n < 1 || n > 5 || n === B._recEtapa) return;
+      guardarRetoques();
+      B._recEtapa = n;
+      B.render(view);
+    }
+
+    var estado = resueltas[idx];
+    var pend = comentarios.filter(function (c, j) { return !comTratada(c, j); }).length;
+    var rs = resumenDe(el);
+    rs.pend = pend;
+    var resumenMini = '<p class="buddy-resumen-mini">' + (rs.add || rs.del ? '\u270d ' + rs.add + ' palabra(s) a\u00f1adida(s), ' + rs.del + ' quitada(s) \u00b7 ' : 'sin cambios de texto \u00b7 ') + rs.pend + ' comentario(s) a tratar</p>';
+
+    var comsRoHTML = comentarios.length
+      ? comentarios.map(function (c, j) {
+          var tratada = comTratada(c, j);
+          return '<div class="buddy-com-item' + (tratada ? ' hecho' : '') + '"><span class="buddy-com-txt">' + U.esc(c.texto) +
+            ' <em class="muted">\u00b7 ' + (tratada ? '\u2713 tratada' : '\u25cb a tratar') + '</em>' +
+            (c.cita ? '<em class="buddy-com-cita">\u00ab' + U.esc(String(c.cita).slice(0, 160)) + '\u00bb</em>' : '') +
+            (c.respuesta ? '<em class="buddy-com-resp">\u21a9 respuesta: ' + U.esc(c.respuesta) + '</em>' : '') +
+            '</span></div>';
+        }).join('')
+      : '<p class="muted">El autor no dejo comentarios en este elemento.</p>';
+
+    var comsDecHTML = comentarios.length
+      ? comentarios.map(function (c, j) {
+          var tratada = comTratada(c, j);
+          return '<div class="buddy-com-item' + (tratada ? ' hecho' : '') + '">' +
+            '<button type="button" class="btn btn-sm btn-ghost" data-buddy-rev-com-toggle="' + j + '">' + (tratada ? '\u2713 tratada' : '\u25cb a tratar') + '</button>' +
+            '<span class="buddy-com-txt">' + U.esc(c.texto) +
+            (c.cita ? '<em class="buddy-com-cita">\u00ab' + U.esc(String(c.cita).slice(0, 160)) + '\u00bb</em>' : '') +
+            '</span>' +
+            '<div class="buddy-resp"><input type="text" placeholder="Responder a este comentario..." value="' + U.esc(c.respuesta || '') + '" data-buddy-rev-resp-in="' + j + '"><button type="button" class="btn btn-sm btn-ghost" data-buddy-rev-resp-save="' + j + '">Guardar respuesta</button></div>' +
+            '</div>';
+        }).join('')
+      : '<p class="muted">El autor no dejo comentarios en este elemento.</p>';
+
+    var barraEtapas = '<div class="buddy-etapas">' + ETAPAS.map(function (et) {
+      var marca = et.k < B._recEtapa && et.k !== B._recEtapa ? '\u2713 ' : '';
+      return '<button type="button" class="buddy-etapa' + (et.k === B._recEtapa ? ' activa' : '') + (et.k <= B._recEtapa ? ' vista' : '') + '" data-buddy-rev-etapa-ir="' + et.k + '">' + marca + et.ico + ' ' + et.k + ' \u00b7 ' + et.nom + '</button>';
+    }).join('') + '</div>';
+
+    var barraAcc = '<div class="buddy-barra">' +
+      '<button type="button" class="btn btn-sm btn-ghost" data-buddy-rev-etapa-prev' + (B._recEtapa === 1 ? ' disabled' : '') + '>\u2190</button>' +
+      '<span class="buddy-barra-etapa">Revisi\u00f3n ' + B._recEtapa + '/5 \u00b7 ' + ETAPAS[B._recEtapa - 1].nom + '</span>' +
+      '<button type="button" class="btn btn-sm btn-ghost" data-buddy-rev-etapa-next' + (B._recEtapa === 5 ? ' disabled' : '') + '>\u2192</button>' +
+      '<span class="buddy-barra-flex"></span>' +
+      '<button type="button" class="btn btn-ghost" data-buddy-rev-guardar>Guardar retoques</button>' +
+      '<button type="button" class="btn btn-ghost" data-buddy-rev-volver>\u2190 Volver a la lista</button>' +
+      '</div>';
+
+    var cuerpo = '';
+    if (B._recEtapa === 1) {
+      var leer = CAMPOS[tipo].map(function (c) {
+        var d = diffPilaHTML(camposOrig[c.k], copia[c.k], 0, c.k, comentarios);
         var badge = d.n
           ? '<span class="chip">' + d.n + ' cambio(s) de texto</span>'
           : '<span class="chip buddy-chip-ok">Sin cambios \u2713</span>';
         return '<div class="buddy-panel"><h4>' + U.esc(c.etiqueta) + ' ' + badge + '</h4>' +
-          (d.n ? d.html : pilaSinCambios(copia, c.k, el.comentarios)) + '</div>';
+          (d.n ? d.html : pilaSinCambios(copia[c.k], c.k, comentarios)) + '</div>';
       }).join('');
-      var rs = resumenDe(el);
-      var coms = (el.comentarios || []).length
-        ? '<div class="buddy-com"><h4>Comentarios del autor</h4>' + el.comentarios.map(function (c, ci) {
-            return '<div class="buddy-com-item' + (c.hecho ? ' hecho' : '') + '"><span class="buddy-com-txt">' + U.esc(c.texto) +
-              ' <em class="muted">\u00b7 ' + (c.hecho ? '\u2713 tratado' : '\u25cb a tratar') + '</em>' +
-              (c.cita ? '<em class="buddy-com-cita">\u00ab' + U.esc(String(c.cita).slice(0, 160)) + '\u00bb</em>' : '') +
-              (c.respuesta ? '<em class="buddy-com-resp">\u21a9 respuesta: ' + U.esc(c.respuesta) + '</em>' : '') +
-              '</span><div class="buddy-resp"><input type="text" placeholder="Responder a este comentario..." value="' + U.esc(c.respuesta || '') + '" data-buddy-resp-in="' + idx + ':' + ci + '"><button type="button" class="btn btn-sm btn-ghost" data-buddy-resp-save="' + idx + ':' + ci + '">Guardar respuesta</button></div></div>';
-          }).join('') + '</div>'
-        : '';
-      return '<div class="buddy-rec-item' + (estado ? ' resuelto' : '') + '">' +
-        '<div class="buddy-rec-head">' + (EMOJI[el.tipo] || '\uD83D\uDCDD') + ' <strong>' + U.esc(el.titulo || el.refId || '') + '</strong>' +
-        (estado === 'aceptado' ? (cambiosReales(el) ? '<span class="chip st-probado">\u2705 cambios aceptados</span>' : '<span class="chip">\u2713 sin cambios que aplicar (copia igual al original)</span>') : '') +
-        (estado === 'descartado' ? '<span class="chip st-archivado">\u2715 descartado</span>' : '') +
-        '</div>' +
-        '<p class="buddy-resumen-mini">' + (rs.add || rs.del ? '\u270d ' + rs.add + ' palabra(s) a\u00f1adida(s), ' + rs.del + ' quitada(s) \u00b7 ' : 'sin cambios de texto \u00b7 ') + rs.pend + ' comentario(s) a tratar</p>' +
-        diffs + coms +
-        (!estado ? '<div class="nb-actions">' +
-          '<button type="button" class="btn" data-buddy-rec-ok="' + idx + '">\u2705 Aceptar cambios</button>' +
-          '<button type="button" class="btn btn-ghost" data-buddy-rec-no="' + idx + '">\u2715 Descartar</button>' +
-          '</div>' : '') +
+      cuerpo = (p.mensaje ? '<blockquote class="buddy-rec-msg"><strong>Mensaje del autor:</strong> ' + U.esc(p.mensaje) + '</blockquote>' : '') +
+        (p.observaciones ? '<blockquote class="buddy-rec-msg"><strong>Observaciones generales:</strong> ' + U.esc(p.observaciones) + '</blockquote>' : '') +
+        resumenMini +
+        leer +
+        '<div class="buddy-panel"><h4>Comentarios del autor (' + (comentarios.length - pend) + '/' + comentarios.length + ' tratados)</h4><div class="buddy-com">' + comsRoHTML + '</div></div>' +
+        '<div class="nb-actions"><button type="button" class="btn" data-buddy-rev-etapa-ir="2">\u2192 Responder a los comentarios</button></div>';
+    } else if (B._recEtapa === 2) {
+      cuerpo = '<div class="buddy-panel buddy-panel-com buddy-panel-abajo"><h4>Comentarios del autor (' + (comentarios.length - pend) + '/' + comentarios.length + ' tratados)</h4>' +
+        '<div class="buddy-com">' + comsDecHTML + '</div>' +
+        '<p class="buddy-hint">\uD83D\uDCA1 Marca cada comentario como tratada cuando hayas decidido qu\u00e9 hacer con \u00e9l, y escribe una respuesta si quieres: viajara en el contra-paquete.</p>' +
         '</div>';
-    }).join('');
+    } else if (B._recEtapa === 3) {
+      var colIzq = CAMPOS[tipo].map(function (c) {
+        var repHTML = '<div class="buddy-campo-toolbar">' + REPERES.map(function (r) {
+            return '<button type="button" class="btn btn-sm btn-ghost" data-buddy-rev-rep="' + U.esc(r) + '" data-buddy-rev-rep-campo="' + c.k + '">' + U.esc(r) + '</button>';
+          }).join('') + '</div>';
+        return '<div class="buddy-panel"><h4>' + U.esc(c.etiqueta) + ' (copia recibida \u00b7 retocable) <span class="buddy-contador" data-buddy-cont="' + c.k + '">' + contadorTxt(copia[c.k], camposOrig[c.k]) + '</span></h4>' +
+          repHTML +
+          '<div class="buddy-copia"><textarea id="buddy-campo-' + c.k + '" data-buddy-campo="' + c.k + '">' + U.esc(copia[c.k]) + '</textarea></div>' +
+          '</div>';
+      }).join('');
+      var colDiff = CAMPOS[tipo].map(function (c) {
+        return '<h5 class="buddy-diff-tit">' + U.esc(c.etiqueta) + '</h5><div data-buddy-diff="' + c.k + '">' + diffHTML(camposOrig[c.k], copia[c.k]) + '</div>';
+      }).join('');
+      cuerpo = '<div class="buddy-cols-edit"><div class="buddy-copia-col">' + colIzq + '</div><div class="buddy-com-col">' +
+        '<div class="buddy-panel buddy-panel-com"><h4>Cambios respecto a tu original \u00b7 car\u00e1cter a car\u00e1cter</h4>' + colDiff +
+        '<div class="buddy-com-ro"><h5>Comentarios del autor \u00b7 se responden en la etapa Comentar</h5><div class="buddy-com">' + comsRoHTML + '</div></div>' +
+        '</div></div></div>';
+    } else if (B._recEtapa === 4) {
+      var verif = CAMPOS[tipo].map(function (c) {
+        var aceptada = decCampo(c.k) === 'ok';
+        var d = diffPilaHTML(camposOrig[c.k], copia[c.k], 0, c.k, comentarios);
+        var contenido = aceptada
+          ? (d.n ? d.html : pilaSinCambios(copia[c.k], c.k, comentarios))
+          : pilaSinCambios(camposOrig[c.k], c.k, comentarios);
+        return '<div class="buddy-panel"><h4>' + U.esc(c.etiqueta) + ' ' +
+          (aceptada ? '<span class="chip st-probado">\u2705 copia revisada aceptada</span>' : '<span class="chip">\u2715 se mantiene tu original</span>') + '</h4>' +
+          contenido +
+          '<div class="nb-actions">' +
+          '<button type="button" class="btn btn-sm' + (aceptada ? '' : ' btn-ghost') + '" data-buddy-rev-campo-ok="' + c.k + '">\u2705 Aceptar la copia revisada</button>' +
+          '<button type="button" class="btn btn-sm' + (aceptada ? ' btn-ghost' : '') + '" data-buddy-rev-campo-no="' + c.k + '">\u2715 Quedarme el original</button>' +
+          '</div></div>';
+      }).join('');
+      cuerpo = '<p class="buddy-hint">\uD83D\uDCA1 Decide campo por campo: lo que aceptes sera lo que entre en tu cuaderno al validar. El texto completo se muestra siempre.</p>' + verif;
+    } else {
+      var recapLi = CAMPOS[tipo].map(function (c) {
+        if (decCampo(c.k) === 'no') return '<li>' + U.esc(c.etiqueta) + ': se mantiene tu original</li>';
+        var r = contarTrozos(camposOrig[c.k], copia[c.k]);
+        return '<li>' + U.esc(c.etiqueta) + ': ' + (r.add || r.del ? '+' + r.add + ' palabra(s) a\u00f1adida(s), \u2212' + r.del + ' quitada(s)' : 'sin cambios de texto') + ' \u00b7 copia revisada aceptada</li>';
+      }).join('');
+      cuerpo = '<div class="buddy-panel"><h4>' + (estado ? 'Elemento ya validado \u2713' : 'Validar en mi cuaderno') + '</h4>' +
+        (estado ? '<p class="muted">\u2705 Este elemento ya esta validado: tu cuaderno tiene las decisiones de las etapas anteriores.</p>' : '') +
+        '<ul class="buddy-recap-list">' + recapLi +
+        '<li>' + (comentarios.length - pend) + '/' + comentarios.length + ' comentario(s) del autor tratados</li>' +
+        '</ul>' +
+        '<div class="nb-actions">' +
+        (!estado ? '<button type="button" class="btn" data-buddy-rev-validar>\u2705 Validar en mi cuaderno</button>' : '') +
+        (decididos < p.elementos.length ? '<button type="button" class="btn btn-ghost" data-buddy-rev-todo>\u2705 Aceptar todo lo restante (' + (p.elementos.length - decididos) + ')</button>' : '') +
+        '<button type="button" class="btn btn-ghost" data-buddy-rev-contrap>\u21a9 Responder con un contra-paquete (.nrd)</button>' +
+        (decididos >= p.elementos.length ? '<button type="button" class="btn btn-ghost" data-buddy-rev-limpiar>\uD83D\uDDD1 Archivar el paquete revisado</button>' : '') +
+        '</div></div>';
+    }
 
-    var quedan = p.elementos.filter(function (_, i) { return !resueltas[i]; }).length;
+    var selector = p.elementos.length > 1
+      ? '<div class="buddy-rec-sel">' + p.elementos.map(function (e2, i2) {
+          var hecho = resueltas[i2];
+          return '<button type="button" class="btn btn-sm' + (i2 === idx ? ' activa' : '') + '" data-buddy-rev-sel="' + i2 + '">' + (EMOJI[e2.tipo] || '') + ' ' + U.esc(e2.titulo || e2.refId || '') + (hecho ? ' \u2713' : '') + '</button>';
+        }).join('') + '</div>'
+      : '';
 
     view.innerHTML =
-      '<header class="page-head"><p class="page-kicker">Comedy Buddy</p><h2>\uD83D\uDCE5 Cambios recibidos</h2>' +
-      '<p class="page-sub">Paquete de vuelta recibido el ' + U.esc(String(rec.recibido || '').slice(0, 10)) + '. Aceptar actualiza el elemento en tu cuaderno (sin duplicar: el texto guarda una versi\u00f3n en su historial), descartar no toca nada.</p></header>' +
+      '<header class="page-head"><p class="page-kicker">Comedy Buddy \u00b7 revisi\u00f3n</p><h2>\uD83D\uDCE5 Cambios recibidos \u00b7 ' + (EMOJI[tipo] || '') + ' ' + U.esc(el.titulo || el.refId || '') + '</h2>' +
+      '<p class="page-sub">Paquete recibido el ' + U.esc(String(rec.recibido || '').slice(0, 10)) + '. Revisa el diff car\u00e1cter a car\u00e1cter, responde a los comentarios, retoca la copia recibida si quieres y decide campo por campo antes de validar en tu cuaderno.</p></header>' +
       '<div class="buddy-nanard buddy-nanard-intro">\uD83E\uDDBE <strong>Nanard:</strong> ' + NANARD_REC + '</div>' +
-      avisos +
+      (p.ilegibles ? '<p class="chip st-archivado">\u26a0 ' + p.ilegibles + ' elemento(s) del paquete no se pudieron leer y fueron descartados.</p>' : '') +
       resumenHTML +
-      (p.mensaje ? '<blockquote class="buddy-rec-msg"><strong>Mensaje:</strong> ' + U.esc(p.mensaje) + '</blockquote>' : '') +
-      (p.observaciones ? '<blockquote class="buddy-rec-msg"><strong>Observaciones generales:</strong> ' + U.esc(p.observaciones) + '</blockquote>' : '') +
-      filas +
-      '<div class="nb-actions">' +
-      (quedan ? '<button type="button" class="btn" data-buddy-rec-todo>\u2705 Aceptar todo (' + quedan + ')</button>' : '') +
-      '<button type="button" class="btn btn-ghost" data-buddy-rec-contrap>\u21a9 Responder con un contra-paquete (.nrd)</button>' +
-      '<button type="button" class="btn btn-ghost" data-buddy-rec-volver>\u2190 Volver a Comedy Buddy</button>' +
-      (!quedan ? '<button type="button" class="btn btn-ghost" data-buddy-rec-limpiar>\uD83D\uDDD1 Archivar el paquete revisado</button>' : '') +
-      '</div>';
+      '<div class="buddy-rec-progress"><span class="chip">' + decididos + '/' + p.elementos.length + ' elemento(s) decididos</span><span class="chip">' + tratados + '/' + totalComs + ' comentario(s) tratados</span></div>' +
+      selector +
+      '<div class="buddy-taller"><div class="buddy-taller-main">' + cuerpo + barraAcc + '</div>' +
+      '<aside class="buddy-rail">' + barraEtapas + '</aside></div>';
 
-    function resolver(idx, decision) {
-      var r = window.STORE.getBuddyRecibido();
-      if (!r || !r.paquete || !r.paquete.elementos[idx]) return;
-      r.resueltas = r.resueltas || {};
-      if (decision === 'ok') {
-        var el = r.paquete.elementos[idx];
-        if (cambiosReales(el)) {
-          enviarACuaderno(el.tipo, { id: el.refId, titulo: el.titulo, premisa: el.titulo }, el.copia || {}, 'Propuesto por Buddy');
-          U.toast('Cambios aplicados a tu cuaderno (sin duplicar).');
-        } else {
-          U.toast('Sin cambios que aplicar: la copia es igual al original.');
-        }
-      } else {
-        U.toast('Cambios descartados: tu cuaderno no cambia.');
-      }
-      r.resueltas[idx] = decision === 'ok' ? 'aceptado' : 'descartado';
-      window.STORE.setBuddyRecibido(r);
-      renderRecibidos(view);
-    }
-    view.querySelectorAll('[data-buddy-rec-ok]').forEach(function (b) {
-      b.addEventListener('click', function () { resolver(Number(b.getAttribute('data-buddy-rec-ok')), 'ok'); });
+    view.querySelectorAll('[data-buddy-rev-etapa-ir]').forEach(function (b) {
+      b.addEventListener('click', function () { irEtapa(Number(b.getAttribute('data-buddy-rev-etapa-ir'))); });
     });
-    view.querySelectorAll('[data-buddy-rec-no]').forEach(function (b) {
-      b.addEventListener('click', function () { resolver(Number(b.getAttribute('data-buddy-rec-no')), 'no'); });
-    });
-    view.querySelectorAll('[data-buddy-resp-save]').forEach(function (b) {
+    var rprev = view.querySelector('[data-buddy-rev-etapa-prev]');
+    if (rprev) rprev.addEventListener('click', function () { irEtapa(B._recEtapa - 1); });
+    var rnext = view.querySelector('[data-buddy-rev-etapa-next]');
+    if (rnext) rnext.addEventListener('click', function () { irEtapa(B._recEtapa + 1); });
+    view.querySelectorAll('[data-buddy-rev-sel]').forEach(function (b) {
       b.addEventListener('click', function () {
-        var parts = b.getAttribute('data-buddy-resp-save').split(':');
-        var r = window.STORE.getBuddyRecibido();
-        if (!r || !r.paquete) return;
-        var el = r.paquete.elementos[Number(parts[0])];
-        var com = el && (el.comentarios || [])[Number(parts[1])];
-        if (!com) return;
-        var inp = view.querySelector('[data-buddy-resp-in="' + parts[0] + ':' + parts[1] + '"]');
-        com.respuesta = inp ? inp.value.trim() : '';
-        window.STORE.setBuddyRecibido(r);
-        U.toast(com.respuesta ? 'Respuesta guardada: viajara en el contra-paquete.' : 'Respuesta borrada.');
-        renderRecibidos(view);
+        guardarRetoques();
+        B._recSel = Number(b.getAttribute('data-buddy-rev-sel'));
+        B.render(view);
       });
     });
-    var cpBtn = view.querySelector('[data-buddy-rec-contrap]');
-    if (cpBtn) cpBtn.addEventListener('click', function () {
-      var r = window.STORE.getBuddyRecibido();
-      if (!r || !r.paquete) return;
+    view.querySelectorAll('[data-buddy-campo]').forEach(function (ta) {
+      autoAltura(ta);
+      ta.addEventListener('input', function () {
+        var k = ta.getAttribute('data-buddy-campo');
+        var zona = view.querySelector('[data-buddy-diff="' + k + '"]');
+        if (zona) zona.innerHTML = diffHTML(camposOrig[k], ta.value);
+        var cont = view.querySelector('[data-buddy-cont="' + k + '"]');
+        if (cont) cont.textContent = contadorTxt(ta.value, camposOrig[k]);
+        autoAltura(ta);
+      });
+    });
+    view.querySelectorAll('[data-buddy-rev-rep]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var rep = btn.getAttribute('data-buddy-rev-rep');
+        var ck = btn.getAttribute('data-buddy-rev-rep-campo');
+        var ta = view.querySelector('#buddy-campo-' + ck);
+        if (!ta) return;
+        var pos = typeof ta.selectionStart === 'number' ? ta.selectionStart : ta.value.length;
+        var pre = ta.value.slice(0, pos), post = ta.value.slice(pos);
+        var sep = pre && !/\\s$/.test(pre) ? ' ' : '';
+        var colar = post && !/^\\s/.test(post) ? ' ' : '';
+        ta.value = pre + sep + rep + colar + post;
+        ta.dispatchEvent(new window.Event('input', { bubbles: true }));
+        ta.focus();
+        var np = (pre + sep + rep + colar).length;
+        try { ta.setSelectionRange(np, np); } catch (err) {}
+      });
+    });
+    var rguardar = view.querySelector('[data-buddy-rev-guardar]');
+    if (rguardar) rguardar.addEventListener('click', function () {
+      guardarRetoques();
+      U.toast('Retoques guardados en el paquete recibido (tu cuaderno no cambia).');
+      B.render(view);
+    });
+    view.querySelectorAll('[data-buddy-rev-com-toggle]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var j = Number(b.getAttribute('data-buddy-rev-com-toggle'));
+        dec.coms[j] = comTratada(comentarios[j], j) ? 'no' : 'ok';
+        window.STORE.setBuddyRecibido(rec);
+        B.render(view);
+      });
+    });
+    view.querySelectorAll('[data-buddy-rev-resp-save]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var j = Number(b.getAttribute('data-buddy-rev-resp-save'));
+        var com = comentarios[j];
+        if (!com) return;
+        var inp = view.querySelector('[data-buddy-rev-resp-in="' + j + '"]');
+        com.respuesta = inp ? inp.value.trim() : '';
+        window.STORE.setBuddyRecibido(rec);
+        U.toast(com.respuesta ? 'Respuesta guardada: viajara en el contra-paquete.' : 'Respuesta borrada.');
+        B.render(view);
+      });
+    });
+    view.querySelectorAll('[data-buddy-rev-campo-ok]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        dec.campos[b.getAttribute('data-buddy-rev-campo-ok')] = 'ok';
+        window.STORE.setBuddyRecibido(rec);
+        B.render(view);
+      });
+    });
+    view.querySelectorAll('[data-buddy-rev-campo-no]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        dec.campos[b.getAttribute('data-buddy-rev-campo-no')] = 'no';
+        window.STORE.setBuddyRecibido(rec);
+        B.render(view);
+      });
+    });
+    var rvalidar = view.querySelector('[data-buddy-rev-validar]');
+    if (rvalidar) rvalidar.addEventListener('click', function () {
+      guardarRetoques();
+      aplicarElemento(B._recSel);
+      B.render(view);
+    });
+    var rtodo = view.querySelector('[data-buddy-rev-todo]');
+    if (rtodo) rtodo.addEventListener('click', function () {
+      guardarRetoques();
+      for (var i2 = 0; i2 < p.elementos.length; i2++) {
+        if (!resueltas[i2]) aplicarElemento(i2);
+      }
+      B.render(view);
+    });
+    var rcontrap = view.querySelector('[data-buddy-rev-contrap]');
+    if (rcontrap) rcontrap.addEventListener('click', function () {
       var conResp = [];
-      r.paquete.elementos.forEach(function (el) {
-        var coms = (el.comentarios || []).filter(function (c) { return c.respuesta && c.respuesta.trim(); });
+      p.elementos.forEach(function (e2) {
+        var coms = (e2.comentarios || []).filter(function (c) { return c.respuesta && c.respuesta.trim(); });
         if (!coms.length) return;
-        conResp.push({ tipo: el.tipo, refId: el.refId, titulo: el.titulo, original: el.copia || el.original || {}, copia: el.copia || el.original || {}, comentarios: coms });
+        conResp.push({ tipo: e2.tipo, refId: e2.refId, titulo: e2.titulo, original: e2.copia || e2.original || {}, copia: e2.copia || e2.original || {}, comentarios: coms });
       });
       if (!conResp.length) { U.toast('Escribe al menos una respuesta antes de generar el contra-paquete.', 'err'); return; }
       generarDevolucion(conResp, '', 'Contra-paquete: respuestas de la persona a tus comentarios.', '', 'contrapaquete');
     });
-    var todo = view.querySelector('[data-buddy-rec-todo]');
-    if (todo) todo.addEventListener('click', function () {
-      var r = window.STORE.getBuddyRecibido();
-      if (!r) return;
-      r.resueltas = r.resueltas || {};
-      var aplicados = 0;
-      r.paquete.elementos.forEach(function (el, idx) {
-        if (r.resueltas[idx]) return;
-        if (cambiosReales(el)) { enviarACuaderno(el.tipo, { id: el.refId, titulo: el.titulo, premisa: el.titulo }, el.copia || {}, 'Propuesto por Buddy'); aplicados++; }
-        r.resueltas[idx] = 'aceptado';
-      });
-      window.STORE.setBuddyRecibido(r);
-      U.toast(aplicados ? 'Todos los cambios propuestos est\u00e1n aplicados en tu cuaderno.' : 'Nada que aplicar: las copias eran iguales al original.');
-      renderRecibidos(view);
-    });
-    view.querySelector('[data-buddy-rec-volver]').addEventListener('click', function () {
-      B._rec = false;
-      B.render(view);
-    });
-    var limpiar = view.querySelector('[data-buddy-rec-limpiar]');
-    if (limpiar) limpiar.addEventListener('click', function () {
+    var rlimpiar = view.querySelector('[data-buddy-rev-limpiar]');
+    if (rlimpiar) rlimpiar.addEventListener('click', function () {
       window.STORE.clearBuddyRecibido();
       B._rec = false;
+      B._recEtapa = 1;
       U.toast('Paquete archivado: tu cuaderno ya tiene los cambios que aceptaste.');
       B.render(view);
     });
+    var rvolver = view.querySelector('[data-buddy-rev-volver]');
+    if (rvolver) rvolver.addEventListener('click', function () {
+      guardarRetoques();
+      B._rec = false;
+      B._recEtapa = 1;
+      B.render(view);
+    });
+  }
+
+  /* Aplica las decisiones de un elemento del paquete (campo por campo) al
+     cuaderno: la copia revisada de los campos aceptados, el original del resto. */
+  function aplicarElemento(i) {
+    var r = window.STORE.getBuddyRecibido();
+    if (!r || !r.paquete || !r.paquete.elementos[i]) return;
+    var e2 = r.paquete.elementos[i];
+    var d2 = (r.decs || {})[i] || {};
+    var campos2 = {}, cambios = false;
+    (CAMPOS[e2.tipo] || []).forEach(function (c) {
+      var orig = e2.original && e2.original[c.k] !== undefined ? String(e2.original[c.k]) : '';
+      var cop = e2.copia && e2.copia[c.k] !== undefined ? String(e2.copia[c.k]) : orig;
+      campos2[c.k] = d2.campos && d2.campos[c.k] === 'no' ? orig : cop;
+      if (campos2[c.k] !== orig) cambios = true;
+    });
+    if (cambios) {
+      enviarACuaderno(e2.tipo, { id: e2.refId, titulo: e2.titulo, premisa: e2.titulo }, campos2, 'Propuesto por Buddy');
+      U.toast('Cambios aplicados a tu cuaderno (sin duplicar).');
+    } else {
+      U.toast('Sin cambios que aplicar: se mantiene tu original.');
+    }
+    r.resueltas = r.resueltas || {};
+    r.resueltas[i] = 'aceptado';
+    window.STORE.setBuddyRecibido(r);
   }
 
   B.diffLineas = diffLineas;

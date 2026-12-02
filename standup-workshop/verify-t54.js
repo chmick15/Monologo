@@ -47,7 +47,7 @@ check('T54-11', 'sin botones de repertos de juego en Comentar', (function () {
 check('T54-12', 'panel derecho de Corregir = cambios caracter a caracter', HAS('js/buddy.js', 'Cambios respecto al original \\u00b7 car\\u00e1cter a car\\u00e1cter') && HAS('js/buddy.js', "var colDiff = CAMPOS[tipo].map(function (c) {"));
 check('T54-13', 'diff vivo actualizado en el panel al escribir', HAS('js/buddy.js', "view.querySelector('[data-buddy-diff=\"' + k + '\"]')") && HAS('js/buddy.js', 'zona.innerHTML = diffHTML(textoCampo(it, k), ta.value);'));
 check('T54-14', 'comentarios en solo lectura dentro de Corregir', HAS('js/buddy.js', 'var comRoHTML = comentarios.length') && HAS('js/buddy.js', 'solo lectura: se comentan en la etapa Comentar'));
-check('T54-15', 'un solo formulario de comentario (en Comentar, no en Corregir)', COUNT('js/buddy.js', 'id="buddy-com-txt" type="text"') === 1 && COUNT('js/buddy.js', 'data-buddy-com-add>A\\u00f1adir comentario</button>') === 1 && COUNT('js/buddy.js', '\\uD83D\\uDCAC Comentar</button>') === 1);
+check('T54-15', 'un solo formulario de comentario (en Comentar, no en Corregir)', COUNT('js/buddy.js', 'id="buddy-com-txt" type="text"') === 1 && COUNT('js/buddy.js', 'data-buddy-com-add>\\uD83D\\uDCAC Comentar</button>') === 1 && COUNT('js/buddy.js', 'data-buddy-com-sel hidden>\\uD83D\\uDCAC Comentar</button>') === 1 && COUNT('js/buddy.js', 'A\\u00f1adir comentario</button>') === 0);
 check('T54-16', 'repertos de juego conservados en Corregir', HAS('js/buddy.js', 'data-buddy-rep-campo=') && HAS('js/buddy.js', "ta.value = pre + sep + rep + colar + post;"));
 
 /* ---------- 4. Etapa 4 Verificar: bloques superpuestos + badge ---------- */
@@ -58,7 +58,7 @@ check('T54-20', 'sin cambios: el texto completo se muestra igualmente', HAS('js/
 check('T54-21', 'pasajes anclados a comentarios resaltados en los bloques', HAS('js/buddy.js', 'function textoConCitas(txt, campo, comentarios)') && HAS('js/buddy.js', 'class="buddy-cita-rec"') && HAS('styles.css', '.buddy-cita-rec'));
 
 /* ---------- 5. Cambios recibidos alineado con Verificar ---------- */
-check('T54-22', 'cambios recibidos usa los mismos bloques superpuestos', HAS('js/buddy.js', 'var d = diffPilaHTML(orig, copia, 0, c.k, el.comentarios);') && HAS('js/buddy.js', "(d.n ? d.html : pilaSinCambios(copia, c.k, el.comentarios))"));
+check('T54-22', 'cambios recibidos usa los mismos bloques superpuestos', HAS('js/buddy.js', 'var d = diffPilaHTML(camposOrig[c.k], copia[c.k], 0, c.k, comentarios);') && HAS('js/buddy.js', "(d.n ? d.html : pilaSinCambios(copia[c.k], c.k, comentarios))"));
 check('T54-23', 'cambios recibidos: badge Sin cambios + texto mostrado', HAS('js/buddy.js', 'Sin cambios \\u2713</span>'));
 
 /* ---------- 6. No regresion + archivo unico ---------- */

@@ -968,6 +968,12 @@ body.tema-oscuro .toast { background: var(--bg-card); color: var(--ink); border:
 /* ---------- Turno 52 parte 3: resumen Nanard, sugerencias y zona Buddy ---------- */
 .buddy-resumen { margin: 10px 0 12px; padding: .55rem .7rem; border: 1px solid var(--accent-line); background: var(--accent-soft); border-radius: 10px; font-size: .88rem; }
 .buddy-resumen-mini { margin: 6px 0 2px; font-size: .8rem; color: var(--ink-soft); }
+.buddy-rec-progress { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0 10px; }
+.buddy-rec-sel { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+.buddy-rec-sel .btn.activa { border-color: var(--accent); color: var(--accent); }
+.buddy-com-nueva { display: flex; gap: 8px; align-items: stretch; }
+.buddy-com-nueva input { flex: 1 1 auto; min-width: 0; }
+.buddy-com-nueva .btn { flex: 0 0 auto; white-space: nowrap; }
 .buddy-suger { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin: 8px 0 0; }
 .buddy-suger .btn { font-size: .78rem; padding: .25rem .55rem; }
 .buddy-zona-actions { align-items: center; margin-top: 10px; }

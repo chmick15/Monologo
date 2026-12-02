@@ -29,8 +29,8 @@ check('T55-04', 'campo sin cambios: mensaje corto Sin cambios', HAS('js/buddy.js
 /* ---------- 2. Etapa Comentar: boton flottante y panel simplificado ---------- */
 check('T55-05', 'boton flottante Comentar aparece junto a la seleccion', HAS('js/buddy.js', 'id="buddy-sel-btn" data-buddy-com-sel hidden') && HAS('js/buddy.js', 'function moverBotonSel(view)') && HAS('styles.css', '.buddy-sel-btn { position: fixed;'));
 check('T55-06', 'la seleccion queda memorizada (el clic no la pierde)', HAS('js/buddy.js', 'B._selPend = null;') && HAS('js/buddy.js', 'B._selPend = seleccionEnVista(view);') && HAS('js/buddy.js', 'var elegido = B._selPend || seleccionEnVista(view);'));
-check('T55-07', 'panel simplificado: un solo boton de a\u00f1adir, sin boton Comentar seleccion', COUNT('js/buddy.js', 'data-buddy-com-add>A\\u00f1adir comentario</button>') === 1 && COUNT('js/buddy.js', '\\uD83D\\uDCAC Comentar selecci\\u00f3n</button>') === 0);
-check('T55-08', 'pista corta de uso', HAS('js/buddy.js', '\\uD83D\\uDCA1 Selecciona un pasaje \\u2192 pulsa \\u00abComentar\\u00bb \\u2192 escribe y pulsa Enter'));
+check('T55-07', 'panel simplificado: boton Comentar junto al input, sin boton A\u00f1adir ni Comentar seleccion', COUNT('js/buddy.js', 'data-buddy-com-add>\\uD83D\\uDCAC Comentar</button>') === 1 && COUNT('js/buddy.js', 'data-buddy-com-sel hidden>\\uD83D\\uDCAC Comentar</button>') === 1 && COUNT('js/buddy.js', '\\uD83D\\uDCAC Comentar selecci\\u00f3n</button>') === 0);
+check('T55-08', 'pista corta de uso', HAS('js/buddy.js', '\\uD83D\\uDCA1 Selecciona un pasaje \\u2192 pulsa el bot\\u00f3n flottante'));
 
 /* ---------- 3. Aplicacion a todo el ancho ---------- */
 check('T55-09', 'sin limite de 880px: la vista ocupa el ancho disponible', HAS('styles.css', '--maxw: none;'));
