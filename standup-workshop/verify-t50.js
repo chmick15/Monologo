@@ -18,7 +18,7 @@ check('T50-01', 'STORE.peekNRD lee el envoltorio sin validar contenido', HAS('js
 check('T50-02', 'formato nanard-devolucion con exportDevolucion', HAS('js/store.js', "formato: 'nanard-devolucion'") && HAS('js/store.js', 'exportDevolucion: function (paquete, frase)'));
 check('T50-03', 'paquete recibido persistido en la zona buddy (buddyRecibido)', HAS('js/store.js', 'buddyRecibido: null') && HAS('js/store.js', 'setBuddyRecibido') && HAS('js/store.js', 'getBuddyRecibido') && HAS('js/store.js', 'clearBuddyRecibido'));
 check('T50-04', 'Buddy detecta el paquete de vuelta al importar', HAS('js/buddy.js', "peek.formato === 'nanard-devolucion'") && HAS('js/buddy.js', 'window.STORE.setBuddyRecibido({ paquete: p, recibido: U.nowISO(), resueltas: {} })'));
-check('T50-05', 'anclar comentario: boton Comentar seleccion con selectionStart/End', HAS('js/buddy.js', 'data-buddy-com-sel') && HAS('js/buddy.js', 'ta.selectionStart') && HAS('js/buddy.js', 'ta.selectionEnd'));
+check('T50-05', 'anclar comentario: boton flottante Comentar sobre la seleccion DOM (Turno 55)', HAS('js/buddy.js', 'data-buddy-com-sel') && HAS('js/buddy.js', 'function seleccionEnVista(view)'));
 check('T50-06', 'comentario anclado guarda campo, desde, hasta y cita', HAS('js/buddy.js', 'com.campo = B._ancla.campo;') && HAS('js/buddy.js', 'com.desde = B._ancla.desde;') && HAS('js/buddy.js', 'com.hasta = B._ancla.hasta;') && HAS('js/buddy.js', 'com.cita = B._ancla.cita;'));
 check('T50-07', 'los comentarios anclados citan el passage (buddy-com-cita)', HAS('js/buddy.js', 'buddy-com-cita'));
 check('T50-08', 'vista de anclas: preview con marcas resaltadas y salto al comentario', HAS('js/buddy.js', 'buddy-preview') && HAS('js/buddy.js', "'<mark class=\"buddy-anchor' + (r.hecho") && HAS('js/buddy.js', 'data-buddy-preview='));
@@ -28,7 +28,7 @@ check('T50-11', 'vista Cambios recibidos con diff, aceptar, descartar y aceptar 
 check('T50-12', 'aceptar reutiliza enviarACuaderno: update in place, nunca duplicado', HAS('js/buddy.js', "enviarACuaderno(el.tipo, { id: el.refId, titulo: el.titulo, premisa: el.titulo }, el.copia || {}, 'Propuesto por Buddy')"));
 check('T50-13', 'banner de cambios recibidos en la portada de Buddy', HAS('js/buddy.js', 'data-buddy-rec-abrir') && HAS('js/buddy.js', 'recibidoPendientes'));
 check('T50-14', 'CSS del turno 50', HAS('styles.css', '.buddy-com-cita') && HAS('styles.css', '.buddy-preview') && HAS('styles.css', '.buddy-rec-item') && HAS('styles.css', '.buddy-rec-msg'));
-check('T50-15', 'archivo unico regenerado con el Turno 50', solo.indexOf('nanard-devolucion') !== -1 && solo.indexOf('Comentar selecci\\u00f3n') !== -1 && solo.indexOf('renderRecibidos') !== -1);
+check('T50-15', 'archivo unico regenerado con el Turno 50', solo.indexOf('nanard-devolucion') !== -1 && solo.indexOf('seleccionEnVista') !== -1 && solo.indexOf('renderRecibidos') !== -1);
 check('T50-16', 'recalado automatico de anclas tras editar (anclaViva + aviso de cita perdida)', HAS('js/buddy.js', 'function anclaViva(com, texto)') && HAS('js/buddy.js', 'la cita ya no est\\u00e1 en el texto'));
 check('T50-17', 'la vista de anclas usa el recalado (marcas siempre sobre el pasaje citado)', HAS('js/buddy.js', 'var a = anclaViva(c, s);') && HAS('js/buddy.js', 'rango.push({ d: a.desde, h: a.hasta, idx: idx, hecho: comentarios[idx].hecho });'));
 check('T50-18', 'elementos de tipo desconocido filtrados al importar con aviso', HAS('js/buddy.js', "el.tipo && PLURAL[el.tipo]") && HAS('js/buddy.js', 'p.ilegibles') && HAS('js/buddy.js', 'no se pudieron leer y fueron descartados'));

@@ -23,7 +23,7 @@ check('T47-06', 'Buddy: detección de los 4 tipos desde el .nrd', HAS('js/buddy.
 check('T47-07', 'Buddy: usa importNRD, nunca fusiona solo', HAS('js/buddy.js', 'STORE.importNRD(texto, frase)') && !/STORE\.importNRD[\s\S]{0,200}scheduleSave/.test(fs.readFileSync('js/buddy.js', 'utf8')));
 check('T47-08', 'Buddy: copia en zona buddy separada del store', HAS('js/store.js', 'buddySave: function') && HAS('js/store.js', 'buddyGet: function') && HAS('js/store.js', 'buddy: {},'));
 check('T47-09', 'Buddy: dos columnas original / copia', HAS('js/buddy.js', 'buddy-cols') && HAS('js/buddy.js', 'buddy-origen') && HAS('js/buddy.js', 'data-buddy-campo'));
-check('T47-10', 'Buddy: diff resaltado (añadido / eliminado)', HAS('js/buddy.js', 'd-ins') && HAS('js/buddy.js', 'd-del') && HAS('js/buddy.js', 'function diffLineas'));
+check('T47-10', 'Buddy: diff resaltado (añadido / eliminado)', HAS('js/buddy.js', 'd-wins') && HAS('js/buddy.js', 'd-wdel') && HAS('js/buddy.js', 'function diffLineas'));
 check('T47-11', 'Buddy: comentarios con estado a tratar / tratado', HAS('js/buddy.js', 'data-buddy-com-toggle') && HAS('js/buddy.js', 'a tratar') && HAS('js/buddy.js', 'tratado'));
 check('T47-12', 'Buddy: consejo de Nanard por tipo', HAS('js/buddy.js', 'NANARD_TIP') && HAS('js/buddy.js', 'buddy-nanard'));
 check('T47-13', 'envío update-o-crear: texto existente guarda versión, no duplica', HAS('js/buddy.js', 'STORE.saveTexto(it.id, { contenido: campos.contenido })') && HAS('js/buddy.js', 'addTexto({ titulo: titulo, contenido: campos.contenido'));
