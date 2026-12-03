@@ -438,15 +438,23 @@
       '<option value="off"' + ((STORE.data.ajustes.nanard || 'on') === 'off' ? ' selected' : '') + '>Silenciado</option>' +
       '</select></label>' +
       '</div>' +
+      '<div class="nb-actions"><button type="button" class="btn" data-perfil-save>Guardar perfil</button></div>' +
+      '<p class="muted">El perfil viaja dentro de tus copias: al exportarlo como archivo .nrd puedes abrir el taller en otro navegador con tu nombre, tus textos y tu progreso.</p>' +
+      '</div></section>' +
+      '<section class="section"><h3>Contraseña y candado</h3><div class="section-body">' +
+      '<p class="perfil-actual" id="pass-estado">' + (STORE.data.perfil.passHash
+        ? '🔒 Candado activo: tus datos se guardan cifrados (AES-256-GCM) y te piden la contraseña al abrir el taller.'
+        : '🔓 Sin candado: tus datos se guardan en claro en este navegador. Pon una contraseña para cifrarlos.') + '</p>' +
       '<div class="form-grid">' +
       (STORE.data.perfil.passHash
         ? '<label>Contraseña actual<span class="pass-wrap"><input id="perfil-pass-actual" type="password" autocomplete="current-password" placeholder="Tu contraseña de ahora (obligatoria para cambiar o quitar)"><button type="button" class="btn btn-sm btn-ghost" data-pass-ver3>Ver</button></span></label>'
         : '') +
-      '<label>Contraseña local (opcional)<span class="pass-wrap"><input id="perfil-pass" type="password" placeholder="' + (STORE.data.perfil.passHash ? 'Nueva contraseña (vacía = se mantiene la actual)' : 'Sin candado: escribe una para activarlo') + '"><button type="button" class="btn btn-sm btn-ghost" data-pass-ver>Ver</button></span></label>' +
-      '<label>Repite la contraseña (solo si cambias)<span class="pass-wrap"><input id="perfil-pass2" type="password" placeholder="Igual que arriba, o déjalo vacío"><button type="button" class="btn btn-sm btn-ghost" data-pass-ver2>Ver</button></span></label>' +
+      '<label>' + (STORE.data.perfil.passHash ? 'Nueva contraseña' : 'Contraseña nueva') + '<span class="pass-wrap"><input id="perfil-pass" type="password" placeholder="' + (STORE.data.perfil.passHash ? 'Nueva contraseña (vacía = se mantiene la actual)' : 'Sin candado: escribe una para activarlo') + '"><button type="button" class="btn btn-sm btn-ghost" data-pass-ver>Ver</button></span></label>' +
+      '<label>Repite la contraseña<span class="pass-wrap"><input id="perfil-pass2" type="password" placeholder="Igual que arriba, o déjalo vacío"><button type="button" class="btn btn-sm btn-ghost" data-pass-ver2>Ver</button></span></label>' +
       '</div>' +
-      '<div class="nb-actions"><button type="button" class="btn" data-perfil-save>Guardar perfil</button></div>' +
-      '<p class="muted">El perfil viaja dentro de tus copias: al exportarlo como archivo .nrd puedes abrir el taller en otro navegador con tu nombre, tus textos y tu progreso. La contraseña local es solo de este navegador: se guarda como hash y, además de pedir el taller al abrirlo, cifra tus datos guardados — sin ella no se pueden leer (con candado activo: para cambiarla escribe la actual y la nueva; para quitarla, escribe solo la actual y deja la nueva vacía; sin candado, escribe una para activarlo).</p>' +
+      '<p class="muted" id="pass-aviso" aria-live="polite"></p>' +
+      '<div class="nb-actions"><button type="button" class="btn" data-pass-save disabled>' + (STORE.data.perfil.passHash ? 'Cambiar contraseña' : 'Activar el candado') + '</button></div>' +
+      '<p class="muted">La contraseña local es solo de este navegador: se guarda como hash y, además de pedir el taller al abrirlo, cifra tus datos guardados — sin ella no se pueden leer. Con candado activo: para cambiarla escribe la actual y la nueva; para quitarla, escribe solo la actual y deja la nueva vacía; sin candado, escribe una para activarlo.</p>' +
       '</div></section>' +
       '<section class="section"><h3>Privacidad</h3><div class="section-body">' +
       '<label class="check-label"><input type="checkbox" id="aj-velo"' + (STORE.data.ajustes.veloPrivacidad !== false ? ' checked' : '') + '> Velo de privacidad: la app se tapa con un velo opaco cuando la ventana pierde el foco o cambias de pestaña</label>' +
@@ -510,27 +518,49 @@
     });
     viewEl.querySelector('[data-perfil-save]').addEventListener('click', function () {
       var nom = viewEl.querySelector('#perfil-nombre').value.trim();
-      var pass = viewEl.querySelector('#perfil-pass').value;
-      var pass2 = viewEl.querySelector('#perfil-pass2').value;
+      STORE.guardarPerfil(nom);
+      A.refreshTopbarUser();
+      UTIL.toast(nom ? 'Perfil guardado: hola, ' + nom + '.' : 'Perfil guardado.');
+    });
+
+    var inpNueva = viewEl.querySelector('#perfil-pass');
+    var inpRepite = viewEl.querySelector('#perfil-pass2');
+    var btnPass = viewEl.querySelector('[data-pass-save]');
+    var aviso = viewEl.querySelector('#pass-aviso');
+    function passLabels() {
+      var hayCandado = !!STORE.data.perfil.passHash;
+      var nueva = inpNueva.value;
+      btnPass.textContent = hayCandado
+        ? (nueva ? 'Cambiar contraseña' : 'Quitar el candado')
+        : 'Activar el candado';
+      btnPass.disabled = !hayCandado && !nueva;
+      if (nueva && inpRepite.value && nueva !== inpRepite.value) aviso.textContent = '✗ No coinciden: repite la misma contraseña.';
+      else if (nueva && inpRepite.value) aviso.textContent = '✓ Coinciden.';
+      else aviso.textContent = '';
+    }
+    [inpNueva, inpRepite].forEach(function (inp) { inp.addEventListener('input', passLabels); });
+    passLabels();
+
+    viewEl.querySelector('[data-pass-save]').addEventListener('click', function () {
+      var pass = inpNueva.value;
+      var pass2 = inpRepite.value;
       var hayCandado = !!STORE.data.perfil.passHash;
       var actual = hayCandado ? ((viewEl.querySelector('#perfil-pass-actual') || {}).value || '') : '';
       if (pass && pass !== pass2) { UTIL.toast('Las contraseñas no coinciden: escríbelas iguales (o deja las dos vacías).', 'err'); return; }
       if (!pass && pass2) { UTIL.toast('Escribe la nueva contraseña o deja ambos campos vacíos.', 'err'); return; }
-      var btnPerfil = viewEl.querySelector('[data-perfil-save]');
-      btnPerfil.disabled = true;
-      btnPerfil.textContent = 'Verificando…';
+      if (hayCandado && !pass && !window.confirm('Vas a quitar el candado: los datos volverán a guardarse en claro en este navegador. ¿Continuar?')) return;
+      btnPass.disabled = true;
+      btnPass.textContent = 'Verificando…';
       var check = (hayCandado && (pass || pass2 || actual)) ? STORE.contrasenaOk(actual) : Promise.resolve(true);
       check.then(function (okActual) {
-        if (!okActual) { btnPerfil.disabled = false; btnPerfil.textContent = 'Guardar perfil'; UTIL.toast('La contraseña actual no coincide: el candado no se toca.', 'err'); return; }
+        if (!okActual) { btnPass.disabled = false; passLabels(); UTIL.toast('La contraseña actual no coincide: el candado no se toca.', 'err'); return; }
         STORE.setContrasena(pass || null).then(function () {
-          STORE.guardarPerfil(nom);
           A.refreshTopbarUser();
-          btnPerfil.disabled = false;
-          btnPerfil.textContent = 'Guardar perfil';
           var msgCandado = pass
             ? (hayCandado ? ' Contraseña actualizada; los datos siguen cifrados.' : ' Candado activado: los datos se guardan cifrados en este navegador.')
-            : (hayCandado ? ' Candado quitado: los datos vuelven a guardarse en claro.' : '');
-          UTIL.toast((nom ? 'Perfil guardado: hola, ' + nom + '.' : 'Perfil guardado.') + msgCandado);
+            : ' Candado quitado: los datos vuelven a guardarse en claro.';
+          UTIL.toast((pass ? 'Contraseña guardada.' : 'Candado quitado.') + msgCandado);
+          A.renderAjustes(viewEl, null);
         });
       });
     });
