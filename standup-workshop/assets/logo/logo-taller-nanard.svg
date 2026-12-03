@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="300" viewBox="0 0 980 300" role="img" aria-label="Taller de Nanard — Laboratorio personal de escritura de comedia">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="38%" r="75%">
+      <stop offset="0%" stop-color="#3b372f"/>
+      <stop offset="100%" stop-color="#26231d"/>
+    </radialGradient>
+    <linearGradient id="rule" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#c9922e"/>
+      <stop offset="100%" stop-color="#c9922e" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <circle cx="150" cy="150" r="138" fill="url(#bg)"/>
+  <circle cx="150" cy="150" r="132" fill="none" stroke="#c9922e" stroke-width="3"/>
+  <circle cx="150" cy="150" r="124" fill="none" stroke="#6b7a4f" stroke-opacity=".55" stroke-width="1.2"/>
+  <g transform="translate(65, 108) scale(2.65)">
+    <path d="M7 34 C3 20 15 8 32 8 C49 8 61 20 57 34 Z" fill="#7d8b5a"/><path d="M7 34 C3 20 15 8 32 8 C22 12 12 22 10 34 Z" fill="#8d9c6c"/><rect x="4" y="32" width="56" height="7" rx="3.5" fill="#57643f"/><circle cx="32" cy="7" r="3.2" fill="#c9922e"/>
+  </g>
+  <g fill="#2e2b26">
+    <text x="330" y="112" font-family="Helvetica, Arial, sans-serif" font-size="34" letter-spacing="14" fill="#8a8272">TALLER DE</text>
+    <text x="326" y="188" font-family="Helvetica, Arial, sans-serif" font-size="76" font-weight="bold" letter-spacing="3">NANARD</text>
+  </g>
+  <rect x="330" y="212" width="300" height="3" fill="url(#rule)"/>
+  <text x="330" y="252" font-family="Helvetica, Arial, sans-serif" font-size="26" font-style="italic" fill="#5b554a">Laboratorio personal de escritura de comedia</text>
+</svg>
