@@ -9,6 +9,8 @@
    GLOSARIO.7.def                 → glos.7.def
    mech.<i>.<prop>                → se conserva (orden estable)
    biblio.<sec>…                  → se conserva
+   var.TIPS.<pag>.<n>             → nano.<pag>.<n>   (consejos de Nanard)
+   var.GENERICOS.<n>              → nano.generico.<n>
    ============================================================ */
 
 export function reetiquetar(literales) {
@@ -27,6 +29,14 @@ export function reetiquetar(literales) {
   for (const l of literales) {
     const segs = l.path.split('.');
     if (segs[0] === 'RUTAS') segs[0] = 'rutas';
+    if (segs[0] === 'var' && segs[1] === 'TIPS') {
+      out.push({ ...l, path: ['nano', ...segs.slice(2)].join('.') });
+      continue;
+    }
+    if (segs[0] === 'var' && segs[1] === 'GENERICOS') {
+      out.push({ ...l, path: ['nano', 'generico', ...segs.slice(2)].join('.') });
+      continue;
+    }
     l.path = segs.join('.');
     let base = null;
     if ((segs[0] === 'modulos' || segs[0] === 'creatividad' || segs[0] === 'sesiones' || segs[0] === 'rutas') && /^\d+$/.test(segs[1] || '')) {

@@ -17,8 +17,9 @@ progreso                y valida                    y genera js/data/fr-guia.js 
 |---|---|
 | `lib/escaner.mjs` | Escáner JS: localiza cada literal editable con su ruta (`m01.secciones.2.h`, `mech.4.ejemplo`, `c05.consigna`, `glos.3.def`…) y su posición exacta en la fuente. |
 | `lib/reetiquetar.mjs` | Convierte índices numéricos en claves semánticas estables (`modulos.0` → `m01`). |
-| `extraer.mjs` | Genera `guia-data.js`: **3.303 unidades** editables (22 módulos, 31 mecanismos, 73 ejercicios de creatividad, 8 sesiones, bibliografía, 4 caminos, glosario) con `es`, `fr`, `idea` (explicación existente del taller, nada inventado) y `estado`. |
-| `guia-personal.src.html` → `guia-personal.html` | Herramienta del autor (autónoma, funciona por email/USB). Texto actual + idea al lado + reescritura; etiquetas HTML protegidas; sesión en localStorage; export/import JSON. |
+| `extraer.mjs` | Genera `guia-data.js`: **2.760 unidades** editables (22 módulos, 31 mecanismos, 73 ejercicios de creatividad, 8 sesiones, bibliografía, 4 caminos, glosario y **42 consejos de Nanard**). Cada unidad lleva `es`, `fr`, `idea` (explicación existente del taller, nada inventado), `ctx` (qué es el texto y dónde aparece en la app) y `prop` (propuesta FR de partida). No extrae valores técnicos (ids `c09`, claves `fields.N.key`, tamaños `tall`…): no son texto visible. |
+| `propuestas-fr.json` | 221 propuestas de primera traducción FR (consejos de Nanard, títulos y bajadas de los 22 módulos, resúmenes y explicaciones de los 31 mecanismos, explicaciones de los 73 ejercicios de creatividad). `extraer.mjs` las fusiona como `prop`; la herramienta las pre-carga en la pestaña FR etiquetadas «Propuesta automática — revísala». |
+| `guia-personal.src.html` → `guia-personal.html` | Herramienta del autor (autónoma, funciona por email/USB). Texto actual + idea 💡 + contexto 📍 + textos vecinos del mismo bloque (para el tono y la fluidez) + reescritura; propuesta FR pre-cargada cuando existe; etiquetas HTML protegidas; sesión en localStorage; export/import JSON. |
 | `revisor-guia.src.html` → `revisor-guia.html` | Herramienta del corrector (autónoma). Carga la sesión del autor, corrige sobre la reescritura, marca revisadas, avisa de espacios sospechosos, exporta `guia-corregida.json`. |
 | `aplicar.mjs` | Reintegra al repo. Garantías: reescanea la fuente, verifica que el texto original no cambió desde la extracción, rechaza claves desconocidas o ambiguas, jamás toca nada fuera de los literales localizados, deja copia `.bak-aplicar`. |
 | `construir.mjs` | Regenera los dos HTML incrustando `guia-data.js`. |
@@ -33,8 +34,8 @@ node herramientas/aplicar.mjs sesion.json            # aplica ES (+ FR si viene)
 node herramientas/aplicar.mjs sesion.json --fr       # y regenera js/data/fr-guia.js
 ```
 
-`--comprobar` actual: **5.772/5.819 literales byte-idénticos, 47 semánticamente
-equivalentes, 0 fallos.**
+`--comprobar` actual: **5.825/5.872 literales byte-idénticos, 47 semánticamente
+equivalentes, 0 fallos** (incluye ya `js/nanard.js`).
 
 ## Formato de sesión
 
@@ -52,10 +53,22 @@ vacío. El mismo formato sirve para `guia-final.json` (autor) y
 - `js/data/fr-guia.js` contiene las claves FR; `js/i18n.js` las aplica en
   runtime (botón **ES/FR** de la barra superior) y restaura el español al
   volver, sin recargar. Lo que no tenga traducción se muestra en español.
+- Los **consejos de Nanard** (`nano.<página>.<n>`, `nano.generico.<n>`) se
+  traducen aparte: `js/nanard.js` consulta `GUIA_FR` al pintar cada consejo
+  del panel flotante, con caída al español por consejo.
 - El FR se rellena **progresivamente** con el mismo flujo: pestaña FR de
-  `guia-personal` → `revisor-guia` → `aplicar.mjs --fr`.
+  `guia-personal` (con propuesta pre-cargada) → `revisor-guia` →
+  `aplicar.mjs --fr`.
 - Versión inicial de demostración incluida: cabecera y primera sección del
   módulo 01 + dos términos del glosario.
+
+## Verificación
+
+```bash
+node verify-t80.js                       # 21 comprobaciones del flujo
+node test-carga.node.js && node test-store.node.js
+node herramientas/aplicar.mjs --comprobar
+```
 
 ## Regeneración completa
 

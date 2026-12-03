@@ -47,6 +47,13 @@
   .zona .base{background:var(--panel2);border:1px solid var(--borde);border-radius:8px;padding:10px 12px;font-size:14px;white-space:pre-wrap;max-height:340px;overflow:auto}
   .zona .base.html-render p{margin:.4em 0}
   .zona .idea{background:#20283a;border-left:3px solid var(--acento2);border-radius:0 8px 8px 0;padding:8px 12px;font-size:13px;color:var(--texto2);margin-top:10px;white-space:pre-wrap}
+  .zona .ctx{background:#242d3d;border-left:3px solid #7d8b5a;border-radius:0 8px 8px 0;padding:8px 12px;font-size:12.5px;color:var(--texto2);margin-top:8px;white-space:pre-wrap}
+  .zona .hermos{background:var(--panel2);border:1px dashed var(--borde);border-radius:8px;padding:8px 12px;font-size:12.5px;margin-top:8px;max-height:180px;overflow:auto}
+  .zona .hermos .ht{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--texto2);margin-bottom:4px}
+  .zona .hermos .herm{display:flex;gap:6px;margin:3px 0}
+  .zona .hermos .herm .hk{flex:none;font-family:ui-monospace,monospace;font-size:10.5px;color:var(--acento2);padding-top:1px}
+  .zona .hermos .herm .hv{color:var(--texto2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .prop-hint{display:inline-block;background:#3a3320;color:var(--acento);border-radius:6px;padding:2px 8px;font-size:11px;margin-bottom:6px}
   .zona .fr-vacia{color:var(--texto2);font-style:italic}
   [contenteditable]{background:#141824;border:1px solid var(--borde);border-radius:8px;padding:10px 12px;font-size:14px;min-height:120px;max-height:420px;overflow:auto;white-space:pre-wrap;outline:none}
   [contenteditable]:focus{border-color:var(--acento)}
@@ -207,11 +214,37 @@ function renderBase(u, valor, cont){
     cont.textContent = valor;
   }
 }
+function textoPlano(s){
+  return String(s || '').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim();
+}
+function grupoDe(u){
+  var segs = u.k.split('.');
+  return segs.length > 1 ? segs.slice(0,-1).join('.') : u.k;
+}
+function campoDe(u){
+  var segs = u.k.split('.');
+  return segs[segs.length-1];
+}
+function hermanosDe(u){
+  var g = grupoDe(u), prof = u.k.split('.').length;
+  return unidades.filter(function(x){
+    return x.k !== u.k && x.k.indexOf(g + '.') === 0 && x.k.split('.').length === prof;
+  });
+}
+function hermanosHTML(u){
+  var hs = hermanosDe(u);
+  if (!hs.length) return '';
+  var items = hs.slice(0, 8).map(function(x){
+    return '<div class="herm"><span class="hk">' + esc(campoDe(x)) + '</span><span class="hv">' + esc(textoPlano(x.es).slice(0, 90)) + '</span></div>';
+  }).join('');
+  var mas = hs.length > 8 ? '<div class="herm"><span class="hk">+' + (hs.length - 8) + '</span><span class="hv">otros textos del mismo bloque</span></div>' : '';
+  return '<div class="hermos"><div class="ht">Textos vecinos del mismo bloque (para el tono y la fluidez)</div>' + items + mas + '</div>';
+}
 
 function renderUnidad(u){
   var ed = editDe(u);
   var esV = ed.es!==undefined ? ed.es : u.es;
-  var frV = ed.fr!==undefined ? ed.fr : (u.fr || '');
+  var frV = ed.fr!==undefined ? ed.fr : (u.fr || u.prop || '');
   var st = estadoDe(u);
   var div = document.createElement('div');
   div.className='unidad'; div.id='u-' + u._idx;
@@ -226,7 +259,9 @@ function renderUnidad(u){
     '<span class="estado">' + botonesEstado + '</span></div>' +
     '<div class="columnas">' +
       '<div class="zona"><h4>Texto actual (ES)</h4><div class="base" id="base-es"></div>' +
-        (u.idea ? '<div class="idea">💡 ' + esc(u.idea) + '</div>' : '') + '</div>' +
+        (u.idea ? '<div class="idea">💡 ' + esc(u.idea) + '</div>' : '') +
+        (u.ctx ? '<div class="ctx">📍 ' + esc(u.ctx) + '</div>' : '') +
+        hermanosHTML(u) + '</div>' +
       '<div class="zona"><h4>Tu versión</h4>' +
         '<div style="display:flex;gap:8px;margin-bottom:6px">' +
           '<button data-lang="es" class="tab-lang">ES</button>' +
@@ -243,13 +278,14 @@ function renderUnidad(u){
     var esFR = langActual==='fr';
     var valor = esFR ? frV : esV;
     if (esFR && !u.fr && (ed.fr===undefined)) {
-      zonaEdit.innerHTML = '<textarea data-lang="fr" placeholder="Versión francesa (puedes traducir aquí)…"></textarea>';
+      var hint = u.prop ? '<div class="prop-hint">Propuesta automática — revísala y ajústala a tu voz</div>' : '';
+      zonaEdit.innerHTML = hint + '<textarea data-lang="fr" placeholder="Versión francesa (puedes traducir aquí)…">' + esc(u.prop || '') + '</textarea>';
     } else if (u.tipo==='html'){
       zonaEdit.innerHTML = '<div contenteditable="true" data-lang="' + langActual + '">' + tokensHTML(valor) + '</div>';
     } else {
       zonaEdit.innerHTML = '<textarea data-lang="' + langActual + '">' + esc(valor) + '</textarea>';
     }
-    var el = zonaEdit.firstChild;
+    var el = zonaEdit.querySelector('[data-lang]');
     var guardar = function(){
       var v = el.tagName==='TEXTAREA' ? el.value : serializarEditable(el);
       var antes = Object.assign({}, editDe(u));
