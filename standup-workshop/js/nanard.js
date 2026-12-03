@@ -105,8 +105,18 @@
 
   var panel = null, tipIdx = 0, rutaActual = 'inicio', ocultoSesion = false;
 
+  function textoTip(clave, texto) {
+    try {
+      var textos = window.GUIA_FR && window.GUIA_FR.textos;
+      if (textos && textos[clave]) return textos[clave];
+    } catch (e) {}
+    return texto;
+  }
+
   function tipsDeRuta() {
-    var pool = (TIPS[rutaActual] || []).concat(GENERICOS);
+    var propios = TIPS[rutaActual] || [];
+    var pool = propios.map(function (t, i) { return textoTip('nano.' + rutaActual + '.' + i, t); })
+      .concat(GENERICOS.map(function (t, i) { return textoTip('nano.generico.' + i, t); }));
     return pool;
   }
 
