@@ -247,7 +247,7 @@
       html += '<article class="resp-card" data-ex="' + UTIL.esc(f.ex.id) + '" data-i="' + f.i + '">' +
         '<header><h4>' + UTIL.esc(f.ex.titulo || f.ex.id) + '</h4><span class="muted">' + UTIL.fmtDate(f.r.fecha) + '</span></header>' +
         '<p class="muted">' + UTIL.esc(donde) + '</p>' +
-        (f.ex.consigna ? '<p class="resp-consigna"><strong>Consigna:</strong> ' + UTIL.esc(f.ex.consigna) + '</p>' : '') + camposTxt +
+        (f.ex.consigna ? '<p class="resp-consigna"><strong>Consigna:</strong> ' + f.ex.consigna + '</p>' : '') + camposTxt +
         (f.r.notas ? '<p class="prev-notas">' + UTIL.esc(f.r.notas) + '</p>' : '') +
         '<div class="nb-actions">' +
         '<a class="btn btn-sm btn-ghost" href="' + href + '">Abrir el ejercicio</a>' +
