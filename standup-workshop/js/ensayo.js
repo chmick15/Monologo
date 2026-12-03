@@ -15,9 +15,9 @@
   }
 
   window.ENSAYO = {
-    render: function (wrap, live) {
+    render: function (wrap, live, idTomas) {
       if (!wrap) return;
-      var textoId = (live() || {}).id;
+      var textoId = idTomas || (live() || {}).id;
       var soportaAudio = window.IDBTAKES && IDBTAKES.disponible() &&
         !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder);
       var urls = [];
@@ -199,7 +199,7 @@
           if (b && b.hasAttribute('data-ens-menos')) { base = Math.max(40, base - 15); pintarTam(); return; }
           if (b && b.hasAttribute('data-ens-auto')) {
             if (desfile) { clearInterval(desfile); desfile = null; b.textContent = '\u23EC Desfile: off'; }
-            else { desfile = setInterval(function () { texta.scrollTop += 1; }, 33); b.textContent = '\u23F8 Desfile: on'; }
+            else { desfile = setInterval(function () { ov.scrollTop += 1; }, 33); b.textContent = '\u23F8 Desfile: on'; }
             return;
           }
           if (b && b.hasAttribute('data-ens-nivel')) {
@@ -241,4 +241,74 @@
       }
     }
   };
+    /* ---------- Seccion completa: elegir material del cuaderno y ensayarlo ---------- */
+    function material() {
+      var d = STORE.data, out = [];
+      (d.textos || []).forEach(function (t) {
+        out.push({ tipo: 'texto', id: t.id, titulo: t.titulo || 'Texto sin titulo', contenido: t.contenido || '', estructura: t.estructura || [], link: '#/texto/' + t.id });
+      });
+      (d.bits || []).forEach(function (b) {
+        out.push({ tipo: 'bit', id: b.id, titulo: b.titulo || 'Bit sin titulo', contenido: b.texto || '', estructura: [], link: '#/bits' });
+      });
+      (d.chistes || []).forEach(function (c) {
+        out.push({ tipo: 'chiste', id: c.id, titulo: (c.premisa || c.punchline || 'Chiste').slice(0, 70), contenido: [c.setup, c.punchline].filter(Boolean).join('\n\n'), estructura: [], link: '#/chistes' });
+      });
+      (d.ideas || []).forEach(function (i) {
+        out.push({ tipo: 'idea', id: i.id, titulo: i.titulo || 'Idea sin titulo', contenido: [i.idea, i.opinion].filter(Boolean).join('\n\n'), estructura: [], link: '#/ideas' });
+      });
+      return out.filter(function (x) { return String(x.contenido || '').trim(); });
+    }
+
+    var NOMBRE_TIPO = { texto: 'Texto', bit: 'Bit', chiste: 'Chiste', idea: 'Idea' };
+
+    window.ENSAYO.renderSeccion = function (viewEl) {
+      if (!viewEl) return;
+      var items = material();
+      var grupos = ['texto', 'bit', 'chiste', 'idea'];
+      viewEl.innerHTML =
+        '<header class="page-head"><p class="page-kicker">Ensayo</p><h2>Aprende tu material de memoria</h2>' +
+        '<p class="page-sub">Elige una pieza del cuaderno, leela en grande, ocultala palabra a palabra y grabate: comparar tomas es tu progreso real.</p></header>' +
+        '<section class="section"><h3>\uD83C\uDFA4 Pieza a ensayar</h3><div class="section-body">' +
+        (items.length
+          ? '<label>Pieza del cuaderno (textos, bits, chistes e ideas)<select id="ensayo-pick">' +
+            grupos.map(function (tipo) {
+              var delTipo = items.filter(function (x) { return x.tipo === tipo; });
+              return delTipo.length ? '<optgroup label="' + NOMBRE_TIPO[tipo] + 's">' + delTipo.map(function (x) {
+                var gi = items.indexOf(x);
+                return '<option value="' + gi + '">' + UTIL.esc(x.titulo) + '</option>';
+              }).join('') + '</optgroup>' : '';
+            }).join('') + '</select></label>' +
+            '<p class="muted" id="ensayo-pick-info"></p>'
+          : '<p class="muted">Todavia no hay material con contenido. Escribe una idea, un chiste, un bit o un texto en el cuaderno y vuelve aqui.</p>') +
+        '</div></section>' +
+        '<section class="section ensayo-seccion"><h3>Herramientas de ensayo</h3><div class="section-body" id="ensayo-work"></div></section>';
+      var pick = viewEl.querySelector('#ensayo-pick');
+      if (!pick) return;
+      var guardada = STORE.data.ensayoSel;
+      var inicial = -1;
+      if (guardada) {
+        items.forEach(function (x, i) { if (x.tipo === guardada.tipo && x.id === guardada.id) inicial = i; });
+      }
+      if (inicial < 0) inicial = 0;
+      pick.value = String(inicial);
+      function aplicar() {
+        var it = items[parseInt(pick.value, 10)];
+        if (!it) return;
+        STORE.data.ensayoSel = { tipo: it.tipo, id: it.id };
+        STORE.scheduleSave();
+        var info = viewEl.querySelector('#ensayo-pick-info');
+        if (info) info.innerHTML = NOMBRE_TIPO[it.tipo] + ' \u00b7 ' + UTIL.words(it.contenido) + ' palabras \u00b7 <a href="' + it.link + '">Abrir en su pagina</a>';
+        var work = viewEl.querySelector('#ensayo-work');
+        if (work) {
+          var idTomas = it.tipo === 'texto' ? it.id : it.tipo + ':' + it.id;
+          ENSAYO.render(work, function () {
+            var vivo = material().filter(function (x) { return x.tipo === it.tipo && x.id === it.id; })[0] || it;
+            return { id: vivo.id, titulo: vivo.titulo, contenido: vivo.contenido, estructura: vivo.estructura || [] };
+          }, idTomas);
+        }
+      }
+      pick.addEventListener('change', aplicar);
+      aplicar();
+    }
+
 })();
