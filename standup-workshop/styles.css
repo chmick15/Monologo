@@ -368,7 +368,7 @@ body.mode-study .only-practice { display: block; }
 @media print {
   @page { size: A4; margin: 20mm 18mm 18mm; }
   body { background: #fff; color: #1c1a17; font-size: 11.5pt; }
-  .no-print, .topbar, .sidebar, .footer, .search-panel, .timer-widget, .view-actions, #view, .backdrop, .toast { display: none !important; }
+  .no-print, .topbar, .sidebar, .footer, .search-panel, .timer-widget, .view-actions, #view, .backdrop, .toast, #velo-privacidad { display: none !important; }
   .print-root { display: block; }
   .print-root h1 { font-family: var(--serif); font-size: 20pt; margin: 0 0 2mm; border-bottom: 1pt solid #1c1a17; padding-bottom: 2mm; }
   .print-root h2 { font-family: var(--serif); font-size: 15pt; margin: 8mm 0 2mm; break-after: avoid; }
@@ -2204,3 +2204,9 @@ body.tema-oscuro .bit-slot-ten { color: var(--ink-soft); }
 .buddy-recap-list { margin: 6px 0 12px; padding-left: 1.2rem; font-size: .9rem; }
 .buddy-recap-list li { margin: .25rem 0; }
 #buddy-pack-badge { font-size: .78rem; }
+
+/* Privacidad: proteccion anti-copia del curso y velo opaco (Turno 68) */
+body.curso-protegido { -webkit-user-select: none; user-select: none; }
+body.curso-protegido input, body.curso-protegido textarea, body.curso-protegido [contenteditable="true"] { -webkit-user-select: text; user-select: text; }
+#velo-privacidad { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: #000; z-index: 2147483647; display: none; }
+#velo-privacidad.visible { display: block; }

@@ -147,12 +147,15 @@
 
   var NAV_KEYS = ['inicio', 'recorrido', 'curso', 'glosario', 'sesiones', 'creatividad', 'ideas', 'chistes', 'bits', 'personaje', 'textos', 'escritos', 'buddy', 'analisis', 'jokeweb', 'rutas', 'caminos', 'evolucion', 'estadisticas', 'respuestas', 'bibliografia', 'ajustes'];
 
+  var RUTAS_PROTEGIDAS = ['recorrido', 'curso', 'modulo', 'sesiones', 'sesion', 'creatividad', 'glosario', 'rutas', 'caminos', 'camino', 'ruta', 'bibliografia'];
+
   function route() {
     var hash = window.location.hash.replace(/^#\/?/, '') || 'inicio';
     var parts = hash.split('/');
     var name = parts[0] || 'inicio';
     var arg = parts[1] || '';
     var fn = ROUTES[name] || ROUTES['inicio'];
+    document.body.classList.toggle('curso-protegido', RUTAS_PROTEGIDAS.indexOf(name) >= 0);
     actions.innerHTML = '';
     view.scrollTop = 0;
     window.scrollTo(0, 0);
@@ -465,8 +468,12 @@
       '<div class="nb-actions"><button type="button" class="btn" data-perfil-save>Guardar perfil</button></div>' +
       '<p class="muted">El perfil viaja dentro de tus copias: al exportarlo como archivo .nrd puedes abrir el taller en otro navegador con tu nombre, tus textos y tu progreso. La contraseña local es solo de este navegador: se guarda como hash y pide el taller al abrirlo (con candado activo: para cambiarla escribe la actual y la nueva; para quitarla, escribe solo la actual y deja la nueva vacía; sin candado, escribe una para activarlo).</p>' +
       '</div></section>' +
+      '<section class="section"><h3>Privacidad</h3><div class="section-body">' +
+      '<label class="check-label"><input type="checkbox" id="aj-velo"' + (STORE.data.ajustes.veloPrivacidad !== false ? ' checked' : '') + '> Velo de privacidad: la app se tapa con un velo opaco cuando la ventana pierde el foco o cambias de pestaña</label>' +
+      '<p class="muted">El contenido del curso (lecciones, ejercicios, glosario) está protegido contra copia: no se puede seleccionar, copiar ni abrir con clic derecho. Tu material del cuaderno y del editor no está afectado, y pegar siempre funciona. Sobre las capturas de pantalla: ninguna web puede impedir una captura del sistema; el velo opaco es la protección máxima posible desde el navegador (toda captura hecha con la app en segundo plano sale negra).</p>' +
+      '</div></section>' +
       '<section class="section"><h3>Perfil portátil (.nrd)</h3><div class="section-body">' +
-      '<p>Un archivo <code>.nrd</code> lleva TODO el taller dentro y puede ir protegido con una frase contraseña (cifrado simple, ideal para compartirlo o guardarlo en la nube sin dejarlo en claro). Para abrirlo, impórtalo en cualquier navegador con esta misma app.</p>' +
+      '<p>Un archivo <code>.nrd</code> lleva TODO el taller dentro y puede ir protegido con una frase contraseña (cifrado real AES-256-GCM con clave derivada PBKDF2, ideal para compartirlo o guardarlo en la nube sin dejarlo en claro). Para abrirlo, impórtalo en cualquier navegador con esta misma app.</p>' +
       '<div class="nb-actions">' +
       '<button type="button" class="btn" data-export-nrd>⬇ Exportar perfil .nrd</button>' +
       '<label class="btn btn-ghost" style="cursor:pointer">⬆ Abrir perfil .nrd' +
@@ -527,12 +534,21 @@
       var pass2 = viewEl.querySelector('#perfil-pass2').value;
       var hayCandado = !!STORE.data.perfil.passHash;
       var actual = hayCandado ? ((viewEl.querySelector('#perfil-pass-actual') || {}).value || '') : '';
-      if (hayCandado && (pass || pass2 || actual) && !STORE.contrasenaOk(actual)) { UTIL.toast('La contraseña actual no coincide: el candado no se toca.', 'err'); return; }
       if (pass && pass !== pass2) { UTIL.toast('Las contraseñas no coinciden: escríbelas iguales (o deja las dos vacías).', 'err'); return; }
-      STORE.setContrasena(pass || null);
-      STORE.guardarPerfil(nom);
-      A.refreshTopbarUser();
-      UTIL.toast(nom ? 'Perfil guardado: hola, ' + nom + '.' : 'Perfil guardado.');
+      var check = (hayCandado && (pass || pass2 || actual)) ? STORE.contrasenaOk(actual) : Promise.resolve(true);
+      check.then(function (okActual) {
+        if (!okActual) { UTIL.toast('La contraseña actual no coincide: el candado no se toca.', 'err'); return; }
+        STORE.setContrasena(pass || null).then(function () {
+          STORE.guardarPerfil(nom);
+          A.refreshTopbarUser();
+          UTIL.toast(nom ? 'Perfil guardado: hola, ' + nom + '.' : 'Perfil guardado.');
+        });
+      });
+    });
+    viewEl.querySelector('#aj-velo').addEventListener('change', function (e) {
+      STORE.data.ajustes.veloPrivacidad = !!e.target.checked;
+      STORE.scheduleSave();
+      UTIL.toast(e.target.checked ? 'Velo de privacidad activado.' : 'Velo de privacidad desactivado.');
     });
     viewEl.querySelector('#nanard-select').addEventListener('change', function (e) {
       STORE.data.ajustes.nanard = e.target.value;
@@ -545,7 +561,8 @@
     viewEl.querySelector('[data-export-nrd]').addEventListener('click', function () {
       var frase = window.prompt('Frase contraseña para el archivo .nrd (vacía = sin cifrar; compártela solo con quien quieras que lo abra):', '');
       if (frase === null) return;
-      var blob = new Blob([STORE.exportNRD(frase)], { type: 'application/json' });
+      STORE.exportNRD(frase).then(function (json) {
+      var blob = new Blob([json], { type: 'application/json' });
       var url = URL.createObjectURL(blob);
       var a = document.createElement('a');
       a.href = url;
@@ -555,7 +572,8 @@
       a.click();
       a.remove();
       setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
-      UTIL.toast(frase ? 'Perfil .nrd cifrado descargado. No pierdas la frase.' : 'Perfil .nrd descargado.');
+      UTIL.toast(frase ? 'Perfil .nrd cifrado (AES) descargado. No pierdas la frase.' : 'Perfil .nrd descargado.');
+      });
     });
 
     var nrdInput = viewEl.querySelector('#import-nrd');
@@ -576,10 +594,11 @@
             frase = window.prompt('Este perfil está cifrado. Frase contraseña:', '');
             if (frase === null) { info.textContent = 'Apertura cancelada.'; return; }
           }
-          r = STORE.importNRD(texto, frase);
-          if (!r.ok) { info.textContent = r.error; UTIL.toast(r.error, 'err'); return; }
-          var modo = viewEl.querySelector('#import-mode').value;
-          aplicarImport(r.json, modo, info);
+          STORE.importNRD(texto, frase).then(function (r) {
+            if (!r.ok) { info.textContent = r.error; UTIL.toast(r.error, 'err'); return; }
+            var modo = viewEl.querySelector('#import-mode').value;
+            aplicarImport(r.json, modo, info);
+          });
         } else {
           var modo2 = viewEl.querySelector('#import-mode').value;
           aplicarImport(texto, modo2, info);
@@ -981,6 +1000,8 @@
     view = document.getElementById('view');
     actions = document.getElementById('view-actions');
     STORE.load();
+    initProteccionCurso();
+    initVelo();
     initSidebar();
     initTimerWidget();
     initModeToggle();
@@ -1022,8 +1043,10 @@
     var inp = ov.querySelector('#lock-pass');
     inp.focus();
     function entrar() {
-      if (STORE.contrasenaOk(inp.value)) { ov.remove(); A.renderInicio(view, actions); A.injectNavCaminos(); }
-      else { ov.querySelector('#lock-err').textContent = 'No es la contraseña de este navegador. Prueba otra vez.'; inp.value = ''; inp.focus(); }
+      STORE.contrasenaOk(inp.value).then(function (ok) {
+        if (ok) { ov.remove(); A.renderInicio(view, actions); A.injectNavCaminos(); }
+        else { ov.querySelector('#lock-err').textContent = 'No es la contraseña de este navegador. Prueba otra vez.'; inp.value = ''; inp.focus(); }
+      });
     }
     ov.querySelector('#lock-entrar').addEventListener('click', entrar);
     inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') entrar(); });
@@ -1175,10 +1198,12 @@
       var pass = ov.querySelector('#onb-pass').value;
       var pass2 = ov.querySelector('#onb-pass2').value;
       if (pass && pass !== pass2) { UTIL.toast('Las contraseñas no coinciden: escríbelas iguales, o deja las dos vacías.', 'err'); return; }
-      if (pass) { STORE.setContrasena(pass); }
+      var listo = pass ? STORE.setContrasena(pass) : Promise.resolve(true);
+      listo.then(function () {
       A.refreshTopbarUser();
       ov.remove();
       UTIL.toast('Perfil creado' + (pass ? ' con candado local.' : '') + ' Empieza por Caminos o pulsa 🎤 Sorpréndeme.');
+      });
     }
     ov.querySelector('#onb-empezar').addEventListener('click', empezar);
     input.addEventListener('keydown', function (e) { if (e.key === 'Enter') empezar(); });
@@ -1205,14 +1230,15 @@
       reader.onload = function () {
         var info = ov.querySelector('#onb-nrd-info');
         var frase = ov.querySelector('#onb-nrd-pass').value;
-        var r = STORE.importNRD(String(reader.result), frase);
-        if (!r.ok) { info.textContent = '❌ ' + r.error; UTIL.toast(r.error, 'err'); return; }
-        if (!window.confirm('Abrir este perfil reemplaza el contenido de este navegador. ¿Continuar?')) return;
-        var res = STORE.importJSON(r.json, 'replace');
-        if (!res.ok) { info.textContent = '❌ ' + res.error; UTIL.toast(res.error, 'err'); return; }
-        ov.remove();
-        UTIL.toast('Perfil cargado: hola de nuevo' + (r.nombre ? ', ' + r.nombre : '') + '.');
-        window.location.reload();
+        STORE.importNRD(String(reader.result), frase).then(function (r) {
+          if (!r.ok) { info.textContent = '❌ ' + r.error; UTIL.toast(r.error, 'err'); return; }
+          if (!window.confirm('Abrir este perfil reemplaza el contenido de este navegador. ¿Continuar?')) return;
+          var res = STORE.importJSON(r.json, 'replace');
+          if (!res.ok) { info.textContent = '❌ ' + res.error; UTIL.toast(res.error, 'err'); return; }
+          ov.remove();
+          UTIL.toast('Perfil cargado: hola de nuevo' + (r.nombre ? ', ' + r.nombre : '') + '.');
+          window.location.reload();
+        });
       };
       reader.readAsText(file);
       nrdInput.value = '';
@@ -1258,6 +1284,58 @@
     var t = e.target && e.target.closest ? e.target.closest('.nanard-ico') : null;
     if (t) A.positionarTips(t);
   });
+
+  /* ================= Privacidad: anti-copia del curso y velo al perder el foco ================= */
+  function campoEditable(el) {
+    while (el && el !== document) {
+      var tag = (el.tagName || '').toLowerCase();
+      if (tag === 'input' || tag === 'textarea' || el.isContentEditable) return true;
+      el = el.parentNode;
+    }
+    return false;
+  }
+  function zonaProtegida(e) {
+    if (!document.body.classList.contains('curso-protegido')) return false;
+    if (campoEditable(e.target)) return false;
+    return true;
+  }
+  function initProteccionCurso() {
+    document.addEventListener('copy', function (e) {
+      if (!zonaProtegida(e)) return;
+      e.preventDefault();
+      UTIL.toast('Contenido del taller protegido: no se puede copiar. Tu material del cuaderno no está afectado.', 'err');
+    });
+    document.addEventListener('cut', function (e) {
+      if (!zonaProtegida(e)) return;
+      e.preventDefault();
+    });
+    document.addEventListener('contextmenu', function (e) {
+      if (!zonaProtegida(e)) return;
+      e.preventDefault();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (!zonaProtegida(e)) return;
+      if ((e.ctrlKey || e.metaKey) && (e.key === 'c' || e.key === 'C' || e.key === 'x' || e.key === 'X')) e.preventDefault();
+    });
+  }
+  var veloEl = null;
+  function veloActiva() { return STORE.data && STORE.data.ajustes.veloPrivacidad !== false; }
+  function veloOn() {
+    if (!veloActiva()) return;
+    if (!veloEl) { veloEl = document.createElement('div'); veloEl.id = 'velo-privacidad'; document.body.appendChild(veloEl); }
+    veloEl.classList.add('visible');
+  }
+  function veloOff() { if (veloEl) veloEl.classList.remove('visible'); }
+  function initVelo() {
+    window.addEventListener('blur', veloOn);
+    window.addEventListener('focus', veloOff);
+    document.addEventListener('visibilitychange', function () { if (document.hidden) veloOn(); else veloOff(); });
+    document.addEventListener('keyup', function (e) {
+      if (e.key !== 'PrintScreen' && e.key !== 'Print') return;
+      veloOn();
+      setTimeout(function () { if (document.hasFocus && document.hasFocus() && !document.hidden) veloOff(); }, 1200);
+    });
+  }
 
   window.APP = A;
 

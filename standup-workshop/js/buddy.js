@@ -214,7 +214,7 @@
       observaciones: String(observaciones || '').trim(),
       elementos: elementos
     };
-    var json = window.STORE.exportDevolucion(paquete, frase || '');
+    window.STORE.exportDevolucion(paquete, frase || '').then(function (json) {
     descargarNRD(json, (nombre || 'devolucion') + '-' + elementos.length + 'elem-' + (window.STORE.isoDayLocal ? window.STORE.isoDayLocal() : '') + '.nrd');
     elementos.forEach(function (el) {
       var e = entrada(el.tipo, el.refId) || { tipo: el.tipo, refId: el.refId, titulo: el.titulo, comentarios: [], creado: U.nowISO(), origen: {}, campos: {} };
@@ -227,18 +227,20 @@
     if (corr) window.STORE.buddyContactSave(corr);
     window.STORE.setBuddyBorrador(null);
     B._borrCargado = false;
+    });
   }
 
   B.importar = function (texto, frase) {
-    var peek = window.STORE.peekNRD(texto, frase);
+    return window.STORE.peekNRD(texto, frase).then(function (peek) {
     if (peek.ok && peek.formato === 'nanard-buddy-zona') {
-      var rz = window.STORE.importBuddyZone(texto, frase);
+      return window.STORE.importBuddyZone(texto, frase).then(function (rz) {
       if (!rz.ok) { B._data = null; B._sel = null; B._aviso = rz.error; return { ok: false, error: rz.error, fraseErr: rz.fraseErr }; }
       B._sel = null;
       B._aviso = '';
       B._borrCargado = false;
       B._msg = 'Zona Buddy restaurada: ' + rz.nBuddy + ' copia(s) de trabajo, ' + rz.nJournal + ' paquete(s) en el historial y ' + rz.nContactos + ' corresponsal(es).';
       return { ok: true, zona: true };
+      });
     }
     if (peek.ok && peek.formato === 'nanard-devolucion') {
       var p;
@@ -277,14 +279,16 @@
       B._aviso = '';
       return { ok: true, devolucion: true, n: p.elementos.length };
     }
-    var r = window.STORE.importNRD(texto, frase);
-    if (!r.ok) { B._data = null; B._sel = null; B._aviso = r.error; return r; }
-    var d;
-    try { d = JSON.parse(r.json); } catch (e) { B._data = null; B._aviso = 'Contenido ilegible.'; return { ok: false, error: B._aviso }; }
-    B._data = d;
-    B._sel = null;
-    B._aviso = '';
-    return { ok: true, conteo: B.conteo(), nombre: r.nombre || '' };
+    return window.STORE.importNRD(texto, frase).then(function (r) {
+      if (!r.ok) { B._data = null; B._sel = null; B._aviso = r.error; return r; }
+      var d;
+      try { d = JSON.parse(r.json); } catch (e) { B._data = null; B._aviso = 'Contenido ilegible.'; return { ok: false, error: B._aviso }; }
+      B._data = d;
+      B._sel = null;
+      B._aviso = '';
+      return { ok: true, conteo: B.conteo(), nombre: r.nombre || '' };
+    });
+    });
   };
 
   /* ---------- Diff linea a linea (LCS) ---------- */
@@ -824,10 +828,11 @@
         var frase = view.querySelector('#buddy-frase').value;
       var corrIn = view.querySelector('#buddy-corresp');
       if (corrIn) B._correspondiente = corrIn.value;
-        var r = B.importar(String(reader.result), frase);
+        B.importar(String(reader.result), frase).then(function (r) {
         if (r.fraseErr) { var fi = view.querySelector('#buddy-frase'); if (fi) fi.focus(); }
         B._msg = r.ok ? 'Perfil abierto: ' + (r.nombre ? '"' + r.nombre + '" \u00b7 ' : '') + Object.keys(r.conteo).filter(function (t) { return r.conteo[t]; }).map(function (t) { return r.conteo[t] + ' ' + NOMBRE[t].toLowerCase() + (r.conteo[t] === 1 ? '' : 's'); }).join(' \u00b7 ') + '.' : '';
         B.render(view);
+        });
       };
       reader.readAsText(f);
     });
@@ -869,8 +874,10 @@
     var zonaBtn = view.querySelector('[data-buddy-zona-exp]');
     if (zonaBtn) zonaBtn.addEventListener('click', function () {
       var fraseZ = view.querySelector('#buddy-frase').value;
-      descargarNRD(window.STORE.exportBuddyZone(fraseZ), 'zona-buddy-' + (window.STORE.isoDayLocal ? window.STORE.isoDayLocal() : '') + '.nrd');
-      U.toast('Zona Buddy exportada: copias, comentarios, historial y corresponsales.');
+      window.STORE.exportBuddyZone(fraseZ).then(function (json) {
+        descargarNRD(json, 'zona-buddy-' + (window.STORE.isoDayLocal ? window.STORE.isoDayLocal() : '') + '.nrd');
+        U.toast('Zona Buddy exportada: copias, comentarios, historial y corresponsales.');
+      });
     });
     var genBtn = view.querySelector('[data-buddy-pack-gen]');
     if (genBtn) genBtn.addEventListener('click', function () {

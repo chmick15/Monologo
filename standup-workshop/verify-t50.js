@@ -15,7 +15,7 @@ function check(id, name, cond) {
 }
 
 check('T50-01', 'STORE.peekNRD lee el envoltorio sin validar contenido', HAS('js/store.js', 'function peekNRD(texto, frase)') && HAS('js/store.js', 'peekNRD: function (texto, frase)'));
-check('T50-02', 'formato nanard-devolucion con exportDevolucion', HAS('js/store.js', "formato: 'nanard-devolucion'") && HAS('js/store.js', 'exportDevolucion: function (paquete, frase)'));
+check('T50-02', 'formato nanard-devolucion con exportDevolucion', HAS('js/store.js', "exportEnv('nanard-devolucion'") && HAS('js/store.js', 'exportDevolucion: function (paquete, frase)'));
 check('T50-03', 'paquete recibido persistido en la zona buddy (buddyRecibido)', HAS('js/store.js', 'buddyRecibido: null') && HAS('js/store.js', 'setBuddyRecibido') && HAS('js/store.js', 'getBuddyRecibido') && HAS('js/store.js', 'clearBuddyRecibido'));
 check('T50-04', 'Buddy detecta el paquete de vuelta al importar', HAS('js/buddy.js', "peek.formato === 'nanard-devolucion'") && HAS('js/buddy.js', 'window.STORE.setBuddyRecibido({ paquete: p, recibido: U.nowISO(), resueltas: {} })'));
 check('T50-05', 'anclar comentario: recuadro flottante sobre la seleccion DOM (Turno 57)', HAS('js/buddy.js', 'data-buddy-pop-add') && HAS('js/buddy.js', 'function seleccionEnVista(view)'));

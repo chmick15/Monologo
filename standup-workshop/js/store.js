@@ -13,6 +13,76 @@
     return 'v1-' + h.toString(36) + '-' + h2.toString(36) + '-' + t.length;
   }
 
+  /* ---------- Cripto (WebCrypto): .nrd con AES-GCM y contrasena con PBKDF2 ---------- */
+  var PBKDF2_ITER = 150000;
+  function subtleCrypto() {
+    try { return (window.crypto && window.crypto.subtle) ? window.crypto.subtle : null; }
+    catch (e) { return null; }
+  }
+  function u8ToB64(u8) {
+    var out = '', CH = 8192;
+    for (var i = 0; i < u8.length; i += CH) out += String.fromCharCode.apply(null, u8.subarray(i, i + CH));
+    return btoa(out);
+  }
+  function b64ToU8(b64) {
+    var s = atob(String(b64 || '').replace(/\s+/g, '')), u8 = new Uint8Array(s.length);
+    for (var i = 0; i < s.length; i++) u8[i] = s.charCodeAt(i);
+    return u8;
+  }
+  function strToU8(s) {
+    var utf8 = unescape(encodeURIComponent(String(s))), u8 = new Uint8Array(utf8.length);
+    for (var i = 0; i < utf8.length; i++) u8[i] = utf8.charCodeAt(i);
+    return u8;
+  }
+  function u8ToStr(u8) {
+    var out = '', CH = 8192;
+    for (var i = 0; i < u8.length; i += CH) out += String.fromCharCode.apply(null, u8.subarray(i, i + CH));
+    return decodeURIComponent(escape(out));
+  }
+  function aesKey(frase, salt, iter, usos) {
+    var sub = subtleCrypto();
+    return sub.importKey('raw', strToU8(frase), 'PBKDF2', false, ['deriveKey']).then(function (base) {
+      return sub.deriveKey({ name: 'PBKDF2', salt: salt, iterations: iter, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, usos);
+    });
+  }
+  function aesEncrypt(json, frase) {
+    var salt = new Uint8Array(16), iv = new Uint8Array(12);
+    window.crypto.getRandomValues(salt); window.crypto.getRandomValues(iv);
+    return aesKey(frase, salt, PBKDF2_ITER, ['encrypt']).then(function (key) {
+      return window.crypto.subtle.encrypt({ name: 'AES-GCM', iv: iv }, key, strToU8(json));
+    }).then(function (ct) {
+      return { kdf: 'pbkdf2-sha256', iter: PBKDF2_ITER, salt: u8ToB64(salt), iv: u8ToB64(iv), datos: u8ToB64(new Uint8Array(ct)) };
+    });
+  }
+  function aesDecrypt(env, frase) {
+    return aesKey(frase, b64ToU8(env.salt), env.iter || PBKDF2_ITER, ['decrypt']).then(function (key) {
+      return window.crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64ToU8(env.iv) }, key, b64ToU8(env.datos));
+    }).then(function (pt) { return u8ToStr(new Uint8Array(pt)); });
+  }
+  function hashPassV2(pass) {
+    var salt = new Uint8Array(16);
+    window.crypto.getRandomValues(salt);
+    var sub = subtleCrypto();
+    return sub.importKey('raw', strToU8(pass), 'PBKDF2', false, ['deriveBits']).then(function (base) {
+      return sub.deriveBits({ name: 'PBKDF2', salt: salt, iterations: PBKDF2_ITER, hash: 'SHA-256' }, base, 256);
+    }).then(function (bits) {
+      return 'v2-pbkdf2-' + PBKDF2_ITER + '-' + u8ToB64(salt) + '-' + u8ToB64(new Uint8Array(bits));
+    });
+  }
+  function envolver(json, frase) {
+    if (!frase) return Promise.resolve({ datos: b64u(json) });
+    if (!subtleCrypto()) return Promise.resolve({ datos: b64u(xorCad(json, frase)) });
+    return aesEncrypt(json, frase);
+  }
+  function desenvolver(env, frase) {
+    if (env.kdf === 'pbkdf2-sha256') {
+      if (!subtleCrypto()) return Promise.reject(new Error('Este navegador no soporta el descifrado AES de este archivo.'));
+      return aesDecrypt(env, frase || '');
+    }
+    try { return Promise.resolve(xorCad(b64d(env.datos), frase || '')); }
+    catch (e) { return Promise.reject(new Error('No se pudo descifrar. \u00bfFrase contrase\u00f1a incorrecta?')); }
+  }
+
   var KEY = 'sw:data';
   var SAVE_DEBOUNCE = 600;
 
@@ -113,7 +183,7 @@
       progreso: { leidos: {}, sesiones: {}, modulos: {} },
       favoritos: {},
       busquedas: [],
-      ajustes: { modo: 'estudio', tema: 'claro', objetivoTipo: 'min', objetivoCant: 10 }
+      ajustes: { modo: 'estudio', tema: 'claro', objetivoTipo: 'min', objetivoCant: 10, veloPrivacidad: true }
     };
     migratePersonas(data);
     return data;
@@ -135,42 +205,33 @@
   }
   function b64u(s) { return btoa(unescape(encodeURIComponent(s))); }
   function b64d(s) { return decodeURIComponent(escape(atob(s.replace(/\s+/g, '')))); }
+  function exportEnv(formato, nombre, json, frase) {
+    var env = { formato: formato, v: 2, cifrado: !!frase, nombre: nombre, fecha: store.isoDayLocal() };
+    return envolver(json, frase).then(function (c) {
+      Object.keys(c).forEach(function (k) { env[k] = c[k]; });
+      return JSON.stringify(env, null, 2);
+    });
+  }
   function exportNRD(frase) {
-    var env = {
-      formato: 'nanard-perfil',
-      v: 1,
-      cifrado: !!frase,
-      nombre: (store.data.perfil && store.data.perfil.nombre) || '',
-      fecha: store.isoDayLocal(),
-      datos: b64u(xorCad(JSON.stringify(store.data), frase || ''))
-    };
-    return JSON.stringify(env, null, 2);
+    return exportEnv('nanard-perfil', (store.data.perfil && store.data.perfil.nombre) || '', JSON.stringify(store.data), frase);
   }
   function exportBuddyZone(frase) {
-    var env = {
-      formato: 'nanard-buddy-zona',
-      v: 1,
-      cifrado: !!frase,
-      nombre: (store.data.perfil && store.data.perfil.nombre) || '',
-      fecha: store.isoDayLocal(),
-      datos: b64u(xorCad(JSON.stringify({
-        buddy: store.data.buddy || {},
-        buddyRecibido: store.data.buddyRecibido || null,
-        buddyJournal: store.data.buddyJournal || [],
-        buddyContactos: store.data.buddyContactos || {},
-        buddyBorrador: store.data.buddyBorrador || null,
-        buddyLast: store.data.buddyLast || null
-      }), frase || ''))
-    };
-    return JSON.stringify(env, null, 2);
+    return exportEnv('nanard-buddy-zona', (store.data.perfil && store.data.perfil.nombre) || '', JSON.stringify({
+      buddy: store.data.buddy || {},
+      buddyRecibido: store.data.buddyRecibido || null,
+      buddyJournal: store.data.buddyJournal || [],
+      buddyContactos: store.data.buddyContactos || {},
+      buddyBorrador: store.data.buddyBorrador || null,
+      buddyLast: store.data.buddyLast || null
+    }), frase);
   }
   function importBuddyZone(texto, frase) {
-    var peek = peekNRD(texto, frase);
-    if (!peek.ok) return { ok: false, error: peek.error, fraseErr: !!peek.cifrado };
-    if (peek.formato !== 'nanard-buddy-zona') return { ok: false, error: 'Este archivo no es una zona Buddy.' };
-    var z;
-    try { z = JSON.parse(peek.json); } catch (e) { return { ok: false, error: 'Zona Buddy ilegible.' }; }
-    if (!z || typeof z !== 'object') return { ok: false, error: 'Zona Buddy ilegible.' };
+    return peekNRD(texto, frase).then(function (peek) {
+      if (!peek.ok) return { ok: false, error: peek.error, fraseErr: !!peek.cifrado };
+      if (peek.formato !== 'nanard-buddy-zona') return { ok: false, error: 'Este archivo no es una zona Buddy.' };
+      var z;
+      try { z = JSON.parse(peek.json); } catch (e) { return { ok: false, error: 'Zona Buddy ilegible.' }; }
+      if (!z || typeof z !== 'object') return { ok: false, error: 'Zona Buddy ilegible.' };
     store.data.buddy = Object.assign({}, store.data.buddy || {}, z.buddy || {});
     if (z.buddyRecibido) store.data.buddyRecibido = z.buddyRecibido;
     if (Array.isArray(z.buddyJournal) && z.buddyJournal.length) {
@@ -184,28 +245,27 @@
     if (z.buddyLast) store.data.buddyLast = z.buddyLast;
     store.scheduleSave();
     return { ok: true, nBuddy: Object.keys(store.data.buddy).length, nJournal: (store.data.buddyJournal || []).length, nContactos: Object.keys(store.data.buddyContactos || {}).length };
+    });
   }
 
   function importNRD(texto, frase) {
     var env;
-    try { env = JSON.parse(texto); } catch (e) { return { ok: false, error: 'El archivo no es un perfil .nrd válido.' }; }
+    try { env = JSON.parse(texto); } catch (e) { return Promise.resolve({ ok: false, error: 'El archivo no es un perfil .nrd válido.' }); }
     if (!env || env.formato !== 'nanard-perfil' || typeof env.datos !== 'string') {
-      return { ok: false, error: 'El archivo no es un perfil .nrd válido.' };
+      return Promise.resolve({ ok: false, error: 'El archivo no es un perfil .nrd válido.' });
     }
-    var json;
-    try {
-      json = xorCad(b64d(env.datos), frase || '');
-    } catch (e) {
-      return { ok: false, error: 'No se pudo descifrar. ¿Frase contraseña incorrecta?' };
-    }
-    var parsed;
-    try { parsed = JSON.parse(json); } catch (e) { parsed = null; }
-    if (!parsed || !looksValid(parsed)) {
-      return env.cifrado
-        ? { ok: false, error: 'Contenido ilegible: la frase contraseña no coincide (o el archivo está dañado).' }
-        : { ok: false, error: 'Contenido ilegible: el archivo está dañado.' };
-    }
-    return { ok: true, json: json, nombre: env.nombre || '' };
+    return desenvolver(env, frase).then(function (json) {
+      var parsed;
+      try { parsed = JSON.parse(json); } catch (e) { parsed = null; }
+      if (!parsed || !looksValid(parsed)) {
+        return { ok: false, error: env.cifrado
+          ? 'Contenido ilegible: la frase contraseña no coincide (o el archivo está dañado).'
+          : 'Contenido ilegible: el archivo está dañado.', fraseErr: !!env.cifrado };
+      }
+      return { ok: true, json: json, nombre: env.nombre || '' };
+    }).catch(function () {
+      return { ok: false, error: 'No se pudo descifrar. ¿Frase contraseña incorrecta?', fraseErr: !!env.cifrado };
+    });
   }
 
   /* Lee el envoltorio de un archivo .nrd sin validar su contenido: permite
@@ -213,15 +273,15 @@
      (nanard-devolucion) antes de decidir que hacer con el. */
   function peekNRD(texto, frase) {
     var env;
-    try { env = JSON.parse(texto); } catch (e) { return { ok: false, error: 'El archivo no es JSON v\u00e1lido.' }; }
+    try { env = JSON.parse(texto); } catch (e) { return Promise.resolve({ ok: false, error: 'El archivo no es JSON válido.' }); }
     if (!env || typeof env.formato !== 'string' || typeof env.datos !== 'string') {
-      return { ok: false, error: 'El archivo no es un paquete de este taller.' };
+      return Promise.resolve({ ok: false, error: 'El archivo no es un paquete de este taller.' });
     }
-    var json;
-    try { json = xorCad(b64d(env.datos), frase || ''); } catch (e) {
-      return { ok: false, error: 'No se pudo descifrar. \u00bfFrase contrase\u00f1a incorrecta?' };
-    }
-    return { ok: true, formato: env.formato, cifrado: !!env.cifrado, nombre: env.nombre || '', fecha: env.fecha || '', json: json };
+    return desenvolver(env, frase).then(function (json) {
+      return { ok: true, formato: env.formato, cifrado: !!env.cifrado, nombre: env.nombre || '', fecha: env.fecha || '', json: json };
+    }).catch(function () {
+      return { ok: false, error: 'No se pudo descifrar. ¿Frase contraseña incorrecta?', cifrado: !!env.cifrado, fraseErr: !!env.cifrado };
+    });
   }
 
   function deepMergeDefaults(d) {
@@ -238,7 +298,8 @@
           tema: d[k].tema === 'oscuro' ? 'oscuro' : 'claro',
           objetivoTipo: d[k].objetivoTipo === 'ejercicios' ? 'ejercicios' : 'min',
           objetivoCant: (cant > 0 && cant <= 500) ? cant : 10,
-          nanard: d[k].nanard === 'off' ? 'off' : 'on'
+          nanard: d[k].nanard === 'off' ? 'off' : 'on',
+          veloPrivacidad: d[k].veloPrivacidad !== false
         };
       } else if (k === 'meta' && d[k] && typeof d[k] === 'object') {
         out.meta = d[k];
@@ -898,26 +959,10 @@
         var it = arr.find(function (x) { return x.id === s.id; });
         if (it) sub[clave].push(it);
       });
-      var env = {
-        formato: 'nanard-perfil',
-        v: 1,
-        cifrado: !!frase,
-        nombre: 'Escritos compartidos',
-        fecha: store.isoDayLocal(),
-        datos: b64u(xorCad(JSON.stringify(sub), frase || ''))
-      };
-      return JSON.stringify(env, null, 2);
+      return exportEnv('nanard-perfil', 'Escritos compartidos', JSON.stringify(sub), frase);
     },
     exportDevolucion: function (paquete, frase) {
-      var env = {
-        formato: 'nanard-devolucion',
-        v: 1,
-        cifrado: !!frase,
-        nombre: 'Paquete de vuelta',
-        fecha: store.isoDayLocal(),
-        datos: b64u(xorCad(JSON.stringify(paquete || {}), frase || ''))
-      };
-      return JSON.stringify(env, null, 2);
+      return exportEnv('nanard-devolucion', 'Paquete de vuelta', JSON.stringify(paquete || {}), frase);
     },
     peekNRD: function (texto, frase) { return peekNRD(texto, frase); },
     setBuddyRecibido: function (rec) { store.data.buddyRecibido = rec || null; store.scheduleSave(); },
@@ -953,9 +998,21 @@
       store.scheduleSave();
     },
     setContrasena: function (pass) {
-      if (!pass) delete store.data.perfil.passHash;
-      else store.data.perfil.passHash = hashLocal(pass);
-      store.scheduleSave();
+      if (!pass) {
+        delete store.data.perfil.passHash;
+        store.scheduleSave();
+        return Promise.resolve(true);
+      }
+      if (!subtleCrypto()) {
+        store.data.perfil.passHash = hashLocal(pass);
+        store.scheduleSave();
+        return Promise.resolve(true);
+      }
+      return hashPassV2(pass).then(function (h) {
+        store.data.perfil.passHash = h;
+        store.scheduleSave();
+        return true;
+      });
     },
     setCompartido: function (tipo, id, on) {
       var arr = { texto: store.data.textos, bit: store.data.bits, chiste: store.data.chistes, idea: store.data.ideas }[tipo];
@@ -975,7 +1032,26 @@
     buddyGet: function (key) { return (store.data.buddy || {})[key] || null; },
     buddyDelete: function (key) { if (store.data.buddy) { delete store.data.buddy[key]; store.scheduleSave(); } },
     contrasenaOk: function (pass) {
-      return !!store.data.perfil.passHash && store.data.perfil.passHash === hashLocal(pass);
+      var cur = store.data.perfil.passHash;
+      if (!cur) return Promise.resolve(false);
+      if (cur.indexOf('v2-pbkdf2-') === 0) {
+        var parts = cur.split('-'), iter = parseInt(parts[2], 10) || PBKDF2_ITER;
+        var sub = subtleCrypto();
+        if (!sub) return Promise.resolve(false);
+        return sub.importKey('raw', strToU8(String(pass || '')), 'PBKDF2', false, ['deriveBits']).then(function (base) {
+          return sub.deriveBits({ name: 'PBKDF2', salt: b64ToU8(parts[3]), iterations: iter, hash: 'SHA-256' }, base, 256);
+        }).then(function (bits) {
+          return u8ToB64(new Uint8Array(bits)) === parts[4];
+        }).catch(function () { return false; });
+      }
+      if (cur === hashLocal(pass) && subtleCrypto()) {
+        return hashPassV2(pass).then(function (h) {
+          store.data.perfil.passHash = h;
+          store.scheduleSave();
+          return true;
+        });
+      }
+      return Promise.resolve(cur === hashLocal(pass));
     },
     validateJSON: function (text) {
       var d;
