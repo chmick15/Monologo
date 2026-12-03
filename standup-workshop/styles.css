@@ -346,11 +346,6 @@ details.expander > .expander-body { padding: .7rem 1rem; }
   background: var(--accent-soft); border: 1px solid var(--accent-line); border-radius: 8px;
   padding: .5rem .9rem; font-size: .85rem; margin: .6rem 0; color: var(--accent); font-weight: 600;
 }
-.only-practice { display: none; }
-body.mode-practice .only-practice { display: none !important; }
-body.mode-practice .only-study { display: none !important; }
-body.mode-study .only-practice { display: block; }
-
 .kanban-note { font-size: .85rem; color: var(--ink-soft); }
 .fav-btn { background: none; border: 0; cursor: pointer; font-size: 1rem; color: var(--ink-faint); }
 .fav-btn.on { color: var(--star); }
@@ -368,7 +363,7 @@ body.mode-study .only-practice { display: block; }
 @media print {
   @page { size: A4; margin: 20mm 18mm 18mm; }
   body { background: #fff; color: #1c1a17; font-size: 11.5pt; }
-  .no-print, .topbar, .sidebar, .footer, .search-panel, .timer-widget, .view-actions, #view, .backdrop, .toast, #velo-privacidad { display: none !important; }
+  .no-print, .topbar, .sidebar, .footer, .search-panel, .timer-widget, .view-actions, #view, .backdrop, .toast, #velo-privacidad, #ensayo-lectura { display: none !important; }
   .print-root { display: block; }
   .print-root h1 { font-family: var(--serif); font-size: 20pt; margin: 0 0 2mm; border-bottom: 1pt solid #1c1a17; padding-bottom: 2mm; }
   .print-root h2 { font-family: var(--serif); font-size: 15pt; margin: 8mm 0 2mm; break-after: avoid; }
@@ -2210,3 +2205,29 @@ body.curso-protegido { -webkit-user-select: none; user-select: none; }
 body.curso-protegido input, body.curso-protegido textarea, body.curso-protegido [contenteditable="true"] { -webkit-user-select: text; user-select: text; }
 #velo-privacidad { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: #000; z-index: 2147483647; display: none; }
 #velo-privacidad.visible { display: block; }
+
+/* ---------- Turno 71: ensayo (lectura en grande, memorizar, tomas grabadas) ---------- */
+.ensayo-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
+.ensayo-grabando { display: inline-flex; align-items: center; gap: 8px; padding: 4px 10px; border: 1px solid var(--danger, #a63a2e); border-radius: 999px; color: var(--danger, #a63a2e); font-weight: 600; }
+.ensayo-grabando[hidden] { display: none; }
+.ensayo-tomas h4 { margin: .6rem 0 .3rem; }
+.ensayo-toma { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: .45rem 0; border-bottom: 1px solid var(--line); }
+.ensayo-toma audio { max-width: 300px; height: 34px; }
+.ab-compare { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin-top: 12px; }
+.ab-compare h5 { margin: 0 0 4px; }
+.ab-compare select { max-width: 100%; }
+.ensayo-ab-audio { display: block; width: 100%; max-width: 340px; }
+#ensayo-lectura { position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 2000; background: var(--bg); color: var(--ink); overflow: auto; padding: 74px 6vw 14vh; }
+#ensayo-lectura .ensayo-barra { position: fixed; top: 0; left: 0; right: 0; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 10px 14px; background: var(--bg-card); border-bottom: 1px solid var(--line); z-index: 2; }
+.ensayo-niveles { display: inline-flex; gap: 6px; flex-wrap: wrap; }
+.ensayo-niveles [data-on] { border-color: var(--accent); background: var(--accent-soft); }
+.ensayo-texta { max-width: 62ch; margin: 0 auto; }
+.ensayo-texta p { font-size: 2.4em; line-height: 1.55; margin: 0 0 1.1em; font-weight: 500; overflow-wrap: break-word; }
+.ensayo-texta p[data-rol="Remate"] { font-weight: 800; }
+.ensayo-texta p[data-rol="Acting"] { font-style: italic; }
+.ensayo-texta p[data-rol="Nota escénica"] { color: var(--ink-soft); }
+.ensayo-texta .w { cursor: default; }
+.ensayo-texta .w-oculta { background: var(--ink); color: transparent; border-radius: 3px; cursor: pointer; -webkit-user-select: none; user-select: none; }
+.ensayo-texta .w-oculta::selection { background: var(--ink); }
+.ensayo-texta .w-revelada { background: transparent; color: var(--ok); font-weight: 700; cursor: default; }
+.ensayo-contador { text-align: center; font-size: .9rem; color: var(--ink-soft); margin: 0; }

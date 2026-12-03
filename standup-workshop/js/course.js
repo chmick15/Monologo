@@ -406,7 +406,7 @@
     if (!s) { view.innerHTML = '<p class="muted">Sesión no encontrada.</p>'; return; }
 
     var teoriaHTML = (s.teoria || []).map(function (t) {
-      return '<section class="section theory only-study"><h3>' + t.t + '</h3><div class="section-body">' + t.h + '</div></section>';
+      return '<section class="section theory"><h3>' + t.t + '</h3><div class="section-body">' + t.h + '</div></section>';
     }).join('');
 
     var autoevalHTML = (s.autoeval || []).map(function (frase, i) {

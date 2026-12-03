@@ -191,7 +191,7 @@
       progreso: { leidos: {}, sesiones: {}, modulos: {} },
       favoritos: {},
       busquedas: [],
-      ajustes: { modo: 'estudio', tema: 'claro', objetivoTipo: 'min', objetivoCant: 10, veloPrivacidad: true }
+      ajustes: { tema: 'claro', objetivoTipo: 'min', objetivoCant: 10, veloPrivacidad: true }
     };
     migratePersonas(data);
     return data;
@@ -302,7 +302,6 @@
       } else if (k === 'ajustes' && d[k] && typeof d[k] === 'object') {
         var cant = parseInt(d[k].objetivoCant, 10);
         out.ajustes = {
-          modo: d[k].modo === 'practica' ? 'practica' : 'estudio',
           tema: d[k].tema === 'oscuro' ? 'oscuro' : 'claro',
           objetivoTipo: d[k].objetivoTipo === 'ejercicios' ? 'ejercicios' : 'min',
           objetivoCant: (cant > 0 && cant <= 500) ? cant : 10,
