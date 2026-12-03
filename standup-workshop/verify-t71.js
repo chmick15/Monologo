@@ -31,7 +31,7 @@ check('T71-06', 'los datos del cuaderno no dependen de IndexedDB (separado de sw
 
 /* ---------- 3. Ensayo: lectura en grande + memorizar ---------- */
 check('T71-07', 'ensayo.js: teleprompter con pantalla completa y cierre por Esc', HAS('js/ensayo.js', 'ov.requestFullscreen()') && HAS('js/ensayo.js', "if (e.key === 'Escape')") && HAS('js/ensayo.js', "data-ens-cerrar"));
-check('T71-08', 'tamaño de letra ajustable y desfile automático (el desfile scrollea el overlay, contenedor real del scroll)', HAS('js/ensayo.js', 'data-ens-mas') && HAS('js/ensayo.js', 'data-ens-menos') && HAS('js/ensayo.js', 'data-ens-auto') && HAS('js/ensayo.js', 'ov.scrollTop += 1'));
+check('T71-08', 'tamaño de letra ajustable y desfile automático (el desfile scrollea el overlay, contenedor real del scroll)', HAS('js/ensayo.js', 'data-ens-mas') && HAS('js/ensayo.js', 'data-ens-menos') && HAS('js/ensayo.js', 'data-ens-auto') && HAS('js/ensayo.js', 'ov.scrollTop += vel'));
 check('T71-09', 'oculsión progresiva: niveles 0/25/50/75/100 %', HAS('js/ensayo.js', "data-ens-nivel") && HAS('js/ensayo.js', '[0, 25, 50, 75, 100]'));
 check('T71-10', 'clic en palabra oculta la revela y el contador informa', HAS('js/ensayo.js', "closest('.w-oculta')") && HAS('js/ensayo.js', 'w-revelada') && HAS('js/ensayo.js', 'data-ens-contador'));
 check('T71-11', 'los remates se ocultan al final (referencia durante la memorización)', HAS('js/ensayo.js', 'esRemate[a] !== esRemate[b]') && HAS('js/ensayo.js', 'data-rol'));

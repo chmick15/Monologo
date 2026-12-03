@@ -11932,7 +11932,7 @@ window.EJ_SECCION = {
               var blob = new Blob(trozos, { type: rec.mimeType || 'audio/webm' });
               var t = live() || {};
               var toma = {
-                id: 'take-' + Date.now(), textoId: t.id || '', titulo: t.titulo || '',
+                id: 'take-' + Date.now(), textoId: textoId, titulo: t.titulo || '',
                 nombre: 'Toma del ' + new Date().toLocaleDateString() + ' ' + new Date().toLocaleTimeString().slice(0, 5),
                 fecha: UTIL.nowISO(), dur: recSeg, tipo: rec.mimeType || 'audio/webm', blob: blob
               };
@@ -11982,6 +11982,10 @@ window.EJ_SECCION = {
           '<button type="button" class="btn btn-sm btn-ghost" data-ens-menos>A \u2212</button>' +
           '<button type="button" class="btn btn-sm btn-ghost" data-ens-mas>A +</button>' +
           '<button type="button" class="btn btn-sm btn-ghost" data-ens-auto>\u23EC Desfile: off</button>' +
+          '<button type="button" class="btn btn-sm btn-ghost" data-ens-vel>\u26A1 x1</button>' +
+          (soportaAudio ? '<button type="button" class="btn btn-sm btn-ghost" data-ens-recov>\uD83C\uDF99\uFE0F Grabar</button>' +
+          '<span class="ensayo-grabando" data-ens-zonaov hidden>\uD83D\uDD34 <strong data-ens-tiempoov>0:00</strong> ' +
+          '<button type="button" class="btn btn-sm btn-danger" data-ens-pararov>Parar</button></span>' : '') +
           (ocultar ? '<span class="ensayo-niveles">' + [0, 25, 50, 75, 100].map(function (n) {
             return '<button type="button" class="btn btn-sm btn-ghost" data-ens-nivel="' + n + '"' + (n === 0 ? ' data-on' : '') + '>' + n + ' %</button>';
           }).join('') + '</span>' : '') +
@@ -11992,12 +11996,54 @@ window.EJ_SECCION = {
         document.body.appendChild(ov);
         if (ov.requestFullscreen) { try { ov.requestFullscreen().catch(function () {}); } catch (e) {} }
         var texta = ov.querySelector('[data-ens-texta]');
-        var base = 100, desfile = null;
+        var base = 100, desfile = null, vel = 1, ovRec = null, ovT = null, ovSeg = 0;
+        var VELOCIDADES = [0.5, 1, 2, 3, 5];
+        function arrancarDesfile() {
+          if (desfile) clearInterval(desfile);
+          desfile = setInterval(function () { ov.scrollTop += vel; }, 33);
+        }
+        function grabarOv() {
+          navigator.mediaDevices.getUserMedia({ audio: true }).then(function (stream) {
+            var opts = MediaRecorder.isTypeSupported('audio/webm') ? { mimeType: 'audio/webm' } : undefined;
+            ovRec = new MediaRecorder(stream, opts);
+            var trozos = [];
+            ovRec.ondataavailable = function (e) { if (e.data && e.data.size) trozos.push(e.data); };
+            ovRec.onstop = function () {
+              stream.getTracks().forEach(function (tr) { tr.stop(); });
+              clearInterval(ovT);
+              var z = ov.querySelector('[data-ens-zonaov]');
+              if (z) z.hidden = true;
+              var blob = new Blob(trozos, { type: ovRec.mimeType || 'audio/webm' });
+              var toma = {
+                id: 'take-' + Date.now(), textoId: textoId, titulo: t.titulo || '',
+                nombre: 'Toma del ' + new Date().toLocaleDateString() + ' ' + new Date().toLocaleTimeString().slice(0, 5),
+                fecha: UTIL.nowISO(), dur: ovSeg, tipo: ovRec.mimeType || 'audio/webm', blob: blob
+              };
+              ovSeg = 0;
+              IDBTAKES.guardar(toma).then(function () {
+                refrescarTomas();
+                UTIL.toast('Toma guardada desde el teleprompter. Esc\u00fachate: ritmo, silencios y remates.');
+              });
+            };
+            ovSeg = 0;
+            var tEl = ov.querySelector('[data-ens-tiempoov]');
+            if (tEl) tEl.textContent = '0:00';
+            var z = ov.querySelector('[data-ens-zonaov]');
+            if (z) z.hidden = false;
+            ovRec.start();
+            ovT = setInterval(function () {
+              ovSeg++;
+              var el = ov.querySelector('[data-ens-tiempoov]');
+              if (el) el.textContent = fmtDur(ovSeg);
+            }, 1000);
+          }).catch(function () { UTIL.toast('No se pudo acceder al micr\u00f3fono (permiso denegado o no hay mic).', 'err'); });
+        }
         function pintarTam() {
           texta.style.fontSize = (base / 100 * 2.4) + 'em';
         }
         function cerrar() {
           if (desfile) clearInterval(desfile);
+          if (ovRec && ovRec.state === 'recording') ovRec.stop();
           document.removeEventListener('keydown', enEsc);
           if (document.fullscreenElement) { try { document.exitFullscreen().catch(function () {}); } catch (e) {} }
           ov.remove();
@@ -12011,9 +12057,18 @@ window.EJ_SECCION = {
           if (b && b.hasAttribute('data-ens-menos')) { base = Math.max(40, base - 15); pintarTam(); return; }
           if (b && b.hasAttribute('data-ens-auto')) {
             if (desfile) { clearInterval(desfile); desfile = null; b.textContent = '\u23EC Desfile: off'; }
-            else { desfile = setInterval(function () { ov.scrollTop += 1; }, 33); b.textContent = '\u23F8 Desfile: on'; }
+            else { arrancarDesfile(); b.textContent = '\u23F8 Desfile: on'; }
             return;
           }
+          if (b && b.hasAttribute('data-ens-vel')) {
+            var vi = VELOCIDADES.indexOf(vel);
+            vel = VELOCIDADES[(vi + 1) % VELOCIDADES.length];
+            b.textContent = '\u26A1 x' + vel;
+            if (desfile) arrancarDesfile();
+            return;
+          }
+          if (b && b.hasAttribute('data-ens-recov')) { grabarOv(); return; }
+          if (b && b.hasAttribute('data-ens-pararov')) { if (ovRec && ovRec.state === 'recording') ovRec.stop(); return; }
           if (b && b.hasAttribute('data-ens-nivel')) {
             aplicarNivel(parseInt(b.getAttribute('data-ens-nivel'), 10));
             ov.querySelectorAll('[data-ens-nivel]').forEach(function (x) { x.removeAttribute('data-on'); });
