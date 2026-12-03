@@ -145,7 +145,7 @@ const storage = makeStorage();
   T('T69-13 candado: texto del olvidado honesto en ambos modos', app.indexOf('Borrarlo todo y empezar de cero') !== -1 && app.indexOf('cuenta de usuario del sistema') !== -1 && app.indexOf("localStorage.removeItem('sw:data')") !== -1);
 
   /* T69-14 Verificando en candado y perfil */
-  T('T69-14 feedback Verificando en candado y Ajustes', app.indexOf("'Verificando…'") !== -1 && app.indexOf("btnPerfil.textContent = 'Verificando…'") !== -1);
+  T('T69-14 feedback Verificando en candado y Ajustes (boton btnPass desde Turno 78)', app.indexOf("'Verificando…'") !== -1 && app.indexOf("btnPass.textContent = 'Verificando…'") !== -1);
 
   /* T69-15 Ajustes explica el cifrado */
   T('T69-15 Ajustes: texto del candado menciona el cifrado', app.indexOf('cifra tus datos guardados') !== -1 && app.indexOf('no se pueden leer') !== -1);
