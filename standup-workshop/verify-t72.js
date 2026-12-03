@@ -32,8 +32,13 @@ check('T72-09', 'mensaje honesto cuando el cuaderno no tiene material', HAS('js/
 check('T72-10', 'la seccion usa la firma render(wrap, live, idTomas)', HAS('js/ensayo.js', 'render: function (wrap, live, idTomas)'));
 check('T72-11', 'el bloque dentro de cada texto sigue vivo (notebook.js intacto)', HAS('js/notebook.js', 'ensayo-seccion') && HAS('js/notebook.js', "ENSAYO.render(view.querySelector('#ensayo-wrap'), textoVivo)"));
 
-/* ---------- 2. Desfile corregido ---------- */
-check('T72-12', 'el desfile scrollea el overlay (contenedor real del scroll)', HAS('js/ensayo.js', 'ov.scrollTop += 1') && NOT('js/ensayo.js', 'texta.scrollTop += 1'));
+/* ---------- 2. Desfile corregido + velocidad ajustable + grabar ---------- */
+check('T72-12', 'el desfile scrollea el overlay (contenedor real del scroll) con velocidad variable', HAS('js/ensayo.js', 'ov.scrollTop += vel') && NOT('js/ensayo.js', 'texta.scrollTop += 1'));
+check('T72-21', 'boton de velocidad en la barra del teleprompter, cicla de x0.5 a x5', HAS('js/ensayo.js', 'data-ens-vel') && HAS('js/ensayo.js', 'var VELOCIDADES = [0.5, 1, 2, 3, 5]'));
+check('T72-22', 'cambiar la velocidad reinicia el desfile sin perder el estado on', HAS('js/ensayo.js', 'if (desfile) arrancarDesfile();'));
+check('T72-23', 'grabar desde el teleprompter: boton, zona de grabacion y parada propias', HAS('js/ensayo.js', 'data-ens-recov') && HAS('js/ensayo.js', 'data-ens-zonaov') && HAS('js/ensayo.js', 'data-ens-tiempoov') && HAS('js/ensayo.js', 'data-ens-pararov') && HAS('js/ensayo.js', 'function grabarOv()'));
+check('T72-24', 'la toma del teleprompter usa el mismo idTomas (aparece en A/B del bloque y de la seccion)', HAS('js/ensayo.js', 'textoId: textoId, titulo: t.titulo') && NOT('js/ensayo.js', 'textoId: t.id'));
+check('T72-25', 'cerrar el teleprompter detiene una grabacion en curso (y la guarda)', HAS('js/ensayo.js', "if (ovRec && ovRec.state === 'recording') ovRec.stop();") && HAS('js/ensayo.js', 'refrescarTomas();'));
 
 /* ---------- 3. Buscar como pop-up ---------- */
 check('T72-13', 'panel Buscar fijo bajo el boton (popover, no banda ancha)', HAS('styles.css', 'position: fixed; top: 56px; right: 10px; width: min(640px, 94vw)'));
