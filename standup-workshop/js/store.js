@@ -392,7 +392,7 @@
             return true;
           }).catch(function () {
             setIndicator('error');
-            UTIL.toast('No se pudo guardar cifrado (\u00bfalmacenamiento lleno o restringido?). Exporta una copia JSON.', 'err');
+            UTIL.toast('No se pudo guardar cifrado (\u00bfalmacenamiento lleno o restringido?). Exporta una copia .nrd.', 'err');
             return false;
           });
         }
@@ -401,7 +401,7 @@
         return Promise.resolve(true);
       } catch (e) {
         setIndicator('error');
-        UTIL.toast('No se pudo guardar (¿almacenamiento lleno o restringido?). Exporta una copia JSON.', 'err');
+        UTIL.toast('No se pudo guardar (¿almacenamiento lleno o restringido?). Exporta una copia .nrd.', 'err');
         return false;
       }
     },
