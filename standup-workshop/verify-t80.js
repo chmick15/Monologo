@@ -43,7 +43,7 @@
   comprobar('propuestas FR fusionadas (prop): >= 200', conProp.length >= 200);
   var nanoConProp = nano.filter(function (u) { return u.prop; });
   comprobar('todos los consejos de Nanard tienen propuesta FR', nanoConProp.length === nano.length);
-  comprobar('ninguna propuesta FR es idéntica al ES (salvo 1-palabra)', conProp.every(function (u) { return u.prop !== u.es; }));
+  comprobar('ninguna propuesta FR es idéntica al ES (salvo términos del glosario consagrados)', conProp.every(function (u) { return u.prop !== u.es || /^glos\.\d+\.t$/.test(u.k); }));
 
   var escaner = require('./herramientas/lib/reetiquetar.mjs');
   var escanerMod = require('./herramientas/lib/escaner.mjs');

@@ -1,4 +1,4 @@
-# Herramientas de la guía personalizada (Turno 80)
+# Herramientas de la guía personalizada (Turnos 80–81)
 
 Flujo en tres pasos para convertir el contenido estándar del taller en una
 **guía 100 % personalizada**, en español y en francés, y devolverla al repo.
@@ -17,8 +17,8 @@ progreso                y valida                    y genera js/data/fr-guia.js 
 |---|---|
 | `lib/escaner.mjs` | Escáner JS: localiza cada literal editable con su ruta (`m01.secciones.2.h`, `mech.4.ejemplo`, `c05.consigna`, `glos.3.def`…) y su posición exacta en la fuente. |
 | `lib/reetiquetar.mjs` | Convierte índices numéricos en claves semánticas estables (`modulos.0` → `m01`). |
-| `extraer.mjs` | Genera `guia-data.js`: **2.760 unidades** editables (22 módulos, 31 mecanismos, 73 ejercicios de creatividad, 8 sesiones, bibliografía, 4 caminos, glosario y **42 consejos de Nanard**). Cada unidad lleva `es`, `fr`, `idea` (explicación existente del taller, nada inventado), `ctx` (qué es el texto y dónde aparece en la app) y `prop` (propuesta FR de partida). No extrae valores técnicos (ids `c09`, claves `fields.N.key`, tamaños `tall`…): no son texto visible. |
-| `propuestas-fr.json` | 221 propuestas de primera traducción FR (consejos de Nanard, títulos y bajadas de los 22 módulos, resúmenes y explicaciones de los 31 mecanismos, explicaciones de los 73 ejercicios de creatividad). `extraer.mjs` las fusiona como `prop`; la herramienta las pre-carga en la pestaña FR etiquetadas «Propuesta automática — revísala». |
+| `extraer.mjs` | Genera `guia-data.js`: **3.823 unidades** editables (22 módulos con etiquetas, placeholders y frases de resultado, 31 mecanismos, 73 ejercicios de creatividad, 8 sesiones, bibliografía con títulos de fuentes/cursos/lecciones/libros, 4 caminos, glosario completo con términos y **42 consejos de Nanard**). Cada unidad lleva `es`, `fr`, `idea` (explicación existente del taller, nada inventado), `ctx` (qué es el texto y dónde aparece en la app) y `prop` (propuesta FR de partida). No extrae valores técnicos (ids `c09`, claves `fields.N.key`, tamaños `tall`, URLs, autores, placeholders vacíos): no son texto traducible. |
+| `propuestas-fr.json` | 301 propuestas de primera traducción FR (consejos de Nanard, títulos y bajadas de los 22 módulos, resúmenes y explicaciones de los 31 mecanismos, explicaciones de los 73 ejercicios de creatividad, frases de resultado de los 22 módulos y los 58 términos del glosario). `extraer.mjs` las fusiona como `prop`; la herramienta las pre-carga en la pestaña FR etiquetadas «Propuesta automática — revísala». |
 | `guia-personal.src.html` → `guia-personal.html` | Herramienta del autor (autónoma, funciona por email/USB). Texto actual + idea 💡 + contexto 📍 + textos vecinos del mismo bloque (para el tono y la fluidez) + reescritura; propuesta FR pre-cargada cuando existe; etiquetas HTML protegidas; sesión en localStorage; export/import JSON. |
 | `revisor-guia.src.html` → `revisor-guia.html` | Herramienta del corrector (autónoma). Carga la sesión del autor, corrige sobre la reescritura, marca revisadas, avisa de espacios sospechosos, exporta `guia-corregida.json`. |
 | `aplicar.mjs` | Reintegra al repo. Garantías: reescanea la fuente, verifica que el texto original no cambió desde la extracción, rechaza claves desconocidas o ambiguas, jamás toca nada fuera de los literales localizados, deja copia `.bak-aplicar`. |
@@ -65,7 +65,8 @@ vacío. El mismo formato sirve para `guia-final.json` (autor) y
 ## Verificación
 
 ```bash
-node verify-t80.js                       # 21 comprobaciones del flujo
+node verify-t80.js                       # 21 comprobaciones del flujo base
+node verify-t81.js                       # 22 comprobaciones de la ampliación (campos, biblio, resultados, glosario)
 node test-carga.node.js && node test-store.node.js
 node herramientas/aplicar.mjs --comprobar
 ```
