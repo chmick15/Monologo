@@ -29,6 +29,7 @@
   --ok: #2e7d4f;
   --warn: #a3641c;
   --err: #a63a2e;
+  --star: #c9922e;
   --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
   --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --mono: "SF Mono", "Cascadia Mono", Consolas, "Liberation Mono", Menlo, monospace;
@@ -211,7 +212,7 @@ ul.compact li, ol.compact li { margin: .3rem 0; }
 label.field-label { display: block; font-weight: 600; font-size: .88rem; margin: .8rem 0 .25rem; }
 input[type="text"], input[type="search"], input[type="number"], select, textarea {
   width: 100%; font: inherit; font-size: .95rem; color: var(--ink);
-  background: #fff; border: 1px solid var(--line-strong); border-radius: 8px;
+  background: var(--bg-card); border: 1px solid var(--line-strong); border-radius: 8px;
   padding: .55rem .7rem;
 }
 input:focus, select:focus, textarea:focus {
@@ -257,9 +258,9 @@ details.expander > .expander-body { padding: .7rem 1rem; }
 .eval-item .stars { display: flex; gap: .15rem; }
 .eval-item button {
   background: none; border: 0; cursor: pointer; font-size: 1.05rem; padding: 0 .1rem;
-  color: #cfc4a9; filter: grayscale(1); line-height: 1;
+  color: var(--line-strong); filter: grayscale(1); line-height: 1;
 }
-.eval-item button.on { color: #c9922e; filter: none; }
+.eval-item button.on { color: var(--star); filter: none; }
 .prev-answers { margin-top: .8rem; }
 .prev-answer {
   border: 1px solid var(--line); border-radius: 8px; padding: .6rem .8rem; margin: .45rem 0;
@@ -280,7 +281,7 @@ details.expander > .expander-body { padding: .7rem 1rem; }
 .timer-actions { display: flex; gap: .4rem; justify-content: center; }
 .timer-actions .btn { background: rgba(255,255,255,.15); border-color: transparent; }
 .timer-actions .btn:hover { background: rgba(255,255,255,.3); }
-.timer-note { font-size: .68rem; text-align: center; margin: .45rem 0 0; color: rgba(255,255,255,.65); }
+.timer-note { font-size: .75rem; text-align: center; margin: .45rem 0 0; color: rgba(255,255,255,.65); }
 
 /* ---------- Búsqueda ---------- */
 .search-panel {
@@ -361,7 +362,7 @@ body.mode-study .only-practice { display: block; }
 
 .kanban-note { font-size: .85rem; color: var(--ink-soft); }
 .fav-btn { background: none; border: 0; cursor: pointer; font-size: 1rem; color: var(--ink-faint); }
-.fav-btn.on { color: #c9922e; }
+.fav-btn.on { color: var(--star); }
 
 .chart { width: 100%; max-width: 640px; height: auto; }
 .chart .axis { stroke: var(--line-strong); stroke-width: 1; }
@@ -451,7 +452,7 @@ body.mode-study .only-practice { display: block; }
 }
 .form-grid input, .form-grid textarea, .nb-form input, .nb-form textarea, .form-grid select {
   font: inherit; font-weight: 400; color: var(--ink);
-  background: #fff; border: 1px solid var(--line-strong); border-radius: 8px;
+  background: var(--bg-card); border: 1px solid var(--line-strong); border-radius: 8px;
   padding: .5rem .7rem; width: 100%;
 }
 .form-grid textarea, .nb-form textarea { resize: vertical; line-height: 1.55; }
@@ -517,7 +518,7 @@ body.mode-study .only-practice { display: block; }
 .mech-body { padding: 0 .9rem .9rem; }
 .mech-body h5 { margin: .7rem 0 .25rem; font-size: .8rem; text-transform: uppercase; letter-spacing: .07em; color: var(--ink-faint); }
 .mech-resumen { font-size: .92rem; color: var(--ink-soft); margin: .3rem 0; }
-.mech-ejemplo { font-style: italic; background: #fff; border-radius: 6px; padding: .5rem .7rem; font-size: .92rem; }
+.mech-ejemplo { font-style: italic; background: var(--bg-card); border-radius: 6px; padding: .5rem .7rem; font-size: .92rem; }
 .mech-error { color: var(--err); font-size: .9rem; margin: .3rem 0; }
 
 /* ---------- Bibliografía ---------- */
@@ -554,7 +555,7 @@ body.mode-study .only-practice { display: block; }
 .ex-bloque { margin: .9rem 0; font-size: .95rem; }
 .ex-bloque > strong {
   display: block; font-size: .78rem; text-transform: uppercase; letter-spacing: .08em;
-  color: var(--ink-faint); margin-bottom: .3rem;
+  color: var(--ink-soft); margin-bottom: .3rem;
 }
 .ex-bloque summary { cursor: pointer; font-weight: 600; color: var(--ink-soft); }
 .ex-pasos li, .ex-lista li, .ex-variantes li, .ex-ejemplo li { margin: .3rem 0; }
@@ -567,7 +568,7 @@ body.mode-study .only-practice { display: block; }
 }
 .ex-input {
   font: inherit; font-weight: 400; color: var(--ink); line-height: 1.6;
-  background: #fff; border: 1px solid var(--line-strong); border-radius: 8px;
+  background: var(--bg-card); border: 1px solid var(--line-strong); border-radius: 8px;
   padding: .6rem .75rem; width: 100%; resize: vertical; min-height: 5.5rem;
 }
 .ex-input:focus { outline: 2px solid var(--accent-line); border-color: var(--accent); }
@@ -583,14 +584,14 @@ body.mode-study .only-practice { display: block; }
 }
 .ex-timer .btn { padding: .25rem .6rem; }
 .ejemplo-texto {
-  font-family: var(--mono); font-size: .88rem; background: #fff;
+  font-family: var(--mono); font-size: .88rem; background: var(--bg-card);
   border: 1px dashed var(--line-strong); border-radius: 8px; padding: .7rem .9rem;
   white-space: pre-wrap; margin: .5rem 0;
 }
 .eval-bloque { margin-top: 1rem; }
 .eval-title {
   display: block; font-size: .78rem; text-transform: uppercase; letter-spacing: .08em;
-  color: var(--ink-faint); margin-bottom: .4rem;
+  color: var(--ink-soft); margin-bottom: .4rem;
 }
 .eval-nombre { font-size: .85rem; }
 .eval-stars { display: inline-flex; gap: .1rem; }
@@ -598,7 +599,7 @@ body.mode-study .only-practice { display: block; }
   background: none; border: 0; cursor: pointer; font-size: 1.15rem; line-height: 1;
   color: var(--line-strong); padding: 0 .1rem;
 }
-.star.on { color: #c9922e; }
+.star.on { color: var(--star); }
 .autoeval-item {
   display: flex; align-items: baseline; justify-content: space-between; gap: .8rem;
   padding: .55rem 0; border-bottom: 1px dashed var(--line); font-size: .93rem;
@@ -652,7 +653,7 @@ body.mode-study .only-practice { display: block; }
 .nb-ejemplos > summary:hover { color: var(--accent); }
 .nb-ejemplos[open] > summary { margin-bottom: .5rem; }
 .version-item {
-  background: #fff; border: 1px solid var(--line); border-radius: 8px;
+  background: var(--bg-card); border: 1px solid var(--line); border-radius: 8px;
   padding: .7rem .9rem; margin: .5rem 0;
 }
 .version-item > header {
@@ -734,7 +735,7 @@ body.mode-study .only-practice { display: block; }
   background: var(--bg-card); border: 1px solid var(--line); border-radius: var(--radius);
   padding: .8rem .9rem; margin: 0 0 1.2rem;
 }
-.crea-toolbar select { font: inherit; font-size: .88rem; padding: .35rem .5rem; border-radius: 6px; border: 1px solid var(--line-strong); background: #fff; }
+.crea-toolbar select { font: inherit; font-size: .88rem; padding: .35rem .5rem; border-radius: 6px; border: 1px solid var(--line-strong); background: var(--bg-card); }
 .crea-toolbar .check-label { margin-left: auto; }
 
 /* ---------- Botones auxiliares ---------- */
@@ -753,7 +754,7 @@ body.mode-study .only-practice { display: block; }
 /* ---------- Complementos finales ---------- */
 .field { margin-top: .8rem; }
 .field.notas { margin-top: 1rem; }
-.section.autoeval { border-left: 3px solid #c9922e; }
+.section.autoeval { border-left: 3px solid var(--star); }
 .sets-list { display: flex; flex-direction: column; gap: 1rem; margin: .8rem 0; }
 .set-card {
   background: var(--bg-inset); border: 1px solid var(--line); border-radius: 8px;
@@ -769,7 +770,7 @@ body.mode-study .only-practice { display: block; }
 .set-item-titulo { margin-right: .5rem; }
 .set-item-min { color: var(--ink-faint); font-size: .82rem; }
 .set-add { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin: .6rem 0; }
-.set-add select { font: inherit; font-size: .88rem; padding: .35rem .5rem; border-radius: 6px; border: 1px solid var(--line-strong); background: #fff; max-width: 100%; }
+.set-add select { font: inherit; font-size: .88rem; padding: .35rem .5rem; border-radius: 6px; border: 1px solid var(--line-strong); background: var(--bg-card); max-width: 100%; }
 .set-custom { font-size: .82rem; font-weight: 600; color: var(--ink-soft); }
 .set-custom input { width: 7rem; font: inherit; font-size: .85rem; padding: .3rem .5rem; border: 1px solid var(--line-strong); border-radius: 6px; }
 .set-actions { margin-top: .6rem; }
@@ -779,8 +780,8 @@ body.mode-study .only-practice { display: block; }
 /* ================= Herramientas: analizador, joke web ================= */
 .an-texto { line-height: 2.1; font-size: 1.02rem; }
 .an-frase { cursor: pointer; border-radius: 6px; padding: 1px 2px; transition: background .15s; }
-.an-frase:hover { background: #f0eaf7; }
-.an-frase.sel { outline: 2px solid #663399; background: #f0eaf7; }
+.an-frase:hover { background: var(--accent-soft); }
+.an-frase.sel { outline: 2px solid var(--accent); background: var(--accent-soft); }
 .an-chip { display: inline-block; color: #fff; font-size: .62rem; font-weight: 700; padding: 1px 7px; border-radius: 999px; margin-right: 4px; vertical-align: middle; text-transform: uppercase; letter-spacing: .04em; }
 .an-frase.t-remate .an-frag, .an-frase.t-punch .an-frag { font-weight: 700; }
 .an-tipos { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -790,29 +791,29 @@ body.mode-study .only-practice { display: block; }
 
 
 .jw-web { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-start; justify-content: center; padding: 14px; border: 1px dashed #cfc7e0; border-radius: 12px; margin-bottom: 10px; background: #fbfaff; }
-.jw-centro { background: #663399; color: #fff; font-weight: 800; padding: 14px 18px; border-radius: 999px; max-width: 220px; text-align: center; }
-.jw-rama { width: 230px; background: #fff; border: 1px solid #e4e0ec; border-radius: 10px; padding: 8px; box-shadow: 0 1px 3px rgba(60,40,100,.08); }
+.jw-centro { background: var(--accent); color: #fff; font-weight: 800; padding: 14px 18px; border-radius: 999px; max-width: 220px; text-align: center; }
+.jw-rama { width: 230px; background: var(--bg-card); border: 1px solid #e4e0ec; border-radius: 10px; padding: 8px; box-shadow: 0 1px 3px rgba(60,40,100,.08); }
 .jw-rama .jw-sub { margin: 6px 0; font-size: .85rem; }
 .jw-colision-form { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
 .jw-colision-form .in { max-width: 260px; }
 .jw-x { font-weight: 800; color: #c62828; }
 
 /* ---------- Rutas de aprendizaje ---------- */
-.rt-card { background: #fff; border: 1px solid #e4e0ec; border-radius: 12px; padding: 14px 16px; box-shadow: 0 1px 4px rgba(60,40,100,.06); display: flex; flex-direction: column; gap: 8px; }
+.rt-card { background: var(--bg-card); border: 1px solid #e4e0ec; border-radius: 12px; padding: 14px 16px; box-shadow: 0 1px 4px rgba(60,40,100,.06); display: flex; flex-direction: column; gap: 8px; }
 .rt-card-head { display: flex; align-items: center; gap: 10px; }
 .rt-emoji { font-size: 1.5rem; }
 .rt-card h3 { margin: 0; font-size: 1.02rem; }
-.rt-meta { font-size: .78rem; color: #666; }
+.rt-meta { font-size: .78rem; color: var(--ink-soft); }
 .rt-desc { font-size: .88rem; color: #444; margin: 0; }
 .rt-bar { background: #ece7f4; border-radius: 999px; height: 10px; overflow: hidden; }
-.rt-bar-in { background: #663399; height: 100%; }
+.rt-bar-in { background: var(--accent); height: 100%; }
 .rt-bar.big { height: 14px; }
 .rt-lista { list-style: none; padding: 0; margin: 0; }
-.rt-paso { display: flex; align-items: flex-start; gap: 10px; padding: 10px 12px; border: 1px solid #e4e0ec; border-radius: 10px; margin-bottom: 8px; background: #fff; }
+.rt-paso { display: flex; align-items: flex-start; gap: 10px; padding: 10px 12px; border: 1px solid #e4e0ec; border-radius: 10px; margin-bottom: 8px; background: var(--bg-card); }
 .rt-paso.done { background: #f3eefb; border-color: #d9cdf0; }
 .rt-check { margin-top: 3px; }
 .rt-paso-body { flex: 1; }
-.rt-paso-kicker { font-size: .72rem; font-weight: 700; color: #663399; text-transform: uppercase; letter-spacing: .05em; }
+.rt-paso-kicker { font-size: .72rem; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: .05em; }
 .rt-paso-body h4 { margin: 2px 0 4px; font-size: .95rem; }
 .rt-paso-body p { margin: 0; font-size: .85rem; color: #555; }
 .rt-hito { display: inline-block; margin-top: 6px; font-size: .74rem; color: #2e7d32; font-weight: 700; }
@@ -820,8 +821,8 @@ body.mode-study .only-practice { display: block; }
 
 /* ---------- Cadena de práctica (Seinfeld) ---------- */
 .chain-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; max-width: 300px; }
-.chain-day { aspect-ratio: 1; border-radius: 6px; border: 1px solid #ddd; background: #fff; cursor: pointer; padding: 0; font-size: .6rem; color: #999; }
-.chain-day:hover { border-color: #663399; }
+.chain-day { aspect-ratio: 1; border-radius: 6px; border: 1px solid var(--line); background: var(--bg-card); cursor: pointer; padding: 0; font-size: .6rem; color: var(--ink-faint); }
+.chain-day:hover { border-color: var(--accent); }
 .chain-day.on { background: #2e7d32; border-color: #2e7d32; color: #fff; font-weight: 700; }
 .chain-stats { font-size: .85rem; color: #555; margin: 8px 0; }
 
@@ -841,6 +842,7 @@ body.tema-oscuro {
   --ok: #63bd85;
   --warn: #d9a45b;
   --err: #d97b6c;
+  --star: #d9a45b;
   --shadow: 0 1px 3px rgba(0, 0, 0, .45), 0 6px 18px rgba(0, 0, 0, .35);
 }
 body.tema-oscuro input,
@@ -866,6 +868,10 @@ body.tema-oscuro .btn:not(.btn-ghost):not(.btn-danger) { background: var(--accen
 body.tema-oscuro .btn-ghost { border-color: var(--line-strong); }
 body.tema-oscuro img { filter: brightness(.85); }
 body.tema-oscuro .toast { background: var(--bg-card); color: var(--ink); border: 1px solid var(--line-strong); }
+body.tema-oscuro .timer-widget { background: var(--bg-card); color: var(--ink); border: 1px solid var(--line-strong); }
+body.tema-oscuro .timer-bar { background: var(--line); }
+body.tema-oscuro .timer-actions .btn { background: var(--bg-inset); }
+body.tema-oscuro .timer-note { color: var(--ink-soft); }
 
 /* ---------- Micrófonos de progreso ---------- */
 .rec-mic { font-size: 1.05rem; filter: grayscale(1); opacity: .35; }
@@ -1213,7 +1219,7 @@ body.tema-oscuro .stat-card { background: var(--bg-card); border-color: var(--li
 .onboarding-card label { display: block; text-align: left; font-weight: 600; font-size: .88rem; margin: .9rem 0 .3rem; }
 .onboarding-card input {
   width: 100%; margin-top: .3rem; font: inherit; padding: .55rem .7rem;
-  border: 1px solid var(--line-strong); border-radius: 8px; background: #fff; color: var(--ink);
+  border: 1px solid var(--line-strong); border-radius: 8px; background: var(--bg-card); color: var(--ink);
 }
 .onboarding-card .btn { margin-top: .8rem; }
 
@@ -1235,7 +1241,7 @@ body.tema-oscuro .stat-card { background: var(--bg-card); border-color: var(--li
 /* ---------- Mi recorrido: cabecera de columnas y menos aire ---------- */
 .rec-row { display: grid; grid-template-columns: 2.2rem minmax(0, 1.4fr) minmax(6rem, 1fr) minmax(0, 1.2fr); gap: .55rem; align-items: center; padding: .45rem .3rem; border-bottom: 1px solid var(--line); }
 .rec-row:last-child { border-bottom: 0; }
-.rec-head { border-bottom: 1.5px solid var(--line-strong); font-size: .68rem; text-transform: uppercase; letter-spacing: .1em; color: var(--ink-faint); padding: .2rem .3rem .3rem; }
+.rec-head { border-bottom: 1.5px solid var(--line-strong); font-size: .75rem; text-transform: uppercase; letter-spacing: .1em; color: var(--ink-faint); padding: .2rem .3rem .3rem; }
 @media (max-width: 720px) { .rec-head { display: none; } }
 .rec-mic { text-align: center; opacity: .45; }
 .rec-mic.on { opacity: 1; }
@@ -1886,7 +1892,7 @@ body.tema-oscuro .etq-chip.etq-add.on { color: #10130d; font-weight: 600; }
 .comp-p-acting { border-left: 4px solid #b8860b; }
 .comp-p-acting .comp-txt { font-style: italic; }
 .comp-p-nota { border-left: 4px solid #7a7a7a; opacity: .75; }
-.comp-chip { display: inline-block; font-size: .68rem; font-weight: 600; border-radius: 999px; padding: .05rem .5rem; margin-right: .5rem; vertical-align: middle; background: var(--line); }
+.comp-chip { display: inline-block; font-size: .75rem; font-weight: 600; border-radius: 999px; padding: .05rem .5rem; margin-right: .5rem; vertical-align: middle; background: var(--line); }
 .comp-remate { background: #c62828; color: #fff; }
 .comp-acting { background: #b8860b; color: #fff; }
 .comp-nota { background: #7a7a7a; color: #fff; }
@@ -2070,8 +2076,8 @@ body.tema-oscuro .hl-wrap textarea { background: transparent; }
 /* ---------- Turno 26: export PDF del texto con pastillas ---------- */
 .p-texto { display: grid; gap: .45rem; }
 .p-parrafo { margin: 0; }
-.p-chip { font-size: .62rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: #666; border: 1px solid #bbb; border-radius: 999px; padding: 1px 7px; margin-right: .4rem; vertical-align: middle; }
-.p-nota-esc { font-size: .85em; color: #555; font-style: italic; }
+.p-chip { font-size: .62rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--ink-soft); border: 1px solid var(--line-strong); border-radius: 999px; padding: 1px 7px; margin-right: .4rem; vertical-align: middle; }
+.p-nota-esc { font-size: .85em; color: var(--ink-soft); font-style: italic; }
 
 /* ============================================================
    Turno 27: Mis bits rediseñado (escalera de chistes + puentes
@@ -5082,7 +5088,8 @@ window.DATA.modulos.push(
 
   secciones: [
     { t: 'El principio: vodevil y contar sin palabras (Chaplin contra Keaton)', h: `
-      <p>El stand-up no nace del micrófono: nace del vodevil, el teatro de variedades donde cada número tenía que ganarse a una sala ruidosa en pocos minutos. De ahí vienen dos tradiciones que aún conviven: el cómico que <strong>habla</strong> (la anécdota, el chiste de estructura) y el cómico que <strong>hace</strong> (el gag físico, la pantomima). El cine mudo llevó la segunda al extremo: Charles Chaplin construía la escena para que el público supiera lo que el personaje siente, mientras Buster Keaton mantenía la cara imperturbable dentro de un mundo que se derrumbaba — dos maneras opuestas y complementarias de gestionar la distancia entre el personaje y el desastre.</p>
+      <p>El stand-up no nace del micrófono: nace del vodevil, el teatro de variedades donde cada número tenía que ganarse a una sala ruidosa en pocos minutos. De ahí vienen dos tradiciones que aún conviven: el cómico que <strong>habla</strong> (la anécdota, el chiste de estructura) y el cómico que <strong>hace</strong> (el gag físico, la pantomima).</p>
+      <p>El cine mudo llevó la segunda al extremo: Charles Chaplin construía la escena para que el público supiera lo que el personaje siente, mientras Buster Keaton mantenía la cara imperturbable dentro de un mundo que se derrumbaba — dos maneras opuestas y complementarias de gestionar la distancia entre el personaje y el desastre.</p>
       <p>Lo que queda para ti: la risa sin palabras existe y se entrena. El cuerpo narra antes de que la boca abra (módulo 16), y un gag físico bien construido se entiende en cualquier idioma y en cualquier década.</p>` },
     { t: 'Los clásicos: ritmo, screwball y sitcom (Plauto incluido)', h: `
       <p>La comedia clásica de Hollywood — el screwball de los años treinta y cuarenta, la esgrima verbal de Ernst Lubitsch, la construcción quirúrgica de Billy Wilder — fijó el modelo del diálogo como combate: dos personajes con intenciones opuestas intercambiando frases a velocidad de duelo. Y el modelo es más viejo de lo que parece: la comedia de situación desciende directamente de Plauto — personajes arquetípicos, equívocos acumulados y un final que lo ordena todo.</p>
