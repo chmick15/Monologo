@@ -378,21 +378,37 @@ details.expander > .expander-body { padding: .7rem 1rem; }
   body { background: #fff; color: #1c1a17; font-size: 11.5pt; }
   .no-print, .topbar, .sidebar, .footer, .search-panel, .timer-widget, .view-actions, #view, .backdrop, .toast, #velo-privacidad, #ensayo-lectura { display: none !important; }
   .print-root { display: block; }
+  .print-root p { orphans: 3; widows: 3; }
   .print-root h1 { font-family: var(--serif); font-size: 20pt; margin: 0 0 2mm; border-bottom: 1pt solid #1c1a17; padding-bottom: 2mm; }
-  .print-root h2 { font-family: var(--serif); font-size: 15pt; margin: 8mm 0 2mm; break-after: avoid; }
+  .print-root h2 { font-family: var(--serif); font-size: 15pt; margin: 9mm 0 2.5mm; break-after: avoid; border-bottom: .5pt solid #ddd6c8; padding-bottom: 1mm; }
   .print-root h3 { font-size: 12pt; margin: 5mm 0 1.5mm; break-after: avoid; }
+  .print-root h4 { font-size: 10.5pt; margin: 4mm 0 1.5mm; break-after: avoid; }
   .print-root p, .print-root li { line-height: 1.5; }
+  .print-root ul, .print-root ol { margin: 2mm 0 3mm; padding-left: 7mm; }
+  .print-root li { margin-bottom: 1mm; }
+  .print-root a { color: #1c1a17; text-decoration: none; border-bottom: .5pt solid #b5ab97; }
+  .print-root .p-kicker { font-size: 8.5pt; text-transform: uppercase; letter-spacing: .14em; color: #663399; font-weight: 700; margin: 0 0 1.5mm; }
   .print-root .p-meta { color: #555; font-size: 9.5pt; margin: 0 0 6mm; }
   .print-root table { width: 100%; border-collapse: collapse; margin: 3mm 0; }
+  .print-root thead { display: table-header-group; }
   .print-root th, .print-root td { border: .5pt solid #999; padding: 1.6mm 2.4mm; text-align: left; vertical-align: top; }
-  .print-root th { background: #eee; }
+  .print-root th { background: #efece4; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .print-root tr, .print-root .p-block, .print-root .p-card { break-inside: avoid; page-break-inside: avoid; }
-  .print-root .p-block { border: .5pt solid #bbb; border-radius: 2mm; padding: 3mm; margin: 3mm 0; background: #fafafa; }
-  .print-root .p-label { font-size: 8.5pt; text-transform: uppercase; letter-spacing: .08em; color: #663399; font-weight: 700; }
-  .print-root .p-notes { border: .5pt dashed #999; height: 22mm; margin: 2mm 0; }
+  .print-root .p-card { border: .5pt solid #c9c2b4; border-radius: 2.5mm; padding: 4mm 5mm; margin: 4mm 0; background: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .print-root .p-card .p-card { border-color: #ddd6c8; margin: 3mm 0; }
+  .print-root .p-block { border: .5pt solid #bbb; border-radius: 2mm; padding: 3mm; margin: 3mm 0; background: #fafafa; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .print-root .p-label { font-size: 8.5pt; text-transform: uppercase; letter-spacing: .08em; color: #663399; font-weight: 700; display: block; margin-bottom: 1mm; }
+  .print-root .p-notes { border: .5pt dashed #999; height: 22mm; margin: 2mm 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .print-root textarea { border: 0; border-bottom: .4pt solid #ccc; min-height: 8mm; }
-  .print-root .p-answer { white-space: pre-wrap; font-family: var(--mono); font-size: 9.5pt; background: #f6f3ee; padding: 2mm 3mm; border-radius: 1.5mm; margin: 1.5mm 0; }
+  .print-root .p-answer { white-space: pre-wrap; font-family: var(--mono); font-size: 9.5pt; background: #f6f3ee; padding: 2mm 3mm; border-radius: 1.5mm; margin: 1.5mm 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .print-root .p-footer { margin-top: 8mm; font-size: 8.5pt; color: #777; border-top: .5pt solid #ccc; padding-top: 2mm; }
+  .print-root .p-chip { font-size: 8pt; color: #5b554a; border: .5pt solid #b5ab97; background: none; }
+  .print-root .p-nota-esc { color: #5b554a; }
+  .print-root .p-texto { font-family: var(--serif); font-size: 11.5pt; }
+  .print-root .p-texto .p-parrafo { margin: 0 0 3mm; line-height: 1.65; }
+  .print-root .p-diploma { border-width: 2.5pt; padding: 14mm 12mm; break-inside: avoid; }
+  .print-root .p-dip-titulo { font-size: 24pt; }
+  .print-root .p-dip-nombre { font-size: 17pt; }
 }
 
 .noscript { padding: 2rem; text-align: center; font-weight: 600; color: var(--err); }
@@ -15551,9 +15567,10 @@ window.RUTAS.push(
   var root = function () { return document.getElementById('print-root'); };
 
   function cabecera(titulo, sub) {
-    return '<h1>' + UTIL.esc(titulo) + '</h1>' +
+    return '<p class="p-kicker">Taller de Nanard · Laboratorio personal de escritura de comedia</p>' +
+      '<h1>' + UTIL.esc(titulo) + '</h1>' +
       '<p class="p-meta">' + (sub ? UTIL.esc(sub) + ' · ' : '') +
-      'Taller de Nanard · ' + new Date().toLocaleDateString('es-ES', { day: '2-digit', month: 'long', year: 'numeric' }) + '</p>';
+      new Date().toLocaleDateString('es-ES', { day: '2-digit', month: 'long', year: 'numeric' }) + '</p>';
   }
   function pie() {
     return '<p class="p-footer">Generado localmente por el Taller de Nanard. Tu texto permanece en tu navegador.</p>';
@@ -15788,7 +15805,7 @@ window.RUTAS.push(
     } else if (spec.type === 'estadisticas') {
       var stE = STORE.stats();
       var dE = STORE.data;
-      var versionesE = dE.textos.reduce(function (a, t) { return a + t.versiones.length; }, 0);
+      var versionesE = dE.textos.reduce(function (a, t) { return a + (t.versiones || []).length; }, 0);
       html = cabecera('Estadísticas del taller', 'Producción, oficio y actividad');
       html += '<h2>Producción</h2><table><tbody>' +
         '<tr><th>Ideas</th><td>' + stE.ideas + '</td></tr>' +

@@ -7,9 +7,10 @@
   var root = function () { return document.getElementById('print-root'); };
 
   function cabecera(titulo, sub) {
-    return '<h1>' + UTIL.esc(titulo) + '</h1>' +
+    return '<p class="p-kicker">Taller de Nanard · Laboratorio personal de escritura de comedia</p>' +
+      '<h1>' + UTIL.esc(titulo) + '</h1>' +
       '<p class="p-meta">' + (sub ? UTIL.esc(sub) + ' · ' : '') +
-      'Taller de Nanard · ' + new Date().toLocaleDateString('es-ES', { day: '2-digit', month: 'long', year: 'numeric' }) + '</p>';
+      new Date().toLocaleDateString('es-ES', { day: '2-digit', month: 'long', year: 'numeric' }) + '</p>';
   }
   function pie() {
     return '<p class="p-footer">Generado localmente por el Taller de Nanard. Tu texto permanece en tu navegador.</p>';
@@ -244,7 +245,7 @@
     } else if (spec.type === 'estadisticas') {
       var stE = STORE.stats();
       var dE = STORE.data;
-      var versionesE = dE.textos.reduce(function (a, t) { return a + t.versiones.length; }, 0);
+      var versionesE = dE.textos.reduce(function (a, t) { return a + (t.versiones || []).length; }, 0);
       html = cabecera('Estadísticas del taller', 'Producción, oficio y actividad');
       html += '<h2>Producción</h2><table><tbody>' +
         '<tr><th>Ideas</th><td>' + stE.ideas + '</td></tr>' +
