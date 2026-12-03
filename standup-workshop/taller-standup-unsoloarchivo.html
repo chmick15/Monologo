@@ -285,10 +285,14 @@ details.expander > .expander-body { padding: .7rem 1rem; }
 
 /* ---------- Búsqueda ---------- */
 .search-panel {
-  position: sticky; top: 53px; z-index: 35;
-  background: var(--bg-card); border-bottom: 1px solid var(--line);
-  padding: .7rem 1rem;
+  position: fixed; top: 56px; right: 10px; width: min(640px, 94vw); z-index: 39;
+  background: var(--bg-card);
+  border: 1px solid var(--line); border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0,0,0,.2);
+  padding: .7rem .9rem;
 }
+.search-panel[hidden] { display: none; }
+@media (max-width: 640px) { .search-panel { right: 3vw; width: 94vw; } }
 .search-results { max-height: 45vh; overflow-y: auto; margin-top: .5rem; }
 .sr-item { padding: .55rem .7rem; border: 1px solid var(--line); border-radius: 8px; margin: .4rem 0; }
 .sr-item .sr-kind { font-size: .7rem; text-transform: uppercase; letter-spacing: .1em; color: var(--accent); font-weight: 700; }
@@ -2310,6 +2314,7 @@ body.curso-protegido input, body.curso-protegido textarea, body.curso-protegido 
         <ul>
           <li><a href="#/textos" data-nav="textos">📝 Mis textos</a></li>
           <li><a href="#/jokeweb" data-nav="jokeweb">🕸️ Joke Web</a></li>
+          <li><a href="#/ensayo" data-nav="ensayo">🎤 Ensayo</a></li>
         </ul>
       </details></li>
       <li><details class="nav-grupo"><summary class="nav-sep">Seguimiento</summary>
@@ -11822,9 +11827,9 @@ window.EJ_SECCION = {
   }
 
   window.ENSAYO = {
-    render: function (wrap, live) {
+    render: function (wrap, live, idTomas) {
       if (!wrap) return;
-      var textoId = (live() || {}).id;
+      var textoId = idTomas || (live() || {}).id;
       var soportaAudio = window.IDBTAKES && IDBTAKES.disponible() &&
         !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder);
       var urls = [];
@@ -12006,7 +12011,7 @@ window.EJ_SECCION = {
           if (b && b.hasAttribute('data-ens-menos')) { base = Math.max(40, base - 15); pintarTam(); return; }
           if (b && b.hasAttribute('data-ens-auto')) {
             if (desfile) { clearInterval(desfile); desfile = null; b.textContent = '\u23EC Desfile: off'; }
-            else { desfile = setInterval(function () { texta.scrollTop += 1; }, 33); b.textContent = '\u23F8 Desfile: on'; }
+            else { desfile = setInterval(function () { ov.scrollTop += 1; }, 33); b.textContent = '\u23F8 Desfile: on'; }
             return;
           }
           if (b && b.hasAttribute('data-ens-nivel')) {
@@ -12048,6 +12053,76 @@ window.EJ_SECCION = {
       }
     }
   };
+    /* ---------- Seccion completa: elegir material del cuaderno y ensayarlo ---------- */
+    function material() {
+      var d = STORE.data, out = [];
+      (d.textos || []).forEach(function (t) {
+        out.push({ tipo: 'texto', id: t.id, titulo: t.titulo || 'Texto sin titulo', contenido: t.contenido || '', estructura: t.estructura || [], link: '#/texto/' + t.id });
+      });
+      (d.bits || []).forEach(function (b) {
+        out.push({ tipo: 'bit', id: b.id, titulo: b.titulo || 'Bit sin titulo', contenido: b.texto || '', estructura: [], link: '#/bits' });
+      });
+      (d.chistes || []).forEach(function (c) {
+        out.push({ tipo: 'chiste', id: c.id, titulo: (c.premisa || c.punchline || 'Chiste').slice(0, 70), contenido: [c.setup, c.punchline].filter(Boolean).join('\n\n'), estructura: [], link: '#/chistes' });
+      });
+      (d.ideas || []).forEach(function (i) {
+        out.push({ tipo: 'idea', id: i.id, titulo: i.titulo || 'Idea sin titulo', contenido: [i.idea, i.opinion].filter(Boolean).join('\n\n'), estructura: [], link: '#/ideas' });
+      });
+      return out.filter(function (x) { return String(x.contenido || '').trim(); });
+    }
+
+    var NOMBRE_TIPO = { texto: 'Texto', bit: 'Bit', chiste: 'Chiste', idea: 'Idea' };
+
+    window.ENSAYO.renderSeccion = function (viewEl) {
+      if (!viewEl) return;
+      var items = material();
+      var grupos = ['texto', 'bit', 'chiste', 'idea'];
+      viewEl.innerHTML =
+        '<header class="page-head"><p class="page-kicker">Ensayo</p><h2>Aprende tu material de memoria</h2>' +
+        '<p class="page-sub">Elige una pieza del cuaderno, leela en grande, ocultala palabra a palabra y grabate: comparar tomas es tu progreso real.</p></header>' +
+        '<section class="section"><h3>\uD83C\uDFA4 Pieza a ensayar</h3><div class="section-body">' +
+        (items.length
+          ? '<label>Pieza del cuaderno (textos, bits, chistes e ideas)<select id="ensayo-pick">' +
+            grupos.map(function (tipo) {
+              var delTipo = items.filter(function (x) { return x.tipo === tipo; });
+              return delTipo.length ? '<optgroup label="' + NOMBRE_TIPO[tipo] + 's">' + delTipo.map(function (x) {
+                var gi = items.indexOf(x);
+                return '<option value="' + gi + '">' + UTIL.esc(x.titulo) + '</option>';
+              }).join('') + '</optgroup>' : '';
+            }).join('') + '</select></label>' +
+            '<p class="muted" id="ensayo-pick-info"></p>'
+          : '<p class="muted">Todavia no hay material con contenido. Escribe una idea, un chiste, un bit o un texto en el cuaderno y vuelve aqui.</p>') +
+        '</div></section>' +
+        '<section class="section ensayo-seccion"><h3>Herramientas de ensayo</h3><div class="section-body" id="ensayo-work"></div></section>';
+      var pick = viewEl.querySelector('#ensayo-pick');
+      if (!pick) return;
+      var guardada = STORE.data.ensayoSel;
+      var inicial = -1;
+      if (guardada) {
+        items.forEach(function (x, i) { if (x.tipo === guardada.tipo && x.id === guardada.id) inicial = i; });
+      }
+      if (inicial < 0) inicial = 0;
+      pick.value = String(inicial);
+      function aplicar() {
+        var it = items[parseInt(pick.value, 10)];
+        if (!it) return;
+        STORE.data.ensayoSel = { tipo: it.tipo, id: it.id };
+        STORE.scheduleSave();
+        var info = viewEl.querySelector('#ensayo-pick-info');
+        if (info) info.innerHTML = NOMBRE_TIPO[it.tipo] + ' \u00b7 ' + UTIL.words(it.contenido) + ' palabras \u00b7 <a href="' + it.link + '">Abrir en su pagina</a>';
+        var work = viewEl.querySelector('#ensayo-work');
+        if (work) {
+          var idTomas = it.tipo === 'texto' ? it.id : it.tipo + ':' + it.id;
+          ENSAYO.render(work, function () {
+            var vivo = material().filter(function (x) { return x.tipo === it.tipo && x.id === it.id; })[0] || it;
+            return { id: vivo.id, titulo: vivo.titulo, contenido: vivo.contenido, estructura: vivo.estructura || [] };
+          }, idTomas);
+        }
+      }
+      pick.addEventListener('change', aplicar);
+      aplicar();
+    }
+
 })();
 </script>
 <script>
@@ -16015,6 +16090,7 @@ window.RUTAS.push(
         window.location.hash = '#/bits';
       },
     'jokeweb': function (a, arg) { JOKEWEB.render(view, a, arg); },
+    'ensayo': function (a) { if (window.ENSAYO) ENSAYO.renderSeccion(view); },
     'rutas': function (a) { RUTAVIEW.render(view, a); },
     'caminos': function (a) { RUTAVIEW.render(view, a); },
     'camino': function (a, arg) { RUTAVIEW.renderRuta(arg, view, a); },
@@ -16855,6 +16931,14 @@ window.RUTAS.push(
     }
     document.getElementById('btn-buscar').addEventListener('click', function () {
       if (panel.hidden) abrirPanel(); else panel.hidden = true;
+    });
+    document.addEventListener('pointerdown', function (ev) {
+      if (panel.hidden) return;
+      var t = ev.target;
+      if (panel.contains(t)) return;
+      var btn = document.getElementById('btn-buscar');
+      if (btn && (t === btn || btn.contains(t))) return;
+      panel.hidden = true;
     });
     document.addEventListener('keydown', function (e) {
       if ((e.ctrlKey || e.metaKey) && e.key === 'k') {

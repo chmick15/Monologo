@@ -111,6 +111,7 @@
         window.location.hash = '#/bits';
       },
     'jokeweb': function (a, arg) { JOKEWEB.render(view, a, arg); },
+    'ensayo': function (a) { if (window.ENSAYO) ENSAYO.renderSeccion(view); },
     'rutas': function (a) { RUTAVIEW.render(view, a); },
     'caminos': function (a) { RUTAVIEW.render(view, a); },
     'camino': function (a, arg) { RUTAVIEW.renderRuta(arg, view, a); },
@@ -951,6 +952,14 @@
     }
     document.getElementById('btn-buscar').addEventListener('click', function () {
       if (panel.hidden) abrirPanel(); else panel.hidden = true;
+    });
+    document.addEventListener('pointerdown', function (ev) {
+      if (panel.hidden) return;
+      var t = ev.target;
+      if (panel.contains(t)) return;
+      var btn = document.getElementById('btn-buscar');
+      if (btn && (t === btn || btn.contains(t))) return;
+      panel.hidden = true;
     });
     document.addEventListener('keydown', function (e) {
       if ((e.ctrlKey || e.metaKey) && e.key === 'k') {

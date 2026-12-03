@@ -276,10 +276,14 @@ details.expander > .expander-body { padding: .7rem 1rem; }
 
 /* ---------- Búsqueda ---------- */
 .search-panel {
-  position: sticky; top: 53px; z-index: 35;
-  background: var(--bg-card); border-bottom: 1px solid var(--line);
-  padding: .7rem 1rem;
+  position: fixed; top: 56px; right: 10px; width: min(640px, 94vw); z-index: 39;
+  background: var(--bg-card);
+  border: 1px solid var(--line); border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0,0,0,.2);
+  padding: .7rem .9rem;
 }
+.search-panel[hidden] { display: none; }
+@media (max-width: 640px) { .search-panel { right: 3vw; width: 94vw; } }
 .search-results { max-height: 45vh; overflow-y: auto; margin-top: .5rem; }
 .sr-item { padding: .55rem .7rem; border: 1px solid var(--line); border-radius: 8px; margin: .4rem 0; }
 .sr-item .sr-kind { font-size: .7rem; text-transform: uppercase; letter-spacing: .1em; color: var(--accent); font-weight: 700; }
