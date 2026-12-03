@@ -121,12 +121,11 @@ function legacyEnv(json, frase) {
   const peekDev = await S.peekNRD(JSON.stringify(dev), FRASE);
   T('T68-08 exportDevolucion cifrado round-trip', peekDev.ok && peekDev.formato === 'nanard-devolucion');
 
-  /* T68-09 contrasena v2 PBKDF2 */
+  /* T68-09 contrasena v2 PBKDF2 (el storage queda cifrado desde el Turno 69) */
   await S.setContrasena('candado-123');
   S.saveNow();
-  const h = storage.getItem('sw:data');
-  const passHash = (JSON.parse(h).perfil || {}).passHash || '';
-  T('T68-09 setContrasena guarda hash v2-pbkdf2 con salt', passHash.indexOf('v2-pbkdf2-') === 0 && passHash.split('-').length === 5 && S.data.perfil.passHash === passHash);
+  const passHash = S.data.perfil.passHash || '';
+  T('T68-09 setContrasena guarda hash v2-pbkdf2 con salt', passHash.indexOf('v2-pbkdf2-') === 0 && passHash.split('-').length === 5);
 
   /* T68-10 verificar contrasena correcta e incorrecta */
   const ok1 = await S.contrasenaOk('candado-123');
@@ -182,7 +181,7 @@ function legacyEnv(json, frase) {
   T('T68-17 styles.css: body.curso-protegido y #velo-privacidad definidos', css.indexOf('body.curso-protegido') !== -1 && css.indexOf('#velo-privacidad') !== -1 && css.indexOf('user-select: none') !== -1 && css.indexOf('background: #000') !== -1);
 
   /* T68-18 llamadas async actualizadas en buddy/escritos/app */
-  T('T68-18 export/import async en buddy, escritos y app', buddy.indexOf('.exportDevolucion(paquete, frase || \'\').then') !== -1 && buddy.indexOf('return window.STORE.peekNRD(texto, frase).then') !== -1 && escritos.indexOf('.exportEscritos(sel, \'\').then') !== -1 && app.indexOf('STORE.exportNRD(frase).then') !== -1 && app.indexOf('STORE.importNRD(texto, frase).then') !== -1 && app.indexOf('STORE.contrasenaOk(inp.value).then') !== -1);
+  T('T68-18 export/import async en buddy, escritos y app', buddy.indexOf('.exportDevolucion(paquete, frase || \'\').then') !== -1 && buddy.indexOf('return window.STORE.peekNRD(texto, frase).then') !== -1 && escritos.indexOf('.exportEscritos(sel, \'\').then') !== -1 && app.indexOf('STORE.exportNRD(frase).then') !== -1 && app.indexOf('STORE.importNRD(texto, frase).then') !== -1 && app.indexOf('? STORE.contrasenaOk(actual)') !== -1);
 
   /* T68-19 API store async */
   T('T68-19 store: setContrasena/contrasenaOk devuelven promesas', (await S.setContrasena(null)) === true && (await S.contrasenaOk('x')) === false);

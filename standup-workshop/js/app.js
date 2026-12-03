@@ -466,7 +466,7 @@
       '<label>Repite la contraseña (solo si cambias)<span class="pass-wrap"><input id="perfil-pass2" type="password" placeholder="Igual que arriba, o déjalo vacío"><button type="button" class="btn btn-sm btn-ghost" data-pass-ver2>Ver</button></span></label>' +
       '</div>' +
       '<div class="nb-actions"><button type="button" class="btn" data-perfil-save>Guardar perfil</button></div>' +
-      '<p class="muted">El perfil viaja dentro de tus copias: al exportarlo como archivo .nrd puedes abrir el taller en otro navegador con tu nombre, tus textos y tu progreso. La contraseña local es solo de este navegador: se guarda como hash y pide el taller al abrirlo (con candado activo: para cambiarla escribe la actual y la nueva; para quitarla, escribe solo la actual y deja la nueva vacía; sin candado, escribe una para activarlo).</p>' +
+      '<p class="muted">El perfil viaja dentro de tus copias: al exportarlo como archivo .nrd puedes abrir el taller en otro navegador con tu nombre, tus textos y tu progreso. La contraseña local es solo de este navegador: se guarda como hash y, además de pedir el taller al abrirlo, cifra tus datos guardados — sin ella no se pueden leer (con candado activo: para cambiarla escribe la actual y la nueva; para quitarla, escribe solo la actual y deja la nueva vacía; sin candado, escribe una para activarlo).</p>' +
       '</div></section>' +
       '<section class="section"><h3>Privacidad</h3><div class="section-body">' +
       '<label class="check-label"><input type="checkbox" id="aj-velo"' + (STORE.data.ajustes.veloPrivacidad !== false ? ' checked' : '') + '> Velo de privacidad: la app se tapa con un velo opaco cuando la ventana pierde el foco o cambias de pestaña</label>' +
@@ -535,13 +535,22 @@
       var hayCandado = !!STORE.data.perfil.passHash;
       var actual = hayCandado ? ((viewEl.querySelector('#perfil-pass-actual') || {}).value || '') : '';
       if (pass && pass !== pass2) { UTIL.toast('Las contraseñas no coinciden: escríbelas iguales (o deja las dos vacías).', 'err'); return; }
+      if (!pass && pass2) { UTIL.toast('Escribe la nueva contraseña o deja ambos campos vacíos.', 'err'); return; }
+      var btnPerfil = viewEl.querySelector('[data-perfil-save]');
+      btnPerfil.disabled = true;
+      btnPerfil.textContent = 'Verificando…';
       var check = (hayCandado && (pass || pass2 || actual)) ? STORE.contrasenaOk(actual) : Promise.resolve(true);
       check.then(function (okActual) {
-        if (!okActual) { UTIL.toast('La contraseña actual no coincide: el candado no se toca.', 'err'); return; }
+        if (!okActual) { btnPerfil.disabled = false; btnPerfil.textContent = 'Guardar perfil'; UTIL.toast('La contraseña actual no coincide: el candado no se toca.', 'err'); return; }
         STORE.setContrasena(pass || null).then(function () {
           STORE.guardarPerfil(nom);
           A.refreshTopbarUser();
-          UTIL.toast(nom ? 'Perfil guardado: hola, ' + nom + '.' : 'Perfil guardado.');
+          btnPerfil.disabled = false;
+          btnPerfil.textContent = 'Guardar perfil';
+          var msgCandado = pass
+            ? (hayCandado ? ' Contraseña actualizada; los datos siguen cifrados.' : ' Candado activado: los datos se guardan cifrados en este navegador.')
+            : (hayCandado ? ' Candado quitado: los datos vuelven a guardarse en claro.' : '');
+          UTIL.toast((nom ? 'Perfil guardado: hola, ' + nom + '.' : 'Perfil guardado.') + msgCandado);
         });
       });
     });
@@ -996,12 +1005,7 @@
   }
 
   /* ================= Arranque ================= */
-  A.init = function () {
-    view = document.getElementById('view');
-    actions = document.getElementById('view-actions');
-    STORE.load();
-    initProteccionCurso();
-    initVelo();
+  function iniciarTaller() {
     initSidebar();
     initTimerWidget();
     initModeToggle();
@@ -1017,12 +1021,21 @@
       setTimeout(function () { if (splash.parentNode) splash.parentNode.removeChild(splash); }, 450);
     }
     if (window.NANARD && window.NANARD.init) window.NANARD.init();
-    if (STORE.data.perfil.passHash) { showLock(); return; }
     if (!STORE.data.tourVisto) showTourNanard();
     else if (!STORE.data.perfil.nombre && !hayContenido() && !STORE.data.perfil.vistoOnboarding) showOnboarding();
+  }
+
+  A.init = function () {
+    view = document.getElementById('view');
+    actions = document.getElementById('view-actions');
+    STORE.load();
+    initProteccionCurso();
+    initVelo();
+    if (STORE.encerrado() || STORE.data.perfil.passHash) { showLock(iniciarTaller); return; }
+    iniciarTaller();
   };
 
-  function showLock() {
+  function showLock(alAbrir) {
     var viejo = document.getElementById('lock');
     if (viejo) viejo.remove();
     var ov = document.createElement('div');
@@ -1033,18 +1046,25 @@
       '<div class="onboarding-card">' +
       '<div class="onb-logo">' + beret + '</div>' +
       '<p class="page-kicker">Taller con candado local</p>' +
-      '<h2>¿Eres tú, ' + UTIL.esc(STORE.data.perfil.nombre || 'comediante') + '?</h2>' +
+      '<h2>¿Eres tú, ' + UTIL.esc((STORE.data && STORE.data.perfil.nombre) || 'comediante') + '?</h2>' +
       '<label>Contraseña local<input id="lock-pass" type="password"></label>' +
       '<p class="muted" id="lock-err"></p>' +
       '<button type="button" class="btn" id="lock-entrar">Abrir el taller</button>' +
-      '<p class="muted"><a href="#" id="lock-olvidada">Olvidé la contraseña</a> (quita el candado; no borra tu material).</p>' +
+      (STORE.encerrado()
+        ? '<p class="muted">Sin la frase, el material cifrado de este navegador no se puede abrir. <a href="#" id="lock-olvidada">Borrarlo todo y empezar de cero</a> (si guardaste una copia .nrd, podrás importarla después).</p>'
+        : '<p class="muted"><a href="#" id="lock-olvidada">Olvidé la contraseña</a> (quita el candado; no borra tu material). Ojo: cualquier persona con acceso a este navegador puede hacer lo mismo — el candado fuerte es tu cuenta de usuario del sistema.</p>') +
       '</div>';
     document.body.appendChild(ov);
     var inp = ov.querySelector('#lock-pass');
     inp.focus();
     function entrar() {
-      STORE.contrasenaOk(inp.value).then(function (ok) {
-        if (ok) { ov.remove(); A.renderInicio(view, actions); A.injectNavCaminos(); }
+      var btn = ov.querySelector('#lock-entrar');
+      btn.disabled = true;
+      btn.textContent = 'Verificando…';
+      STORE.abrir(inp.value).then(function (ok) {
+        btn.disabled = false;
+        btn.textContent = 'Abrir el taller';
+        if (ok) { ov.remove(); alAbrir(); }
         else { ov.querySelector('#lock-err').textContent = 'No es la contraseña de este navegador. Prueba otra vez.'; inp.value = ''; inp.focus(); }
       });
     }
@@ -1052,10 +1072,18 @@
     inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') entrar(); });
     ov.querySelector('#lock-olvidada').addEventListener('click', function (e) {
       e.preventDefault();
+      if (STORE.encerrado()) {
+        if (window.confirm('Sin la frase contraseña no se puede descifrar el material guardado en este navegador. ¿Borrarlo todo y empezar de cero?')) {
+          localStorage.removeItem('sw:data');
+          window.location.reload();
+        }
+        return;
+      }
       if (window.confirm('¿Quitar el candado de este navegador? Tu material no se borra.')) {
-        STORE.setContrasena(null);
-        ov.remove();
-        A.renderInicio(view, actions);
+        STORE.setContrasena(null).then(function () {
+          ov.remove();
+          alAbrir();
+        });
       }
     });
   }
@@ -1194,15 +1222,15 @@
     });
     var input = ov.querySelector('#onb-nombre');
     function empezar() {
-      STORE.guardarPerfil(input.value.trim());
       var pass = ov.querySelector('#onb-pass').value;
       var pass2 = ov.querySelector('#onb-pass2').value;
       if (pass && pass !== pass2) { UTIL.toast('Las contraseñas no coinciden: escríbelas iguales, o deja las dos vacías.', 'err'); return; }
+      STORE.guardarPerfil(input.value.trim());
       var listo = pass ? STORE.setContrasena(pass) : Promise.resolve(true);
       listo.then(function () {
       A.refreshTopbarUser();
       ov.remove();
-      UTIL.toast('Perfil creado' + (pass ? ' con candado local.' : '') + ' Empieza por Caminos o pulsa 🎤 Sorpréndeme.');
+      UTIL.toast('Perfil creado' + (pass ? ' con candado local: tus datos se guardan cifrados.' : '') + ' Empieza por Caminos o pulsa 🎤 Sorpréndeme.');
       });
     }
     ov.querySelector('#onb-empezar').addEventListener('click', empezar);
