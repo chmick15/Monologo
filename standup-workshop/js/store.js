@@ -86,6 +86,14 @@
   var KEY = 'sw:data';
   var SAVE_DEBOUNCE = 600;
 
+  /* ---------- Cifrado en reposo del cuaderno (cuando hay candado) ---------- */
+  function envSobre(ct, salt, iv) {
+    return { kdf: 'pbkdf2-sha256', iter: PBKDF2_ITER, salt: u8ToB64(salt), iv: u8ToB64(iv), datos: u8ToB64(new Uint8Array(ct)) };
+  }
+  function esSobreCerrado(o) {
+    return !!o && o.kdf === 'pbkdf2-sha256' && typeof o.datos === 'string' && typeof o.salt === 'string' && typeof o.iv === 'string';
+  }
+
   /* ---------- Utilidades compartidas (window.UTIL) ---------- */
   var UTIL = {
     uid: function (prefix) {
@@ -354,6 +362,12 @@
           store.saveNow();
         } else {
           var parsed = JSON.parse(raw);
+          if (esSobreCerrado(parsed)) {
+            store._envCerrado = parsed;
+            store._claveAes = null;
+            store.data = null;
+            return null;
+          }
           if (!looksValid(parsed)) throw new Error('Estructura inesperada');
           store.data = deepMergeDefaults(parsed);
         }
@@ -370,9 +384,22 @@
     saveNow: function () {
       try {
         store.data.meta.modificado = UTIL.nowISO();
+        if (store._claveAes) {
+          var iv = new Uint8Array(12);
+          window.crypto.getRandomValues(iv);
+          return window.crypto.subtle.encrypt({ name: 'AES-GCM', iv: iv }, store._claveAes, strToU8(JSON.stringify(store.data))).then(function (ct) {
+            localStorage.setItem(KEY, JSON.stringify(envSobre(ct, store._saltAlmacen, iv)));
+            setIndicator('saved');
+            return true;
+          }).catch(function () {
+            setIndicator('error');
+            UTIL.toast('No se pudo guardar cifrado (\u00bfalmacenamiento lleno o restringido?). Exporta una copia JSON.', 'err');
+            return false;
+          });
+        }
         localStorage.setItem(KEY, JSON.stringify(store.data));
         setIndicator('saved');
-        return true;
+        return Promise.resolve(true);
       } catch (e) {
         setIndicator('error');
         UTIL.toast('No se pudo guardar (¿almacenamiento lleno o restringido?). Exporta una copia JSON.', 'err');
@@ -1000,8 +1027,9 @@
     setContrasena: function (pass) {
       if (!pass) {
         delete store.data.perfil.passHash;
-        store.scheduleSave();
-        return Promise.resolve(true);
+        store._claveAes = null;
+        store._saltAlmacen = null;
+        return store.saveNow().then(function () { return true; });
       }
       if (!subtleCrypto()) {
         store.data.perfil.passHash = hashLocal(pass);
@@ -1010,8 +1038,48 @@
       }
       return hashPassV2(pass).then(function (h) {
         store.data.perfil.passHash = h;
-        store.scheduleSave();
+        return store.activarCifrado(pass);
+      }).then(function () { return true; });
+    },
+
+    encerrado: function () { return store.data === null && !!store._envCerrado; },
+
+    desbloquear: function (pass) {
+      var env = store._envCerrado;
+      var sub = subtleCrypto();
+      if (!env || !sub) return Promise.resolve(false);
+      var claveObtenida = null;
+      return aesKey(pass || '', b64ToU8(env.salt), env.iter || PBKDF2_ITER, ['encrypt', 'decrypt']).then(function (key) {
+        claveObtenida = key;
+        return sub.decrypt({ name: 'AES-GCM', iv: b64ToU8(env.iv) }, key, b64ToU8(env.datos));
+      }).then(function (pt) {
+        var parsed = JSON.parse(u8ToStr(new Uint8Array(pt)));
+        if (!looksValid(parsed)) throw new Error('estructura');
+        store.data = deepMergeDefaults(parsed);
+        store._claveAes = claveObtenida;
+        store._saltAlmacen = b64ToU8(env.salt);
+        store._envCerrado = null;
         return true;
+      }).catch(function () { return false; });
+    },
+
+    activarCifrado: function (pass) {
+      var sub = subtleCrypto();
+      if (!sub || !pass || !store.data) return Promise.resolve(false);
+      var salt = new Uint8Array(16);
+      window.crypto.getRandomValues(salt);
+      return aesKey(pass, salt, PBKDF2_ITER, ['encrypt', 'decrypt']).then(function (key) {
+        store._claveAes = key;
+        store._saltAlmacen = salt;
+        return store.saveNow();
+      }).then(function () { return true; });
+    },
+
+    abrir: function (pass) {
+      if (store._envCerrado) return store.desbloquear(pass);
+      return store.contrasenaOk(pass).then(function (ok) {
+        if (!ok) return false;
+        return store.activarCifrado(pass).then(function () { return true; });
       });
     },
     setCompartido: function (tipo, id, on) {
