@@ -377,7 +377,7 @@ body.mode-study .only-practice { display: block; }
 @media print {
   @page { size: A4; margin: 20mm 18mm 18mm; }
   body { background: #fff; color: #1c1a17; font-size: 11.5pt; }
-  .no-print, .topbar, .sidebar, .footer, .search-panel, .timer-widget, .view-actions, #view, .backdrop, .toast { display: none !important; }
+  .no-print, .topbar, .sidebar, .footer, .search-panel, .timer-widget, .view-actions, #view, .backdrop, .toast, #velo-privacidad { display: none !important; }
   .print-root { display: block; }
   .print-root h1 { font-family: var(--serif); font-size: 20pt; margin: 0 0 2mm; border-bottom: 1pt solid #1c1a17; padding-bottom: 2mm; }
   .print-root h2 { font-family: var(--serif); font-size: 15pt; margin: 8mm 0 2mm; break-after: avoid; }
@@ -2213,6 +2213,12 @@ body.tema-oscuro .bit-slot-ten { color: var(--ink-soft); }
 .buddy-recap-list { margin: 6px 0 12px; padding-left: 1.2rem; font-size: .9rem; }
 .buddy-recap-list li { margin: .25rem 0; }
 #buddy-pack-badge { font-size: .78rem; }
+
+/* Privacidad: proteccion anti-copia del curso y velo opaco (Turno 68) */
+body.curso-protegido { -webkit-user-select: none; user-select: none; }
+body.curso-protegido input, body.curso-protegido textarea, body.curso-protegido [contenteditable="true"] { -webkit-user-select: text; user-select: text; }
+#velo-privacidad { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: #000; z-index: 2147483647; display: none; }
+#velo-privacidad.visible { display: block; }
 </style>
 </head>
 <body>
@@ -6758,6 +6764,76 @@ window.EJ_SECCION = {
     return 'v1-' + h.toString(36) + '-' + h2.toString(36) + '-' + t.length;
   }
 
+  /* ---------- Cripto (WebCrypto): .nrd con AES-GCM y contrasena con PBKDF2 ---------- */
+  var PBKDF2_ITER = 150000;
+  function subtleCrypto() {
+    try { return (window.crypto && window.crypto.subtle) ? window.crypto.subtle : null; }
+    catch (e) { return null; }
+  }
+  function u8ToB64(u8) {
+    var out = '', CH = 8192;
+    for (var i = 0; i < u8.length; i += CH) out += String.fromCharCode.apply(null, u8.subarray(i, i + CH));
+    return btoa(out);
+  }
+  function b64ToU8(b64) {
+    var s = atob(String(b64 || '').replace(/\s+/g, '')), u8 = new Uint8Array(s.length);
+    for (var i = 0; i < s.length; i++) u8[i] = s.charCodeAt(i);
+    return u8;
+  }
+  function strToU8(s) {
+    var utf8 = unescape(encodeURIComponent(String(s))), u8 = new Uint8Array(utf8.length);
+    for (var i = 0; i < utf8.length; i++) u8[i] = utf8.charCodeAt(i);
+    return u8;
+  }
+  function u8ToStr(u8) {
+    var out = '', CH = 8192;
+    for (var i = 0; i < u8.length; i += CH) out += String.fromCharCode.apply(null, u8.subarray(i, i + CH));
+    return decodeURIComponent(escape(out));
+  }
+  function aesKey(frase, salt, iter, usos) {
+    var sub = subtleCrypto();
+    return sub.importKey('raw', strToU8(frase), 'PBKDF2', false, ['deriveKey']).then(function (base) {
+      return sub.deriveKey({ name: 'PBKDF2', salt: salt, iterations: iter, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, usos);
+    });
+  }
+  function aesEncrypt(json, frase) {
+    var salt = new Uint8Array(16), iv = new Uint8Array(12);
+    window.crypto.getRandomValues(salt); window.crypto.getRandomValues(iv);
+    return aesKey(frase, salt, PBKDF2_ITER, ['encrypt']).then(function (key) {
+      return window.crypto.subtle.encrypt({ name: 'AES-GCM', iv: iv }, key, strToU8(json));
+    }).then(function (ct) {
+      return { kdf: 'pbkdf2-sha256', iter: PBKDF2_ITER, salt: u8ToB64(salt), iv: u8ToB64(iv), datos: u8ToB64(new Uint8Array(ct)) };
+    });
+  }
+  function aesDecrypt(env, frase) {
+    return aesKey(frase, b64ToU8(env.salt), env.iter || PBKDF2_ITER, ['decrypt']).then(function (key) {
+      return window.crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64ToU8(env.iv) }, key, b64ToU8(env.datos));
+    }).then(function (pt) { return u8ToStr(new Uint8Array(pt)); });
+  }
+  function hashPassV2(pass) {
+    var salt = new Uint8Array(16);
+    window.crypto.getRandomValues(salt);
+    var sub = subtleCrypto();
+    return sub.importKey('raw', strToU8(pass), 'PBKDF2', false, ['deriveBits']).then(function (base) {
+      return sub.deriveBits({ name: 'PBKDF2', salt: salt, iterations: PBKDF2_ITER, hash: 'SHA-256' }, base, 256);
+    }).then(function (bits) {
+      return 'v2-pbkdf2-' + PBKDF2_ITER + '-' + u8ToB64(salt) + '-' + u8ToB64(new Uint8Array(bits));
+    });
+  }
+  function envolver(json, frase) {
+    if (!frase) return Promise.resolve({ datos: b64u(json) });
+    if (!subtleCrypto()) return Promise.resolve({ datos: b64u(xorCad(json, frase)) });
+    return aesEncrypt(json, frase);
+  }
+  function desenvolver(env, frase) {
+    if (env.kdf === 'pbkdf2-sha256') {
+      if (!subtleCrypto()) return Promise.reject(new Error('Este navegador no soporta el descifrado AES de este archivo.'));
+      return aesDecrypt(env, frase || '');
+    }
+    try { return Promise.resolve(xorCad(b64d(env.datos), frase || '')); }
+    catch (e) { return Promise.reject(new Error('No se pudo descifrar. \u00bfFrase contrase\u00f1a incorrecta?')); }
+  }
+
   var KEY = 'sw:data';
   var SAVE_DEBOUNCE = 600;
 
@@ -6858,7 +6934,7 @@ window.EJ_SECCION = {
       progreso: { leidos: {}, sesiones: {}, modulos: {} },
       favoritos: {},
       busquedas: [],
-      ajustes: { modo: 'estudio', tema: 'claro', objetivoTipo: 'min', objetivoCant: 10 }
+      ajustes: { modo: 'estudio', tema: 'claro', objetivoTipo: 'min', objetivoCant: 10, veloPrivacidad: true }
     };
     migratePersonas(data);
     return data;
@@ -6880,42 +6956,33 @@ window.EJ_SECCION = {
   }
   function b64u(s) { return btoa(unescape(encodeURIComponent(s))); }
   function b64d(s) { return decodeURIComponent(escape(atob(s.replace(/\s+/g, '')))); }
+  function exportEnv(formato, nombre, json, frase) {
+    var env = { formato: formato, v: 2, cifrado: !!frase, nombre: nombre, fecha: store.isoDayLocal() };
+    return envolver(json, frase).then(function (c) {
+      Object.keys(c).forEach(function (k) { env[k] = c[k]; });
+      return JSON.stringify(env, null, 2);
+    });
+  }
   function exportNRD(frase) {
-    var env = {
-      formato: 'nanard-perfil',
-      v: 1,
-      cifrado: !!frase,
-      nombre: (store.data.perfil && store.data.perfil.nombre) || '',
-      fecha: store.isoDayLocal(),
-      datos: b64u(xorCad(JSON.stringify(store.data), frase || ''))
-    };
-    return JSON.stringify(env, null, 2);
+    return exportEnv('nanard-perfil', (store.data.perfil && store.data.perfil.nombre) || '', JSON.stringify(store.data), frase);
   }
   function exportBuddyZone(frase) {
-    var env = {
-      formato: 'nanard-buddy-zona',
-      v: 1,
-      cifrado: !!frase,
-      nombre: (store.data.perfil && store.data.perfil.nombre) || '',
-      fecha: store.isoDayLocal(),
-      datos: b64u(xorCad(JSON.stringify({
-        buddy: store.data.buddy || {},
-        buddyRecibido: store.data.buddyRecibido || null,
-        buddyJournal: store.data.buddyJournal || [],
-        buddyContactos: store.data.buddyContactos || {},
-        buddyBorrador: store.data.buddyBorrador || null,
-        buddyLast: store.data.buddyLast || null
-      }), frase || ''))
-    };
-    return JSON.stringify(env, null, 2);
+    return exportEnv('nanard-buddy-zona', (store.data.perfil && store.data.perfil.nombre) || '', JSON.stringify({
+      buddy: store.data.buddy || {},
+      buddyRecibido: store.data.buddyRecibido || null,
+      buddyJournal: store.data.buddyJournal || [],
+      buddyContactos: store.data.buddyContactos || {},
+      buddyBorrador: store.data.buddyBorrador || null,
+      buddyLast: store.data.buddyLast || null
+    }), frase);
   }
   function importBuddyZone(texto, frase) {
-    var peek = peekNRD(texto, frase);
-    if (!peek.ok) return { ok: false, error: peek.error, fraseErr: !!peek.cifrado };
-    if (peek.formato !== 'nanard-buddy-zona') return { ok: false, error: 'Este archivo no es una zona Buddy.' };
-    var z;
-    try { z = JSON.parse(peek.json); } catch (e) { return { ok: false, error: 'Zona Buddy ilegible.' }; }
-    if (!z || typeof z !== 'object') return { ok: false, error: 'Zona Buddy ilegible.' };
+    return peekNRD(texto, frase).then(function (peek) {
+      if (!peek.ok) return { ok: false, error: peek.error, fraseErr: !!peek.cifrado };
+      if (peek.formato !== 'nanard-buddy-zona') return { ok: false, error: 'Este archivo no es una zona Buddy.' };
+      var z;
+      try { z = JSON.parse(peek.json); } catch (e) { return { ok: false, error: 'Zona Buddy ilegible.' }; }
+      if (!z || typeof z !== 'object') return { ok: false, error: 'Zona Buddy ilegible.' };
     store.data.buddy = Object.assign({}, store.data.buddy || {}, z.buddy || {});
     if (z.buddyRecibido) store.data.buddyRecibido = z.buddyRecibido;
     if (Array.isArray(z.buddyJournal) && z.buddyJournal.length) {
@@ -6929,28 +6996,27 @@ window.EJ_SECCION = {
     if (z.buddyLast) store.data.buddyLast = z.buddyLast;
     store.scheduleSave();
     return { ok: true, nBuddy: Object.keys(store.data.buddy).length, nJournal: (store.data.buddyJournal || []).length, nContactos: Object.keys(store.data.buddyContactos || {}).length };
+    });
   }
 
   function importNRD(texto, frase) {
     var env;
-    try { env = JSON.parse(texto); } catch (e) { return { ok: false, error: 'El archivo no es un perfil .nrd válido.' }; }
+    try { env = JSON.parse(texto); } catch (e) { return Promise.resolve({ ok: false, error: 'El archivo no es un perfil .nrd válido.' }); }
     if (!env || env.formato !== 'nanard-perfil' || typeof env.datos !== 'string') {
-      return { ok: false, error: 'El archivo no es un perfil .nrd válido.' };
+      return Promise.resolve({ ok: false, error: 'El archivo no es un perfil .nrd válido.' });
     }
-    var json;
-    try {
-      json = xorCad(b64d(env.datos), frase || '');
-    } catch (e) {
-      return { ok: false, error: 'No se pudo descifrar. ¿Frase contraseña incorrecta?' };
-    }
-    var parsed;
-    try { parsed = JSON.parse(json); } catch (e) { parsed = null; }
-    if (!parsed || !looksValid(parsed)) {
-      return env.cifrado
-        ? { ok: false, error: 'Contenido ilegible: la frase contraseña no coincide (o el archivo está dañado).' }
-        : { ok: false, error: 'Contenido ilegible: el archivo está dañado.' };
-    }
-    return { ok: true, json: json, nombre: env.nombre || '' };
+    return desenvolver(env, frase).then(function (json) {
+      var parsed;
+      try { parsed = JSON.parse(json); } catch (e) { parsed = null; }
+      if (!parsed || !looksValid(parsed)) {
+        return { ok: false, error: env.cifrado
+          ? 'Contenido ilegible: la frase contraseña no coincide (o el archivo está dañado).'
+          : 'Contenido ilegible: el archivo está dañado.', fraseErr: !!env.cifrado };
+      }
+      return { ok: true, json: json, nombre: env.nombre || '' };
+    }).catch(function () {
+      return { ok: false, error: 'No se pudo descifrar. ¿Frase contraseña incorrecta?', fraseErr: !!env.cifrado };
+    });
   }
 
   /* Lee el envoltorio de un archivo .nrd sin validar su contenido: permite
@@ -6958,15 +7024,15 @@ window.EJ_SECCION = {
      (nanard-devolucion) antes de decidir que hacer con el. */
   function peekNRD(texto, frase) {
     var env;
-    try { env = JSON.parse(texto); } catch (e) { return { ok: false, error: 'El archivo no es JSON v\u00e1lido.' }; }
+    try { env = JSON.parse(texto); } catch (e) { return Promise.resolve({ ok: false, error: 'El archivo no es JSON válido.' }); }
     if (!env || typeof env.formato !== 'string' || typeof env.datos !== 'string') {
-      return { ok: false, error: 'El archivo no es un paquete de este taller.' };
+      return Promise.resolve({ ok: false, error: 'El archivo no es un paquete de este taller.' });
     }
-    var json;
-    try { json = xorCad(b64d(env.datos), frase || ''); } catch (e) {
-      return { ok: false, error: 'No se pudo descifrar. \u00bfFrase contrase\u00f1a incorrecta?' };
-    }
-    return { ok: true, formato: env.formato, cifrado: !!env.cifrado, nombre: env.nombre || '', fecha: env.fecha || '', json: json };
+    return desenvolver(env, frase).then(function (json) {
+      return { ok: true, formato: env.formato, cifrado: !!env.cifrado, nombre: env.nombre || '', fecha: env.fecha || '', json: json };
+    }).catch(function () {
+      return { ok: false, error: 'No se pudo descifrar. ¿Frase contraseña incorrecta?', cifrado: !!env.cifrado, fraseErr: !!env.cifrado };
+    });
   }
 
   function deepMergeDefaults(d) {
@@ -6983,7 +7049,8 @@ window.EJ_SECCION = {
           tema: d[k].tema === 'oscuro' ? 'oscuro' : 'claro',
           objetivoTipo: d[k].objetivoTipo === 'ejercicios' ? 'ejercicios' : 'min',
           objetivoCant: (cant > 0 && cant <= 500) ? cant : 10,
-          nanard: d[k].nanard === 'off' ? 'off' : 'on'
+          nanard: d[k].nanard === 'off' ? 'off' : 'on',
+          veloPrivacidad: d[k].veloPrivacidad !== false
         };
       } else if (k === 'meta' && d[k] && typeof d[k] === 'object') {
         out.meta = d[k];
@@ -7643,26 +7710,10 @@ window.EJ_SECCION = {
         var it = arr.find(function (x) { return x.id === s.id; });
         if (it) sub[clave].push(it);
       });
-      var env = {
-        formato: 'nanard-perfil',
-        v: 1,
-        cifrado: !!frase,
-        nombre: 'Escritos compartidos',
-        fecha: store.isoDayLocal(),
-        datos: b64u(xorCad(JSON.stringify(sub), frase || ''))
-      };
-      return JSON.stringify(env, null, 2);
+      return exportEnv('nanard-perfil', 'Escritos compartidos', JSON.stringify(sub), frase);
     },
     exportDevolucion: function (paquete, frase) {
-      var env = {
-        formato: 'nanard-devolucion',
-        v: 1,
-        cifrado: !!frase,
-        nombre: 'Paquete de vuelta',
-        fecha: store.isoDayLocal(),
-        datos: b64u(xorCad(JSON.stringify(paquete || {}), frase || ''))
-      };
-      return JSON.stringify(env, null, 2);
+      return exportEnv('nanard-devolucion', 'Paquete de vuelta', JSON.stringify(paquete || {}), frase);
     },
     peekNRD: function (texto, frase) { return peekNRD(texto, frase); },
     setBuddyRecibido: function (rec) { store.data.buddyRecibido = rec || null; store.scheduleSave(); },
@@ -7698,9 +7749,21 @@ window.EJ_SECCION = {
       store.scheduleSave();
     },
     setContrasena: function (pass) {
-      if (!pass) delete store.data.perfil.passHash;
-      else store.data.perfil.passHash = hashLocal(pass);
-      store.scheduleSave();
+      if (!pass) {
+        delete store.data.perfil.passHash;
+        store.scheduleSave();
+        return Promise.resolve(true);
+      }
+      if (!subtleCrypto()) {
+        store.data.perfil.passHash = hashLocal(pass);
+        store.scheduleSave();
+        return Promise.resolve(true);
+      }
+      return hashPassV2(pass).then(function (h) {
+        store.data.perfil.passHash = h;
+        store.scheduleSave();
+        return true;
+      });
     },
     setCompartido: function (tipo, id, on) {
       var arr = { texto: store.data.textos, bit: store.data.bits, chiste: store.data.chistes, idea: store.data.ideas }[tipo];
@@ -7720,7 +7783,26 @@ window.EJ_SECCION = {
     buddyGet: function (key) { return (store.data.buddy || {})[key] || null; },
     buddyDelete: function (key) { if (store.data.buddy) { delete store.data.buddy[key]; store.scheduleSave(); } },
     contrasenaOk: function (pass) {
-      return !!store.data.perfil.passHash && store.data.perfil.passHash === hashLocal(pass);
+      var cur = store.data.perfil.passHash;
+      if (!cur) return Promise.resolve(false);
+      if (cur.indexOf('v2-pbkdf2-') === 0) {
+        var parts = cur.split('-'), iter = parseInt(parts[2], 10) || PBKDF2_ITER;
+        var sub = subtleCrypto();
+        if (!sub) return Promise.resolve(false);
+        return sub.importKey('raw', strToU8(String(pass || '')), 'PBKDF2', false, ['deriveBits']).then(function (base) {
+          return sub.deriveBits({ name: 'PBKDF2', salt: b64ToU8(parts[3]), iterations: iter, hash: 'SHA-256' }, base, 256);
+        }).then(function (bits) {
+          return u8ToB64(new Uint8Array(bits)) === parts[4];
+        }).catch(function () { return false; });
+      }
+      if (cur === hashLocal(pass) && subtleCrypto()) {
+        return hashPassV2(pass).then(function (h) {
+          store.data.perfil.passHash = h;
+          store.scheduleSave();
+          return true;
+        });
+      }
+      return Promise.resolve(cur === hashLocal(pass));
     },
     validateJSON: function (text) {
       var d;
@@ -11719,17 +11801,18 @@ window.EJ_SECCION = {
     });
     if (!sel.length) return;
     sel.forEach(function (s) { window.STORE.setCompartido(s.tipo, s.id, true); });
-    var json = window.STORE.exportEscritos(sel, '');
-    var blob = new Blob([json], { type: 'application/json' });
-    var url = URL.createObjectURL(blob);
-    var a = document.createElement('a');
-    a.href = url;
-    a.download = 'escritos-compartidos-' + (window.STORE.isoDayLocal ? window.STORE.isoDayLocal() : '') + '.nrd';
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
-    U.toast('Archivo .nrd con ' + sel.length + ' escritos descargado: \u00e1brelo en Comedy Buddy.');
+    window.STORE.exportEscritos(sel, '').then(function (json) {
+      var blob = new Blob([json], { type: 'application/json' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'escritos-compartidos-' + (window.STORE.isoDayLocal ? window.STORE.isoDayLocal() : '') + '.nrd';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+      U.toast('Archivo .nrd con ' + sel.length + ' escritos descargado: \u00e1brelo en Comedy Buddy.');
+    });
   }
 
   E.coleccion = coleccion;
@@ -11954,7 +12037,7 @@ window.EJ_SECCION = {
       observaciones: String(observaciones || '').trim(),
       elementos: elementos
     };
-    var json = window.STORE.exportDevolucion(paquete, frase || '');
+    window.STORE.exportDevolucion(paquete, frase || '').then(function (json) {
     descargarNRD(json, (nombre || 'devolucion') + '-' + elementos.length + 'elem-' + (window.STORE.isoDayLocal ? window.STORE.isoDayLocal() : '') + '.nrd');
     elementos.forEach(function (el) {
       var e = entrada(el.tipo, el.refId) || { tipo: el.tipo, refId: el.refId, titulo: el.titulo, comentarios: [], creado: U.nowISO(), origen: {}, campos: {} };
@@ -11967,18 +12050,20 @@ window.EJ_SECCION = {
     if (corr) window.STORE.buddyContactSave(corr);
     window.STORE.setBuddyBorrador(null);
     B._borrCargado = false;
+    });
   }
 
   B.importar = function (texto, frase) {
-    var peek = window.STORE.peekNRD(texto, frase);
+    return window.STORE.peekNRD(texto, frase).then(function (peek) {
     if (peek.ok && peek.formato === 'nanard-buddy-zona') {
-      var rz = window.STORE.importBuddyZone(texto, frase);
+      return window.STORE.importBuddyZone(texto, frase).then(function (rz) {
       if (!rz.ok) { B._data = null; B._sel = null; B._aviso = rz.error; return { ok: false, error: rz.error, fraseErr: rz.fraseErr }; }
       B._sel = null;
       B._aviso = '';
       B._borrCargado = false;
       B._msg = 'Zona Buddy restaurada: ' + rz.nBuddy + ' copia(s) de trabajo, ' + rz.nJournal + ' paquete(s) en el historial y ' + rz.nContactos + ' corresponsal(es).';
       return { ok: true, zona: true };
+      });
     }
     if (peek.ok && peek.formato === 'nanard-devolucion') {
       var p;
@@ -12017,14 +12102,16 @@ window.EJ_SECCION = {
       B._aviso = '';
       return { ok: true, devolucion: true, n: p.elementos.length };
     }
-    var r = window.STORE.importNRD(texto, frase);
-    if (!r.ok) { B._data = null; B._sel = null; B._aviso = r.error; return r; }
-    var d;
-    try { d = JSON.parse(r.json); } catch (e) { B._data = null; B._aviso = 'Contenido ilegible.'; return { ok: false, error: B._aviso }; }
-    B._data = d;
-    B._sel = null;
-    B._aviso = '';
-    return { ok: true, conteo: B.conteo(), nombre: r.nombre || '' };
+    return window.STORE.importNRD(texto, frase).then(function (r) {
+      if (!r.ok) { B._data = null; B._sel = null; B._aviso = r.error; return r; }
+      var d;
+      try { d = JSON.parse(r.json); } catch (e) { B._data = null; B._aviso = 'Contenido ilegible.'; return { ok: false, error: B._aviso }; }
+      B._data = d;
+      B._sel = null;
+      B._aviso = '';
+      return { ok: true, conteo: B.conteo(), nombre: r.nombre || '' };
+    });
+    });
   };
 
   /* ---------- Diff linea a linea (LCS) ---------- */
@@ -12564,10 +12651,11 @@ window.EJ_SECCION = {
         var frase = view.querySelector('#buddy-frase').value;
       var corrIn = view.querySelector('#buddy-corresp');
       if (corrIn) B._correspondiente = corrIn.value;
-        var r = B.importar(String(reader.result), frase);
+        B.importar(String(reader.result), frase).then(function (r) {
         if (r.fraseErr) { var fi = view.querySelector('#buddy-frase'); if (fi) fi.focus(); }
         B._msg = r.ok ? 'Perfil abierto: ' + (r.nombre ? '"' + r.nombre + '" \u00b7 ' : '') + Object.keys(r.conteo).filter(function (t) { return r.conteo[t]; }).map(function (t) { return r.conteo[t] + ' ' + NOMBRE[t].toLowerCase() + (r.conteo[t] === 1 ? '' : 's'); }).join(' \u00b7 ') + '.' : '';
         B.render(view);
+        });
       };
       reader.readAsText(f);
     });
@@ -12609,8 +12697,10 @@ window.EJ_SECCION = {
     var zonaBtn = view.querySelector('[data-buddy-zona-exp]');
     if (zonaBtn) zonaBtn.addEventListener('click', function () {
       var fraseZ = view.querySelector('#buddy-frase').value;
-      descargarNRD(window.STORE.exportBuddyZone(fraseZ), 'zona-buddy-' + (window.STORE.isoDayLocal ? window.STORE.isoDayLocal() : '') + '.nrd');
-      U.toast('Zona Buddy exportada: copias, comentarios, historial y corresponsales.');
+      window.STORE.exportBuddyZone(fraseZ).then(function (json) {
+        descargarNRD(json, 'zona-buddy-' + (window.STORE.isoDayLocal ? window.STORE.isoDayLocal() : '') + '.nrd');
+        U.toast('Zona Buddy exportada: copias, comentarios, historial y corresponsales.');
+      });
     });
     var genBtn = view.querySelector('[data-buddy-pack-gen]');
     if (genBtn) genBtn.addEventListener('click', function () {
@@ -15573,12 +15663,15 @@ window.RUTAS.push(
 
   var NAV_KEYS = ['inicio', 'recorrido', 'curso', 'glosario', 'sesiones', 'creatividad', 'ideas', 'chistes', 'bits', 'personaje', 'textos', 'escritos', 'buddy', 'analisis', 'jokeweb', 'rutas', 'caminos', 'evolucion', 'estadisticas', 'respuestas', 'bibliografia', 'ajustes'];
 
+  var RUTAS_PROTEGIDAS = ['recorrido', 'curso', 'modulo', 'sesiones', 'sesion', 'creatividad', 'glosario', 'rutas', 'caminos', 'camino', 'ruta', 'bibliografia'];
+
   function route() {
     var hash = window.location.hash.replace(/^#\/?/, '') || 'inicio';
     var parts = hash.split('/');
     var name = parts[0] || 'inicio';
     var arg = parts[1] || '';
     var fn = ROUTES[name] || ROUTES['inicio'];
+    document.body.classList.toggle('curso-protegido', RUTAS_PROTEGIDAS.indexOf(name) >= 0);
     actions.innerHTML = '';
     view.scrollTop = 0;
     window.scrollTo(0, 0);
@@ -15891,8 +15984,12 @@ window.RUTAS.push(
       '<div class="nb-actions"><button type="button" class="btn" data-perfil-save>Guardar perfil</button></div>' +
       '<p class="muted">El perfil viaja dentro de tus copias: al exportarlo como archivo .nrd puedes abrir el taller en otro navegador con tu nombre, tus textos y tu progreso. La contraseña local es solo de este navegador: se guarda como hash y pide el taller al abrirlo (con candado activo: para cambiarla escribe la actual y la nueva; para quitarla, escribe solo la actual y deja la nueva vacía; sin candado, escribe una para activarlo).</p>' +
       '</div></section>' +
+      '<section class="section"><h3>Privacidad</h3><div class="section-body">' +
+      '<label class="check-label"><input type="checkbox" id="aj-velo"' + (STORE.data.ajustes.veloPrivacidad !== false ? ' checked' : '') + '> Velo de privacidad: la app se tapa con un velo opaco cuando la ventana pierde el foco o cambias de pestaña</label>' +
+      '<p class="muted">El contenido del curso (lecciones, ejercicios, glosario) está protegido contra copia: no se puede seleccionar, copiar ni abrir con clic derecho. Tu material del cuaderno y del editor no está afectado, y pegar siempre funciona. Sobre las capturas de pantalla: ninguna web puede impedir una captura del sistema; el velo opaco es la protección máxima posible desde el navegador (toda captura hecha con la app en segundo plano sale negra).</p>' +
+      '</div></section>' +
       '<section class="section"><h3>Perfil portátil (.nrd)</h3><div class="section-body">' +
-      '<p>Un archivo <code>.nrd</code> lleva TODO el taller dentro y puede ir protegido con una frase contraseña (cifrado simple, ideal para compartirlo o guardarlo en la nube sin dejarlo en claro). Para abrirlo, impórtalo en cualquier navegador con esta misma app.</p>' +
+      '<p>Un archivo <code>.nrd</code> lleva TODO el taller dentro y puede ir protegido con una frase contraseña (cifrado real AES-256-GCM con clave derivada PBKDF2, ideal para compartirlo o guardarlo en la nube sin dejarlo en claro). Para abrirlo, impórtalo en cualquier navegador con esta misma app.</p>' +
       '<div class="nb-actions">' +
       '<button type="button" class="btn" data-export-nrd>⬇ Exportar perfil .nrd</button>' +
       '<label class="btn btn-ghost" style="cursor:pointer">⬆ Abrir perfil .nrd' +
@@ -15953,12 +16050,21 @@ window.RUTAS.push(
       var pass2 = viewEl.querySelector('#perfil-pass2').value;
       var hayCandado = !!STORE.data.perfil.passHash;
       var actual = hayCandado ? ((viewEl.querySelector('#perfil-pass-actual') || {}).value || '') : '';
-      if (hayCandado && (pass || pass2 || actual) && !STORE.contrasenaOk(actual)) { UTIL.toast('La contraseña actual no coincide: el candado no se toca.', 'err'); return; }
       if (pass && pass !== pass2) { UTIL.toast('Las contraseñas no coinciden: escríbelas iguales (o deja las dos vacías).', 'err'); return; }
-      STORE.setContrasena(pass || null);
-      STORE.guardarPerfil(nom);
-      A.refreshTopbarUser();
-      UTIL.toast(nom ? 'Perfil guardado: hola, ' + nom + '.' : 'Perfil guardado.');
+      var check = (hayCandado && (pass || pass2 || actual)) ? STORE.contrasenaOk(actual) : Promise.resolve(true);
+      check.then(function (okActual) {
+        if (!okActual) { UTIL.toast('La contraseña actual no coincide: el candado no se toca.', 'err'); return; }
+        STORE.setContrasena(pass || null).then(function () {
+          STORE.guardarPerfil(nom);
+          A.refreshTopbarUser();
+          UTIL.toast(nom ? 'Perfil guardado: hola, ' + nom + '.' : 'Perfil guardado.');
+        });
+      });
+    });
+    viewEl.querySelector('#aj-velo').addEventListener('change', function (e) {
+      STORE.data.ajustes.veloPrivacidad = !!e.target.checked;
+      STORE.scheduleSave();
+      UTIL.toast(e.target.checked ? 'Velo de privacidad activado.' : 'Velo de privacidad desactivado.');
     });
     viewEl.querySelector('#nanard-select').addEventListener('change', function (e) {
       STORE.data.ajustes.nanard = e.target.value;
@@ -15971,7 +16077,8 @@ window.RUTAS.push(
     viewEl.querySelector('[data-export-nrd]').addEventListener('click', function () {
       var frase = window.prompt('Frase contraseña para el archivo .nrd (vacía = sin cifrar; compártela solo con quien quieras que lo abra):', '');
       if (frase === null) return;
-      var blob = new Blob([STORE.exportNRD(frase)], { type: 'application/json' });
+      STORE.exportNRD(frase).then(function (json) {
+      var blob = new Blob([json], { type: 'application/json' });
       var url = URL.createObjectURL(blob);
       var a = document.createElement('a');
       a.href = url;
@@ -15981,7 +16088,8 @@ window.RUTAS.push(
       a.click();
       a.remove();
       setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
-      UTIL.toast(frase ? 'Perfil .nrd cifrado descargado. No pierdas la frase.' : 'Perfil .nrd descargado.');
+      UTIL.toast(frase ? 'Perfil .nrd cifrado (AES) descargado. No pierdas la frase.' : 'Perfil .nrd descargado.');
+      });
     });
 
     var nrdInput = viewEl.querySelector('#import-nrd');
@@ -16002,10 +16110,11 @@ window.RUTAS.push(
             frase = window.prompt('Este perfil está cifrado. Frase contraseña:', '');
             if (frase === null) { info.textContent = 'Apertura cancelada.'; return; }
           }
-          r = STORE.importNRD(texto, frase);
-          if (!r.ok) { info.textContent = r.error; UTIL.toast(r.error, 'err'); return; }
-          var modo = viewEl.querySelector('#import-mode').value;
-          aplicarImport(r.json, modo, info);
+          STORE.importNRD(texto, frase).then(function (r) {
+            if (!r.ok) { info.textContent = r.error; UTIL.toast(r.error, 'err'); return; }
+            var modo = viewEl.querySelector('#import-mode').value;
+            aplicarImport(r.json, modo, info);
+          });
         } else {
           var modo2 = viewEl.querySelector('#import-mode').value;
           aplicarImport(texto, modo2, info);
@@ -16407,6 +16516,8 @@ window.RUTAS.push(
     view = document.getElementById('view');
     actions = document.getElementById('view-actions');
     STORE.load();
+    initProteccionCurso();
+    initVelo();
     initSidebar();
     initTimerWidget();
     initModeToggle();
@@ -16448,8 +16559,10 @@ window.RUTAS.push(
     var inp = ov.querySelector('#lock-pass');
     inp.focus();
     function entrar() {
-      if (STORE.contrasenaOk(inp.value)) { ov.remove(); A.renderInicio(view, actions); A.injectNavCaminos(); }
-      else { ov.querySelector('#lock-err').textContent = 'No es la contraseña de este navegador. Prueba otra vez.'; inp.value = ''; inp.focus(); }
+      STORE.contrasenaOk(inp.value).then(function (ok) {
+        if (ok) { ov.remove(); A.renderInicio(view, actions); A.injectNavCaminos(); }
+        else { ov.querySelector('#lock-err').textContent = 'No es la contraseña de este navegador. Prueba otra vez.'; inp.value = ''; inp.focus(); }
+      });
     }
     ov.querySelector('#lock-entrar').addEventListener('click', entrar);
     inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') entrar(); });
@@ -16601,10 +16714,12 @@ window.RUTAS.push(
       var pass = ov.querySelector('#onb-pass').value;
       var pass2 = ov.querySelector('#onb-pass2').value;
       if (pass && pass !== pass2) { UTIL.toast('Las contraseñas no coinciden: escríbelas iguales, o deja las dos vacías.', 'err'); return; }
-      if (pass) { STORE.setContrasena(pass); }
+      var listo = pass ? STORE.setContrasena(pass) : Promise.resolve(true);
+      listo.then(function () {
       A.refreshTopbarUser();
       ov.remove();
       UTIL.toast('Perfil creado' + (pass ? ' con candado local.' : '') + ' Empieza por Caminos o pulsa 🎤 Sorpréndeme.');
+      });
     }
     ov.querySelector('#onb-empezar').addEventListener('click', empezar);
     input.addEventListener('keydown', function (e) { if (e.key === 'Enter') empezar(); });
@@ -16631,14 +16746,15 @@ window.RUTAS.push(
       reader.onload = function () {
         var info = ov.querySelector('#onb-nrd-info');
         var frase = ov.querySelector('#onb-nrd-pass').value;
-        var r = STORE.importNRD(String(reader.result), frase);
-        if (!r.ok) { info.textContent = '❌ ' + r.error; UTIL.toast(r.error, 'err'); return; }
-        if (!window.confirm('Abrir este perfil reemplaza el contenido de este navegador. ¿Continuar?')) return;
-        var res = STORE.importJSON(r.json, 'replace');
-        if (!res.ok) { info.textContent = '❌ ' + res.error; UTIL.toast(res.error, 'err'); return; }
-        ov.remove();
-        UTIL.toast('Perfil cargado: hola de nuevo' + (r.nombre ? ', ' + r.nombre : '') + '.');
-        window.location.reload();
+        STORE.importNRD(String(reader.result), frase).then(function (r) {
+          if (!r.ok) { info.textContent = '❌ ' + r.error; UTIL.toast(r.error, 'err'); return; }
+          if (!window.confirm('Abrir este perfil reemplaza el contenido de este navegador. ¿Continuar?')) return;
+          var res = STORE.importJSON(r.json, 'replace');
+          if (!res.ok) { info.textContent = '❌ ' + res.error; UTIL.toast(res.error, 'err'); return; }
+          ov.remove();
+          UTIL.toast('Perfil cargado: hola de nuevo' + (r.nombre ? ', ' + r.nombre : '') + '.');
+          window.location.reload();
+        });
       };
       reader.readAsText(file);
       nrdInput.value = '';
@@ -16684,6 +16800,58 @@ window.RUTAS.push(
     var t = e.target && e.target.closest ? e.target.closest('.nanard-ico') : null;
     if (t) A.positionarTips(t);
   });
+
+  /* ================= Privacidad: anti-copia del curso y velo al perder el foco ================= */
+  function campoEditable(el) {
+    while (el && el !== document) {
+      var tag = (el.tagName || '').toLowerCase();
+      if (tag === 'input' || tag === 'textarea' || el.isContentEditable) return true;
+      el = el.parentNode;
+    }
+    return false;
+  }
+  function zonaProtegida(e) {
+    if (!document.body.classList.contains('curso-protegido')) return false;
+    if (campoEditable(e.target)) return false;
+    return true;
+  }
+  function initProteccionCurso() {
+    document.addEventListener('copy', function (e) {
+      if (!zonaProtegida(e)) return;
+      e.preventDefault();
+      UTIL.toast('Contenido del taller protegido: no se puede copiar. Tu material del cuaderno no está afectado.', 'err');
+    });
+    document.addEventListener('cut', function (e) {
+      if (!zonaProtegida(e)) return;
+      e.preventDefault();
+    });
+    document.addEventListener('contextmenu', function (e) {
+      if (!zonaProtegida(e)) return;
+      e.preventDefault();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (!zonaProtegida(e)) return;
+      if ((e.ctrlKey || e.metaKey) && (e.key === 'c' || e.key === 'C' || e.key === 'x' || e.key === 'X')) e.preventDefault();
+    });
+  }
+  var veloEl = null;
+  function veloActiva() { return STORE.data && STORE.data.ajustes.veloPrivacidad !== false; }
+  function veloOn() {
+    if (!veloActiva()) return;
+    if (!veloEl) { veloEl = document.createElement('div'); veloEl.id = 'velo-privacidad'; document.body.appendChild(veloEl); }
+    veloEl.classList.add('visible');
+  }
+  function veloOff() { if (veloEl) veloEl.classList.remove('visible'); }
+  function initVelo() {
+    window.addEventListener('blur', veloOn);
+    window.addEventListener('focus', veloOff);
+    document.addEventListener('visibilitychange', function () { if (document.hidden) veloOn(); else veloOff(); });
+    document.addEventListener('keyup', function (e) {
+      if (e.key !== 'PrintScreen' && e.key !== 'Print') return;
+      veloOn();
+      setTimeout(function () { if (document.hasFocus && document.hasFocus() && !document.hidden) veloOff(); }, 1200);
+    });
+  }
 
   window.APP = A;
 

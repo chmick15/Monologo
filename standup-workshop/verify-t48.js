@@ -16,7 +16,7 @@ check('T48-01', 'grupos desplegables por tipo de documento', HAS('js/escritos.js
 check('T48-02', 'checkbox de seleccion por fila (estado persistente)', HAS('js/escritos.js', 'data-esc-check') && HAS('js/escritos.js', "E._sel[k] = true") && HAS('js/escritos.js', "delete E._sel[k]"));
 check('T48-03', 'barra de accion con contador y boton compartir', HAS('js/escritos.js', 'esc-actions') && HAS('js/escritos.js', 'escritos seleccionados') && HAS('js/escritos.js', 'data-esc-enviar') && HAS('js/escritos.js', 'data-esc-limpiar'));
 check('T48-04', 'exportacion .nrd de la seleccion', HAS('js/escritos.js', 'STORE.exportEscritos(sel') && HAS('js/escritos.js', 'escritos-compartidos-') && HAS('js/escritos.js', 'new Blob([json]'));
-check('T48-05', 'store: exportEscritos genera envoltorio nanard-perfil', HAS('js/store.js', 'exportEscritos: function (seleccion, frase)') && HAS('js/store.js', "formato: 'nanard-perfil'"));
+check('T48-05', 'store: exportEscritos genera envoltorio nanard-perfil', HAS('js/store.js', 'exportEscritos: function (seleccion, frase)') && HAS('js/store.js', "exportEnv('nanard-perfil', 'Escritos compartidos'"));
 check('T48-06', 'el .nrd parcial pasa looksValid (claves minimas incluidas)', HAS('js/store.js', '{ ejercicios: {}, ideas: [], chistes: [], bits: [], textos: [], progreso: {}, favoritos: {} }'));
 check('T48-07', 'mapeo tipo -> coleccion correcto', HAS('js/store.js', "var mapa = { texto: 'textos', bit: 'bits', chiste: 'chistes', idea: 'ideas' };"));
 check('T48-08', 'CSS de grupos, casillas y barra de accion', HAS('styles.css', '.esc-grupo > summary') && HAS('styles.css', '.esc-check') && HAS('styles.css', '.esc-actions'));

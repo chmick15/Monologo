@@ -136,17 +136,18 @@
     });
     if (!sel.length) return;
     sel.forEach(function (s) { window.STORE.setCompartido(s.tipo, s.id, true); });
-    var json = window.STORE.exportEscritos(sel, '');
-    var blob = new Blob([json], { type: 'application/json' });
-    var url = URL.createObjectURL(blob);
-    var a = document.createElement('a');
-    a.href = url;
-    a.download = 'escritos-compartidos-' + (window.STORE.isoDayLocal ? window.STORE.isoDayLocal() : '') + '.nrd';
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
-    U.toast('Archivo .nrd con ' + sel.length + ' escritos descargado: \u00e1brelo en Comedy Buddy.');
+    window.STORE.exportEscritos(sel, '').then(function (json) {
+      var blob = new Blob([json], { type: 'application/json' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'escritos-compartidos-' + (window.STORE.isoDayLocal ? window.STORE.isoDayLocal() : '') + '.nrd';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+      U.toast('Archivo .nrd con ' + sel.length + ' escritos descargado: \u00e1brelo en Comedy Buddy.');
+    });
   }
 
   E.coleccion = coleccion;
