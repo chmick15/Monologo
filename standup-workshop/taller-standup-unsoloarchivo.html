@@ -11235,6 +11235,19 @@ window.EJ_SECCION = {
   function normParrafo(s) {
     return String(s || '').replace(/\s+/g, ' ').trim().toLowerCase();
   }
+  function palabrasClave(s) {
+    return normParrafo(s).replace(/[^\p{L}\p{N}]+/gu, ' ').split(' ').filter(Boolean);
+  }
+  function parecido(a, b) {
+    var A = palabrasClave(a), B = palabrasClave(b);
+    if (!A.length || !B.length) return 0;
+    var cuenta = {};
+    A.forEach(function (w) { cuenta[w] = (cuenta[w] || 0) + 1; });
+    var comunes = 0;
+    B.forEach(function (w) { if (cuenta[w]) { comunes++; cuenta[w]--; } });
+    return (2 * comunes) / (A.length + B.length);
+  }
+  var UMBRAL_ANCLA = 0.5;
   function estructuraAnclada(t) {
     if (!Array.isArray(t.estructuraAnclada)) {
       var vieja = Array.isArray(t.estructura) ? t.estructura : [];
@@ -11257,15 +11270,22 @@ window.EJ_SECCION = {
         if (normParrafo(anch[k].t) === np) { out[i] = anch[k].r; usados[k] = true; break; }
       }
     });
-    var pi = 0;
+    var pares = [];
     anch.forEach(function (a, k) {
       if (usados[k]) return;
-      var na = normParrafo(a.t);
-      for (var i = pi; i < ps.length; i++) {
-        if (out[i]) continue;
-        var np = normParrafo(ps[i]);
-        if ((np && na && np.indexOf(na) !== -1) || (np && na && na.indexOf(np) !== -1)) { out[i] = a.r; usados[k] = true; pi = i + 1; break; }
-      }
+      if (!normParrafo(a.t)) return;
+      ps.forEach(function (p, i) {
+        if (out[i]) return;
+        if (!normParrafo(p)) return;
+        var s = parecido(a.t, p);
+        if (s >= UMBRAL_ANCLA) pares.push({ k: k, i: i, s: s });
+      });
+    });
+    pares.sort(function (x, y) { return y.s - x.s; });
+    pares.forEach(function (p) {
+      if (usados[p.k] || out[p.i]) return;
+      out[p.i] = anch[p.k].r;
+      usados[p.k] = true;
     });
     return out;
   }
@@ -11274,6 +11294,17 @@ window.EJ_SECCION = {
     var anch = estructuraAnclada(t);
     var np = normParrafo(ps[i] || '');
     var a = anch.filter(function (x) { return normParrafo(x.t) === np; })[0];
+    if (!a) {
+      var exactos = {};
+      ps.forEach(function (p) { exactos[normParrafo(p)] = true; });
+      var mejor = -1, ms = 0;
+      anch.forEach(function (x, k) {
+        if (exactos[normParrafo(x.t)]) return;
+        var s = parecido(x.t, ps[i] || '');
+        if (s > ms) { ms = s; mejor = k; }
+      });
+      if (mejor >= 0 && ms >= UMBRAL_ANCLA) { a = anch[mejor]; a.t = ps[i] || ''; }
+    }
     if (!a) { a = { t: ps[i] || '', r: '' }; anch.push(a); }
     a.r = rol;
     t.estructuraAnclada = anch;
