@@ -5,6 +5,9 @@
 
   var R = {};
 
+  /* Turno 74: enlaces automáticos en las referencias del curso (COURSE.autolinkRefs). */
+  function AL(html) { return (window.COURSE && COURSE.autolinkRefs) ? COURSE.autolinkRefs(html) : html; }
+
   /* ---------- Índice de ejercicios: id -> {ex, ctx, padre} ---------- */
   var INDEX = null;
   R.buildIndex = function () {
@@ -130,10 +133,10 @@
         '<button type="button" class="fav-btn' + (STORE.isFav(ex.id) ? ' on' : '') + '" data-fav aria-pressed="' + (STORE.isFav(ex.id) ? 'true' : 'false') + '" title="Marcar como favorito">' + (STORE.isFav(ex.id) ? '★' : '☆') + '</button>' +
       '</div>' +
       chips(ex) +
-      (ex.objetivo ? '<p class="ex-objetivo"><strong>Objetivo:</strong> ' + ex.objetivo + '</p>' : '') +
-      (ex.explicacion ? '<div class="ex-explicacion">' + ex.explicacion + '</div>' : '') +
-      (ex.consigna ? '<div class="ex-consigna"><strong>Consigna</strong><div>' + ex.consigna + '</div></div>' : '') +
-      (ex.pasos ? '<div class="ex-bloque"><strong>Pasos</strong><ol class="ex-pasos">' + ex.pasos.map(function (p) { return '<li>' + p + '</li>'; }).join('') + '</ol></div>' : '') +
+      (ex.objetivo ? '<p class="ex-objetivo"><strong>Objetivo:</strong> ' + AL(ex.objetivo) + '</p>' : '') +
+      (ex.explicacion ? '<div class="ex-explicacion">' + AL(ex.explicacion) + '</div>' : '') +
+      (ex.consigna ? '<div class="ex-consigna"><strong>Consigna</strong><div>' + AL(ex.consigna) + '</div></div>' : '') +
+      (ex.pasos ? '<div class="ex-bloque"><strong>Pasos</strong><ol class="ex-pasos">' + ex.pasos.map(function (p) { return '<li>' + AL(p) + '</li>'; }).join('') + '</ol></div>' : '') +
       ejemplosHTML(ex) +
       (ex.variantes && ex.variantes.length ? '<div class="ex-bloque"><strong>Variantes</strong>' + lista(ex.variantes, 'ex-variantes') + '</div>' : '') +
       (ex.consejos ? '<div class="ex-bloque ex-consejos"><strong>Consejos</strong>' + lista(ex.consejos, 'ex-lista') + '</div>' : '') +

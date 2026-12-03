@@ -210,7 +210,7 @@
         }).join('') || '<p class="p-meta">(sin campos)</p>';
         return '<div class="p-card"><h3>' + UTIL.esc(f.ex.titulo || f.ex.id) + '</h3>' +
           '<p class="p-meta">' + donde + ' · ' + UTIL.fmtDate(f.r.fecha) + '</p>' +
-          (f.ex.consigna ? '<p><strong>Consigna del ejercicio:</strong> ' + UTIL.esc(f.ex.consigna) + '</p>' : '') +
+          (f.ex.consigna ? '<p><strong>Consigna del ejercicio:</strong> ' + f.ex.consigna + '</p>' : '') +
           camposTxt +
           (f.r.notas ? '<p><strong>Observaciones:</strong> ' + UTIL.esc(f.r.notas) + '</p>' : '') +
           '</div>';

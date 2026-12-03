@@ -710,7 +710,7 @@
       return out;
     }
     function snippet(text, words) {
-      var s = String(text || '').replace(/\s+/g, ' ').trim();
+      var s = String(text || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
       if (s.length <= 170) return s;
       var nm = normMap(s), first = -1, i;
       for (i = 0; i < words.length && first === -1; i++) first = nm.norm.indexOf(words[i]);

@@ -9,6 +9,41 @@
       '<h2>' + titulo + '</h2>' + (sub ? '<p class="page-sub">' + sub + '</p>' : '') + '</header>';
   }
 
+  /* Turno 74: las referencias escritas como texto ("módulo 04", "sesión 03") se vuelven enlaces
+     clicables (ctrl+clic abre en pestaña nueva). Solo nodos de texto: nunca dentro de atributos
+     ni de <a> ya existentes. */
+  function autolinkRefs(html) {
+    var s = String(html || '');
+    if (!/m[\u00f3o]dulo|sesi[\u00f3o]n/i.test(s)) return s;
+    var mods = {}, ses = {};
+    ((window.DATA || {}).modulos || []).forEach(function (m) {
+      var n = parseInt(m.num, 10);
+      if (!isNaN(n)) mods[n] = m.slug || m.id;
+    });
+    ((window.DATA || {}).sesiones || []).forEach(function (x) {
+      var n = parseInt(String(x.id).replace(/\D/g, ''), 10);
+      if (!isNaN(n)) ses[n] = x.id;
+    });
+    function linkar(texto) {
+      return texto
+        .replace(/m[\u00f3o]dulos?\s+(\d{1,2})(?![\d\p{L}])/giu, function (full, num) {
+          var dest = mods[parseInt(num, 10)];
+          return dest ? '<a href="#/modulo/' + dest + '">' + full + '</a>' : full;
+        })
+        .replace(/sesi[\u00f3o]n(?:es)?\s+(\d{1,2})(?![\d\p{L}])/giu, function (full, num) {
+          var dest = ses[parseInt(num, 10)];
+          return dest ? '<a href="#/sesion/' + dest + '">' + full + '</a>' : full;
+        });
+    }
+    return s.split(/(<a[\s\S]*?<\/a>)/i).map(function (chunk) {
+      if (/^<a[\s\S]*<\/a>$/i.test(chunk)) return chunk;
+      return chunk.split(/(<[^>]+>)/).map(function (part) {
+        return part.charAt(0) === '<' ? part : linkar(part);
+      }).join('');
+    }).join('');
+  }
+  C.autolinkRefs = autolinkRefs;
+
   /* ================= Curso (índice) ================= */
   var FASES = [
     { nombre: 'Fase I · Fundamentos', desc: 'De dónde sale el material y cómo se construye un chiste.', desde: 1, hasta: 4 },
@@ -58,7 +93,7 @@
               '<summary><span class="module-num" title="Módulo ' + parseInt(m.num, 10) + ' de ' + mods.length + '">' + UTIL.numModulo(m) + '</span>' +
               '<span class="module-titles"><strong>' + UTIL.esc(m.titulo) + '</strong><em>' + UTIL.esc(m.sub) + '</em></span>' +
               '<span class="module-pct">' + pctM + ' %</span></summary>' +
-              '<div class="module-body"><p><strong>Objetivo:</strong> ' + m.objetivo + '</p>' +
+              '<div class="module-body"><p><strong>Objetivo:</strong> ' + autolinkRefs(m.objetivo) + '</p>' +
               '<p class="module-meta">' + m.secciones.length + ' secciones de teoría · ' + m.ejercicios.length + ' ejercicios interactivos</p>' +
               '<a class="btn" href="#/modulo/' + (m.slug || m.id) + '">Abrir el módulo</a></div></details>';
           }).join('') + '</div></section>';
@@ -71,7 +106,7 @@
           '<span class="module-num">' + (i + 1) + '</span>' +
           '<span class="module-titles"><strong>' + UTIL.esc(s.titulo) + '</strong><em>' + UTIL.esc(s.duracion) + ' · ' + s.ejercicios.length + ' ejercicios</em></span>' +
           '<span class="module-pct">' + (hecha ? '✓' : 'Pendiente') + '</span></summary>' +
-          '<div class="module-body"><p>' + s.objetivos.map(function (o) { return '• ' + o; }).join('<br>') + '</p>' +
+          '<div class="module-body"><p>' + s.objetivos.map(function (o) { return '• ' + autolinkRefs(o); }).join('<br>') + '</p>' +
           '<a class="btn" href="#/sesion/' + s.id + '">Abrir la sesión</a></div></details>';
       }).join('') + '</div></section>';
     view.innerHTML = html;
@@ -154,7 +189,7 @@
       return '<details class="section theory leccion' + (leida ? ' leccion-ok' : '') + '" data-sec="' + key + '" id="sec-' + key + '"' + (i === primeraPend ? ' open' : '') + '>' +
         '<summary><span class="lej-num">Lección ' + (i + 1) + '</span><span class="lej-titulo">' + s.t + '</span>' +
         '<span class="lej-chip' + (leida ? ' ok' : '') + '">' + (leida ? '\u2713 estudiada' : 'pendiente') + '</span></summary>' +
-        '<div class="section-body">' + s.h + '</div>' +
+        '<div class="section-body">' + autolinkRefs(s.h) + '</div>' +
         ejsHTML +
         '<label class="leido-check"><input type="checkbox" data-leido="' + key + '" ' + (leida ? 'checked' : '') + '> Lección estudiada (despliega, lee y marca: al validarlas todas, el módulo queda validado)</label>' +
         '</details>';
@@ -179,8 +214,8 @@
 
     view.innerHTML =
       head('Fase ' + (function (n) { var f = FASES.find(function (x) { return n >= x.desde && n <= x.hasta; }); return f ? f.nombre.split('·')[0].replace('Fase', '').trim() : 'I'; })(parseInt(m.num, 10)) + ' · Módulo ' + UTIL.numModulo(m) + ' (n.º ' + parseInt(m.num, 10) + ')', m.titulo, m.sub) +
-      '<div class="page-intro"><p><strong>Objetivo del módulo:</strong> ' + m.objetivo + '</p>' +
-      (m.comoUsarlo ? '<p><strong>Cómo usarlo:</strong> ' + m.comoUsarlo + '</p>' : '') +
+      '<div class="page-intro"><p><strong>Objetivo del módulo:</strong> ' + autolinkRefs(m.objetivo) + '</p>' +
+      (m.comoUsarlo ? '<p><strong>Cómo usarlo:</strong> ' + autolinkRefs(m.comoUsarlo) + '</p>' : '') +
       rutasHTML +
       '<button type="button" class="btn btn-ghost" data-mod-done>' + (STORE.isModuloDone(m.id) ? '✓ Módulo estudiado (clic para desmarcar)' : 'Marcar módulo completo') + '</button></div>' +
       (window.NANARD ? window.NANARD.box(tiempoNanard(m)) : '') +
@@ -195,7 +230,7 @@
       (m.id === 'm03' ? '<section class="section"><h3>Laboratorio de asociaciones de ideas</h3><div class="section-body"><div id="mech-list" class="mech-list"></div></div></section>' : '') +
       '<section class="section exercises-section"><h3>Parte práctica · Ejercicios del módulo</h3>' +
       '<div id="mod-exercises" class="exercises"></div></section>' +
-      (m.resultado ? '<section class="section resultado"><h3>Resultado esperado</h3><div class="section-body">' + m.resultado + '</div></section>' : '');
+      (m.resultado ? '<section class="section resultado"><h3>Resultado esperado</h3><div class="section-body">' + autolinkRefs(m.resultado) + '</div></section>' : '');
 
     var botones = view.querySelectorAll('[data-leido]');
     function actualizarProgresoLecciones() {
@@ -396,7 +431,7 @@
           '<span class="module-num">' + (i + 1) + '</span>' +
           '<span class="module-titles"><strong>' + UTIL.esc(s.titulo) + '</strong><em>' + UTIL.esc(s.duracion) + ' · ' + s.ejercicios.length + ' ejercicios</em></span>' +
           '<span class="module-pct">' + (hecha ? '✓' : 'Pendiente') + '</span></summary>' +
-          '<div class="module-body"><p>' + s.objetivos.map(function (o) { return '• ' + o; }).join('<br>') + '</p>' +
+          '<div class="module-body"><p>' + s.objetivos.map(function (o) { return '• ' + autolinkRefs(o); }).join('<br>') + '</p>' +
           '<a class="btn" href="#/sesion/' + s.id + '">Abrir la sesión</a></div></details>';
       }).join('') + '</div>';
   };
@@ -406,7 +441,7 @@
     if (!s) { view.innerHTML = '<p class="muted">Sesión no encontrada.</p>'; return; }
 
     var teoriaHTML = (s.teoria || []).map(function (t) {
-      return '<section class="section theory"><h3>' + t.t + '</h3><div class="section-body">' + t.h + '</div></section>';
+      return '<section class="section theory"><h3>' + t.t + '</h3><div class="section-body">' + autolinkRefs(t.h) + '</div></section>';
     }).join('');
 
     var autoevalHTML = (s.autoeval || []).map(function (frase, i) {
@@ -421,13 +456,13 @@
     view.innerHTML =
       '<header class="page-head"><p class="page-kicker">Sesión guiada</p><h2>' + UTIL.esc(s.titulo) + '</h2>' +
       '<p class="page-sub">' + UTIL.esc(s.duracion) + '</p></header>' +
-      '<div class="page-intro"><h3>Objetivos</h3><ul>' + s.objetivos.map(function (o) { return '<li>' + o + '</li>'; }).join('') + '</ul>' +
+      '<div class="page-intro"><h3>Objetivos</h3><ul>' + s.objetivos.map(function (o) { return '<li>' + autolinkRefs(o) + '</li>'; }).join('') + '</ul>' +
       '<button type="button" class="btn btn-ghost" data-ses-done>' + (STORE.isSesionDone(s.id) ? '✓ Sesión realizada (clic para desmarcar)' : 'Marcar sesión como realizada') + '</button></div>' +
       teoriaHTML +
       '<section class="section exercises-section"><h3>Ejercicios de la sesión</h3><div id="ses-exercises" class="exercises"></div></section>' +
-      (s.resultado ? '<section class="section resultado"><h3>Resultado esperado</h3><div class="section-body">' + s.resultado + '</div></section>' : '') +
+      (s.resultado ? '<section class="section resultado"><h3>Resultado esperado</h3><div class="section-body">' + autolinkRefs(s.resultado) + '</div></section>' : '') +
       (s.autoeval && s.autoeval.length ? '<section class="section autoeval"><h3>Autoevaluación de la sesión</h3><p class="muted">Valora cada afirmación del 1 (nada) al 5 (totalmente). Solo es una brújula, no una nota.</p>' + autoevalHTML + '</section>' : '') +
-      (s.siguiente ? '<section class="section siguiente"><h3>Conclusión y siguientes pasos</h3><div class="section-body">' + s.siguiente + '</div></section>' : '');
+      (s.siguiente ? '<section class="section siguiente"><h3>Conclusión y siguientes pasos</h3><div class="section-body">' + autolinkRefs(s.siguiente) + '</div></section>' : '');
 
     RENDER.renderInto(view.querySelector('#ses-exercises'), s.ejercicios, { meta: false });
 
