@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guía personal — Taller de Nanard</title>
+<style>
+  :root{
+    --bg:#12151c; --panel:#1b2030; --panel2:#232a3e; --borde:#323b56;
+    --texto:#e8ebf4; --texto2:#9aa3bd; --acento:#e0b34c; --acento2:#7d9c5a;
+    --hecha:#4c8a4f; --curso:#c98a2d; --pendi:#5a6480; --rojo:#c05b5b;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--texto);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+  header{position:sticky;top:0;z-index:5;background:var(--panel);border-bottom:1px solid var(--borde);padding:10px 16px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+  header h1{font-size:17px;margin:0}
+  header .stats{color:var(--texto2);font-size:13px}
+  header .stats b{color:var(--acento)}
+  header .spacer{flex:1}
+  button{background:var(--panel2);color:var(--texto);border:1px solid var(--borde);border-radius:8px;padding:6px 12px;cursor:pointer;font-size:13px}
+  button:hover{border-color:var(--acento)}
+  button.prim{background:var(--acento);color:#1a1508;border-color:var(--acento);font-weight:600}
+  #layout{display:flex;min-height:calc(100vh - 58px)}
+  #lateral{width:290px;min-width:230px;border-right:1px solid var(--borde);background:var(--panel);overflow-y:auto;max-height:calc(100vh - 58px);position:sticky;top:58px}
+  #lateral .fam{padding:8px 12px;cursor:pointer;border-bottom:1px solid #212739;display:flex;justify-content:space-between;gap:8px;align-items:center}
+  #lateral .fam:hover{background:var(--panel2)}
+  #lateral .fam.sel{background:var(--panel2);border-left:3px solid var(--acento)}
+  #lateral .fam .nombre{font-size:13px;line-height:1.3}
+  #lateral .fam .mini{font-size:11px;color:var(--texto2);white-space:nowrap}
+  .barra{height:4px;background:var(--pendi);border-radius:2px;overflow:hidden;margin-top:4px}
+  .barra i{display:block;height:100%;background:var(--hecha)}
+  #principal{flex:1;padding:16px 20px;max-width:1200px}
+  .filtros{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+  .filtros input,.filtros select{background:var(--panel2);color:var(--texto);border:1px solid var(--borde);border-radius:8px;padding:6px 10px;font-size:13px}
+  .unidad{background:var(--panel);border:1px solid var(--borde);border-radius:12px;padding:14px 16px;margin-bottom:18px}
+  .unidad .cab{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin-bottom:10px}
+  .unidad .cab .k{font-family:ui-monospace,monospace;font-size:11px;color:var(--texto2)}
+  .unidad .cab .tit{font-weight:600}
+  .unidad .cab .estado{margin-left:auto;display:flex;gap:6px}
+  .unidad .cab .estado button{padding:3px 9px;font-size:11px}
+  .estado .e-pendiente{color:var(--texto2)}
+  .estado .e-curso{color:var(--curso);border-color:var(--curso)}
+  .estado .e-hecha{color:#fff;background:var(--hecha);border-color:var(--hecha)}
+  .columnas{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media (max-width:980px){.columnas{grid-template-columns:1fr}}
+  .zona h4{margin:0 0 6px;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--texto2)}
+  .zona .base{background:var(--panel2);border:1px solid var(--borde);border-radius:8px;padding:10px 12px;font-size:14px;white-space:pre-wrap;max-height:340px;overflow:auto}
+  .zona .base.html-render p{margin:.4em 0}
+  .zona .idea{background:#20283a;border-left:3px solid var(--acento2);border-radius:0 8px 8px 0;padding:8px 12px;font-size:13px;color:var(--texto2);margin-top:10px;white-space:pre-wrap}
+  .zona .fr-vacia{color:var(--texto2);font-style:italic}
+  [contenteditable]{background:#141824;border:1px solid var(--borde);border-radius:8px;padding:10px 12px;font-size:14px;min-height:120px;max-height:420px;overflow:auto;white-space:pre-wrap;outline:none}
+  [contenteditable]:focus{border-color:var(--acento)}
+  .protTok{background:#3a3320;color:var(--acento);border-radius:4px;padding:0 3px;user-select:none}
+  textarea{width:100%;background:#141824;color:var(--texto);border:1px solid var(--borde);border-radius:8px;padding:10px 12px;font:14px/1.5 inherit;min-height:120px;resize:vertical;outline:none}
+  textarea:focus{border-color:var(--acento)}
+  .nav-unidad{display:flex;gap:10px;align-items:center;margin:4px 0 18px}
+  .toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--panel2);border:1px solid var(--acento);border-radius:10px;padding:10px 18px;font-size:14px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:9}
+  .toast.ver{opacity:1}
+  .vacio{color:var(--texto2);padding:30px;text-align:center}
+</style>
+</head>
+<body>
+<header>
+  <h1>📝 Guía personal — Taller de Nanard</h1>
+  <span class="stats" id="stats"></span>
+  <span class="spacer"></span>
+  <button id="btnGuardar">💾 Exportar sesión</button>
+  <button id="btnCargar">📂 Cargar sesión</button>
+  <button id="btnExportar" class="prim">⬆️ Exportar para aplicar</button>
+  <input type="file" id="fileIn" accept=".json,application/json" style="display:none">
+</header>
+<div id="layout">
+  <nav id="lateral"></nav>
+  <main id="principal">
+    <div class="filtros">
+      <input id="buscar" type="search" placeholder="Buscar en la familia… (Enter)" style="min-width:260px">
+      <select id="filtroEstado">
+        <option value="todos">Todos los estados</option>
+        <option value="pendiente">Pendientes</option>
+        <option value="curso">En curso</option>
+        <option value="hecha">Hechas</option>
+      </select>
+      <label style="font-size:13px;color:var(--texto2)"><input type="checkbox" id="soloEditadas"> solo con cambios</label>
+      <span id="posInfo" style="font-size:13px;color:var(--texto2)"></span>
+    </div>
+    <div class="nav-unidad">
+      <button id="btnPrev">← Anterior</button>
+      <button id="btnNext">Siguiente →</button>
+      <button id="btnSigPendiente">Siguiente pendiente ↷</button>
+    </div>
+    <div id="lista"></div>
+  </main>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+/*__GUIA_DATA__*/
+</script>
+<script>
+(function(){
+'use strict';
+var LS_KEY = 'guia-personal-taller-v1';
+var ESTADOS = ['pendiente','curso','hecha'];
+var ETIQUETA_ESTADO = { pendiente:'Pendiente', curso:'En curso', hecha:'Hecha' };
+
+var unidades = window.GUIA.unidades;
+var state = { edits:{}, estados:{}, idioma:'es' };
+
+unidades.forEach(function(u){ u._idx = 0; });
+var familias = [];
+(function(){
+  var vistos = {}, orden = [];
+  unidades.forEach(function(u){
+    if (!vistos[u.fam]) { vistos[u.fam] = { fam:u.fam, tit:u.famTit }; orden.push(vistos[u.fam]); }
+  });
+  familias = orden;
+})();
+
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function storageOK(){ try{ localStorage.setItem('__t','1'); localStorage.removeItem('__t'); return true; }catch(e){ return false; } }
+function toast(msg){ var t=$('toast'); t.textContent=msg; t.classList.add('ver'); clearTimeout(t._h); t._h=setTimeout(function(){ t.classList.remove('ver'); },2200); }
+
+function estadoDe(u){ return state.estados[u.k] || 'pendiente'; }
+function editDe(u){ return state.edits[u.k] || {}; }
+
+function estadoGlobal(){
+  var hechas=0, tocadas=0;
+  unidades.forEach(function(u){
+    var e = estadoDe(u);
+    if (e==='hecha') hechas++;
+    var ed = editDe(u);
+    if ((ed.es && ed.es!==u.es) || (ed.fr && ed.fr!==u.fr)) tocadas++;
+  });
+  return { hechas:hechas, total:unidades.length, tocadas:tocadas };
+}
+
+function renderStats(){
+  var g = estadoGlobal();
+  $('stats').innerHTML = '<b>' + g.hechas + '</b>/' + g.total + ' hechas · ' +
+    g.tocadas + ' con cambios · ' + Math.round(100*g.hechas/g.total) + '%';
+}
+
+function renderLateral(){
+  var h = '';
+  familias.forEach(function(f){
+    var us = unidades.filter(function(u){ return u.fam===f.fam; });
+    var hechas = us.filter(function(u){ return estadoDe(u)==='hecha'; }).length;
+    var pct = Math.round(100*hechas/us.length);
+    h += '<div class="fam' + (famActual && famActual===f.fam ? ' sel':'') + '" data-fam="' + esc(f.fam) + '">' +
+      '<span class="nombre">' + esc(f.tit) + '</span>' +
+      '<span class="mini">' + hechas + '/' + us.length + '</span></div>';
+  });
+  $('lateral').innerHTML = h;
+  Array.prototype.forEach.call($('lateral').children, function(el){
+    el.addEventListener('click', function(){
+      famActual = el.getAttribute('data-fam');
+      desdeIndice = 0;
+      renderLateral(); renderLista();
+      window.scrollTo(0,0);
+    });
+  });
+}
+
+var famActual = null, desdeIndice = 0, filtroQ = '', filtroE = 'todos', soloEdit = false;
+
+function unidadesFamilia(){
+  return unidades.filter(function(u){ return u.fam===famActual; });
+}
+function visibles(){
+  var us = unidadesFamilia();
+  if (filtroE!=='todos') us = us.filter(function(u){ return estadoDe(u)===filtroE || (filtroE==='curso' && estadoDe(u)==='curso'); });
+  if (soloEdit) us = us.filter(function(u){ var ed=editDe(u); return (ed.es && ed.es!==u.es) || (ed.fr && ed.fr!==u.fr); });
+  if (filtroQ) {
+    var q = filtroQ.toLowerCase();
+    us = us.filter(function(u){
+      var ed = editDe(u);
+      return (u.es+' '+(ed.es||'')+' '+(ed.fr||'')+' '+u.tit).toLowerCase().indexOf(q)>=0;
+    });
+  }
+  return us;
+}
+
+function tokensHTML(s){
+  var partes = String(s).split(/(<[^>]*>|\$\{[^}]*\})/);
+  var h = '';
+  for (var i=0;i<partes.length;i++){
+    var p = partes[i];
+    if (!p) continue;
+    if (/^(<[^>]*>|\$\{[^}]*\})$/.test(p)) h += '<span class="protTok" contenteditable="false">' + esc(p) + '</span>';
+    else h += esc(p);
+  }
+  return h;
+}
+function serializarEditable(el){
+  var out = '';
+  el.childNodes.forEach(function(n){
+    if (n.nodeType===3) out += n.nodeValue;
+    else if (n.nodeType===1) out += n.textContent;
+  });
+  return out;
+}
+function renderBase(u, valor, cont){
+  if (u.tipo==='html'){
+    cont.classList.add('html-render');
+    cont.innerHTML = tokensHTML(valor);
+  } else {
+    cont.textContent = valor;
+  }
+}
+
+function renderUnidad(u){
+  var ed = editDe(u);
+  var esV = ed.es!==undefined ? ed.es : u.es;
+  var frV = ed.fr!==undefined ? ed.fr : (u.fr || '');
+  var st = estadoDe(u);
+  var div = document.createElement('div');
+  div.className='unidad'; div.id='u-' + u._idx;
+  var botonesEstado = ESTADOS.map(function(e){
+    return '<button data-est="' + e + '" class="e-' + e + (st===e?' sel':'') + '"' +
+      (st===e?' style="background:var(--' + (e==='hecha'?'hecha':'panel2') + ')"':'') + '>' +
+      ETIQUETA_ESTADO[e] + '</button>';
+  }).join('');
+  div.innerHTML =
+    '<div class="cab"><span class="tit">' + esc(u.tit) + '</span>' +
+    '<span class="k">' + esc(u.k) + ' · ' + u.tipo + '</span>' +
+    '<span class="estado">' + botonesEstado + '</span></div>' +
+    '<div class="columnas">' +
+      '<div class="zona"><h4>Texto actual (ES)</h4><div class="base" id="base-es"></div>' +
+        (u.idea ? '<div class="idea">💡 ' + esc(u.idea) + '</div>' : '') + '</div>' +
+      '<div class="zona"><h4>Tu versión</h4>' +
+        '<div style="display:flex;gap:8px;margin-bottom:6px">' +
+          '<button data-lang="es" class="tab-lang">ES</button>' +
+          '<button data-lang="fr" class="tab-lang">FR' + (u.fr ? '' : ' (sin traducir)') + '</button>' +
+        '</div>' +
+        '<div id="edit-zona"></div>' +
+      '</div>' +
+    '</div>';
+  renderBase(u, esV, div.querySelector('#base-es'));
+
+  var zonaEdit = div.querySelector('#edit-zona');
+  var langActual = state.idioma==='fr' ? 'fr' : 'es';
+  function pintaEdit(){
+    var esFR = langActual==='fr';
+    var valor = esFR ? frV : esV;
+    if (esFR && !u.fr && (ed.fr===undefined)) {
+      zonaEdit.innerHTML = '<textarea data-lang="fr" placeholder="Versión francesa (puedes traducir aquí)…"></textarea>';
+    } else if (u.tipo==='html'){
+      zonaEdit.innerHTML = '<div contenteditable="true" data-lang="' + langActual + '">' + tokensHTML(valor) + '</div>';
+    } else {
+      zonaEdit.innerHTML = '<textarea data-lang="' + langActual + '">' + esc(valor) + '</textarea>';
+    }
+    var el = zonaEdit.firstChild;
+    var guardar = function(){
+      var v = el.tagName==='TEXTAREA' ? el.value : serializarEditable(el);
+      var antes = Object.assign({}, editDe(u));
+      if (langActual==='fr'){ antes.fr = v; } else { antes.es = v; }
+      state.edits[u.k] = antes;
+      agendarGuardado(); renderStats();
+    };
+    el.addEventListener('input', guardar);
+    el.addEventListener('blur', guardar);
+  }
+  pintaEdit();
+  Array.prototype.forEach.call(div.querySelectorAll('.tab-lang'), function(b){
+    b.addEventListener('click', function(){
+      langActual = b.getAttribute('data-lang');
+      state.idioma = langActual;
+      pintaEdit();
+    });
+  });
+  Array.prototype.forEach.call(div.querySelectorAll('.estado button'), function(b){
+    b.addEventListener('click', function(){
+      state.estados[u.k] = b.getAttribute('data-est');
+      agendarGuardado(); renderStats(); renderLateral();
+      Array.prototype.forEach.call(div.querySelectorAll('.estado button'), function(x){
+        var e = x.getAttribute('data-est');
+        x.style.background = e===state.estados[u.k] && e==='hecha' ? 'var(--hecha)' : '';
+      });
+    });
+  });
+  return div;
+}
+
+function renderLista(){
+  var us = visibles();
+  var porPagina = 6;
+  var vistos = us.slice(desdeIndice, desdeIndice + porPagina);
+  $('posInfo').textContent = us.length ? (desdeIndice+1) + '–' + Math.min(desdeIndice+porPagina, us.length) + ' de ' + us.length : 'nada visible';
+  if (!us.length){ $('lista').innerHTML = '<div class="vacio">Ninguna unidad con estos filtros.</div>'; return; }
+  $('lista').innerHTML = '';
+  vistos.forEach(function(u){
+    u._idx = us.indexOf(u);
+    $('lista').appendChild(renderUnidad(u));
+  });
+}
+
+function mover(d){
+  var us = visibles();
+  desdeIndice = Math.max(0, Math.min(desdeIndice + d, Math.max(0, us.length-1)));
+  renderLista(); window.scrollTo(0,0);
+}
+function siguientePendiente(){
+  var us = unidadesFamilia();
+  var inicio = desdeIndice;
+  for (var i=1;i<=us.length;i++){
+    var u = us[(inicio+i)%us.length];
+    if (estadoDe(u)!=='hecha'){ desdeIndice = Math.max(0,us.indexOf(u)); renderLista(); window.scrollTo(0,0); return; }
+  }
+  toast('Toda la familia está hecha 🎉');
+}
+
+var saveTimer=null;
+function agendarGuardado(){
+  if (!storageOK()) return;
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(function(){
+    try{ localStorage.setItem(LS_KEY, stateJSON()); }catch(e){}
+  },400);
+}
+function stateJSON(){
+  return JSON.stringify({ v:1, edits:state.edits, estados:state.estados, ts:Date.now() });
+}
+function cargarEstado(obj){
+  if (!obj || obj.v!==1) return false;
+  state.edits = obj.edits || {};
+  state.estados = obj.estados || {};
+  return true;
+}
+
+function descargar(contenido, nombre, mime){
+  var a = document.createElement('a');
+  var blob = new Blob([contenido], { type:mime });
+  a.href = URL.createObjectURL(blob);
+  a.download = nombre;
+  document.body.appendChild(a); a.click();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); },300);
+}
+
+$('btnGuardar').addEventListener('click', function(){
+  descargar(stateJSON(), 'sesion-guia-personal.json', 'application/json');
+  toast('Sesión exportada');
+});
+$('btnCargar').addEventListener('click', function(){ $('fileIn').click(); });
+$('fileIn').addEventListener('change', function(ev){
+  var f = ev.target.files[0]; if (!f) return;
+  var r = new FileReader();
+  r.onload = function(){
+    try{
+      if (cargarEstado(JSON.parse(r.result))){ agendarGuardado(); renderStats(); renderLateral(); renderLista(); toast('Sesión cargada'); }
+      else toast('⚠️ Formato no reconocido');
+    }catch(e){ toast('⚠️ JSON inválido'); }
+  };
+  r.readAsText(f);
+  ev.target.value='';
+});
+$('btnExportar').addEventListener('click', function(){
+  var edits = {};
+  var n = 0;
+  unidades.forEach(function(u){
+    var ed = state.edits[u.k] || {};
+    var cambioES = typeof ed.es==='string' && ed.es!==u.es;
+    var fr = typeof ed.fr==='string' ? ed.fr : '';
+    if (cambioES || fr.trim()){
+      edits[u.k] = { es: cambioES ? ed.es : u.es, fr: fr };
+      n++;
+    }
+  });
+  if (!n){ toast('Nada que exportar todavía'); return; }
+  descargar(JSON.stringify({ meta:{ herramienta:'guia-personal', ts:new Date().toISOString() }, edits:edits }, null, 1),
+    'guia-final.json', 'application/json');
+  toast(n + ' unidades exportadas');
+});
+$('buscar').addEventListener('keydown', function(ev){
+  if (ev.key==='Enter'){ filtroQ = $('buscar').value.trim(); desdeIndice=0; renderLista(); }
+});
+$('buscar').addEventListener('input', function(){
+  if (!$('buscar').value){ filtroQ=''; desdeIndice=0; renderLista(); }
+});
+$('filtroEstado').addEventListener('change', function(){ filtroE=$('filtroEstado').value; desdeIndice=0; renderLista(); });
+$('soloEditadas').addEventListener('change', function(){ soloEdit=$('soloEditadas').checked; desdeIndice=0; renderLista(); });
+$('btnPrev').addEventListener('click', function(){ mover(-1); });
+$('btnNext').addEventListener('click', function(){ mover(1); });
+$('btnSigPendiente').addEventListener('click', siguientePendiente);
+
+famActual = familias.length ? familias[0].fam : null;
+if (storageOK()){
+  try{
+    var raw = localStorage.getItem(LS_KEY);
+    if (raw) cargarEstado(JSON.parse(raw));
+  }catch(e){}
+}
+renderStats(); renderLateral(); renderLista();
+})();
+</script>
+</body>
+</html>

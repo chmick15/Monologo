@@ -13,7 +13,7 @@
   <div class="splash-card">
     <div class="splash-logo"><svg width="96" height="70" viewBox="0 0 64 46" role="img" aria-label="Béret de Nanard"><path d="M7 34 C3 20 15 8 32 8 C49 8 61 20 57 34 Z" fill="#6b7a4f"/><path d="M7 34 C3 20 15 8 32 8 C22 12 12 22 10 34 Z" fill="#7d8b5a"/><rect x="4" y="32" width="56" height="7" rx="3.5" fill="#57643f"/><circle cx="32" cy="7" r="3.2" fill="#4a5535"/></svg></div>
     <p class="splash-titulo">Taller de <strong>Nanard</strong></p>
-    <p class="splash-sub">Preparando el taller: módulos, cuaderno y herramientas…</p>
+    <p class="splash-sub" data-i18n="ui.splash">Preparando el taller: módulos, cuaderno y herramientas…</p>
   </div>
 </div>
 
@@ -21,26 +21,27 @@
 
 <header class="topbar no-print">
   <button id="btn-menu" class="icon-btn" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="sidebar">
-    <span class="menu-glyph" aria-hidden="true">☰</span><span class="icon-btn-label">Menú</span>
+    <span class="menu-glyph" aria-hidden="true">☰</span><span class="icon-btn-label" data-i18n="ui.menu">Menú</span>
   </button>
   <a class="brand" href="#/inicio">
     <span class="brand-mark" aria-hidden="true"><svg width="30" height="22" viewBox="0 0 64 46"><path d="M7 34 C3 20 15 8 32 8 C49 8 61 20 57 34 Z" fill="#6b7a4f"/><path d="M7 34 C3 20 15 8 32 8 C22 12 12 22 10 34 Z" fill="#7d8b5a"/><rect x="4" y="32" width="56" height="7" rx="3.5" fill="#57643f"/><circle cx="32" cy="7" r="3.2" fill="#4a5535"/></svg></span>
     <span class="brand-name">Taller de <strong>Nanard</strong></span>
   </a>
   <div class="topbar-tools">
-    <button id="btn-buscar" class="btn btn-ghost btn-sm" type="button">🔍 Buscar</button>
+    <button id="btn-buscar" class="btn btn-ghost btn-sm" type="button">🔍 <span data-i18n="ui.buscar">Buscar</span></button>
+    <button id="btn-idioma" class="btn btn-ghost btn-sm" type="button" title="Español / Français" aria-label="Cambiar idioma">FR</button>
     <span id="topbar-user" class="topbar-user" hidden></span>
-    <span id="save-indicator" class="save-indicator" role="status" aria-live="polite">Guardado</span>
+    <span id="save-indicator" class="save-indicator" role="status" aria-live="polite" data-i18n="ui.guardado">Guardado</span>
   </div>
 </header>
 
 <div id="search-panel" class="search-panel no-print" hidden>
   <label class="visually-hidden" for="search-input">Buscar en tu contenido y en el curso</label>
-  <input id="search-input" type="search" placeholder="Busca en tu contenido y en todo el curso (módulos, ejercicios, mecanismos, bibliografía)…" autocomplete="off">
+  <input id="search-input" type="search" placeholder="Busca en tu contenido y en todo el curso (módulos, ejercicios, mecanismos, bibliografía)…" autocomplete="off" data-i18n="ui.buscar_ph">
   <div id="search-filtros" class="search-filtros">
-    <button type="button" class="sf-btn on" data-sf="todo">Todo</button>
-    <button type="button" class="sf-btn" data-sf="mio">Mi contenido</button>
-    <button type="button" class="sf-btn" data-sf="curso">El curso</button>
+    <button type="button" class="sf-btn on" data-sf="todo" data-i18n="ui.sf_todo">Todo</button>
+    <button type="button" class="sf-btn" data-sf="mio" data-i18n="ui.sf_mio">Mi contenido</button>
+    <button type="button" class="sf-btn" data-sf="curso" data-i18n="ui.sf_curso">El curso</button>
   </div>
   <div id="search-results" class="search-results" aria-live="polite"></div>
 </div>
@@ -48,49 +49,49 @@
 <div class="layout no-print">
   <nav id="sidebar" class="sidebar" aria-label="Navegación principal">
     <ul class="nav-list">
-      <li><a href="#/inicio" data-nav="inicio">🏠 Inicio</a></li>
-      <li><details class="nav-grupo"><summary class="nav-sep">Aprender</summary>
+      <li><a href="#/inicio" data-nav="inicio">🏠 <span data-i18n="ui.inicio">Inicio</span></a></li>
+      <li><details class="nav-grupo"><summary class="nav-sep" data-i18n="ui.aprender">Aprender</summary>
         <ul>
-          <li><a href="#/rutas" data-nav="rutas">🎤 Caminos</a></li>
-          <li><a href="#/curso" data-nav="curso">📚 Cursos</a></li>
-          <li><a href="#/creatividad" data-nav="creatividad">🎲 Creatividad diaria</a></li>
-          <li><a href="#/glosario" data-nav="glosario">🔤 Glosario</a></li>
+          <li><a href="#/rutas" data-nav="rutas">🎤 <span data-i18n="ui.caminos">Caminos</span></a></li>
+          <li><a href="#/curso" data-nav="curso">📚 <span data-i18n="ui.cursos">Cursos</span></a></li>
+          <li><a href="#/creatividad" data-nav="creatividad">🎲 <span data-i18n="ui.creatividad">Creatividad diaria</span></a></li>
+          <li><a href="#/glosario" data-nav="glosario">🔤 <span data-i18n="ui.glosario">Glosario</span></a></li>
         </ul>
       </details></li>
       <li id="nav-camino-slot"></li>
-      <li><details class="nav-grupo"><summary class="nav-sep">Cuaderno</summary>
+      <li><details class="nav-grupo"><summary class="nav-sep" data-i18n="ui.cuaderno">Cuaderno</summary>
         <ul>
-          <li><a href="#/personaje" data-nav="personaje">🎭 Mis personajes</a></li>
-          <li><a href="#/ideas" data-nav="ideas">💡 Banco de ideas</a></li>
-          <li><a href="#/chistes" data-nav="chistes">😂 Mis chistes</a></li>
-          <li><a href="#/bits" data-nav="bits">🎬 Mis bits</a></li>
+          <li><a href="#/personaje" data-nav="personaje">🎭 <span data-i18n="ui.personajes">Mis personajes</span></a></li>
+          <li><a href="#/ideas" data-nav="ideas">💡 <span data-i18n="ui.ideas">Banco de ideas</span></a></li>
+          <li><a href="#/chistes" data-nav="chistes">😂 <span data-i18n="ui.chistes">Mis chistes</span></a></li>
+          <li><a href="#/bits" data-nav="bits">🎬 <span data-i18n="ui.bits">Mis bits</span></a></li>
         </ul>
       </details></li>
-      <li><details class="nav-grupo"><summary class="nav-sep">Escritos</summary>
+      <li><details class="nav-grupo"><summary class="nav-sep" data-i18n="ui.escritos_grupo">Escritos</summary>
         <ul>
-          <li><a href="#/escritos" data-nav="escritos">📝 Mis escritos</a></li>
-          <li><a href="#/buddy" data-nav="buddy">🤝 Comedy Buddy</a></li>
+          <li><a href="#/escritos" data-nav="escritos">📝 <span data-i18n="ui.escritos">Mis escritos</span></a></li>
+          <li><a href="#/buddy" data-nav="buddy">🤝 <span data-i18n="ui.buddy">Comedy Buddy</span></a></li>
         </ul>
       </details></li>
-      <li><details class="nav-grupo"><summary class="nav-sep">Herramientas</summary>
+      <li><details class="nav-grupo"><summary class="nav-sep" data-i18n="ui.herramientas">Herramientas</summary>
         <ul>
-          <li><a href="#/textos" data-nav="textos">📝 Mis textos</a></li>
+          <li><a href="#/textos" data-nav="textos">📝 <span data-i18n="ui.textos">Mis textos</span></a></li>
           <li><a href="#/jokeweb" data-nav="jokeweb">🕸️ Joke Web</a></li>
-          <li><a href="#/ensayo" data-nav="ensayo">🎤 Ensayo</a></li>
+          <li><a href="#/ensayo" data-nav="ensayo">🎤 <span data-i18n="ui.ensayo">Ensayo</span></a></li>
         </ul>
       </details></li>
       <li><details class="nav-grupo"><summary class="nav-sep">Seguimiento</summary>
         <ul>
           <li><a href="#/respuestas" data-nav="respuestas">📝 Mis respuestas</a></li>
-          <li><a href="#/evolucion" data-nav="evolucion">📈 Mi evolución</a></li>
-          <li><a href="#/estadisticas" data-nav="estadisticas">📊 Estadísticas</a></li>
-          <li><a href="#/bibliografia" data-nav="bibliografia">📖 Bibliografía</a></li>
-          <li><a href="#/ajustes" data-nav="ajustes">⚙️ Ajustes y exportación</a></li>
+          <li><a href="#/evolucion" data-nav="evolucion">📈 <span data-i18n="ui.evolucion">Mi evolución</span></a></li>
+          <li><a href="#/estadisticas" data-nav="estadisticas">📊 <span data-i18n="ui.estadisticas">Estadísticas</span></a></li>
+          <li><a href="#/bibliografia" data-nav="bibliografia">📖 <span data-i18n="ui.bibliografia">Bibliografía</span></a></li>
+          <li><a href="#/ajustes" data-nav="ajustes">⚙️ <span data-i18n="ui.ajustes">Ajustes y exportación</span></a></li>
         </ul>
       </details></li>
     </ul>
     <div class="sidebar-progress">
-      <div class="progress-label"><span>Progreso general</span><span id="nav-progress-num">0 %</span></div>
+      <div class="progress-label"><span data-i18n="ui.progreso">Progreso general</span><span id="nav-progress-num">0 %</span></div>
       <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Progreso general del curso">
         <div class="progress-fill" id="nav-progress-fill"></div>
       </div>
@@ -105,7 +106,7 @@
 </div>
 
 <footer class="footer no-print">
-  <p>Taller de Stand-Up · Aplicación local de escritura de comedia. Todo tu trabajo se guarda únicamente en tu navegador.</p>
+  <p data-i18n="ui.footer">Taller de Stand-Up · Aplicación local de escritura de comedia. Todo tu trabajo se guarda únicamente en tu navegador.</p>
 </footer>
 
 <noscript><div class="noscript">Esta aplicación necesita JavaScript para funcionar. Actívalo y recarga la página.</div></noscript>
@@ -118,10 +119,10 @@
   <div class="timer-time" id="timer-time">05:00</div>
   <div class="timer-bar"><div class="timer-bar-fill" id="timer-bar-fill"></div></div>
   <div class="timer-actions">
-    <button id="timer-toggle" class="btn btn-sm" type="button">Pausar</button>
-    <button id="timer-stop" class="btn btn-sm btn-ghost" type="button">Terminar</button>
+    <button id="timer-toggle" class="btn btn-sm" type="button" data-i18n="ui.timer_pausar">Pausar</button>
+    <button id="timer-stop" class="btn btn-sm btn-ghost" type="button" data-i18n="ui.timer_terminar">Terminar</button>
   </div>
-  <p class="timer-note">Tu texto no se borra al terminar.</p>
+  <p class="timer-note" data-i18n="ui.timer_nota">Tu texto no se borra al terminar.</p>
 </div>
 
 <script src="js/data/modulos-a.js"></script>
@@ -136,6 +137,8 @@
 <script src="js/data/creatividad.js"></script>
 <script src="js/data/biblio.js"></script>
 <script src="js/data/lecciones-ej.js"></script>
+<script src="js/data/fr-guia.js"></script>
+<script src="js/i18n.js"></script>
 <script src="js/store.js"></script>
 <script src="js/carrera.js"></script>
 <script src="js/render.js"></script>
