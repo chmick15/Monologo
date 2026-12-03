@@ -81,7 +81,7 @@
       'Todo el curso está construido sobre fuentes verificadas. Si te engancha un libro de la lista, cómpralo: este taller es la antesala, no el sustituto.'
     ],
     ajustes: [
-      'Exporta una copia .nrd o JSON cada semana. Si el navegador limpia los datos, el taller entero desaparece: la copia es tu seguro.',
+      'Exporta una copia .nrd cada semana. Si el navegador limpia los datos, el taller entero desaparece: la copia es tu seguro.',
       'El perfil .nrd sirve para llevarte el taller a otro navegador: exporta con frase contraseña, importa en el otro sitio, y sigues donde lo dejaste.'
     ],
     modulo: [

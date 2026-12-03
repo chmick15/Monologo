@@ -427,7 +427,7 @@
   A.renderAjustes = function (viewEl, actionsEl) {
     viewEl.innerHTML =
       '<header class="page-head"><p class="page-kicker">Datos</p><h2>Ajustes y exportación</h2>' +
-      '<p class="page-sub">Tus datos viven solo en este navegador (clave "sw:data" de localStorage). Exporta copias JSON con regularidad: si borras el historial del navegador, borras el taller.</p></header>' +
+      '<p class="page-sub">Tus datos viven solo en este navegador (clave "sw:data" de localStorage). Exporta copias .nrd con regularidad: si borras el historial del navegador, borras el taller.</p></header>' +
       '<section class="section"><h3>Mi perfil</h3><div class="section-body">' +
       '<p class="perfil-actual">' + (STORE.data.perfil.nombre ? 'Perfil actual: <strong>' + UTIL.esc(STORE.data.perfil.nombre) + '</strong>' + (STORE.data.perfil.passHash ? ' · <span class="chip">candado activo</span>' : ' · <span class="chip">sin candado</span>') : 'Aún no hay perfil: escribe tu nombre y guarda.') + '</p>' +
       '<div class="form-grid">' +
@@ -465,7 +465,7 @@
       '</select></label>' +
       '</div>' +
       '<p class="muted" id="import-info"></p>' +
-      '<p class="muted">Si pusiste frase contraseña al exportar, te la pedirá al abrir. Sin frase, el archivo es legible como JSON normal.</p>' +
+      '<p class="muted">Si pusiste frase contraseña al exportar, te la pedirá al abrir. Sin frase, el archivo se abre sin pedir nada.</p>' +
       '</div></section>' +
       '<section class="section"><h3>Apariencia</h3><div class="section-body">' +
       '<div class="form-grid">' +
@@ -492,7 +492,7 @@
       '<li>Guardado automático con retardo de ~0,6 s después de cada cambio; el indicador de la barra superior muestra "Guardando…"/"Guardado".</li>' +
       '<li>Los borradores de ejercicios también se guardan: si cierras la página a mitad, el borrador reaparece.</li>' +
       '<li>Los datos sobreviven a recargar la página, cerrar el navegador y reiniciar el equipo (mientras no borres los datos del sitio).</li>' +
-      '<li><strong>Limitación honesta:</strong> si abres la app por file://, algunos navegadores (Chrome/Edge) aíslan localStorage por archivo y pueden borrarlo al vaciar datos de navegación. Para máxima seguridad, sirve la carpeta con <code>python3 -m http.server</code> (ver README) y exporta copias JSON con frecuencia.</li>' +
+      '<li><strong>Limitación honesta:</strong> si abres la app por file://, algunos navegadores (Chrome/Edge) aíslan localStorage por archivo y pueden borrarlo al vaciar datos de navegación. Para máxima seguridad, sirve la carpeta con <code>python3 -m http.server</code> (ver README) y exporta copias .nrd con frecuencia.</li>' +
       '</ul></div></section>' +
       '<section class="section zona-peligro"><h3>Zona delicada</h3><div class="section-body">' +
       '<button type="button" class="btn btn-danger" data-reset>Borrar todos mis datos</button>' +
@@ -1081,7 +1081,7 @@
     { ico: '\uD83E\uDD1D', tit: 'Comedy Buddy', txt: 'El taller con un colega: comentas su material en <strong>5 etapas</strong> (Leer \u00b7 Comentar \u00b7 Corregir \u00b7 Verificar \u00b7 Enviar), le mandas un paquete .nrd y, cuando te devuelve el suyo, lo <strong>revisas con diff car\u00e1cter a car\u00e1cter</strong> y decides qu\u00e9 aceptas en tu cuaderno.', link: '#/buddy', ver: 'Abrir Comedy Buddy' },
     { ico: '\uD83D\uDD27', tit: 'Herramientas', txt: 'Editor de textos con <strong>repertorios anclados</strong>, <strong>analizador</strong> de estructura con pastillas de colores y <strong>Joke Web</strong>, la telara\u00f1a de asociaciones de Sally Holloway.', link: '#/textos', ver: 'Abrir Herramientas' },
     { ico: '\uD83D\uDCC8', tit: 'Seguimiento', txt: 'Cadena de pr\u00e1ctica, <strong>evoluci\u00f3n</strong> gr\u00e1fica, estad\u00edsticas, XP con <strong>niveles y logros</strong> y bibliograf\u00eda recomendada.', link: '#/evolucion', ver: 'Abrir Seguimiento' },
-    { ico: '\u2699\uFE0F', tit: 'Tus datos', txt: 'Guardado autom\u00e1tico en local. Exporta tu <strong>perfil .nrd</strong> (con frase contrase\u00f1a si quieres) para abrir el taller en otro navegador o hacer copia; tambi\u00e9n copia JSON. La contrase\u00f1a local es solo de este navegador.', link: '#/ajustes', ver: 'Abrir Ajustes' }
+    { ico: '\u2699\uFE0F', tit: 'Tus datos', txt: 'Guardado autom\u00e1tico en local. Exporta tu <strong>perfil .nrd</strong> (con frase contrase\u00f1a si quieres) para abrir el taller en otro navegador o hacer copia. La contrase\u00f1a local es solo de este navegador.', link: '#/ajustes', ver: 'Abrir Ajustes' }
   ];
 
   function showTourNanard() {
