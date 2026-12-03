@@ -15731,6 +15731,9 @@ window.RUTAS.push(
 
   var NAV_KEYS = ['inicio', 'recorrido', 'curso', 'glosario', 'sesiones', 'creatividad', 'ideas', 'chistes', 'bits', 'personaje', 'textos', 'escritos', 'buddy', 'analisis', 'jokeweb', 'rutas', 'caminos', 'evolucion', 'estadisticas', 'respuestas', 'bibliografia', 'ajustes'];
 
+  /* Rutas interiores sin entrada propia en el menu: la seccion marcada es su padre. */
+  var NAV_PADRE = { recorrido: 'curso', modulo: 'curso', sesion: 'curso', sesiones: 'curso', ruta: 'rutas', camino: 'rutas', caminos: 'rutas', texto: 'textos', analisis: 'textos' };
+
   var RUTAS_PROTEGIDAS = ['recorrido', 'curso', 'modulo', 'sesiones', 'sesion', 'creatividad', 'glosario', 'rutas', 'caminos', 'camino', 'ruta', 'bibliografia'];
 
   function route() {
@@ -15739,13 +15742,14 @@ window.RUTAS.push(
     var name = parts[0] || 'inicio';
     var arg = parts[1] || '';
     var fn = ROUTES[name] || ROUTES['inicio'];
+    var nameNav = ROUTES[name] ? (NAV_PADRE[name] || name) : 'inicio';
     document.body.classList.toggle('curso-protegido', RUTAS_PROTEGIDAS.indexOf(name) >= 0);
     actions.innerHTML = '';
     view.scrollTop = 0;
     window.scrollTo(0, 0);
     fn(actions, arg);
     document.querySelectorAll('[data-nav]').forEach(function (link) {
-      var active = link.getAttribute('data-nav') === name;
+      var active = link.getAttribute('data-nav') === nameNav;
       link.classList.toggle('active', active);
     });
     var actLink = document.querySelector('[data-nav].active');
