@@ -2229,6 +2229,7 @@
       '<button type="button" class="btn" data-ed-save>Guardar nueva versión</button>' +
       '<button type="button" class="btn btn-ghost" data-ed-silencioso>Guardar sin crear versión (mismo contenido)</button>' +
       '</div></section>' +
+      '<section class="section ensayo-seccion no-print"><h3>\uD83C\uDFA4 Ensayo: leer, memorizar, grabar</h3><div class="section-body" id="ensayo-wrap"></div></section>' +
       '<section class="section comp-seccion"><h3>Cómo está construido el texto</h3><div class="section-body" id="comp-wrap">' +
       estructuraNanardHTML(t) +
       composicionHTML(t) +
@@ -2333,6 +2334,7 @@
       UTIL.toast('Bloque insertado en el texto.');
     }
     bindMaterial();
+    if (window.ENSAYO && window.IDBTAKES) ENSAYO.render(view.querySelector('#ensayo-wrap'), textoVivo);
     contenido.addEventListener('input', UTIL.debounce(function () {
       var w = UTIL.words(contenido.value);
       view.querySelector('#ed-stats').childNodes[0].textContent = w + ' palabras · ~' + (w ? Math.max(1, Math.round((w / 140) * 1.3)) : 0) + ' min estimados (140 palabras/min + 30 % por risas) ';

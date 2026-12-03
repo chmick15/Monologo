@@ -54,32 +54,6 @@
     });
   }
 
-  /* ================= Modos estudio / práctica ================= */
-  function applyMode() {
-    var modo = STORE.data.ajustes.modo;
-    document.body.classList.toggle('mode-practice', modo === 'practica');
-    document.body.classList.toggle('mode-study', modo !== 'practica');
-    var btn = document.getElementById('btn-modo');
-    if (btn) btn.textContent = modo === 'practica' ? '📖 Modo práctica (ver teoría)' : '✏️ Modo práctica';
-  }
-
-  function initModeToggle() {
-    var btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'btn btn-ghost btn-sm';
-    btn.id = 'btn-modo';
-    btn.addEventListener('click', function () {
-      STORE.data.ajustes.modo = STORE.data.ajustes.modo === 'practica' ? 'estudio' : 'practica';
-      STORE.scheduleSave();
-      applyMode();
-      UTIL.toast(STORE.data.ajustes.modo === 'practica'
-        ? 'Modo práctica: teoría y ejemplos ocultos, solo enunciado y campos.'
-        : 'Modo estudio: teoría, ejemplos y consejos visibles.');
-    });
-    document.querySelector('.topbar-tools').insertBefore(btn, document.getElementById('save-indicator'));
-    applyMode();
-  }
-
   /* ================= Tema claro / modo escenario ================= */
   function applyTema() {
     var tema = STORE.data.ajustes.tema || 'claro';
@@ -1012,7 +986,6 @@
   function iniciarTaller() {
     initSidebar();
     initTimerWidget();
-    initModeToggle();
     initTemaToggle();
     initSearch();
     window.addEventListener('hashchange', route);
