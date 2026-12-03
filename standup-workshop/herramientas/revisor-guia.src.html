@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Revisor de la guía — Taller de Nanard</title>
+<style>
+  :root{
+    --bg:#141821; --panel:#1d2432; --panel2:#26304a; --borde:#333d5c;
+    --texto:#e8ebf4; --texto2:#9aa3bd; --acento:#e0b34c; --verde:#4c8a4f; --rojo:#c05b5b;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--texto);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+  header{position:sticky;top:0;z-index:5;background:var(--panel);border-bottom:1px solid var(--borde);padding:10px 16px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+  header h1{font-size:17px;margin:0}
+  header .stats{color:var(--texto2);font-size:13px}
+  header .stats b{color:var(--acento)}
+  header .spacer{flex:1}
+  button{background:var(--panel2);color:var(--texto);border:1px solid var(--borde);border-radius:8px;padding:6px 12px;cursor:pointer;font-size:13px}
+  button:hover{border-color:var(--acento)}
+  button.prim{background:var(--acento);color:#1a1508;border-color:var(--acento);font-weight:600}
+  #principal{padding:16px 20px;max-width:1250px}
+  .filtros{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+  .filtros select,.filtros input{background:var(--panel2);color:var(--texto);border:1px solid var(--borde);border-radius:8px;padding:6px 10px;font-size:13px}
+  .unidad{background:var(--panel);border:1px solid var(--borde);border-radius:12px;padding:14px 16px;margin-bottom:18px}
+  .unidad .cab{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin-bottom:10px}
+  .unidad .cab .k{font-family:ui-monospace,monospace;font-size:11px;color:var(--texto2)}
+  .unidad .cab .tit{font-weight:600}
+  .unidad .cab .marca{margin-left:auto;display:flex;gap:8px;align-items:center}
+  .columnas{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media (max-width:980px){.columnas{grid-template-columns:1fr}}
+  .zona h4{margin:0 0 6px;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--texto2)}
+  .zona .base{background:var(--panel2);border:1px solid var(--borde);border-radius:8px;padding:10px 12px;font-size:14px;white-space:pre-wrap;max-height:340px;overflow:auto}
+  [contenteditable]{background:#171c29;border:1px solid var(--borde);border-radius:8px;padding:10px 12px;font-size:14px;min-height:100px;max-height:420px;overflow:auto;white-space:pre-wrap;outline:none}
+  [contenteditable]:focus{border-color:var(--acento)}
+  .protTok{background:#3a3320;color:var(--acento);border-radius:4px;padding:0 3px;user-select:none}
+  .aviso{margin-top:6px;font-size:12px;color:var(--rojo)}
+  .revisada{color:#fff;background:var(--verde);border-color:var(--verde)}
+  .dif{background:#3d2f17;color:var(--acento);border-radius:3px;padding:0 1px}
+  .toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--panel2);border:1px solid var(--acento);border-radius:10px;padding:10px 18px;font-size:14px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:9}
+  .toast.ver{opacity:1}
+  .vacio{color:var(--texto2);padding:30px;text-align:center}
+  .oculto{display:none}
+</style>
+</head>
+<body>
+<header>
+  <h1>🔍 Revisor de la guía</h1>
+  <span class="stats" id="stats"></span>
+  <span class="spacer"></span>
+  <button id="btnCargar">📂 Cargar sesión del autor</button>
+  <button id="btnExportar" class="prim">⬆️ Exportar corregida</button>
+  <input type="file" id="fileIn" accept=".json,application/json" style="display:none">
+</header>
+<main id="principal">
+  <div class="filtros">
+    <label style="font-size:13px;color:var(--texto2)"><input type="checkbox" id="soloCambios" checked> solo unidades con cambios del autor</label>
+    <select id="filtroFam"><option value="">Todas las familias</option></select>
+    <label style="font-size:13px;color:var(--texto2)"><input type="checkbox" id="verDifs" checked> resaltar diferencias</label>
+    <span id="posInfo" style="font-size:13px;color:var(--texto2)"></span>
+  </div>
+  <div id="lista"></div>
+  <div class="vacio" id="vacio">Carga el archivo <b>guia-final.json</b> (o la sesión completa) exportado por «Guía personal».</div>
+</main>
+<div class="toast" id="toast"></div>
+<script>
+/*__GUIA_DATA__*/
+</script>
+<script>
+(function(){
+'use strict';
+var LS_KEY = 'revisor-guia-taller-v1';
+var unidades = window.GUIA.unidades;
+var porClave = {};
+unidades.forEach(function(u){ porClave[u.k] = u; });
+
+var state = { corregidos:{}, revisadas:{} };
+
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function storageOK(){ try{ localStorage.setItem('__t','1'); localStorage.removeItem('__t'); return true; }catch(e){ return false; } }
+function toast(msg){ var t=$('toast'); t.textContent=msg; t.classList.add('ver'); clearTimeout(t._h); t._h=setTimeout(function(){ t.classList.remove('ver'); },2200); }
+
+function tokensHTML(s){
+  var partes = String(s).split(/(<[^>]*>|\$\{[^}]*\})/);
+  var h = '';
+  for (var i=0;i<partes.length;i++){
+    var p = partes[i];
+    if (!p) continue;
+    if (/^(<[^>]*>|\$\{[^}]*\})$/.test(p)) h += '<span class="protTok" contenteditable="false">' + esc(p) + '</span>';
+    else h += esc(p);
+  }
+  return h;
+}
+function serializarEditable(el){
+  var out = '';
+  el.childNodes.forEach(function(n){
+    if (n.nodeType===3) out += n.nodeValue;
+    else if (n.nodeType===1) out += n.textContent;
+  });
+  return out;
+}
+function espaciosSospechosos(orig, texto){
+  var avisos = [];
+  if (/^\s/.test(texto) && !/^\s/.test(orig)) avisos.push('espacio(s) al inicio');
+  if (/\s$/.test(texto) && !/\s$/.test(orig)) avisos.push('espacio(s) al final');
+  if ((texto.match(/\S {2,}\S/g) || []).length > (orig.match(/\S {2,}\S/g) || []).length) avisos.push('dobles espacios');
+  return avisos;
+}
+function palabrasDif(a, b){
+  // resaltado palabra a palabra del texto corregido frente al del autor
+  var pa = String(a).split(/(\s+)/), pb = String(b).split(/(\s+)/);
+  var setA = {};
+  pa.forEach(function(w){ if (w.trim()) setA[w.toLowerCase()] = (setA[w.toLowerCase()]||0)+1; });
+  var h = '';
+  pb.forEach(function(w){
+    if (!w.trim() || w.length<2){ h += esc(w); return; }
+    var k = w.toLowerCase();
+    if (setA[k] && setA[k]>0){ setA[k]--; h += esc(w); }
+    else h += '<span class="dif">' + esc(w) + '</span>';
+  });
+  return h;
+}
+
+var sesionCargada = false;
+var editsSesion = {};
+
+function unidadesRevisables(){
+  var solo = $('soloCambios').checked;
+  var fam = $('filtroFam').value;
+  return unidades.filter(function(u){
+    var ed = editsSesion[u.k];
+    if (solo && !ed) return false;
+    if (fam && u.fam!==fam) return false;
+    return true;
+  });
+}
+
+function renderStats(){
+  var us = unidadesRevisables();
+  var rev = us.filter(function(u){ return state.revisadas[u.k]; }).length;
+  $('stats').innerHTML = '<b>' + rev + '</b>/' + us.length + ' revisadas';
+}
+
+function renderUnidad(u){
+  var ed = editsSesion[u.k] || {};
+  var esAutor = (ed.es!==undefined && ed.es!==u.es) ? ed.es : u.es;
+  var frAutor = ed.fr!==undefined && ed.fr!=='' ? ed.fr : (u.fr || '');
+  var corr = state.corregidos[u.k] || {};
+  var esV = corr.es!==undefined ? corr.es : esAutor;
+  var frV = corr.fr!==undefined ? corr.fr : frAutor;
+  var div = document.createElement('div');
+  div.className='unidad';
+  var rev = state.revisadas[u.k];
+  var cab = '<div class="cab"><span class="tit">' + esc(u.tit) + '</span>' +
+    '<span class="k">' + esc(u.k) + ' · ' + u.tipo + '</span>' +
+    '<span class="marca"><label style="font-size:12px;color:var(--texto2)"><input type="checkbox" class="chk-rev"' + (rev?' checked':'') + '> revisada</label></span></div>';
+  var cols = '<div class="columnas">';
+  cols += '<div class="zona"><h4>Versión del autor (ES)</h4><div class="base">' + esc(esAutor) + '</div>';
+  if (u.idea) cols += '<div class="base" style="margin-top:8px;font-size:12px;color:var(--texto2);border-left:3px solid var(--acento)">💡 ' + esc(u.idea) + '</div>';
+  cols += '</div>';
+  cols += '<div class="zona"><h4>Corregida (ES)</h4>';
+  if (u.tipo==='html') cols += '<div contenteditable="true" data-k="' + esc(u.k) + '" data-lang="es">' + tokensHTML(esV) + '</div>';
+  else cols += '<div contenteditable="true" data-k="' + esc(u.k) + '" data-lang="es">' + esc(esV) + '</div>';
+  if ($('verDifs').checked && esV!==esAutor) cols += '<div class="base" style="margin-top:6px;font-size:12px">' + palabrasDif(esAutor, esV) + '</div>';
+  var avisos = espaciosSospechosos(esAutor, esV);
+  if (avisos.length) cols += '<div class="aviso">⚠️ ' + avisos.join(' · ') + '</div>';
+  cols += '</div>';
+  if (u.fr || frAutor || frV){
+    cols += '<div class="zona"><h4>Versión del autor (FR)</h4><div class="base">' + esc(frAutor || '<i>sin traducir</i>') + '</div></div>';
+    cols += '<div class="zona"><h4>Corregida (FR)</h4>';
+    if (u.tipo==='html') cols += '<div contenteditable="true" data-k="' + esc(u.k) + '" data-lang="fr">' + tokensHTML(frV) + '</div>';
+    else cols += '<div contenteditable="true" data-k="' + esc(u.k) + '" data-lang="fr">' + esc(frV) + '</div>';
+    cols += '</div>';
+  }
+  cols += '</div>';
+  div.innerHTML = cab + cols;
+  var chk = div.querySelector('.chk-rev');
+  chk.addEventListener('change', function(){
+    if (chk.checked) state.revisadas[u.k]=true; else delete state.revisadas[u.k];
+    guardar(); renderStats();
+  });
+  Array.prototype.forEach.call(div.querySelectorAll('[contenteditable]'), function(el){
+    el.addEventListener('blur', function(){
+      var v = serializarEditable(el);
+      var lang = el.getAttribute('data-lang');
+      var c = Object.assign({}, state.corregidos[u.k]);
+      c[lang] = v;
+      state.corregidos[u.k] = c;
+      guardar();
+    });
+  });
+  return div;
+}
+
+function renderLista(){
+  var us = unidadesRevisables();
+  $('posInfo').textContent = us.length + ' unidades';
+  $('vacio').style.display = us.length ? 'none' : '';
+  $('lista').innerHTML = '';
+  us.slice(0, 40).forEach(function(u){ $('lista').appendChild(renderUnidad(u)); });
+  if (us.length>40) $('posInfo').textContent += ' (mostrando las 40 primeras — usa los filtros)';
+  renderStats();
+}
+
+function poblarFamilias(){
+  var sel = $('filtroFam');
+  var vistos = {};
+  unidades.forEach(function(u){
+    if (vistos[u.fam]) return;
+    vistos[u.fam] = 1;
+    var o = document.createElement('option');
+    o.value = u.fam; o.textContent = u.famTit;
+    sel.appendChild(o);
+  });
+  sel.addEventListener('change', renderLista);
+}
+
+function guardar(){
+  if (!storageOK()) return;
+  try{ localStorage.setItem(LS_KEY, JSON.stringify({ v:1, corregidos:state.corregidos, revisadas:state.revisadas })); }catch(e){}
+}
+function cargarLocal(){
+  if (!storageOK()) return;
+  try{
+    var raw = localStorage.getItem(LS_KEY);
+    if (raw){
+      var s = JSON.parse(raw);
+      if (s && s.v===1){ state.corregidos = s.corregidos||{}; state.revisadas = s.revisadas||{}; }
+    }
+  }catch(e){}
+}
+
+function descargar(contenido, nombre, mime){
+  var a = document.createElement('a');
+  var blob = new Blob([contenido], { type:mime });
+  a.href = URL.createObjectURL(blob);
+  a.download = nombre;
+  document.body.appendChild(a); a.click();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); },300);
+}
+
+$('btnCargar').addEventListener('click', function(){ $('fileIn').click(); });
+$('fileIn').addEventListener('change', function(ev){
+  var f = ev.target.files[0]; if (!f) return;
+  var r = new FileReader();
+  r.onload = function(){
+    try{
+      var s = JSON.parse(r.result);
+      var edits = s.edits;
+      if (!edits){ toast('⚠️ No encuentro "edits" en el archivo'); return; }
+      var n=0;
+      Object.keys(edits).forEach(function(k){
+        if (!porClave[k]) return;
+        editsSesion[k] = edits[k];
+        n++;
+      });
+      sesionCargada = true;
+      $('vacio').style.display='none';
+      renderLista();
+      toast(n + ' unidades cargadas');
+    }catch(e){ toast('⚠️ JSON inválido'); }
+  };
+  r.readAsText(f);
+  ev.target.value='';
+});
+$('btnExportar').addEventListener('click', function(){
+  var edits = {};
+  var n = 0;
+  unidades.forEach(function(u){
+    var ed = editsSesion[u.k];
+    var corr = state.corregidos[u.k] || {};
+    if (!ed) return;
+    var es = corr.es!==undefined ? corr.es : (ed.es!==undefined ? ed.es : u.es);
+    var fr = corr.fr!==undefined ? corr.fr : (ed.fr || '');
+    if (es===u.es && !fr.trim()) return;
+    edits[u.k] = { es:es, fr:fr };
+    n++;
+  });
+  if (!n){ toast('Nada que exportar'); return; }
+  descargar(JSON.stringify({ meta:{ herramienta:'revisor-guia', ts:new Date().toISOString() }, edits:edits }, null, 1),
+    'guia-corregida.json', 'application/json');
+  toast(n + ' unidades exportadas');
+});
+$('soloCambios').addEventListener('change', renderLista);
+$('verDifs').addEventListener('change', renderLista);
+
+cargarLocal();
+poblarFamilias();
+renderLista();
+})();
+</script>
+</body>
+</html>

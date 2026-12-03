@@ -41,7 +41,7 @@ check('T39-07 enlace sin padding heredado, multilinea y con hover', css.indexOf(
 check('T39-08 chip con cursor de clic', css.indexOf('.nav-camino-pct { flex: none; font-size: .68rem; padding: .05rem .4rem; margin-left: .3rem; cursor: pointer; }') !== -1);
 
 /* ---------- 3. Mis personajes (plural) ---------- */
-check('T39-09 menu al plural en index.html', index.indexOf('Mis personajes</a>') !== -1 && index.indexOf('Mi personaje') === -1);
+check('T39-09 menu al plural en index.html', index.indexOf('Mis personajes</span></a>') !== -1 && index.indexOf('Mi personaje') === -1);
 check('T39-10 titulo de pagina al plural', notebook.indexOf('Mis personajes \\u2014 personas esc') !== -1 && notebook.indexOf('Mi personaje') === -1);
 check('T39-11 mensajes de Nanard al plural', (notebook.match(/Mis personajes/g) || []).length >= 6);
 check('T39-12 los cursos tambien usan el plural', modc.indexOf('Mis personajes') !== -1 && sesiones.indexOf('Mis personajes') !== -1 && modc.indexOf('Mi personaje') === -1 && sesiones.indexOf('Mi personaje') === -1);

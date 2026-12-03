@@ -2260,6 +2260,7 @@ body.curso-protegido input, body.curso-protegido textarea, body.curso-protegido 
 .ensayo-texta .w-oculta::selection { background: var(--ink); }
 .ensayo-texta .w-revelada { background: transparent; color: var(--ok); font-weight: 700; cursor: default; }
 .ensayo-contador { text-align: center; font-size: .9rem; color: var(--ink-soft); margin: 0; }
+
 </style>
 </head>
 <body>
@@ -2267,7 +2268,7 @@ body.curso-protegido input, body.curso-protegido textarea, body.curso-protegido 
   <div class="splash-card">
     <div class="splash-logo"><svg width="96" height="70" viewBox="0 0 64 46" role="img" aria-label="Béret de Nanard"><path d="M7 34 C3 20 15 8 32 8 C49 8 61 20 57 34 Z" fill="#6b7a4f"/><path d="M7 34 C3 20 15 8 32 8 C22 12 12 22 10 34 Z" fill="#7d8b5a"/><rect x="4" y="32" width="56" height="7" rx="3.5" fill="#57643f"/><circle cx="32" cy="7" r="3.2" fill="#4a5535"/></svg></div>
     <p class="splash-titulo">Taller de <strong>Nanard</strong></p>
-    <p class="splash-sub">Preparando el taller: módulos, cuaderno y herramientas…</p>
+    <p class="splash-sub" data-i18n="ui.splash">Preparando el taller: módulos, cuaderno y herramientas…</p>
   </div>
 </div>
 
@@ -2275,26 +2276,27 @@ body.curso-protegido input, body.curso-protegido textarea, body.curso-protegido 
 
 <header class="topbar no-print">
   <button id="btn-menu" class="icon-btn" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="sidebar">
-    <span class="menu-glyph" aria-hidden="true">☰</span><span class="icon-btn-label">Menú</span>
+    <span class="menu-glyph" aria-hidden="true">☰</span><span class="icon-btn-label" data-i18n="ui.menu">Menú</span>
   </button>
   <a class="brand" href="#/inicio">
     <span class="brand-mark" aria-hidden="true"><svg width="30" height="22" viewBox="0 0 64 46"><path d="M7 34 C3 20 15 8 32 8 C49 8 61 20 57 34 Z" fill="#6b7a4f"/><path d="M7 34 C3 20 15 8 32 8 C22 12 12 22 10 34 Z" fill="#7d8b5a"/><rect x="4" y="32" width="56" height="7" rx="3.5" fill="#57643f"/><circle cx="32" cy="7" r="3.2" fill="#4a5535"/></svg></span>
     <span class="brand-name">Taller de <strong>Nanard</strong></span>
   </a>
   <div class="topbar-tools">
-    <button id="btn-buscar" class="btn btn-ghost btn-sm" type="button">🔍 Buscar</button>
+    <button id="btn-buscar" class="btn btn-ghost btn-sm" type="button">🔍 <span data-i18n="ui.buscar">Buscar</span></button>
+    <button id="btn-idioma" class="btn btn-ghost btn-sm" type="button" title="Español / Français" aria-label="Cambiar idioma">FR</button>
     <span id="topbar-user" class="topbar-user" hidden></span>
-    <span id="save-indicator" class="save-indicator" role="status" aria-live="polite">Guardado</span>
+    <span id="save-indicator" class="save-indicator" role="status" aria-live="polite" data-i18n="ui.guardado">Guardado</span>
   </div>
 </header>
 
 <div id="search-panel" class="search-panel no-print" hidden>
   <label class="visually-hidden" for="search-input">Buscar en tu contenido y en el curso</label>
-  <input id="search-input" type="search" placeholder="Busca en tu contenido y en todo el curso (módulos, ejercicios, mecanismos, bibliografía)…" autocomplete="off">
+  <input id="search-input" type="search" placeholder="Busca en tu contenido y en todo el curso (módulos, ejercicios, mecanismos, bibliografía)…" autocomplete="off" data-i18n="ui.buscar_ph">
   <div id="search-filtros" class="search-filtros">
-    <button type="button" class="sf-btn on" data-sf="todo">Todo</button>
-    <button type="button" class="sf-btn" data-sf="mio">Mi contenido</button>
-    <button type="button" class="sf-btn" data-sf="curso">El curso</button>
+    <button type="button" class="sf-btn on" data-sf="todo" data-i18n="ui.sf_todo">Todo</button>
+    <button type="button" class="sf-btn" data-sf="mio" data-i18n="ui.sf_mio">Mi contenido</button>
+    <button type="button" class="sf-btn" data-sf="curso" data-i18n="ui.sf_curso">El curso</button>
   </div>
   <div id="search-results" class="search-results" aria-live="polite"></div>
 </div>
@@ -2302,49 +2304,49 @@ body.curso-protegido input, body.curso-protegido textarea, body.curso-protegido 
 <div class="layout no-print">
   <nav id="sidebar" class="sidebar" aria-label="Navegación principal">
     <ul class="nav-list">
-      <li><a href="#/inicio" data-nav="inicio">🏠 Inicio</a></li>
-      <li><details class="nav-grupo"><summary class="nav-sep">Aprender</summary>
+      <li><a href="#/inicio" data-nav="inicio">🏠 <span data-i18n="ui.inicio">Inicio</span></a></li>
+      <li><details class="nav-grupo"><summary class="nav-sep" data-i18n="ui.aprender">Aprender</summary>
         <ul>
-          <li><a href="#/rutas" data-nav="rutas">🎤 Caminos</a></li>
-          <li><a href="#/curso" data-nav="curso">📚 Cursos</a></li>
-          <li><a href="#/creatividad" data-nav="creatividad">🎲 Creatividad diaria</a></li>
-          <li><a href="#/glosario" data-nav="glosario">🔤 Glosario</a></li>
+          <li><a href="#/rutas" data-nav="rutas">🎤 <span data-i18n="ui.caminos">Caminos</span></a></li>
+          <li><a href="#/curso" data-nav="curso">📚 <span data-i18n="ui.cursos">Cursos</span></a></li>
+          <li><a href="#/creatividad" data-nav="creatividad">🎲 <span data-i18n="ui.creatividad">Creatividad diaria</span></a></li>
+          <li><a href="#/glosario" data-nav="glosario">🔤 <span data-i18n="ui.glosario">Glosario</span></a></li>
         </ul>
       </details></li>
       <li id="nav-camino-slot"></li>
-      <li><details class="nav-grupo"><summary class="nav-sep">Cuaderno</summary>
+      <li><details class="nav-grupo"><summary class="nav-sep" data-i18n="ui.cuaderno">Cuaderno</summary>
         <ul>
-          <li><a href="#/personaje" data-nav="personaje">🎭 Mis personajes</a></li>
-          <li><a href="#/ideas" data-nav="ideas">💡 Banco de ideas</a></li>
-          <li><a href="#/chistes" data-nav="chistes">😂 Mis chistes</a></li>
-          <li><a href="#/bits" data-nav="bits">🎬 Mis bits</a></li>
+          <li><a href="#/personaje" data-nav="personaje">🎭 <span data-i18n="ui.personajes">Mis personajes</span></a></li>
+          <li><a href="#/ideas" data-nav="ideas">💡 <span data-i18n="ui.ideas">Banco de ideas</span></a></li>
+          <li><a href="#/chistes" data-nav="chistes">😂 <span data-i18n="ui.chistes">Mis chistes</span></a></li>
+          <li><a href="#/bits" data-nav="bits">🎬 <span data-i18n="ui.bits">Mis bits</span></a></li>
         </ul>
       </details></li>
-      <li><details class="nav-grupo"><summary class="nav-sep">Escritos</summary>
+      <li><details class="nav-grupo"><summary class="nav-sep" data-i18n="ui.escritos_grupo">Escritos</summary>
         <ul>
-          <li><a href="#/escritos" data-nav="escritos">📝 Mis escritos</a></li>
-          <li><a href="#/buddy" data-nav="buddy">🤝 Comedy Buddy</a></li>
+          <li><a href="#/escritos" data-nav="escritos">📝 <span data-i18n="ui.escritos">Mis escritos</span></a></li>
+          <li><a href="#/buddy" data-nav="buddy">🤝 <span data-i18n="ui.buddy">Comedy Buddy</span></a></li>
         </ul>
       </details></li>
-      <li><details class="nav-grupo"><summary class="nav-sep">Herramientas</summary>
+      <li><details class="nav-grupo"><summary class="nav-sep" data-i18n="ui.herramientas">Herramientas</summary>
         <ul>
-          <li><a href="#/textos" data-nav="textos">📝 Mis textos</a></li>
+          <li><a href="#/textos" data-nav="textos">📝 <span data-i18n="ui.textos">Mis textos</span></a></li>
           <li><a href="#/jokeweb" data-nav="jokeweb">🕸️ Joke Web</a></li>
-          <li><a href="#/ensayo" data-nav="ensayo">🎤 Ensayo</a></li>
+          <li><a href="#/ensayo" data-nav="ensayo">🎤 <span data-i18n="ui.ensayo">Ensayo</span></a></li>
         </ul>
       </details></li>
       <li><details class="nav-grupo"><summary class="nav-sep">Seguimiento</summary>
         <ul>
           <li><a href="#/respuestas" data-nav="respuestas">📝 Mis respuestas</a></li>
-          <li><a href="#/evolucion" data-nav="evolucion">📈 Mi evolución</a></li>
-          <li><a href="#/estadisticas" data-nav="estadisticas">📊 Estadísticas</a></li>
-          <li><a href="#/bibliografia" data-nav="bibliografia">📖 Bibliografía</a></li>
-          <li><a href="#/ajustes" data-nav="ajustes">⚙️ Ajustes y exportación</a></li>
+          <li><a href="#/evolucion" data-nav="evolucion">📈 <span data-i18n="ui.evolucion">Mi evolución</span></a></li>
+          <li><a href="#/estadisticas" data-nav="estadisticas">📊 <span data-i18n="ui.estadisticas">Estadísticas</span></a></li>
+          <li><a href="#/bibliografia" data-nav="bibliografia">📖 <span data-i18n="ui.bibliografia">Bibliografía</span></a></li>
+          <li><a href="#/ajustes" data-nav="ajustes">⚙️ <span data-i18n="ui.ajustes">Ajustes y exportación</span></a></li>
         </ul>
       </details></li>
     </ul>
     <div class="sidebar-progress">
-      <div class="progress-label"><span>Progreso general</span><span id="nav-progress-num">0 %</span></div>
+      <div class="progress-label"><span data-i18n="ui.progreso">Progreso general</span><span id="nav-progress-num">0 %</span></div>
       <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Progreso general del curso">
         <div class="progress-fill" id="nav-progress-fill"></div>
       </div>
@@ -2359,7 +2361,7 @@ body.curso-protegido input, body.curso-protegido textarea, body.curso-protegido 
 </div>
 
 <footer class="footer no-print">
-  <p>Taller de Stand-Up · Aplicación local de escritura de comedia. Todo tu trabajo se guarda únicamente en tu navegador.</p>
+  <p data-i18n="ui.footer">Taller de Stand-Up · Aplicación local de escritura de comedia. Todo tu trabajo se guarda únicamente en tu navegador.</p>
 </footer>
 
 <noscript><div class="noscript">Esta aplicación necesita JavaScript para funcionar. Actívalo y recarga la página.</div></noscript>
@@ -2372,10 +2374,10 @@ body.curso-protegido input, body.curso-protegido textarea, body.curso-protegido 
   <div class="timer-time" id="timer-time">05:00</div>
   <div class="timer-bar"><div class="timer-bar-fill" id="timer-bar-fill"></div></div>
   <div class="timer-actions">
-    <button id="timer-toggle" class="btn btn-sm" type="button">Pausar</button>
-    <button id="timer-stop" class="btn btn-sm btn-ghost" type="button">Terminar</button>
+    <button id="timer-toggle" class="btn btn-sm" type="button" data-i18n="ui.timer_pausar">Pausar</button>
+    <button id="timer-stop" class="btn btn-sm btn-ghost" type="button" data-i18n="ui.timer_terminar">Terminar</button>
   </div>
-  <p class="timer-note">Tu texto no se borra al terminar.</p>
+  <p class="timer-note" data-i18n="ui.timer_nota">Tu texto no se borra al terminar.</p>
 </div>
 
 <script>
@@ -2667,6 +2669,7 @@ Realidad: tengo una caja de cables «por si acaso» que me he mudado a tres piso
   resultado: 'Un catálogo personal de ángulos: cinco por cada tema trabajado, tu "mundo en una frase", las ocho premisas de actitud sobre un tópico y al menos dos textos argumentales (opinión desproporcionada y abogado del diablo) que ya se pueden empezar a recortar en chistes.'
 }
 );
+
 </script>
 <script>
 /* ============================================================
@@ -2968,6 +2971,7 @@ mech(31, 'El «qué será lo próximo»',
   'Aplícalo a tecnología, normativa y costumbres de oficina o de colegio: cualquier cosa que cambie cada año. Prueba la cadena de tres futuros: el previsible, el absurdo y el que a tu familia ya le pasó.',
   'Elige tres novedades de tu vida cotidiana y escribe para cada una su "próximo paso" anunciado con seguridad total. El mejor se convierte en remate de un mini bit de treinta segundos.',
   'Predecir lo que ya existe: si el paso siguiente es real, es una noticia, no un chiste. La predicción debe seguir siendo imposible (por ahora).');
+
 </script>
 <script>
 /* ============================================================
@@ -3267,6 +3271,7 @@ window.DATA.modulos.push(
   resultado: 'Una anécdota estructurada en cinco etapas, una cadena de escalada, una survanne completa y un par de temas conectados con seis transiciones. Tienes los ladrillos de tu primer set de 5 minutos.'
 }
 );
+
 </script>
 <script>
 /* ============================================================
@@ -3481,6 +3486,7 @@ window.DATA.modulos.push(
   resultado: 'Un autoanálisis de estilo: tres estilos probados sobre un tema, técnicas dominantes detectadas, cinco temas recurrentes, un manifiesto personal y un plan de firmas (conservar/romper). Rehazlo cada trimestre.'
 }
 );
+
 </script>
 <script>
 /* ============================================================
@@ -3799,6 +3805,7 @@ window.DATA.modulos.push(
   resultado: 'Un set de 2 minutos cronometrado, uno de 5 con plan B, uno de 10 con callbacks y el mapa honesto de 15 minutos. Más el hábito definitivo: probar en público y reescribir después.'
 }
 );
+
 </script>
 <script>
 /* ============================================================
@@ -4341,6 +4348,7 @@ window.DATA.modulos.push(
   resultado: 'Un plan de mic con fecha real, la plantilla de diario instalada como hábito, una página de 5 minutos cronometrada y un mapa vivo de tu circuito con calendario. Más el cambio de régimen: el material se escribe en casa, pero se termina en la sala — y cada mic devuelve al cuaderno más material del que se llevó.'
 }
 );
+
 </script>
 <script>
 /* ============================================================
@@ -4717,6 +4725,7 @@ window.DATA.modulos.push(
   resultado: 'Un kit de MC completo y cronometrado, un protocolo de interacción con plan B probado con personas reales, tres chistes adaptados a un evento con blanco justificado, el dossier completo de un unipersonal (material, sala, presupuesto, título y contrato) y el pitch de tu humor en tres formatos. Más un cambio de criterio: el nivel profesional se sube con material verificado, no con material nuevo.'
 }
 );
+
 </script>
 <script>
 /* ============================================================
@@ -5218,6 +5227,8 @@ window.DATA.modulos.push(
   resultado: 'Un gag mudo que pasa el test de las tres personas, una escena clásica convertida en monólogo con su escalada intacta, un bit comprometido con blanco correcto y distancia medida, un bit de naturalismo surrealista sin guiños, y tu criterio escrito de límites probado con tres casos reales. La historia del stand-up deja de ser museo y pasa a ser caja de herramientas.'
 }
 );
+
+
 </script>
 <script>
 /* ============================================================
@@ -5686,6 +5697,7 @@ window.DATA.sesiones = [
   siguiente: 'Actúa. Anota justo después. Reescribe. Y vuelve a empezar: la sesión 1, un mes después, con mejor material.'
 }
 ];
+
 </script>
 <script>
 /* ============================================================
@@ -6368,6 +6380,8 @@ window.DATA.creatividad = [
   criterios:['¿Cabe en una frase (o dos cortas)?','¿Suena a ti y no a una cita prestada?'],
   fields:[{key:'epitafio',label:'Mi epitafio cómico (menos de 100 palabras)',ph:'',tall:true},{key:'tesis',label:'La tesis vital en una frase con verbo',ph:'',tall:true}] }
 ];
+
+
 </script>
 <script>
 (function () {
@@ -6655,6 +6669,7 @@ window.DATA.creatividad = [
     }
   };
 })();
+
 </script>
 <script>
 /* ============================================================
@@ -6789,6 +6804,236 @@ window.EJ_SECCION = {
   'm20-comparar': [1, 2],
   'm20-homenaje': [3]
 };
+
+</script>
+<script>
+/* fr-guia.js — generado por herramientas/aplicar.mjs --fr. NO editar a mano.
+   Textos FR de la guía personalizada; los aplica js/i18n.js en runtime.
+
+   NOTA (Turno 80): versión inicial de demostración — módulo 01 (cabecera y
+   primera sección) y dos términos del glosario. El resto del contenido FR se
+   rellena progresivamente con el flujo de las herramientas: guia-personal
+   (pestaña FR) → revisor-guia → `node herramientas/aplicar.mjs sesion.json --fr`
+   regenera este archivo. Lo que falta cae al español automáticamente. */
+window.GUIA_FR = {
+ "generado": "2026-12-03T12:30:00.000Z",
+ "textos": {
+  "m01.titulo": "Matière première : trouver des sujets",
+  "m01.sub": "La comédie ne naît pas sur scène : elle naît dans ta vie quotidienne.",
+  "m01.objetivo": "Apprendre à trouver du matériau comique dans ta propre vie et à construire une bibliothèque initiale d’idées avec un potentiel de développement.",
+  "m01.comoUsarlo": "Lis les sections dans l’ordre et fais les exercices en y arrivant. N’essaie pas encore d’écrire des blagues : ce module consiste à accumuler de la matière, pas à la polir. Une bonne future blague commence presque toujours comme une note moche écrite aujourd’hui.",
+  "m01.secciones.0.t": "Ce qui constitue un matériau comique",
+  "m01.secciones.0.h": "\n      <p>Un matériau comique, ce n’est pas « un truc drôle qui m’est arrivé ». C’est n’importe quel domaine de ton expérience sur lequel <strong>tu as une réaction personnelle</strong> : ça te sort de tes gonds, ça te gêne, ça t’obsède, ça te fait peur, ça te semble injuste ou absurde. Le sel n’est pas dans le fait lui-même, mais dans <em>ta relation</em> au fait.</p>\n      <p>Un quiproquo à l’aéroport n’est pas un matériau comique. Un quiproquo à l’aéroport <strong>sur ce que signifie pour toi voyager avec quelqu’un qui se prend pour un expert des aéroports</strong> : ça, c’est déjà de la matière première.</p>\n      <div class=\"inset\"><strong>Règle pratique :</strong> si tu peux le raconter sans passion (« il m’est arrivé X, voilà »), ce n’est probablement pas du matériau. Si en le racontant tu t’agaces, tu ris, tu te défends ou tu te justifies, il y a quelque chose. L’émotion est le détecteur.</div>",
+  "glos.0.def": "Ta vie réelle comme carrière de matériau : souvenirs, frustrations, peurs, opinions. Tout ce qui est spécifiquement tien avant de le convertir en comédie (Carter).",
+  "glos.1.def": "Note sur un comportement réel que tout le monde répète et que personne ne nomme. Base de l’humour d’observation : d’abord on fixe le fait, ensuite on lui cherche l’angle."
+ }
+};
+
+</script>
+<script>
+/* ============================================================
+   i18n del Taller de Nanard — español (base) y francés.
+
+   - Chrome de la interfaz: elementos estáticos con data-i18n
+     (menú, barra superior, pie, splash) + diccionario UI de abajo.
+   - Contenido: js/data/fr-guia.js (generado por herramientas/aplicar.mjs
+     desde la guía personalizada). Cada clave (m01.titulo, mech.4.ejemplo,
+     c05.consigna, s01.teoria.1.h, glos.3.def, ruta.<id>.pasos.2.accion…)
+     sustituye el texto en runtime; lo que no tenga traducción se queda
+     en español. Los originales se guardan para poder volver a ES sin
+     recargar.
+
+   Selección: botón ES/FR de la barra superior, guardado en localStorage.
+   ============================================================ */
+(function () {
+  'use strict';
+
+  var LS_IDIOMA = 'idioma-taller-v1';
+  var UI = {
+    fr: {
+      'ui.menu': 'Menu',
+      'ui.buscar': 'Rechercher',
+      'ui.guardado': 'Enregistré',
+      'ui.inicio': 'Accueil',
+      'ui.aprender': 'Apprendre',
+      'ui.caminos': 'Parcours',
+      'ui.cursos': 'Cours',
+      'ui.creatividad': 'Créativité quotidienne',
+      'ui.glosario': 'Glossaire',
+      'ui.cuaderno': 'Carnet',
+      'ui.personajes': 'Mes personnages',
+      'ui.ideas': 'Banque d’idées',
+      'ui.chistes': 'Mes blagues',
+      'ui.bits': 'Mes bits',
+      'ui.escritos_grupo': 'Écrits',
+      'ui.escritos': 'Mes écrits',
+      'ui.buddy': 'Comedy Buddy',
+      'ui.herramientas': 'Outils',
+      'ui.textos': 'Mes textes',
+      'ui.jokeweb': 'Joke Web',
+      'ui.ensayo': 'Répétition',
+      'ui.seguimiento': 'Suivi',
+      'ui.respuestas': 'Mes réponses',
+      'ui.evolucion': 'Mon évolution',
+      'ui.estadisticas': 'Statistiques',
+      'ui.bibliografia': 'Bibliographie',
+      'ui.ajustes': 'Réglages et export',
+      'ui.progreso': 'Progression générale',
+      'ui.footer': 'Atelier Stand-Up · Application locale d’écriture comique. Tout ton travail est enregistré uniquement dans ton navigateur.',
+      'ui.splash': 'Préparation de l’atelier : modules, carnet et outils…',
+      'ui.timer_label': 'Minuteur d’écriture',
+      'ui.timer_pausar': 'Pause',
+      'ui.timer_terminar': 'Terminer',
+      'ui.timer_nota': 'Ton texte n’est pas effacé à la fin.',
+      'ui.buscar_ph': 'Cherche dans ton contenu et dans tout le cours (modules, exercices, mécanismes, bibliographie)…',
+      'ui.sf_todo': 'Tout',
+      'ui.sf_mio': 'Mon contenu',
+      'ui.sf_curso': 'Le cours'
+    }
+  };
+
+  var lang = 'es';
+  try { lang = localStorage.getItem(LS_IDIOMA) === 'fr' ? 'fr' : 'es'; } catch (e) {}
+
+  var originales = null; // Map clé -> { obj, prop, valor }
+
+  function t(clave) {
+    if (lang === 'fr' && UI.fr[clave]) return UI.fr[clave];
+    return null;
+  }
+
+  function aplicaUI() {
+    document.querySelectorAll('[data-i18n]').forEach(function (el) {
+      var clave = el.getAttribute('data-i18n');
+      var txt = t(clave);
+      if (txt === null) return;
+      if (el.tagName === 'INPUT' && el.type === 'search') el.placeholder = txt;
+      else el.textContent = txt;
+    });
+    var sel = document.getElementById('btn-idioma');
+    if (sel) sel.textContent = lang === 'es' ? 'FR' : 'ES';
+  }
+
+  function resolver(clave) {
+    var segs = clave.split('.');
+    function porId(arr, id) {
+      for (var i = 0; i < arr.length; i++) if (arr[i] && arr[i].id === id) return arr[i];
+      return null;
+    }
+    function caminar(obj, segsRestantes) {
+      var cur = obj;
+      for (var i = 0; i < segsRestantes.length; i++) {
+        if (cur == null) return null;
+        var s = segsRestantes[i];
+        cur = /^\d+$/.test(s) ? cur[parseInt(s, 10)] : cur[s];
+      }
+      return cur;
+    }
+    var m;
+    if ((m = clave.match(/^m(\d+)\.(.+)$/))) {
+      var mod = porId(window.DATA.modulos || [], 'm' + m[1]);
+      return mod ? { obj: mod, segs: m[2].split('.') } : null;
+    }
+    if ((m = clave.match(/^mech\.(\d+)\.(.+)$/))) {
+      var mech = (window.MECHANISMS || [])[parseInt(m[1], 10)];
+      return mech ? { obj: mech, segs: m[2].split('.') } : null;
+    }
+    if ((m = clave.match(/^c(\d+)\.(.+)$/))) {
+      var cre = porId(window.DATA.creatividad || [], 'c' + m[1]);
+      return cre ? { obj: cre, segs: m[2].split('.') } : null;
+    }
+    if ((m = clave.match(/^s(\d+)\.(.+)$/))) {
+      var ses = porId(window.DATA.sesiones || [], 's' + m[1]);
+      return ses ? { obj: ses, segs: m[2].split('.') } : null;
+    }
+    if ((m = clave.match(/^ruta\.([a-z0-9-]+)\.(.+)$/))) {
+      var ru = porId(window.RUTAS || [], m[1]);
+      return ru ? { obj: ru, segs: m[2].split('.') } : null;
+    }
+    if ((m = clave.match(/^glos\.(\d+)\.(.+)$/))) {
+      var g = (window.GLOSARIO || [])[parseInt(m[1], 10)];
+      return g ? { obj: g, segs: m[2].split('.') } : null;
+    }
+    if ((m = clave.match(/^biblio\.(.+)$/))) {
+      return { obj: window.DATA.biblio || {}, segs: m[1].split('.') };
+    }
+    return null;
+  }
+
+  function valorEn(obj, segs) {
+    var cur = obj;
+    for (var i = 0; i < segs.length - 1; i++) {
+      if (cur == null) return { obj: null, prop: null };
+      var s = segs[i];
+      cur = /^\d+$/.test(s) ? cur[parseInt(s, 10)] : cur[s];
+    }
+    return { obj: cur, prop: segs[segs.length - 1] };
+  }
+
+  function originalesDe(clave) {
+    if (!originales) originales = {};
+    if (originales[clave]) return originales[clave];
+    var r = resolver(clave);
+    if (!r) return null;
+    var v = valorEn(r.obj, r.segs);
+    if (!v.obj || v.prop == null || typeof v.obj[v.prop] !== 'string') return null;
+    originales[clave] = { obj: v.obj, prop: v.prop, valor: v.obj[v.prop] };
+    return originales[clave];
+  }
+
+  function aplicarContenido() {
+    var fr = (window.GUIA_FR && window.GUIA_FR.textos) || {};
+    Object.keys(fr).forEach(function (clave) {
+      var o = originalesDe(clave);
+      if (o && lang === 'fr') o.obj[o.prop] = fr[clave];
+    });
+  }
+
+  function restaurarContenido() {
+    if (!originales) return;
+    Object.keys(originales).forEach(function (clave) {
+      var o = originales[clave];
+      o.obj[o.prop] = o.valor;
+    });
+  }
+
+  function aplicar() {
+    aplicaUI();
+    if (lang === 'fr') aplicarContenido();
+    else restaurarContenido();
+    // re-render de la vista actual con el idioma activo
+    window.dispatchEvent(new Event('hashchange'));
+  }
+
+  window.I18N = {
+    lang: function () { return lang; },
+    t: t,
+    aplicar: aplicar,
+    setLang: function (nuevo) {
+      lang = nuevo === 'fr' ? 'fr' : 'es';
+      try { localStorage.setItem(LS_IDIOMA, lang); } catch (e) {}
+      aplicar();
+    }
+  };
+
+  function init() {
+    var btn = document.getElementById('btn-idioma');
+    if (btn) {
+      btn.addEventListener('click', function () {
+        window.I18N.setLang(lang === 'es' ? 'fr' : 'es');
+      });
+    }
+    if (lang === 'fr') {
+      // aplicar tras el primer render de la app
+      setTimeout(function () { aplicar(); }, 0);
+    }
+    aplicaUI();
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+
 </script>
 <script>
 /* Persistencia local: un único objeto de estado en localStorage ("sw:data").
@@ -7973,6 +8218,7 @@ window.EJ_SECCION = {
   window.STORE = store;
   window.EVAL_CRITERIOS = { o: 'Originalidad', c: 'Claridad', p: 'Potencial cómico', s: 'Sorpresa', d: 'Desarrollo', pe: 'Personalidad', n: 'Naturalidad oral' };
 })();
+
 </script>
 <script>
 /* Carrera de comediante: XP, niveles, logros, nivel de formación y misión semanal.
@@ -8109,6 +8355,7 @@ window.EJ_SECCION = {
     try { window.STORE.checkCarrera(); } catch (e) { /* el store aún no está listo: no pasa nada */ }
   }
 })();
+
 </script>
 <script>
 /* Motor de tarjetas de ejercicio, usado por curso, sesiones y creatividad.
@@ -8451,6 +8698,7 @@ window.EJ_SECCION = {
 
   window.RENDER = R;
 })();
+
 </script>
 <script>
 /* Vistas del curso: módulos, mecanismos, sesiones y bibliografía. */
@@ -9000,6 +9248,7 @@ window.EJ_SECCION = {
 
   window.COURSE = C;
 })();
+
 </script>
 <script>
 /* Glosario técnico del taller: términos de stand-up con definición breve,
@@ -9124,6 +9373,7 @@ window.EJ_SECCION = {
 
   window.GLOSARIOVIEW = V;
 })();
+
 </script>
 <script>
 /* Laboratorio de creatividad diaria: filtros (incluido estado hecho/pendiente),
@@ -9261,6 +9511,7 @@ window.EJ_SECCION = {
     }
   };
 })();
+
 </script>
 <script>
 /* Cuaderno personal: banco de ideas, chistes, bits, persona escénica y textos con versiones. */
@@ -11841,6 +12092,7 @@ window.EJ_SECCION = {
 
   window.NOTEBOOK = N;
 })();
+
 </script>
 <script>
 /* IDBTAKES — tomas de ensayo (audio) en IndexedDB, separadas de sw:data.
@@ -11893,6 +12145,7 @@ window.EJ_SECCION = {
     }
   };
 })();
+
 </script>
 <script>
 /* ENSAYO — aprender el monólogo: lectura en grande, occlusion progresiva y tomas grabadas.
@@ -12264,6 +12517,7 @@ window.EJ_SECCION = {
     }
 
 })();
+
 </script>
 <script>
 /* Mis escritos: vistas puras sobre el cuaderno (textos, bits, chistes).
@@ -12422,6 +12676,7 @@ window.EJ_SECCION = {
   E.esValidado = esValidado;
   window.ESCRITOS = E;
 })();
+
 </script>
 <script>
 /* Comedy Buddy: taller de trabajo sobre el contenido de un perfil .nrd importado.
@@ -14138,6 +14393,7 @@ window.EJ_SECCION = {
   B.diffLineas = diffLineas;
   window.BUDDY = B;
 })();
+
 </script>
 <script>
 /* Analizador de textos: etiqueta fragmentos con pastillas estructurales
@@ -14559,6 +14815,7 @@ window.EJ_SECCION = {
   A.metricas = metricas;
   window.ANALYSIS = A;
 })();
+
 </script>
 <script>
 /* Joke Web: herramienta interactiva basada en el método de Sally Holloway
@@ -14812,6 +15069,7 @@ window.EJ_SECCION = {
 
   window.JOKEWEB = J;
 })();
+
 </script>
 <script>
 /* ============================================================
@@ -15133,6 +15391,7 @@ window.RUTAS.push(
 
   window.RUTAVIEW = V;
 })();
+
 </script>
 <script>
 /* Seguimiento: Mi evolución (gráficas locales). La consulta libre vive en Cursos. */
@@ -15416,6 +15675,7 @@ window.RUTAS.push(
 
   window.PROGRESS = P;
 })();
+
 </script>
 <script>
 /* Estadísticas del taller: producción, oficio, actividad diaria y material por estado. */
@@ -15556,6 +15816,7 @@ window.RUTAS.push(
     }
   };
 })();
+
 </script>
 <script>
 /* Exportación PDF: construye una vista editorial A4 en #print-root y llama a window.print().
@@ -15881,6 +16142,7 @@ window.RUTAS.push(
 
   window.EXPORTER = E;
 })();
+
 </script>
 <script>
 /* Nanard: compañero de taller. Consejos contextuales por página, panel flotante
@@ -16116,6 +16378,7 @@ window.RUTAS.push(
     }
   };
 })();
+
 </script>
 <script>
 /* Aplicación: enrutado por hash, temporizador, búsqueda, modos, inicio y ajustes. */
@@ -17511,6 +17774,7 @@ window.RUTAS.push(
     A.init();
   }
 })();
+
 </script>
 </body>
 </html>
