@@ -124,6 +124,8 @@ function construir(archivo, literalesBrutas) {
       'Objetivo del módulo: qué se lleva el usuario al terminarlo. Se ve en la cabecera de la página del módulo.');
     add(id + '.comoUsarlo', id, famTit, famTit, comoUsarlo, contextoMod,
       'Cómo se trabaja el módulo. Se ve en la cabecera de la página del módulo.');
+    add(id + '.resultado', id, famTit, famTit, val(id + '.resultado'), contextoMod,
+      'Frase de resultado: qué se lleva ya hecho el usuario al terminar el módulo. Se ve en la cabecera de la página del módulo, junto al objetivo.');
 
     // secciones
     for (const l2 of literales) {
@@ -149,10 +151,15 @@ function construir(archivo, literalesBrutas) {
       const objEj = val(id + '.ejercicios.' + j + '.objetivo') || '';
       const etiqueta = 'Ejercicio · ' + limpio(titEj);
       if (campo === 'id' || campo === 'duracion') continue;
-      if (/^fields\.\d+\.(label|ph|key|tall)$/.test(campo)) continue;
-      if (/^ejemplo\.\d+\.label$/.test(campo)) continue;
+      if (/^fields\.\d+\.(key|tall)$/.test(campo)) continue;
+      const mfEj = campo.match(/^fields\.(\d+)\.(label|ph)$/);
+      const mlEj = campo.match(/^ejemplo\.(\d+)\.label$/);
       let ctxEj;
       if (campo === 'titulo') ctxEj = 'Título del ejercicio dentro de la página del módulo.';
+      else if (mfEj) ctxEj = mfEj[2] === 'label'
+        ? 'Etiqueta del campo ' + (Number(mfEj[1]) + 1) + ' del formulario del ejercicio «' + limpio(titEj) + '» del módulo: es el texto que nombra el campo sobre el que escribe el usuario.'
+        : 'Placeholder del campo ' + (Number(mfEj[1]) + 1) + ' del formulario del ejercicio «' + limpio(titEj) + '» del módulo: es el texto de ejemplo que se ve dentro del campo mientras está vacío.';
+      else if (mlEj) ctxEj = 'Cabecera que anuncia el ejemplo ' + (Number(mlEj[1]) + 1) + ' del ejercicio «' + limpio(titEj) + '» del módulo.';
       else if (/^ejemplo\./.test(campo)) ctxEj = 'Ejemplo mostrado dentro del ejercicio «' + limpio(titEj) + '» del módulo.';
       else ctxEj = 'Texto del ejercicio «' + limpio(titEj) + '» del módulo: ' + nombreCampo(campo.split('.')[0]) + '.';
       add(id + '.ejercicios.' + j + '.' + campo, id, famTit, etiqueta + ' · ' + campo, l2.value, objEj, ctxEj);
@@ -204,11 +211,15 @@ function construir(archivo, literalesBrutas) {
     const duracion = val(id + '.duracion') || '';
     const famTit = 'Creatividad · ' + cat;
     if (campo === 'id' || campo === 'cat' || campo === 'nivel' || campo === 'duracion') continue;
-    if (/^fields\.\d+\.(label|ph|key|tall)$/.test(campo)) continue;
+    if (/^fields\.\d+\.(key|tall)$/.test(campo)) continue;
     const baseCtx = 'Ejercicio de creatividad «' + limpio(titulo) + '» (' + limpio(cat) +
       (nivel ? ' · nivel ' + limpio(nivel) : '') + (duracion ? ' · ' + limpio(duracion) : '') +
       '). El usuario lo recibe en el generador de creatividad diaria. ';
-    const ctxProp = {
+    const mfC = campo.match(/^fields\.(\d+)\.(label|ph)$/);
+    const ctxCampo = mfC ? (mfC[2] === 'label'
+      ? 'Etiqueta del campo ' + (Number(mfC[1]) + 1) + ' del formulario del ejercicio: el texto que nombra el campo sobre el que escribe el usuario.'
+      : 'Placeholder del campo ' + (Number(mfC[1]) + 1) + ' del formulario del ejercicio: texto de ejemplo que se ve dentro del campo mientras está vacío.') : null;
+    const ctxProp = ctxCampo || {
       titulo: 'Título del ejercicio.',
       consigna: 'Consigna: la instrucción que ve el usuario para escribir.',
       explicacion: 'Explicación de la idea que hay detrás de la consigna (el panel 💡 que la acompaña).',
@@ -238,16 +249,21 @@ function construir(archivo, literalesBrutas) {
     const baseCtx = 'Sesión guiada «' + limpio(titulo) + '» (teoría + ejercicios con temporizador). ';
     if (campo === 'id' || campo === 'duracion') continue;
     if (/^ejercicios\.\d+\.(id|duracion)$/.test(campo)) continue;
-    if (/^ejercicios\.\d+\.fields\.\d+\.(label|ph|key|tall)$/.test(campo)) continue;
-    if (/^ejercicios\.\d+\.ejemplo\.\d+\.label$/.test(campo)) continue;
+    if (/^ejercicios\.\d+\.fields\.\d+\.(key|tall)$/.test(campo)) continue;
     if (/^ejercicios\.\d+\./.test(campo)) {
       const j = campo.match(/^ejercicios\.(\d+)\./)[1];
       const eid = val(id + '.ejercicios.' + j + '.id') || (id + '.ej' + j);
       const titEj = val(id + '.ejercicios.' + j + '.titulo') || eid;
       const objEj = val(id + '.ejercicios.' + j + '.objetivo') || '';
       const sub = campo.replace(/^ejercicios\.\d+\./, '');
-      add(id + '.' + campo, id, famTit, 'Ejercicio · ' + limpio(titEj) + ' · ' + campo, l.value, objEj,
-        'Texto del ejercicio «' + limpio(titEj) + '» de la sesión: ' + nombreCampo(sub.split('.')[0]) + '.');
+      const mfS = sub.match(/^fields\.(\d+)\.(label|ph)$/);
+      const mlS = sub.match(/^ejemplo\.(\d+)\.label$/);
+      const ctxEjS = mfS ? (mfS[2] === 'label'
+        ? 'Etiqueta del campo ' + (Number(mfS[1]) + 1) + ' del formulario del ejercicio «' + limpio(titEj) + '» de la sesión: el texto que nombra el campo sobre el que escribe el usuario.'
+        : 'Placeholder del campo ' + (Number(mfS[1]) + 1) + ' del formulario del ejercicio «' + limpio(titEj) + '» de la sesión: texto de ejemplo que se ve dentro del campo mientras está vacío.')
+        : mlS ? 'Cabecera que anuncia el ejemplo ' + (Number(mlS[1]) + 1) + ' del ejercicio «' + limpio(titEj) + '» de la sesión.'
+        : 'Texto del ejercicio «' + limpio(titEj) + '» de la sesión: ' + nombreCampo(sub.split('.')[0]) + '.';
+      add(id + '.' + campo, id, famTit, 'Ejercicio · ' + limpio(titEj) + ' · ' + campo, l.value, objEj, ctxEjS);
       continue;
     }
     const ctxSesion = /^teoria\.\d+\.t$/.test(campo)
@@ -302,6 +318,35 @@ function construir(archivo, literalesBrutas) {
   // biblio
   const famBiblio = 'Bibliografía y fuentes';
   for (const l of literales) {
+    const mf2 = l.path.match(/^biblio\.(\w+)\.fuentes\.(\d+)\.titulo$/);
+    if (mf2) {
+      add(l.path, 'biblio', famBiblio, 'Fuente · ' + mf2[1] + ' · título', l.value, '',
+        'Título de un ejercicio o recurso fuente de la sección «' + mf2[1] + '» de la página Bibliografía (el enlace se lista debajo y no se traduce).');
+      continue;
+    }
+    const mcu = l.path.match(/^biblio\.(\w+)\.cursos\.(\d+)\.t$/);
+    if (mcu) {
+      add(l.path, 'biblio', famBiblio, 'Curso · ' + mcu[1] + ' · título', l.value, '',
+        'Título de un curso de la sección «' + mcu[1] + '» de la página Bibliografía (incluye el nombre del profesor).');
+      continue;
+    }
+    const mcl = l.path.match(/^biblio\.(\w+)\.cursos\.(\d+)\.lecciones\.(\d+)$/);
+    if (mcl) {
+      const titCurso = val('biblio.' + mcl[1] + '.cursos.' + mcl[2] + '.t') || ('curso ' + (Number(mcl[2]) + 1));
+      add(l.path, 'biblio', famBiblio, 'Curso · ' + limpio(titCurso) + ' · lección ' + (Number(mcl[3]) + 1), l.value, '',
+        'Descripción de una lección del curso «' + limpio(titCurso) + '» en la página Bibliografía.');
+      continue;
+    }
+    const mlt = l.path.match(/^biblio\.libros\.(\d+)\.(titulo|etiquetaEnlace)$/);
+    if (mlt) {
+      const autor = val('biblio.libros.' + mlt[1] + '.autor') || '';
+      const titulo = val('biblio.libros.' + mlt[1] + '.titulo') || '';
+      add(l.path, 'biblio', famBiblio, 'Libro · ' + limpio(autor) + ' · ' + limpio(titulo), l.value, '',
+        mlt[2] === 'titulo'
+          ? 'Título del libro en la página Bibliografía (el autor y el enlace no se traducen).'
+          : 'Etiqueta del enlace al libro en la página Bibliografía (el texto del botón, p. ej. «ver en la librería»).');
+      continue;
+    }
     const ml = l.path.match(/^biblio\.libros\.(\d+)\.aportacion$/);
     if (ml) {
       const autor = val('biblio.libros.' + ml[1] + '.autor') || '';
@@ -361,14 +406,19 @@ function construir(archivo, literalesBrutas) {
     add('ruta.' + id + '.' + campo, 'ruta-' + id, famTit, limpio(titulo) + ' · ' + campo, l.value, sub, baseCtx + ctxRuta);
   }
 
-  // glosario: glos.<i> (solo definiciones; el término no se reescribe)
+  // glosario: glos.<i>.t (término) + glos.<i>.def (definición)
   for (const l of literales) {
-    const mg = l.path.match(/^glos\.(\d+)\.def$/);
+    const mg = l.path.match(/^glos\.(\d+)\.(t|def)$/);
     if (!mg) continue;
     const termino = val('glos.' + mg[1] + '.t') || ('Término ' + mg[1]);
     const cat = val('glos.' + mg[1] + '.cat') || '';
-    add(l.path, 'glos', 'Glosario · ' + cat, 'Término · ' + limpio(termino), l.value, '',
-      'Definición del término «' + limpio(termino) + '» en el Glosario (el término va en la cabecera de la tarjeta y no se reescribe).');
+    if (mg[2] === 't') {
+      add(l.path, 'glos', 'Glosario · ' + cat, 'Término · ' + limpio(termino), l.value, '',
+        'El término que encabeza la tarjeta del Glosario. Muchos son términos consagrados del stand-up (setup, remate, callback…): tradúcelo solo si existe un equivalente francés asentado; si no, mantenlo.');
+    } else {
+      add(l.path, 'glos', 'Glosario · ' + cat, 'Término · ' + limpio(termino), l.value, '',
+        'Definición del término «' + limpio(termino) + '» en el Glosario (el término va en la cabecera de la tarjeta).');
+    }
   }
 
   // deduplicar por clave (conservar la primera aparición)
