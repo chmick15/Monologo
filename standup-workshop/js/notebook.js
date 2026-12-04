@@ -2026,7 +2026,7 @@
           etqChipsDe(t, true) +
           '<p class="muted">Creado: ' + UTIL.fmtDate(t.creado) + ' · Última modificación: ' + UTIL.fmtDate(t.modificado) + '</p>' +
           '<div class="nb-actions">' +
-          '<a class="btn btn-sm" href="#/texto/' + t.id + '">Abrir editor</a>' +
+          '<a class="btn btn-sm btn-ghost" href="#/texto/' + t.id + '">Abrir editor</a>' +
           '<a class="btn btn-sm btn-ghost" href="#/ensayo/texto-' + t.id + '" title="Abrir esta pieza en la vista de ensayo">\ud83c\udfa4 Ensayar esta pieza</a>' +
           '<button type="button" class="btn btn-sm btn-danger" data-del="' + t.id + '">🗑 Eliminar</button>' +
           '</div></details>';

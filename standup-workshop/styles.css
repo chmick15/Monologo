@@ -1939,6 +1939,8 @@ details.nb-card > summary::after { content: '\25B8'; color: var(--ink-faint); fl
 details.nb-card[open] > summary::after { transform: rotate(90deg); }
 details.nb-card > summary:hover { background: var(--bg-inset); }
 .sum-tit { font-family: var(--serif); font-weight: 600; font-size: 1.02rem; min-width: 0; overflow-wrap: anywhere; }
+.sum-tit a { color: var(--ink); }
+.sum-tit a:hover { color: var(--accent); }
 .sum-meta { display: flex; flex-wrap: wrap; gap: .25rem; align-items: center; justify-content: flex-end; font-size: .8rem; color: var(--ink-faint); }
 details.nb-card > summary ~ * { margin-left: var(--esp-2); margin-right: var(--esp-2); }
 details.nb-card > summary ~ *:last-child { margin-bottom: var(--esp-2); }
