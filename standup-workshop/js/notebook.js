@@ -636,11 +636,10 @@
       '<li><strong>Ángulo inesperado:</strong> «Contarlo como una retransmisión deportiva de la liga de cupones».</li>' +
       '<li>Regla (Carter): materia prima = hecho real + tu postura. Sin opinión, solo hay información.</li>' +
       '</ul></div></details>' +
-      '<div class="form-grid">' +
-      '<label>Título<input id="idea-titulo" type="text" placeholder="Mi madre y los cupones"></label>' +
-      '<label>Tema<input id="idea-tema" type="text" placeholder="Familia, dinero, vecinos…"></label>' +
-      '</div>' +
+      '<div class="form-grid"><label>T\u00edtulo<input id="idea-titulo" type="text" placeholder="Mi madre y los cupones"></label></div>' +
       '<label>Idea original' + nanardTip('Copia la idea tal como te llegó, sin pulir: aquí capturas materia prima.', 'Hoy vi a un señor discutir con un cajero automático. En voz alta.') + '<textarea id="idea-idea" rows="3"></textarea></label>' +
+      '<details class="nb-form-mas"><summary>M\u00e1s campos (tema, observaci\u00f3n, opini\u00f3n, \u00e1ngulo, estado, etiquetas, persona)</summary>' +
+      '<label>Tema<input id="idea-tema" type="text" placeholder="Familia, dinero, vecinos…"></label>' +
       '<div class="form-grid">' +
       '<label>Observación' + nanardTip('El hecho real y concreto: quién, dónde, qué hizo (Carter).', 'Mi madre guarda cupones de lotería desde 1998.') + '<textarea id="idea-obs" rows="2"></textarea></label>' +
       '<label>Opinión' + nanardTip('Tu postura con tensión: lo que defiendes aunque moleste.', 'Guardar cupones no es ahorro: es no aceptar que el dinero se acaba.') + '<textarea id="idea-opinion" rows="2"></textarea></label>' +
@@ -651,11 +650,12 @@
       '<label>Estado' + selectEstadosId('idea-estado', 'Idea') + '</label>' +
       '<label>Etiquetas (separadas por coma)<input id="idea-etiquetas" type="text" list="etq-datalist" placeholder="familia, dinero"></label>' +
       '</div>' +
+      sugerenciasEtq('idea-etiquetas') + etqDatalist() +
       '<div class="form-grid">' +
       '<label>Persona escénica que la viviría' + selectPersonas('idea-persona', '') + '</label>' +
       '</div>' +
       '<div id="idea-persona-info"></div>' +
-      sugerenciasEtq('idea-etiquetas') + etqDatalist() +
+      '</details>' +
       window.NANARD.box('Antes de guardar: la idea no se juzga al entrar, se juzga al reescribir. Y si ya sabes quién la cuenta (tu persona escénica), elígela: el ángulo sale solo.') +
       '<button type="button" class="btn" data-idea-add>Guardar idea</button></details></section>' +
       '<div id="ideas-list"></div></section>';

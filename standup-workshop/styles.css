@@ -665,6 +665,8 @@ details.expander > .expander-body { padding: .7rem var(--esp-2); }
 .puentes-recap .btn { margin-top: var(--esp-1); }
 .nb-ejemplos { border: 1px solid var(--line); border-radius: 8px; padding: .55rem .8rem; margin: .8rem 0; background: var(--bg-card); }
 .nb-ejemplos > summary { cursor: pointer; font-weight: 600; }
+.nb-form-mas { border: 1px dashed var(--line); border-radius: 8px; padding: .55rem .8rem; margin: .8rem 0; }
+.nb-form-mas > summary { cursor: pointer; font-weight: 600; }
 .nb-ejemplos > summary:hover { color: var(--accent); }
 .nb-ejemplos[open] > summary { margin-bottom: var(--esp-1); }
 .version-item {
