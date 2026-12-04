@@ -29,7 +29,7 @@ check('T38-01 --muted definida en :root', css.indexOf('--muted: var(--ink-faint)
 check('T38-02 todos los var(--muted) resolvibles', (css.match(/var\(--muted\)/g) || []).length >= 6 && css.indexOf('var(--muted,') === -1);
 
 /* ---------- 2. Cese de palabra larga en textos de usuario ---------- */
-check('T38-03 .bit-texto con overflow-wrap anywhere', css.indexOf('.bit-texto { white-space: pre-wrap; background: var(--bg-inset); border-radius: 8px; padding: .7rem .9rem; font-size: .88rem; margin: var(--esp-1) 0; overflow-wrap: anywhere; }') !== -1);
+check('T38-03 .bit-texto con overflow-wrap anywhere', css.indexOf('.bit-texto { white-space: pre-wrap; background: var(--bg-inset); border-radius: 8px; padding: .75rem 1rem; font-size: .88rem; margin: var(--esp-1) 0; overflow-wrap: anywhere; }') !== -1);
 check('T38-04 .comp-txt con overflow-wrap anywhere', css.indexOf('.comp-txt { display: block; color: var(--ink); line-height: 1.55; overflow-wrap: anywhere; }') !== -1);
 
 /* ---------- 3. Grid de rutas reparado ---------- */
@@ -37,8 +37,8 @@ check('T38-05 rutas usa grid-cards (que existe en CSS)', rutas.indexOf('grid-car
 
 /* ---------- 4. Duplicados unificados ---------- */
 check('T38-06 .bit-checks: una sola definicion de columnas, con min(280px, 100%)', (css.match(/\.bit-checks \{[^}]*\}/g) || []).filter(function (r) { return r.indexOf('grid-template-columns') !== -1; }).length === 1 && css.indexOf('minmax(min(280px, 100%), 1fr)') !== -1 && css.indexOf('minmax(280px, 1fr)') === -1);
-check('T38-07 .bit-checks conserva su margen', css.indexOf('.bit-checks { margin: .4rem 0; }') !== -1);
-check('T38-08 .stat-grid sin columnas duplicadas', css.indexOf('repeat(2, 1fr)') === -1 && css.indexOf('repeat(4, 1fr)') === -1 && css.indexOf('.stat-grid { display: grid; gap: .7rem; margin: .9rem 0; }') !== -1);
+check('T38-07 .bit-checks conserva su margen', css.indexOf('.bit-checks { margin: .5rem 0; }') !== -1);
+check('T38-08 .stat-grid sin columnas duplicadas', css.indexOf('repeat(2, 1fr)') === -1 && css.indexOf('repeat(4, 1fr)') === -1 && css.indexOf('.stat-grid { display: grid; gap: .75rem; margin: 1rem 0; }') !== -1);
 check('T38-09 sin doble .form-grid select', css.indexOf('.form-grid select { width: 100%; }') === -1);
 
 /* ---------- 5. Capas por encima de los modales ---------- */
@@ -47,7 +47,7 @@ check('T38-11 Nanard flotante con z-index 75', css.indexOf('.nanard-root { posit
 
 /* ---------- 6. Feedback visual anadido ---------- */
 check('T38-12 leccion leida marcada con tick', css.indexOf('.leccion-ok > summary::after') !== -1 && css.indexOf("content: ' \\2713'") !== -1);
-check('T38-13 .item-main alineado', css.indexOf('.item-main { display: flex; flex-wrap: wrap; gap: .2rem var(--esp-1); align-items: baseline; min-width: 0; }') !== -1);
+check('T38-13 .item-main alineado', css.indexOf('.item-main { display: flex; flex-wrap: wrap; gap: .25rem var(--esp-1); align-items: baseline; min-width: 0; }') !== -1);
 
 /* ---------- 7. Archivo unico y sintaxis ---------- */
 var solo = leer('taller-standup-unsoloarchivo.html');
