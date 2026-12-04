@@ -813,8 +813,7 @@
       ESTADOS.map(function (e) { return '<option>' + e + '</option>'; }).join('') +
       '</select></label><div id="ch-filtro" class="filtro-etq"></div></div>' +
       '<section class="nb-form nb-form-top"><details class="nb-form-crear"><summary>+ Añadir un chiste</summary>' +
-      '<h3 class="nb-crear-titulo" id="ch-form-titulo">Nuevo chiste</h3>' +
-      '<p class="ch-edit-banner" id="ch-edit-banner" hidden></p>' +
+      '<h3 class="nb-crear-titulo">Nuevo chiste</h3>' +
       '<div id="ch-origen-aviso"></div>' +
       window.NANARD.box('Un chiste es una idea que ha evolucionado. Elige primero su origen: si nace de una idea de tu banco, verás qué te falta para completar la evolución idea → chiste.') +
       '<fieldset class="origen-box" id="ch-origen-fs"><legend>0 · ¿De dónde viene este chiste?</legend>' +
@@ -854,37 +853,11 @@
       '<div class="form-grid"><label>Etiquetas (reutilizables)' + etqInput('ch-etq', '') + '</label></div>' +
       sugerenciasEtq('ch-etq') + etqDatalist() +
       '<button type="button" class="btn" data-ch-add>Guardar chiste</button>' +
-      '<button type="button" class="btn btn-ghost" data-ch-add-new hidden>Guardar como nuevo chiste</button>' +
-      '<button type="button" class="btn btn-ghost" data-ch-cancel hidden>Cancelar edición</button>' +
       '</fieldset>' +
       '</details></section>' +
       '<div id="chistes-list"></div></section>';
 
     var list = view.querySelector('#chistes-list');
-    var editandoCh = null;
-    function cargarEnFormulario(c) {
-      view.querySelector('#ch-premisa').value = c.premisa || '';
-      view.querySelector('#ch-setup').value = c.setup || '';
-      view.querySelector('#ch-punch').value = c.punchline || '';
-      view.querySelector('#ch-tags').value = c.tags || '';
-      view.querySelector('#ch-tecnica').value = c.tecnica || '';
-      view.querySelector('#ch-estado').value = c.estado || 'En desarrollo';
-      view.querySelector('#ch-notas').value = c.notas || '';
-      view.querySelector('#ch-etq').value = etqDe(c).join(', ');
-      view.querySelector('#ch-persona').value = c.personaId || '';
-    }
-    function modoCreacion() {
-      editandoCh = null;
-      var fsOr = view.querySelector('#ch-origen-fs');
-      if (fsOr) fsOr.hidden = false;
-      var bann = view.querySelector('#ch-edit-banner');
-      if (bann) bann.hidden = true;
-      view.querySelector('#ch-form-titulo').textContent = 'Nuevo chiste';
-      view.querySelector('[data-ch-add]').textContent = 'Guardar chiste';
-      view.querySelector('[data-ch-add-new]').hidden = true;
-      view.querySelector('[data-ch-cancel]').hidden = true;
-      ['ch-premisa', 'ch-setup', 'ch-punch', 'ch-tags', 'ch-tecnica', 'ch-notas', 'ch-etq'].forEach(function (i) { var el = view.querySelector('#' + i); if (el) el.value = ''; });
-    }
     var filtroCh = '';
     var filtroQCh = '';
     var filtroEstadoCh = '';
@@ -921,28 +894,56 @@
           '<button type="button" class="btn btn-sm btn-ghost" data-a-texto>Abrir como texto</button>' +
           '<button type="button" class="btn btn-sm btn-danger" data-del>🗑 Eliminar</button>' +
           '</div>' +
+          '<div class="edit-zone" hidden>' +
+          '<h5>Edición rápida</h5>' +
+          '<div class="form-grid">' +
+          '<label>Estado<select data-f="estado">' + ESTADOS.map(function (e) { return '<option' + (e === c.estado ? ' selected' : '') + '>' + e + '</option>'; }).join('') + '</select></label>' +
+          '<label>Persona escénica que lo dice' + nanardTip('Su actitud decide CÓMO se cuenta el setup y el remate.') + '<select data-f="personaId">' + (STORE.getPersonas() || []).map(function (per) { return '<option value="' + UTIL.esc(per.id) + '"' + (per.id === c.personaId ? ' selected' : '') + '>' + UTIL.esc(per.nombre) + '</option>'; }).join('') + '</select></label>' +
+          '</div>' +
+          '<label>Premisa' + nanardTip('Tu opinión con tensión. No es el chiste: es lo que defiendes.') + '<textarea data-f="premisa" rows="2">' + UTIL.esc(c.premisa) + '</textarea></label>' +
+          '<label>Preparación (setup)' + nanardTip('Cuenta la escena creando expectativa; cada palabra extra adelanta el remate.') + '<textarea data-f="setup" rows="2">' + UTIL.esc(c.setup) + '</textarea></label>' +
+          '<label>Remate (punchline)' + nanardTip('La sorpresa que rompe la expectativa; su palabra va al final.') + '<textarea data-f="punchline" rows="2">' + UTIL.esc(c.punchline) + '</textarea></label>' +
+          '<div class="form-grid">' +
+          '<label>Tags (remates extra)' + nanardTip('Más remates sobre la MISMA sorpresa: aprieta, no cambies de tema.') + '<textarea data-f="tags" rows="2">' + UTIL.esc(c.tags) + '</textarea></label>' +
+          '<label>Técnica utilizada<input data-f="tecnica" type="text" list="tecnicas-dl" value="' + UTIL.esc(c.tecnica) + '"></label>' +
+          '</div>' +
+          '<div class="form-grid">' +
+          '<label>Notas' + nanardTip('Léelo en voz alta y anota dónde te trabas: ahí trabas al público también.') + '<textarea data-f="notas" rows="2">' + UTIL.esc(c.notas) + '</textarea></label>' +
+          '</div>' +
+          '<div class="form-grid"><label>Etiquetas<input id="etq-ed-ch-' + c.id + '" data-f="etiquetas" type="text" list="etq-datalist" value="' + UTIL.esc(etqDe(c).join(', ')) + '"></label>' +
+          sugerenciasEtq('etq-ed-ch-' + c.id) +
+          '</div>' +
+          '<button type="button" class="btn btn-sm" data-save-edit>Guardar cambios</button>' +
+          '<button type="button" class="btn btn-sm btn-ghost" data-save-new>Guardar como nuevo chiste</button>' +
+          '<button type="button" class="btn btn-sm btn-ghost" data-cancel-edit>Cancelar</button>' +
           '</div></details>';
       }).join('');
 
       list.querySelectorAll('.nb-card').forEach(function (card) {
         var id = card.getAttribute('data-ch');
-        card.querySelector('[data-edit]').addEventListener('click', function () {
-          var c = STORE.data.chistes.filter(function (x) { return x.id === id; })[0];
-          if (!c) return;
-          editandoCh = id;
-          cargarEnFormulario(c);
-          var fsOr = view.querySelector('#ch-origen-fs');
-          if (fsOr) fsOr.hidden = true;
-          var bann = view.querySelector('#ch-edit-banner');
-          var ideaOr = STORE.data.ideas.filter(function (x) { return x.id === c.origenIdea; })[0];
-          if (bann) { bann.hidden = false; bann.textContent = 'Estás editando un chiste guardado' + (ideaOr ? ' — idea de origen: ' + ideaOr.titulo : '') + '. Nada se guarda hasta pulsar «Guardar cambios».'; }
-          view.querySelector('#ch-form-titulo').textContent = 'Editar chiste';
-          view.querySelector('[data-ch-add]').textContent = 'Guardar cambios';
-          view.querySelector('[data-ch-add-new]').hidden = false;
-          view.querySelector('[data-ch-cancel]').hidden = false;
-          var det = view.querySelector('.nb-form-crear');
-          if (det && !det.open) det.open = true;
-          if (det && det.scrollIntoView) det.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        var editZone = card.querySelector('.edit-zone');
+        card.querySelector('[data-edit]').addEventListener('click', function () { editZone.hidden = !editZone.hidden; });
+        card.querySelector('[data-cancel-edit]').addEventListener('click', function () { editZone.hidden = true; });
+        card.querySelector('[data-save-edit]').addEventListener('click', function () {
+          var campos = {};
+          card.querySelectorAll('[data-f]').forEach(function (el) { campos[el.getAttribute('data-f')] = el.value; });
+          if (!String(campos.premisa || '').trim() && !String(campos.setup || '').trim() && !String(campos.punchline || '').trim()) { UTIL.toast('Escribe al menos la premisa, el setup o el remate.', 'err'); return; }
+          campos.etiquetas = String(campos.etiquetas || '').split(',').map(function (s) { return s.trim(); }).filter(Boolean);
+          STORE.updateChiste(id, campos);
+          refresh();
+          UTIL.toast('Chiste actualizado.');
+        });
+        card.querySelector('[data-save-new]').addEventListener('click', function () {
+          var campos = {};
+          card.querySelectorAll('[data-f]').forEach(function (el) { campos[el.getAttribute('data-f')] = el.value; });
+          if (!String(campos.premisa || '').trim() && !String(campos.setup || '').trim() && !String(campos.punchline || '').trim()) { UTIL.toast('Escribe al menos la premisa, el setup o el remate.', 'err'); return; }
+          campos.etiquetas = String(campos.etiquetas || '').split(',').map(function (s) { return s.trim(); }).filter(Boolean);
+          var original = STORE.data.chistes.filter(function (x) { return x.id === id; })[0];
+          campos.origenIdea = original ? (original.origenIdea || '') : '';
+          STORE.addChiste(campos);
+          refresh();
+          UTIL.toast('Guardado como un chiste nuevo: el original no cambia.');
+          if (window.APP) window.APP.refreshProgress();
         });
         card.querySelector('[data-evol-bit]').addEventListener('click', function () {
           window.location.hash = '#/bits/origen-' + id;
@@ -1020,20 +1021,6 @@
       view.querySelector('#ch-persona-info').innerHTML = e.target.value ? personaJuegoHTML(e.target.value) : '';
     });
     view.querySelector('[data-ch-add]').addEventListener('click', function () {
-      if (editandoCh) {
-        STORE.updateChiste(editandoCh, {
-          premisa: view.querySelector('#ch-premisa').value, setup: view.querySelector('#ch-setup').value,
-          punchline: view.querySelector('#ch-punch').value, tags: view.querySelector('#ch-tags').value,
-          tecnica: view.querySelector('#ch-tecnica').value, estado: view.querySelector('#ch-estado').value,
-          notas: view.querySelector('#ch-notas').value,
-          etiquetas: etqDe({ etiquetas: view.querySelector('#ch-etq').value }),
-          personaId: view.querySelector('#ch-persona').value
-        });
-        modoCreacion();
-        refresh();
-        UTIL.toast('Cambios guardados en este chiste.');
-        return;
-      }
       var p = view.querySelector('#ch-premisa').value.trim();
       var s = view.querySelector('#ch-setup').value.trim();
       var pu = view.querySelector('#ch-punch').value.trim();
@@ -1073,27 +1060,6 @@
       if (tipoOr === 'nueva') msg = 'Chiste guardado y también la idea nueva en el banco.';
       if (faltan.length) msg += ' Pendiente por completar: ' + faltan.join(', ') + '.';
       UTIL.toast(msg);
-      if (window.APP) window.APP.refreshProgress();
-    });
-
-    view.querySelector('[data-ch-cancel]').addEventListener('click', function () {
-      modoCreacion();
-      UTIL.toast('Edición cancelada.');
-    });
-    view.querySelector('[data-ch-add-new]').addEventListener('click', function () {
-      if (!editandoCh) return;
-      var origen = STORE.data.chistes.filter(function (x) { return x.id === editandoCh; })[0];
-      STORE.addChiste({
-        premisa: view.querySelector('#ch-premisa').value, setup: view.querySelector('#ch-setup').value,
-        punchline: view.querySelector('#ch-punch').value, tags: view.querySelector('#ch-tags').value,
-        tecnica: view.querySelector('#ch-tecnica').value, estado: view.querySelector('#ch-estado').value,
-        notas: view.querySelector('#ch-notas').value,
-        etiquetas: etqDe({ etiquetas: view.querySelector('#ch-etq').value }),
-        origenIdea: origen ? (origen.origenIdea || '') : '', personaId: view.querySelector('#ch-persona').value
-      });
-      modoCreacion();
-      refresh();
-      UTIL.toast('Guardado como un chiste nuevo: el original no cambia.');
       if (window.APP) window.APP.refreshProgress();
     });
 

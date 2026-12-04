@@ -3,6 +3,8 @@
    - bits: textarea transiciones residual sustituida por recap de puentes + acceso a edicion completa
    - bits: botones clarificados (Editar rapido / Editar completo) + h5 Edicion rapida
    - chistes: fieldset de origen oculto al editar + banner de edicion + notas rows 2
+   (adaptado al Turno 83: la edicion del chiste vive ahora en la tarjeta; el
+    formulario superior queda solo para crear y el banner desaparece)
    - personajes: ficha en form-grid, confirmacion al volver con cambios, Usar esta persona, contador plural
    - CSS: .puentes-recap, .ch-edit-banner, .nb-ejemplos
 */
@@ -40,9 +42,9 @@ check('T40-14 Persona y Etiquetas de la edit-zone bits en labels de ancho comple
 
 /* C · Mis chistes */
 check('T40-15 fieldset de origen con id para ocultarlo al editar', HAS(nb, '<fieldset class="origen-box" id="ch-origen-fs">'));
-check('T40-16 banner de edicion presente y oculto por defecto', HAS(nb, '<p class="ch-edit-banner" id="ch-edit-banner" hidden></p>'));
-check('T40-17 al editar: origen oculto y banner con la idea de origen', HAS(nb, "if (fsOr) fsOr.hidden = true;") && HAS(nb, "idea de origen: ' + ideaOr.titulo"));
-check('T40-18 modoCreacion restaura el fieldset y el banner', HAS(nb, 'if (fsOr) fsOr.hidden = false;') && HAS(nb, 'if (bann) bann.hidden = true;'));
+check('T40-16 banner de edicion eliminado: la edicion del chiste pasa a la tarjeta (Turno 83)', nb.indexOf('ch-edit-banner') === -1);
+check('T40-17 el formulario superior ya no entra en modo edicion (Turno 83)', nb.indexOf('editandoCh') === -1 && nb.indexOf('cargarEnFormulario') === -1);
+check('T40-18 modoCreacion retirado: el formulario superior queda en modo creacion (Turno 83)', nb.indexOf('modoCreacion') === -1);
 check('T40-19 Notas del chiste con rows 2', HAS(nb, 'ch-notas" rows="2"'));
 
 /* D · Mis personajes */
@@ -55,12 +57,12 @@ check('T40-25 boton Guardar cambios en la ficha', HAS(nb, 'data-per-save>Guardar
 
 /* E · CSS */
 check('T40-26 CSS .puentes-recap', HAS(css, '.puentes-recap'));
-check('T40-27 CSS .ch-edit-banner', HAS(css, '.ch-edit-banner'));
+check('T40-27 CSS .ch-edit-banner eliminado con el modo edicion del formulario (Turno 83)', css.indexOf('.ch-edit-banner') === -1);
 check('T40-28 CSS .nb-ejemplos', HAS(css, '.nb-ejemplos'));
 check('T40-29 CSS .edit-zone h5 sigue disponible para el titulo de zona', HAS(css, '.edit-zone h5'));
 
 /* F · archivo unico */
-check('T40-30 archivo unico regenerado con el Turno 40', solo.indexOf('puentes-recap') !== -1 && solo.indexOf('ch-edit-banner') !== -1 && solo.indexOf('nb-ejemplos {') !== -1 && solo.indexOf('data-f="transiciones"') === -1);
+check('T40-30 archivo unico regenerado con el Turno 40 (banner retirado en el Turno 83)', solo.indexOf('puentes-recap') !== -1 && solo.indexOf('ch-edit-banner') === -1 && solo.indexOf('nb-ejemplos {') !== -1 && solo.indexOf('data-f="transiciones"') === -1);
 
 console.log('---');
 console.log('VERIFY-T40: ' + (total - fails) + '/' + total + ' OK');
