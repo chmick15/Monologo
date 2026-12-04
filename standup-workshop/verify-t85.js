@@ -31,7 +31,7 @@ var solo = leer('taller-standup-unsoloarchivo.html');
 /* ---------- 1. Nivel rápido: lo esencial visible ---------- */
 check('T85-01 Título e Idea original en una sola línea de grid (nivel rápido)', nb.indexOf('\'<div class="form-grid"><label>T\\u00edtulo<input id="idea-titulo" type="text" placeholder="Mi madre y los cupones"></label></div>\'') !== -1);
 check('T85-02 la Idea original va antes del bloque Más campos', nb.indexOf('id="idea-idea"') < nb.indexOf('nb-form-mas'));
-check('T85-03 el botón Guardar idea sigue presente', nb.indexOf('data-idea-add>Guardar idea</button>') !== -1);
+check('T85-03 el botón Guardar idea sigue presente', nb.indexOf('data-idea-add data-principal>Guardar idea</button>') !== -1);
 
 /* ---------- 2. Nivel avanzado: el bloque Más campos ---------- */
 check('T85-04 bloque plegado details.nb-form-mas presente', nb.indexOf('\'<details class="nb-form-mas"><summary>M\\u00e1s campos') !== -1);
@@ -46,7 +46,7 @@ check('T85-12 el bloque se cierra antes del aviso de Nanard', nb.indexOf('nb-for
 
 /* ---------- 3. Aviso de Nanard junto al botón, fuera del bloque ---------- */
 check('T85-13 el aviso «Antes de guardar» sigue presente', nb.indexOf('Antes de guardar: la idea no se juzga al entrar') !== -1);
-check('T85-14 el aviso va justo antes del botón Guardar idea', nb.indexOf('Antes de guardar:') < nb.indexOf('data-idea-add>Guardar idea</button>'));
+check('T85-14 el aviso va justo antes del botón Guardar idea', nb.indexOf('Antes de guardar:') < nb.indexOf('data-idea-add data-principal>Guardar idea</button>'));
 
 /* ---------- 4. Validación sin cambios ---------- */
 check('T85-15 solo el título es obligatorio al guardar', nb.indexOf("if (!titulo) { UTIL.toast('Ponle al menos un t\u00edtulo a la idea.', 'err'); return; }") !== -1);
