@@ -5,7 +5,7 @@
   var C = {};
 
   function head(kicker, titulo, sub) {
-    return '<header class="page-head"><p class="page-kicker">Curso · ' + kicker + '</p>' +
+    return '<header class="page-head"><p class="page-kicker"><a href="#/curso">← Cursos</a> · ' + kicker + '</p>' +
       '<h2>' + titulo + '</h2>' + (sub ? '<p class="page-sub">' + sub + '</p>' : '') + '</header>';
   }
 
@@ -454,7 +454,7 @@
     }).join('');
 
     view.innerHTML =
-      '<header class="page-head"><p class="page-kicker">Sesión guiada</p><h2>' + UTIL.esc(s.titulo) + '</h2>' +
+      '<header class="page-head"><p class="page-kicker"><a href="#/sesiones">← Sesiones guiadas</a></p><h2>' + UTIL.esc(s.titulo) + '</h2>' +
       '<p class="page-sub">' + UTIL.esc(s.duracion) + '</p></header>' +
       '<div class="page-intro"><h3>Objetivos</h3><ul>' + s.objetivos.map(function (o) { return '<li>' + autolinkRefs(o) + '</li>'; }).join('') + '</ul>' +
       '<button type="button" class="btn btn-ghost" data-ses-done>' + (STORE.isSesionDone(s.id) ? '✓ Sesión realizada (clic para desmarcar)' : 'Marcar sesión como realizada') + '</button></div>' +
