@@ -194,6 +194,14 @@
     try {
       var d = window.STORE && window.STORE.data;
       if (!d) return out;
+      var ajE = d.ajustes || {};
+      var diasCop = ajE.ultimoExportNrd ? Math.floor((Date.now() - new Date(ajE.ultimoExportNrd).getTime()) / 86400000) : -1;
+      var hayMaterial = ((d.ideas || []).length + (d.chistes || []).length + (d.bits || []).length + (d.textos || []).length) > 0;
+      if (hayMaterial && diasCop < 0) {
+        out.push('Nunca has exportado una copia .nrd: en Ajustes, descarga tu perfil para que nada se pierda si limpian el navegador.');
+      } else if (hayMaterial && diasCop >= 30) {
+        out.push('Tu \u00faltima copia .nrd data de hace ' + diasCop + ' d\u00edas: exporta una copia fresca desde Ajustes.');
+      }
       var ideasLibres = (d.ideas || []).filter(function (i) { return window.STORE.usoDe('idea', i.id).enChistes === 0 && window.STORE.usoDe('idea', i.id).enTextos === 0; });
       if ((d.ideas || []).length && ideasLibres.length) {
         out.push('Tienes ' + ideasLibres.length + ' idea(s) sin usar. Coge una del banco y conviértela en chiste: en «Mis chistes» elige «Nacido de la idea».');

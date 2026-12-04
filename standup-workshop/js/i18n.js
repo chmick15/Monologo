@@ -52,6 +52,7 @@
       'ui.timer_terminar': 'Terminer',
       'ui.timer_nota': 'Ton texte n’est pas effacé à la fin.',
       'ui.buscar_ph': 'Cherche dans ton contenu et dans tout le cours (modules, exercices, mécanismes, bibliographie)…',
+      'ui.atajos_ayuda': 'Raccourcis : Ctrl/Cmd + K ou / pour chercher · Ctrl + Entrée pour valider les formulaires · Échap pour fermer',
       'ui.sf_todo': 'Tout',
       'ui.sf_mio': 'Mon contenu',
       'ui.sf_curso': 'Le cours'

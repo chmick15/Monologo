@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+<a class="skip-link" href="#main">Ir al contenido</a>
 <div id="splash" class="splash" aria-hidden="true">
   <div class="splash-card">
     <div class="splash-logo"><svg width="96" height="70" viewBox="0 0 64 46" role="img" aria-label="Béret de Nanard"><path d="M7 34 C3 20 15 8 32 8 C49 8 61 20 57 34 Z" fill="#6b7a4f"/><path d="M7 34 C3 20 15 8 32 8 C22 12 12 22 10 34 Z" fill="#7d8b5a"/><rect x="4" y="32" width="56" height="7" rx="3.5" fill="#57643f"/><circle cx="32" cy="7" r="3.2" fill="#4a5535"/></svg></div>
@@ -29,7 +30,7 @@
   </a>
   <div class="topbar-tools">
     <button id="btn-buscar" class="btn btn-ghost btn-sm" type="button">🔍 <span data-i18n="ui.buscar">Buscar</span></button>
-    <button id="btn-idioma" class="btn btn-ghost btn-sm" type="button" title="Español / Français" aria-label="Cambiar idioma">FR</button>
+<button id="btn-idioma" class="btn btn-ghost btn-sm" type="button" title="El taller está en español; solo los menús se traducen" aria-label="Idioma de los menús" disabled>FR</button>
     <span id="topbar-user" class="topbar-user" hidden></span>
     <span id="save-indicator" class="save-indicator" role="status" aria-live="polite" data-i18n="ui.guardado">Guardado</span>
   </div>
@@ -38,6 +39,7 @@
 <div id="search-panel" class="search-panel no-print" hidden>
   <label class="visually-hidden" for="search-input">Buscar en tu contenido y en el curso</label>
   <input id="search-input" type="search" placeholder="Busca en tu contenido y en todo el curso (módulos, ejercicios, mecanismos, bibliografía)…" autocomplete="off" data-i18n="ui.buscar_ph">
+<p class="search-ayuda" data-i18n="ui.atajos_ayuda">Atajos: Ctrl/Cmd + K o / para buscar · Ctrl + Enter para guardar los formularios · Esc para cerrar</p>
   <div id="search-filtros" class="search-filtros">
     <button type="button" class="sf-btn on" data-sf="todo" data-i18n="ui.sf_todo">Todo</button>
     <button type="button" class="sf-btn" data-sf="mio" data-i18n="ui.sf_mio">Mi contenido</button>

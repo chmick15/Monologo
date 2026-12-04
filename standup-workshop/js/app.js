@@ -142,6 +142,8 @@
     document.querySelectorAll('[data-nav]').forEach(function (link) {
       var active = link.getAttribute('data-nav') === nameNav;
       link.classList.toggle('active', active);
+      if (active) link.setAttribute('aria-current', 'page');
+      else link.removeAttribute('aria-current');
     });
     var actLink = document.querySelector('[data-nav].active');
     if (actLink) {
@@ -592,6 +594,8 @@
       a.remove();
       setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
       UTIL.toast(frase ? 'Perfil .nrd cifrado (AES) descargado. No pierdas la frase.' : 'Perfil .nrd descargado.');
+      STORE.data.ajustes.ultimoExportNrd = UTIL.nowISO();
+      STORE.scheduleSave();
       });
     });
 
@@ -1001,6 +1005,14 @@
         e.preventDefault();
         document.body.classList.toggle('grille-8');
       }
+      if (e.key === '/' && !e.ctrlKey && !e.metaKey && !e.altKey) {
+        var ae = document.activeElement;
+        var tg = ae ? ae.tagName : '';
+        if (tg !== 'INPUT' && tg !== 'TEXTAREA' && tg !== 'SELECT' && !(ae && ae.isContentEditable)) {
+          e.preventDefault();
+          if (panel.hidden) abrirPanel();
+        }
+      }
       if (e.key === 'Escape' && !panel.hidden) { panel.hidden = true; }
     });
     input.addEventListener('keydown', function (e) {
@@ -1032,6 +1044,12 @@
     initTimerWidget();
     initTemaToggle();
     initSearch();
+    var skip = document.querySelector('.skip-link');
+    if (skip) skip.addEventListener('click', function (ev) {
+      ev.preventDefault();
+      var m = document.getElementById('main');
+      if (m) m.focus();
+    });
     window.addEventListener('hashchange', route);
     route();
     refreshProgress();
@@ -1112,9 +1130,9 @@
   var TOUR_PASOS = [
     { ico: '\uD83D\uDC4B', tit: 'Bienvenida', txt: 'Soy Nanard, tu compa\u00f1ero de taller (el del b\u00e9ret caqui). Todo lo que escribas se queda en este navegador: sin servidores, sin cuentas. Son 8 paradas r\u00e1pidas: navega con Anterior y Siguiente, o entra directo con el bot\u00f3n Abrir.', link: '', ver: '' },
     { ico: '\uD83C\uDFA4', tit: 'Aprender', txt: '<strong>Caminos</strong> con hitos (desde cero, primer mic\u2026), el <strong>curso</strong> de 22 m\u00f3dulos con lecciones, ejercicios y sesiones guiadas (las menciones \u00ab m\u00f3dulo N \u00bb son enlaces clicables), <strong>creatividad diaria</strong> con 73 ejercicios cortos y <strong>glosario</strong> de t\u00e9rminos del stand-up.', link: '#/rutas', ver: 'Abrir Caminos' },
-    { ico: '\uD83D\uDCD3', tit: 'Cuaderno', txt: 'La jerarqu\u00eda de tu material: <strong>Ideas \u2192 Chistes \u2192 Bits \u2192 Escritos</strong>, con <strong>personas</strong> (personajes) que narran \u2014 eliges qu\u00e9 rasgos de su personalidad usas \u2014 y <strong>etiquetas reutilizables</strong> que siguen al texto cuando lo editas. Cada nivel se alimenta del anterior.', link: '#/ideas', ver: 'Abrir el cuaderno' },
+    { ico: '\uD83D\uDCD3', tit: 'Cuaderno', txt: 'La jerarqu\u00eda de tu material: <strong>Ideas \u2192 Chistes \u2192 Bits \u2192 Textos (y escritos)</strong>, con <strong>personas</strong> (personajes) que narran \u2014 eliges qu\u00e9 rasgos de su personalidad usas \u2014 y <strong>etiquetas reutilizables</strong> que siguen al texto cuando lo editas. Cada nivel se alimenta del anterior.', link: '#/ideas', ver: 'Abrir el cuaderno' },
     { ico: '\uD83E\uDD1D', tit: 'Comedy Buddy', txt: 'El taller con un colega: comentas su material en <strong>5 etapas</strong> (Leer \u00b7 Comentar \u00b7 Corregir \u00b7 Verificar \u00b7 Enviar), le mandas un paquete .nrd y, cuando te devuelve el suyo, lo <strong>revisas con diff car\u00e1cter a car\u00e1cter</strong> y decides qu\u00e9 aceptas en tu cuaderno.', link: '#/buddy', ver: 'Abrir Comedy Buddy' },
-    { ico: '\uD83D\uDD27', tit: 'Herramientas', txt: 'Editor de textos con <strong>repertorios anclados</strong>, <strong>analizador</strong> de estructura con pastillas de colores, <strong>Joke Web</strong> (la telara\u00f1a de asociaciones de Sally Holloway) y <strong>Buscar</strong> (Ctrl/Cmd + K) para encontrar cualquier tema. Cada p\u00e1gina se exporta a <strong>PDF</strong> con una maqueta limpia.', link: '#/textos', ver: 'Abrir Herramientas' },
+    { ico: '\uD83D\uDD27', tit: 'Herramientas', txt: '<strong>Analizador</strong> de estructura con pastillas de colores, <strong>Joke Web</strong> (la telara\u00f1a de asociaciones de Sally Holloway) y <strong>Buscar</strong> (Ctrl/Cmd + K) para encontrar cualquier tema. Cada p\u00e1gina se exporta a <strong>PDF</strong> con una maqueta limpia. El editor de textos vive en el Cuaderno.', link: '#/analisis', ver: 'Abrir el analizador' },
     { ico: '\uD83C\uDFA4', tit: 'Ensayo', txt: 'Tu sala de ensayo: <strong>teleprompter</strong> a pantalla completa con velocidad regulable y grabaci\u00f3n directa, <strong>memorizaci\u00f3n</strong> por ocultaci\u00f3n progresiva de palabras (los remates se ocultan al final) y <strong>tomas grabadas</strong> comparables lado a lado. Prueba con cualquier texto del cuaderno.', link: '#/ensayo', ver: 'Abrir Ensayo' },
     { ico: '\uD83D\uDCC8', tit: 'Seguimiento', txt: 'Cadena de pr\u00e1ctica, <strong>evoluci\u00f3n</strong> gr\u00e1fica, estad\u00edsticas, XP con <strong>niveles y logros</strong> y un <strong>diploma</strong> imprimible al completar los m\u00f3dulos.', link: '#/evolucion', ver: 'Abrir Seguimiento' },
     { ico: '\u2699\uFE0F', tit: 'Tus datos', txt: 'Todo se guarda solo, en este navegador. Con contrase\u00f1a local, <strong>tus datos quedan cifrados</strong> (AES-256-GCM) y sin ella no se pueden leer; el <strong>perfil .nrd</strong> exportado viaja cifrado con frase contrase\u00f1a. Y el <strong>velo de privacidad</strong> tapa la app cuando cambias de ventana.', link: '#/ajustes', ver: 'Abrir Ajustes' }
