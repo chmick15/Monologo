@@ -316,7 +316,7 @@
 
     var NOMBRE_TIPO = { texto: 'Texto', bit: 'Bit', chiste: 'Chiste', idea: 'Idea' };
 
-    window.ENSAYO.renderSeccion = function (viewEl) {
+    window.ENSAYO.renderSeccion = function (viewEl, arg) {
       if (!viewEl) return;
       var items = material();
       var grupos = ['texto', 'bit', 'chiste', 'idea'];
@@ -343,6 +343,10 @@
       var inicial = -1;
       if (guardada) {
         items.forEach(function (x, i) { if (x.tipo === guardada.tipo && x.id === guardada.id) inicial = i; });
+      }
+      var mEns = /^(texto|bit|chiste|idea)-(.+)$/.exec(arg || '');
+      if (mEns) {
+        items.forEach(function (x, i) { if (x.tipo === mEns[1] && x.id === mEns[2]) inicial = i; });
       }
       if (inicial < 0) inicial = 0;
       pick.value = String(inicial);

@@ -111,7 +111,7 @@
         window.location.hash = '#/bits';
       },
     'jokeweb': function (a, arg) { JOKEWEB.render(view, a, arg); },
-    'ensayo': function (a) { if (window.ENSAYO) ENSAYO.renderSeccion(view); },
+    'ensayo': function (a, arg) { if (window.ENSAYO) ENSAYO.renderSeccion(view, arg); },
     'rutas': function (a) { RUTAVIEW.render(view, a); },
     'caminos': function (a) { RUTAVIEW.render(view, a); },
     'camino': function (a, arg) { RUTAVIEW.renderRuta(arg, view, a); },
