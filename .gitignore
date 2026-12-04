@@ -8,3 +8,7 @@ herramientas/*.bak-*
 standup-workshop/*.bak-aplicar
 .env
 .env.*
+
+# Documents locaux uniquement (non versionnes) : PDF generes et kit de communication
+standup-workshop/pdf/
+standup-workshop/promo/
