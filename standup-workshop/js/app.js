@@ -997,6 +997,10 @@
         e.preventDefault();
         if (panel.hidden) abrirPanel(); else panel.hidden = true;
       }
+      if ((e.ctrlKey || e.metaKey) && e.key === 'g') {
+        e.preventDefault();
+        document.body.classList.toggle('grille-8');
+      }
       if (e.key === 'Escape' && !panel.hidden) { panel.hidden = true; }
     });
     input.addEventListener('keydown', function (e) {
