@@ -4,7 +4,7 @@
    2) Etiquetas funcionales ("Consejos", "Criterios…", estrellas) en AA:
       .ex-bloque > strong y .eval-title usan --ink-soft.
    3) Suelo tipográfico: texto informativo pequeño a .75rem.
-   4) Colores centralizados: --star en ambos temas, sin #c9922e/#663399/#666
+   4) Colores centralizados: --star en ambos temas, sin #a1731f/#663399/#666
       hardcodeados fuera de :root, tema oscuro y bloque de impresión.
    5) Párrafo de 107 palabras de m22 dividido en dos.
    Ejecutar: node verify-t67.js */
@@ -52,7 +52,7 @@ check('T67-04', 'labels funcionales (.ex-bloque > strong, .eval-title) en --ink-
 check('T67-05', 'texto informativo pequeño a .75rem (timer-note, rec-head, comp-chip)', /\.timer-note \{ font-size: \.75rem;/.test(css) && /font-size: \.75rem;\n  text-transform: uppercase; letter-spacing: \.1em; color: var\(--ink-faint\); padding: \.2rem \.3rem \.3rem; \}/.test(css) || /\.rec-head \{[^}]*font-size: \.75rem;/.test(css) && /\.comp-chip \{[^}]*font-size: \.75rem;/.test(css));
 
 /* ---------- 4. Colores centralizados ---------- */
-check('T67-06', 'variable --star definida en los dos temas y usada (4 puntos de dorado)', /--star: #c9922e;/.test(css) && /--star: #d9a45b;/.test(css) && (css.match(/var\(--star\)/g) || []).length >= 4);
+check('T67-06', 'variable --star definida en los dos temas y usada (4 puntos de dorado)', /--star: #a1731f;/.test(css) && /--star: #d9a45b;/.test(css) && (css.match(/var\(--star\)/g) || []).length >= 4);
 check('T67-07', 'sin colores grises/acento hardcodeados fuera de :root, tema oscuro e impresión', (function () {
   var raw = ['#c9922e', '#666666', '#cfc4a9', '#f0eaf7'];
   var lines = css.split('\n'), inPrint = 0, inRoot = 0, bal = 0, bad = 0;
@@ -93,7 +93,7 @@ check('T67-10', 'llaves CSS balanceadas y sintaxis de datos válida', (function 
 })());
 check('T67-11', 'archivo único regenerado con las correcciones', (function () {
   var solo = fs.readFileSync(DIR + '/taller-standup-unsoloarchivo.html', 'utf8');
-  return solo.indexOf('--star: #c9922e;') !== -1 && solo.indexOf('body.tema-oscuro .timer-widget') !== -1 && /rec-head[^}]*font-size: \.75rem;/.test(solo);
+  return solo.indexOf('--star: #a1731f;') !== -1 && solo.indexOf('body.tema-oscuro .timer-widget') !== -1 && /rec-head[^}]*font-size: \.75rem;/.test(solo);
 })());
 
 console.log('---');
