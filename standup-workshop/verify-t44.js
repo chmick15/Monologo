@@ -24,7 +24,7 @@ check('T44-07 campos de duracion con step 1 (creador y edicion rapida)', nb.inde
 
 /* B - camino del menu como el resto de entradas */
 check('T44-08 summary del camino con tipografia de enlace (.92rem, sin mayusculas)', css.indexOf('font-size: .92rem; text-transform: none; letter-spacing: normal;') !== -1);
-check('T44-09 padding y radio de los items de la lista', css.indexOf('color: var(--ink); padding: .48rem .7rem; margin: .1rem 0; border-radius: 8px;') !== -1);
+check('T44-09 padding y radio de los items de la lista', css.indexOf('color: var(--ink); padding: .5rem .75rem; margin: .25rem 0; border-radius: 8px;') !== -1);
 check('T44-10 hover con fondo como los enlaces', css.indexOf('.nav-camino > summary.nav-sep:hover { background: var(--bg-inset); }') !== -1);
 
 /* C - archivo unico */

@@ -30,7 +30,7 @@ check('T28-04 boîte en display:flex bloc (plus inline-flex)', css.indexOf('.nan
 check('T28-05 CSS de l\'icône scopé sur .nanard-ico', css.indexOf('.nanard-ico { position: absolute;') !== -1);
 check('T28-06 l\'affichage de l\'infobulle passe par .nanard-ico', css.indexOf('.nanard-ico:hover .nanard-tip-txt') !== -1 && css.indexOf('.nanard-tip:hover .nanard-tip-txt') === -1);
 check('T28-07 positionnement des infobulles branché sur .nanard-ico', app.indexOf("closest('.nanard-ico')") !== -1 && app.indexOf("closest('.nanard-tip')") === -1);
-check('T28-08 curseur normal sur la boîte (pas cursor: help)', css.indexOf('.nanard-tip.nanard-box {\n  display: flex; gap: .6rem; align-items: flex-start; cursor: default;') !== -1);
+check('T28-08 curseur normal sur la boîte (pas cursor: help)', css.indexOf('.nanard-tip.nanard-box {\n  display: flex; gap: .5rem; align-items: flex-start; cursor: default;') !== -1);
 
 /* ---------- 2. Escalera du Nouveau bit: slots enveloppants ---------- */
 check('T28-09 .bit-slot enveloppe sur écran étroit (flex-wrap)', css.indexOf('flex-wrap: wrap;\n  background: var(--bg-card); border: 1px solid var(--line); border-radius: 10px;') !== -1);
@@ -38,7 +38,7 @@ check('T28-10 .bit-slot-main peut rétrécir (flex-basis min)', css.indexOf('.bi
 
 /* ---------- 3. Couche de resaltado alignée au scroll ---------- */
 check('T28-11 métricas de fuente idénticas (textarea y hl-back)', css.indexOf('.hl-wrap textarea,\n.hl-wrap .hl-back {') !== -1 && css.indexOf('.hl-wrap textarea,\n.hl-wrap .hl-back {\n  font-family: var(--mono); font-size: .9rem; font-weight: 400; line-height: 1.55;') !== -1);
-check('T28-12 padding identique en las dos capas', css.indexOf('tab-size: 8; scrollbar-gutter: stable; padding: var(--esp-1) .7rem;') !== -1);
+check('T28-12 padding identique en las dos capas', css.indexOf('tab-size: 8; scrollbar-gutter: stable; padding: var(--esp-1) .75rem;') !== -1);
 check('T28-13 hl-back sigue posicionado detrás sin capturar eventos', css.indexOf('.hl-wrap .hl-back {\n  position: absolute; inset: 0; z-index: 0; margin: 0;') !== -1 && css.indexOf('pointer-events: none; color: transparent;') !== -1);
 
 /* ---------- 4. Test funcional de la boîte de Nanard ---------- */

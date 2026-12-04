@@ -36,9 +36,9 @@ check('T39-04 la lista se abre sola al entrar en la pagina del camino', app.inde
 check('T39-05 la pagina destino muestra resumen con barra y sommaire', rutas.indexOf('Resumen del camino <span class="chip">') !== -1 && rutas.indexOf('rt-bar big') !== -1 && rutas.indexOf('Sommaire del camino') !== -1);
 
 /* ---------- 2. CSS del enlace en la barra lateral ---------- */
-check('T39-06 summary del camino en fila flex', css.indexOf('.nav-camino > summary.nav-sep {\n  display: flex; align-items: center; gap: .3rem;') !== -1);
+check('T39-06 summary del camino en fila flex', css.indexOf('.nav-camino > summary.nav-sep {\n  display: flex; align-items: center; gap: .25rem;') !== -1);
 check('T39-07 enlace sin padding heredado, multilinea y con hover', css.indexOf('.nav-camino-link { flex: 1 1 auto; min-width: 0; color: inherit; text-decoration: none; padding: 0; display: inline; overflow-wrap: anywhere; }') !== -1 && css.indexOf('.nav-camino-link:hover { color: var(--accent);') !== -1);
-check('T39-08 chip con cursor de clic', css.indexOf('.nav-camino-pct { flex: none; font-size: .68rem; padding: .05rem .4rem; margin-left: .3rem; cursor: pointer; }') !== -1);
+check('T39-08 chip con cursor de clic', css.indexOf('.nav-camino-pct { flex: none; font-size: .68rem; padding: .25rem .5rem; margin-left: .25rem; cursor: pointer; }') !== -1);
 
 /* ---------- 3. Mis personajes (plural) ---------- */
 check('T39-09 menu al plural en index.html', index.indexOf('Mis personajes</span></a>') !== -1 && index.indexOf('Mi personaje') === -1);

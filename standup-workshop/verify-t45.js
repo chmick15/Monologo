@@ -16,7 +16,7 @@ function check(name, cond) {
 check('T45-01 enlace del camino con especificidad superior y padding 0', css.indexOf('.nav-camino > summary.nav-sep .nav-camino-link { flex: 1 1 auto; min-width: 0; color: inherit; text-decoration: none; padding: 0; display: inline; overflow-wrap: anywhere; }') !== -1);
 check('T45-02 hover del enlace tambien re-especificado', css.indexOf('.nav-camino > summary.nav-sep .nav-camino-link:hover { color: var(--accent); text-decoration-thickness: 1px; }') !== -1);
 check('T45-03 la regla antigua de baja especificidad desaparecio', css.indexOf('\n.nav-camino-link {') === -1);
-check('T45-04 el summary conserva la tipografia de item (.92rem, padding .48rem .7rem)', css.indexOf('font-size: .92rem; text-transform: none; letter-spacing: normal;') !== -1 && css.indexOf('color: var(--ink); padding: .48rem .7rem; margin: .1rem 0; border-radius: 8px;') !== -1);
+check('T45-04 el summary conserva la tipografia de item (.92rem, padding .48rem .7rem)', css.indexOf('font-size: .92rem; text-transform: none; letter-spacing: normal;') !== -1 && css.indexOf('color: var(--ink); padding: .5rem .75rem; margin: .25rem 0; border-radius: 8px;') !== -1);
 check('T45-05 archivo unico regenerado con el Turno 45', solo.indexOf('.nav-camino > summary.nav-sep .nav-camino-link { flex: 1 1 auto') !== -1);
 
 console.log('---');

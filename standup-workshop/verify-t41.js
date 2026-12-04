@@ -19,13 +19,13 @@ function count(src, needle) { return src.split(needle).length - 1; }
 /* A · Legend dentro del marco */
 check('T41-01 legend pastilla: float left + ancho completo + fondo tarjeta', css.indexOf('fieldset.origen-box > legend {\n  float: left; width: 100%;') !== -1 && css.indexOf('border-radius: 999px;\n}\nfieldset.origen-box > legend ~ *') !== -1);
 check('T41-02 clear para el contenido tras la legend flotante', css.indexOf('fieldset.origen-box > legend ~ * { clear: both; }') !== -1);
-check('T41-03 padding superior del origen-box ampliado', css.indexOf('padding: .75rem .8rem .8rem;') !== -1);
+check('T41-03 padding superior del origen-box ampliado', css.indexOf('padding: .75rem .75rem .75rem;') !== -1);
 check('T41-04 tipografia de legend conservada', css.indexOf('.origen-box legend { font-weight: 700; font-size: .9rem; }') !== -1);
 check('T41-05 legend sub conserva su tamano menor', css.indexOf('fieldset.origen-box.sub > legend { font-size: .84rem; }') !== -1);
 
 /* B · Icono Nanard anclado */
 check('T41-06 icono Nanard absoluto arriba a la derecha del label', css.indexOf('.nanard-ico { position: absolute; right: .15rem; top: .1rem;') !== -1);
-check('T41-07 excepcion bit-slot-ten: icono en linea (no tapa el select)', css.indexOf('.bit-slot-ten .nanard-ico { position: static; margin-left: .2rem; }') !== -1);
+check('T41-07 excepcion bit-slot-ten: icono en linea (no tapa el select)', css.indexOf('.bit-slot-ten .nanard-ico { position: static; margin-left: .25rem; }') !== -1);
 check('T41-08 edit-zone labels block + posicionados (ancla correcta)', css.indexOf('.edit-zone > label { display: block; position: relative;') !== -1);
 check('T41-09 ancras position relative ampliadas (edit-zone label, puentes-recap)', css.indexOf('.form-grid label, .nb-form label, .edit-zone label, .puentes-recap, .an-toolbar, .page-head { position: relative; }') !== -1);
 
