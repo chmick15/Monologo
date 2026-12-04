@@ -1809,7 +1809,8 @@ body.tema-oscuro .gl-hl { background: #6b5416; color: #ffe9a8; }
   margin: .4rem 0 .9rem;
 }
 .nb-toolbar .nb-buscar,
-.nb-toolbar .nb-estado { display: inline-flex; align-items: center; gap: .4rem; margin: 0; }
+.nb-toolbar .nb-estado,
+.nb-toolbar .nb-orden { display: inline-flex; align-items: center; gap: .4rem; margin: 0; }
 .nb-toolbar .nb-buscar input { min-width: 180px; }
 .nb-toolbar .filtro-etq { display: inline-flex; flex-wrap: wrap; gap: .35rem; align-items: center; }
 
@@ -9550,6 +9551,33 @@ window.GUIA_FR = {
     return String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
   }
 
+  /* Orden y archivados de las listas del cuaderno (Turno 84) */
+  var ORDENES = [['recientes', 'Recientes'], ['titulo', 'Título A-Z'], ['estado', 'Estado']];
+  function ordenSelectHTML(id, modo) {
+    return '<label class="nb-orden">Ordenar <select id="' + id + '">' + ORDENES.map(function (o) {
+      return '<option value="' + o[0] + '"' + (o[0] === modo ? ' selected' : '') + '>' + o[1] + '</option>';
+    }).join('') + '</select></label>';
+  }
+  function ordenarLista(arr, modo, titDe) {
+    var copia = arr.slice();
+    if (modo === 'titulo') {
+      copia.sort(function (a, b) { return String(titDe(a) || '').localeCompare(String(titDe(b) || ''), 'es', { sensitivity: 'base' }); });
+    } else if (modo === 'estado') {
+      copia.sort(function (a, b) {
+        var ia = ESTADOS.indexOf(a.estado); if (ia === -1) ia = ESTADOS.length;
+        var ib = ESTADOS.indexOf(b.estado); if (ib === -1) ib = ESTADOS.length;
+        return ia - ib;
+      });
+    }
+    return copia;
+  }
+  function tapaArchivados(arr, ver, filtroEstado) {
+    return arr.filter(function (x) { return ver || filtroEstado === 'Archivado' || x.estado !== 'Archivado'; });
+  }
+  function txtBtnArchivados(ver, n) {
+    return ver ? 'Ocultar archivados' : 'Ver archivados (' + n + ')';
+  }
+
   function listaEstados(estado) {
     var cls = { 'Archivado': 'st-archivado', 'Validado': 'st-validado', 'Probado en público': 'st-probado' }[estado] || '';
     return '<span class="chip ' + cls + '">' + UTIL.esc(estado) + '</span>';
@@ -10125,13 +10153,16 @@ window.GUIA_FR = {
   /* ================= Banco de ideas ================= */
   N.renderIdeas = function (view, actions) {
     view.classList.add('nb-flex');
+    var filtroOrdenIdea = 'recientes';
+    var verArchIdea = false;
     view.innerHTML = '<header class="page-head"><p class="page-kicker">Cuaderno</p><h2>Banco de ideas</h2>' +
       '<p class="page-sub">Captura temas, observaciones, opiniones y ángulos. Una idea bien anotada hoy es un bit dentro de tres meses.</p></header>' +
       '<section class="nb-list nb-list-top"><h3>Mis ideas (<span id="idea-count">0</span>)</h3>' +
       '<div class="nb-toolbar no-print"><label class="nb-buscar">Buscar <input id="idea-q" type="search" placeholder="título, tema, observación…" autocomplete="off"></label>' +
       '<label class="nb-estado">Estado <select id="idea-f-estado"><option value="">Todos</option>' +
       ESTADOS.map(function (e) { return '<option>' + e + '</option>'; }).join('') +
-      '</select></label><div id="idea-filtro" class="filtro-etq"></div></div>' +
+      '</select></label>' + ordenSelectHTML('idea-orden', filtroOrdenIdea) +
+      '<button type="button" class="btn btn-sm btn-ghost" id="idea-arch-btn"></button><div id="idea-filtro" class="filtro-etq"></div></div>' +
       '<details class="nb-form-crear nb-gestion"><summary>Gestionar etiquetas del cuaderno (renombrar o eliminar)</summary><div id="idea-gestion"></div></details>' +
       '<section class="nb-form"><details class="nb-form-crear"><summary>+ Añadir una idea nueva</summary>' +
       '<details class="nb-ejemplos"><summary>¿Cómo se escribe una buena idea? Ver ejemplos</summary><div class="section-body"><ul class="compact">' +
@@ -10169,7 +10200,7 @@ window.GUIA_FR = {
     var filtroQIdea = '';
     var filtroEstadoIdea = '';
     function refresh() {
-      var ideas = pasaFiltro(STORE.data.ideas, filtroIdea).filter(function (it) {
+      var todasIdea = pasaFiltro(STORE.data.ideas, filtroIdea).filter(function (it) {
         if (filtroEstadoIdea && it.estado !== filtroEstadoIdea) return false;
         if (filtroQIdea) {
           var blob = normTxt([it.titulo, it.tema, it.idea, it.observacion, it.opinion, it.angulo].join(' '));
@@ -10177,7 +10208,10 @@ window.GUIA_FR = {
         }
         return true;
       });
+      var archIdea = todasIdea.filter(function (it) { return it.estado === 'Archivado'; }).length;
+      var ideas = ordenarLista(tapaArchivados(todasIdea, verArchIdea, filtroEstadoIdea), filtroOrdenIdea, function (x) { return x.titulo; });
       view.querySelector('#idea-count').textContent = ideas.length;
+      view.querySelector('#idea-arch-btn').textContent = txtBtnArchivados(verArchIdea, archIdea);
       view.querySelector('#idea-gestion').innerHTML = gestionEtqHTML();
       bindGestionEtq(view, refresh);
       view.querySelector('#idea-filtro').innerHTML = chipsEtiquetas(filtroIdea);
@@ -10309,6 +10343,14 @@ window.GUIA_FR = {
       filtroEstadoIdea = e.target.value;
       refresh();
     });
+    view.querySelector('#idea-orden').addEventListener('change', function (e) {
+      filtroOrdenIdea = e.target.value;
+      refresh();
+    });
+    view.querySelector('#idea-arch-btn').addEventListener('click', function () {
+      verArchIdea = !verArchIdea;
+      refresh();
+    });
     bindSugerenciasEtq(view);
     bindTecnicaPicker(view);
     refresh();
@@ -10339,13 +10381,16 @@ window.GUIA_FR = {
 
   N.renderChistes = function (view, actions, arg) {
     view.classList.add('nb-flex');
+    var filtroOrdenCh = 'recientes';
+    var verArchCh = false;
     view.innerHTML = '<header class="page-head"><p class="page-kicker">Cuaderno</p><h2>Mis chistes</h2>' +
       '<p class="page-sub">Estructura cada chiste: premisa, preparación (setup), remate (punchline) y tags. La técnica elegida queda anotada para reutilizarla.</p></header>' +
       '<section class="nb-list"><h3>Mis chistes (<span id="ch-count">0</span>)</h3>' +
       '<div class="nb-toolbar no-print"><label class="nb-buscar">Buscar <input id="ch-q" type="search" placeholder="premisa, remate, técnica…" autocomplete="off"></label>' +
       '<label class="nb-estado">Estado <select id="ch-f-estado"><option value="">Todos</option>' +
       ESTADOS.map(function (e) { return '<option>' + e + '</option>'; }).join('') +
-      '</select></label><div id="ch-filtro" class="filtro-etq"></div></div>' +
+      '</select></label>' + ordenSelectHTML('ch-orden', filtroOrdenCh) +
+      '<button type="button" class="btn btn-sm btn-ghost" id="ch-arch-btn"></button><div id="ch-filtro" class="filtro-etq"></div></div>' +
       '<section class="nb-form nb-form-top"><details class="nb-form-crear"><summary>+ Añadir un chiste</summary>' +
       '<h3 class="nb-crear-titulo">Nuevo chiste</h3>' +
       '<div id="ch-origen-aviso"></div>' +
@@ -10396,7 +10441,7 @@ window.GUIA_FR = {
     var filtroQCh = '';
     var filtroEstadoCh = '';
     function refresh() {
-      var cs = pasaFiltro(STORE.data.chistes, filtroCh).filter(function (c) {
+      var todasCh = pasaFiltro(STORE.data.chistes, filtroCh).filter(function (c) {
         if (filtroEstadoCh && c.estado !== filtroEstadoCh) return false;
         if (filtroQCh) {
           var blob = normTxt([c.premisa, c.setup, c.punchline, c.tags, c.tecnica, c.notas].join(' '));
@@ -10404,10 +10449,13 @@ window.GUIA_FR = {
         }
         return true;
       });
+      var archCh = todasCh.filter(function (c) { return c.estado === 'Archivado'; }).length;
+      var cs = ordenarLista(tapaArchivados(todasCh, verArchCh, filtroEstadoCh), filtroOrdenCh, function (x) { return x.premisa; });
       var hayFiltroCh = !!filtroCh || !!filtroQCh || !!filtroEstadoCh;
       view.querySelector('#ch-filtro').innerHTML = chipsEtiquetas(filtroCh);
       bindFiltroEtq(view.querySelector('#ch-filtro'), function (e) { filtroCh = e; }, refresh);
       view.querySelector('#ch-count').textContent = cs.length;
+      view.querySelector('#ch-arch-btn').textContent = txtBtnArchivados(verArchCh, archCh);
       if (!cs.length) { list.innerHTML = '<p class="muted">' + (hayFiltroCh ? 'Ningún chiste coincide con la búsqueda o el filtro.' : 'Nada guardado aún. Abre «+ Añadir un chiste» arriba, o trae aquí los resultados del módulo de mecanismos.') + '</p>'; return; }
       list.innerHTML = cs.map(function (c) {
         return '<details class="nb-card" data-tipo="chiste" data-id="' + c.id + '" data-ch="' + c.id + '" data-origen="' + UTIL.esc(c.origenIdea || '') + '">' +
@@ -10546,6 +10594,14 @@ window.GUIA_FR = {
     }, 150));
     view.querySelector('#ch-f-estado').addEventListener('change', function (e) {
       filtroEstadoCh = e.target.value;
+      refresh();
+    });
+    view.querySelector('#ch-orden').addEventListener('change', function (e) {
+      filtroOrdenCh = e.target.value;
+      refresh();
+    });
+    view.querySelector('#ch-arch-btn').addEventListener('click', function () {
+      verArchCh = !verArchCh;
       refresh();
     });
     bindSugerenciasEtq(view);
@@ -10773,6 +10829,8 @@ window.GUIA_FR = {
 
   N.renderBits = function (view, actions, arg) {
     view.classList.add('nb-flex');
+    var filtroOrdenBt = 'recientes';
+    var verArchBt = false;
     view.innerHTML =
       '<header class="page-head"><p class="page-kicker">Cuaderno</p><h2>Mis bits</h2>' +
       '<p class="page-sub">Un bit es una suite de chistes que funcionan bien juntos: mismo hilo conductor, escalada de remates y transiciones trabajadas. Escribe la idea, conviértela en chistes, asócialos en bits.</p></header>' +
@@ -10780,7 +10838,8 @@ window.GUIA_FR = {
       '<div class="nb-toolbar no-print"><label class="nb-buscar">Buscar <input id="bit-q" type="search" placeholder="título, texto, callbacks…" autocomplete="off"></label>' +
       '<label class="nb-estado">Estado <select id="bit-f-estado"><option value="">Todos</option>' +
       ESTADOS.map(function (e) { return '<option>' + e + '</option>'; }).join('') +
-      '</select></label><div id="bit-filtro" class="filtro-etq"></div></div>' +
+      '</select></label>' + ordenSelectHTML('bit-orden', filtroOrdenBt) +
+      '<button type="button" class="btn btn-sm btn-ghost" id="bit-arch-btn"></button><div id="bit-filtro" class="filtro-etq"></div></div>' +
       '<section class="nb-form nb-form-top"><details class="nb-form-crear"><summary id="bit-resumen">+ Añadir un bit</summary>' +
       '<h3 class="nb-crear-titulo">Nuevo bit</h3>' +
       '<div id="bit-edit-aviso"></div>' +
@@ -11052,7 +11111,7 @@ window.GUIA_FR = {
     var filtroQBt = '';
     var filtroEstadoBt = '';
     function refresh() {
-      var bs = pasaFiltro(STORE.data.bits, filtroBt).filter(function (b) {
+      var todasBt = pasaFiltro(STORE.data.bits, filtroBt).filter(function (b) {
         if (filtroEstadoBt && b.estado !== filtroEstadoBt) return false;
         if (filtroQBt) {
           var blob = normTxt([b.titulo, b.tema, b.premisa, b.texto, b.punchlines, b.tags, b.callbacks].join(' '));
@@ -11060,10 +11119,13 @@ window.GUIA_FR = {
         }
         return true;
       });
+      var archBt = todasBt.filter(function (b) { return b.estado === 'Archivado'; }).length;
+      var bs = ordenarLista(tapaArchivados(todasBt, verArchBt, filtroEstadoBt), filtroOrdenBt, function (x) { return x.titulo; });
       var hayFiltroBt = !!filtroBt || !!filtroQBt || !!filtroEstadoBt;
       view.querySelector('#bit-filtro').innerHTML = chipsEtiquetas(filtroBt);
       bindFiltroEtq(view.querySelector('#bit-filtro'), function (e) { filtroBt = e; }, refresh);
       view.querySelector('#bit-count').textContent = bs.length;
+      view.querySelector('#bit-arch-btn').textContent = txtBtnArchivados(verArchBt, archBt);
       if (!bs.length) { list.innerHTML = '<p class="muted">' + (hayFiltroBt ? 'Ningún bit coincide con la búsqueda o el filtro.' : 'Ningún bit todavía. Abre «+ Añadir un bit» arriba, o importa chistes y trabájalos en conjunto.') + '</p>'; return; }
       list.innerHTML = bs.map(function (b) {
           var est = parseFloat(b.duracion) || duracionEstimada(b.texto);
@@ -11197,6 +11259,14 @@ window.GUIA_FR = {
     }, 150));
     view.querySelector('#bit-f-estado').addEventListener('change', function (e) {
       filtroEstadoBt = e.target.value;
+      refresh();
+    });
+    view.querySelector('#bit-orden').addEventListener('change', function (e) {
+      filtroOrdenBt = e.target.value;
+      refresh();
+    });
+    view.querySelector('#bit-arch-btn').addEventListener('click', function () {
+      verArchBt = !verArchBt;
       refresh();
     });
     view.querySelector('[data-bit-add]').addEventListener('click', function () {
@@ -11404,6 +11474,8 @@ window.GUIA_FR = {
   }
   N.renderTextos = function (view, actions) {
     view.classList.add('nb-flex');
+    var filtroOrdenTx = 'recientes';
+    var verArchTx = false;
     view.innerHTML = '<header class="page-head"><p class="page-kicker">Cuaderno</p><h2>Mis textos</h2>' +
       '<p class="page-sub">Documentos independientes con historial de versiones: cada guardado conserva la versión anterior; puedes compararlas y restaurarlas. Nunca se sobrescribe en silencio.</p></header>' +
       '<section class="nb-form nb-form-top"><details class="nb-form-crear"><summary>+ Añadir un texto</summary>' +
@@ -11421,7 +11493,8 @@ window.GUIA_FR = {
       '<div class="nb-toolbar no-print"><label class="nb-buscar">Buscar <input id="tx-q" type="search" placeholder="título, contenido…" autocomplete="off"></label>' +
       '<label class="nb-estado">Estado <select id="tx-f-estado"><option value="">Todos</option>' +
       ESTADOS.map(function (e) { return '<option>' + e + '</option>'; }).join('') +
-      '</select></label><div id="tx-filtro" class="filtro-etq"></div></div>' +
+      '</select></label>' + ordenSelectHTML('tx-orden', filtroOrdenTx) +
+      '<button type="button" class="btn btn-sm btn-ghost" id="tx-arch-btn"></button><div id="tx-filtro" class="filtro-etq"></div></div>' +
       '<div id="textos-list"></div></section>' +
       '<section class="section an-viejos" hidden><h3>Análisis anteriores (analizador clásico)</h3><div class="section-body an-viejos-lista"></div></section>';
 
@@ -11430,7 +11503,7 @@ window.GUIA_FR = {
     var filtroQTx = '';
     var filtroEstadoTx = '';
     function refresh() {
-      var ts = pasaFiltro(STORE.data.textos, filtroTx).filter(function (t) {
+      var todasTx = pasaFiltro(STORE.data.textos, filtroTx).filter(function (t) {
         if (filtroEstadoTx && t.estado !== filtroEstadoTx) return false;
         if (filtroQTx) {
           var blob = normTxt([t.titulo, t.contenido].join(' '));
@@ -11438,10 +11511,13 @@ window.GUIA_FR = {
         }
         return true;
       });
+      var archTx = todasTx.filter(function (t) { return t.estado === 'Archivado'; }).length;
+      var ts = ordenarLista(tapaArchivados(todasTx, verArchTx, filtroEstadoTx), filtroOrdenTx, function (x) { return x.titulo; });
       var hayFiltroTx = !!filtroTx || !!filtroQTx || !!filtroEstadoTx;
       view.querySelector('#tx-filtro').innerHTML = chipsEtiquetas(filtroTx);
       bindFiltroEtq(view.querySelector('#tx-filtro'), function (e) { filtroTx = e; }, refresh);
       view.querySelector('#tx-count').textContent = ts.length;
+      view.querySelector('#tx-arch-btn').textContent = txtBtnArchivados(verArchTx, archTx);
       if (!ts.length) { list.innerHTML = '<p class="muted">' + (hayFiltroTx ? 'Ningún texto coincide con la búsqueda o el filtro.' : 'Ningún texto todavía. Abre «+ Añadir un texto» arriba, o convierte una idea o un bit en texto.') + '</p>'; return; }
       list.innerHTML = ts.map(function (t) {
         var min = duracionEstimada(t.contenido);
@@ -11481,6 +11557,14 @@ window.GUIA_FR = {
     }, 150));
     view.querySelector('#tx-f-estado').addEventListener('change', function (e) {
       filtroEstadoTx = e.target.value;
+      refresh();
+    });
+    view.querySelector('#tx-orden').addEventListener('change', function (e) {
+      filtroOrdenTx = e.target.value;
+      refresh();
+    });
+    view.querySelector('#tx-arch-btn').addEventListener('click', function () {
+      verArchTx = !verArchTx;
       refresh();
     });
     view.querySelector('[data-tx-add]').addEventListener('click', function () {
