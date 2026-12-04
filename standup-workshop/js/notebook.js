@@ -663,6 +663,7 @@
           '</dl>' +
           '<div class="nb-actions">' +
           '<button type="button" class="btn btn-sm btn-ghost" data-edit>Editar</button>' +
+          '<button type="button" class="btn btn-sm btn-ghost" data-evol-ch data-idea="' + it.id + '" title="Abrir Mis chistes con esta idea como origen (evolución idea → chiste)">Evolucionar a chiste</button>' +
           '<button type="button" class="btn btn-sm btn-ghost" data-a-texto>Crear texto a partir de esta idea</button>' +
           '<button type="button" class="btn btn-sm btn-danger" data-del>🗑 Eliminar</button>' +
           '</div>' +
@@ -727,6 +728,9 @@
             estructuraAnclada: estructuraDesdePartes(partes)
           });
           window.location.hash = '#/texto/' + t.id;
+        });
+        card.querySelector('[data-evol-ch]').addEventListener('click', function () {
+          window.location.hash = '#/chistes/origen-' + id;
         });
       });
       bindEtqItem(list, refresh);
@@ -799,7 +803,7 @@
       (faltan.length ? '<p class="muted">Falta por completar: ' + faltan.join(', ') + '. Puedes guardar igual: el chiste quedará en desarrollo y podrás terminarlo después.</p>' : '<p class="muted">Chiste completo: todo listo para escena.</p>');
   }
 
-  N.renderChistes = function (view, actions) {
+  N.renderChistes = function (view, actions, arg) {
     view.classList.add('nb-flex');
     view.innerHTML = '<header class="page-head"><p class="page-kicker">Cuaderno</p><h2>Mis chistes</h2>' +
       '<p class="page-sub">Estructura cada chiste: premisa, preparación (setup), remate (punchline) y tags. La técnica elegida queda anotada para reutilizarla.</p></header>' +
@@ -811,6 +815,7 @@
       '<section class="nb-form nb-form-top"><details class="nb-form-crear"><summary>+ Añadir un chiste</summary>' +
       '<h3 class="nb-crear-titulo" id="ch-form-titulo">Nuevo chiste</h3>' +
       '<p class="ch-edit-banner" id="ch-edit-banner" hidden></p>' +
+      '<div id="ch-origen-aviso"></div>' +
       window.NANARD.box('Un chiste es una idea que ha evolucionado. Elige primero su origen: si nace de una idea de tu banco, verás qué te falta para completar la evolución idea → chiste.') +
       '<fieldset class="origen-box" id="ch-origen-fs"><legend>0 · ¿De dónde viene este chiste?</legend>' +
       '<div class="radio-row">' +
@@ -912,6 +917,7 @@
           '</dl>' +
           '<div class="nb-actions">' +
           '<button type="button" class="btn btn-sm btn-ghost" data-edit>Editar</button>' +
+          '<button type="button" class="btn btn-sm btn-ghost" data-evol-bit data-ch="' + c.id + '" title="Importar este chiste en un bit nuevo (escalera y puentes)">Importar en un bit nuevo</button>' +
           '<button type="button" class="btn btn-sm btn-ghost" data-a-texto>Abrir como texto</button>' +
           '<button type="button" class="btn btn-sm btn-danger" data-del>🗑 Eliminar</button>' +
           '</div>' +
@@ -937,6 +943,9 @@
           var det = view.querySelector('.nb-form-crear');
           if (det && !det.open) det.open = true;
           if (det && det.scrollIntoView) det.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+        card.querySelector('[data-evol-bit]').addEventListener('click', function () {
+          window.location.hash = '#/bits/origen-' + id;
         });
         card.querySelector('[data-del]').addEventListener('click', function () {
           if (window.confirm('¿Eliminar este chiste definitivamente?')) { STORE.deleteChiste(id); refresh(); }
@@ -1087,6 +1096,22 @@
       UTIL.toast('Guardado como un chiste nuevo: el original no cambia.');
       if (window.APP) window.APP.refreshProgress();
     });
+
+    var mOr = /^origen-(.+)$/.exec(arg || '');
+    if (mOr) {
+      var ideaOr = STORE.data.ideas.filter(function (x) { return x.id === mOr[1]; })[0];
+      if (ideaOr) {
+        var detOr = view.querySelector('.nb-form-crear');
+        if (detOr) detOr.open = true;
+        var rEx = view.querySelector('[name="ch-origen-tipo"][value="existente"]');
+        if (rEx) { rEx.checked = true; rEx.dispatchEvent(new Event('change')); }
+        var selOr = view.querySelector('#ch-origen');
+        if (selOr) { selOr.value = ideaOr.id; selOr.dispatchEvent(new Event('change')); }
+        var avOr = view.querySelector('#ch-origen-aviso');
+        if (avOr) avOr.innerHTML = window.NANARD.box('Est\u00e1s evolucionando la idea \u00ab' + UTIL.esc(ideaOr.titulo || ideaOr.idea || 'sin t\u00edtulo') + '\u00bb: completa premisa, setup y remate. Nada se guarda hasta pulsar Guardar chiste.');
+        if (detOr && detOr.scrollIntoView) detOr.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
 
     refresh();
     if (window.EXPORTER) window.EXPORTER.mount(actions, { type: 'cuaderno-seccion', titulo: 'Banco de chistes' });
@@ -1246,7 +1271,7 @@
   }
   N.escaladaHTML = escaladaHTML;
 
-  N.renderBits = function (view, actions) {
+  N.renderBits = function (view, actions, arg) {
     view.classList.add('nb-flex');
     view.innerHTML =
       '<header class="page-head"><p class="page-kicker">Cuaderno</p><h2>Mis bits</h2>' +
@@ -1706,6 +1731,19 @@
       UTIL.toast(eraEdicion ? 'Bit actualizado: nombre, escalera, transiciones y texto guardados.' : 'Bit guardado en la biblioteca. Lo tienes arriba de la lista.');
       if (window.APP) window.APP.refreshProgress();
     });
+
+    var mOrB = /^origen-(.+)$/.exec(arg || '');
+    if (mOrB) {
+      var chOr = STORE.data.chistes.filter(function (x) { return x.id === mOrB[1]; })[0];
+      var btnOr = chOr ? view.querySelector('[data-bit-src-copy="' + mOrB[1] + '"]') : null;
+      if (btnOr) {
+        var detOrB = view.querySelector('.nb-form-crear');
+        if (detOrB) detOrB.open = true;
+        btnOr.click();
+        var avOrB = view.querySelector('#bit-edit-aviso');
+        if (avOrB) avOrB.innerHTML = window.NANARD.box('Est\u00e1s creando un bit a partir del chiste \u00ab' + UTIL.esc(recorte(chOr.premisa || chOr.setup || 'Chiste', 60)) + '\u00bb: ya est\u00e1 en la escalera. A\u00f1ade m\u00e1s chistes, escribe los puentes y cierra con callback. Nada se guarda hasta pulsar Guardar bit.');
+      }
+    }
 
     refresh();
     if (window.EXPORTER) window.EXPORTER.mount(actions, { type: 'cuaderno-seccion', titulo: 'Biblioteca de bits' });
