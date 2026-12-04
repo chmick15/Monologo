@@ -43,7 +43,7 @@ check('T83-04 campo Punchline editable en la tarjeta', nb.indexOf('data-f="punch
 check('T83-05 campos Tags y Técnica en form-grid de la tarjeta', nb.indexOf('data-f="tags" rows="2">\' + UTIL.esc(c.tags)') !== -1 && nb.indexOf('data-f="tecnica" type="text" list="tecnicas-dl"') !== -1);
 check('T83-06 Estado y Persona con data-f (se guardan en la edición rápida)', nb.indexOf('data-f="estado">\' + ESTADOS.map') !== -1 && nb.indexOf('data-f="personaId">\' + (STORE.getPersonas()') !== -1);
 check('T83-07 Etiquetas con sugerencias en la tarjeta (etq-ed-ch-)', nb.indexOf('etq-ed-ch-\' + c.id') !== -1 && veces(nb, "sugerenciasEtq('etq-ed-ch-' + c.id)") === 1);
-check('T83-08 botones Guardar cambios / Cancelar en la tarjeta (3 vistas: ideas, chistes, bits)', veces(nb, 'data-save-edit>Guardar cambios</button>') >= 3 && veces(nb, 'data-cancel-edit>Cancelar</button>') >= 3);
+check('T83-08 botones Guardar cambios / Cancelar en la tarjeta (3 vistas: ideas, chistes, bits)', veces(nb, 'data-save-edit data-principal>Guardar cambios</button>') >= 3 && veces(nb, 'data-cancel-edit>Cancelar</button>') >= 3);
 check('T83-08b doble guardado conservado en la tarjeta: «Guardar como nuevo chiste»', nb.indexOf('data-save-new>Guardar como nuevo chiste</button>') !== -1 && nb.indexOf("campos.origenIdea = original ? (original.origenIdea || '') : '';") !== -1);
 
 /* ---------- 2. Comportamiento del guardado inline ---------- */
@@ -56,7 +56,7 @@ check('T83-12 etiquetas parseadas desde el campo de texto', nb.indexOf("campos.e
 check('T83-13 sin modo edición en el formulario (editandoCh retirado)', nb.indexOf('editandoCh') === -1 && nb.indexOf('cargarEnFormulario') === -1 && nb.indexOf('modoCreacion') === -1);
 check('T83-14 banner de edición retirado del formulario', nb.indexOf('ch-edit-banner') === -1);
 check('T83-15 botones «Guardar como nuevo chiste» y «Cancelar edición» retirados', nb.indexOf('data-ch-add-new') === -1 && nb.indexOf('data-ch-cancel') === -1);
-check('T83-16 el botón de crear sigue presente y con su flujo de origen', nb.indexOf('data-ch-add>Guardar chiste</button>') !== -1 && nb.indexOf("view.querySelector('[data-ch-add]').addEventListener") !== -1);
+check('T83-16 el botón de crear sigue presente y con su flujo de origen', nb.indexOf('data-ch-add data-principal>Guardar chiste</button>') !== -1 && nb.indexOf("view.querySelector('[data-ch-add]').addEventListener") !== -1);
 
 /* ---------- 4. Mis bits sin cambios (modelo ya unificado) ---------- */
 check('T83-17 bits: edición rápida en tarjeta intacta', nb.indexOf('data-edit title="Campos de la ficha') !== -1);

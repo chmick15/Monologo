@@ -97,7 +97,7 @@
     'escritos': function (a) { ESCRITOS.render(view, a); },
     'buddy': function (a) { BUDDY.render(view, a); },
     'personaje': function (a) { NOTEBOOK.renderPersona(view, a); },
-    'textos': function (a) { NOTEBOOK.renderTextos(view, a); },
+    'textos': function (a, arg) { NOTEBOOK.renderTextos(view, a, arg); },
     'texto': function (a, arg) { NOTEBOOK.renderTexto(arg, view, a); },
     'evolucion': function (a) { PROGRESS.renderEvolucion(view, a); },
     'estadisticas': function (a) { STATS.render(view, a); },

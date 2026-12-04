@@ -1323,6 +1323,8 @@ main .muted { line-height: 1.55; }
   line-height: 1.5;
 }
 .chip-uso-libre { opacity: .75; font-style: italic; }
+.chip-uso a { color: inherit; text-decoration: underline; }
+.chip-uso a:hover { opacity: .8; }
 .chip-origen { border-color: var(--accent); color: var(--accent); }
 .chip-persona { border-color: #7a6a2f; color: #6b5d22; }
 

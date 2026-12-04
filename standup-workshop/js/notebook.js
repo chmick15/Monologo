@@ -497,12 +497,23 @@
 
   function chipUsos(tipo, id) {
     var u = STORE.usoDe(tipo, id);
+    function parte(n, sing, plur, hash) {
+      var txt = n + ' ' + (n > 1 ? plur : sing);
+      return hash ? '<a href="' + hash + '" title="Ver en su lista">' + txt + '</a>' : txt;
+    }
     var partes = [];
-    if (u.enChistes) partes.push(u.enChistes + ' chiste' + (u.enChistes > 1 ? 's' : ''));
-    if (u.enBits) partes.push(u.enBits + ' bit' + (u.enBits > 1 ? 's' : ''));
-    if (u.enTextos) partes.push(u.enTextos + ' texto' + (u.enTextos > 1 ? 's' : ''));
+    if (u.enChistes) partes.push(parte(u.enChistes, 'chiste', 'chistes', '#/chistes/hijos-idea-' + id));
+    if (u.enBits) partes.push(parte(u.enBits, 'bit', 'bits', '#/bits/hijos-ch-' + id));
+    if (u.enTextos) partes.push(parte(u.enTextos, 'texto', 'textos', tipo === 'idea' ? '#/textos/hijos-idea-' + id : (tipo === 'chiste' ? '#/textos/hijos-ch-' + id : (tipo === 'bit' ? '#/textos/hijos-bit-' + id : ''))));
     if (!partes.length) return '<span class="chip chip-uso chip-uso-libre">Sin usar todav\u00eda</span>';
-    return '<span class="chip chip-uso">\u21aa usado en: ' + UTIL.esc(partes.join(' \u00b7 ')) + '</span>';
+    return '<span class="chip chip-uso">\u21aa usado en: ' + partes.join(' \u00b7 ') + '</span>';
+  }
+
+  function chipHijos(id, tipoStore) {
+    if (!id) return '';
+    var it = (STORE.data[tipoStore] || []).filter(function (x) { return x.id === id; })[0];
+    var nom = it ? (it.titulo || it.premisa || it.idea || 'sin t\u00edtulo') : id;
+    return '<button type="button" class="chip chip-uso" data-quit-hijos title="Quitar este filtro">\u21aa hijos de: ' + UTIL.esc(recorte(String(nom), 30)) + ' \u2715</button>';
   }
 
   function chipOrigen(tipo, id, etiqueta) {
@@ -657,7 +668,7 @@
       '<div id="idea-persona-info"></div>' +
       '</details>' +
       window.NANARD.box('Antes de guardar: la idea no se juzga al entrar, se juzga al reescribir. Y si ya sabes quién la cuenta (tu persona escénica), elígela: el ángulo sale solo.') +
-      '<button type="button" class="btn" data-idea-add>Guardar idea</button></details></section>' +
+      '<button type="button" class="btn" data-idea-add data-principal>Guardar idea</button></details></section>' +
       '<div id="ideas-list"></div></section>';
 
     var list = view.querySelector('#ideas-list');
@@ -720,7 +731,7 @@
           '</div>' +
           '<div class="form-grid"><label>Persona escénica que la viviría' + nanardTip('Si la idea la contará tu persona, elige aquí quién: ángulo y actitud salen de su ficha.') + '<select data-f="personaId">' + (STORE.getPersonas() || []).map(function (per) { return '<option value="' + UTIL.esc(per.id) + '"' + (per.id === it.personaId ? ' selected' : '') + '>' + UTIL.esc(per.nombre) + '</option>'; }).join('') + '</select></label></div>' +
           '<div class="pj-ed-idea-' + it.id + '">' + personaJuegoHTML(it.personaId) + '</div>' +
-          '<button type="button" class="btn btn-sm" data-save-edit>Guardar cambios</button>' +
+          '<button type="button" class="btn btn-sm" data-save-edit data-principal>Guardar cambios</button>' +
           '<button type="button" class="btn btn-sm btn-ghost" data-cancel-edit>Cancelar</button>' +
           '</div></details>';
       }).join('');
@@ -896,7 +907,7 @@
       '</div>' +
       '<div class="form-grid"><label>Etiquetas (reutilizables)' + etqInput('ch-etq', '') + '</label></div>' +
       sugerenciasEtq('ch-etq') + etqDatalist() +
-      '<button type="button" class="btn" data-ch-add>Guardar chiste</button>' +
+      '<button type="button" class="btn" data-ch-add data-principal>Guardar chiste</button>' +
       '</fieldset>' +
       '</details></section>' +
       '<div id="chistes-list"></div></section>';
@@ -905,9 +916,12 @@
     var filtroCh = '';
     var filtroQCh = '';
     var filtroEstadoCh = '';
+    var mHijCh = /^hijos-idea-(.+)$/.exec(arg || '');
+    var filtroHijosCh = mHijCh ? mHijCh[1] : '';
     function refresh() {
       var todasCh = pasaFiltro(STORE.data.chistes, filtroCh).filter(function (c) {
         if (filtroEstadoCh && c.estado !== filtroEstadoCh) return false;
+        if (filtroHijosCh && c.origenIdea !== filtroHijosCh) return false;
         if (filtroQCh) {
           var blob = normTxt([c.premisa, c.setup, c.punchline, c.tags, c.tecnica, c.notas].join(' '));
           if (blob.indexOf(filtroQCh) === -1) return false;
@@ -916,9 +930,11 @@
       });
       var archCh = todasCh.filter(function (c) { return c.estado === 'Archivado'; }).length;
       var cs = ordenarLista(tapaArchivados(todasCh, verArchCh, filtroEstadoCh), filtroOrdenCh, function (x) { return x.premisa; });
-      var hayFiltroCh = !!filtroCh || !!filtroQCh || !!filtroEstadoCh;
-      view.querySelector('#ch-filtro').innerHTML = chipsEtiquetas(filtroCh);
+      var hayFiltroCh = !!filtroCh || !!filtroQCh || !!filtroEstadoCh || !!filtroHijosCh;
+      view.querySelector('#ch-filtro').innerHTML = chipHijos(filtroHijosCh, 'ideas') + chipsEtiquetas(filtroCh);
       bindFiltroEtq(view.querySelector('#ch-filtro'), function (e) { filtroCh = e; }, refresh);
+      var qhCh = view.querySelector('#ch-filtro [data-quit-hijos]');
+      if (qhCh) qhCh.addEventListener('click', function () { filtroHijosCh = ''; refresh(); });
       view.querySelector('#ch-count').textContent = cs.length;
       view.querySelector('#ch-arch-btn').textContent = txtBtnArchivados(verArchCh, archCh);
       if (!cs.length) { list.innerHTML = '<p class="muted">' + (hayFiltroCh ? 'Ningún chiste coincide con la búsqueda o el filtro.' : 'Nada guardado aún. Abre «+ Añadir un chiste» arriba, o trae aquí los resultados del módulo de mecanismos.') + '</p>'; return; }
@@ -960,7 +976,7 @@
           '<div class="form-grid"><label>Etiquetas<input id="etq-ed-ch-' + c.id + '" data-f="etiquetas" type="text" list="etq-datalist" value="' + UTIL.esc(etqDe(c).join(', ')) + '"></label>' +
           sugerenciasEtq('etq-ed-ch-' + c.id) +
           '</div>' +
-          '<button type="button" class="btn btn-sm" data-save-edit>Guardar cambios</button>' +
+          '<button type="button" class="btn btn-sm" data-save-edit data-principal>Guardar cambios</button>' +
           '<button type="button" class="btn btn-sm btn-ghost" data-save-new>Guardar como nuevo chiste</button>' +
           '<button type="button" class="btn btn-sm btn-ghost" data-cancel-edit>Cancelar</button>' +
           '</div></details>';
@@ -1348,7 +1364,7 @@
       '<label>Etiquetas (reutilizables)' + etqInput('bit-etq', '') + '</label></div>' +
       sugerenciasEtq('bit-etq') + etqDatalist() +
       '<input type="hidden" id="bit-origen">' +
-      '<button type="button" class="btn" data-bit-add>Guardar bit</button>' +
+      '<button type="button" class="btn" data-bit-add data-principal>Guardar bit</button>' +
       '</fieldset>' +
       '</details></section>' +
       '<div id="bits-list"></div></section>';
@@ -1575,9 +1591,12 @@
     var filtroBt = '';
     var filtroQBt = '';
     var filtroEstadoBt = '';
+    var mHijBt = /^hijos-ch-(.+)$/.exec(arg || '');
+    var filtroHijosBt = mHijBt ? mHijBt[1] : '';
     function refresh() {
       var todasBt = pasaFiltro(STORE.data.bits, filtroBt).filter(function (b) {
         if (filtroEstadoBt && b.estado !== filtroEstadoBt) return false;
+        if (filtroHijosBt && b.origenChiste !== filtroHijosBt) return false;
         if (filtroQBt) {
           var blob = normTxt([b.titulo, b.tema, b.premisa, b.texto, b.punchlines, b.tags, b.callbacks].join(' '));
           if (blob.indexOf(filtroQBt) === -1) return false;
@@ -1586,9 +1605,11 @@
       });
       var archBt = todasBt.filter(function (b) { return b.estado === 'Archivado'; }).length;
       var bs = ordenarLista(tapaArchivados(todasBt, verArchBt, filtroEstadoBt), filtroOrdenBt, function (x) { return x.titulo; });
-      var hayFiltroBt = !!filtroBt || !!filtroQBt || !!filtroEstadoBt;
-      view.querySelector('#bit-filtro').innerHTML = chipsEtiquetas(filtroBt);
+      var hayFiltroBt = !!filtroBt || !!filtroQBt || !!filtroEstadoBt || !!filtroHijosBt;
+      view.querySelector('#bit-filtro').innerHTML = chipHijos(filtroHijosBt, 'chistes') + chipsEtiquetas(filtroBt);
       bindFiltroEtq(view.querySelector('#bit-filtro'), function (e) { filtroBt = e; }, refresh);
+      var qhBt = view.querySelector('#bit-filtro [data-quit-hijos]');
+      if (qhBt) qhBt.addEventListener('click', function () { filtroHijosBt = ''; refresh(); });
       view.querySelector('#bit-count').textContent = bs.length;
       view.querySelector('#bit-arch-btn').textContent = txtBtnArchivados(verArchBt, archBt);
       if (!bs.length) { list.innerHTML = '<p class="muted">' + (hayFiltroBt ? 'Ningún bit coincide con la búsqueda o el filtro.' : 'Ningún bit todavía. Abre «+ Añadir un bit» arriba, o importa chistes y trabájalos en conjunto.') + '</p>'; return; }
@@ -1635,7 +1656,7 @@
           '<label>Persona esc\u00e9nica que lo cuenta' + nanardTip('Su actitud y su voz deben notarse en cómo está escrito el texto.') + '<select data-f="personaId">' + (STORE.getPersonas() || []).map(function (per) { return '<option value="' + UTIL.esc(per.id) + '"' + (per.id === b.personaId ? ' selected' : '') + '>' + UTIL.esc(per.nombre) + '</option>'; }).join('') + '</select></label>' +
           '<label>Etiquetas<input id="etq-ed-bit-' + b.id + '" data-f="etiquetas" type="text" list="etq-datalist" value="' + UTIL.esc(etqDe(b).join(', ')) + '"></label>' +
           sugerenciasEtq('etq-ed-bit-' + b.id) +
-          '<button type="button" class="btn btn-sm" data-save-edit>Guardar cambios</button>' +
+          '<button type="button" class="btn btn-sm" data-save-edit data-principal>Guardar cambios</button>' +
           '<button type="button" class="btn btn-sm btn-ghost" data-cancel-edit>Cancelar</button>' +
           '</div></details>';
       }).join('');
@@ -1937,7 +1958,7 @@
         '</label>';
     }).join('') + '</div>';
   }
-  N.renderTextos = function (view, actions) {
+  N.renderTextos = function (view, actions, arg) {
     view.classList.add('nb-flex');
     var filtroOrdenTx = 'recientes';
     var verArchTx = false;
@@ -1951,9 +1972,12 @@
       sugerenciasEtq('tx-etq') + etqDatalist() +
       '<div class="form-grid"><label>Persona esc\u00e9nica que narra' + selectPersonas('tx-persona', '') + '</label></div>' +
       '<div id="tx-persona-info"></div>' +
-      '<details class="nb-form-crear tx-componer"><summary>Componer a partir de mis bits (copia única)</summary><div id="tx-bits">' + bitsChecksHTML() + '</div>' +
-      '<p class="muted">Se crea un texto nuevo con el contenido de los bits unidos: los bits originales no se modifican y quedan registrados como material usado del texto.</p></details>' +
-      '<button type="button" class="btn" data-tx-add>Crear texto</button></details></section>' +
+      '<button type="button" class="btn" data-tx-add data-principal>Crear texto</button></details></section>' +
+      '<section class="nb-form nb-form-top"><details class="nb-form-crear tx-componer"><summary>Componer a partir de mis bits (copia única)</summary>' +
+      '<h3 class="nb-crear-titulo">Componer desde bits</h3>' +
+      '<div id="tx-bits">' + bitsChecksHTML() + '</div>' +
+      '<p class="muted">Se crea un texto nuevo con el contenido de los bits unidos: los bits originales no se modifican y quedan registrados como material usado del texto.</p>' +
+      '<button type="button" class="btn" data-tx-add data-principal>Crear texto</button></details></section>' +
       '<section class="nb-list"><h3>Mis textos (<span id="tx-count">0</span>)</h3>' +
       '<div class="nb-toolbar no-print"><label class="nb-buscar">Buscar <input id="tx-q" type="search" placeholder="título, contenido…" autocomplete="off"></label>' +
       '<label class="nb-estado">Estado <select id="tx-f-estado"><option value="">Todos</option>' +
@@ -1967,9 +1991,17 @@
     var filtroTx = '';
     var filtroQTx = '';
     var filtroEstadoTx = '';
+    var mHijTx = /^hijos-(idea|ch|bit)-(.+)$/.exec(arg || '');
+    var filtroHijosTx = mHijTx ? { tipo: mHijTx[1], id: mHijTx[2] } : null;
     function refresh() {
       var todasTx = pasaFiltro(STORE.data.textos, filtroTx).filter(function (t) {
         if (filtroEstadoTx && t.estado !== filtroEstadoTx) return false;
+        if (filtroHijosTx) {
+          var matsTx = t.materiales || [];
+          if (filtroHijosTx.tipo === 'idea') { if (t.ideaId !== filtroHijosTx.id && !matsTx.some(function (m) { return m.tipo === 'idea' && m.id === filtroHijosTx.id; })) return false; }
+          else if (filtroHijosTx.tipo === 'ch') { if (!matsTx.some(function (m) { return m.tipo === 'chiste' && m.id === filtroHijosTx.id; })) return false; }
+          else if (t.bitId !== filtroHijosTx.id && !matsTx.some(function (m) { return m.tipo === 'bit' && m.id === filtroHijosTx.id; })) return false;
+        }
         if (filtroQTx) {
           var blob = normTxt([t.titulo, t.contenido].join(' '));
           if (blob.indexOf(filtroQTx) === -1) return false;
@@ -1978,9 +2010,11 @@
       });
       var archTx = todasTx.filter(function (t) { return t.estado === 'Archivado'; }).length;
       var ts = ordenarLista(tapaArchivados(todasTx, verArchTx, filtroEstadoTx), filtroOrdenTx, function (x) { return x.titulo; });
-      var hayFiltroTx = !!filtroTx || !!filtroQTx || !!filtroEstadoTx;
-      view.querySelector('#tx-filtro').innerHTML = chipsEtiquetas(filtroTx);
+      var hayFiltroTx = !!filtroTx || !!filtroQTx || !!filtroEstadoTx || !!filtroHijosTx;
+      view.querySelector('#tx-filtro').innerHTML = (filtroHijosTx ? chipHijos(filtroHijosTx.id, filtroHijosTx.tipo === 'idea' ? 'ideas' : (filtroHijosTx.tipo === 'ch' ? 'chistes' : 'bits')) : '') + chipsEtiquetas(filtroTx);
       bindFiltroEtq(view.querySelector('#tx-filtro'), function (e) { filtroTx = e; }, refresh);
+      var qhTx = view.querySelector('#tx-filtro [data-quit-hijos]');
+      if (qhTx) qhTx.addEventListener('click', function () { filtroHijosTx = null; refresh(); });
       view.querySelector('#tx-count').textContent = ts.length;
       view.querySelector('#tx-arch-btn').textContent = txtBtnArchivados(verArchTx, archTx);
       if (!ts.length) { list.innerHTML = '<p class="muted">' + (hayFiltroTx ? 'Ningún texto coincide con la búsqueda o el filtro.' : 'Ningún texto todavía. Abre «+ Añadir un texto» arriba, o convierte una idea o un bit en texto.') + '</p>'; return; }
@@ -2032,7 +2066,7 @@
       verArchTx = !verArchTx;
       refresh();
     });
-    view.querySelector('[data-tx-add]').addEventListener('click', function () {
+    function txCrear() {
       var tit = view.querySelector('#tx-titulo').value.trim();
       if (!tit) { UTIL.toast('Dale un título al texto.', 'err'); return; }
       var elegidos = Array.prototype.slice.call(view.querySelectorAll('#tx-bits input:checked')).map(function (i) { return i.value; });
@@ -2055,7 +2089,8 @@
       refresh();
       if (elegidos.length) UTIL.toast('Texto creado a partir de ' + elegidos.length + ' bit(s), como copia única.');
       window.location.hash = '#/texto/' + t.id;
-    });
+    }
+    Array.prototype.forEach.call(view.querySelectorAll('[data-tx-add]'), function (bAdd) { bAdd.addEventListener('click', txCrear); });
 
     (function () {
       var ans = STORE.data.analisis || [];
@@ -2660,6 +2695,18 @@
       }
     });
   };
+
+  if (document.addEventListener) document.addEventListener('keydown', function (ev) {
+    if (!(ev.ctrlKey || ev.metaKey) || ev.key !== 'Enter') return;
+    var el = document.activeElement;
+    if (!el || !el.closest) return;
+    var zona = el.closest('.nb-form-crear, .edit-zone');
+    if (!zona) return;
+    var btn = zona.querySelector('[data-principal]');
+    if (!btn) return;
+    ev.preventDefault();
+    btn.click();
+  });
 
   window.NOTEBOOK = N;
 })();
