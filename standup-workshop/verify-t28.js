@@ -38,7 +38,7 @@ check('T28-10 .bit-slot-main peut rétrécir (flex-basis min)', css.indexOf('.bi
 
 /* ---------- 3. Couche de resaltado alignée au scroll ---------- */
 check('T28-11 métricas de fuente idénticas (textarea y hl-back)', css.indexOf('.hl-wrap textarea,\n.hl-wrap .hl-back {') !== -1 && css.indexOf('.hl-wrap textarea,\n.hl-wrap .hl-back {\n  font-family: var(--mono); font-size: .9rem; font-weight: 400; line-height: 1.55;') !== -1);
-check('T28-12 padding identique en las dos capas', css.indexOf('tab-size: 8; scrollbar-gutter: stable; padding: .5rem .7rem;') !== -1);
+check('T28-12 padding identique en las dos capas', css.indexOf('tab-size: 8; scrollbar-gutter: stable; padding: var(--esp-1) .7rem;') !== -1);
 check('T28-13 hl-back sigue posicionado detrás sin capturar eventos', css.indexOf('.hl-wrap .hl-back {\n  position: absolute; inset: 0; z-index: 0; margin: 0;') !== -1 && css.indexOf('pointer-events: none; color: transparent;') !== -1);
 
 /* ---------- 4. Test funcional de la boîte de Nanard ---------- */
