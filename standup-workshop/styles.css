@@ -1800,7 +1800,8 @@ body.tema-oscuro .gl-hl { background: #6b5416; color: #ffe9a8; }
   margin: .4rem 0 .9rem;
 }
 .nb-toolbar .nb-buscar,
-.nb-toolbar .nb-estado { display: inline-flex; align-items: center; gap: .4rem; margin: 0; }
+.nb-toolbar .nb-estado,
+.nb-toolbar .nb-orden { display: inline-flex; align-items: center; gap: .4rem; margin: 0; }
 .nb-toolbar .nb-buscar input { min-width: 180px; }
 .nb-toolbar .filtro-etq { display: inline-flex; flex-wrap: wrap; gap: .35rem; align-items: center; }
 
