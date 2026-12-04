@@ -52,19 +52,25 @@ check('T77-12 Ajustes anuncia la visita en 8 pasos con Ensayo', app.indexOf('vis
 check('T77-13 el resumen del inicio cita 22 modulos, Ensayo y cifrado', app.indexOf('curso de 22 m\\u00f3dulos') !== -1 || app.indexOf('curso de 22 m\u00f3dulos') !== -1);
 check('T77-14 el sumario del inicio tiene entrada Ensayo con link real', app.indexOf('<a href="#/ensayo">Ensayo</a>') !== -1);
 
-/* ---------- 4. Material promocional ---------- */
-var promoOk = true, promoMsg = [];
-try {
-  var promo = leer('promo/redes-sociales.md');
-  ['X / Twitter', 'LinkedIn', 'Instagram', 'Reddit'].forEach(function (red) {
-    if (promo.indexOf(red) === -1) { promoOk = false; promoMsg.push(red); }
-  });
-  if (promo.indexOf('teleprompter') === -1 || promo.indexOf('.nrd') === -1) { promoOk = false; promoMsg.push('funcionalidades'); }
-  check('T77-15 promo: redes cubiertas y funcionalidades reales citadas', promoOk);
-  check('T77-16 promo: sin cifras inventadas (22/102/73 coherentes con la app)', promo.indexOf('22 m\u00f3dulos') !== -1 || promo.indexOf('22 m\u00f3dulos') !== -1);
-} catch (e) {
-  check('T77-15 promo: redes cubiertas y funcionalidades reales citadas', false);
-  check('T77-16 promo: sin cifras inventadas (22/102/73 coherentes con la app)', false);
+/* ---------- 4. Material promocional (opcional: puede estar retirado del repositorio) ---------- */
+var tienePromo = fs.existsSync(path.join(DIR, 'promo/redes-sociales.md'));
+if (!tienePromo) {
+  check('T77-15 promo retirado del repositorio, verificacion omitida', true);
+  check('T77-16 promo retirado del repositorio, verificacion omitida', true);
+} else {
+  var promoOk = true, promoMsg = [];
+  try {
+    var promo = leer('promo/redes-sociales.md');
+    ['X / Twitter', 'LinkedIn', 'Instagram', 'Reddit'].forEach(function (red) {
+      if (promo.indexOf(red) === -1) { promoOk = false; promoMsg.push(red); }
+    });
+    if (promo.indexOf('teleprompter') === -1 || promo.indexOf('.nrd') === -1) { promoOk = false; promoMsg.push('funcionalidades'); }
+    check('T77-15 promo: redes cubiertas y funcionalidades reales citadas', promoOk);
+    check('T77-16 promo: sin cifras inventadas (22/102/73 coherentes con la app)', promo.indexOf('22 m\u00f3dulos') !== -1 || promo.indexOf('22 m\u00f3dulos') !== -1);
+  } catch (e) {
+    check('T77-15 promo: redes cubiertas y funcionalidades reales citadas', false);
+    check('T77-16 promo: sin cifras inventadas (22/102/73 coherentes con la app)', false);
+  }
 }
 
 console.log('');

@@ -1,0 +1,11 @@
+{
+  "name": "monologo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Taller de Nanard — laboratorio personal de escritura de comedia (aplicación 100 % local).",
+  "scripts": {
+    "test": "cd standup-workshop && node test-store.node.js && node test-carga.node.js",
+    "verify": "cd standup-workshop && for f in verify-t*.js; do node \"$f\" || exit 1; done",
+    "contraste": "node standup-workshop/tools/analizar-contraste.js"
+  }
+}
