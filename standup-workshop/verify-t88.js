@@ -16,7 +16,7 @@ var solo = fs.readFileSync('taller-standup-unsoloarchivo.html', 'utf8');
 /* A. Cartas de texto: boton hacia Ensayo */
 check('T88-01', 'las tarjetas de texto tienen el boton Ensayar esta pieza', nb.split('Ensayar esta pieza').length - 1 === 1);
 check('T88-02', 'el boton es un enlace profundo #/ensayo/texto-<id>', nb.indexOf('href="#/ensayo/texto-\' + t.id + \'') !== -1);
-check('T88-03', 'el boton va en nb-actions junto a Abrir editor', nb.indexOf('>Abrir editor</a>\' +\n          \'<a class="btn btn-sm btn-ghost" href="#/ensayo/texto-') !== -1);
+check('T88-03', 'el boton va en nb-actions junto a Abrir editor (ambos ghost)', nb.indexOf('>Abrir editor</a>\' +\n          \'<a class="btn btn-sm btn-ghost" href="#/ensayo/texto-') !== -1);
 check('T88-04', 'sin duplicado: el editor de texto no cambia su enlace principal', nb.split('href="#/texto/\' + t.id + \'">Abrir editor').length - 1 === 1);
 
 /* B. Ensayo: preseleccion por URL */

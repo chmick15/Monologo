@@ -1948,6 +1948,8 @@ details.nb-card > summary::after { content: '\25B8'; color: var(--ink-faint); fl
 details.nb-card[open] > summary::after { transform: rotate(90deg); }
 details.nb-card > summary:hover { background: var(--bg-inset); }
 .sum-tit { font-family: var(--serif); font-weight: 600; font-size: 1.02rem; min-width: 0; overflow-wrap: anywhere; }
+.sum-tit a { color: var(--ink); }
+.sum-tit a:hover { color: var(--accent); }
 .sum-meta { display: flex; flex-wrap: wrap; gap: .25rem; align-items: center; justify-content: flex-end; font-size: .8rem; color: var(--ink-faint); }
 details.nb-card > summary ~ * { margin-left: var(--esp-2); margin-right: var(--esp-2); }
 details.nb-card > summary ~ *:last-child { margin-bottom: var(--esp-2); }
@@ -11565,7 +11567,7 @@ window.GUIA_FR = {
           etqChipsDe(t, true) +
           '<p class="muted">Creado: ' + UTIL.fmtDate(t.creado) + ' · Última modificación: ' + UTIL.fmtDate(t.modificado) + '</p>' +
           '<div class="nb-actions">' +
-          '<a class="btn btn-sm" href="#/texto/' + t.id + '">Abrir editor</a>' +
+          '<a class="btn btn-sm btn-ghost" href="#/texto/' + t.id + '">Abrir editor</a>' +
           '<a class="btn btn-sm btn-ghost" href="#/ensayo/texto-' + t.id + '" title="Abrir esta pieza en la vista de ensayo">\ud83c\udfa4 Ensayar esta pieza</a>' +
           '<button type="button" class="btn btn-sm btn-danger" data-del="' + t.id + '">🗑 Eliminar</button>' +
           '</div></details>';
