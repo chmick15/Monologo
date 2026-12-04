@@ -310,24 +310,24 @@
       barraNivelHTML(car, nivG) + '</header>' +
 
       /* 1) Presentación de la aplicación y sus funcionalidades */
-      '<section class="section home-presentacion"><h3>\uD83E\uDDBE Presentación del taller</h3><div class="section-body">' +
+      (window.NANARD ? '<section class="section home-presentacion">' +
+      '<details class="nav-guia-det"><summary>📁 Presentación y sumario del taller</summary>' +
       '<p>Nanard, tu compañero de taller (el del béret caqui), te presentó el taller a tu llegada con su visita guiada; puedes repetirla cuando quieras desde <a href="#/ajustes">Ajustes</a>.</p>' +
       '<div class="nb-actions"><a class="btn btn-ghost" href="#/curso">Hojea los cursos por mi cuenta</a></div>' +
-      '<p class="muted">El taller tiene cuatro partes: <strong>Aprender</strong> (caminos y curso de 22 módulos con lecciones y ejercicios), <strong>Cuaderno</strong> (personas, ideas → chistes → bits, con etiquetas reutilizables), <strong>Herramientas</strong> (editor de textos, analizador, Joke Web y sala de <strong>Ensayo</strong> con teleprompter) y <strong>Seguimiento</strong> (evolución, estadísticas, carrera). Tus datos se guardan cifrados en este navegador; tu perfil y tu contraseña local se crean al llegar por primera vez o en Ajustes.</p>' +
+      '<p class="muted">El taller tiene cuatro partes: <strong>Aprender</strong> (caminos y curso de 22 módulos con lecciones y ejercicios), <strong>Cuaderno</strong> (personas, ideas → chistes → bits → textos y escritos, con etiquetas reutilizables), <strong>Herramientas</strong> (analizador, Joke Web, Comedy Buddy y sala de <strong>Ensayo</strong> con teleprompter) y <strong>Seguimiento</strong> (evolución, estadísticas, carrera). Tus datos se guardan cifrados en este navegador; tu perfil y tu contraseña local se crean al llegar por primera vez o en Ajustes.</p>' +
 
       /* Sumario del taller dentro de la presentacion (sin duplicar seccion) */
-      (window.NANARD ? '<details class="nav-guia-det"><summary>📁 Sumario del taller: qué hay en cada parte</summary>' +
-            '<dl class="nav-guia-lista">' +
+      '<dl class="nav-guia-lista">' +
       '<dt><a href="#/rutas">Caminos (primera parada)</a></dt><dd>Recorridos con hitos: desde cero, primer mic, hilos de Pugliese, rescate. Sigue uno o varios a la vez; al seguir uno, su nombre aparece en el menú con sus pasos y Nanard te avisa.</dd>' +
       '<dt><a href="#/curso">Cursos: módulos + sesiones</a></dt><dd>Cada módulo = <strong>lecciones teóricas</strong> (desplegables, con sus ejercicios para hacer ahí mismo) + <strong>ejercicios prácticos</strong>. Arriba hay un <strong>buscador de temas</strong> para consultar cualquier sujeto; las sesiones guiadas viven aquí también.</dd>' +
       '<dt><a href="#/creatividad">Creatividad diaria</a></dt><dd>Ejercicios cortos en cards con buscador y filtros (pendientes, hechos, favoritos) para calentar o escribir sin plan.</dd>' +
-      '<dt><a href="#/ideas">Cuaderno: ideas → chistes → bits</a></dt><dd>La jerarquía de tu material. Cada nivel se alimenta del anterior y las etiquetas son reutilizables en todo el cuaderno.</dd>' +
-      '<dt><a href="#/analisis">Herramientas</a></dt><dd>Mis textos (editor con pastillas ancladas al texto), analizador de textos, Joke Web (telaraña de Sally Holloway), Buscar (Ctrl/Cmd + K) y exportación PDF de cada página.</dd>' +
+      '<dt><a href="#/ideas">Cuaderno: ideas → chistes → bits → textos</a></dt><dd>La jerarquía de tu material. Cada nivel se alimenta del anterior y las etiquetas son reutilizables en todo el cuaderno.</dd>' +
+      '<dt><a href="#/analisis">Herramientas</a></dt><dd>Analizador de textos, Joke Web (telaraña de Sally Holloway), Comedy Buddy, Buscar (Ctrl/Cmd + K) y exportación PDF de cada página.</dd>' +
       '<dt><a href="#/ensayo">Ensayo</a></dt><dd>Teleprompter con velocidad regulable y grabación directa, memorización por ocultación progresiva de palabras y tomas grabadas comparables (A/B).</dd>' +
       '<dt><a href="#/evolucion">Seguimiento</a></dt><dd>Mi evolución, estadísticas, XP con niveles y logros, bibliografía.</dd>' +
       '</dl>' +
       '<p class="muted">Regla de Nanard: para aprender, caminos o cursos; para escribir, un plan de tiempo aquí abajo o un ejercicio libre; para consultar, el buscador de temas de Cursos (o Ctrl/Cmd + K, frases completas).</p>' +
-      '</details></div></section>' : '') +
+      '</details></section>' : '') +
 
       /* 3) Propuesta para empezar a escribir, según el tiempo disponible */
       '<section class="section escribir-hoy"><h3>\uD83C\uDFA4 ¿Cuánto tiempo tienes ahora mismo?</h3><div class="section-body">' +

@@ -2357,7 +2357,7 @@
     var t = STORE.data.textos.find(function (x) { return x.id === id; });
     if (!t) { view.innerHTML = '<p class="muted">Texto no encontrado. <a href="#/textos">Volver a la biblioteca</a>.</p>'; return; }
 
-    view.innerHTML = '<header class="page-head"><p class="page-kicker">Editor de textos</p><h2>' + UTIL.esc(t.titulo) + '</h2>' +
+    view.innerHTML = '<header class="page-head"><p class="page-kicker"><a href="#/textos">← Mis textos</a></p><h2>' + UTIL.esc(t.titulo) + '</h2>' +
       '<p class="page-sub">Creado: ' + UTIL.fmtDate(t.creado) + ' · Modificado: ' + UTIL.fmtDate(t.modificado) + '</p></header>' +
       '<section class="nb-form">' +
       '<div class="form-grid">' +

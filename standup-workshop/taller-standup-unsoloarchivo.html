@@ -2345,19 +2345,15 @@ body.grille-8::after {
           <li><a href="#/ideas" data-nav="ideas">💡 <span data-i18n="ui.ideas">Banco de ideas</span></a></li>
           <li><a href="#/chistes" data-nav="chistes">😂 <span data-i18n="ui.chistes">Mis chistes</span></a></li>
           <li><a href="#/bits" data-nav="bits">🎬 <span data-i18n="ui.bits">Mis bits</span></a></li>
-        </ul>
-      </details></li>
-      <li><details class="nav-grupo"><summary class="nav-sep" data-i18n="ui.escritos_grupo">Escritos</summary>
-        <ul>
+          <li><a href="#/textos" data-nav="textos">📝 <span data-i18n="ui.textos">Mis textos</span></a></li>
           <li><a href="#/escritos" data-nav="escritos">📝 <span data-i18n="ui.escritos">Mis escritos</span></a></li>
-          <li><a href="#/buddy" data-nav="buddy">🤝 <span data-i18n="ui.buddy">Comedy Buddy</span></a></li>
         </ul>
       </details></li>
       <li><details class="nav-grupo"><summary class="nav-sep" data-i18n="ui.herramientas">Herramientas</summary>
         <ul>
-          <li><a href="#/textos" data-nav="textos">📝 <span data-i18n="ui.textos">Mis textos</span></a></li>
           <li><a href="#/jokeweb" data-nav="jokeweb">🕸️ Joke Web</a></li>
           <li><a href="#/ensayo" data-nav="ensayo">🎤 <span data-i18n="ui.ensayo">Ensayo</span></a></li>
+          <li><a href="#/buddy" data-nav="buddy">🤝 <span data-i18n="ui.buddy">Comedy Buddy</span></a></li>
         </ul>
       </details></li>
       <li><details class="nav-grupo"><summary class="nav-sep">Seguimiento</summary>
@@ -6890,7 +6886,6 @@ window.GUIA_FR = {
       'ui.ideas': 'Banque d’idées',
       'ui.chistes': 'Mes blagues',
       'ui.bits': 'Mes bits',
-      'ui.escritos_grupo': 'Écrits',
       'ui.escritos': 'Mes écrits',
       'ui.buddy': 'Comedy Buddy',
       'ui.herramientas': 'Outils',
@@ -8733,7 +8728,7 @@ window.GUIA_FR = {
   var C = {};
 
   function head(kicker, titulo, sub) {
-    return '<header class="page-head"><p class="page-kicker">Curso · ' + kicker + '</p>' +
+    return '<header class="page-head"><p class="page-kicker"><a href="#/curso">← Cursos</a> · ' + kicker + '</p>' +
       '<h2>' + titulo + '</h2>' + (sub ? '<p class="page-sub">' + sub + '</p>' : '') + '</header>';
   }
 
@@ -9182,7 +9177,7 @@ window.GUIA_FR = {
     }).join('');
 
     view.innerHTML =
-      '<header class="page-head"><p class="page-kicker">Sesión guiada</p><h2>' + UTIL.esc(s.titulo) + '</h2>' +
+      '<header class="page-head"><p class="page-kicker"><a href="#/sesiones">← Sesiones guiadas</a></p><h2>' + UTIL.esc(s.titulo) + '</h2>' +
       '<p class="page-sub">' + UTIL.esc(s.duracion) + '</p></header>' +
       '<div class="page-intro"><h3>Objetivos</h3><ul>' + s.objetivos.map(function (o) { return '<li>' + autolinkRefs(o) + '</li>'; }).join('') + '</ul>' +
       '<button type="button" class="btn btn-ghost" data-ses-done>' + (STORE.isSesionDone(s.id) ? '✓ Sesión realizada (clic para desmarcar)' : 'Marcar sesión como realizada') + '</button></div>' +
@@ -11898,7 +11893,7 @@ window.GUIA_FR = {
     var t = STORE.data.textos.find(function (x) { return x.id === id; });
     if (!t) { view.innerHTML = '<p class="muted">Texto no encontrado. <a href="#/textos">Volver a la biblioteca</a>.</p>'; return; }
 
-    view.innerHTML = '<header class="page-head"><p class="page-kicker">Editor de textos</p><h2>' + UTIL.esc(t.titulo) + '</h2>' +
+    view.innerHTML = '<header class="page-head"><p class="page-kicker"><a href="#/textos">← Mis textos</a></p><h2>' + UTIL.esc(t.titulo) + '</h2>' +
       '<p class="page-sub">Creado: ' + UTIL.fmtDate(t.creado) + ' · Modificado: ' + UTIL.fmtDate(t.modificado) + '</p></header>' +
       '<section class="nb-form">' +
       '<div class="form-grid">' +
@@ -16867,24 +16862,24 @@ window.RUTAS.push(
       barraNivelHTML(car, nivG) + '</header>' +
 
       /* 1) Presentación de la aplicación y sus funcionalidades */
-      '<section class="section home-presentacion"><h3>\uD83E\uDDBE Presentación del taller</h3><div class="section-body">' +
+      (window.NANARD ? '<section class="section home-presentacion">' +
+      '<details class="nav-guia-det"><summary>📁 Presentación y sumario del taller</summary>' +
       '<p>Nanard, tu compañero de taller (el del béret caqui), te presentó el taller a tu llegada con su visita guiada; puedes repetirla cuando quieras desde <a href="#/ajustes">Ajustes</a>.</p>' +
       '<div class="nb-actions"><a class="btn btn-ghost" href="#/curso">Hojea los cursos por mi cuenta</a></div>' +
-      '<p class="muted">El taller tiene cuatro partes: <strong>Aprender</strong> (caminos y curso de 22 módulos con lecciones y ejercicios), <strong>Cuaderno</strong> (personas, ideas → chistes → bits, con etiquetas reutilizables), <strong>Herramientas</strong> (editor de textos, analizador, Joke Web y sala de <strong>Ensayo</strong> con teleprompter) y <strong>Seguimiento</strong> (evolución, estadísticas, carrera). Tus datos se guardan cifrados en este navegador; tu perfil y tu contraseña local se crean al llegar por primera vez o en Ajustes.</p>' +
+      '<p class="muted">El taller tiene cuatro partes: <strong>Aprender</strong> (caminos y curso de 22 módulos con lecciones y ejercicios), <strong>Cuaderno</strong> (personas, ideas → chistes → bits → textos y escritos, con etiquetas reutilizables), <strong>Herramientas</strong> (analizador, Joke Web, Comedy Buddy y sala de <strong>Ensayo</strong> con teleprompter) y <strong>Seguimiento</strong> (evolución, estadísticas, carrera). Tus datos se guardan cifrados en este navegador; tu perfil y tu contraseña local se crean al llegar por primera vez o en Ajustes.</p>' +
 
       /* Sumario del taller dentro de la presentacion (sin duplicar seccion) */
-      (window.NANARD ? '<details class="nav-guia-det"><summary>📁 Sumario del taller: qué hay en cada parte</summary>' +
-            '<dl class="nav-guia-lista">' +
+      '<dl class="nav-guia-lista">' +
       '<dt><a href="#/rutas">Caminos (primera parada)</a></dt><dd>Recorridos con hitos: desde cero, primer mic, hilos de Pugliese, rescate. Sigue uno o varios a la vez; al seguir uno, su nombre aparece en el menú con sus pasos y Nanard te avisa.</dd>' +
       '<dt><a href="#/curso">Cursos: módulos + sesiones</a></dt><dd>Cada módulo = <strong>lecciones teóricas</strong> (desplegables, con sus ejercicios para hacer ahí mismo) + <strong>ejercicios prácticos</strong>. Arriba hay un <strong>buscador de temas</strong> para consultar cualquier sujeto; las sesiones guiadas viven aquí también.</dd>' +
       '<dt><a href="#/creatividad">Creatividad diaria</a></dt><dd>Ejercicios cortos en cards con buscador y filtros (pendientes, hechos, favoritos) para calentar o escribir sin plan.</dd>' +
-      '<dt><a href="#/ideas">Cuaderno: ideas → chistes → bits</a></dt><dd>La jerarquía de tu material. Cada nivel se alimenta del anterior y las etiquetas son reutilizables en todo el cuaderno.</dd>' +
-      '<dt><a href="#/analisis">Herramientas</a></dt><dd>Mis textos (editor con pastillas ancladas al texto), analizador de textos, Joke Web (telaraña de Sally Holloway), Buscar (Ctrl/Cmd + K) y exportación PDF de cada página.</dd>' +
+      '<dt><a href="#/ideas">Cuaderno: ideas → chistes → bits → textos</a></dt><dd>La jerarquía de tu material. Cada nivel se alimenta del anterior y las etiquetas son reutilizables en todo el cuaderno.</dd>' +
+      '<dt><a href="#/analisis">Herramientas</a></dt><dd>Analizador de textos, Joke Web (telaraña de Sally Holloway), Comedy Buddy, Buscar (Ctrl/Cmd + K) y exportación PDF de cada página.</dd>' +
       '<dt><a href="#/ensayo">Ensayo</a></dt><dd>Teleprompter con velocidad regulable y grabación directa, memorización por ocultación progresiva de palabras y tomas grabadas comparables (A/B).</dd>' +
       '<dt><a href="#/evolucion">Seguimiento</a></dt><dd>Mi evolución, estadísticas, XP con niveles y logros, bibliografía.</dd>' +
       '</dl>' +
       '<p class="muted">Regla de Nanard: para aprender, caminos o cursos; para escribir, un plan de tiempo aquí abajo o un ejercicio libre; para consultar, el buscador de temas de Cursos (o Ctrl/Cmd + K, frases completas).</p>' +
-      '</details></div></section>' : '') +
+      '</details></section>' : '') +
 
       /* 3) Propuesta para empezar a escribir, según el tiempo disponible */
       '<section class="section escribir-hoy"><h3>\uD83C\uDFA4 ¿Cuánto tiempo tienes ahora mismo?</h3><div class="section-body">' +
