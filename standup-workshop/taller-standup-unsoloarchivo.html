@@ -11,6 +11,12 @@
    Taller de Stand-Up — estilos
    Paleta: crema / gris carbón / púrpura #663399 / beige
    Mobile-first. Sin scroll horizontal.
+   Escala de espaciado (Ctrl/Cmd + G: rejilla de control 8px):
+     --esp-1 8px  Tight  — etiqueta→campo, dentro de un grupo
+     --esp-2 16px Default — entre elementos de un grupo
+     --esp-3 32px Section — entre grupos/secciones
+   Regla: dentro de un grupo < entre grupos. Todo borde cae en
+   la rejilla de 8px; padding proporcional al cuerpo del texto.
    ============================================================ */
 
 :root {
@@ -459,19 +465,19 @@ details.expander > .expander-body { padding: .7rem var(--esp-2); }
 .siguiente { border-left: 3px solid var(--accent); }
 
 /* ---------- Formularios ---------- */
-.form-grid { display: grid; grid-template-columns: 1fr; gap: .8rem; margin: .8rem 0; }
+.form-grid { display: grid; grid-template-columns: 1fr; gap: var(--esp-2); margin: var(--esp-2) 0; }
 @media (min-width: 640px) {
   .form-grid { grid-template-columns: 1fr 1fr; }
   .form-grid label.full { grid-column: 1 / -1; }
 }
 .form-grid label, .nb-form label {
   display: flex; flex-direction: column; gap: .3rem; font-size: .85rem;
-  font-weight: 600; color: var(--ink-soft);
+  font-weight: 600; color: var(--ink-soft); min-width: 0;
 }
 .form-grid input, .form-grid textarea, .nb-form input, .nb-form textarea, .form-grid select {
   font: inherit; font-weight: 400; color: var(--ink);
   background: var(--bg-card); border: 1px solid var(--line-strong); border-radius: 8px;
-  padding: var(--esp-1) .7rem; width: 100%;
+  padding: var(--esp-1) 12px; width: 100%; max-width: 100%; min-width: 0;
 }
 .form-grid textarea, .nb-form textarea { resize: vertical; line-height: 1.55; }
 .check-label {
@@ -634,33 +640,34 @@ details.expander > .expander-body { padding: .7rem var(--esp-2); }
 /* ---------- Cuaderno ---------- */
 .nb-form {
   background: var(--bg-card); border: 1px solid var(--line); border-radius: var(--radius);
-  box-shadow: var(--shadow); padding: 1.1rem; margin: 0 0 1.4rem;
+  box-shadow: var(--shadow); padding: var(--esp-2); margin: 0 0 var(--esp-3);
+  max-width: 64rem;
 }
-@media (min-width: 720px) { .nb-form { padding: 1.3rem 1.5rem; } }
+@media (min-width: 720px) { .nb-form { padding: 24px; } }
 .nb-form h3 { font-family: var(--serif); font-size: 1.15rem; margin: 0 0 .6rem; }
 .nb-form > label { margin: .85rem 0; }
 .nb-list h3 { font-family: var(--serif); font-size: 1.15rem; margin: 0 0 .8rem; }
-.nb-list > div { display: flex; flex-direction: column; gap: .9rem; }
+.nb-list > div { display: flex; flex-direction: column; gap: var(--esp-2); max-width: 64rem; }
 .nb-card {
   background: var(--bg-card); border: 1px solid var(--line); border-radius: var(--radius);
-  box-shadow: var(--shadow); padding: var(--esp-2) 1.1rem;
+  box-shadow: var(--shadow); padding: var(--esp-2);
 }
 .nb-card > header {
   display: flex; align-items: baseline; justify-content: space-between;
-  gap: .8rem; margin-bottom: var(--esp-1);
+  gap: var(--esp-1); margin-bottom: var(--esp-1);
 }
 .nb-card h4 { font-family: var(--serif); font-size: 1.05rem; margin: 0; }
 .nb-card h4 a { color: inherit; text-decoration: none; }
 .nb-card h4 a:hover { color: var(--accent); }
 .nb-dl {
-  display: grid; grid-template-columns: max-content 1fr; gap: .2rem .8rem;
+  display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 4px var(--esp-2);
   font-size: .92rem; margin: var(--esp-1) 0;
 }
 .nb-dl dt { color: var(--ink-faint); font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; padding-top: .15rem; }
-.nb-dl dd { margin: 0; overflow-wrap: anywhere; }
+.nb-dl dd { margin: 0; overflow-wrap: anywhere; min-width: 0; max-width: 72ch; }
 .bit-texto { white-space: pre-wrap; background: var(--bg-inset); border-radius: 8px; padding: .7rem .9rem; font-size: .88rem; margin: var(--esp-1) 0; overflow-wrap: anywhere; }
-.nb-actions { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .8rem; padding-top: .7rem; border-top: 1px dashed var(--line); }
-.edit-zone { margin-top: .8rem; padding: .9rem; background: var(--bg-inset); border-radius: 8px; }
+.nb-actions { display: flex; flex-wrap: wrap; gap: var(--esp-1); margin-top: var(--esp-1); padding-top: var(--esp-1); border-top: 1px dashed var(--line); }
+.edit-zone { margin-top: var(--esp-1); padding: var(--esp-2); background: var(--bg-inset); border-radius: 8px; }
 .edit-zone > label { display: block; position: relative; margin: .55rem 0; }
 .edit-zone h5 { margin: 0 0 .6rem; font-size: .85rem; text-transform: uppercase; letter-spacing: .07em; color: var(--ink-faint); }
 .puentes-recap { border: 1px dashed var(--line); border-radius: 8px; padding: .6rem .8rem; margin: .8rem 0; }
@@ -1929,8 +1936,8 @@ body.tema-oscuro .comp-prep { color: #10130d; }
 
 details.nb-card { padding: 0; }
 details.nb-card > summary {
-  display: flex; align-items: baseline; justify-content: space-between; gap: .8rem;
-  padding: .9rem 1.1rem; cursor: pointer; list-style: none; font-size: .98rem;
+  display: flex; align-items: baseline; justify-content: space-between; gap: var(--esp-1);
+  padding: 12px var(--esp-2); cursor: pointer; list-style: none; font-size: .98rem;
 }
 details.nb-card > summary::-webkit-details-marker { display: none; }
 details.nb-card > summary::after { content: '\25B8'; color: var(--ink-faint); flex: 0 0 auto; transition: transform .15s; }
@@ -1938,7 +1945,7 @@ details.nb-card[open] > summary::after { transform: rotate(90deg); }
 details.nb-card > summary:hover { background: var(--bg-inset); }
 .sum-tit { font-family: var(--serif); font-weight: 600; font-size: 1.02rem; min-width: 0; overflow-wrap: anywhere; }
 .sum-meta { display: flex; flex-wrap: wrap; gap: .35rem; align-items: center; justify-content: flex-end; font-size: .8rem; color: var(--ink-faint); }
-details.nb-card > summary ~ * { margin-left: 1.1rem; margin-right: 1.1rem; }
+details.nb-card > summary ~ * { margin-left: var(--esp-2); margin-right: var(--esp-2); }
 details.nb-card > summary ~ *:last-child { margin-bottom: var(--esp-2); }
 
 .modal-overlay { position: fixed; inset: 0; background: rgba(20,16,28,.55); z-index: 70; display: flex; align-items: flex-start; justify-content: center; padding: 4vh var(--esp-2); overflow: auto; }
