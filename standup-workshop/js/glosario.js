@@ -75,6 +75,7 @@
     var terms = window.GLOSARIO || [];
     var cats = [];
     terms.forEach(function (x) { if (cats.indexOf(x.cat) < 0) cats.push(x.cat); });
+    if (window.EXPORTER) window.EXPORTER.mount(actions, { type: 'glosario', titulo: 'Glosario del stand-up' });
 
     view.innerHTML =
       '<header class="page-head"><p class="page-kicker">Aprender</p><h2>Glosario del stand-up</h2>' +

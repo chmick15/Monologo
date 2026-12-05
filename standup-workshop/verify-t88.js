@@ -20,11 +20,11 @@ check('T88-03', 'el boton va en nb-actions junto a Abrir editor (ambos ghost)', 
 check('T88-04', 'sin duplicado: el editor de texto no cambia su enlace principal', nb.split('href="#/texto/\' + t.id + \'">Abrir editor').length - 1 === 1);
 
 /* B. Ensayo: preseleccion por URL */
-check('T88-05', 'renderSeccion acepta arg', en.indexOf('window.ENSAYO.renderSeccion = function (viewEl, arg) {') !== -1);
+check('T88-05', 'renderSeccion acepta actions y arg', en.indexOf('window.ENSAYO.renderSeccion = function (viewEl, actionsEl, arg) {') !== -1);
 check('T88-06', 'regex de preseleccion para los 4 tipos', en.indexOf("/^(texto|bit|chiste|idea)-(.+)$/.exec(arg || '')") !== -1);
 check('T88-07', 'el arg gana sobre la seleccion guardada (se aplica despues)', en.indexOf('ensayoSel') < en.indexOf('var mEns ='));
 check('T88-08', 'la preseleccion busca el indice en items por tipo e id', en.indexOf('if (x.tipo === mEns[1] && x.id === mEns[2]) inicial = i;') !== -1);
-check('T88-09', 'el router pasa el arg a Ensayo', ap.indexOf("'ensayo': function (a, arg) { if (window.ENSAYO) ENSAYO.renderSeccion(view, arg); }") !== -1);
+check('T88-09', 'el router pasa actions y arg a Ensayo', ap.indexOf("'ensayo': function (a, arg) { if (window.ENSAYO) ENSAYO.renderSeccion(view, a, arg); }") !== -1);
 
 /* C. Enlace inverso intacto */
 check('T88-10', 'el enlace inverso Abrir en su pagina sigue en la linea de info', en.indexOf('">Abrir en su pagina</a>') !== -1);
