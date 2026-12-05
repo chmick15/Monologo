@@ -96,6 +96,18 @@
    "escritos"
   ]
  },
+ "creativity.js": {
+  "restos": 7,
+  "muestras": [
+   "<label class=\"crea-buscar\">Chercher <input id=\"crea-q\" type=\"search\" placeholder=\"sujet, mot de l’énoncé…\" aut…",
+   "<label>Catégorie <select id=\"filtro-cat\"><option value=\"\">Toutes</option>",
+   "<label>Niveau <select id=\"filtro-nivel\"><option value=\"\">Tous</option>",
+   "<label>État <select id=\"filtro-estado\"><option value=\"\">Tous</option>",
+   "#filtro-cat",
+   "#filtro-nivel",
+   "#filtro-estado"
+  ]
+ },
  "data/modulos-a.js": {
   "restos": 7,
   "muestras": [

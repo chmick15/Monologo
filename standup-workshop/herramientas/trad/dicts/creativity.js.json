@@ -1,0 +1,23 @@
+{
+ "chunks": {
+  "<p class=\"page-sub\">Ejercicios cortos para mantener el músculo cómico. Puedes repetirlos tantas veces como quieras: cada respuesta se archiva en tu historial, nunca se pierde.</p></header>": "<p class=\"page-sub\">Exercices courts pour entretenir le muscle comique. Tu peux les répéter autant de fois que tu veux : chaque réponse est archivée dans ton historique, rien ne se perd.</p></header>",
+  "<label class=\"crea-buscar\">Buscar <input id=\"crea-q\" type=\"search\" placeholder=\"tema, palabra del enunciado…\" autocomplete=\"off\"></label>": "<label class=\"crea-buscar\">Chercher <input id=\"crea-q\" type=\"search\" placeholder=\"sujet, mot de l’énoncé…\" autocomplete=\"off\"></label>",
+  "<p class=\"muted\">Ningún ejercicio coincide con estos filtros. Prueba a cambiar el estado o a quitar alguno.</p>": "Aucun exercice ne correspond à ces filtres. Essaie de changer l’état ou d’en retirer un.",
+  "». Diez minutos bastan para que vuelvas a ver chistes donde antes solo veías problemas.": " ». Dix minutes suffisent pour que tu revoies des blagues là où avant tu ne voyais que des problèmes.",
+  "<button type=\"button\" class=\"btn\" data-random>🎲 Ejercicio aleatorio</button>": "<button type=\"button\" class=\"btn\" data-random>🎲 Exercice aléatoire</button>",
+  "<label>Categoría <select id=\"filtro-cat\"><option value=\"\">Todas</option>": "<label>Catégorie <select id=\"filtro-cat\"><option value=\"\">Toutes</option>",
+  "<label>Estado <select id=\"filtro-estado\"><option value=\"\">Todos</option>": "<label>État <select id=\"filtro-estado\"><option value=\"\">Tous</option>",
+  "<header class=\"page-head\"><p class=\"page-kicker\">Laboratorio diario</p>": "<header class=\"page-head\"><p class=\"page-kicker\">Laboratoire quotidien</p>",
+  "<label>Nivel <select id=\"filtro-nivel\"><option value=\"\">Todos</option>": "<label>Niveau <select id=\"filtro-nivel\"><option value=\"\">Tous</option>",
+  " pendiente(s) de hacer. Despliega cada card para hacerlo aquí mismo.": " en attente. Déplie chaque card pour le faire ici même.",
+  " ejercicios de creatividad por hacer. ": " exercices de créativité à faire. ",
+  "<h2>Creatividad diaria</h2>": "<h2>Créativité quotidienne</h2>",
+  " ejercicio(s) mostrados · ": " exercice(s) affichés · ",
+  "Mi recomendación de hoy: «": "Ma recommandation du jour : «",
+  ">Pendientes</option>": ">À faire</option>",
+  ">Favoritos</option>": ">Favoris</option>",
+  ">Hechos</option>": ">Faits</option>",
+  "Ejercicio: ": "Exercice : ",
+  "Te quedan ": "Il te reste "
+ }
+}
