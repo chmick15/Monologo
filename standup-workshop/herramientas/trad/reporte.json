@@ -96,6 +96,19 @@
    "escritos"
   ]
  },
+ "buddy.js": {
+  "restos": 31,
+  "muestras": [
+   "ideas",
+   "chistes",
+   "bits",
+   "Bit",
+   "texto",
+   "Texte du bit",
+   "idea",
+   "Un bit est une échelle, pas un mur : chaque paragraphe doit monter la tension jusqu’à la chute finale."
+  ]
+ },
  "course.js": {
   "restos": 15,
   "muestras": [
