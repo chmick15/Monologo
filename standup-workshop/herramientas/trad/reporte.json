@@ -101,6 +101,19 @@
    "chistes"
   ]
  },
+ "data/creatividad.js": {
+  "restos": 28,
+  "muestras": [
+   "texto",
+   "Le conflit intérieur comme dialogue entre tes deux versions est du matériel de bit direct.",
+   "L’improvisation écrite avec restrictions entraîne le muscle du bit rapide.",
+   "chiste",
+   "Histoire (résumé) : je voulais impressionner lors du second rendez-vous en cuisinant ; l’objectif était de par…",
+   "chistes",
+   "Relis ton carnet complet (bits, textes, blagues). Extrais de chaque pièce qui a fonctionné (ou que tu aimes) s…",
+   "Pièce : la montre connectée → phrase vedette : « ça fait trop longtemps que je suis assis ».\\nPièce : la norme…"
+  ]
+ },
  "data/biblio.js": {
   "restos": 6,
   "muestras": [
