@@ -63,7 +63,8 @@
       '</div>';
   }
 
-  E.render = function (view) {
+  E.render = function (view, actions) {
+    if (window.EXPORTER && actions) window.EXPORTER.mount(actions, { type: 'escritos', titulo: 'Mis escritos' });
     var items = coleccion();
     var tab = E._tab;
     var vis = items.filter(function (it) {

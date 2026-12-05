@@ -20,9 +20,9 @@ var soloPath = DIR + '/taller-standup-unsoloarchivo.html';
 var solo = fs.existsSync(soloPath) ? fs.readFileSync(soloPath, 'utf8') : '';
 
 /* ---------- 1. Seccion autonoma #/ensayo ---------- */
-check('T72-01', 'ruta ensayo registrada y delegando en ENSAYO.renderSeccion', HAS('js/app.js', "'ensayo': function (a, arg) { if (window.ENSAYO) ENSAYO.renderSeccion(view, arg); }"));
+check('T72-01', 'ruta ensayo registrada y delegando en ENSAYO.renderSeccion', HAS('js/app.js', "'ensayo': function (a, arg) { if (window.ENSAYO) ENSAYO.renderSeccion(view, a, arg); }"));
 check('T72-02', 'entrada Ensayo en el menu Herramientas con data-nav propia', HAS('index.html', 'href="#/ensayo" data-nav="ensayo"'));
-check('T72-03', 'ensayo.js: seccion completa con picker de material del cuaderno', HAS('js/ensayo.js', 'window.ENSAYO.renderSeccion = function (viewEl, arg)') && HAS('js/ensayo.js', 'id="ensayo-pick"') && HAS('js/ensayo.js', 'id="ensayo-work"'));
+check('T72-03', 'ensayo.js: seccion completa con picker de material del cuaderno', HAS('js/ensayo.js', 'window.ENSAYO.renderSeccion = function (viewEl, actionsEl, arg)') && HAS('js/ensayo.js', 'id="ensayo-pick"') && HAS('js/ensayo.js', 'id="ensayo-work"'));
 check('T72-04', 'el material cubre textos, bits, chistes e ideas y filtra contenido vacio', HAS('js/ensayo.js', "tipo: 'texto'") && HAS('js/ensayo.js', "tipo: 'bit'") && HAS('js/ensayo.js', "tipo: 'chiste'") && HAS('js/ensayo.js', "tipo: 'idea'") && HAS('js/ensayo.js', 'String(x.contenido || \'\').trim()'));
 check('T72-05', 'selector persiste la eleccion en STORE.data.ensayoSel', HAS('js/ensayo.js', "STORE.data.ensayoSel = { tipo: it.tipo, id: it.id }") && HAS('js/ensayo.js', 'STORE.scheduleSave()'));
 check('T72-06', 'tomas compartidas para textos (id plano) y aisladas para el resto (tipo:id)', HAS('js/ensayo.js', "var idTomas = it.tipo === 'texto' ? it.id : it.tipo + ':' + it.id"));

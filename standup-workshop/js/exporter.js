@@ -7,7 +7,7 @@
   var root = function () { return document.getElementById('print-root'); };
 
   function cabecera(titulo, sub) {
-    return '<p class="p-kicker">Taller de Nanard · Laboratorio personal de escritura de comedia</p>' +
+    return '<p class="p-kicker"><svg class="p-logo" width="24" height="17" viewBox="0 0 64 46" aria-hidden="true"><path d="M7 34 C3 20 15 8 32 8 C49 8 61 20 57 34 Z" fill="#6b7a4f"/><path d="M7 34 C3 20 15 8 32 8 C22 12 12 22 10 34 Z" fill="#7d8b5a"/><rect x="4" y="32" width="56" height="7" rx="3.5" fill="#57643f"/><circle cx="32" cy="7" r="3.2" fill="#4a5535"/></svg>Taller de Nanard · Laboratorio personal de escritura de comedia</p>' +
       '<h1>' + UTIL.esc(titulo) + '</h1>' +
       '<p class="p-meta">' + (sub ? UTIL.esc(sub) + ' · ' : '') +
       new Date().toLocaleDateString('es-ES', { day: '2-digit', month: 'long', year: 'numeric' }) + '</p>';
@@ -261,6 +261,68 @@
         '<tr><th>Ejercicios trabajados</th><td>' + stE.ejercicios + ' (' + stE.numRespuestas + ' respuestas)</td></tr>' +
         '<tr><th>Racha</th><td>' + stE.cadenaDias + ' días</td></tr>' +
         '</tbody></table>';
+    } else if (spec.type === 'escritos') {
+      var itemsW = [];
+      (STORE.data.textos || []).forEach(function (t) {
+        itemsW.push({ tipo: 'Texto', titulo: t.titulo || 'Texto sin titulo', estado: t.estado || 'Idea', texto: t.contenido || '' });
+      });
+      (STORE.data.bits || []).forEach(function (b) {
+        itemsW.push({ tipo: 'Bit', titulo: b.titulo || 'Bit sin titulo', estado: b.estado || 'Idea', texto: b.texto || '' });
+      });
+      (STORE.data.chistes || []).forEach(function (c) {
+        itemsW.push({ tipo: 'Chiste', titulo: c.premisa || 'Chiste sin premisa', estado: c.estado || 'Idea', texto: [c.setup, c.punchline].filter(Boolean).join('\n\n') });
+      });
+      itemsW = itemsW.filter(function (x) { return String(x.texto || '').trim(); });
+      if (!itemsW.length) return null;
+      html = cabecera(spec.titulo || 'Mis escritos', itemsW.length + ' piezas del cuaderno (textos, bits y chistes)');
+      html += itemsW.map(function (x) {
+        return '<h2>' + UTIL.esc(x.titulo) + '</h2>' +
+          '<p class="p-meta">' + x.tipo + ' \u00b7 ' + UTIL.esc(x.estado) + '</p>' +
+          '<div class="p-texto">' + String(x.texto).split(/\n\s*\n/).map(function (pp) { return '<p class="p-parrafo">' + UTIL.esc(pp) + '</p>'; }).join('') + '</div>';
+      }).join('');
+    } else if (spec.type === 'glosario') {
+      var termsG = window.GLOSARIO || [];
+      if (!termsG.length) return null;
+      var catsG = [];
+      termsG.forEach(function (g) { if (catsG.indexOf(g.cat) < 0) catsG.push(g.cat); });
+      html = cabecera(spec.titulo || 'Glosario del stand-up', termsG.length + ' t\u00e9rminos con definici\u00f3n breve');
+      html += catsG.map(function (cat) {
+        return '<h2>' + UTIL.esc(cat) + '</h2><ul>' + termsG.filter(function (g) { return g.cat === cat; })
+          .map(function (g) { return '<li><strong>' + UTIL.esc(g.t) + '</strong> \u2014 ' + UTIL.esc(g.def) + '</li>'; }).join('') + '</ul>';
+      }).join('');
+    } else if (spec.type === 'camino') {
+      var rC = (window.RUTAS || []).filter(function (x) { return x.id === spec.id; })[0];
+      if (!rC) return null;
+      var doneC = (STORE.data.rutas && STORE.data.rutas[rC.id]) || [];
+      html = cabecera(rC.titulo, 'Camino de aprendizaje \u00b7 ' + (rC.duracion || ''));
+      html += '<p class="p-meta">' + UTIL.esc(rC.sub || '') + ' ' + UTIL.esc(rC.paraQuien || '') + '</p>';
+      html += '<p class="p-meta"><strong>' + doneC.length + ' de ' + rC.pasos.length + '</strong> pasos completados</p>';
+      html += '<ul>' + rC.pasos.map(function (p) {
+        return '<li><strong>' + (doneC.indexOf(p.k) >= 0 ? '\u2713 ' : '') + UTIL.esc(p.titulo) + '</strong>' +
+          (p.accion ? '<br>' + UTIL.esc(p.accion) : '') +
+          (p.hito ? '<br><em>Hito: ' + UTIL.esc(p.hito) + '</em>' : '') + '</li>';
+      }).join('') + '</ul>';
+    } else if (spec.type === 'ensayo') {
+      var selE = STORE.data.ensayoSel;
+      if (!selE) return null;
+      var srcE = { texto: (STORE.data.textos || []), bit: (STORE.data.bits || []), chiste: (STORE.data.chistes || []), idea: (STORE.data.ideas || []) }[selE.tipo] || [];
+      var itE = srcE.filter(function (x) { return x.id === selE.id; })[0];
+      if (!itE) return null;
+      var titE = selE.tipo === 'chiste' ? (itE.premisa || itE.punchline || 'Chiste') : (itE.titulo || 'Pieza');
+      var contE = selE.tipo === 'texto' ? (itE.contenido || '') : selE.tipo === 'bit' ? (itE.texto || '') : selE.tipo === 'chiste' ? [itE.setup, itE.punchline].filter(Boolean).join('\n\n') : [itE.idea, itE.opinion].filter(Boolean).join('\n\n');
+      if (!String(contE).trim()) return null;
+      html = cabecera('Script de ensayo \u2014 ' + titE, 'Pieza de ' + selE.tipo + ' del cuaderno \u00b7 para repetir sin pantalla');
+      var estS = selE.tipo === 'texto' ? (itE.estructura || []) : [];
+      var psS = String(contE).split(/\n\s*\n/).map(function (s) { return s.trim(); }).filter(Boolean);
+      if (psS.length <= 1) psS = String(contE).split('\n').map(function (s) { return s.trim(); }).filter(Boolean);
+      html += '<div class="p-texto">' + psS.map(function (pp, i) {
+        var rol = estS[i] || '';
+        var cuerpo = rol === 'Remate' ? '<strong>' + UTIL.esc(pp) + '</strong>'
+          : rol === 'Acting' ? '<em>' + UTIL.esc(pp) + '</em>'
+          : rol === 'Nota esc\u00e9nica' ? '<span class="p-nota-esc">' + UTIL.esc(pp) + '</span>'
+          : UTIL.esc(pp);
+        return '<p class="p-parrafo">' + (rol ? '<span class="p-chip">' + UTIL.esc(rol) + '</span> ' : '') + cuerpo + '</p>';
+      }).join('') + '</div>';
     } else if (spec.type === 'diploma') {
       var stD = STORE.stats();
       var totalM = (window.DATA.modulos || []).length;

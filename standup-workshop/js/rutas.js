@@ -228,6 +228,7 @@ window.RUTAS.push(
       view.innerHTML = '<header class="page-head"><h2>Camino no encontrado</h2><p class="page-sub"><a href="#/rutas">Volver a los caminos</a></p></header>';
       return;
     }
+    if (window.EXPORTER && actions) window.EXPORTER.mount(actions, { type: 'camino', id: r.id, titulo: r.titulo });
     var pr = progreso(r.id, r.pasos);
     var filas = r.pasos.map(function (p) {
       var done = pasoHecho(r.id, p);

@@ -1151,7 +1151,7 @@
     }
 
     refresh();
-    if (window.EXPORTER) window.EXPORTER.mount(actions, { type: 'cuaderno-seccion', titulo: 'Banco de chistes' });
+    if (window.EXPORTER) window.EXPORTER.mount(actions, { type: 'cuaderno-seccion', titulo: 'Mis chistes' });
   };
 
   /* ================= Biblioteca de bits ================= */
@@ -1802,7 +1802,7 @@
     }
 
     refresh();
-    if (window.EXPORTER) window.EXPORTER.mount(actions, { type: 'cuaderno-seccion', titulo: 'Biblioteca de bits' });
+    if (window.EXPORTER) window.EXPORTER.mount(actions, { type: 'cuaderno-seccion', titulo: 'Mis bits' });
   };
 
   /* ================= Persona escénica ================= */
@@ -2116,7 +2116,7 @@
     })();
 
     refresh();
-    if (window.EXPORTER) window.EXPORTER.mount(actions, { type: 'cuaderno-seccion', titulo: 'Biblioteca de textos' });
+    if (window.EXPORTER) window.EXPORTER.mount(actions, { type: 'cuaderno-seccion', titulo: 'Mis textos' });
   };
 
   var ROLES = ['', 'Preparación', 'Remate', 'Acting', 'Nota escénica', 'Observación', 'Contexto', 'Premisa', 'Setup', 'Desvío', 'Tag', 'Act-out', 'Pausa', 'Callback', 'Chuta emocional'];

@@ -316,8 +316,9 @@
 
     var NOMBRE_TIPO = { texto: 'Texto', bit: 'Bit', chiste: 'Chiste', idea: 'Idea' };
 
-    window.ENSAYO.renderSeccion = function (viewEl, arg) {
+    window.ENSAYO.renderSeccion = function (viewEl, actionsEl, arg) {
       if (!viewEl) return;
+      if (window.EXPORTER && actionsEl) window.EXPORTER.mount(actionsEl, { type: 'ensayo', titulo: 'Script de ensayo' });
       var items = material();
       var grupos = ['texto', 'bit', 'chiste', 'idea'];
       viewEl.innerHTML =

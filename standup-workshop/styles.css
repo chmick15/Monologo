@@ -387,7 +387,8 @@ details.expander > .expander-body { padding: .75rem var(--esp-2); }
   .print-root ul, .print-root ol { margin: 2mm 0 3mm; padding-left: 7mm; }
   .print-root li { margin-bottom: 1mm; }
   .print-root a { color: #1c1a17; text-decoration: none; border-bottom: .5pt solid #b5ab97; }
-  .print-root .p-kicker { font-size: 8.5pt; text-transform: uppercase; letter-spacing: .14em; color: #663399; font-weight: 700; margin: 0 0 1.5mm; }
+    .print-root .p-logo { vertical-align: -3px; margin-right: 2mm; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.print-root .p-kicker { font-size: 8.5pt; text-transform: uppercase; letter-spacing: .14em; color: #663399; font-weight: 700; margin: 0 0 1.5mm; }
   .print-root .p-meta { color: #555; font-size: 9.5pt; margin: 0 0 6mm; }
   .print-root table { width: 100%; border-collapse: collapse; margin: 3mm 0; }
   .print-root thead { display: table-header-group; }
