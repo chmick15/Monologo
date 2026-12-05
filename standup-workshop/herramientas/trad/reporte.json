@@ -108,6 +108,19 @@
    "#filtro-estado"
   ]
  },
+ "progress.js": {
+  "restos": 8,
+  "muestras": [
+   "<p class=\"muted nivel-anterior\">",
+   "<p class=\"muted\">On gagne des XP en écrivant : idées et blagues +5 · bits, textes, versions et analyses +10 · …",
+   "</strong><span>bits développés</span></div>",
+   "todos",
+   "<p class=\"page-sub\">Tout ce que tu as écrit dans les exercices du cours, des séances et de la créativité. Chaq…",
+   "<button type=\"button\" class=\"btn btn-sm\" data-a-idea>→ Banque d’idées</button>",
+   "Ces réponses sont de la matière première : ce que tu as déjà écrit avec honnêteté. Emporte-les vers la Banque …",
+   "[data-a-idea]"
+  ]
+ },
  "estadisticas.js": {
   "restos": 2,
   "muestras": [
