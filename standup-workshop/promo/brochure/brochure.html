@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Taller de Nanard — Folleto (imprimir a PDF)</title>
+<style>
+  :root {
+    --bg: #faf6ef; --bg-card: #fffdf8; --ink: #2e2b26; --ink-soft: #5b554a;
+    --accent: #663399; --accent-soft: #ede4f5; --olive: #6b7a4f; --line: #e5ddcf;
+    --serif: Georgia, 'Times New Roman', serif;
+    --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #d9d2c9; font-family: var(--sans); color: var(--ink); }
+  .pagina { background: var(--bg); width: 210mm; min-height: 297mm; margin: 12px auto; padding: 18mm 16mm; box-shadow: 0 6px 24px rgba(0,0,0,.25); position: relative; }
+  h1, h2 { font-family: var(--serif); line-height: 1.25; }
+  .kicker { color: var(--accent); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; font-size: 9pt; }
+  .logo-cabecera { display: flex; align-items: center; gap: 8px; border-bottom: 2px solid var(--line); padding-bottom: 6mm; margin-bottom: 8mm; }
+  .brand { font-family: var(--serif); font-size: 12pt; }
+  .brand strong { color: var(--accent); }
+
+  .portada { display: flex; flex-direction: column; }
+  .portada h1 { font-size: 30pt; margin: 10mm 0 6mm; }
+  .portada .sub { color: var(--ink-soft); font-size: 13pt; max-width: 150mm; }
+  .portada img.hero { width: 100%; border-radius: 6mm; margin-top: 10mm; }
+  .sello { display: inline-block; background: var(--accent-soft); border: 1px solid var(--accent); color: var(--accent); font-weight: 700; border-radius: 99px; padding: 2mm 6mm; font-size: 9.5pt; margin: 6mm 3mm 0 0; }
+  .pie-pagina { position: absolute; bottom: 10mm; left: 16mm; right: 16mm; border-top: 1px solid var(--line); padding-top: 4mm; color: #8a8377; font-size: 8.5pt; display: flex; justify-content: space-between; }
+
+  h2 { font-size: 17pt; margin: 2mm 0 5mm; }
+  .bloques { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; }
+  .bloque { background: var(--bg-card); border: 1px solid var(--line); border-radius: 4mm; padding: 6mm; }
+  .bloque h3 { font-size: 11.5pt; margin-bottom: 2mm; }
+  .bloque p { color: var(--ink-soft); font-size: 9.5pt; line-height: 1.5; }
+  .foto-banda { width: 100%; height: 52mm; object-fit: cover; border-radius: 4mm; margin: 6mm 0; }
+
+  .priv-caja { background: #241d2b; color: #f5f1e8; border-radius: 5mm; padding: 8mm; margin: 4mm 0; }
+  .priv-caja h2 { color: #fff; }
+  .priv-caja p, .priv-caja li { color: #d9d2c9; font-size: 9.5pt; }
+  .priv-caja ul { list-style: none; margin-top: 3mm; }
+  .priv-caja li { padding: 1.2mm 0; }
+  .precio-caja { text-align: center; border: 2px solid var(--accent); border-radius: 5mm; padding: 8mm; margin-top: 6mm; }
+  .cero { font-family: var(--serif); font-size: 34pt; color: var(--accent); font-weight: 700; }
+  .cta { text-align: center; margin-top: 6mm; font-size: 12pt; }
+  .cta b { color: var(--accent); }
+
+  @page { size: A4; margin: 0; }
+  @media print {
+    body { background: none; }
+    .pagina { margin: 0; box-shadow: none; width: auto; min-height: auto; height: 297mm; page-break-after: always; }
+    .pagina:last-child { page-break-after: auto; }
+    img { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+
+<!-- INSTRUCCION: abrir este archivo en el navegador y imprimir a PDF (Cmd/Ctrl+P, tamaño A4, margenes "Ninguno"). 3 paginas. -->
+
+<div class="pagina portada">
+  <div class="logo-cabecera">
+    <svg width="34" height="25" viewBox="0 0 64 46" role="img" aria-label="Béret de Nanard"><path d="M7 34 C3 20 15 8 32 8 C49 8 61 20 57 34 Z" fill="#6b7a4f"/><path d="M7 34 C3 20 15 8 32 8 C22 12 12 22 10 34 Z" fill="#7d8b5a"/><rect x="4" y="32" width="56" height="7" rx="3.5" fill="#57643f"/><circle cx="32" cy="7" r="3.2" fill="#4a5535"/></svg>
+    <span class="brand">Taller de <strong>Nanard</strong></span>
+  </div>
+  <p class="kicker">Laboratorio personal de escritura de comedia</p>
+  <h1>Escribe comedia de verdad.<br>En tu navegador. Solo tuyo.</h1>
+  <p class="sub">Caminos guiados con hitos, un cuaderno que convierte ideas en chistes, bits y textos, sala de ensayo con teleprompter y un Comedy Buddy que comenta tu material.</p>
+  <div>
+    <span class="sello">100% local</span>
+    <span class="sello">Sin cuentas</span>
+    <span class="sello">Cifrado AES-256 opcional</span>
+    <span class="sello">Gratis</span>
+  </div>
+  <img class="hero" src="../img/hero-nanard-escenario.jpg" alt="Nanard en el escenario">
+  <div class="pie-pagina"><span>Taller de Nanard · Folleto del taller</span><span>1 / 3</span></div>
+</div>
+
+<div class="pagina">
+  <div class="logo-cabecera">
+    <svg width="26" height="19" viewBox="0 0 64 46"><path d="M7 34 C3 20 15 8 32 8 C49 8 61 20 57 34 Z" fill="#6b7a4f"/><path d="M7 34 C3 20 15 8 32 8 C22 12 12 22 10 34 Z" fill="#7d8b5a"/><rect x="4" y="32" width="56" height="7" rx="3.5" fill="#57643f"/><circle cx="32" cy="7" r="3.2" fill="#4a5535"/></svg>
+    <span class="brand">Qué encontrarás <strong>dentro</strong></span>
+  </div>
+  <h2>Todo el camino de la idea al escenario</h2>
+  <div class="bloques">
+    <div class="bloque"><h3>📒 Cuaderno jerárquico</h3><p>Ideas → chistes → bits → textos conectados. Evoluciona una idea a chiste con un clic, con personajes que narran, etiquetas y estados de madurez.</p></div>
+    <div class="bloque"><h3>🛤️ Caminos y curso</h3><p>Rutas con hitos (desde cero, primer mic…), 22 módulos con lecciones y sesiones guiadas, 73 ejercicios diarios y glosario del stand-up.</p></div>
+    <div class="bloque"><h3>🎤 Sala de ensayo</h3><p>Teleprompter a pantalla completa, memorización ocultando palabras progresivamente y tomas grabadas comparables lado a lado.</p></div>
+    <div class="bloque"><h3>🧪 Analizador y Joke Web</h3><p>Estructura de tus chistes con pastillas de colores y asociaciones con la telaraña de Sally Holloway.</p></div>
+    <div class="bloque"><h3>🤝 Comedy Buddy</h3><p>Intercambia paquetes con un colega y revisa su devolución con diff carácter a carácter antes de aceptar nada.</p></div>
+    <div class="bloque"><h3>📈 Seguimiento y PDF</h3><p>Cadena de práctica, evolución gráfica, XP con niveles y logros, diploma imprimible y PDF de cada página.</p></div>
+  </div>
+  <img class="foto-banda" src="../img/foto-escritura-notas.jpg" alt="Manos escribiendo en una libreta">
+  <h2>Tres pasos, cero fricción</h2>
+  <div class="bloques">
+    <div class="bloque"><h3>1 · Abre el archivo</h3><p>Un único HTML: doble clic y funciona sin internet.</p></div>
+    <div class="bloque"><h3>2 · Escribe y ensaya</h3><p>Guardado automático en tu navegador, sin botones.</p></div>
+    <div class="bloque"><h3>3 · Llévatelo contigo</h3><p>Exporta tu perfil .nrd cifrado o imprime a PDF.</p></div>
+  </div>
+  <div class="pie-pagina"><span>Taller de Nanard · Folleto del taller</span><span>2 / 3</span></div>
+</div>
+
+<div class="pagina">
+  <div class="logo-cabecera">
+    <svg width="26" height="19" viewBox="0 0 64 46"><path d="M7 34 C3 20 15 8 32 8 C49 8 61 20 57 34 Z" fill="#6b7a4f"/><path d="M7 34 C3 20 15 8 32 8 C22 12 12 22 10 34 Z" fill="#7d8b5a"/><rect x="4" y="32" width="56" height="7" rx="3.5" fill="#57643f"/><circle cx="32" cy="7" r="3.2" fill="#4a5535"/></svg>
+    <span class="brand">Privacidad y <strong>precio</strong></span>
+  </div>
+  <div class="priv-caja">
+    <h2>Tus chistes no salen de tu equipo</h2>
+    <p>Un material antes de estrenarse vale oro: por eso no hay servidor al que enviar nada.</p>
+    <ul>
+      <li>🔒 Candado local opcional: datos cifrados con AES-256-GCM</li>
+      <li>🕶️ Velo de privacidad: la app se tapa si cambias de ventana</li>
+      <li>📦 Copias .nrd cifradas con frase contraseña (PBKDF2)</li>
+      <li>🚫 Sin telemetría, sin cookies, sin «crear cuenta»</li>
+    </ul>
+  </div>
+  <h2>¿Cuánto cuesta?</h2>
+  <div class="precio-caja">
+    <div class="cero">0 €</div>
+    <p style="color: var(--ink-soft); max-width: 130mm; margin: 3mm auto 0; font-size: 9.5pt;">Sin premium y sin suscripciones: el taller completo, todo incluido. La mejor inversión es que escribas hoy.</p>
+  </div>
+  <img class="foto-banda" src="../img/illu-desde-cero.jpg" alt="De la primera idea al escenario">
+  <p class="cta">El primer paso no es ser gracioso. <b>Es escribir hoy.</b><br>Abre el taller, crea tu perfil de comediante y deja que Nanard te guíe.</p>
+  <div class="pie-pagina"><span>Taller de Nanard · Folleto del taller</span><span>3 / 3</span></div>
+</div>
+
+</body>
+</html>
