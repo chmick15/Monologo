@@ -357,7 +357,7 @@ details.expander > .expander-body { padding: .75rem var(--esp-2); }
 .diff-new { background: #e9f4ee; }
 
 .toast {
-  position: fixed; left: 50%; transform: translateX(-50%); bottom: 1.4rem; z-index: 75;
+  position: fixed; left: 50%; transform: translateX(-50%); bottom: 1.4rem; z-index: 3000;
   background: var(--ink); color: #f5f1e8; padding: .5rem 1.25rem; border-radius: 99px;
   font-size: .88rem; box-shadow: 0 6px 18px rgba(0,0,0,.25);
 }
@@ -1202,7 +1202,7 @@ body.tema-oscuro .stat-card { background: var(--bg-card); border-color: var(--li
 .brand-mark { display: inline-flex; align-items: center; }
 
 /* ---------- Nanard, compañero de taller ---------- */
-.nanard-root { position: fixed; left: 1rem; bottom: 1rem; z-index: 75; }
+.nanard-root { position: fixed; left: 1rem; bottom: 1rem; z-index: 65; }
 .nanard-bubble {
   display: inline-flex; align-items: center; justify-content: center;
   width: 46px; height: 46px; border-radius: 50%;
@@ -1747,6 +1747,13 @@ details.how-to > summary {
 }
 body.tema-oscuro .nb-form-crear { background: var(--bg-card); }
 body.tema-oscuro .origen-box { background: var(--bg-inset); }
+
+/* ---------- Escala de capas (z-index), memo del Turno 94 ----------
+   topbar 40 < sidebar 45 < nanard 65 < modal 70 < toast 3000;
+   overlays de arranque (lock/tour/onboarding) 90 < term-popup 150 < splash 200;
+   ensayo-lectura 2000, grille 8px 9999 (sin eventos), velo privacidad MAX.
+   Regla: un overlay de pantalla completa debe ocultar el splash o quedar por
+   encima de el; nunca montar una capa visible debajo del splash (bug candado). */
 
 /* ---------- Turno 19: splash, popups de terminos, ejercicios colapsables, toolbars ---------- */
 .splash {
@@ -2367,12 +2374,16 @@ body.grille-8::after {
           <li><a href="#/buddy" data-nav="buddy">🤝 <span data-i18n="ui.buddy">Comedy Buddy</span></a></li>
         </ul>
       </details></li>
-      <li><details class="nav-grupo"><summary class="nav-sep">Seguimiento</summary>
+      <li><details class="nav-grupo"><summary class="nav-sep" data-i18n="ui.seguimiento">Seguimiento</summary>
         <ul>
           <li><a href="#/respuestas" data-nav="respuestas">📝 Mis respuestas</a></li>
           <li><a href="#/evolucion" data-nav="evolucion">📈 <span data-i18n="ui.evolucion">Mi evolución</span></a></li>
           <li><a href="#/estadisticas" data-nav="estadisticas">📊 <span data-i18n="ui.estadisticas">Estadísticas</span></a></li>
           <li><a href="#/bibliografia" data-nav="bibliografia">📖 <span data-i18n="ui.bibliografia">Bibliografía</span></a></li>
+        </ul>
+      </details></li>
+      <li><details class="nav-grupo"><summary class="nav-sep" data-i18n="ui.ajustes_grupo">Ajustes</summary>
+        <ul>
           <li><a href="#/ajustes" data-nav="ajustes">⚙️ <span data-i18n="ui.ajustes">Ajustes y exportación</span></a></li>
         </ul>
       </details></li>
@@ -6909,6 +6920,7 @@ window.GUIA_FR = {
       'ui.estadisticas': 'Statistiques',
       'ui.bibliografia': 'Bibliographie',
       'ui.ajustes': 'Réglages et export',
+      'ui.ajustes_grupo': 'Réglages',
       'ui.progreso': 'Progression générale',
       'ui.footer': 'Atelier Stand-Up · Application locale d’écriture comique. Tout ton travail est enregistré uniquement dans ton navigateur.',
       'ui.splash': 'Préparation de l’atelier : modules, carnet et outils…',
@@ -17066,6 +17078,14 @@ window.RUTAS.push(
   };
   /* ================= Ajustes y exportación ================= */
   A.renderAjustes = function (viewEl, actionsEl) {
+    var ult = STORE.data.ajustes.ultimoExportNrd;
+    var fechaCopia = ult
+      ? new Date(ult).toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' }) + ', ' + new Date(ult).toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' })
+      : '';
+    var rawDatos = '';
+    try { rawDatos = localStorage.getItem('sw:data') || ''; } catch (e) {}
+    var kbDatos = Math.max(1, Math.round(rawDatos.length / 1024)) + ' KB';
+    var nPiezas = (STORE.data.ideas || []).length + (STORE.data.chistes || []).length + (STORE.data.bits || []).length + (STORE.data.textos || []).length;
     viewEl.innerHTML =
       '<header class="page-head"><p class="page-kicker">Datos</p><h2>Ajustes y exportación</h2>' +
       '<p class="page-sub">Tus datos viven solo en este navegador (clave "sw:data" de localStorage). Exporta copias .nrd con regularidad: si borras el historial del navegador, borras el taller.</p></header>' +
@@ -17115,6 +17135,7 @@ window.RUTAS.push(
       '</div>' +
       '<p class="muted" id="import-info"></p>' +
       '<p class="muted">Si pusiste frase contraseña al exportar, te la pedirá al abrir. Sin frase, el archivo se abre sin pedir nada.</p>' +
+      '<p class="muted" id="nrd-ultima">Última copia .nrd: ' + (fechaCopia ? fechaCopia + '.' : 'todavía ninguna — exporta una hoy: tu cuaderno vive solo en este navegador.') + '</p>' +
       '</div></section>' +
       '<section class="section"><h3>Apariencia</h3><div class="section-body">' +
       '<div class="form-grid">' +
@@ -17138,6 +17159,7 @@ window.RUTAS.push(
       '</div></section>' +
       '<section class="section"><h3>Cómo funciona el guardado</h3><div class="section-body">' +
       '<ul>' +
+      '<li>Espacio usado: ' + kbDatos + ' en este navegador, con ' + nPiezas + ' piezas en el cuaderno (ideas, chistes, bits y textos).</li>' +
       '<li>Guardado automático con retardo de ~0,6 s después de cada cambio; el indicador de la barra superior muestra "Guardando…"/"Guardado".</li>' +
       '<li>Los borradores de ejercicios también se guardan: si cierras la página a mitad, el borrador reaparece.</li>' +
       '<li>Los datos sobreviven a recargar la página, cerrar el navegador y reiniciar el equipo (mientras no borres los datos del sitio).</li>' +

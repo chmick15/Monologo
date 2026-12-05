@@ -348,7 +348,7 @@ details.expander > .expander-body { padding: .75rem var(--esp-2); }
 .diff-new { background: #e9f4ee; }
 
 .toast {
-  position: fixed; left: 50%; transform: translateX(-50%); bottom: 1.4rem; z-index: 75;
+  position: fixed; left: 50%; transform: translateX(-50%); bottom: 1.4rem; z-index: 3000;
   background: var(--ink); color: #f5f1e8; padding: .5rem 1.25rem; border-radius: 99px;
   font-size: .88rem; box-shadow: 0 6px 18px rgba(0,0,0,.25);
 }
@@ -1193,7 +1193,7 @@ body.tema-oscuro .stat-card { background: var(--bg-card); border-color: var(--li
 .brand-mark { display: inline-flex; align-items: center; }
 
 /* ---------- Nanard, compañero de taller ---------- */
-.nanard-root { position: fixed; left: 1rem; bottom: 1rem; z-index: 75; }
+.nanard-root { position: fixed; left: 1rem; bottom: 1rem; z-index: 65; }
 .nanard-bubble {
   display: inline-flex; align-items: center; justify-content: center;
   width: 46px; height: 46px; border-radius: 50%;
@@ -1738,6 +1738,13 @@ details.how-to > summary {
 }
 body.tema-oscuro .nb-form-crear { background: var(--bg-card); }
 body.tema-oscuro .origen-box { background: var(--bg-inset); }
+
+/* ---------- Escala de capas (z-index), memo del Turno 94 ----------
+   topbar 40 < sidebar 45 < nanard 65 < modal 70 < toast 3000;
+   overlays de arranque (lock/tour/onboarding) 90 < term-popup 150 < splash 200;
+   ensayo-lectura 2000, grille 8px 9999 (sin eventos), velo privacidad MAX.
+   Regla: un overlay de pantalla completa debe ocultar el splash o quedar por
+   encima de el; nunca montar una capa visible debajo del splash (bug candado). */
 
 /* ---------- Turno 19: splash, popups de terminos, ejercicios colapsables, toolbars ---------- */
 .splash {

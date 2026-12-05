@@ -42,8 +42,8 @@ check('T38-08 .stat-grid sin columnas duplicadas', css.indexOf('repeat(2, 1fr)')
 check('T38-09 sin doble .form-grid select', css.indexOf('.form-grid select { width: 100%; }') === -1);
 
 /* ---------- 5. Capas por encima de los modales ---------- */
-check('T38-10 toast con z-index 75', css.indexOf('position: fixed; left: 50%; transform: translateX(-50%); bottom: 1.4rem; z-index: 75;') !== -1);
-check('T38-11 Nanard flotante con z-index 75', css.indexOf('.nanard-root { position: fixed; left: 1rem; bottom: 1rem; z-index: 75; }') !== -1);
+check('T38-10 toast flotante sobre todas las capas (3000 desde Turno 94)', css.indexOf('position: fixed; left: 50%; transform: translateX(-50%); bottom: 1.4rem; z-index: 3000;') !== -1);
+check('T38-11 Nanard flotante bajo las modales (65 desde Turno 94)', css.indexOf('.nanard-root { position: fixed; left: 1rem; bottom: 1rem; z-index: 65; }') !== -1);
 
 /* ---------- 6. Feedback visual anadido ---------- */
 check('T38-12 leccion leida marcada con tick', css.indexOf('.leccion-ok > summary::after') !== -1 && css.indexOf("content: ' \\2713'") !== -1);
@@ -51,7 +51,7 @@ check('T38-13 .item-main alineado', css.indexOf('.item-main { display: flex; fle
 
 /* ---------- 7. Archivo unico y sintaxis ---------- */
 var solo = leer('taller-standup-unsoloarchivo.html');
-check('T38-14 archivo unico con las reparaciones', solo.indexOf('--muted: var(--ink-faint);') !== -1 && solo.indexOf('grid-cards') !== -1 && solo.indexOf('.nanard-root { position: fixed; left: 1rem; bottom: 1rem; z-index: 75; }') !== -1);
+check('T38-14 archivo unico con las reparaciones', solo.indexOf('--muted: var(--ink-faint);') !== -1 && solo.indexOf('grid-cards') !== -1 && solo.indexOf('.nanard-root { position: fixed; left: 1rem; bottom: 1rem; z-index: 65; }') !== -1);
 
 check('T38-15 llaves CSS equilibradas', (css.match(/\{/g) || []).length === (css.match(/\}/g) || []).length);
 

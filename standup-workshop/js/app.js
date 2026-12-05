@@ -428,6 +428,14 @@
   };
   /* ================= Ajustes y exportación ================= */
   A.renderAjustes = function (viewEl, actionsEl) {
+    var ult = STORE.data.ajustes.ultimoExportNrd;
+    var fechaCopia = ult
+      ? new Date(ult).toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' }) + ', ' + new Date(ult).toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' })
+      : '';
+    var rawDatos = '';
+    try { rawDatos = localStorage.getItem('sw:data') || ''; } catch (e) {}
+    var kbDatos = Math.max(1, Math.round(rawDatos.length / 1024)) + ' KB';
+    var nPiezas = (STORE.data.ideas || []).length + (STORE.data.chistes || []).length + (STORE.data.bits || []).length + (STORE.data.textos || []).length;
     viewEl.innerHTML =
       '<header class="page-head"><p class="page-kicker">Datos</p><h2>Ajustes y exportación</h2>' +
       '<p class="page-sub">Tus datos viven solo en este navegador (clave "sw:data" de localStorage). Exporta copias .nrd con regularidad: si borras el historial del navegador, borras el taller.</p></header>' +
@@ -477,6 +485,7 @@
       '</div>' +
       '<p class="muted" id="import-info"></p>' +
       '<p class="muted">Si pusiste frase contraseña al exportar, te la pedirá al abrir. Sin frase, el archivo se abre sin pedir nada.</p>' +
+      '<p class="muted" id="nrd-ultima">Última copia .nrd: ' + (fechaCopia ? fechaCopia + '.' : 'todavía ninguna — exporta una hoy: tu cuaderno vive solo en este navegador.') + '</p>' +
       '</div></section>' +
       '<section class="section"><h3>Apariencia</h3><div class="section-body">' +
       '<div class="form-grid">' +
@@ -500,6 +509,7 @@
       '</div></section>' +
       '<section class="section"><h3>Cómo funciona el guardado</h3><div class="section-body">' +
       '<ul>' +
+      '<li>Espacio usado: ' + kbDatos + ' en este navegador, con ' + nPiezas + ' piezas en el cuaderno (ideas, chistes, bits y textos).</li>' +
       '<li>Guardado automático con retardo de ~0,6 s después de cada cambio; el indicador de la barra superior muestra "Guardando…"/"Guardado".</li>' +
       '<li>Los borradores de ejercicios también se guardan: si cierras la página a mitad, el borrador reaparece.</li>' +
       '<li>Los datos sobreviven a recargar la página, cerrar el navegador y reiniciar el equipo (mientras no borres los datos del sitio).</li>' +

@@ -44,6 +44,7 @@
       'ui.estadisticas': 'Statistiques',
       'ui.bibliografia': 'Bibliographie',
       'ui.ajustes': 'Réglages et export',
+      'ui.ajustes_grupo': 'Réglages',
       'ui.progreso': 'Progression générale',
       'ui.footer': 'Atelier Stand-Up · Application locale d’écriture comique. Tout ton travail est enregistré uniquement dans ton navigateur.',
       'ui.splash': 'Préparation de l’atelier : modules, carnet et outils…',
