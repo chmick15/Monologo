@@ -31,6 +31,19 @@
    "/g, '&quot;').replace(/'/g, '&#39;');\n    },\n    words: function (s) {\n      var t = String(s || '').trim().re…"
   ]
  },
+ "nanard.js": {
+  "restos": 10,
+  "muestras": [
+   "Utilise des étiquettes (famille, travail, transport…). Quand tu montes un bit, filtrer par étiquette t’économi…",
+   "Un bit est une blague longue avec une structure. Sépare-le en pas (attitude → préparation → chutes enchaînées)…",
+   "Utilise les blocs du cahier pour glisser blagues et bits dans le texte, et les étiquettes pour les retrouver e…",
+   "idea",
+   "chiste",
+   " blague(s) ne nourrissent encore rien : convertis-les en bit pour ne pas les perdre.",
+   "bit",
+   " bit(s) encore sans texte : un bit qui ne s’écrit pas ne se répète pas. Convertis-le en texte dans Mes textes."
+  ]
+ },
  "data/modulos-a.js": {
   "restos": 7,
   "muestras": [
