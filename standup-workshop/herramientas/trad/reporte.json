@@ -87,5 +87,18 @@
    "À partir d’un fait banal, chaque phrase ajoute une conséquence plus grande. La logique interne continue de fon…",
    "Choisis trois nouveautés de ta vie quotidienne et écris pour chacune son « prochain pas » annoncé avec une séc…"
   ]
+ },
+ "data/sesiones.js": {
+  "restos": 40,
+  "muestras": [
+   "\n      <p>Cette séance est pensée pour se faire <strong>d’un trait ou en deux blocs</strong>, avec minuteur. L…",
+   "\n      <p>Toute la séquence suit une même chaîne, qui est le squelette de tout le cours :</p>\n      <p class=\"…",
+   "<p>Mets un minuteur de 10 minutes et écris <strong>10 contradictions tiennes</strong> avec le format « Je veux…",
+   "1. Je veux paraître spontané / En réalité le « plan improvisé » je l’ai rédigé jeudi.\\n2. Je veux paraître min…",
+   "Mon bit a une histoire reconnaissable.",
+   "Deux passes d’édition sur ton bit.",
+   "Histoire : mon premier entretien d’embauche.\\nCe qui s’est passé : je suis arrivé 40 minutes en avance et j’ai…",
+   "chistes"
+  ]
  }
 }
