@@ -25,6 +25,12 @@
    "chiste"
   ]
  },
+ "store.js": {
+  "restos": 1,
+  "muestras": [
+   "/g, '&quot;').replace(/'/g, '&#39;');\n    },\n    words: function (s) {\n      var t = String(s || '').trim().re…"
+  ]
+ },
  "data/modulos-a.js": {
   "restos": 7,
   "muestras": [
