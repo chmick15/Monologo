@@ -1,4 +1,17 @@
 {
+ "app.js": {
+  "restos": 34,
+  "muestras": [
+   "sesiones",
+   "ideas",
+   "chistes",
+   "bits",
+   "escritos",
+   "texto",
+   "🦫 Nanard : les set lists quittent l’atelier. Ton matériel rangé vit maintenant dans Mes bits (escalier + pont…",
+   "#/bits"
+  ]
+ },
  "data/modulos-a.js": {
   "restos": 7,
   "muestras": [
