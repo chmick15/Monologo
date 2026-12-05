@@ -1,0 +1,695 @@
+0	1	<p class="muted">El taller tiene cuatro partes: <strong>Aprender</strong> (caminos y curso de 22 módulos con lecciones y ejercicios), <strong>Cuaderno</strong> (personas, ideas → chistes → bits → textos, con etiquetas reutilizables), <strong>Herramientas</strong> (analizador, Joke Web, Comedy Buddy y sala de <strong>Ensayo</strong> con teleprompter) y <strong>Seguimiento</strong> (evolución, estad
+1	1	<p class="muted">El contenido del curso (lecciones, ejercicios, glosario) está protegido contra copia: no se puede seleccionar, copiar ni abrir con clic derecho. Tu material del cuaderno y del editor no está afectado, y pegar siempre funciona. Sobre las capturas de pantalla: ninguna web puede impedir una captura del sistema; el velo opaco es la protección máxima posible desde el navegador (toda ca
+2	1	La jerarqu\u00eda de tu material: <strong>Ideas \u2192 Chistes \u2192 Bits \u2192 Textos</strong> — y <strong>Revisión y compartir</strong> para verlos y enviarlos todos juntos —, con <strong>personas</strong> (personajes) que narran \u2014 eliges qu\u00e9 rasgos de su personalidad usas \u2014 y <strong>etiquetas reutilizables</strong> que siguen al texto cuando lo editas. Cada nivel se alimenta d
+3	1	<p class="muted">La contraseña local es solo de este navegador: se guarda como hash y, además de pedir el taller al abrirlo, cifra tus datos guardados — sin ella no se pueden leer. Con candado activo: para cambiarla escribe la actual y la nueva; para quitarla, escribe solo la actual y deja la nueva vacía; sin candado, escribe una para activarlo.</p>
+4	1	<strong>Caminos</strong> con hitos (desde cero, primer mic\u2026), el <strong>curso</strong> de 22 m\u00f3dulos con lecciones, ejercicios y sesiones guiadas (las menciones \u00ab m\u00f3dulo N \u00bb son enlaces clicables), <strong>creatividad diaria</strong> con 73 ejercicios cortos y <strong>glosario</strong> de t\u00e9rminos del stand-up.
+5	1	<dt><a href="#/curso">Cursos: módulos + sesiones</a></dt><dd>Cada módulo = <strong>lecciones teóricas</strong> (desplegables, con sus ejercicios para hacer ahí mismo) + <strong>ejercicios prácticos</strong>. Arriba hay un <strong>buscador de temas</strong> para consultar cualquier sujeto; las sesiones guiadas viven aquí también.</dd>
+6	1	<strong>Analizador</strong> de estructura con pastillas de colores, <strong>Joke Web</strong> (la telara\u00f1a de asociaciones de Sally Holloway) y <strong>Buscar</strong> (Ctrl/Cmd + K) para encontrar cualquier tema. Cada p\u00e1gina se exporta a <strong>PDF</strong> con una maqueta limpia. El editor de textos vive en el Cuaderno.
+7	1	Tu sala de ensayo: <strong>teleprompter</strong> a pantalla completa con velocidad regulable y grabaci\u00f3n directa, <strong>memorizaci\u00f3n</strong> por ocultaci\u00f3n progresiva de palabras (los remates se ocultan al final) y <strong>tomas grabadas</strong> comparables lado a lado. Prueba con cualquier texto del cuaderno.
+8	1	<li><strong>Limitación honesta:</strong> si abres la app por file://, algunos navegadores (Chrome/Edge) aíslan localStorage por archivo y pueden borrarlo al vaciar datos de navegación. Para máxima seguridad, sirve la carpeta con <code>python3 -m http.server</code> (ver README) y exporta copias .nrd con frecuencia.</li>
+9	1	Todo se guarda solo, en este navegador. Con contrase\u00f1a local, <strong>tus datos quedan cifrados</strong> (AES-256-GCM) y sin ella no se pueden leer; el <strong>perfil .nrd</strong> exportado viaja cifrado con frase contrase\u00f1a. Y el <strong>velo de privacidad</strong> tapa la app cuando cambias de ventana.
+10	1	El taller con un colega: comentas su material en <strong>5 etapas</strong> (Leer \u00b7 Comentar \u00b7 Corregir \u00b7 Verificar \u00b7 Enviar), le mandas un paquete .nrd y, cuando te devuelve el suyo, lo <strong>revisas con diff car\u00e1cter a car\u00e1cter</strong> y decides qu\u00e9 aceptas en tu cuaderno.
+11	1	<p>Un archivo <code>.nrd</code> lleva TODO el taller dentro y puede ir protegido con una frase contraseña (cifrado real AES-256-GCM con clave derivada PBKDF2, ideal para compartirlo o guardarlo en la nube sin dejarlo en claro). Para abrirlo, impórtalo en cualquier navegador con esta misma app.</p>
+12	1	<label>Contraseña actual<span class="pass-wrap"><input id="perfil-pass-actual" type="password" autocomplete="current-password" placeholder="Tu contraseña de ahora (obligatoria para cambiar o quitar)"><button type="button" class="btn btn-sm btn-ghost" data-pass-ver3>Ver</button></span></label>
+13	1	<label>Contraseña local (opcional)<span class="pass-wrap"><input id="onb-pass" type="password" placeholder="Deja vacío si no quieres candado en este navegador"><button type="button" class="btn btn-sm btn-ghost" id="onb-pass-ver">Ver</button></span></label>
+14	1	<p class="muted">La contraseña vive solo en este navegador (se guarda como hash local, nunca en claro) y pide el taller al abrirlo. Si la olvidas podrás quitar el candado sin perder tu material. Puedes dejarlo todo vacío y cambiarlo después en Ajustes.</p>
+15	1	<p class="muted"><a href="#" id="lock-olvidada">Olvidé la contraseña</a> (quita el candado; no borra tu material). Ojo: cualquier persona con acceso a este navegador puede hacer lo mismo — el candado fuerte es tu cuenta de usuario del sistema.</p>
+16	1	Soy Nanard, tu compa\u00f1ero de taller (el del b\u00e9ret caqui). Todo lo que escribas se queda en este navegador: sin servidores, sin cuentas. Son 8 paradas r\u00e1pidas: navega con Anterior y Siguiente, o entra directo con el bot\u00f3n Abrir.
+17	1	<dt><a href="#/rutas">Caminos (primera parada)</a></dt><dd>Recorridos con hitos: desde cero, primer mic, hilos de Pugliese, rescate. Sigue uno o varios a la vez; al seguir uno, su nombre aparece en el menú con sus pasos y Nanard te avisa.</dd>
+18	1	<p class="onb-txt">Un laboratorio local para escribir stand-up: 22 módulos, 8 sesiones guiadas, 102 ejercicios de curso, 73 del laboratorio de creatividad y un cuaderno con historial de versiones. Todo se guarda solo en este navegador.</p>
+19	1	<label>Repite la contraseña<span class="pass-wrap"><input id="onb-pass2" type="password" placeholder="La misma de arriba (o las dos vacías)"><button type="button" class="btn btn-sm btn-ghost" id="onb-pass-ver2">Ver</button></span></label>
+20	1	<label>Repite la contraseña<span class="pass-wrap"><input id="perfil-pass2" type="password" placeholder="Igual que arriba, o déjalo vacío"><button type="button" class="btn btn-sm btn-ghost" data-pass-ver2>Ver</button></span></label>
+21	1	<p class="muted">La visita guiada de Nanard en 8 pasos (Bienvenida, Aprender, Cuaderno, Comedy Buddy, Herramientas, Ensayo, Seguimiento, Tus datos). Se vio sola a tu llegada; desde aquí puedes repetirla cuando quieras.</p>
+22	1	<p class="muted">Regla de Nanard: para aprender, caminos o cursos; para escribir, un plan de tiempo aquí abajo o un ejercicio libre; para consultar, el buscador de temas de Cursos (o Ctrl/Cmd + K, frases completas).</p>
+23	1	<p class="muted">Sin la frase, el material cifrado de este navegador no se puede abrir. <a href="#" id="lock-olvidada">Borrarlo todo y empezar de cero</a> (si guardaste una copia .nrd, podrás importarla después).</p>
+24	1	Cadena de pr\u00e1ctica, <strong>evoluci\u00f3n</strong> gr\u00e1fica, estad\u00edsticas, XP con <strong>niveles y logros</strong> y un <strong>diploma</strong> imprimible al completar los m\u00f3dulos.
+25	1	<dt><a href="#/ideas">Cuaderno: ideas → chistes → bits → textos</a></dt><dd>La jerarquía de tu material. Cada nivel se alimenta del anterior y las etiquetas son reutilizables en todo el cuaderno.</dd>
+26	1	<p class="page-sub">Tus datos viven solo en este navegador (clave "sw:data" de localStorage). Exporta copias .nrd con regularidad: si borras el historial del navegador, borras el taller.</p></header>
+27	1	<p class="muted onb-volver" hidden><a href="#" id="onb-volver">← Volver a la elección</a></p><p class="muted onb-saltar"><a href="#" id="onb-saltar">Explorar el taller sin perfil por ahora</a></p>
+28	1	<dt><a href="#/ensayo">Ensayo</a></dt><dd>Teleprompter con velocidad regulable y grabación directa, memorización por ocultación progresiva de palabras y tomas grabadas comparables (A/B).</dd>
+29	1	<p>Nanard, tu compañero de taller (el del béret caqui), te presentó el taller a tu llegada con su visita guiada; puedes repetirla cuando quieras desde <a href="#/ajustes">Ajustes</a>.</p>
+30	1	<p class="muted" id="onb-nrd-info">Un perfil .nrd lleva tu nombre, tu material y tu progreso dentro; lo generas con «Exportar perfil .nrd» en Ajustes del navegador donde ya trabajes.</p>
+31	1	<dt><a href="#/analisis">Herramientas</a></dt><dd>Analizador de textos, Joke Web (telaraña de Sally Holloway), Comedy Buddy, Buscar (Ctrl/Cmd + K) y exportación PDF de cada página.</dd>
+32	1	<dt><a href="#/creatividad">Creatividad diaria</a></dt><dd>Ejercicios cortos en cards con buscador y filtros (pendientes, hechos, favoritos) para calentar o escribir sin plan.</dd>
+33	1	<div id="plan-tiempo" class="plan-tiempo"><p class="muted">Elige tu tiempo y Nanard te propone un plan concreto (y te avisa si es poco para lo que quieres hacer).</p></div>
+34	1	<p class="muted">El perfil viaja dentro de tus copias: al exportarlo como archivo .nrd puedes abrir el taller en otro navegador con tu nombre, tus textos y tu progreso.</p>
+35	1	<p class="muted">Cada módulo, sesión, ejercicio, texto y tu ficha de personaje tienen su propio botón "Exportar / Guardar como PDF" en la barra superior de su página.</p>
+36	1	<label class="btn btn-ghost onb-fichero">Elegir tu archivo .nrd<input type="file" id="onb-nrd" accept=".nrd,.json,application/json" hidden></label>
+37	1	<section class="section nanard-sugerencias"><h3>\uD83E\uDDBE Sugerencias de Nanard: tu material, ahora mismo</h3><div class="section-body"><ul>
+38	1	<li>Guardado automático con retardo de ~0,6 s después de cada cambio; el indicador de la barra superior muestra "Guardando…"/"Guardado".</li>
+39	1	<div class="nb-actions"><button type="button" class="btn btn-ghost" data-tour-ver>\uD83E\uDDFE Ver la presentación del taller</button></div>
+40	1	\uD83E\uDDBE Nanard: las set lists se retiran del taller. Tu material ordenado vive ahora en Mis bits (escalera + puentes) y en Mis textos.
+41	1	<label>¿Cómo te llama el escenario?<input id="onb-nombre" type="text" placeholder="Tu nombre o nombre artístico" maxlength="60"></label>
+42	1	<span class="muted">La constancia vale más que la inspiración: marca tus días en la <a href="#/evolucion">cadena de práctica</a>.</span>
+43	1	\uD83E\uDDBE Nanard: el analizador vive ahora dentro de Mis textos. Abre o crea un texto, selecciona lo que quieras y elige la pastilla.
+44	1	<li>Los datos sobreviven a recargar la página, cerrar el navegador y reiniciar el equipo (mientras no borres los datos del sitio).</li>
+45	1	<p class="page-sub">Todo funciona en local, sin servidores: lo que escribas se queda en este navegador y sobrevive al reinicio.</p>
+46	1	5 minutos no dan para estudiar un módulo: dan para capturar material. Escribir una línea honesta vale más que leer tres lecciones.
+47	1	<p class="muted">Si pusiste frase contraseña al exportar, te la pedirá al abrir. Sin frase, el archivo se abre sin pedir nada.</p>
+48	1	<button type="button" class="btn" data-sorprendeme>\uD83C\uDFA4 Sorpréndeme: ejercicio aleatorio + 5 min de reloj</button>
+49	1	Una hora es una sesión completa de taller: entra con agua y sal con material guardado. Nanard revisa tu cuaderno al final.
+50	1	<dt><a href="#/evolucion">Seguimiento</a></dt><dd>Mi evolución, estadísticas, XP con niveles y logros, bibliografía.</dd>
+51	1	<section class="section escribir-hoy"><h3>\uD83C\uDFA4 ¿Cuánto tiempo tienes ahora mismo?</h3><div class="section-body">
+52	1	<section class="section home-progress-mini"><div class="progress-label"><span>Progreso general del programa</span><span>
+53	1	Sin la frase contraseña no se puede descifrar el material guardado en este navegador. ¿Borrarlo todo y empezar de cero?
+54	1	30 minutos es el bloque mínimo para un bit de verdad. Si llevas días sin escribir, empieza aquí y no por leer teoría.
+55	1	> Velo de privacidad: la app se tapa con un velo opaco cuando la ventana pierde el foco o cambias de pestaña</label>
+56	1	<div class="nivel-bar nivel-bar-form" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="
+57	1	<li>Los borradores de ejercicios también se guardan: si cierras la página a mitad, el borrador reaparece.</li>
+58	1	<p class="muted">Escribe al menos 2 letras. Busca en tu contenido y en todo el curso. Atajo: Ctrl/Cmd + K.</p>
+59	1	10 minutos alcanzan para un ejercicio completo, no para lección + ejercicio de módulo: elige uno de los dos.
+60	1	Abre tu módulo del <a href="#/curso">curso</a> y estudia UNA lección (despliégala y márcala como estudiada).
+61	1	Elige una idea del <a href="#/ideas">banco de ideas</a> (o captura una nueva: tema + observación + opinión).
+62	1	Un <a href="#/creatividad">ejercicio de creatividad</a> (o pulsa Sorpréndeme) con el temporizador de 5 min.
+63	1	🔒 Candado activo: tus datos se guardan cifrados (AES-256-GCM) y te piden la contraseña al abrir el taller.
+64	1	Frase contraseña para el archivo .nrd (vacía = sin cifrar; compártela solo con quien quieras que lo abra):
+65	1	20 minutos: una lección y un ejercicio, no más. Los módulos se validan con constancia, no con maratones.
+66	1	<button type="button" class="btn btn-ghost" data-pdf-creatividad>PDF: enunciados de creatividad</button>
+67	1	<div class="nb-actions"><a class="btn btn-ghost" href="#/curso">Hojea los cursos por mi cuenta</a></div>
+68	1	<div class="nb-actions"><button type="button" class="btn" data-perfil-save>Guardar perfil</button></div>
+69	1	<label>Frase contraseña (solo si el archivo va cifrado)<input id="onb-nrd-pass" type="password"></label>
+70	1	 de la carrera. Todo funciona en local, sin servidores: lo que escribas se queda en este navegador.</p>
+71	1	<button type="button" class="btn btn-ghost" id="onb-cargar">⬆ Abrir un perfil .nrd guardado</button>
+72	1	<section class="section"><h3>Exportación PDF</h3><div class="section-body"><div class="nb-actions">
+73	1	🔓 Sin candado: tus datos se guardan en claro en este navegador. Pon una contraseña para cifrarlos.
+74	1	Escribe o reescribe un bit durante 15 min (uno de la <a href="#/bits">biblioteca</a> o uno nuevo).
+75	1	Haz una <a href="#/curso">sesión guiada</a> completa (o dos lecciones + ejercicios de tu módulo).
+76	1	<div class="nivel-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="
+77	1	Vas a quitar el candado: los datos volverán a guardarse en claro en este navegador. ¿Continuar?
+78	1	"><button type="button" class="btn btn-sm btn-ghost" data-pass-ver>Ver</button></span></label>
+79	1	Cierra exportando una copia y marca tu día en la <a href="#/evolucion">cadena de práctica</a>.
+80	1	Contenido del taller protegido: no se puede copiar. Tu material del cuaderno no está afectado.
+81	1	<button type="button" class="btn btn-ghost" data-pdf-cuaderno>PDF: cuaderno completo</button>
+82	1	<button type="button" class="btn btn-ghost" id="tour-perfil">Crear mi perfil ahora</button>
+83	1	<header class="page-head"><p class="page-kicker">Datos</p><h2>Ajustes y exportación</h2>
+84	1	<button type="button" class="btn btn-danger" data-reset>Borrar todos mis datos</button>
+85	1	<input type="file" id="import-nrd" accept=".nrd,.json,application/json" hidden></label>
+86	1	<label>Nombre de comediante<input id="perfil-nombre" type="text" maxlength="60" value="
+87	1	<section class="section zona-peligro"><h3>Zona delicada</h3><div class="section-body">
+88	1	<details class="nav-guia-det"><summary>📁 Presentación y sumario del taller</summary>
+89	1	<section class="section"><h3>Cómo funciona el guardado</h3><div class="section-body">
+90	1	<section class="section"><h3>Presentación del taller</h3><div class="section-body">
+91	1	Analiza lo que salió con el <a href="#/analisis">analizador de textos</a> (15 min).
+92	1	<div class="nb-actions"><button type="button" class="btn" data-pass-save disabled>
+93	1	<p class="muted">También puedes alternar con el botón 🎭 de la barra superior.</p>
+94	1	<section class="section"><h3>Perfil portátil (.nrd)</h3><div class="section-body">
+95	1	<button type="button" class="btn" data-export-nrd>⬇ Exportar perfil .nrd</button>
+96	1	<button type="button" class="btn" id="onb-crear">✍ Crear un perfil nuevo</button>
+97	1	<button type="button" class="btn btn-ghost" data-pdf-sets>PDF: mis sets</button>
+98	1	<section class="section"><h3>Contraseña y candado</h3><div class="section-body">
+99	1	<p class="muted">Pide doble confirmación. Exporta antes si no estás seguro.</p>
+100	1	<button type="button" class="btn" id="onb-empezar">Empezar a escribir</button>
+101	1	Vas a borrar TODOS tus datos (respuestas, ideas, textos, versiones…). ¿Seguro?
+102	1	<span class="pass-wrap"><input id="perfil-pass" type="password" placeholder="
+103	1	<a class="btn btn-ghost" href="#/creatividad">Ir a creatividad</a></article>
+104	1	<label>cantidad <input id="obj-cant" type="number" min="1" max="500" value="
+105	1	Tiempo terminado. Tu texto sigue intacto: revisa y reescribe cuando quieras.
+106	1	<button type="button" class="btn" id="lock-entrar">Abrir el taller</button>
+107	1	Haz UNO de sus ejercicios asociados (el enlace está justo bajo la lección).
+108	1	todavía ninguna — exporta una hoy: tu cuaderno vive solo en este navegador.
+109	1	<option value="merge">Fusionar (añade lo nuevo, evita duplicados)</option>
+110	1	Las contraseñas no coinciden: escríbelas iguales (o deja las dos vacías).
+111	1	Las contraseñas no coinciden: escríbelas iguales, o deja las dos vacías.
+112	1	<a class="btn btn-ghost" href="#/ideas">Abrir el cuaderno</a></article>
+113	1	<label class="btn btn-ghost" style="cursor:pointer">⬆ Abrir perfil .nrd
+114	1	Abrir este perfil reemplaza el contenido de este navegador. ¿Continuar?
+115	1	<section class="section"><h3>Apariencia</h3><div class="section-body">
+116	1	<section class="section"><h3>Privacidad</h3><div class="section-body">
+117	1	<label>Contraseña local<input id="lock-pass" type="password"></label>
+118	1	<section class="section"><h3>Mi perfil</h3><div class="section-body">
+119	1	Se fusionará con tu contenido actual evitando duplicados. ¿Continuar?
+120	1	<button type="button" class="btn btn-ghost btn-tiempo" data-tiempo="
+121	2	<div class="progress-track"><div class="progress-fill" style="width:
+122	1	Última confirmación: esta acción no se puede deshacer. ¿Borrar todo?
+123	1	 Candado activado: los datos se guardan cifrados en este navegador.
+124	1	<div class="tour-paso"><p class="tour-tit"><span class="tour-ico">
+125	1	><summary class="nav-sep"><a class="nav-camino-link" href="#/ruta/
+126	1	poco tiempo, captura material: idea o remate. Nada de leer teoría.
+127	1	<p class="muted">Búsquedas recientes:</p><div class="search-rec">
+128	1	 (coincidencia por palabras: ninguna contiene la frase completa)
+129	1	<label>Objetivo diario <select id="obj-tipo"><option value="min"
+130	1	<p class="page-kicker">Nanard te presenta el taller \u00b7 paso 
+131	1	Explorando sin perfil: podrás crearlo cuando quieras en Ajustes.
+132	1	Guarda lo mejor del ejercicio como idea o chiste en el cuaderno.
+133	1	<p class="muted nivel-bar-leyenda">Nivel de formación: <strong>
+134	1	una lección y un ejercicio. Menos es más si escribes de verdad.
+135	1	<label class="check-label"><input type="checkbox" id="aj-velo"
+136	1	<p class="page-sub carrera-linea"><span class="carrera-emoji">
+137	1	¿Quitar el candado de este navegador? Tu material no se borra.
+138	1	<article class="home-card"><h3>Acceso rápido al cuaderno</h3>
+139	1	<article class="home-card"><h3>Continúa donde lo dejaste</h3>
+140	1	<option value="replace">Reemplazar (borra lo actual)</option>
+141	1	<p class="muted">Quizás buscabas:</p><div class="search-rec">
+142	1	 piezas en el cuaderno (ideas, chistes, bits y textos).</li>
+143	1	<header class="page-head"><p class="page-kicker">Bienvenida
+144	1	<button type="button" class="btn btn-ghost" id="tour-prev"
+145	1	Perfil .nrd cifrado (AES) descargado. No pierdas la frase.
+146	1	buen bloque: empieza por escribir, termina guardando todo.
+147	1	 Candado quitado: los datos vuelven a guardarse en claro.
+148	1	<article class="home-card"><h3>Ejercicio recomendado</h3>
+149	1	<div class="nb-actions no-print" style="margin-top:10px">
+150	1	<p class="muted">Sin resultados. Prueba otra palabra.</p>
+151	1	Escribe UN remate para esa idea. Uno solo, pero concreto.
+152	1	<p class="muted" id="pass-aviso" aria-live="polite"></p>
+153	1	>minutos de escritura</option><option value="ejercicios"
+154	1	La contraseña actual no coincide: el candado no se toca.
+155	1	Escribe la nueva contraseña o deja ambos campos vacíos.
+156	1	No es la contraseña de este navegador. Prueba otra vez.
+157	1	" placeholder="Tu nombre o nombre artístico"></label>
+158	1	<p class="page-kicker">Bienvenida o bienvenido al</p>
+159	1	<p class="muted" id="nrd-ultima">Última copia .nrd: 
+160	1	Se REEMPLAZARÁ todo tu contenido actual. ¿Continuar?
+161	1	 Contraseña actualizada; los datos siguen cifrados.
+162	1	<label>Modo de importación<select id="import-mode">
+163	1	<p class="page-kicker">Taller con candado local</p>
+164	1	[data-pass-ver], [data-pass-ver2], [data-pass-ver3]
+165	1	 con candado local: tus datos se guardan cifrados.
+166	1	<label>Consejero Nanard<select id="nanard-select">
+167	1	Temporizador cerrado. Los campos no se han tocado.
+168	1	<button type="button" class="btn" id="tour-next">
+169	1	Guarda el resultado en el cuaderno con etiquetas.
+170	1	<h2>Tu laboratorio de escritura de stand-up</h2>
+171	1	Nueva contraseña (vacía = se mantiene la actual)
+172	1	5 min de notas: qué frase aterrizó, cuál sobra.
+173	1	<button type="button" class="search-chip" data-
+174	1	<div class="form-grid" style="margin-top:8px">
+175	1	Aún no hay perfil: escribe tu nombre y guarda.
+176	1	Léelo en voz alta con el temporizador: 10 min.
+177	1	<div class="onboarding-card onboarding-tour">
+178	1	Lee en voz alta lo que escribiste, dos veces.
+179	1	 Empieza por Caminos o pulsa 🎤 Sorpréndeme.
+180	1	<div class="onb-eleccion" id="onb-eleccion">
+181	1	 · <span class="chip">candado activo</span>
+182	2	"><div class="nivel-bar-fill" style="width:
+183	1	<section class="section home-presentacion">
+184	1	Este perfil está cifrado. Frase contraseña:
+185	1	Si te fluye, añade un tag (segundo remate).
+186	1	✗ No coinciden: repite la misma contraseña.
+187	1	<a class="btn btn-ghost tour-abrir" href="
+188	1	<p class="perfil-actual" id="pass-estado">
+189	1	<span class="nav-paso-tick">\u2713</span> 
+190	1	<span class="nav-paso-dot">\u00b7</span> 
+191	1	 · <span class="chip">sin candado</span>
+192	1	<button type="button" class="tour-punto
+193	1	Sin candado: escribe una para activarlo
+194	1	<p class="muted" id="import-info"></p>
+195	1	>Activo (consejos por página)</option>
+196	1	<details class="nav-grupo nav-camino"
+197	1	<h2>C\u00f3mo funciona todo esto</h2>
+198	1	>ejercicios</option></select></label>
+199	1	 \u00b7 Nivel de formación: <strong>
+200	1	" title="Ver el resumen del camino">
+201	1	<label>Tema<select id="tema-select">
+202	1	 <span class="chip nav-camino-pct">
+203	1	<div class="objetivo-row no-print">
+204	1	<p class="muted nivel-bar-leyenda">
+205	1	<p class="muted" id="lock-err"></p>
+206	1	<span class="chip" id="obj-estado">
+207	1	<div class="tiempos-row no-print">
+208	1	.sidebar-progress .progress-track
+209	1	</strong><br><span class="muted">
+210	1	<div id="onb-cargar-form" hidden>
+211	1	>Modo escenario (oscuro)</option>
+212	1	<div id="onb-crear-form" hidden>
+213	1	 % del programa completado.</p>
+214	1	 ejercicio(s) con respuesta hoy
+215	1	<article class="home-card"><h3>
+216	1	Datos borrados. Cuaderno nuevo.
+217	1	Velo de privacidad desactivado.
+218	1	 ejercicios trabajados \u00b7 
+219	1	Modo escenario: luces bajadas.
+220	1	 respuestas guardadas \u00b7 
+221	1	#onb-pass-ver, #onb-pass-ver2
+222	1	<div class="objetivo-config">
+223	2	<div class="onboarding-card">
+224	1	Perfil cargado: hola de nuevo
+225	1	>Claro (luz de día)</option>
+226	1	Modo escenario (tema oscuro)
+227	1	Velo de privacidad activado.
+228	1	<dl class="nav-guia-lista">
+229	1	<p>Siguiente paso: <strong>
+230	1	Nanard vuelve al escenario.
+231	1	">Ir al paso</a></article>
+232	1	<span class="hit-resumen">
+233	1	Modo claro: luces subidas.
+234	1	✅ Importación completada (
+235	1	 min con temporizador hoy
+236	1	<div class="tour-puntos">
+237	1	<h2>Taller de Nanard</h2>
+238	1	<p class="perfil-actual">
+239	1	>\u2190 Anterior</button>
+240	1	Temporizador de escritura
+241	1	 en este navegador, con 
+242	1	" data-hit data-anchor="
+243	1	<div class="home-cards">
+244	1	<div class="nb-actions">
+245	1	<ul class="search-hits">
+246	1	Ejercicio de creatividad
+247	1	 %</span></summary><ul>
+248	1	 ejercicios con datos. 
+249	1	 sesiones</p></section>
+250	3	<div class="form-grid">
+251	1	Importación completada.
+252	1	Perfil .nrd descargado.
+253	1	Perfil actual: <strong>
+254	1	Perfil guardado: hola, 
+255	3	<div class="onb-logo">
+256	1	<div class="tour-pie">
+257	1	<option value="oscuro"
+258	1	<p class="plan-aviso">
+259	1	Respuesta de ejercicio
+260	1	[data-pdf-creatividad]
+261	1	">Abrir</a></article>
+262	2	</ul></div></section>
+263	2	<a class="btn" href="
+264	1	<option value="claro"
+265	1	Entendido: a escribir
+266	2	\uD83E\uDDBE Nanard: 
+267	1	 % del camino hacia 
+268	1	</details></section>
+269	1	<p class="tour-txt">
+270	1	>Silenciado</option>
+271	1	Contraseña guardada.
+272	1	Volver al modo claro
+273	1	btn btn-ghost btn-sm
+274	1	" data-tour-punto="
+275	1	#perfil-pass-actual
+276	1	<li>Espacio usado: 
+277	1	<option value="off"
+278	1	Abrir el analizador
+279	1	Apertura cancelada.
+280	1	Ejercicio de módulo
+281	1	Ejercicio de sesión
+282	1	Resumen de progreso
+283	1	[data-pdf-cuaderno]
+284	1	<option value="on"
+285	1	Abrir Comedy Buddy
+286	2	Activar el candado
+287	2	Cambiar contraseña
+288	1	Nanard silenciado.
+289	1	Persona escénica: 
+290	1	[data-perfil-save]
+291	1	[data-sorprendeme]
+292	1	details.nav-camino
+293	3	onboarding-overlay
+294	1	 XP \u00b7 nivel 
+295	1	 minutos</h4><ol>
+296	3	</select></label>
+297	1	</strong> \u00b7 
+298	2	<p class="muted">
+299	1	Abrir Seguimiento
+300	1	Abrir el cuaderno
+301	1	Quitar el candado
+302	1	[data-export-nrd]
+303	1	[data-nav].active
+304	1	[data-tour-punto]
+305	1	details.nav-grupo
+306	1	nav-progress-fill
+307	1	taller-de-nanard-
+308	1	 XP · te faltan 
+309	1	 chistes \u00b7 
+310	1	 en tu contenido
+311	2	#onb-cargar-form
+312	9	</div></section>
+313	1	</span> <strong>
+314	1	Candado quitado.
+315	1	Contraseña nueva
+316	1	DOMContentLoaded
+317	1	Nueva contraseña
+318	1	Perfil guardado.
+319	1	Siguiente \u2192
+320	2	[data-pass-save]
+321	1	application/json
+322	1	nav-progress-num
+323	1	visibilitychange
+324	1	 %</span></div>
+325	1	 class="active"
+326	1	 textos \u00b7 
+327	2	#onb-crear-form
+328	4	%"></div></div>
+329	1	.nanard-tip-txt
+330	1	</button></div>
+331	1	</ul></details>
+332	1	Abrir el taller
+333	1	Ajustes y datos
+334	1	[data-pdf-sets]
+335	1	[data-tour-ver]
+336	2	curso-protegido
+337	1	data-tour-punto
+338	1	nav-camino-slot
+339	1	velo-privacidad
+340	1	 ideas \u00b7 
+341	1	" title="Paso 
+342	1	#/bibliografia
+343	1	#lock-olvidada
+344	1	#nanard-select
+345	1	#perfil-nombre
+346	1	<h2>¿Eres tú, 
+347	1	Copia válida: 
+348	1	etiquetaEnlace
+349	1	save-indicator
+350	1	search-filtros
+351	1	search-results
+352	1	timer-bar-fill
+353	1	 min</button>
+354	1	 resultado(s)
+355	1	 · respuesta 
+356	4	#/creatividad
+357	1	#onb-eleccion
+358	1	#onb-nrd-info
+359	1	#onb-nrd-pass
+360	1	#perfil-pass2
+361	1	.topbar-tools
+362	1	</strong></p>
+363	1	</strong><br>
+364	2	<li><a href="
+365	1	Abrir Ajustes
+366	1	Abrir Caminos
+367	1	Perfil creado
+368	1	[data-tiempo]
+369	2	aria-expanded
+370	1	aria-valuenow
+371	1	nanard-perfil
+372	1	 Tu camino: 
+373	1	 en el curso
+374	1	#/modulo/m03
+375	1	#import-info
+376	2	#import-mode
+377	2	#lock-entrar
+378	1	#onb-empezar
+379	1	#perfil-pass
+380	1	#plan-tiempo
+381	1	#tema-select
+382	1	#tour-perfil
+383	1	</span></li>
+384	1	</strong> · 
+385	1	<h4>Plan de 
+386	1	Abrir Ensayo
+387	1	Bibliografía
+388	1	Comedy Buddy
+389	1	Herramientas
+390	2	Verificando…
+391	1	[data-reset]
+392	1	\u2600\uFE0F
+393	1	\u2699\uFE0F
+394	2	\uD83C\uDFA4
+395	1	\uD83C\uDFAD
+396	1	\uD83D\uDC4B
+397	1	\uD83D\uDCC8
+398	1	\uD83D\uDCD3
+399	1	\uD83D\uDD27
+400	1	\uD83E\uDD1D
+401	2	aria-current
+402	1	aria-pressed
+403	3	bibliografia
+404	2	estadisticas
+405	1	search-input
+406	1	search-panel
+407	2	timer-toggle
+408	1	timer-widget
+409	1	view-actions
+410	1	✓ Coinciden.
+411	1	"></button>
+412	1	#/evolucion
+413	1	#/personaje
+414	1	#import-nrd
+415	1	#onb-cargar
+416	2	#onb-nombre
+417	1	#onb-saltar
+418	1	#onb-volver
+419	1	#pass-aviso
+420	1	.btn-tiempo
+421	2	.nanard-ico
+422	1	.onb-volver
+423	1	.tour-abrir
+424	1	:</strong> 
+425	1	</span></p>
+426	1	</strong>: 
+427	2	<p><strong>
+428	5	Herramienta
+429	1	PrintScreen
+430	1	Seguimiento
+431	1	contextmenu
+432	4	creatividad
+433	1	data-anchor
+434	1	data-tiempo
+435	1	nanard-root
+436	2	pointerdown
+437	1	tema-oscuro
+438	1	timer-label
+439	1	topbar-user
+440	2	tour-nanard
+441	1	 chistes, 
+442	1	"></label>
+443	1	"><strong>
+444	2	#/analisis
+445	1	#/glosario
+446	1	#lock-pass
+447	1	#onb-crear
+448	1	#onb-pass2
+449	1	#tour-next
+450	1	#tour-prev
+451	1	.skip-link
+452	1	ArrowRight
+453	1	Bienvenida
+454	1	[data-hit]
+455	1	[data-nav]
+456	1	[data-rec]
+457	1	[data-sug]
+458	2	btn-buscar
+459	1	comediante
+460	5	ejercicios
+461	1	hashchange
+462	2	onboarding
+463	2	respuestas
+464	1	splash-out
+465	1	timer-stop
+466	2	timer-time
+467	1	use strict
+468	1	 <strong>
+469	1	 Camino: 
+470	1	 bits<br>
+471	1	 disabled
+472	6	 selected
+473	1	 sets</p>
+474	1	 textos, 
+475	1	#/ajustes
+476	1	#/chistes
+477	1	#/jokeweb
+478	6	#/modulo/
+479	3	#/sesion/
+480	1	#lock-err
+481	2	#obj-cant
+482	2	#obj-tipo
+483	1	#onb-pass
+484	1	</a></li>
+485	2	</button>
+486	1	</header>
+487	2	</strong>
+488	2	ArrowDown
+489	1	ArrowLeft
+490	1	Mecanismo
+491	1	Tus datos
+492	1	[data-sf]
+493	2	evolucion
+494	1	mouseover
+495	2	personaje
+496	3	recorrido
+497	1	reemplazo
+498	2	view-anim
+499	2	 \u00b7 
+500	1	 checked
+501	1	 ideas, 
+502	1	#/ensayo
+503	1	#/inicio
+504	1	#/texto/
+505	1	#/textos
+506	1	#aj-velo
+507	1	#onb-nrd
+508	1	</span> 
+509	1	Análisis
+510	1	Aprender
+511	1	Cuaderno
+512	1	Glosario
+513	1	Joke web
+514	1	Reanudar
+515	1	TEXTAREA
+516	2	analisis
+517	3	backdrop
+518	2	btn-menu
+519	2	btn-tema
+520	1	cuaderno
+521	1	data-nav
+522	1	data-rec
+523	1	data-sug
+524	2	escritos
+525	3	glosario
+526	1	grille-8
+527	6	password
+528	2	progreso
+529	3	sesiones
+530	2	textarea
+531	1	 bits, 
+532	1	#/buddy
+533	2	#/ideas
+534	2	#/ruta/
+535	1	#/rutas
+536	1	.sf-btn
+537	2	2-digit
+538	1	</mark>
+539	1	</span>
+540	1	<label>
+541	1	ArrowUp
+542	1	Módulo 
+543	2	Ocultar
+544	1	Persona
+545	2	ajustes
+546	1	boolean
+547	3	caminos
+548	2	chistes
+549	1	data-sf
+550	1	focusin
+551	2	jokeweb
+552	7	keydown
+553	1	loading
+554	1	nearest
+555	2	numeric
+556	3	replace
+557	1	setlist
+558	2	sidebar
+559	2	sw:data
+560	2	visible
+561	2	#/bits
+562	1	).</p>
+563	25	</div>
+564	1	<mark>
+565	1	?</h2>
+566	1	Chiste
+567	1	Ensayo
+568	2	Escape
+569	2	Pausar
+570	1	SELECT
+571	1	Sesión
+572	1	\u0300
+573	1	\u036f
+574	2	active
+575	2	button
+576	2	camino
+577	2	cargar
+578	7	change
+579	1	enlace
+580	1	ensayo
+581	4	fields
+582	1	fusión
+583	1	hidden
+584	6	inicio
+585	3	modulo
+586	1	number
+587	1	object
+588	11	oscuro
+589	3	sesion
+590	1	smooth
+591	1	splash
+592	1	string
+593	4	textos
+594	1	 open
+595	1	00:00
+596	1	:</p>
+597	1	</dl>
+598	1	</h3>
+599	2	</li>
+600	1	</ol>
+601	1	</ul>
+602	3	Enter
+603	1	INPUT
+604	1	Print
+605	1	Texto
+606	1	block
+607	2	buddy
+608	3	claro
+609	35	click
+610	3	crear
+611	10	curso
+612	2	es-ES
+613	3	false
+614	1	focus
+615	2	ideas
+616	5	input
+617	1	keyup
+618	1	mech-
+619	1	merge
+620	6	rutas
+621	1	start
+622	2	texto
+623	1	tipos
+624	6	 de 
+625	1	.nrd
+626	3	</a>
+627	9	</p>
+628	2	<li>
+629	1	<ul>
+630	1	Idea
+631	1	auto
+632	2	bits
+633	1	blur
+634	1	copy
+635	2	lock
+636	1	long
+637	1	main
+638	3	open
+639	1	page
+640	2	ruta
+641	1	sets
+642	2	text
+643	1	todo
+644	2	true
+645	1	view
+646	1	 KB
+647	1	 on
+648	11	 · 
+649	1	0px
+650	1	<p>
+651	1	Bit
+652	2	NFD
+653	2	Ver
+654	1	cut
+655	4	div
+656	10	err
+657	4	ex-
+658	2	min
+659	3	mio
+660	5	off
+661	1	rec
+662	1	sug
+663	1	🎤 
+664	1	 %
+665	1	 (
+666	3	">
+667	6	#/
+668	1	).
+669	2	, 
+670	1	: 
+671	1	="
+672	1	id
+673	1	li
+674	6	on
+675	2	px
+676	4	❌ 
+677	14	 
+678	1	"
+679	3	#
+680	2	%
+681	3	.
+682	3	/
+683	2	0
+684	1	:
+685	1	>
+686	1	C
+687	1	X
+688	2	a
+689	1	c
+690	1	g
+691	1	k
+692	1	x
+693	2	…
+694	97	

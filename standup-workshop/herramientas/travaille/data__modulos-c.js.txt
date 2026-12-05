@@ -1,0 +1,204 @@
+0	1	⏎      <div class="table-scroll"><table class="data">⏎        <thead><tr><th>Tendencia</th><th>Su motor</th><th>Pregunta de reconocimiento</th></tr></thead>⏎        <tbody>⏎          <tr><td>Observacional</td><td>Nombrar lo que todos viven callados.</td><td>¿Mis textos describen comportamientos colectivos?</td></tr>⏎          <tr><td>Autobiográfica</td><td>Historias propias con conflicto.</td><td>
+1	1	⏎      <p>El marco de Gonzalo Valderrama aporta una pieza que la teoría clásica de la persona escénica no desarrolla: <strong>la persona escénica como procesamiento del raye</strong> (ver bibliografía). Su frase central —la comedia es «hablar a través de los demonios interiores»— define un tipo de persona escénica reconocible al instante: no el que posee un estilo, sino el que <strong>tiene herida
+2	1	⏎      <ul class="compact">⏎        <li><strong>Contradicciones:</strong> imagen exterior vs realidad interior. El motor principal.</li>⏎        <li><strong>Defectos explotables:</strong> no vicios morales, sino manías, torpezas, terquedades con ritmo cómico.</li>⏎        <li><strong>Inseguridades:</strong> aquello de lo que te proteges. Confesado, se convierte en complicidad.</li>⏎        <li><st
+3	1	⏎      <p>Tu persona escénica (stage persona) <strong>no eres tú al 100 %, pero tampoco es un personaje inventado</strong>: es una versión seleccionada, amplificada y ordenada de ti, con un punto de vista claro y un repertorio de reacciones reconocible. Judy Carter hace de esto el centro de su método: la persona escénica nace de tus rasgos reales más cómicamente explotables (ver bibliografía).</p>
+4	1	No soy: el valiente (→ soy el que se asusta con estilo), el experto (→ el que documenta su torpeza), el furioso (→ el que se irrita con cortesía notarial), el víctima (→ el auditor de sus desgracias), el amateur encantador (→ el torpe profesional).\nNo haré: impresiones (no salen ni pagando), humor de mi pareja (más vale conservar la pareja), chistes de avalanchas de estilo internacional (mi mater
+5	1	⏎      <p>Todo el mundo administra una imagen: la máscara social con la que nos presentamos. La comedia vive en la fisura entre esa máscara y lo que pasa por debajo. Por eso los mejores materiales de persona escénica responden a dos preguntas gemelas: <em>¿cómo quiero que me vean?</em> y <em>¿cómo soy realmente?</em></p>⏎      <p>Steve Kaplan describe el humor del personaje como el resultado de pe
+6	1	<p>Escribe tres listas sobre tu persona escénica. 1) «No soy»: cinco adjetivos o papeles que el público podría asumir de ti y que no aplican (el soñador, el barbudo serio, el furioso…). 2) «No haré»: tres cosas que otros cómicos hacen y tú no (humor de impresiones, chistes de tu pareja, material político…). 3) «No digo»: dos frases típicas del escenario que jamás saldrían de tu boca. Después, la p
+7	1	⏎      <p>La sección <a href="#/evolucion">Mi evolución</a> de esta aplicación analiza tus propias piezas: qué técnicas usas más, en qué ejercicios puntúas más alto, qué categorías de creatividad repites. Es un espejo estadístico de tu escritura, no un diagnóstico de talento: <strong>las puntuaciones indican dónde dedicar trabajo, no valen tu humor</strong>.</p>⏎      <p>La regla de taller: si un 
+8	1	Relación: lo exhibo, pero disfrazado de logística: cuento el abandono como si fuera un problema de agenda.\nEspera la sala: que me rompa un poco. Cuando no me rompo, se aburren.\nFrases: «Mi padre no faltaba a nada: al fútbol, al trabajo, a la casa nueva. Lo del cumpleaños era material descartable.» «Aprendí a pedir perdón por existir con una eficiencia que hoy admiro.» «Lo mío no fue un abandono:
+9	1	<p>Toma el raye que trabajaste en el módulo 01 (o el más activo de tu lista). Responde: 1) ¿qué relación tienes con tu raye cuando lo cuentas (lo escondes, lo exhibes, lo peleas, le haces la comedia)?; 2) ¿qué espera la sala de ti cuando dices que vas a hablar de eso?; 3) escribe tres frases de «voz del adolorido»: la misma herida contada con tu punto de vista, haciéndote cargo y sin pedir permiso
+10	1	Tema: las llamadas de spam.\nObservacional: "Nadie descuelga ya el teléfono si no reconoce el número. Hemos convertido el timbre en un filtro de spam humano".\nAutobiográfico: "Contesté un 900 por costumbre. Acabé suscrito a algo. Todavía no sé a qué".\nAbsurdo: "Ya hay líneas telefónicas con selva virgen: en algún lugar suena un teléfono en una cabaña y nadie lo cuelga desde 1998".
+11	1	Experiencia: quemé la cena de aniversario.\nEl que se justifica: "El manual decía 45 minutos. Nadie aclara que son 45 minutos EXISTIENDO".\nEl sarcástico: "Sí, salió humo. Es lo que hay cuando combinas cocina y confianza".\nEl que se rinde: "Apagué el horno, apagué la vela y dijimos: aniversario de sangre fría".
+12	1	Quiero parecer independiente | Necesito que me digan que lo estoy haciendo bien\nQuiero ser espontáneo | Lo planifico todo, incluida la espontaneidad\nQuiero parecer inteligente | No entiendo las instrucciones del café de cápsulas\nQuiero dar aire relajado | Tengo tres alarmas para recordarme respirar
+13	1	Pieza 1 (nevera): 2 remates → exageración, personificación.\nPieza 2 (gimnasio): 3 remates → contradicción, autodesprecio, observación.\nRecuento: dominan autodesprecio (4/9) y observación social (3/9).\nConclusión: mi registro natural es confesional. Falta trabajo de ironía.
+14	1	Una ficha de persona escénica editable, guardada en "Mis personajes": contradicciones, defecto recurrente, punto de vista, relación con el público y espacio negativo (quién no eres, qué no harás, qué no dirás). Revisita la ficha cada mes: debe evolucionar con tu práctica.
+15	1	Defecto: llego tarde a todo.\n1. Confesión: "Tengo una relación conflictiva con las 20:30".\n2. Superpoder: "Soy Cronodeslizador: mi poder es doblar el tiempo de los demás".\n3. Servicio: "Ofrezco puntualidad de contraste: cuando llego, la reunión ya parece puntual".
+16	1	<p>Elige un defecto tuyo real. Reescríbelo tres veces: 1) como confesión honesta, 2) como superpoder (con nombre de superhéroe), 3) como servicio profesional que ofreces. La tercera versión, dicha en voz alta, te dirá cuál es la forma escénica del defecto.</p>
+17	1	Este módulo se alimenta de lo que ya has escrito. Hazlo cuando tengas al menos diez piezas (ejercicios, chistes o textos) guardadas. El objetivo no es clasificarte: es hacerte consciente de tus inclinaciones para cultivarlas conscientemente.
+18	1	Patrones: aparatos que se portan mal, reuniones que no deciden nada, gente que me explica mi propia casa.\nTop 5: la tecnología doméstica, la burocracia, el deporte como culto, la puntualidad, el entusiasmo ajeno mal dirigido.
+19	1	¿Cómo quiero que me vean? Como alguien despreocupado, que flota.\n¿Cómo soy realmente? Llevo tres listas para esta pregunta.\n¿Qué me cuesta reconocer? Que cuando digo "da igual", hay un documento con las opciones numeradas.
+20	1	<p>Analiza cuatro piezas tuyas y busca firmas: estructuras de frase que repites, tipos de remate habituales, temas que abres siempre del mismo modo. Anota tres firmas que quieras conservar y una que quieras romper.</p>
+21	1	<p>Elige una experiencia tuya. Cuéntala tres veces con tres personas escénicas distintas: 1) el que se justifica, 2) el que todo lo sarcástica, 3) el que se rinde con elegancia. Mantén los hechos; cambia la voz.</p>
+22	1	Yo me río de la solemnidad mal colocada y de los aparatos con personalidad.\nYo no me río de la gente que lo está pasando mal de verdad.\nCreo que la comedia es la ciencia de medir cosas con la unidad equivocada.
+23	1	Firmas: empiezo las historias por el final; remato con verbos administrativos ("oficializar", "gestionar"); uso mucha primera persona del plural irónica.\nRomper: la muletilla "y lo dicho", que ya es un tic.
+24	1	Un autoanálisis de estilo: tres estilos probados sobre un tema, técnicas dominantes detectadas, cinco temas recurrentes, un manifiesto personal y un plan de firmas (conservar/romper). Rehazlo cada trimestre.
+25	1	<p>Lee tu banco de ideas completo y anota qué temas, personajes o situaciones se repiten. Esos patrones no son casualidad: son tu territorio. Enuméralos y elige los cinco recurrentes más fuertes.</p>
+26	1	<p>Escribe un manifiesto de 8–12 frases con el formato "Yo me río de… / Yo no me río de… / Creo que la comedia es…". Sé radicalmente honesto: el manifiesto no es publicidad, es brújula.</p>
+27	1	<p>Completa la tabla con al menos seis combinaciones tuyas. Después elige la que sientes más tuya y escríbela como "contradicción central": una frase que podría titular tu show.</p>
+28	1	Este módulo trabaja contigo, no con tus temas. Sé honesto en los ejercicios: la persona escénica no es una máscara heroica, es tu material real organizado para el escenario.
+29	1	Identificar las tendencias de humor que dominan en tus textos y construir un perfil de evolución basado en tus propias producciones, sin etiquetas cerradas ni diagnósticos.
+30	1	<p>Abre tres piezas tuyas recientes (del cuaderno). Revisa cada remate y clasifícalo con los mecanismos del módulo 03. Anota el recuento y las conclusiones.</p>
+31	1	Definir la persona escénica por su espacio negativo (ejercicio «Qui n’êtes-vous pas?» de Standup France): lo que NO eres es tan distintivo como lo que eres.
+32	1	<p>Elige un tema tuyo y escribe un párrafo en tres estilos: observacional, autobiográfico y absurdo. Mantén el tema intacto; cambia solo la máquina.</p>
+33	1	La voz del adolorido no es triste: es el mecanismo que usas para sobrevivir a lo tuyo, contado tal cual. Ese mecanismo, visto de fuera, ya es cómico.
+34	1	<p>Contesta con frases concretas, no adjetivos. Si una respuesta suena a entrevista de trabajo, reescríbela hasta que suene a confesión.</p>
+35	1	Construir una ficha de persona escénica propia y evolutiva, basada en la distancia entre la imagen que proyectas y la realidad que vives.
+36	1	La contradicción debe ser cotidiana: "quiero la paz mundial pero muerdo el bolígrafo" no es contradictoria, es desequilibrada.
+37	1	Definir quién eres tú en el escenario cuando cuentas lo que te duele, y fijarlo en la ficha de persona escénica.
+38	1	El "superpoder" solo funciona si el defecto es real: la gracia está en la honestidad del material.
+39	1	Cada «no» sin «en su lugar» es solo una queja: la persona escénica se construye con alternativas.
+40	1	Las preguntas 5 y 6 juntas (qué critico / qué hago yo) son la mina más productiva: no las saltes.
+41	1	Vuelve a esta ficha cuando un texto suene a imitación: suele significar que pisaste tu «no haré».
+42	1	Si las tres frases piden permiso o explican demasiado, son queja: reescribe haciéndote cargo.
+43	1	Construir una tabla imagen exterior / realidad interior y elegir la contradicción central.
+44	1	Revisita el manifiesto cada seis meses: si no cambia, o eres muy constante o muy perezoso.
+45	1	La contradicción central debe poder generar chistes de distintos temas, no solo uno.
+46	1	Pieza 1: remates y mecanismos…\nPieza 2: …\nPieza 3: …\nRecuento: …\nConclusiones: …
+47	1	Comprobar cómo cambia una misma experiencia según la persona escénica que la narra.
+48	1	Responder las ocho preguntas que delimitan la distancia entre imagen y realidad.
+49	1	Guárdalo: una característica recurrente en distintos bits construye identidad.
+50	1	Las firmas son un activo cuando son conscientes y un techo cuando son ciegas.
+51	1	El "no me río de" es tan importante como el "me río de": define tus límites.
+52	1	El personaje que el público recuerda: no una impostura, una selección de ti.
+53	1	¿La relación con el raye está nombrada (esconder, exhibir, pelear, comedia)?
+54	1	Hazlo con piezas sin pulir: el estilo está en lo que escribes sin esfuerzo.
+55	1	Identificar firmas de estilo: muletillas, estructuras y ritmos recurrentes.
+56	1	Si no hay patrones todavía, vuelve a este ejercicio cuando el banco crezca.
+57	1	El que se justifica: …\nEl sarcástico: …\nEl que se rinde con elegancia: …
+58	1	La versión más natural probablemente se parece a tu persona escénica real.
+59	1	¿Hay alguna que no contarías en una cena? Esa probablemente es la mejor.
+60	1	¿La línea de ficha es específica tuya (otra persona no podría firmarla)?
+61	1	Romper una firma es un ejercicio: hazlo a propósito una vez por semana.
+62	1	Un tema recurrente es un activo: profetiza tu identidad, no tu límite.
+63	1	¿La frase de territorio es reconocible para quien te ha visto actuar?
+64	1	¿Podrías explicar la central sin avergonzarte en exceso ni presumir?
+65	1	¿Se basa en material real tuyo, no en lo que te gustaría escribir?
+66	1	¿Los rechazos son específicos (no genéricos como «no soy malo»)?
+67	1	Transformar un defecto en una característica cómica recurrente.
+68	1	Los mecanismos ausentes son tu lista de entrenamiento del mes.
+69	1	1. Confesión: …\n2. Superpoder: …\n3. Servicio profesional: …
+70	1	El estilo que te salga "solo" es probablemente tu dominante.
+71	1	Escribe rápido los tres: el objetivo es comparar, no pulir.
+72	1	Qué hace reconocible tu escritura cuando te leen sin firma.
+73	1	¿Las firmas son observables en los textos, no suposiciones?
+74	1	Detectar tus mecanismos dominantes en material ya escrito.
+75	1	¿Los cinco son distintas áreas, no cinco versiones de una?
+76	1	Yo me río de…\nYo no me río de…\nCreo que la comedia es…
+77	1	¿Las dos columnas son verdaderas cada una por separado?
+78	1	No juzgues todavía: el objetivo es oír las tres voces.
+79	1	¿Los tres «no» tienen su alternativa positiva escrita?
+80	1	Quiero parecer X | En realidad Y\n(seis filas mínimo)
+81	1	Del raye a la persona escénica: la voz del adolorido
+82	1	Declarar por escrito qué te ríes, qué no y por qué.
+83	1	El perfil de evolución (basado en tus producciones)
+84	1	¿La versión escénica te representa sin humillarte?
+85	1	¿Las tres frases se hacen cargo sin pedir permiso?
+86	1	La línea que añado a mi ficha de persona escénica
+87	1	Mi territorio (una frase que resuma lo que queda)
+88	1	Sentir en la mano la diferencia entre tendencias.
+89	1	Muestras de estudio (inventadas para este curso)
+90	1	Observacional: …\nAutobiográfico: …\nAbsurdo: …
+91	1	¿Hay al menos una que te sorprende de ti mismo?
+92	1	Encontrar los temas a los que siempre vuelves.
+93	1	Las grandes tendencias (no son excluyentes)
+94	1	Muestra parcial (inventada para este curso)
+95	1	No digo (dos frases prohibidas para mi voz)
+96	1	¿Podrías defender cada frase en un debate?
+97	1	Escribe en primera persona y en presente.
+98	1	Qué espera la sala de mí cuando lo cuento
+99	1	¿Las respuestas son hechos, no adjetivos?
+100	1	¿Los tres son reconociblemente distintos?
+101	1	La máscara social y la realidad interior
+102	1	E · Rasgos que se repiten en mis textos
+103	1	Las tres frases de la voz del adolorido
+104	1	Mi relación con mi raye en el escenario
+105	1	¿Qué hago yo mismo (de lo que critico)?
+106	1	No soy (cinco y su “en su lugar soy…”)
+107	1	¿Elegiste una de qué romper, con plan?
+108	1	No haré (tres y qué hago en su lugar)
+109	1	Personalidad real y persona escénica
+110	1	¿Cuál te divirtió más al escribirlo?
+111	9	Muestra (inventada para este curso)
+112	1	¿Hay un mecanismo dominante claro?
+113	1	¿Clasificaste al menos 8 remates?
+114	1	¿El defecto es real y específico?
+115	1	B · Las técnicas que salen solas
+116	1	¿Puedes señalar cuál es la tuya?
+117	1	A · El mismo tema, tres estilos
+118	1	¿Se oyen tres voces distintas?
+119	1	D · Mi manifiesto humorístico
+120	1	Tres personajes, una historia
+121	1	¿Qué me hace sentir inseguro?
+122	1	¿Qué me hace sentir superior?
+123	1	1. No soy … → en su lugar: …
+124	1	1. …\n2. …\n3. …\n4. …\n5. …
+125	1	Los ingredientes de la ficha
+126	1	C · Analizar mis obsesiones
+127	1	Mis cinco temas recurrentes
+128	1	Tu tabla de contradicciones
+129	1	Una firma que quiero romper
+130	1	Tu defecto como superpoder
+131	1	¿Qué critico de los demás?
+132	1	Crear tu persona escénica
+133	1	¿Cómo quiero que me vean?
+134	1	¿Qué me cuesta reconocer?
+135	1	La contradicción central
+136	1	Mi contradicción central
+137	1	Análisis de tres piezas
+138	1	¿Qué pretendo dominar?
+139	1	La voz del adolorido
+140	1	¿Cómo soy realmente?
+141	1	Autorretrato cómico
+142	1	Encontrar tu estilo
+143	1	Patrones detectados
+144	2	Las tres versiones
+145	1	Firmas detectadas
+146	1	Los tres párrafos
+147	1	m06-contradiccion
+148	1	m06-autorretrato
+149	1	persona-escenica
+150	1	El defecto real
+151	1	La experiencia
+152	1	m06-superpoder
+153	1	m07-manifiesto
+154	1	m07-obsesiones
+155	1	El manifiesto
+156	1	estilo-propio
+157	1	Quién no soy
+158	1	m07-tecnicas
+159	1	expectativa
+160	1	experiencia
+161	1	m07-rasgos
+162	1	manifiesto
+163	1	territorio
+164	1	10–15 min
+165	2	15–20 min
+166	2	20–25 min
+167	2	20–30 min
+168	1	m06-nosoy
+169	1	analisis
+170	1	inseguro
+171	1	m06-raye
+172	1	m06-tres
+173	1	m07-tres
+174	1	patrones
+175	1	relacion
+176	1	superior
+177	1	El tema
+178	1	central
+179	1	critico
+180	1	defecto
+181	1	dominar
+182	3	15 min
+183	1	20 min
+184	1	costar
+185	1	firmas
+186	1	frases
+187	1	nodigo
+188	1	nohare
+189	1	romper
+190	1	ficha
+191	1	nosoy
+192	1	tabla
+193	1	verme
+194	1	hago
+195	1	tema
+196	1	top5
+197	3	tres
+198	1	m06
+199	1	m07
+200	1	soy
+201	1	06
+202	1	07
+203	22	

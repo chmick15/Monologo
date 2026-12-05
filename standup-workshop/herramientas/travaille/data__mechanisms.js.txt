@@ -1,0 +1,248 @@
+0	1	El misdirection es el truco de cámara del prestidigitador aplicado a la frase: quien habla dirige la mirada del público hacia un detalle inocente mientras prepara, fuera de campo, el remate de verdad. No es la sorpresa genérica del mecanismo 02: aquí el desvío es el oficio. Hay dos tipos clásicos: el de contexto (la situación que describes induce una suposición equivocada) y el de acción (es el ve
+1	1	La contradicción comprimida. El oxímoron junta dos palabras que no pueden convivir ("silencio ensordecedor", "soledad compartida") y deja que el choque resuma un mundo entero. La paradoja desarrolla esa contradicción en una frase completa con lógica impecable y conclusión imposible. Es un recurso casi infalible cuando la contradicción es real y no solo verbal: el público reconoce su propia vida de
+2	1	Figura retórica clásica convertida en etiqueta cómica: llamar a alguien por lo que lo define ("el que responde a todos", "la LeBron de la oficina") o usar un nombre propio como categoría universal ("no seas el Alberto de la reunión"). La fuerza está en el juicio escondido dentro del apodo: la antonomasia no describe, sentencia. Es la herramienta natural para los personajes recurrentes de tu materi
+3	1	Dos direcciones contrarias sobre el mismo hecho. El eufemismo tiende un velo elegante sobre lo incómodo; el disfemismo elige la palabra más bruta disponible. La comedia vive en la distancia entre el hecho y la palabra elegida: si el lenguaje oficial maquilla demasiado, nombra el hecho entero; si ya es brutal, vístelo de terciopelo. El eufemismo lleva al absurdo declarado es una de las escuelas más
+4	1	Dos hermanas con mala fama. El calambur reúne o separa sílabas para que una frase suene como otra: la palabra se rompe donde no debía y aparece un segundo sentido. La paranomasia acerca dos palabras distintas por el sonido y deja que la mínima diferencia haga el chiste. Tienen fama de juego fácil porque suelen usarse sueltas; bien colocadas (al inicio, en el remate o como cierre de bloque) funcion
+5	1	El one liner es la forma más densa del stand-up: premisa, tensión y remate caben en una respiración. No es un chiste corto: es un chiste donde cada palabra trabaja y ninguna negocia. Su fuerza es la velocidad del golpe; su riesgo, que no hay segunda oportunidad ni contexto que lo sostenga. Stewart Francis, Milton Jones y el one liner anglosajón son la escuela: pilares de la frase, silencio justo, 
+6	1	Toda situación tiene dos (o más) puntos de vista y el chiste oficial suele estar en el más obvio. El reverso cambia el eje: el ladrón que se queja del cliente torpe, el examen que evalúa al profesor, el regalo que opina de quien lo recibe. También funciona dentro de la misma frase: negar la expectativa que acabas de crear. Es un mecanismo hermano del giro y de la paradoja: comparten el principio d
+7	1	Recurso traído del cine (la Llama School lo estudia también en la comedia): la cámara empieza pegada a un detalle inofensivo y, al alejarse, descubre que la escena era otra. En stand-up, la frase describe primero una imagen tranquila y la última parte cambia de escala: aparece el detalle absurdo, escabroso o incómodo que llevaba todo el tiempo en el mismo plano. La risa viene del reencuadre: nada 
+8	1	Recurso de entrevista y de monólogo (la Llama School lo recoge entre las estructuras útiles): tomas algo que acaba de pasar, aceptas su lógica con total seriedad y anuncias el paso siguiente con la seguridad de un jefe de producto. El público ríe porque la predicción es absurda y, a la vez, perfectamente razonable: nadie puede demostrar que no ocurrirá. Es primo del mecanismo 22 (extrapolación): a
+9	1	En lugar de inventar un absurdo desde cero, tomas una regla real (un lema publicitario, una norma, un consejo de tu madre) y la aplicas con más rigor del que nadie se atreve. El público ríe porque la lógica es impecable: la única trampa es la dosis. Es el mecanismo de los análisis de costumbres y de buena parte del humor negro bien construido: la conclusión no la inventas tú, la firma el sistema.
+10	1	Dos herramientas gemelas. La lista funciona por el ritmo: los primeros elementos crean el patrón, el último lo rompe, y el orden de las palabras manda (nunca pongas el mejor remate en medio). El número funciona por autoridad: «mucho tiempo» no es nada, «seis años y cuatro meses» ya es un informe; la precisión inventada es más creíble que la vaguedad real.
+11	1	La hipérbole no miente: destroza la escala. Tomas algo verdadero y pequeño y lo multiplicas hasta que la lógica interna se mantiene pero el tamaño no. La clave es la <strong>coherencia interna</strong>: dentro del mundo exagerado, todo debe funcionar. Steve Kaplan lo describe como el territorio donde el personaje cómico persigue su objetivo con desmesura.
+12	1	El motor del chiste clásico: la preparación hace que el público complete mentalmente un patrón (principio de cierre), y el remate entrega algo distinto pero con sentido. La risa llega cuando el cerebro reencuadra todo lo anterior en un instante. Greg Dean modela este proceso con las "suposiciones" que el público hace al escuchar la preparación.
+13	1	La incongruencia coloca lado a lado dos elementos de universos distintos (un registro solemne con un tema nimio, un objeto cotidiano con un comportamiento humano). El público detecta el choque y ríe para resolverlo. Es la base de casi todos los demás mecanismos: casi cualquier técnica es una forma dirigida de provocar incongruencia.
+14	1	El absurdo no es el caos: es un mundo con reglas distintas aplicadas con rigor. Se establece una premisa imposible ("las paredes escuchan", "el transporte público cobra por pensar") y se deducen todas sus consecuencias con lógica seria. El contraste entre el rigor del método y la locura del punto de partida genera la risa.
+15	1	Construyes un silogismo o una cadena de causas donde cada paso parece sólido pero el punto de partida o el enlace son ilegales. La comicidad viene de la coherencia: el personaje no es tonto, es demasiado lógico con premisas equivocadas. Es el mecanismo central de la "opinión desproporcionada" y del "abogado del diablo".
+16	1	A diferencia de la incongruencia (entre mundos), la contradicción ocurre dentro de una misma persona o sistema: dice una cosa y hace otra, se cree X y demuestra Y. Funciona porque el personaje queda atrapado en su propia trampa. Es el mecanismo favorito para retratar familiares, instituciones y a uno mismo.
+17	1	Es el mecanismo del humor "de costumbres": no inventas nada, solo dices en voz alta algo que el público hacía callado. Su fuerza está en el "¡cómo no lo había pensado!": la sorpresa no viene de la ficción, sino de la nominación. Requiere precisión quirúrgica: si generalizas de más, deja de ser reconocible.
+18	1	No es un "mecanismo" de sorpresa, sino un multiplicador de todos los demás: los detalles concretos ("el aspirador Roomba 606", "las 3:47 de la madrugada") dan autoridad, generan imagen y activan recuerdos del público. La genericidad ("un aparato", "una noche") mata el chiste por falta de carne.
+19	1	La ironía exige un pacto con el público: ambos saben que lo dicho no es literal. Su fuerza está en la precisión: cuanto mejor se finge el entusiasmo, más afilada es la crítica. Es un mecanismo de tono, no de contenido: la misma frase puede ser literal o irónica según el contexto que la rodea.
+20	1	El inverso de la hipérbole. Frente a una catástrofe o una emoción gigante, el narrador responde con lenguaje de nota de la compra. El contraste entre el tamaño del hecho y la frialdad del relato genera la risa, y además retrata un personaje (imperturbable, negado o cínicamente pragmático).
+21	1	El cerebro espera la secuencia tras dos ejemplos (A, A, → A). La regla de tres entrega A, A, B: el tercero debe ser de otra familia pero del mismo tamaño rítmico. Es la estructura de chiste más compacta y enseña mucho sobre economía del lenguaje. Ver el ejercicio completo en el módulo 04.
+22	1	Es el mecanismo generador por excelencia (el "laboratorio" de este módulo lo entrena): parte de una palabra o imagen y permite que la mente encadene conexiones libres. En el texto final, la asociación aparece disimulada: parece un desvío espontáneo del pensamiento, pero está calibrada.
+23	1	La frase "está en un lugar mejor" activa la suposición religiosa (el cielo). El remate reubica el "lugar" en un documento legal y añade una segunda sorpresa gratis: los herederos premiados son los que no preguntan. El desvío es de contexto: el funeral induce el marco equivocado.
+24	1	Prima hermana del doble sentido: aquí el personaje (tú u otro) trata una expresión figurada como si fuera un manual de instrucciones. Funciona especialmente con lenguaje burocrático, publicitario y de cortesía social, que está lleno de frases que literalmente no significan nada.
+25	1	Es la forma más directa de complicidad: confesar una debilidad con precisión técnica. Funciona porque desarma al público y te autoriza a juzgar todo lo demás. Es también un mecanismo delicado: debe ser exacto y digno, nunca una humillación ni una simple pelea de agravios.
+26	1	La fórmula oxímoron ("constante en mi inconstancia") abre el contrato. La paradoja lo desarrolla con un calendario que cumple escrupulosamente la única regla: abandonar a tiempo. El remate burocrático (archivo histórico) mantiene el registro formal hasta el final.
+27	1	«Mi abuela remataba las discusiones con un "en fin" seco. Yo de niño oía "en Fen" y creía que Fen era el sitio adonde iban las conversaciones a morir. De adulto entiendo que no iba mal encaminado: mi familia tiene un Fen particular y se llama grupo de WhatsApp.»
+28	1	Cada epíteto esconde una sentencia: "el del examen repetido" cuenta un historial, "la que apaga las velas ajenas" delata una conducta, "el que vuelve a las diez" firma un veredicto. El remate sube la escala (cargos públicos) para medir el peso de los títulos.
+29	1	Tomas el vocabulario y las reglas de un mundo (el deporte, el derecho, la biología) y los aplicas literalmente a otro (una relación, un trabajo, el uso del móvil). La analogía revela verdades ocultas del tema porque obliga a describirlo con otras palabras.
+30	1	La repetición funciona por reconocimiento: la primera vez establece el patrón, las siguientes lo pagan. Cuanto más pases de moda la frase, más fuerte vuelve. Es también la base del callback (módulo 04) y de la "run" (serie de remates sobre lo mismo).
+31	1	A partir de un hecho banal, cada frase añade una consecuencia mayor. La lógica interna sigue funcionando (cada paso se deduce del anterior) pero la magnitud se dispara. Es el motor de los bits narrativos y del ejercicio "La escalada" del módulo 05.
+32	1	En lugar de cambiar el contenido, cambias la estructura: el alumno castiga al profesor, el perro pasea al dueño, el cliente entrevista a la empresa. Basta invertir una relación para que todos los detalles del mundo real se relean de forma nueva.
+33	1	Caza paranomasias en titulares y publicidad (donde ya las usan a diario). Prueba el calambur para bautizar personajes, la tradición del albur. Y recuerda la regla de colocación: al inicio gana atención, en el remate cierra, en medio estorba.
+34	1	Trabajas con palabras polisémicas, homófonas o frases hechas que se pueden tomar literalmente. La preparación activa el significado obvio y el remate activa el segundo. Es un mecanismo compacto y portátil, ideal para etiquetas (tags).
+35	1	El plano inicial (la voz preciosa, el ritual nocturno) es verdadero y nunca se contradice: el reencuadre solo añade información (primera y última página). El remate traduce el ahorro a un idioma doméstico: el argumento como gasto.
+36	1	A diferencia de la incongruencia (dos universos), el contraste opera sobre la misma línea: grande/pequeño, antes/después, lo que prometen/lo que llega, yo a los 20/yo hoy. El público ríe de la distancia medida en un solo golpe.
+37	1	Forzar la incongruencia sin que ninguno de los dos mundos sea reconocible: si el público no conoce los dos universos, no puede medir la distancia entre ellos. Elegir dos cosas raras en lugar de dos cosas conocidas y opuestas.
+38	1	La preparación activa la suposición "contar ovejas = truco de dormir". El remate revela un segundo significado de "contar ovejas" (personas reales, propietarias de ovejas) que convierte el consejo médico en un drama rural.
+39	1	El hecho presente (la lista al móvil) se acepta sin discusión. El futuro anunciado (la nevera social) exagera una sola dimensión: la intimidad doméstica. El remate aporta "pruebas" que confirman la predicción en presente.
+40	1	«Mi frigorífico ya manda la lista de la compra al móvil. El siguiente paso es evidente: la nevera vendrá a las bodas, dará su discurso y llorará en el brindis. Sé lo que digo: mi nevera ya me tacha del plan de semana.»
+41	1	La frase abre con el sueño (premisa seria), introduce la escena minúscula (el bolso, las llaves) y remata reordenando: el arqueólogo existe, solo cambió el yacimiento y los espectadores. Tres actos en una respiración.
+42	1	«En mi familia no se dan nombres: están "el del examen repetido", "la que apaga las velas ajenas" y yo, "el que vuelve a las diez". Ningún cargo público tiene tanta estabilidad: esos títulos no se eligen, se heredan.»
+43	1	Ejercítalo en dos tiempos: tres detalles inocentes reales primero y el cuarto guardado para el final. El mismo reencuadre sirve hacia lo emotivo (la chuta emocional del módulo 16): abre la risa y cierra en silencio.
+44	1	La unidad de medida real (grados) se sustituye por una absurda pero precisa (mantas + un gato negociador). La exageración funciona porque todos han vivido ese frío: solo se ha cambiado el instrumento de medición.
+45	1	Universo A: la tercera edad, con su ritmo lento y sus rituales. Universo B: la gestión frenética de grupos de mensajería. La mezcla funciona porque ambos mundos son reconocibles y ninguno "pertenecería" al otro.
+46	1	El eje cambia de sujeto a mitad de frase: el reclamante es el paquete y el objeto reclamado es el narrador. La escena es la misma, el reparto de papeles está invertido, y el remate se apoya en ese intercambio.
+47	1	Practica los dos tipos: de contexto (cambia la situación que induce la suposición) y de acción (cambia el verbo que lleva la mirada). Estudia el valor del tono serio: la calma del narrador es parte del desvío.
+48	1	\u00abEn el gimnasio dicen que no hay excusas. Ahora entreno los días que estoy enfermo, los días que estoy de viaje y los días que el gimnasio está cerrado: la constancia ya no es un músculo, es una fe.\u00bb
+49	1	«Soy una persona muy constante en mi inconstancia: llevo ocho años abandonando aficiones con puntualidad suiza. Enero es mi mes de gimnasio, febrero mi mes de nostalgia del sofá y marzo, el archivo histórico.»
+50	1	«En mi empresa ya no despiden: "se produce una separación de caminos". Mi separación llegó con caja y escolta. Caminos distintos, horario idéntico de salida, y por lo visto la puerta también era un camino.»
+51	1	Extrae oxímorons de tu vida real (rutinas contradictorias, creencias en disputa) en vez de buscarlos en el diccionario. Prueba la paradoja de tres pasos: regla, cumplimiento exacto, consecuencia imposible.
+52	1	El calambur divide "en fin" en "en Fen" y convierte la muletilla en lugar geográfico ficticio. El remate sostiene la bautizada con un mundo propio: el grupo de WhatsApp como provincia de destino final.
+53	1	La estructura de la comunidad de vecinos (cargos, deuda, debates frívolos) se traslada a la amistad adulta, y cada término iluminado ("cuotas morosas" = respuestas tardías) genera una risa reconocible.
+54	1	Aplícalo a tecnología, normativa y costumbres de oficina o de colegio: cualquier cosa que cambie cada año. Prueba la cadena de tres futuros: el previsible, el absurdo y el que a tu familia ya le pasó.
+55	1	«Mi abuela nos leía cuentos cada noche con una voz preciosa. Años después entendí por qué las historias acababan tan rápido: leía la primera página y la última. El argumento corría de nuestra cuenta.»
+56	1	Cambia el lugar donde escondes la sorpresa: al final de una frase larga, al final de una lista, después de una pausa. Mide si la expectativa es fuerte: si nadie "cae" en la suposición, no hay chiste.
+57	1	El eufemismo oficial ("separación de caminos") se cita con respeto burocrático y después se toma literalmente: la caja, la escolta y la puerta. La literalidad desmonta el velo y exhibe el maquillaje.
+58	1	Traduce el lenguaje institucional a su versión franca (anuncios, manuales, partes médicos). Y al revés: coge un hecho doméstico insignificante y dale tratamiento disfemista de catástrofe nacional.
+59	1	Revelar algo que contradice lo anterior en vez de completarlo: el pullback no desmiente el plano inocente, lo agranda. Si el público siente que le mintieron, el reencuadre se convierte en trampa.
+60	1	Los dos primeros elementos pertenecen a la lista material esperada; el tercero es existencial. La sorpresa funciona porque el tamaño rítmico se mantiene (una frase corta) pero la familia cambia.
+61	1	La lista aquí es implícita (los días no idos) y el número doble (seis años y cuatro meses / nueve) carga la autoridad; el remate nombra el verdadero motor: contar para que no haya sido en vano.
+62	1	Convierte cualquier chiste tuyo en one liner: quédate con el remate y la premisa, corta el camino. Escribe frases que empiecen por una declaración seria y terminen con una evidencia doméstica.
+63	1	Escribe cinco antonomasias de gente de tu entorno (sin nombres reales), elige la que más juicio condensa y escribe una escena de tres líneas donde el apodo haga el trabajo de la presentación.
+64	1	«Mi vecino toca la batería los domingos a las ocho. El primer domingo me levanté. El segundo, puse plantas en la ventana. Hoy, domingo cuatro, toco yo: le di un plástico y ya tenemos un dúo.»
+65	1	Bautiza a los personajes de tus anécdotas con su antonomasia y reescríbelas usándola desde la primera aparición. Prueba la versión inversa: nombres propios empleados como categoría general.
+66	1	Escribe dos versiones de la misma mala noticia: una en lenguaje institucional máximo y otra en lenguaje franco máximo. Remata la escena con la reacción del público que escucha cada versión.
+67	1	«En el funeral de mi tío, mi prima me abrazó y me dijo: "está en un lugar mejor". Le pregunté cuál. "En el testamento", contestó: por lo visto dejó la casa a los sobrinos que no preguntan.»
+68	1	El comportamiento universal (grupos que no mueren) se describe con precisión de museólogo: nadie lo creó, nadie lo mira, todos lo alimentan. La nominación exacta genera el reconocimiento.
+69	1	Escribe tres frases donde la primera mitad induzca una suposición obvia y el remate la reubique en otro ámbito (dinero, burocracia, familia). Subraya la palabra exacta que hace el desvío.
+70	1	La estructura de tres repeticiones con escalada de respuesta: queja, negociación, rendición (y colaboración). La repetición marca el paso del tiempo y convierte una molestia en un bit.
+71	1	La regla real (no hay excusas) se aplica donde suenan sus límites (enfermo, cerrado) y el remate renombra la consecuencia con una palabra que no le correspondía (fe en vez de músculo).
+72	1	Elige tres novedades de tu vida cotidiana y escribe para cada una su "próximo paso" anunciado con seguridad total. El mejor se convierte en remate de un mini bit de treinta segundos.
+73	1	El mensaje (desconexión) contradice el canal (conexión constante). Además hay una contradicción de segundo nivel: ser influencer de la antigüedad digital requiere ser influencer.
+74	1	\u00abLlevo seis años y cuatro meses pagando un gimnasio al que he ido nueve veces. Sí: nueve. Las cuento como alguien que cuenta porque si no lo hace, habrá sido en vano.\u00bb
+75	1	Reescribe una escena tuya desde el punto de vista del objeto, del otro, del testigo silencioso. Prueba el reverso intrafrase: declara algo y niega su premisa en la misma línea.
+76	1	Telegrafiar el desvío: si el setup sonríe antes de tiempo o el remate tarda más de una respiración en llegar, el público ya está en otro sitio y el golpe no encuentra a nadie.
+77	1	El contraste escala la ambición (cambiar el mundo) contra la gestión doméstica mínima (pilas del mando) y añade un detalle de rito (la pausa) que subraya la pequeña victoria.
+78	1	Aplícala mezclando: profesiones antiguas con tecnología moderna; lenguaje legal con comidas; jerga adolescente con gente mayor; ritmo religioso con trámites administrativos.
+79	1	Tres horas y ninguna decisión: la proporción está rota a la baja. El "logro personal" añade una segunda capa: convertir una derrota colectiva en un pequeño éxito individual.
+80	1	El juego de palabras por el juego de palabras: si el chiste se agota en el hallazgo sonoro y no dice nada sobre el mundo, es un acertijo. La segunda frase tiene que opinar.
+81	1	Escribe tres frases que empiecen igual y acaben distinto de lo que dicta el patrón ("Cuando llego a casa, lo primero que hago es… / …ver que nadie más ha hecho la colada").
+82	1	Extrapola: lemas que te repitieron de niño, términos y condiciones, consejos de productividad, normas de convivencia. Pregúntate «¿y si alguien lo cumpliera de verdad?».
+83	1	\u00abFui a reclamar mi paquete perdido. El paquete había reclamado primero: llevaba tres días en la oficina pidiendo que alguien me viniera a buscar a este señor.\u00bb
+84	1	La confesión es concreta (una habilidad inútil y muy reconocible) y se remata con la consecuencia práctica (el saber llega tarde). No hay autocompasión: hay precisión.
+85	1	Invierte el punto de vista (víctima↔responsable), la dirección del tiempo (empezar por el final), el rol (quien enseña, aprende) o la consecuencia (premiar el error).
+86	1	\u00abDe pequeño soñaba con ser arqueólogo. Hoy excavo en mi bolso buscando las llaves mientras la gente me mira: los sueños se cumplen, solo cambia el público.\u00bb
+87	1	«Mi grupo de amigos funciona como una asociación de vecinos: hay junta directiva, hay cuotas morosas y hay un señor que quiere cambiar el nombre de la terraza común.»
+88	1	«Nadie sabe cerrar un grupo de WhatsApp de una fiesta. Existe, funciona, nadie sabe quién lo creó y en dos semanas se convierte en un museo de vídeos que nadie mira.»
+89	1	La hora exacta y el sonido descrito ("margarita industrial") crean una escena visual precisa; el verbo "oficializar" convierte la evasión en un acto administrativo.
+90	1	El razonamiento tiene forma de principio filosófico (la espontaneidad como estrategia) pero se aplica a un campo absurdo (la compra semanal como campo de batalla).
+91	1	Escribe tres listas sobre tus temas con el elemento más fuerte movido a la última posición, y tres frases donde un número exacto sustituya a una cantidad vaga.
+92	1	La primera frase finge admiración. El ejemplo posterior revela la realidad (ruido, cadena infinita) y el remate extiende la "gratitud" hasta el absurdo lógico.
+93	1	«Empecé silenciando un chat. Luego silencié la conversación de la oficina. Después silencié la palabra "reunión". Hoy silencio personas al pasar por la calle.»
+94	1	Confundir eufemismo con mentira: el público sabe lo que pasó; el chiste no consiste en disimular el hecho, sino en exhibir el maquillaje que pusieron encima.
+95	1	Asocia por forma (dos objetos parecidos), por nombre (dos palabras que suenan igual), por hábito (dos rutinas gemelas) o por emoción (dos miedos hermanos).
+96	1	Convierte vaguedades en cifras absurdas pero plausibles. Construye listas de tres a cinco elementos y prueba todos los órdenes: el remate siempre al final.
+97	1	El número tan absurdo que nadie lo cree: la precisión debe ser inventada, no imposible; y la lista con remate en penúltima posición, que es donde se muere.
+98	1	Exagera cantidad, tiempo, tamaño, emoción, protocolo, castigo. Comprueba siempre: ¿qué se rompería si siguiera exagerando? Ese límite absurdo es tu remate.
+99	1	La premisa imposible (mobiliario con tarifas) se desarrolla con vocabulario de negocio ("negocio", "extra", "servicio extendido") que le da consistencia.
+100	1	«Si el mobiliario urbano cobrara por uso, los bancos de parque serían un negocio: pagarías por sentarte y te cobrarían extra por el descanso extendido.»
+101	1	Escribe tres pares de frases que solo se distingan por la frontera de una sílaba o por una letra, y convierte el mejor par en un chiste de dos líneas.
+102	1	La relación esperada (yo exijo, ellos responden) se invierte: el gimnasio actúa como una relación tóxica que solo valora los pagos, no la asistencia.
+103	1	«La reunión duró tres horas. Se tomaron cero decisiones. Uno de los asistentes aprendió a silenciar su micro y ya lo cuenta como un logro personal.»
+104	1	El apodo sin juicio: si el epíteto solo describe ("el de las gafas") no hay antonomasia cómica, hay registro de datos. El epíteto tiene que opinar.
+105	1	Escribe dos escenas con estructura de plano y reencuadre: tres frases serias de descripción y una última que cambie la escala de todo lo anterior.
+106	1	La contradicción solo verbal: "el silencio más ruidoso" suena a chiste pero no cuenta nada. Los contrarios deben describir una verdad reconocible.
+107	1	La expresión ritual ("se ruega") se interpreta como una petición literal y emotiva, y se compara con un escenario donde sí funcionaría la súplica.
+108	1	«Fui a quejarme al gimnasio. El gimnasio me dio la bienvenida, me felicitó por seguir pagando y me propuso un plan de mantenimiento de la cuota.»
+109	1	«Me encanta el correo corporativo. Ayer alguien respondió "¡gracias a todos!" a una cadena de 47 mensajes. Gracias a todos, sí: al spam también.»
+110	1	Confiesa habilidades inútiles, miedos pequeños, hábitos ridículos, contradicciones domésticas. Evita los agravios genéricos ("soy un desastre").
+111	1	Poner el remate en medio: en el one liner, la última palabra es sagrada; si la frase sigue sonando después del golpe, hay una palabra de sobra.
+112	1	Predecir lo que ya existe: si el paso siguiente es real, es una noticia, no un chiste. La predicción debe seguir siendo imposible (por ahora).
+113	1	«Mi médico me dijo que para dormir mejor contara ovejas. Me quedó claro: era la última vez que le contaba mis problemas a un vecino ganadero.»
+114	1	Declara la regla absurda y deduce tres consecuencias serias; aplica lógica empresarial a lo doméstico o física de laboratorio a lo emocional.
+115	1	Cada eslabón agrava el aislamiento digital con lógica impecable, hasta cruzar al mundo físico donde ya no tiene sentido: ahí está el remate.
+116	1	Busca palabras con doble vida (banco, punta, gato, plantilla, soporte, baja, copia) y frases hechas que se puedan tomar al pie de la letra.
+117	1	La asociación salta de "planta de salón" a "compañero de piso exigente": una relación doméstica que comparte rutinas y culpa con la planta.
+118	1	Romper la expectativa con algo que no encaja en absoluto: la sorpresa debe tener lógica a posteriori. Lo aleatorio no hace reír dos veces.
+119	1	«Me compré una planta para el salón por decoro. Ahora es un dependiente: la riego, la giro hacia el sol y me culpo cuando se pone triste.»
+120	1	"Descansar" tiene dos vías: descansar de trabajar y descansar de convivir. El remate activa la segunda y desmonta la nostalgia del padre.
+121	1	Elogia formalmente lo que irrita; agradece lo que molesta como si fuera un privilegio; describe un desastre como una mejora del servicio.
+122	1	Sustituye: "mucho tiempo"→ número exacto; "un amigo" → nombre y oficio; "un sitio" → lugar concreto; "algo raro" → descripción sensorial.
+123	1	El reverso sin inversión real: si el punto de vista nuevo acaba pensando igual que el original, no hay reverso, hay una frase más larga.
+124	1	Extrapolación sin regla previa: si la lógica de partida no es reconocible para el público, el absurdo parece tuyo y deja de ser cómico.
+125	1	«A las 3:47 de la madrugada, mi nevera hizo un ruido de margarita industrial. No la revisé: hay cosas que uno prefiere no oficializar.»
+126	1	Elegir expresiones tan gastadas que el público ya no las percibe: primero hay que reactivar que exista una frase, para luego romperla.
+127	1	Resume un acontecimiento dramático como un trámite; celebra un detalle nimio de un desastre; mide lo importante con unidades de nada.
+128	1	Ir demasiado lejos en la imitación del entusiasmo: si el público no detecta la capa irónica, lees como si te lo creyeras de verdad.
+129	1	Escribe tres oxímorons autobiográficos ("mi X compartida", "mi Y organizada") y desarrolla el mejor en una paradoja de dos frases.
+130	1	«En el aviso ponía "se ruega puntualidad". Se ruega. Nadie ruega. Yo llegaría puntual a una boda si me lo suplicaran de rodillas.»
+131	1	Aplica la lógica de un campo a otro; defiende la conveniencia de lo perjudicial; deduce conclusiones enormes de datos mínimos.
+132	1	Contradecir sin que ninguna de las dos partes sea creíble: la gracia necesita que ambas verdades sean plausibles por separado.
+133	1	Invertir solo el vocabulario sin invertir la estructura: si el poder real no cambia, no hay inversión, hay cambio de palabras.
+134	1	Escribe un "reglamento doméstico" de cinco artículos donde cada norma se justifique con una lógica impecable y disparatada.
+135	1	Observa rituales no escritos: colas, ascensores, saludos, fotos de comida, disculpas por llegar tarde, disculpas por pedir.
+136	1	«En mi casa el invierno se mide en mantas. Hoy hacía una temperatura de "tres mantas y el gato con permiso para quedarse".»
+137	1	Confundir subestimación con indiferencia: el público debe percibir que debajo hay emoción contenida, no ausencia de tema.
+138	1	Romper la lógica en medio del razonamiento: cada paso debe ser defendible por sí solo, aunque el conjunto sea una locura.
+139	1	«Mi padre dice que su generación no necesitaba apps para descansar. Tenía el sofá. Y una esposa que no lo dejaba usarlo.»
+140	1	Romper las reglas del propio mundo absurdo: dentro del universo inventado, todo debe ser coherente, o se cae el efecto.
+141	1	Contradice intenciones con resultados, palabras con hechos, teoría con práctica, discurso público con mensaje privado.
+142	1	Toma un titular de periódico y cuenta la misma noticia como si ocurriera en un pueblo pequeño donde todos se conocen.
+143	1	Toma cinco avisos públicos ("gracias por su comprensión", "llamada grabada por calidad") y complétalos literalmente.
+144	1	Contrastar cosas que no se parecen en nada: los dos polos deben compartir estructura para que la distancia se mida.
+145	1	Repite una frase de cortesía, un error propio, una promesa incumplida o un detalle físico; cambia solo el contexto.
+146	1	Mapea: parejas↔contratos, oficinas↔documentales de naturaleza, familias↔dictaduras benevolentes, apps↔religiones.
+147	1	«Mi abuela tiene 91 años y una colonia de WhatsApp: la administran tres tíos suyos que solo coinciden en bodas.»
+148	1	Exagerar el tema entero en lugar de un rasgo: si todo es enorme, nada lo es. Elige un solo atributo y estíralo.
+149	1	Elige dos normas reales de tu vida y escribe el párrafo del día en que alguien las cumplió al pie de la letra.
+150	1	Usar analogías que el público no puede completar: ambos mundos deben ser de dominio común o el mapa no se lee.
+151	1	Caer en la lástima o en el autoboicot: el autodesprecio cómico exige autoestima; ríete de ti, no te lastimes.
+152	1	Describir el comportamiento sin la postura: sin tu juicio o tu vínculo personal, es un reportaje, no comedia.
+153	1	Escalona por cantidad, por gravedad, por estupidez o por solemnidad; mantén siempre la deducción paso a paso.
+154	1	Contrasta: promesas y resultados, planes y realidad, versiones tuyas en distintos momentos, fotos y espejos.
+155	1	Sustituir un nombre por su rasgo más famoso (o un nombre propio por categoría) para bautizar con juicio.
+156	1	Hacer el tercer elemento demasiado largo: rompe el ritmo y el público pierde el patrón antes del golpe.
+157	1	«Para preparar una mudanza necesitas tres cosas: cajas, cinta y la revelación de que posees demasiado.»
+158	1	Repetir sin variación: cada retorno debe traer información nueva o un giro, si no es pura redundancia.
+159	1	«De adolescente quería cambiar el mundo. Ahora cambio las pilas del mando y lo celebro con una pausa.»
+160	1	Encadenar asociaciones sin regreso al tema: cada desvío debe volver cargado de material, no perderse.
+161	1	Jugar con la frontera de las sílabas o con palabras casi gemelas para que el oído escuche otra frase.
+162	1	«No uso listas de la compra porque la espontaneidad es la única defensa real contra el supermercado.»
+163	1	Escribe un texto de seis frases donde la misma frase aparezca tres veces con significados distintos.
+164	1	Forzar el doble sentido con una palabra que no lo tiene de verdad: si hay que explicarlo, no existe.
+165	1	Literaliza frases de cortesía, avisos legales, eslóganes, horarios comerciales y promesas políticas.
+166	1	Toma tres anécdotas tuyas y cuenta cada una desde el punto de vista del elemento que no tenía voz.
+167	1	Contar primero el plano inocente y abrir el encuadre al final para revelar lo que estaba al lado.
+168	1	Unir dos contrarios en una frase (oxímoron) o seguir una lógica que se muerde la cola (paradoja).
+169	1	Escribe tres frases "Tengo el talento raro de…" y remata cada una con su consecuencia práctica.
+170	1	Acumular detalles sin función: cada especificación debe trabajar para el chiste, no decorarlo.
+171	1	Escribe el "manual de usuario" de un objeto de tu casa como si tuviera conciencia y opiniones.
+172	1	«Predico desconexión digital desde una cuenta que gestiono para predicar desconexión digital.»
+173	1	Toma un problema cotidiano y describe su solución como un plan militar o una misión espacial.
+174	1	Contar el futuro de una tendencia como si ya estuviera firmado y entregar el paso siguiente.
+175	1	Escribe tres observaciones sociales que empiecen por "Nadie admite que…" o "Todos hacemos…".
+176	1	Explica tu trabajo con la metáfora de un ecosistema animal: qué eres tú, qué son los demás.
+177	1	«Tengo un talento raro: sé exactamente cuánto dinero tengo, pero nunca en el momento útil.»
+178	1	Toma un servicio que uses a diario y escribe cómo sería si él te cobrara a ti por usarlo.
+179	1	Saltar dos pasos de golpe: el público debe poder seguir el razonamiento en cada eslabón.
+180	1	Suavizar lo duro hasta el ridículo (eufemismo) o agravarlo hasta lo cómico (disfemismo).
+181	1	Escribe tres retratos de una sola frase: persona + creencia + comportamiento opuesto.
+182	1	Desviar la atención durante el setup para que el remate golpee donde nadie miraba.
+183	1	Tres adjetivos, tres pasos, tres quejas, tres candidatos: rompe siempre el último.
+184	1	Toma tres frases tuyas y reemplaza cada palabra genérica por un detalle concreto.
+185	1	Un salto lateral: de un elemento pasas a otro por sonido, imagen o circunstancia.
+186	1	Una palabra o frase con dos significados válidos; el remate activa el inesperado.
+187	1	Escribe tres pares "yo ideal / yo real" sobre temas distintos de tu inventario.
+188	1	Tomar al pie de la letra lo que todo el mundo entiende por metáfora o cortesía.
+189	1	Comparar dos áreas distintas usando la estructura de una como mapa de la otra.
+190	1	Escribe cinco one liners sobre tu inventario: máximo quince palabras cada uno.
+191	1	Haz una lista de 10 frases hechas y escribe para cada una su versión literal.
+192	1	Sustituir las categorías genéricas por nombres, números y marcas concretas.
+193	1	Toma un hábito pequeño tuyo y escribe su versión extrema en cinco pasos.
+194	1	Describir algo enorme con una calma o precisión ridículamente pequeñas.
+195	1	Cada paso agrava o agranda el anterior de forma lógica pero desmedida.
+196	1	El texto construye una predicción; el remate la rompe por la tangente.
+197	1	Escribe diez "listas de tres" sobre temas distintos de tu inventario.
+198	1	Escribe diez líneas que empiecen con "me compré X por Y. Ahora es Z".
+199	1	Dos afirmaciones o comportamientos incompatibles en el mismo sujeto.
+200	1	Usar precisión numérica y el último puesto de la lista para rematar.
+201	1	Cambiar quién tiene el poder, el papel o la dirección de la acción.
+202	1	Escribe tres "elogios" a cosas de tu vida diaria que te desesperan.
+203	1	Señalar un comportamiento colectivo que todos viven y nadie nombra.
+204	1	Un razonamiento impecable en su forma y desastroso en su contenido.
+205	1	Aceptar una premisa imposible y desarrollarla con total seriedad.
+206	1	Decir lo contrario de lo que se piensa, confiando en que se note.
+207	1	Describe el peor día de trabajo de tu vida con tono de recibo.
+208	1	Ampliar un rasgo real hasta que la desproporción sea visible.
+209	1	Señalar tus propios defectos antes de que lo haga el público.
+210	1	Dos elementos que crean el patrón, un tercero que lo rompe.
+211	1	Contar el chiste desde el punto de vista que nadie eligió.
+212	1	Llevar una lógica verdadera hasta su consecuencia extrema.
+213	1	Dos realidades que no deberían convivir aparecen juntas.
+214	1	Volver a una frase, gesto o idea con un contexto nuevo.
+215	1	Expectativa y sorpresa (ruptura de expectativas)
+216	1	Un chiste completo comprimido en una sola frase.
+217	1	Colocar dos extremos juntos para que se midan.
+218	1	El «qué será lo próximo»
+219	1	Exageración (hipérbole)
+220	1	Reverso (cambio de eje)
+221	1	Calambur y paranomasia
+222	1	Eufemismo y disfemismo
+223	1	Subestimación (litote)
+224	1	Asociación de ideas
+225	1	Oxímoron y paradoja
+226	1	Pullback and reveal
+227	1	Observación social
+228	1	Listas y números
+229	1	Autodesprecio
+230	1	Contradicción
+231	1	Doble sentido
+232	1	Especificidad
+233	1	Extrapolación
+234	1	Incongruencia
+235	1	Regla de tres
+236	1	Falsa lógica
+237	1	Misdirection
+238	1	Antonomasia
+239	1	Literalidad
+240	1	Repetición
+241	1	Contraste
+242	1	Inversión
+243	1	One liner
+244	1	Analogía
+245	1	Escalada
+246	1	Absurdo
+247	1	Ironía

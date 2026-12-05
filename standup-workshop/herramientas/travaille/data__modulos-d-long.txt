@@ -1,0 +1,121 @@
+
+===== [0] =====
+
+      <p>Nihill separa dos cosas que los novatos confunden: <strong>ensayar</strong> (leer y repetir hasta que el texto sale solo) y <strong>ensayar deliberadamente</strong> (repetir apuntando a un fallo concreto identificado). El ensayo deliberado es a la reescritura lo que la segunda pasada a la primera: cada repetición tiene una misión distinta, no es un paseo más por el texto.</p>
+      <p>Sus cuatro principios:</p>
+      <ul class="compact">
+        <li><strong>Ensayo en voz alta y de pie,</strong> siempre: el texto aprendido sentado y por dentro se cae cuando el cuerpo está nervioso.</li>
+        <li><strong>Una misión por pasada:</strong> esta pasada solo cronometra; la siguiente solo marca respiraciones; la otra solo comprueba que cada remate termina antes de la última palabra de la frase.</li>
+        <li><strong>Graba la pasada,</strong> escúchala una vez y anota un solo fallo: el que más veces aparezca. Ese es el objetivo de la siguiente repetición.</li>
+        <li><strong>Ensayo el empalme, no solo el chiste:</strong> los huecos entre bloques son donde el nervio improvisa. Una transición sin ensayar es una invitación al desastre.</li>
+      </ul>
+      <p>Norma de taller: si puedes recitar el texto pero no puedes interrumpirte en el chiste tres y retomarlo en el cuatro, no lo sabes: lo has memorizado. El material dominado sobrevive a las interrupciones (móviles, bromas del público, apagones); el material solo memorizado no.</p>
+
+===== [1] =====
+
+      <div class="table-scroll"><table class="data">
+        <thead><tr><th>Instrumento</th><th>Qué controla</th><th>Prueba rápida</th></tr></thead>
+        <tbody>
+          <tr><td>Voz</td><td>Volumen, tono, registro.</td><td>¿Se te oye al fondo de una sala con ruido?</td></tr>
+          <tr><td>Dicción</td><td>Claridad de cada sílaba.</td><td>Grábate leyendo y verifica que se entiende todo.</td></tr>
+          <tr><td>Respiración</td><td>Sostén de las frases largas y de las pausas.</td><td>¿Te quedas sin aire a mitad de la preparación?</td></tr>
+          <tr><td>Ritmo</td><td>Velocidad y variación.</td><td>¿Tienes un solo tempo o sabes acelerar y frenar?</td></tr>
+          <tr><td>Pausas y silencios</td><td>El tiempo antes y después del remate.</td><td>¿Puntas el remate con aire o lo pisas?</td></tr>
+          <tr><td>Actitud</td><td>El estado emocional que se ve antes que el texto.</td><td>¿Tu cara dice algo antes de que hables?</td></tr>
+          <tr><td>Mirada</td><td>Contacto con zonas del público.</td><td>¿Miras o recitas al aire?</td></tr>
+          <tr><td>Movimiento</td><td>Posición y desplazamiento con propósito.</td><td>¿Te mueves por nervios o por intención?</td></tr>
+          <tr><td>Energía</td><td>La cantidad de "presente" que das.</td><td>¿Parece estreno o ensayo del ensayo?</td></tr>
+        </tbody>
+      </table></div>
+
+===== [2] =====
+
+      <p>Recorre estos doce puntos en cada revisión seria. No todos aplican a todos los textos, pero revísalos todos:</p>
+      <ol class="compact">
+        <li><strong>Primera versión:</strong> ¿guardaste la original antes de tocar nada?</li>
+        <li><strong>Selección de material:</strong> ¿todo lo que hay pertenece a este texto?</li>
+        <li><strong>Palabras innecesarias:</strong> ¿cada palabra trabaja? (ver ejercicio "Eliminar el 30 %")</li>
+        <li><strong>Precisión:</strong> ¿los detalles son específicos o genéricos?</li>
+        <li><strong>Premisa:</strong> ¿la opinión sigue clara y discutible?</li>
+        <li><strong>Expectativa:</strong> ¿la preparación activa la suposición que el remate rompe?</li>
+        <li><strong>Punchlines:</strong> ¿hay una mejor familia de remate? (revisa el chute libre)</li>
+        <li><strong>Tags:</strong> ¿cada remate bueno tiene prolongaciones?</li>
+        <li><strong>Explicaciones:</strong> ¿explicas algún chiste? Bórralo. Siempre.</li>
+        <li><strong>Transiciones:</strong> ¿los puentes son naturales o hay "y entonces"?</li>
+        <li><strong>Callbacks:</strong> ¿hay material anterior que merezca volver?</li>
+        <li><strong>Oralidad:</strong> ¿leído en voz alta suena a persona o a texto?</li>
+      </ol>
+
+===== [3] =====
+
+      <p>El silencio más difícil del stand-up no es el de la sala vacía: es el de la sala riéndose mientras tú tienes la boca cerrada. Tres reglas de gestión:</p>
+      <ul class="compact">
+        <li><strong>No pises la risa:</strong> cuando el público ríe, calla y espera. Pisar la risa (seguir hablando encima) destruye el chiste siguiente y comunica nervios.</li>
+        <li><strong>Risa diferida:</strong> a veces el público tarda un segundo en pillarlo (la comprensión viaja). No precipites la frase siguiente: deja el tiempo de comprensión. Es incómodo; es profesional.</li>
+        <li><strong>La survanne en escena:</strong> si la risa es grande, puedes alargarla con un gesto o una prolongación preparada (módulo 05). Si es pequeña, sigue tu texto sin castigo.</li>
+      </ul>
+      <p>El "tiempo" (timing) no es un talento mágico: es la consecuencia de ensayar con las pausas anotadas. Escribe las pausas en tu guion como si fueran texto, porque lo son.</p>
+
+===== [4] =====
+
+      <p><strong>Control de duración:</strong> el texto hablado a ritmo de escenario suele durar 130–150 palabras por minuto, pero las risas añaden un 20–40 % de tiempo real. Por eso el estimador de esta aplicación es orientativo: mide siempre con cronómetro y con público.</p>
+      <p><strong>Ensayo:</strong> tres niveles: en voz alta solo (dominio del texto), grabado (ajuste de interpretación, módulo 09) y de pie ante alguien (test privado). Si no cabe en el tiempo ensayando en casa, no cabrá en el escenario.</p>
+      <p><strong>Test público:</strong> busca micrófonos abiertos, salas pequeñas, cualquier sitio con gente real. Cada chiste se estrena en el sitio más barato posible: es la norma.</p>
+      <p><strong>Reescritura pos-actuación:</strong> anota justo después (no de memoria al día siguiente): qué funcionó, qué murió, dónde hubo risa donde no esperabas. La sala es tu editor más caro: usa sus notas.</p>
+
+===== [5] =====
+
+      <p>Construye por escalones, sin saltarte ninguno:</p>
+      <ol class="compact">
+        <li><strong>Set de 2 minutos:</strong> un bit pequeño o tres chistes con hilo. Es tu carta de presentación y tu banco de pruebas.</li>
+        <li><strong>Set de 5 minutos:</strong> apertura + dos bits + cierre. Es el formato estándar de los micrófonos abiertos.</li>
+        <li><strong>Set de 10 minutos:</strong> tres o cuatro bloques con callbacks entre ellos. Aquí ya se nota si tienes persona escénica.</li>
+        <li><strong>Estructura de 15 minutos:</strong> el esqueleto: dónde entra cada bit, dónde están los cierres de sección y qué material falta. No hace falta tenerlo todo escrito: hace falta tener el mapa.</li>
+      </ol>
+      <p>Usa la herramienta de abajo para montar cada set: añade piezas, ordénalas y estima la duración.</p>
+
+===== [6] =====
+
+      <ul class="compact">
+        <li><strong>Apertura (primeros 30–60 s):</strong> presentarte, anclar la persona escénica, primer chiste sólido. Nada experimental.</li>
+        <li><strong>Desarrollo:</strong> 2–4 bloques temáticos (bits) conectados con transiciones. Aquí va el material más fuerte, en oleadas: remate, tag, remate.</li>
+        <li><strong>Ritmo:</strong> alterna ritmo (chistes rápidos) y fondo (bits narrativos). Dos bits del mismo tempo seguidos se anulan.</li>
+        <li><strong>Distribución de temas:</strong> no repitas territorio: si dos bits hablan del mismo tema, uno debe mutar de ángulo o esperar otra actuación.</li>
+        <li><strong>Cierre:</strong> el último minuto se ensaya más que el primero. El público recuerda el final. Un callback bien colocado multiplica el cierre.</li>
+      </ul>
+
+===== [7] =====
+
+      <p>Un <strong>set</strong> es una actuación completa con forma: apertura, desarrollo, transiciones, cierre. No es una lista de bits: la diferencia entre una lista de reproducción y un concierto. El error clásico del principiante es ordenar los bits "del mejor al peor", lo que produce una actuación en cuesta abajo que acaba muerta.</p>
+      <p>La regla de construcción: <strong>abre fuerte, no con tu mejor material</strong>. La apertura debe ser un chiste sólido que gane la sala (confianza, no épica). El mejor material va al segundo tercio, donde el público ya está contigo. El cierre se construye con el material que deja mejor sabor, casi siempre apoyado en un callback.</p>
+
+===== [8] =====
+
+      <p>Un texto de stand-up no se lee: se dice. Antes de dar por buena cualquier versión, léela en voz alta (en serio, no por dentro). Donde tropieces, el público tropezará. Los síntomas clásicos de texto no oral:</p>
+      <ul class="compact">
+        <li>Frases que necesitas releer para entenderlas.</li>
+        <li>Subordinadas con más de dos niveles.</li>
+        <li>Palabras que no sabes pronunciar con naturalidad.</li>
+        <li>Remates que aparecen antes de la última palabra de la frase.</li>
+      </ul>
+      <p>La reescritura oral es casi siempre un recorte: lo que sobra para la voz es el 20–40 % de lo que se escribe.</p>
+
+===== [9] =====
+P1 (crono): 2:40 cuando el objetivo era 2:00. Fallo único: me detengo a buscar la palabra exacta en el bloque de la tostadora.\nP2 (respiración): Fallo único: respiro en medio de la escalada, justo antes del remate, y le quito tensión.\nP3 (remates): Fallo único: el remate del aniversario lo suelto junto con la última palabra del setup.\nP4 (grabada/empalmes): Fallo único: la transición WhatsApp→ascensor la digo bajando la voz y se pierde.\nInterrupción: sí, pero perdí la frase «la norma era ley»; la anoto en la biblioteca como frase estrella (módulo 05).
+
+===== [10] =====
+<p>Toma el texto que reescribiste en los ejercicios anteriores y ensáyalo deliberadamente. Haz cuatro pasadas en voz alta y de pie, cada una con una sola misión (cronometraje / respiraciones / remates antes de la última palabra / empalmes), graba la última y anota tras cada pasada: qué misión tenía, qué fallo único detectaste y qué hará la siguiente pasada. Cierra con la prueba de interrupción: recita el chiste tres, párate en el cuatro, retoma. Si no puedes retomar, el material está memorizado, no aprendido.</p>
+
+===== [11] =====
+Texto atascado: el bit de la boda con discurso.\nPeor versión: "En la boda había gente. Comían. Yo hice un discurso. El discurso trataba de los novios. Todos se rieron porque el discurso era gracioso. Fin".\nDefectos reales ampliados: 1) cuento el marco y no la escena (nada ocurre, solo informo); 2) explico el chiste en vez de montarlo; 3) el remate no reencuadra: solo cierra.\nVersión 3: "Hice el discurso de mi hermana. Sobreviví. Mi cuñado también, aunque dejó de llamarme tío: ahora soy «el que improvisa»."
+
+===== [12] =====
+
+      <p>Gene Perret insiste en un principio central de la escritura profesional: el primer borrador es producción de material, y la escritura de verdad empieza en la reescritura. Borrar y recortar no es destruir tu trabajo: es el trabajo.</p>
+      <p>Norma de taller: <strong>no edites el mismo día que escribiste</strong>. La distancia temporal (una noche como mínimo) te permite ver el texto como lo vería el público, que no estuvo en tu cabeza cuando lo escribió.</p>
+
+===== [13] =====
+<p>Toma un texto que tengas atascado (te gusta a medias, no ríe, no lo sueltas). Escríbele LA PEOR VERSIÓN POSIBLE: exagera sus defectos (contexto interminable, explicaciones, clichés, remate anticipado) sin cambiar el tema. Léela en voz alta y ríete. Después responde: ¿qué defecto mío de verdad aparece ampliado en la peor versión? Ese defecto, con nombre, es la reescritura pendiente. Cierra con la versión 3: la buena, escrita justo después de saber qué combatir.</p>
+
+===== [14] =====
+ANTES (52 palabras): "El otro día fui a la tienda del barrio a comprar pan, que es algo que hago con bastante frecuencia, y me encontré con que no había pan, lo cual me pareció una situación bastante curiosa para una tienda que se dedica principalmente a vender pan."\nDESPUÉS (30 palabras): "Fui a la panadería a comprar pan. No había pan. Me pareció curioso, en un establecimiento cuya única idea de negocio es el pan."

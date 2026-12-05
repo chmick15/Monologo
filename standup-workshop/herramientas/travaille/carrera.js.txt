@@ -1,0 +1,118 @@
+0	1	Haz un ejercicio del laboratorio de creatividad de la categoría «Cambios de perspectiva».
+1	1	Caza la frase estrella de uno de tus textos y anótala para callbacks.
+2	1	Tres observaciones sociales que empiecen por «Nadie admite que…».
+3	1	Mecanismo 21: densidad máxima y el remate en la última palabra.
+4	1	c49–c50: estrategias oblicuas o punto de vista extraterrestre.
+5	1	Rellena una ficha completa del banco de chistes a partir de «
+6	1	Amplía un bit tuyo con un tag nuevo y una versión recortada.
+7	1	La que repetiría un espectador a la salida (ejercicio c48).
+8	1	Primero corta lo que no trabaja para el remate (Módulo 08).
+9	1	Ensaya de pie tu último texto, cronometrado en voz alta.
+10	1	Treinta días en la cadena: método Seinfeld consolidado
+11	1	Diez ideas en el banco: la materia prima no se pierde
+12	1	El oído no miente: marca los silencios que funcionan.
+13	1	Cambia el eje: la misma escena, otro punto de vista.
+14	1	Tu primer chiste con premisa, preparación y remate
+15	1	Mecanismo 19: nombrar lo que todos hacen callado.
+16	1	Crea tu primer texto con historial de versiones
+17	1	Escribe 3 one liners (máx. 15 palabras) sobre «
+18	1	Treinta ejercicios trabajados: el músculo crece
+19	1	Tu primer análisis con pastillas estructurales
+20	1	Escribe el reverso de un chiste tuyo sobre «
+21	1	Siete días marcados en la cadena de práctica
+22	1	» y anota dónde te reíste (aunque sea tú).
+23	1	Un texto con 4 o más versiones guardadas
+24	1	» usando las 8 actitudes del Módulo 02.
+25	1	Diez ejercicios con respuesta guardada
+26	1	Termina una ruta de aprendizaje entera
+27	1	Todos los módulos del curso estudiados
+28	1	Marca tu primer módulo como estudiado
+29	1	Premisa, preparación, remate y tags.
+30	1	Un bit desarrollado en tu biblioteca
+31	1	Completa tu primer paso de una ruta
+32	1	Cadena tópico → actitud → premisa.
+33	1	Guarda tu primera idea en el banco
+34	1	Completa tu primera sesión guiada
+35	1	Apertura fuerte, cierre marcado.
+36	1	tu tema pendiente más urgente
+37	1	Exporta tu primer documento
+38	1	Graba 2 minutos contando «
+39	1	Genera 5 premisas sobre «
+40	1	Diez chistes en el banco
+41	1	Tu primera Joke Web
+42	1	Treinta ejercicios
+43	1	» (mecanismo 24).
+44	1	Arsenal de diez
+45	1	Diez ejercicios
+46	1	Ojo de analista
+47	1	Ruta completada
+48	1	Curso completo
+49	1	Primera sesión
+50	1	Primer chiste
+51	1	Primer módulo
+52	1	Medio cartel
+53	1	Primer texto
+54	1	Primera idea
+55	1	Principiante
+56	1	Racha de 30
+57	1	Diez ideas
+58	1	Intermedio
+59	1	Primer PDF
+60	1	Primer bit
+61	1	Racha de 7
+62	1	Reescritor
+63	1	Telarañero
+64	1	analisis-1
+65	1	reescritor
+66	1	use strict
+67	1	En marcha
+68	1	Headliner
+69	1	chiste-10
+70	1	curso-100
+71	1	jokeweb-1
+72	1	Avanzado
+73	1	Open mic
+74	1	Showcase
+75	1	chiste-1
+76	1	modulo-1
+77	1	racha-30
+78	1	ruta-fin
+79	1	sesion-1
+80	1	idea-10
+81	1	racha-7
+82	1	texto-1
+83	1	idea-1
+84	1	ruta-1
+85	1	bit-1
+86	1	ej-10
+87	1	ej-30
+88	1	pdf-1
+89	1	🎙️
+90	1	🏋️
+91	1	🕸️
+92	1	🖨️
+93	1	-S
+94	1	MC
+95	2	».
+96	1	✍️
+97	1	🌋
+98	1	🌟
+99	1	🎓
+100	1	🎤
+101	1	🎪
+102	1	🎬
+103	1	🎯
+104	1	🏁
+105	1	👑
+106	1	💡
+107	1	📚
+108	1	📝
+109	1	🔁
+110	1	🔍
+111	1	🔥
+112	1	😂
+113	1	🤣
+114	1	🧠
+115	1	🧭
+116	1	0
+117	1	

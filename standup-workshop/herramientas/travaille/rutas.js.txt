@@ -1,0 +1,364 @@
+0	1	<p class="page-sub">El mismo taller, cuatro maneras de recorrerlo: por módulo, por objetivo, por hilo temático (los "colores" del método de Pugliese y D\'Agostino) o por necesidad. Cada camino marca hitos verificables: al cerrar un paso, ya tienes algo hecho.</p></header>
+1	1	<p>Cualquier ruta se sostiene sobre lo mismo: no romper la cadena. Marca tus días de práctica (aunque sean los dos minutos de Nihill) en <a href="#/evolucion">Mi evolución</a>; la cadena se dibuja sola.</p>
+2	1	Los recorridos por color del método Pugliese/D\'Agostino aplicados a este taller: cada hilo desarrolla UN eje de punta a punta, sin mezclar conceptos.
+3	1	<li>Un paso se cierra cuando su <strong>hito es verificable</strong> (un documento, una grabación, una fecha), no cuando "te lo sientes".</li>
+4	1	<p class="muted">Puedes seguir varias a la vez: el progreso se actualiza aquí y cada camino tiene su propia sección en el menú lateral.</p>
+5	1	<p class="muted">Este camino no está en tus caminos activos: puedes consultarlo igualmente, o seguirlo para verlo en el men\u00fa.</p>
+6	1	<li>Marca días de práctica en la cadena de <a href="#/evolucion">Mi evolución</a>: la ruta dice hacia dónde; la cadena, cuánto.</li>
+7	1	<header class="page-head"><h2>Camino no encontrado</h2><p class="page-sub"><a href="#/rutas">Volver a los caminos</a></p></header>
+8	1	m14-diario sobre el último set: hechos, no adjetivos. Diagnóstico entre las cuatro causas (material, orden, tiempo de risa, sala).
+9	1	Pega el material en el Analizador. Etiqueta cada frase y lee el diagnóstico: densidad de remates, ratio, callback ausente.
+10	1	El mínimo viable para subirse a un open mic con material propio (método Nihill: historia primero, hábito de dos minutos).
+11	1	Reanaliza el material reparado en el Analizador y compara las métricas con el día 1. Marca el próximo mic en m14-plan.
+12	1	Diagnóstico antes que talento: usa las herramientas para encontrar POR QUÉ un material no ríe, y reparalo con método.
+13	1	En Mis bits: monta el conjunto con apertura fiable + tu bit + cierre preparado, y escribe los puentes entre chistes.
+14	1	Para quien ya recorrió el curso una vez y quiere profundizar por eje, o para quien siente que un solo eje le freina.
+15	1	m08-sketch (mejorar lo establecido) y m08-recorte. Si la causa es la preparación, m08-peor para desbloquear.
+16	1	Solo cuatro: expectativa y sorpresa, exageración, especificidad, regla de tres. Aplica cada uno al tema.
+17	1	El recorrido del curso en 16 semanas, de la materia prima a la historia del stand-up, con hito semanal.
+18	1	Lee las cinco épocas de m22 y haz m22-sinpalabras y m22-dialogo: prueba los ejercicios de los orígenes.
+19	2	m21-tesis y m21-costumbre: convierte tus temas en tesis con bando y elige el calendario de tu material.
+20	1	<li>Los pasos enlazan a módulos y herramientas: puedes saltar dentro del paso sin perder el hilo.</li>
+21	1	Para quien empieza sin prisa y quiere una base sólida: cada semana cierra con algo escrito y revisado.
+22	1	Para quien ya tiene una fecha (o la quiere tener) y necesita priorizar sin abandonar el rigor.
+23	1	<header class="page-head"><p class="page-kicker">Aprender</p><h2>Caminos de aprendizaje</h2>
+24	1	Lee las cinco épocas de m22 y haz uno de sus ejercicios: elige la época que más te alimenta.
+25	1	». Puedes revalidarlo aquí: cada camino guarda su propio progreso para seguir su cronología.
+26	2	\uD83E\uDDBE Nanard: camino añadido. Ya tienes su sección en el menú con todos sus pasos.
+27	1	m16-grabacion: la misma toma, dos actitudes distintas. Compara silencios (m16-silencios).
+28	1	m14-plan (elige el mic y pide turno), m14-diario para después, m14-habito para seguir.
+29	1	m19-protocolo y m19-escucha: graba tu próximo set y haz las tres escuchas con método.
+30	1	<header class="page-head"><p class="page-kicker"><a href="#/rutas">← Caminos</a></p>
+31	1	<p class="rt-next"><button type="button" class="btn btn-sm btn-ghost" data-ir-paso="
+32	1	Dos mecanismos por día sobre tus temas. Cierra con el laboratorio de asociaciones.
+33	1	m04-maquina, m04-chute y m04-regla3. Analiza dos de tus chistes con el Analizador.
+34	1	<section class="section"><h3>La cadena de práctica</h3><div class="section-body">
+35	1	m20-ficha: visionado activo de un especial clásico con ficha, lápiz y preguntas.
+36	1	<p class="muted rt-sum-tit">Sommaire del camino (clic para saltar al paso):</p>
+37	1	<section class="section"><h3>Cómo usar esta ruta</h3><div class="section-body">
+38	1	m10-set5: monta el set ordenando tus bits y textos y cronométralo en voz alta.
+39	3	" aria-valuemin="0" aria-valuemax="100"><div class="rt-bar-in" style="width:
+40	1	Haz m02-mundo y m02-actitudes: premisas desde las ocho actitudes básicas.
+41	1	m15-beat y m15-dieta sobre los remates débiles detectados en el día 1.
+42	1	Camino completo: puedes repetirlos como repaso o dejar de seguirlos.
+43	1	Para quien tiene material probado que cae, o un set que ya no crece.
+44	1	<section class="section"><h3>Resumen del camino <span class="chip">
+45	1	m02-actitudes: elige LA actitud que define tu mirada sobre el tema.
+46	1	 <span class="chip chip-mod-ok">\u2713 m\u00f3dulo validado</span>
+47	1	m08-tres, m08-recorte y m08-peor. Ensaya deliberado (m08-ensayo).
+48	1	Dos ejercicios históricos hechos y tu genealogía cómica anotada.
+49	1	Pega los chistes, etiqueta setup/remate y revisa el diagnóstico.
+50	1	m14-plan, m14-set5 y m14-habito. Marca tu mic en el calendario.
+51	1	m05-cinco sobre tu tema. Un callback planeado (m05-callbacks).
+52	1	<section class="section rt-activas"><h3>Mis caminos activos (
+53	1	Lee las secciones y haz los ejercicios m01-temas y m01-raye.
+54	1	Tu genealogía cómica escrita y un ejercicio histórico hecho.
+55	1	Sin ningún paso hecho: elige uno y sigue su primera semana.
+56	1	<div class="rt-bar big" role="progressbar" aria-valuenow="
+57	1	Catálogo completo (31 mecanismos) probado sobre tus temas.
+58	1	Primer mic agendado y hábito de los dos minutos instalado.
+59	1	m02-actitudes: las ocho actitudes básicas sobre tus temas.
+60	2	Tres tesis discutibles con tu punto de vista explicitado.
+61	1	<span class="muted">\u00a1Camino completo, bravo!</span>
+62	1	m15-beat y m15-dieta; m16-grabacion para comparar tomas.
+63	1	Chistes completos con las dos direcciones de escritura.
+64	2	<div class="rt-bar" role="progressbar" aria-valuenow="
+65	1	Archivo grabado y diagnosticado con las tres escuchas.
+66	1	Un tema con historia (módulo 14: la historia primero).
+67	1	m01-temas y m01-raye. Elige un solo tema protagonista.
+68	1	m09-actitud, m09-silencios y m09-movimiento. Grábate.
+69	1	Tu persona escénica descrita por dentro y por fuera.
+70	1	\uD83E\uDDBE Nanard: este paso ya está validado en «
+71	1	<div class="grid-cards" id="rt-resto" hidden></div>
+72	1	Inventario de 10–15 temas con su raye identificado.
+73	1	Chistes con ratio y ritmo medidos, no sensaciones.
+74	1	Conexiones guardadas en la biblioteca de material.
+75	1	El mismo bit, una versión más rápida y más limpia.
+76	1	<div class="rt-card-head"><span class="rt-emoji">
+77	1	<span class="muted">Dónde estás, siguiente paso: 
+78	1	Chistes con ritmo medido (~92 bpm de referencia).
+79	1	Correcciones de voz/cuerpo documentadas en vídeo.
+80	1	Mic hecho y diario de mic rellenado el mismo día.
+81	1	Tres chistes completos con setup, remate y tags.
+82	1	Un texto pasado por tres versiones documentadas.
+83	1	Ya les diste pasos: retómalos donde los dejaste.
+84	1	m12-distancia: la actitud frente al tema oscuro.
+85	1	Cinco premisas discutibles con actitud visible.
+86	1	Un video de tu bit y una lista de correcciones.
+87	1	Arco completo de tu primer show de 15 minutos.
+88	1	Tus cuatro mecanismos naturales identificados.
+89	1	Un bit de 2 minutos con transiciones escritas.
+90	1	Una ficha de análisis completa de un especial.
+91	1	m18-arco, m18-opener, m18-bloques, m18-cierre.
+92	1	Hilo verde 4/4 · Tema, tesis y punto de vista
+93	1	Tres versiones comparadas de tu mejor chiste.
+94	1	m06-autorretrato y m06-nosoy (quién no eres).
+95	1	<div class="rt-activa-head"><a href="#/ruta/
+96	1	Protocolos de rescate ensayados en voz alta.
+97	1	m05-cinco, m05-transiciones y m05-callbacks.
+98	1	<p class="muted">\u00a1Camino completo!</p>
+99	1	Semana 1 · Materia prima: tu vida y tu raye
+100	1	m09-actitud, m09-silencios, m09-movimiento.
+101	1	<p class="muted">Siguiente paso: <a href="
+102	1	<p class="rt-hito"><strong>Hito:</strong> 
+103	1	<p class="rt-mod-estado"><span class="chip
+104	1	Persona escénica coherente con tu actitud.
+105	1	 %</span></h3><div class="section-body">
+106	1	<div class="nb-actions rt-head-actions">
+107	1	Bit de show completo con cierre marcado.
+108	1	Mapa de pastillas del material completo.
+109	1	Semana 15 · Tema, tesis y punto de vista
+110	1	Set de 5 minutos montado y cronometrado.
+111	1	<button type="button" class="btn btn-sm
+112	1	Una grabación con la entrega corregida.
+113	1	Versión nueva con historial conservado.
+114	1	<section class="section rt-grupo"><h3>
+115	1	Bit en 1:45 de texto, ensayado de pie.
+116	2	Camino quitado de tus caminos activos.
+117	1	Hilo naranja 3/3 · Estructura del show
+118	1	Semana 13 · Grabación y autoevaluación
+119	1	<a class="rt-card-link" href="#/ruta/
+120	1	<button type="button" class="rt-check
+121	1	Camino de rescate: material estancado
+122	1	Hilo azul 2/4 · La máquina de chistes
+123	1	Hilo dorado 1/1 · Raíces del stand-up
+124	1	Hilo naranja 2/3 · Profesionalización
+125	1	Semana 11 · Improvisación y desastres
+126	1	1 semana · para cuando nada funciona
+127	1	Camino por hilos temáticos (colores)
+128	1	Días 7–10 · Mecanismos de emergencia
+129	1	Material reparado y fecha de prueba.
+130	1	Semana 14 · Aprender de los maestros
+131	1	Semana 16 · La historia del stand-up
+132	1	Semana 3 · El catálogo de mecanismos
+133	1	">Continuar con el siguiente paso: 
+134	1	Pitch de tu humor en tres formatos.
+135	1	Remates antes de la última palabra.
+136	1	m08-recorte y m08-ensayo (grabado).
+137	1	Día 11 · Chequeo con el Analizador
+138	1	Días 12–16 · El bit de dos minutos
+139	1	Hilo verde 3/4 · Actitud y límites
+140	1	Mapa vivo de mics y hábito diario.
+141	1	Tu actitud dominante identificada.
+142	1	\u2713 Siguiendo (dejar de seguir)
+143	1	m11-siy, m11-tags y m11-desastres.
+144	1	Días 3–4 · Reescritura quirúrgica
+145	1	Hilo verde 2/4 · Persona escénica
+146	1	Hilo violeta 1/3 · Interpretación
+147	1	Premisa de una frase con actitud.
+148	1	Semana 2 · Tu mirada y tu actitud
+149	1	Tu bit interpretado, no recitado.
+150	1	)</h3><div class="section-body">
+151	1	Hilo violeta 3/3 · Improvisación
+152	1	Semana 4 · La máquina de chistes
+153	1	Hilo violeta 2/3 · Voz y cuerpo
+154	1	Manifiesto personal de límites.
+155	1	m04-maquina y m04-retournement.
+156	1	m15-beat, m15-tres y m15-dieta.
+157	1	m17-pitch, m17-mc y m17-evento.
+158	1	 \u00b7 \u00a1camino completo!
+159	1	 rt-seguir" data-seguir-ruta="
+160	1	<span class="chip">Ejercicios 
+161	1	Bit estructurado de 2 minutos.
+162	1	Hilo naranja 1/3 · El circuito
+163	1	Juego con el público ensayado.
+164	1	Semana 5 · Bits y transiciones
+165	1	Camino: primer mic en 30 días
+166	1	Días 17–20 · Recorte y ensayo
+167	1	m06-autorretrato y m06-nosoy.
+168	1	Días 4–6 · Actitud y premisa
+169	1	 Flexible · un hilo por vez
+170	1	Hilo azul 4/4 · Reescritura
+171	1	Hilo verde 1/4 · La actitud
+172	1	Semana 6 · Persona escénica
+173	1	m16-cuerpo y m16-grabacion.
+174	1	<div class="card rt-card">
+175	1	<div class="rt-paso-body">
+176	1	<p class="rt-paso-kicker">
+177	1	Cuatro chistes candidatos.
+178	1	Día 7 · Reordenar y volver
+179	1	Días 21–23 · Monta el show
+180	1	Hilo azul 1/4 · Mecanismos
+181	1	16 semanas · 3–5 h/semana
+182	1	Días 1–3 · Temas con raye
+183	3	Hilo naranja · La carrera
+184	1	Semana 8 · Interpretación
+185	1	<div class="grid-cards">
+186	1	<div class="rt-sumario">
+187	1	Día 2 · El diario de mic
+188	3	Hilo violeta · La escena
+189	1	Semana 9 · Tu primer set
+190	1	<div class="rt-activa">
+191	1	Semana 10 · Ritmo y voz
+192	1	Semana 12 · El circuito
+193	1	UNA causa identificada.
+194	1	4 semanas · 20 min/día
+195	2	</h3><p class="muted">
+196	1	<div class="rt-lista">
+197	1	Marcar paso completado
+198	1	Semana 7 · Reescritura
+199	1	m11-siy y m11-publico.
+200	1	</ul></div></section>
+201	1	<a class="rt-sum-chip
+202	1	Hilo azul 3/4 · Ritmo
+203	4	Hilo azul · El chiste
+204	1	m14-red y m14-habito.
+205	1	 \u2192</button></p>
+206	1	+ Seguir este camino
+207	1	<p class="page-sub">
+208	1	<ul class="compact">
+209	1	Empezados (a medias)
+210	1	Hilo dorado · Raíces
+211	4	Hilo verde · Actitud
+212	1	m08-tres y m08-peor.
+213	1	<div class="rt-paso
+214	1	<span class="chip">
+215	1	Día 1 · Radiografía
+216	1	Días 24–30 · El mic
+217	1	 pasos completados
+218	2	[data-seguir-ruta]
+219	2	 Primera parada: 
+220	1	<p class="muted">
+221	1	Camino desde cero
+222	1	" aria-pressed="
+223	4	</div></section>
+224	1	</p></div></div>
+225	2	data-seguir-ruta
+226	3	%"></div></div>
+227	1	Día 6 · Entrega
+228	1	Paso completado
+229	1	" data-rpaso="
+230	1	" href="#paso-
+231	1	[data-ir-paso]
+232	1	</p></header>
+233	1	</strong></a>
+234	1	<h4><a href="
+235	1	Día 5 · Ritmo
+236	1	 chip-mod-ok
+237	1	">Lecciones 
+238	1	</div></div>
+239	1	Para empezar
+240	1	[data-rpaso]
+241	1	data-ir-paso
+242	1	" id="paso-
+243	10	Herramienta
+244	1	 btn-ghost
+245	1	"><strong>
+246	1	Terminados
+247	1	data-rpaso
+248	1	desde-cero
+249	1	primer-mic
+250	1	use strict
+251	1	 %</span>
+252	1	 pasos · 
+253	2	" title="
+254	1	</a></h4>
+255	2	</button>
+256	1	<div><h3>
+257	1	</a></p>
+258	1	</span> 
+259	3	analisis
+260	1	</em>. 
+261	3	</span>
+262	1	modulo/
+263	1	rescate
+264	6	</div>
+265	26	Módulo
+266	1	\u25CB
+267	2	\u2705
+268	1	camino
+269	1	smooth
+270	1	 <em>
+271	2	 done
+272	1	</h2>
+273	4	click
+274	1	false
+275	1	hilos
+276	1	paso-
+277	1	start
+278	2	 de 
+279	1	-sec
+280	2	</a>
+281	7	</p>
+282	1	<h2>
+283	1	bits
+284	1	true
+285	1	 on
+286	2	<p>
+287	1	h10
+288	1	h11
+289	1	h12
+290	1	h13
+291	1	h14
+292	1	h3b
+293	2	m01
+294	3	m02
+295	3	m03
+296	2	m04
+297	2	m05
+298	2	m06
+299	4	m08
+300	2	m09
+301	1	m10
+302	2	m11
+303	1	m12
+304	4	m14
+305	3	m15
+306	2	m16
+307	1	m17
+308	1	m18
+309	1	m19
+310	1	m20
+311	2	m21
+312	2	m22
+313	1	s10
+314	1	s11
+315	1	s12
+316	1	s13
+317	1	s14
+318	1	s15
+319	1	s16
+320	1	🛠️
+321	7	">
+322	1	#/
+323	1	d1
+324	1	d2
+325	1	d3
+326	1	d4
+327	1	d5
+328	1	d6
+329	1	d7
+330	1	d8
+331	1	h1
+332	1	h2
+333	1	h3
+334	1	h4
+335	1	h5
+336	1	h6
+337	1	h7
+338	1	h8
+339	1	h9
+340	1	r1
+341	1	r2
+342	1	r3
+343	1	r4
+344	1	r5
+345	1	r6
+346	1	s1
+347	1	s2
+348	1	s3
+349	1	s4
+350	1	s5
+351	1	s6
+352	1	s7
+353	1	s8
+354	1	s9
+355	1	🎤
+356	1	🎨
+357	1	🧭
+358	2	 
+359	3	-
+360	2	.
+361	2	/
+362	2	|
+363	19	

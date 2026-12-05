@@ -1,0 +1,150 @@
+0	1	<p class="muted">Las tomas quedan solo en este navegador (IndexedDB): no van en los export .nrd y se borran si limpias los datos del sitio. La prueba real sigue siendo el mic.</p>
+1	1	<p class="page-sub">Elige una pieza del cuaderno, leela en grande, ocultala palabra a palabra y grabate: comparar tomas es tu progreso real.</p></header>
+2	1	<div class="ab-compare"><div><h5>Toma A</h5><select data-ens-aba></select><audio controls class="ensayo-ab-audio" data-ens-aba-audio></audio></div>
+3	1	<p class="muted">Grabaci\u00f3n no disponible en este navegador (o IndexedDB desactivado): lectura y memorizaci\u00f3n funcionan igual.</p>
+4	1	<div class="ensayo-tomas"><h4>Tomas grabadas</h4><div class="ensayo-lista" data-ens-lista><p class="muted">Cargando tomas\u2026</p></div>
+5	1	<p class="muted">Todavia no hay material con contenido. Escribe una idea, un chiste, un bit o un texto en el cuaderno y vuelve aqui.</p>
+6	1	<section class="section ensayo-seccion"><h3>Herramientas de ensayo</h3><div class="section-body" id="ensayo-work"></div></section>
+7	1	<div><h5>Toma B</h5><select data-ens-abb></select><audio controls class="ensayo-ab-audio" data-ens-abb-audio></audio></div></div>
+8	1	<p class="muted">A\u00fan no hay tomas. Graba la primera: l\u00e9elo entero en voz alta, sin parar, aunque te trabes.</p>
+9	1	<span class="ensayo-grabando" data-ens-zona hidden>\uD83D\uDD34 Grabando\u2026 <strong data-ens-tiempo>0:00</strong> 
+10	1	<button type="button" class="btn btn-sm btn-ghost" data-ens-memo>\uD83D\uDE35 Memorizar (ocultar palabras)</button>
+11	1	<p class="muted">Compara A y B: la misma toma y la de hoy. Escucha remates y silencios, no palabras.</p></div>
+12	1	<button type="button" class="btn btn-sm btn-ghost" data-ens-grab>\uD83C\uDF99\uFE0F Grabar una toma</button>
+13	1	<span class="ensayo-grabando" data-ens-zonaov hidden>\uD83D\uDD34 <strong data-ens-tiempoov>0:00</strong> 
+14	1	 reveladas de proposito. Clic en una palabra oculta para revelarla; los remates se ocultan al final.
+15	1	<button type="button" class="btn btn-sm btn-ghost" data-ens-recov>\uD83C\uDF99\uFE0F Grabar</button>
+16	1	<header class="page-head"><p class="page-kicker">Ensayo</p><h2>Aprende tu material de memoria</h2>
+17	1	<button type="button" class="btn btn-sm btn-ghost btn-danger" data-toma-del>Eliminar</button>
+18	1	<button type="button" class="btn btn-sm btn-ghost" data-ens-auto>\u23EC Desfile: off</button>
+19	1	<button type="button" class="btn btn-sm" data-ens-leer>\uD83D\uDCD6 Leer en grande</button>
+20	1	<button type="button" class="btn btn-sm btn-danger" data-ens-pararov>Parar</button></span>
+21	1	<button type="button" class="btn btn-sm btn-danger" data-ens-parar>Parar</button></span>
+22	1	<section class="section"><h3>\uD83C\uDFA4 Pieza a ensayar</h3><div class="section-body">
+23	1	<button type="button" class="btn btn-sm btn-ghost" data-ens-menos>A \u2212</button>
+24	1	<button type="button" class="btn btn-sm btn-ghost" data-toma-ren>Renombrar</button>
+25	1	<button type="button" class="btn btn-sm btn-ghost" data-ens-vel>\u26A1 x1</button>
+26	1	<label>Pieza del cuaderno (textos, bits, chistes e ideas)<select id="ensayo-pick">
+27	1	Toma guardada desde el teleprompter. Esc\u00fachate: ritmo, silencios y remates.
+28	1	<button type="button" class="btn btn-sm" data-ens-cerrar>Cerrar \u2715</button>
+29	1	<p class="muted">No se pudieron leer las tomas (IndexedDB no disponible).</p>
+30	1	<button type="button" class="btn btn-sm btn-ghost" data-ens-mas>A +</button>
+31	2	No se pudo acceder al micr\u00f3fono (permiso denegado o no hay mic).
+32	1	<button type="button" class="btn btn-sm btn-ghost" data-ens-nivel="
+33	1	Toma guardada. Esc\u00fachate: donde te trabes hay que cortar.
+34	1	<p class="ensayo-contador" data-ens-contador></p>
+35	1	\u00bfEliminar esta toma? No se puede recuperar.
+36	1	<p class="muted" id="ensayo-pick-info"></p>
+37	1	<div class="ensayo-texta" data-ens-texta>
+38	1	<div class="ensayo-toma" data-toma="
+39	1	<span class="ensayo-niveles">
+40	1	<div class="ensayo-actions">
+41	1	 palabras \u00b7 <a href="
+42	1	<div class="ensayo-barra">
+43	1	">Abrir en su pagina</a>
+44	1	<audio controls src="
+45	1	<span class="muted">
+46	1	[data-ens-aba-audio]
+47	1	[data-ens-abb-audio]
+48	1	[data-ens-contador]
+49	2	[data-ens-tiempoov]
+50	1	\u23EC Desfile: off
+51	1	Nombre de la toma:
+52	1	\u23F8 Desfile: on
+53	1	 palabras \u00b7 
+54	1	#ensayo-pick-info
+55	1	</select></label>
+56	1	<optgroup label="
+57	2	[data-ens-tiempo]
+58	2	[data-ens-zonaov]
+59	1	 ocultas \u00b7 
+60	1	</div></section>
+61	1	<span class="w">
+62	1	Script de ensayo
+63	1	Texto sin titulo
+64	1	[data-ens-lista]
+65	1	[data-ens-nivel]
+66	1	[data-ens-texta]
+67	1	data-ens-pararov
+68	2	<option value="
+69	1	Idea sin titulo
+70	1	[data-ens-zona]
+71	1	[data-toma-del]
+72	1	[data-toma-ren]
+73	1	data-ens-cerrar
+74	1	Bit sin titulo
+75	1	[data-ens-aba]
+76	1	[data-ens-abb]
+77	1	data-ens-menos
+78	2	data-ens-nivel
+79	1	data-ens-parar
+80	1	data-ens-recov
+81	2	ensayo-lectura
+82	1	<p data-rol="
+83	1	data-ens-auto
+84	1	data-ens-grab
+85	1	data-ens-leer
+86	1	data-ens-memo
+87	1	#ensayo-pick
+88	1	#ensayo-work
+89	1	data-ens-mas
+90	1	data-ens-vel
+91	1	 %</button>
+92	1	</optgroup>
+93	2	[data-toma]
+94	1	"></audio>
+95	8	audio/webm
+96	1	use strict
+97	4	w-revelada
+98	1	#/chistes
+99	1	.w-oculta
+100	2	</option>
+101	1	</strong>
+102	2	Toma del 
+103	2	data-toma
+104	3	recording
+105	3	 \u00b7 
+106	1	 data-on
+107	1	#/texto/
+108	1	<strong>
+109	1	\u26A1 x
+110	1	data-rol
+111	4	w-oculta
+112	1	#/ideas
+113	3	</span>
+114	2	data-on
+115	2	keydown
+116	1	#/bits
+117	4	</div>
+118	2	Chiste
+119	1	Escape
+120	1	Remate
+121	2	button
+122	2	change
+123	2	chiste
+124	1	ensayo
+125	1	Texto
+126	4	click
+127	2	take-
+128	3	texto
+129	2	0:00
+130	1	</p>
+131	1	Idea
+132	2	\n\n
+133	2	idea
+134	1	Bit
+135	2	bit
+136	1	div
+137	2	err
+138	1	s">
+139	4	">
+140	1	.w
+141	1	\n
+142	1	em
+143	2	 
+144	1	"
+145	1	0
+146	1	1
+147	2	:
+148	1	>
+149	28	

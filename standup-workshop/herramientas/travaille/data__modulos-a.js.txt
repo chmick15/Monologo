@@ -1,0 +1,250 @@
+0	1	⏎      <p>Estas actitudes son ángulos a los que puedes recurrir cuando un tema se queda plano. Ninguna es "la buena": son colores de una paleta.</p>⏎      <div class="table-scroll"><table class="data">⏎        <thead><tr><th>Actitud</th><th>Pregunta que la activa</th><th>Microejemplo (original)</th></tr></thead>⏎        <tbody>⏎          <tr><td>Exageración</td><td>¿Y si lo llevara al límite?</td>
+1	1	⏎      <p>El monologuista colombiano Gonzalo Valderrama, en <em>Del Raye a la Rutina</em>, pone nombre a la materia prima más honesta del stand-up: <strong>el raye</strong>. Un raye es la fisura que dejan en la cabeza los dolores cotidianos —la rabia, el desamor, el olvido, la frustración que no se resolvió— esa cosa que te sigue rondando meses después y que ya no puedes contar en una cena porque 
+2	1	⏎      <p>Son cinco niveles distintos y conviene no mezclarlos:</p>⏎      <div class="table-scroll"><table class="data">⏎        <thead><tr><th>Nivel</th><th>Qué es</th><th>Ejemplo</th></tr></thead>⏎        <tbody>⏎          <tr><td><strong>Tema</strong></td><td>El área general de la que hablas.</td><td>«Los grupos de WhatsApp familiares»</td></tr>⏎          <tr><td><strong>Observación</strong></t
+3	1	⏎      <p>La escuela argentina (el método que enseñan Martín Pugliese y Flor D'Agostino en su curso, y que Kristof Micholt recoge en su manual) insiste en una cadena de tres eslabones que este módulo recorre en orden inverso:</p>⏎      <ul class="compact">⏎        <li><strong>Tópico</strong> (el tema que eliges): la materia. Lo más genérico posible al principio: el supermercado, la familia, el tra
+4	1	⏎      <p>La materia prima no se encuentra: se <strong>visita</strong>. Un plan diario breve hace por tu inventario más que una tarde de inspiración al mes, porque el humor es un músculo de mirada, no de talento. El esquema clásico de los cuadernos de humor (ver bibliografía: ejercicios diarios para desarrollar el humor) se adapta así:</p>⏎      <ul class="compact">⏎        <li><strong>5 minutos (
+5	1	⏎      <ul class="compact">⏎        <li><strong>Vergüenzas:</strong> los momentos que jamás cuentas son, estadísticamente, los que más generan risa cuando por fin los cuentas. El público se identifica con el que cae, no con el que gana.</li>⏎        <li><strong>Miedos:</strong> un miedo confesado con honestidad crea complicidad instantánea. Además los miedos vienen con lógica absurda propia: mater
+6	1	Tópico: el supermercado.\nOdio: «Odio las cintas rápidas: son un examen de reflejos que nadie estudió para».\nMe parece raro: «Me parece raro que el pan esté junto al detergente: alguien decidió que el olor a lavavajillas abre el apetito».\nMe molesta: «Me molesta el que deja el carrito a medio pasillo: su mapa mental tiene un solo corredor».\nMe da miedo: «Me da miedo el pescadero: sabe mi nombre
+7	1	⏎      <p>Un ángulo es <strong>la posición concreta desde la que hablas de un tema</strong>: quién eres tú cuando hablas, qué quieres, a quién acusas y qué te propone el tema. Dos cómicos con el mismo tema pero distinto ángulo hacen dos shows distintos.</p>⏎      <p>La diferencia clave: <em>hablar de un tema</em> es informativo; <em>tener una opinión sobre él</em> es cómico. La opinión crea tensió
+8	1	⏎      <p>Un error de principiante es creer que las experiencias personales son «poco interesantes porque solo me pasan a mí». Al revés: cuanto más específico es el detalle, más reconocible resulta para los demás. Nadie se casa con tu cuñado exacto, pero todo el mundo tiene un cuñado.</p>⏎      <p>El mecanismo es: <strong>tú cuentas lo concreto; el público rellena con lo suyo</strong>. Si dices «m
+9	1	⏎      <p>Las frustraciones son minas de oro porque incluyen, gratis, tres cosas: un enemigo (la situación), una emoción (el cabreo) y un objetivo (lo que quieres que pase y no pasa).</p>⏎      <ol class="compact">⏎        <li>Nombra la frustración de forma concreta («el cacharro de la cocina que pita cuando acaba, no cuando quema»).</li>⏎        <li>Formula qué esperabas («pitar = avisar, no cele
+10	1	⏎      <p>Una materia cómica no es «algo gracioso que me pasó». Es cualquier área de tu experiencia sobre la que <strong>tienes una reacción personal</strong>: te saca de quicio, te da vergüenza, te obsesiona, te da miedo, te parece injusto o absurdo. La gracia no está en el hecho en sí, sino en <em>tu relación</em> con el hecho.</p>⏎      <p>Un malentendido en el aeropuerto no es material cómico.
+11	1	⏎      <p>Una contradicción es la distancia entre lo que proyectas y lo que haces. Es material cómico de primer nivel porque el humor vive de la tensión entre dos verdades incompatibles.</p>⏎      <div class="example"><span class="ex-label">Ejemplo desarrollado (original de este curso)</span>Imagen: me presento como una persona minimalista, sin apegos.⏎Realidad: tengo una caja de cables «por si ac
+12	1	⏎      <p>El ángulo más potente casi siempre está en el extremo donde <strong>tú sales mal parado o donde tu opinión es impopular</strong>. Elogiar lo obvio no arriesga nada. Decir «yo soy el problema» o «todos están equivocados y soy yo quien lo ve» compromete al autor, y el público se ríe de quien se compromete.</p>⏎      <p>Esto se vincula con el principio que Steve Kaplan describe en torno al 
+13	1	Premisa: "Compré un robot aspirador para ahorrar tiempo".\n1) Yo: "Compré un robot aspirador para no aspirar. Ahora muevo los muebles para el robot: trabajo para mi empleado".\n2) El otro: "Mi compañera de piso le da nombre, le habla y lo defiende en las discusiones domésticas".\n3) El sistema: "El robot mapea tu casa. Lo que no dice es qué hace con el mapa".\n4) El mundo: "Vivimos en la época en 
+14	1	⏎      <p>«Fui a un restaurante malo» no es nada. «Pedí un risotto que llegó en el mismo plato hondo que el anterior cliente había usado para la sopa, y el camarero lo sabía» empieza a ser algo. El detalle específico hace tres trabajos: crea imagen, da autoridad (parece verdad porque nadie inventa eso) y entrega al público el material visual del que se ríe.</p>⏎      <p>Gene Perret insiste en la i
+15	1	Tema: comprar muebles de montaje.\n1. Exageración: "Los muebles de montaje son el trabajo de fin de carrera de una relación".\n2. Ironía: "Adoro que las instrucciones empiecen con una sonrisa: es el último momento agradable".\n3. Absurdo: "El tornillo sobrante no es un error: es una ofrenda a los dioses del hogar".\n4. Autodesprecio: "Yo termino los muebles con cinco tornillos fuera y mucha dignid
+16	1	<p>Elige UN tópico genérico (el supermercado, las bodas, el trabajo, tu barrio). Escribe ocho premisas, una por cada actitud básica (odio, me parece raro, me molesta, me da miedo, es difícil, es estúpido, me da vergüenza, me incomoda), cada una en una frase con formato «[actitud] + [lo que me pasa con el tópico]». Después: marca las dos que son más TUYAS (las que podrías decir en una cena sin actu
+17	1	Nivel: 10 minutos, con el café de las 8:40, en la nota del móvil titulada "mina".\nInicio fácil: abrir la nota y escribir la primera palabra que me vino hoy. Sin borrar.\nRacha: día hecho = nota abierta, aunque sea una línea. Rota = se reanuda mañana sin letra pequeña.\nNotas de hoy: 1) El ascensor del gimnasio huele a logro. 2) Mi barrio tiene tres panaderías y ninguna abre cuando trabajo. 3) La 
+18	1	<p>Sin buscarles la gracia todavía, lista hasta diez rayes tuyos: cosas que te siguen rondando, frustraciones vivas, desamores, rabias pequeñas que ya deberías haber soltado. Para cada uno anota su edad (cuándo empezó) y si sigue activo. Después elige el más activo y escribe: qué pasó (hechos), cómo reaccionas tú cuando vuelve a pasar (tu patrón), y una primera frase que lo diga en voz alta como l
+19	1	⏎      <p>Una observación dice: «así es el mundo». Un juicio dice: «así <em>debería</em> ser y no lo es». Los chistes con más fuerza combinan los dos: describen algo que todos han visto (empatía) y lo juzgan desde un extremo (sorpresa).</p>⏎      <p>Consejo de taller: después de cada observación, escríbele detrás un «y lo que me molesta es…» o «y me parece perfecto, porque…». La segunda mitad es l
+20	1	<p>Elige tu nivel por defecto (5, 10 o 15 minutos) y a qué hora lo encaja tu día real, no tu día ideal. Escribe la regla de inicio fácil (qué haces exactamente en los primeros 30 segundos: abrir la nota del móvil, el cuaderno, la app) y la regla de racha (qué cuenta como día hecho y qué pasa si lo rompes). Después, hazlo hoy: escribe tus primeras notas de nivel mínimo en el último campo.</p>
+21	1	Asunto: la primera rebanada del pan de molde.\n"Honorable público: durante años, alguien ha cogido la primera rebanada —la que no tiene una cara, la rebanada técnica— y la ha dejado al fondo. Esa persona está entre nosotros. Exijo un registro. La rebanada técnica no es desechable: es la portada del libro. Quien la salta, no respeta el orden ni la asignación del destino".
+22	1	Instituto: estuve a punto de representar "Hamlet" con un cómic de lectura rápida porque nadie había leído la obra, incluido yo.\nConflicto: impostar cultura frente a reconocer la ignorancia en público.\nMejor detalle: el momento en que el profesor me pregunta qué significa "ser o no ser" y digo "es un dilema de transporte".
+23	1	Raye elegido: mi grupo de amigos del barrio organiza planes y los cancela. Edad: 7 años, activísimo.\nPatrón: sigo proponiendo planes y preparándome como si fuera el primero.\nPrimera frase: «Mi plan de sábado lleva siete años en producción. Es el proyecto más ambicioso de mi grupo de amigos y el único que nunca sale.»
+24	1	<p>Recorre tu vida por etapas (infancia, instituto, primera casa, familia, trabajo, viajes, relaciones) y anota en cada una las historias que <em>siempre acaban contando en las cenas</em>. Luego marca las tres que te apetezca trabajar: por qué funcionan, qué detalle es el mejor y cuál es el conflicto.</p>
+25	1	Hecho: mi gimnasio me escribe para felicitarme por "tu racha de 3 visitas".\nOpinión: el marketing del gimnasio mide éxito por culpas evitadas.\nUniversal: todo el mundo ha pagado por un gimnasio a distancia.\nPotencial: alto — hay personaje (el gimnasio como pareja tóxica), escalada y cierre.
+26	1	Situación: me quedó atrapada la camiseta en el probador.\nYo: "Peleé dos minutos con la camiseta como si fuera un pulso legal".\nEl otro (empleado): "Escuché una discusión monólogo-dentro-de-una-prenda y decidí no entrar".\nEl testigo (el probador): "Aquí he visto cosas. Esa camiseta ganó".
+27	1	<p>Escribe una premisa breve. Gírala cambiando el elemento responsable: 1) yo soy el problema, 2) el otro es el problema, 3) el sistema es el problema, 4) nadie es el problema pero el mundo es absurdo, 5) el objeto habla. Cada giro debe poder desarrollarse como chiste distinto.</p>
+28	1	<p>Elige algo trivial (el tamaño de las aceitunas, la música de espera, el orden del equipaje de mano) y escribe un alegato de 6–8 frases defendiéndolo como si fuera una reforma constitucional. Usa lenguaje solemne para un asunto nimio: ese contraste es el motor.</p>
+29	1	<p>Escribe listas rápidas, sin autocensura y sin intentar que sean graciosas. Escribe <strong>hechos concretos</strong>, no categorías. Mal: «discusiones con mi hermano». Bien: «la discusión con mi hermano por quién pagó el último taxi, que lleva 4 años abierta».</p>
+30	1	Un catálogo personal de ángulos: cinco por cada tema trabajado, tu "mundo en una frase", las ocho premisas de actitud sobre un tópico y al menos dos textos argumentales (opinión desproporcionada y abogado del diablo) que ya se pueden empezar a recortar en chistes.
+31	1	<p>Piensa algo que realmente detestas o criticas. Ahora escribe su defensa más entusiasta: haz de abogado del diablo con tal convicción que el público dude un segundo de si lo dices en serio. La comicidad nace de la precisión de los argumentos malvados.</p>
+32	1	Tesis defendida: la rueda de reconocimientos del supermercado (la de la ficha).\n"Si tu ficha dice "disponible" y llega el tercero, no es un error: es una carrera. El que la deja fuera porque se llena de moho lleva años comiendo gratis en mi casa".
+33	1	<p>Elige 3 cosas pequeñas que te provocan una reacción desproporcionada. Para cada una escribe: qué es, qué reacción te provoca, por qué crees que te molesta, y una observación cómica que empiece por «Lo que me vuelve loco de… no es X, es…».</p>
+34	1	1. En mi mundo, "lo gestiono mañana" es un sistema de gestión con trayectoria.\n2. En mi mundo, los planes sociales se cancelan por interno: agotamiento espiritual.\n3. En mi mundo, contestar un mensaje a las 48 horas es un acto de pudor.
+35	1	Una biblioteca inicial con al menos 20–50 ideas personales clasificadas (vergonzosos, absurdos, frustraciones, hábitos, contradicciones, obsesiones y tres historias candidatas a bit). Guarda todo: lo usarás en los módulos 02, 04, 05 y 06.
+36	1	<p>Elige una situación real tuya. Cúbrela tres veces: desde tu punto de vista, desde el del otro implicado y desde el de un testigo absurdo (un objeto de la escena, un animal, un vecino). Mantén los hechos, cambia el discurso.</p>
+37	1	Lee las secciones en orden y haz los ejercicios al llegar a ellos. No intentes escribir chistes todavía: este módulo va de acumular materia, no de pulirla. Un buen chiste futuro empieza casi siempre como una nota fea escrita hoy.
+38	1	<p>Elige un tema de tu inventario. Escríbelo en cinco versiones, cada una respondiendo a una actitud distinta (usa la tabla de actitudes de la teoría). Marca con asterisco la que más se parece a cómo hablas en la vida real.</p>
+39	1	Contradicciones:\n1. Digo que odio las cadenas de WhatsApp y las reenvío.\n2. Me presento espontáneo y llevo el finde planificado en notas.\n3. Predico desconexión digital y sueño con que alguien vea mis historias.
+40	1	Obsesión: la gente que se pone los auriculares para decir "perdón, tienes un momento".\nObservación: ponerte un auricular para hablar es el equivalente adulto de taparte la cara creyendo que así desapareces.
+41	1	<p>Elige cinco notas del ejercicio anterior y, para cada una, completa: qué pasa (hecho), qué opinas tú (punto de vista), a quién más le pasa (dimensión universal) y cuánto podrías contar (potencial).</p>
+42	1	<p>Completa: «En mi mundo, …». Busca una frase que, si un desconocido la oyera, ya supiera cómo escribes y de qué te ríes. Haz cinco intentos y quédate con el que defenderías en una fiesta.</p>
+43	1	Recupera tus temas del módulo 01. Cada ejercicio te pedirá girarlos. No busques "el ángulo correcto": un tema fuerte aguanta cinco, diez, veinte ángulos, y cada uno es un chiste distinto.
+44	1	Adaptación del ejercicio "Ton monde en une phrase" (Standup France, ver bibliografía): condensar tu visión del mundo en una frase humorística que funcione como carta de presentación.
+45	1	Adaptación ampliada del ejercicio publicado por Standup France (ver bibliografía): partir de una premisa y derivar 3–5 enfoques con lógicas distintas.
+46	1	Aprender a encontrar material cómico en tu propia vida y a construir una biblioteca inicial de ideas con potencial de desarrollo.
+47	1	Aplicar la cadena tópico → actitud → premisa del método argentino: un mismo tópico recorrido por las ocho actitudes básicas.
+48	1	Odio: …\nMe parece raro: …\nMe molesta: …\nMe da miedo: …\nEs difícil: …\nEs estúpido: …\nMe da vergüenza: …\nMe incomoda: …
+49	1	Desarrollar una perspectiva propia: pasar de describir la realidad a juzgarla desde un sitio concreto y reconocible.
+50	1	La actitud se escribe desde el cuerpo: si la premisa de vergüenza no te da vergüenza releerla, aún no es la tuya.
+51	1	Un raye con más de dos años de antigüedad es mejor material que uno reciente: tiene capas y tiene obsesión.
+52	1	Identificar los dolores no resueltos que ya tienes encima y elegir el primero a convertir en material.
+53	1	Si un raye duele demasiado para contarlo hoy, anótalo igual: está en la lista y la lista espera.
+54	1	Guarda la lista entera, incluso lo que hoy te parece flojo: dentro de un mes lo verás distinto.
+55	1	Los mejores argumentos en contra son los que citan datos reales con interpretación torticera.
+56	1	Cuanto más pequeña la obsesión, mejor: el despropósito está en la proporción, no en el tema.
+57	1	Tema: …\n1. Exageración: …\n2. Ironía: …\n3. Absurdo: …\n4. Autodesprecio: …\n5. Mala fe: …
+58	1	El personaje del objeto casi siempre es el más gracioso porque no tiene nada que perder.
+59	1	Las historias que ya funciona en cenas son las que el público de un bar aceptará antes.
+60	1	No corrijas las ocho al escribirlas: primero el abanico completo, luego la selección.
+61	1	Tema 1 — hecho / mi opinión / a quién más le pasa / ¿puedo hablar 2 minutos de esto?
+62	1	Producir 50 notas personales clasificadas: la cantera de todo lo que viene después.
+63	1	Si un día no sale nada, escribe por qué no salió: también es dato de materia prima.
+64	1	Contar una situación desde el punto de vista de personajes implicados distintos.
+65	1	Convertir cinco elementos de tu inventario en temas con potencial de desarrollo.
+66	1	Defender una postura contraria a la tuya real: entrenar la mala fe argumental.
+67	1	Diseñar y arrancar tu rutina diaria de notas: 5, 10 o 15 minutos según el día.
+68	1	Explorar por etapas vitales y detectar 3 historias con potencial real de bit.
+69	1	Transformar pequeñas irritaciones en observaciones cómicas con lógica propia.
+70	1	Cuida el final: remata con la consecuencia más ilegal dicha con naturalidad.
+71	1	Prioriza temas sobre los que tengas una emoción real, no solo temas "raros".
+72	1	1) Yo: …\n2) El otro: …\n3) El sistema: …\n4) El mundo: …\n5) El objeto: …
+73	1	No expliques demasiado: una observación cómica da por supuesta la lógica.
+74	1	El ángulo con asterisco te está diciendo algo sobre tu voz (módulo 07).
+75	1	Escribe primero, piensa después. Este ejercicio se puntúa por cantidad.
+76	1	Cada giro cambia quién tiene el poder en la escena: esa es la palanca.
+77	1	La frase debe tener un punto de vista discutible, no solo describirte.
+78	1	Un tema con potencial suele venir con personaje y obstáculo incluidos.
+79	1	¿La primera frase te hace cargo del problema en vez de pedir permiso?
+80	1	Defender una opinión absurda con la seriedad de un asunto de estado.
+81	1	Si te atascas, cambia de década: ¿qué te avergonzaba a los 12 años?
+82	1	¿Cada premisa es discutible (alguien podría llevarle la contraria)?
+83	1	No corrijas los primeros intentos: el objetivo es ver el abanico.
+84	1	Cuanto más nimio el tema y más alto el registro, mejor funciona.
+85	1	Incluye al menos una "medida" concreta (multa, censo, tribunal).
+86	1	Comprobar que un tema aguanta muchas posturas y elegir la tuya.
+87	1	La comedia no nace en el escenario: nace en tu vida cotidiana.
+88	1	Si dos giros suenan iguales, uno de los dos no giró de verdad.
+89	1	Cambia también el vocabulario: cada personaje habla distinto.
+90	1	Las 3 historias con más potencial (conflicto y mejor detalle)
+91	1	¿Las ocho actitudes están presentes y distinguibles entre sí?
+92	1	¿La observación tiene un punto de vista, no solo una queja?
+93	1	La nota se escribe, no se juzga: juzgar es del módulo 02.
+94	1	¿El raye elegido tiene hechos y patrón (no solo emoción)?
+95	1	Dónde buscar: recuerdos, vergüenzas, miedos y obsesiones
+96	1	¿El nivel elegido encaja con tu día real (no el ideal)?
+97	1	¿Hay al menos 5 que te den un poco de vergüenza releer?
+98	1	¿Las cinco versiones suenan a cinco personas distintas?
+99	1	¿Las dos marcadas suenan a ti, no a un cómico genérico?
+100	1	¿Hay conflicto (algo que querer y algo que lo impide)?
+101	1	¿La de testigo absurdo aporta algo que la tuya no ve?
+102	1	¿Cada enfoque podría sostener un chiste por sí solo?
+103	1	¿El registro se mantiene solemne de principio a fin?
+104	1	Anota siempre el mejor detalle: la escena vive ahí.
+105	1	Cualquier tema está gastado. Ningún ángulo lo está.
+106	1	¿Cada tema tiene opinión tuya, no solo descripción?
+107	1	La primera frase (haciéndote cargo, no quejándote)
+108	1	Infancia: …\nInstituto: …\nFamilia: …\nTrabajo: …
+109	1	¿Al menos uno te apetece contarlo en voz alta ya?
+110	1	¿Hay algún argumento que sorprenda por su lógica?
+111	1	El raye: la herida que se convierte en material
+112	1	Si suena a biografía seria, exagérale un grado.
+113	1	Tu rutina diaria: el plan de 5, 10 y 15 minutos
+114	1	Qué / reacción / por qué / observación cómica…
+115	1	¿Puedes señalar un detalle que solo tú sabes?
+116	1	¿Sostienes la postura contraria sin romperla?
+117	1	Tema, observación, opinión, premisa y chiste
+118	1	¿Hay alguno que no habías considerado antes?
+119	1	Las notas de hoy (nivel mínimo ya cumplido)
+120	1	¿Hay al menos seis rayes con edad y estado?
+121	1	¿Al menos una te hace sonreír al releerla?
+122	1	10 situaciones absurdas que te han pasado
+123	1	El chiste desarrollado desde una de ellas
+124	1	¿Hay una propuesta concreta y ridícula?
+125	1	B · Twiste ton angle (gira el enfoque)
+126	1	Regla de inicio fácil y regla de racha
+127	1	¿La regla de racha tolera un día malo?
+128	1	¿Se entiende la obsesión en una frase?
+129	1	¿Son hechos concretos y no categorías?
+130	1	A · Cinco ángulos para un mismo tema
+131	1	La cadena tópico → actitud → premisa
+132	1	1) … (empezó en 20XX, sigue activo)
+133	1	El raye elegido: hechos y tu patrón
+134	1	F · Mi plan diario de materia prima
+135	1	Las ocho premisas (una por actitud)
+136	1	Lo personal que se vuelve universal
+137	1	Mi nivel por defecto y mi hora real
+138	13	Muestra (inventada para este curso)
+139	1	¿Cada versión tiene su propio tono?
+140	1	¿Te define mejor que tu currículum?
+141	1	Premisas desde las ocho actitudes
+142	1	Qué constituye una materia cómica
+143	1	Mirada cómica: encontrar ángulos
+144	1	Yo: …\nEl otro: …\nEl testigo: …
+145	1	¿Podrías abrir un show con ella?
+146	1	C · El detalle que me obsesiona
+147	1	E · La opinión desproporcionada
+148	1	A · Inventario de experiencias
+149	1	Las contradicciones personales
+150	1	Materia prima: encontrar temas
+151	1	¿Hay notas escritas hoy mismo?
+152	1	Las dos más tuyas (y por qué)
+153	1	1. …\n2. …\n3. …\n4. …\n5. …
+154	1	C · El cambio de perspectiva
+155	1	La regla del extremo honesto
+156	1	¿Llegaste a la cifra pedida?
+157	1	B · Cinco temas de sketches
+158	1	Cinco frases "En mi mundo…"
+159	1	De la frustración a la idea
+160	1	Observación frente a juicio
+161	1	D · La mina autobiográfica
+162	1	El repertorio de actitudes
+163	1	La situación en dos líneas
+164	1	10 frustraciones actuales
+165	1	D · Mi mundo en una frase
+166	1	F · El abogado del diablo
+167	1	10 contradicciones tuyas
+168	1	10 recuerdos vergonzosos
+169	1	E · Inventario de rayes
+170	1	Los rayes (con su edad)
+171	1	Qué es un ángulo cómico
+172	1	Exploración por etapas
+173	1	Una frase con tensión…
+174	1	El detalle específico
+175	1	La defensa entusiasta
+176	1	Las tres perspectivas
+177	1	Tema + cinco ángulos
+178	1	m02-desproporcion
+179	1	10 hábitos tuyos
+180	1	Los cinco giros
+181	1	Premisa inicial
+182	1	contradicciones
+183	1	m02-perspectiva
+184	5	Uno por línea…
+185	1	frustraciones
+186	1	m02-actitudes
+187	1	materia-prima
+188	1	mirada-comica
+189	1	m01-detalle
+190	1	m02-abogado
+191	1	vergonzosos
+192	1	El alegato
+193	1	Obsesión 1
+194	1	Obsesión 2
+195	1	Obsesión 3
+196	1	m01-rutina
+197	1	m02-twiste
+198	1	10–15 min
+199	7	15–20 min
+200	2	20–30 min
+201	1	25–35 min
+202	1	30–45 min
+203	1	El tópico
+204	1	m01-temas
+205	1	m02-cinco
+206	1	m02-mundo
+207	1	situacion
+208	1	absurdas
+209	1	m01-mina
+210	1	m01-raye
+211	1	alegato
+212	1	angulos
+213	1	defensa
+214	1	elegido
+215	1	habitos
+216	1	m01-inv
+217	1	premisa
+218	1	15 min
+219	1	Tema 2
+220	1	Tema 3
+221	1	Tema 4
+222	1	Tema 5
+223	1	chiste
+224	1	etapas
+225	1	frases
+226	1	reglas
+227	1	topico
+228	1	frase
+229	1	giros
+230	1	nivel
+231	1	rayes
+232	1	mias
+233	1	ocho
+234	1	top3
+235	1	tres
+236	1	hoy
+237	1	m01
+238	1	m02
+239	1	01
+240	1	02
+241	1	d1
+242	1	d2
+243	1	d3
+244	1	t1
+245	1	t2
+246	1	t3
+247	1	t4
+248	1	t5
+249	19	

@@ -1,0 +1,98 @@
+0	1	Atelier Stand-Up · Application locale d’écriture comique. Tout ton travail est enregistré uniquement dans ton navigateur.
+1	1	Raccourcis : Ctrl/Cmd + K ou / pour chercher · Ctrl + Entrée pour valider les formulaires · Échap pour fermer
+2	1	Cherche dans ton contenu et dans tout le cours (modules, exercices, mécanismes, bibliographie)…
+3	1	Préparation de l’atelier : modules, carnet et outils…
+4	1	Ton texte n’est pas effacé à la fin.
+5	1	Créativité quotidienne
+6	1	Progression générale
+7	1	Minuteur d’écriture
+8	1	Révision et partage
+9	1	Réglages et export
+10	1	ui.timer_terminar
+11	1	DOMContentLoaded
+12	1	idioma-taller-v1
+13	1	ui.ajustes_grupo
+14	1	Mes personnages
+15	1	ui.atajos_ayuda
+16	1	ui.bibliografia
+17	1	ui.estadisticas
+18	1	ui.herramientas
+19	1	ui.timer_pausar
+20	1	Banque d’idées
+21	1	ui.creatividad
+22	1	ui.seguimiento
+23	1	ui.timer_label
+24	1	Bibliographie
+25	1	Mon évolution
+26	1	ui.personajes
+27	1	ui.respuestas
+28	1	ui.timer_nota
+29	1	Comedy Buddy
+30	1	Mes réponses
+31	1	Statistiques
+32	1	ui.buscar_ph
+33	1	ui.evolucion
+34	1	Mes blagues
+35	1	Mon contenu
+36	1	[data-i18n]
+37	1	ui.aprender
+38	1	ui.cuaderno
+39	1	ui.escritos
+40	1	ui.glosario
+41	1	ui.guardado
+42	1	ui.progreso
+43	1	ui.sf_curso
+44	1	Enregistré
+45	1	Mes textes
+46	1	Rechercher
+47	1	Répétition
+48	2	btn-idioma
+49	1	hashchange
+50	1	ui.ajustes
+51	1	ui.caminos
+52	1	ui.chistes
+53	1	ui.jokeweb
+54	1	ui.sf_todo
+55	1	use strict
+56	1	Apprendre
+57	1	Glossaire
+58	1	data-i18n
+59	1	ui.buscar
+60	1	ui.cursos
+61	1	ui.ensayo
+62	1	ui.footer
+63	1	ui.inicio
+64	1	ui.sf_mio
+65	1	ui.splash
+66	1	ui.textos
+67	1	Joke Web
+68	1	Le cours
+69	1	Mes bits
+70	1	Parcours
+71	1	Réglages
+72	1	Terminer
+73	1	ui.buddy
+74	1	ui.ideas
+75	1	Accueil
+76	1	loading
+77	1	ui.bits
+78	1	ui.menu
+79	1	Carnet
+80	1	Outils
+81	1	search
+82	1	string
+83	1	Cours
+84	1	INPUT
+85	1	Pause
+86	1	Suivi
+87	1	click
+88	1	Menu
+89	1	Tout
+90	1	ES
+91	1	FR
+92	6	es
+93	9	fr
+94	8	.
+95	1	c
+96	1	m
+97	1	s
