@@ -79,5 +79,13 @@
    "Transformer trois sujets à toi en thèses discutables et choisir celle qui tient un bit complet.",
    "<p>Liste dix pièces à toi (blagues, bits, idées). Classe chacune : mœurs (fonctionnera pareil dans cinq ans), …"
   ]
+ },
+ "data/mechanisms.js": {
+  "restos": 3,
+  "muestras": [
+   "La structure de trois répétitions avec escalade de réponse : plainte, négociation, reddition (et collaboration…",
+   "À partir d’un fait banal, chaque phrase ajoute une conséquence plus grande. La logique interne continue de fon…",
+   "Choisis trois nouveautés de ta vie quotidienne et écris pour chacune son « prochain pas » annoncé avec une séc…"
+  ]
  }
 }
