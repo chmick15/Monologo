@@ -44,6 +44,19 @@
    " bit(s) encore sans texte : un bit qui ne s’écrit pas ne se répète pas. Convertis-le en texte dans Mes textes."
   ]
  },
+ "rutas.js": {
+  "restos": 22,
+  "muestras": [
+   "Semaine 5 · Bits et transitions",
+   "Un bit de 2 minutes avec des transitions écrites.",
+   "Une vidéo de ton bit et une liste de corrections.",
+   "m10-set5 : monte le set en ordonnant tes bits et textes et chronomètre-le à voix haute.",
+   "Le même bit, une version plus rapide et plus propre.",
+   "Jours 12–16 · Le bit de deux minutes",
+   "Bit structuré de 2 minutes.",
+   "Bit en 1:45 de texte, répété debout."
+  ]
+ },
  "data/modulos-a.js": {
   "restos": 7,
   "muestras": [
