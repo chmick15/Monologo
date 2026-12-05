@@ -12,6 +12,19 @@
    "#/bits"
   ]
  },
+ "notebook.js": {
+  "restos": 327,
+  "muestras": [
+   "estado",
+   "<label class=\"nb-orden\">Trier <select id=\"",
+   "ideas",
+   "chistes",
+   "bits",
+   "<span class=\"muted\">Pas encore d’étiquettes : elles se créent en enregistrant des blagues, bits, idées ou text…",
+   "idea",
+   "chiste"
+  ]
+ },
  "data/modulos-a.js": {
   "restos": 7,
   "muestras": [
