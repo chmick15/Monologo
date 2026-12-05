@@ -1049,6 +1049,13 @@
   }
 
   /* ================= Arranque ================= */
+  function ocultarSplash() {
+    var splash = document.getElementById('splash');
+    if (!splash) return;
+    splash.classList.add('splash-out');
+    setTimeout(function () { if (splash.parentNode) splash.parentNode.removeChild(splash); }, 450);
+  }
+
   function iniciarTaller() {
     initSidebar();
     initTimerWidget();
@@ -1064,11 +1071,7 @@
     route();
     refreshProgress();
     A.refreshTopbarUser();
-    var splash = document.getElementById('splash');
-    if (splash) {
-      splash.classList.add('splash-out');
-      setTimeout(function () { if (splash.parentNode) splash.parentNode.removeChild(splash); }, 450);
-    }
+    ocultarSplash();
     if (window.NANARD && window.NANARD.init) window.NANARD.init();
     if (!STORE.data.tourVisto) showTourNanard();
     else if (!STORE.data.perfil.nombre && !hayContenido() && !STORE.data.perfil.vistoOnboarding) showOnboarding();
@@ -1085,6 +1088,7 @@
   };
 
   function showLock(alAbrir) {
+    ocultarSplash();
     var viejo = document.getElementById('lock');
     if (viejo) viejo.remove();
     var ov = document.createElement('div');
