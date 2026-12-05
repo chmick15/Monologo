@@ -154,6 +154,16 @@
    "texto-1"
   ]
  },
+ "render.js": {
+  "restos": 5,
+  "muestras": [
+   "</strong><div class=\"ejemplo-texto\">",
+   "<div class=\"ex-bloque\"><strong>Étapes</strong><ol class=\"ex-pasos\">",
+   "<div class=\"ex-bloque ex-consejos\"><strong>Conseils</strong>",
+   "<button type=\"button\" class=\"btn\" data-guardar>Enregistrer la réponse</button>",
+   "[data-guardar]"
+  ]
+ },
  "data/modulos-a.js": {
   "restos": 7,
   "muestras": [
