@@ -66,5 +66,18 @@
    "<p>Choisis un bit à toi avec au moins deux scènes. 1) Attribue une zone de la scène à chaque scène et répète l…",
    "Bit choisi · zones scéniques attribuées"
   ]
+ },
+ "data/modulos-g.js": {
+  "restos": 21,
+  "muestras": [
+   "Un ensemble de bits est un catalogue ; un spectacle est un voyage. Ce module est l’architecte.",
+   "\n      <p>Stephen Rosenfield, fondateur de l’American Comedy Institute, insiste sur la différence entre un ens…",
+   "15 min · vérifiées : 12.\\nAtterrissage : entrée de la salle de sport (corps du personnage, sans blague forte).…",
+   "Passer du catalogue de bits au plan d’une heure : ce qui entre, dans quel ordre et pourquoi.",
+   "Mécanisme : exagération.\\nLe maître A emmène la chute vers un objet domestique et coupe net ; le maître B ench…",
+   "\n      <p>Le point de vue, c’est la thèse dite avec ton caractère. Esther Gimeno le pose sans détour (voir bib…",
+   "Transformer trois sujets à toi en thèses discutables et choisir celle qui tient un bit complet.",
+   "<p>Liste dix pièces à toi (blagues, bits, idées). Classe chacune : mœurs (fonctionnera pareil dans cinq ans), …"
+  ]
  }
 }
