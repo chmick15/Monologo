@@ -83,6 +83,19 @@
    "chiste"
   ]
  },
+ "escritos.js": {
+  "restos": 13,
+  "muestras": [
+   "todos",
+   "Bit",
+   "Bits",
+   "#/texto/",
+   "Bit sans titre",
+   "#/bits",
+   "#/chistes",
+   "escritos"
+  ]
+ },
  "data/modulos-a.js": {
   "restos": 7,
   "muestras": [
