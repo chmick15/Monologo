@@ -930,7 +930,7 @@ body.tema-oscuro .timer-note { color: var(--ink-soft); }
 .nivel-nom { flex: 1 1 auto; min-width: 0; }
 .nivel-nom em { color: var(--accent); font-style: normal; font-size: .78rem; }
 
-/* ---------- Mis escritos y Comedy Buddy (Turno 47) ---------- */
+/* ---------- Revisión y compartir y Comedy Buddy (Turno 47) ---------- */
 .esc-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0 12px; }
 .esc-tab { border: 1px solid var(--line); background: var(--bg-card); color: var(--ink-soft); border-radius: 999px; padding: .5rem .75rem; cursor: pointer; font-size: .9rem; }
 .esc-tab.activa { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }

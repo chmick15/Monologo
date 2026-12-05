@@ -19,7 +19,7 @@ var css = fs.readFileSync('styles.css', 'utf8');
 var solo = fs.readFileSync('taller-standup-unsoloarchivo.html', 'utf8');
 
 /* A. M1: visita guiada a dia */
-check('T91-01', 'paso Cuaderno nombra Textos (y escritos) en la jerarquia', app.indexOf('Bits \\u2192 Textos (y escritos)</strong>') !== -1);
+check('T91-01', 'paso Cuaderno nombra Textos en la jerarquia y la vista Revisi\u00f3n y compartir (nombre del Turno 95)', app.indexOf('<strong>Ideas \\u2192 Chistes \\u2192 Bits \\u2192 Textos</strong>') !== -1 && app.indexOf('Revisi\u00f3n y compartir</strong> para verlos y enviarlos todos juntos') !== -1);
 check('T91-02', 'paso Herramientas ya no presenta el editor de textos', app.indexOf('Editor de textos con <strong>repertorios anclados') === -1);
 check('T91-03', 'paso Herramientas apunta al analizador', app.indexOf("link: '#/analisis', ver: 'Abrir el analizador'") !== -1);
 check('T91-04', 'los 8 titulos del tour siguen intactos', ['Bienvenida', 'Aprender', 'Cuaderno', 'Comedy Buddy', 'Herramientas', 'Ensayo', 'Seguimiento', 'Tus datos'].every(function (t) { return app.indexOf("tit: '" + t + "'") !== -1; }));
@@ -40,7 +40,7 @@ check('T91-10', 'skip-link presente (HTML, JS y CSS)', idx.indexOf('<a class="sk
 check('T91-11', 'boton de idioma desactivado con titulo explicativo', idx.indexOf('aria-label="Idioma de los men') !== -1 && idx.indexOf('"Cambiar idioma"') === -1 && idx.indexOf('disabled>FR</button>') !== -1);
 
 /* F. Archivo unico regenerado */
-check('T91-12', 'archivo unico con los cambios del turno 91', solo.indexOf('Bits \\u2192 Textos (y escritos)') !== -1 && solo.indexOf('skip-link') !== -1 && solo.indexOf('search-ayuda') !== -1 && solo.indexOf('Nunca has exportado una copia .nrd') !== -1 && solo.indexOf('disabled>FR</button>') !== -1);
+check('T91-12', 'archivo unico con los cambios del turno 91', solo.indexOf('<strong>Ideas \\u2192 Chistes \\u2192 Bits \\u2192 Textos</strong>') !== -1 && solo.indexOf('skip-link') !== -1 && solo.indexOf('search-ayuda') !== -1 && solo.indexOf('Nunca has exportado una copia .nrd') !== -1 && solo.indexOf('disabled>FR</button>') !== -1);
 
 console.log('\nTurno 91: ' + ok + ' OK, ' + fail + ' fallos');
 process.exit(fail ? 1 : 0);

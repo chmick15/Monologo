@@ -939,7 +939,7 @@ body.tema-oscuro .timer-note { color: var(--ink-soft); }
 .nivel-nom { flex: 1 1 auto; min-width: 0; }
 .nivel-nom em { color: var(--accent); font-style: normal; font-size: .78rem; }
 
-/* ---------- Mis escritos y Comedy Buddy (Turno 47) ---------- */
+/* ---------- Revisión y compartir y Comedy Buddy (Turno 47) ---------- */
 .esc-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0 12px; }
 .esc-tab { border: 1px solid var(--line); background: var(--bg-card); color: var(--ink-soft); border-radius: 999px; padding: .5rem .75rem; cursor: pointer; font-size: .9rem; }
 .esc-tab.activa { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
@@ -2364,7 +2364,7 @@ body.grille-8::after {
           <li><a href="#/chistes" data-nav="chistes">😂 <span data-i18n="ui.chistes">Mis chistes</span></a></li>
           <li><a href="#/bits" data-nav="bits">🎬 <span data-i18n="ui.bits">Mis bits</span></a></li>
           <li><a href="#/textos" data-nav="textos">📝 <span data-i18n="ui.textos">Mis textos</span></a></li>
-          <li><a href="#/escritos" data-nav="escritos">📝 <span data-i18n="ui.escritos">Mis escritos</span></a></li>
+          <li><a href="#/escritos" data-nav="escritos">🗂️ <span data-i18n="ui.escritos">Revisión y compartir</span></a></li>
         </ul>
       </details></li>
       <li><details class="nav-grupo"><summary class="nav-sep" data-i18n="ui.herramientas">Herramientas</summary>
@@ -6908,7 +6908,7 @@ window.GUIA_FR = {
       'ui.ideas': 'Banque d’idées',
       'ui.chistes': 'Mes blagues',
       'ui.bits': 'Mes bits',
-      'ui.escritos': 'Mes écrits',
+      'ui.escritos': 'Révision et partage',
       'ui.buddy': 'Comedy Buddy',
       'ui.herramientas': 'Outils',
       'ui.textos': 'Mes textes',
@@ -12705,7 +12705,7 @@ window.GUIA_FR = {
 
 </script>
 <script>
-/* Mis escritos: vistas puras sobre el cuaderno (textos, bits, chistes).
+/* Revisión y compartir (renombre de la vista transversal del cuaderno): textos, bits y chistes.
    Ninguna copia: cada fila es una referencia viva al elemento original.
    El marcado manual "compartido" vive EN el elemento; la seleccion con
    checkboxes genera un perfil .nrd parcial que Comedy Buddy puede abrir. */
@@ -12771,7 +12771,7 @@ window.GUIA_FR = {
   }
 
   E.render = function (view, actions) {
-    if (window.EXPORTER && actions) window.EXPORTER.mount(actions, { type: 'escritos', titulo: 'Mis escritos' });
+    if (window.EXPORTER && actions) window.EXPORTER.mount(actions, { type: 'escritos', titulo: 'Revisión y compartir' });
     var items = coleccion();
     var tab = E._tab;
     var vis = items.filter(function (it) {
@@ -12810,7 +12810,7 @@ window.GUIA_FR = {
         : 'A\u00fan no hay escritos: crea textos, bits o chistes en el cuaderno.') + '</p>';
 
     view.innerHTML =
-      '<header class="page-head"><p class="page-kicker">Cuaderno</p><h2>Mis escritos</h2>' +
+      '<header class="page-head"><p class="page-kicker">Cuaderno</p><h2>Revisión y compartir</h2>' +
       '<p class="page-sub">Las tres etapas de tus piezas en un solo lugar, agrupadas por tipo de documento. Sin copias: cada fila vive en Mis textos, Mis bits o Mis chistes. Selecciona con las casillas y comparte un .nrd que se abre en Comedy Buddy.</p></header>' +
       '<div class="esc-tabs">' + tabsHTML + '</div>' +
       '<div class="esc-filtros"><input id="esc-buscar" type="search" placeholder="Buscar en mis escritos\u2026" value="' + U.esc(E._filtro) + '"></div>' +
@@ -16282,7 +16282,7 @@ window.RUTAS.push(
       });
       itemsW = itemsW.filter(function (x) { return String(x.texto || '').trim(); });
       if (!itemsW.length) return null;
-      html = cabecera(spec.titulo || 'Mis escritos', itemsW.length + ' piezas del cuaderno (textos, bits y chistes)');
+      html = cabecera(spec.titulo || 'Revisión y compartir', itemsW.length + ' piezas del cuaderno (textos, bits y chistes)');
       html += itemsW.map(function (x) {
         return '<h2>' + UTIL.esc(x.titulo) + '</h2>' +
           '<p class="p-meta">' + x.tipo + ' \u00b7 ' + UTIL.esc(x.estado) + '</p>' +
@@ -16966,7 +16966,7 @@ window.RUTAS.push(
       '<details class="nav-guia-det"><summary>📁 Presentación y sumario del taller</summary>' +
       '<p>Nanard, tu compañero de taller (el del béret caqui), te presentó el taller a tu llegada con su visita guiada; puedes repetirla cuando quieras desde <a href="#/ajustes">Ajustes</a>.</p>' +
       '<div class="nb-actions"><a class="btn btn-ghost" href="#/curso">Hojea los cursos por mi cuenta</a></div>' +
-      '<p class="muted">El taller tiene cuatro partes: <strong>Aprender</strong> (caminos y curso de 22 módulos con lecciones y ejercicios), <strong>Cuaderno</strong> (personas, ideas → chistes → bits → textos y escritos, con etiquetas reutilizables), <strong>Herramientas</strong> (analizador, Joke Web, Comedy Buddy y sala de <strong>Ensayo</strong> con teleprompter) y <strong>Seguimiento</strong> (evolución, estadísticas, carrera). Tus datos se guardan cifrados en este navegador; tu perfil y tu contraseña local se crean al llegar por primera vez o en Ajustes.</p>' +
+      '<p class="muted">El taller tiene cuatro partes: <strong>Aprender</strong> (caminos y curso de 22 módulos con lecciones y ejercicios), <strong>Cuaderno</strong> (personas, ideas → chistes → bits → textos, con etiquetas reutilizables), <strong>Herramientas</strong> (analizador, Joke Web, Comedy Buddy y sala de <strong>Ensayo</strong> con teleprompter) y <strong>Seguimiento</strong> (evolución, estadísticas, carrera). Tus datos se guardan cifrados en este navegador; tu perfil y tu contraseña local se crean al llegar por primera vez o en Ajustes.</p>' +
 
       /* Sumario del taller dentro de la presentacion (sin duplicar seccion) */
       '<dl class="nav-guia-lista">' +
@@ -17794,7 +17794,7 @@ window.RUTAS.push(
   var TOUR_PASOS = [
     { ico: '\uD83D\uDC4B', tit: 'Bienvenida', txt: 'Soy Nanard, tu compa\u00f1ero de taller (el del b\u00e9ret caqui). Todo lo que escribas se queda en este navegador: sin servidores, sin cuentas. Son 8 paradas r\u00e1pidas: navega con Anterior y Siguiente, o entra directo con el bot\u00f3n Abrir.', link: '', ver: '' },
     { ico: '\uD83C\uDFA4', tit: 'Aprender', txt: '<strong>Caminos</strong> con hitos (desde cero, primer mic\u2026), el <strong>curso</strong> de 22 m\u00f3dulos con lecciones, ejercicios y sesiones guiadas (las menciones \u00ab m\u00f3dulo N \u00bb son enlaces clicables), <strong>creatividad diaria</strong> con 73 ejercicios cortos y <strong>glosario</strong> de t\u00e9rminos del stand-up.', link: '#/rutas', ver: 'Abrir Caminos' },
-    { ico: '\uD83D\uDCD3', tit: 'Cuaderno', txt: 'La jerarqu\u00eda de tu material: <strong>Ideas \u2192 Chistes \u2192 Bits \u2192 Textos (y escritos)</strong>, con <strong>personas</strong> (personajes) que narran \u2014 eliges qu\u00e9 rasgos de su personalidad usas \u2014 y <strong>etiquetas reutilizables</strong> que siguen al texto cuando lo editas. Cada nivel se alimenta del anterior.', link: '#/ideas', ver: 'Abrir el cuaderno' },
+    { ico: '\uD83D\uDCD3', tit: 'Cuaderno', txt: 'La jerarqu\u00eda de tu material: <strong>Ideas \u2192 Chistes \u2192 Bits \u2192 Textos</strong> — y <strong>Revisión y compartir</strong> para verlos y enviarlos todos juntos —, con <strong>personas</strong> (personajes) que narran \u2014 eliges qu\u00e9 rasgos de su personalidad usas \u2014 y <strong>etiquetas reutilizables</strong> que siguen al texto cuando lo editas. Cada nivel se alimenta del anterior.', link: '#/ideas', ver: 'Abrir el cuaderno' },
     { ico: '\uD83E\uDD1D', tit: 'Comedy Buddy', txt: 'El taller con un colega: comentas su material en <strong>5 etapas</strong> (Leer \u00b7 Comentar \u00b7 Corregir \u00b7 Verificar \u00b7 Enviar), le mandas un paquete .nrd y, cuando te devuelve el suyo, lo <strong>revisas con diff car\u00e1cter a car\u00e1cter</strong> y decides qu\u00e9 aceptas en tu cuaderno.', link: '#/buddy', ver: 'Abrir Comedy Buddy' },
     { ico: '\uD83D\uDD27', tit: 'Herramientas', txt: '<strong>Analizador</strong> de estructura con pastillas de colores, <strong>Joke Web</strong> (la telara\u00f1a de asociaciones de Sally Holloway) y <strong>Buscar</strong> (Ctrl/Cmd + K) para encontrar cualquier tema. Cada p\u00e1gina se exporta a <strong>PDF</strong> con una maqueta limpia. El editor de textos vive en el Cuaderno.', link: '#/analisis', ver: 'Abrir el analizador' },
     { ico: '\uD83C\uDFA4', tit: 'Ensayo', txt: 'Tu sala de ensayo: <strong>teleprompter</strong> a pantalla completa con velocidad regulable y grabaci\u00f3n directa, <strong>memorizaci\u00f3n</strong> por ocultaci\u00f3n progresiva de palabras (los remates se ocultan al final) y <strong>tomas grabadas</strong> comparables lado a lado. Prueba con cualquier texto del cuaderno.', link: '#/ensayo', ver: 'Abrir Ensayo' },

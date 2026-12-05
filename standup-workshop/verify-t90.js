@@ -39,7 +39,7 @@ check('T90-12', 'la presentacion se pliega en un details antes del tiempo', app.
 check('T90-13', 'el sumario incluye el contenido de la presentacion', app.indexOf('Presentaci\u00f3n y sumario del taller') !== -1 && app.indexOf('nav-guia-lista') !== -1);
 
 /* D. Textos actualizados a la nueva organizacion */
-check('T90-14', 'la presentacion describe Cuaderno con textos y escritos', app.indexOf('bits \u2192 textos y escritos') !== -1);
+check('T90-14', 'la presentacion describe Cuaderno con textos y la vista Revisi\u00f3n y compartir (Turno 95)', app.indexOf('bits \u2192 textos, con etiquetas reutilizables') !== -1);
 check('T90-15', 'Herramientas ya no se anuncia con el editor de textos', app.indexOf('(editor de textos, analizador, Joke Web') === -1);
 check('T90-16', 'el sumario anuncia Herramientas sin Mis textos y con Buddy', app.indexOf('Analizador de textos, Joke Web (telara\u00f1a de Sally Holloway), Comedy Buddy') !== -1);
 

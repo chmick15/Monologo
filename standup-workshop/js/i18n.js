@@ -32,7 +32,7 @@
       'ui.ideas': 'Banque d’idées',
       'ui.chistes': 'Mes blagues',
       'ui.bits': 'Mes bits',
-      'ui.escritos': 'Mes écrits',
+      'ui.escritos': 'Révision et partage',
       'ui.buddy': 'Comedy Buddy',
       'ui.herramientas': 'Outils',
       'ui.textos': 'Mes textes',

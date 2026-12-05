@@ -274,7 +274,7 @@
       });
       itemsW = itemsW.filter(function (x) { return String(x.texto || '').trim(); });
       if (!itemsW.length) return null;
-      html = cabecera(spec.titulo || 'Mis escritos', itemsW.length + ' piezas del cuaderno (textos, bits y chistes)');
+      html = cabecera(spec.titulo || 'Revisión y compartir', itemsW.length + ' piezas del cuaderno (textos, bits y chistes)');
       html += itemsW.map(function (x) {
         return '<h2>' + UTIL.esc(x.titulo) + '</h2>' +
           '<p class="p-meta">' + x.tipo + ' \u00b7 ' + UTIL.esc(x.estado) + '</p>' +
