@@ -108,6 +108,19 @@
    "#filtro-estado"
   ]
  },
+ "jokeweb.js": {
+  "restos": 18,
+  "muestras": [
+   "<form id=\"jw-nueva\" class=\"jw-nueva\"><label class=\"jw-campo\">Sujet de la toile (un sujet qui t’obsède, pas un …",
+   "#jw-nueva",
+   "<button type=\"button\" class=\"btn btn-ghost\" id=\"jw-guardar-tema\">Renommer le sujet</button></div></section>",
+   "<button type=\"button\" class=\"btn btn-ghost btn-sm jw-rama-del\" data-borrar-rama=\"",
+   "<input class=\"in jw-texto\" data-i=\"",
+   "<label class=\"jw-campo\">La blague (ou l’observation pas encore drôle) qui naît du croisement<textarea id=\"jw-c…",
+   "<span class=\"jw-col-btns\"><button type=\"button\" class=\"btn btn-ghost btn-sm\" data-col-idea=\"",
+   "<button type=\"button\" class=\"btn btn-ghost btn-sm\" data-col-borrar=\""
+  ]
+ },
  "progress.js": {
   "restos": 8,
   "muestras": [
