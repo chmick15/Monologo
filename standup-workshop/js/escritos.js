@@ -1,4 +1,4 @@
-/* Mis escritos: vistas puras sobre el cuaderno (textos, bits, chistes).
+/* Revisión y compartir (renombre de la vista transversal del cuaderno): textos, bits y chistes.
    Ninguna copia: cada fila es una referencia viva al elemento original.
    El marcado manual "compartido" vive EN el elemento; la seleccion con
    checkboxes genera un perfil .nrd parcial que Comedy Buddy puede abrir. */
@@ -64,7 +64,7 @@
   }
 
   E.render = function (view, actions) {
-    if (window.EXPORTER && actions) window.EXPORTER.mount(actions, { type: 'escritos', titulo: 'Mis escritos' });
+    if (window.EXPORTER && actions) window.EXPORTER.mount(actions, { type: 'escritos', titulo: 'Revisión y compartir' });
     var items = coleccion();
     var tab = E._tab;
     var vis = items.filter(function (it) {
@@ -103,7 +103,7 @@
         : 'A\u00fan no hay escritos: crea textos, bits o chistes en el cuaderno.') + '</p>';
 
     view.innerHTML =
-      '<header class="page-head"><p class="page-kicker">Cuaderno</p><h2>Mis escritos</h2>' +
+      '<header class="page-head"><p class="page-kicker">Cuaderno</p><h2>Revisión y compartir</h2>' +
       '<p class="page-sub">Las tres etapas de tus piezas en un solo lugar, agrupadas por tipo de documento. Sin copias: cada fila vive en Mis textos, Mis bits o Mis chistes. Selecciona con las casillas y comparte un .nrd que se abre en Comedy Buddy.</p></header>' +
       '<div class="esc-tabs">' + tabsHTML + '</div>' +
       '<div class="esc-filtros"><input id="esc-buscar" type="search" placeholder="Buscar en mis escritos\u2026" value="' + U.esc(E._filtro) + '"></div>' +

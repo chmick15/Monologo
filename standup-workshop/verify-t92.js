@@ -27,7 +27,7 @@ check('T92-03', 'export glosario: agrupa por categoria', exp.indexOf('window.GLO
 check('T92-04', 'export camino: pasos con estado y hito', exp.indexOf("(STORE.data.rutas && STORE.data.rutas[rC.id]) || []") !== -1 && exp.indexOf('pasos completados') !== -1);
 check('T92-05', 'export ensayo: script de la pieza seleccionada (ensayoSel)', exp.indexOf('STORE.data.ensayoSel') !== -1 && exp.indexOf('Script de ensayo') !== -1);
 check('T92-06', 'ensayo exportado conserva Remate/Acting/Nota escenica', exp.indexOf("rol === 'Remate' ? '<strong>'") !== -1 && exp.indexOf("rol === 'Acting' ? '<em>'") !== -1);
-check('T92-07', 'botones montados en escritos, glosario, camino y ensayo', esc.indexOf("type: 'escritos', titulo: 'Mis escritos'") !== -1 && glo.indexOf("type: 'glosario', titulo: 'Glosario del stand-up'") !== -1 && rt.indexOf("type: 'camino', id: r.id, titulo: r.titulo") !== -1 && ens.indexOf("type: 'ensayo', titulo: 'Script de ensayo'") !== -1);
+check('T92-07', 'botones montados en escritos, glosario, camino y ensayo', esc.indexOf("type: 'escritos', titulo: 'Revisi\u00f3n y compartir'") !== -1 && glo.indexOf("type: 'glosario', titulo: 'Glosario del stand-up'") !== -1 && rt.indexOf("type: 'camino', id: r.id, titulo: r.titulo") !== -1 && ens.indexOf("type: 'ensayo', titulo: 'Script de ensayo'") !== -1);
 check('T92-08', 'la ruta ensayo pasa actions y renderSeccion las acepta', app.indexOf('ENSAYO.renderSeccion(view, a, arg);') !== -1 && ens.indexOf('function (viewEl, actionsEl, arg)') !== -1);
 
 /* B. P2: beret en los PDF */
