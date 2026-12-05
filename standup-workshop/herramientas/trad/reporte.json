@@ -1,0 +1,57 @@
+{
+ "data/modulos-a.js": {
+  "restos": 7,
+  "muestras": [
+   "Explorer les étapes de la vie et détecter 3 histoires avec un vrai potentiel de bit.",
+   "Une bibliothèque initiale avec au moins 20 à 50 idées personnelles classées (gênantes, absurdes, frustrations,…",
+   "\n      <p>L’école argentine (la méthode qu’enseignent Martín Pugliese et Flor D’Agostino dans leur cours, et q…",
+   "<p>Choisis UN sujet générique (le supermarché, les mariages, le travail, ton quartier). Écris huit premisses, …",
+   "Haine : …\\nÇa me paraît bizarre : …\\nÇa m’agace : …\\nÇa me fait peur : …\\nC’est difficile : …\\nC’est stupide :…",
+   "chiste",
+   "Sujet : le supermarché.\\nHaine : « Je déteste les files express : c’est un examen de réflexes que personne n’a…"
+  ]
+ },
+ "data/modulos-b.js": {
+  "restos": 13,
+  "muestras": [
+   "construccion-chistes",
+   "storytelling-bits",
+   "Storytelling et construction de bits",
+   "Apprendre à convertir des anecdotes en bits avec structure (contexte, objectif, obstacle, escalade, climax, ch…",
+   "Il te faut du matériau du module 01 et au moins une blague du module 04. Un bit n’est pas « plusieurs blagues …",
+   "Qu’est-ce qu’un bit (et ce qui ne l’est pas)",
+   "\n      <p>Un <strong>bit</strong> est une unité comique développée : un sujet avec premisse, structure narrati…",
+   "L’anatomie du bit"
+  ]
+ },
+ "data/modulos-c.js": {
+  "restos": 3,
+  "muestras": [
+   "Je veux paraître X | En réalité Y\\n(six lignes minimum)",
+   "Je veux paraître indépendant | J’ai besoin qu’on me dise que je le fais bien\\nJe veux être spontané | Je plani…",
+   "Garde-le : une caractéristique récurrente dans différents bits construit une identité."
+  ]
+ },
+ "data/modulos-d.js": {
+  "restos": 18,
+  "muestras": [
+   "Texte bloqué : le bit du mariage avec discours.\\nPire version : « Au mariage il y avait des gens. Ils mangeaie…",
+   "<p>Choisis les trois blagues les plus « intellectuelles » de ton matériel (celles qui demandent une seconde de…",
+   "chistes",
+   "Le silence te paraîtra deux fois plus long qu’il ne l’est : fais confiance à l’enregistrement, pas à ta sensat…",
+   "<p>Choisis un bit à toi. Réponds : qu’est-ce que je ressens vraiment derrière ce sujet ? Puis écris et essaie …",
+   "L’émotion réelle est le ciment du bit : sans elle, ce ne sont que des chutes.",
+   "Un premier travail d’interprétation documenté : attitudes essayées et enregistrées, silences marqués dans ton …",
+   "Ce module est le projet final. Il te faut du matériel de tous les précédents. L’outil d’organisation de set es…"
+  ]
+ },
+ "data/modulos-e.js": {
+  "restos": 4,
+  "muestras": [
+   "chiste",
+   "\n      <p>Tout monologuiste d’humour noir a une blague qui un jour n’est pas sortie. Le silence après une blag…",
+   "respuesta",
+   "\n      <p>Rien de tout cela n’est un genre fermé : les outils de la situation enrichissent le stand-up direct.…"
+  ]
+ }
+}

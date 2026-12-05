@@ -1,0 +1,53 @@
+0	1	<p class="page-sub">Ejercicios cortos para mantener el músculo cómico. Puedes repetirlos tantas veces como quieras: cada respuesta se archiva en tu historial, nunca se pierde.</p></header>
+1	1	<label class="crea-buscar">Buscar <input id="crea-q" type="search" placeholder="tema, palabra del enunciado…" autocomplete="off"></label>
+2	1	<p class="muted">Ningún ejercicio coincide con estos filtros. Prueba a cambiar el estado o a quitar alguno.</p>
+3	1	». Diez minutos bastan para que vuelvas a ver chistes donde antes solo veías problemas.
+4	1	<button type="button" class="btn" data-random>🎲 Ejercicio aleatorio</button>
+5	1	<label>Categoría <select id="filtro-cat"><option value="">Todas</option>
+6	1	<label>Estado <select id="filtro-estado"><option value="">Todos</option>
+7	1	<header class="page-head"><p class="page-kicker">Laboratorio diario</p>
+8	1	<label>Nivel <select id="filtro-nivel"><option value="">Todos</option>
+9	1	 pendiente(s) de hacer. Despliega cada card para hacerlo aquí mismo.
+10	1	<div id="crea-lista" class="exercises"></div>
+11	1	 ejercicios de creatividad por hacer. 
+12	1	<div class="crea-toolbar no-print">
+13	1	<h2>Creatividad diaria</h2>
+14	1	 ejercicio(s) mostrados · 
+15	1	<option value="pendientes"
+16	1	Mi recomendación de hoy: «
+17	1	<option value="favoritos"
+18	1	<option value="hechas"
+19	1	>Pendientes</option>
+20	1	>Favoritos</option>
+21	3	</select></label>
+22	1	>Hechos</option>
+23	2	<option value="
+24	2	#filtro-estado
+25	3	#filtro-nivel
+26	1	[data-random]
+27	1	#crea-lista
+28	3	#filtro-cat
+29	1	Ejercicio: 
+30	1	[data-fkey]
+31	1	Te quedan 
+32	2	pendientes
+33	1	use strict
+34	3	 selected
+35	2	</option>
+36	2	favoritos
+37	1	#crea-q
+38	1	</div>
+39	3	change
+40	2	hechas
+41	1	smooth
+42	1	click
+43	2	flash
+44	1	input
+45	1	muted
+46	1	start
+47	1	NFD
+48	1	ex-
+49	2	">
+50	2	 
+51	1	p
+52	23	

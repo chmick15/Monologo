@@ -1,0 +1,290 @@
+0	1	⏎      <p>Nihill separa dos cosas que los novatos confunden: <strong>ensayar</strong> (leer y repetir hasta que el texto sale solo) y <strong>ensayar deliberadamente</strong> (repetir apuntando a un fallo concreto identificado). El ensayo deliberado es a la reescritura lo que la segunda pasada a la primera: cada repetición tiene una misión distinta, no es un paseo más por el texto.</p>⏎      <p>Su
+1	1	⏎      <div class="table-scroll"><table class="data">⏎        <thead><tr><th>Instrumento</th><th>Qué controla</th><th>Prueba rápida</th></tr></thead>⏎        <tbody>⏎          <tr><td>Voz</td><td>Volumen, tono, registro.</td><td>¿Se te oye al fondo de una sala con ruido?</td></tr>⏎          <tr><td>Dicción</td><td>Claridad de cada sílaba.</td><td>Grábate leyendo y verifica que se entiende todo.</t
+2	1	⏎      <p>Recorre estos doce puntos en cada revisión seria. No todos aplican a todos los textos, pero revísalos todos:</p>⏎      <ol class="compact">⏎        <li><strong>Primera versión:</strong> ¿guardaste la original antes de tocar nada?</li>⏎        <li><strong>Selección de material:</strong> ¿todo lo que hay pertenece a este texto?</li>⏎        <li><strong>Palabras innecesarias:</strong> ¿cada
+3	1	⏎      <p>El silencio más difícil del stand-up no es el de la sala vacía: es el de la sala riéndose mientras tú tienes la boca cerrada. Tres reglas de gestión:</p>⏎      <ul class="compact">⏎        <li><strong>No pises la risa:</strong> cuando el público ríe, calla y espera. Pisar la risa (seguir hablando encima) destruye el chiste siguiente y comunica nervios.</li>⏎        <li><strong>Risa difer
+4	1	⏎      <p><strong>Control de duración:</strong> el texto hablado a ritmo de escenario suele durar 130–150 palabras por minuto, pero las risas añaden un 20–40 % de tiempo real. Por eso el estimador de esta aplicación es orientativo: mide siempre con cronómetro y con público.</p>⏎      <p><strong>Ensayo:</strong> tres niveles: en voz alta solo (dominio del texto), grabado (ajuste de interpretación, 
+5	1	⏎      <p>Construye por escalones, sin saltarte ninguno:</p>⏎      <ol class="compact">⏎        <li><strong>Set de 2 minutos:</strong> un bit pequeño o tres chistes con hilo. Es tu carta de presentación y tu banco de pruebas.</li>⏎        <li><strong>Set de 5 minutos:</strong> apertura + dos bits + cierre. Es el formato estándar de los micrófonos abiertos.</li>⏎        <li><strong>Set de 10 minuto
+6	1	⏎      <ul class="compact">⏎        <li><strong>Apertura (primeros 30–60 s):</strong> presentarte, anclar la persona escénica, primer chiste sólido. Nada experimental.</li>⏎        <li><strong>Desarrollo:</strong> 2–4 bloques temáticos (bits) conectados con transiciones. Aquí va el material más fuerte, en oleadas: remate, tag, remate.</li>⏎        <li><strong>Ritmo:</strong> alterna ritmo (chistes
+7	1	⏎      <p>Un <strong>set</strong> es una actuación completa con forma: apertura, desarrollo, transiciones, cierre. No es una lista de bits: la diferencia entre una lista de reproducción y un concierto. El error clásico del principiante es ordenar los bits "del mejor al peor", lo que produce una actuación en cuesta abajo que acaba muerta.</p>⏎      <p>La regla de construcción: <strong>abre fuerte, 
+8	1	⏎      <p>Un texto de stand-up no se lee: se dice. Antes de dar por buena cualquier versión, léela en voz alta (en serio, no por dentro). Donde tropieces, el público tropezará. Los síntomas clásicos de texto no oral:</p>⏎      <ul class="compact">⏎        <li>Frases que necesitas releer para entenderlas.</li>⏎        <li>Subordinadas con más de dos niveles.</li>⏎        <li>Palabras que no sabes p
+9	1	P1 (crono): 2:40 cuando el objetivo era 2:00. Fallo único: me detengo a buscar la palabra exacta en el bloque de la tostadora.\nP2 (respiración): Fallo único: respiro en medio de la escalada, justo antes del remate, y le quito tensión.\nP3 (remates): Fallo único: el remate del aniversario lo suelto junto con la última palabra del setup.\nP4 (grabada/empalmes): Fallo único: la transición WhatsApp→a
+10	1	<p>Toma el texto que reescribiste en los ejercicios anteriores y ensáyalo deliberadamente. Haz cuatro pasadas en voz alta y de pie, cada una con una sola misión (cronometraje / respiraciones / remates antes de la última palabra / empalmes), graba la última y anota tras cada pasada: qué misión tenía, qué fallo único detectaste y qué hará la siguiente pasada. Cierra con la prueba de interrupción: re
+11	1	Texto atascado: el bit de la boda con discurso.\nPeor versión: "En la boda había gente. Comían. Yo hice un discurso. El discurso trataba de los novios. Todos se rieron porque el discurso era gracioso. Fin".\nDefectos reales ampliados: 1) cuento el marco y no la escena (nada ocurre, solo informo); 2) explico el chiste en vez de montarlo; 3) el remate no reencuadra: solo cierra.\nVersión 3: "Hice el
+12	1	⏎      <p>Gene Perret insiste en un principio central de la escritura profesional: el primer borrador es producción de material, y la escritura de verdad empieza en la reescritura. Borrar y recortar no es destruir tu trabajo: es el trabajo.</p>⏎      <p>Norma de taller: <strong>no edites el mismo día que escribiste</strong>. La distancia temporal (una noche como mínimo) te permite ver el texto com
+13	1	<p>Toma un texto que tengas atascado (te gusta a medias, no ríe, no lo sueltas). Escríbele LA PEOR VERSIÓN POSIBLE: exagera sus defectos (contexto interminable, explicaciones, clichés, remate anticipado) sin cambiar el tema. Léela en voz alta y ríete. Después responde: ¿qué defecto mío de verdad aparece ampliado en la peor versión? Ese defecto, con nombre, es la reescritura pendiente. Cierra con l
+14	1	ANTES (52 palabras): "El otro día fui a la tienda del barrio a comprar pan, que es algo que hago con bastante frecuencia, y me encontré con que no había pan, lo cual me pareció una situación bastante curiosa para una tienda que se dedica principalmente a vender pan."\nDESPUÉS (30 palabras): "Fui a la panadería a comprar pan. No había pan. Me pareció curioso, en un establecimiento cuya única idea d
+15	1	<p>Elige un bit tuyo. Responde: ¿qué siento de verdad detrás de este tema? Después escribe y prueba tres finales distintos: 1) el remate cómico actual, 2) un remate más oscuro o más serio, 3) un final sin punchline: una frase honesta que cierre el tema. Interprétalos y anota qué hace cada versión al público (o a ti, si aún no hay público).</p>
+16	1	Funciona: el personaje de la tostadora (conservar frases exactas).\nNo funciona: el párrafo de contexto del aniversario (me quita 20 segundos sin dar risa).\nSe pierde la atención: en la tercera explicación del chiste del humo (borrar del todo).\nDesarrollo: la escena del vecino llamando al portero merece un act-out.
+17	1	Este módulo se practica de pie, en voz alta, con grabaciones. Necesitarás un teléfono para grabarte y un espejo o cámara. Los ejercicios tienen campos de texto para planificar y anotar, pero el trabajo real es físico. Sé valiente: escucharse es incómodo los primeros tres días y revelador el resto de la vida.
+18	1	<p>Graba el mismo texto en cuatro registros: voz de conversación normal, voz un grado más alta (volumen y energía), voz baja y cercana (confidencia) y voz exagerada (caricatura). Escucha las cuatro y describe: en cuál se entiende mejor, en cuál suenas más tú, cuál es sostenible durante 15 minutos.</p>
+19	1	<p>Elige los tres chistes más "intelectuales" de tu material (los que necesitan un segundo de proceso). Practícalos con una regla: después del remate, <strong>no digas nada hasta contar mentalmente hasta tres</strong>, aunque el silencio te parezca eterno. Grábate y escucha si hubo precipitación.</p>
+20	1	<p>Toma un texto tuyo (o crea uno rápido de 150–200 palabras). Haz tres pasadas separadas: original, primera reescritura (recorte y precisión) y segunda reescritura (remates y ritmo). También puedes usar el editor de <a href="#/textos">Mis textos</a>, cuyo historial conserva cada versión.</p>
+21	1	v1→v2: corté dos frases de contexto, cambié "un aparato antiguo" por "la tostadora de 2007", borré la explicación del chiste del humo.\nv2→v3: cambié el remate final de "fue un desastre" a "apagamos las velas y declaramos el aniversario resuelto"; añadí un tag sobre el detector de humo.
+22	1	<p>Elige un texto breve tuyo (60–90 segundos). Interprétalo (y graba cada versión) con seis actitudes: nerviosismo, indiferencia, arrogancia, vergüenza, enfado, entusiasmo. Después escucha las grabaciones y responde: ¿qué versión suena más a ti? ¿cuál hizo mejor el texto?</p>
+23	1	<p>Elige un texto tuyo "acabado" y somételo a las cuatro preguntas: qué funciona (consérvalo intacto), qué no funciona (modifícalo), dónde se pierde la atención (mide dónde te aburres al releerlo), qué puede eliminarse o desarrollarse. Después escribe la versión mejorada.</p>
+24	1	<p>Interpreta el mismo texto en tres versiones físicas: 1) quieto en un punto, 2) con desplazamientos en cada cambio de tema, 3) con act-outs (encarnar a los personajes). Graba vídeo si puedes y evalúa: ¿en qué versión se entiende mejor la historia? ¿Qué gesto sobra?</p>
+25	1	Este módulo es el proyecto final. Necesitas material de todos los anteriores. La herramienta de organización de set está aquí mismo: añade tus bits, ordénalos y estima duraciones. Recuerda: la estimación es orientativa; las risas alargan y los nervios aceleran.
+26	1	<p>Toma un texto con al menos tres remates. Márcalo: una barra vertical antes de cada remate (pausa de espera) y dos después (tiempo de risa). Interprétalo dos veces: una sin respetar pausas, otra respetándolas al máximo. Graba ambas y compara.</p>
+27	1	<p>Elige 2–3 piezas cortas tuyas (chistes del módulo 04 o un bit pequeño del 05). Escribe el texto completo de la actuación: saludo, material, cierre. Márcalo con pausas (módulo 09). Cronométralo en voz alta: objetivo 2:00–2:30 reales.</p>
+28	1	<p>Monta el set de 5 con esta estructura: apertura sólida (30 s), bit 1 (1:30), transición, bit 2 (1:30), un callback o tag final (1:00) y cierre. Usa el organizador de set de este módulo y escribe aquí el guion completo marcado.</p>
+29	1	<p>Amplía a 10 minutos: tres o cuatro bloques temáticos con transiciones trabajadas (módulo 05) y al menos dos callbacks. Marca en el guion los "metros de risa" previstos (dónde esperas risa grande) y el plan B para cada uno.</p>
+30	1	<p>Pega aquí un texto tuyo de al menos 150 palabras. Cuenta sus palabras (aprox.), fija el objetivo (70 %) y reescríbelo recortando. Prohibido perder información esencial o remates: solo pueden morir palabras que no trabajan.</p>
+31	1	Trabaja siempre sobre una copia: esta aplicación guarda cada versión que guardes y nunca sobrescribe silenciosamente tu trabajo anterior. Primero lee las reglas de edición; después aplica los tres ejercicios a un texto tuyo real.
+32	1	<p>No escribas 15 minutos: diseña su mapa. Para cada tramo, indica qué bit entra, qué función cumple (abrir, sostener, remontar) y qué material falta por escribir. Usa el organizador de set para la duración estimada total.</p>
+33	1	Un primer trabajo de interpretación documentado: actitudes probadas y grabadas, silencios marcados en tu guion, registro de voz elegido, plan de movimiento y una decisión sobre el remate emocional de tu bit principal.
+34	1	Escucha y pregunta por cada versión: ¿entendí el chiste? ¿creo a esta persona? ¿me sobra o me falta energía? La versión que hace el texto "mejor" y suena más a ti es el punto de partida de tu persona escénica.
+35	1	Un desplazamiento = un cambio de unidad de sentido. Si te mueves en medio de un remate, el público no sabe a dónde mirar. Los act-outs merecen un paso al lado: entras en el personaje, sales y vuelves a ti.
+36	1	Un sistema de reescritura aplicado: tres versiones comparadas de un texto, un ejercicio de recorte del 30 % y una mejora documentada de un texto establecido, todo con historial de versiones conservado.
+37	1	El "desenlace emocional" no sustituye al remate: lo asienta. Muchos grandes cierres de show son una frase honesta después de la última risa: el público se va con la risa y con algo que llevarse.
+38	1	Organizar el material en sets de 2, 5 y 10 minutos y una estructura de 15, con control de duración, aperturas y cierres sólidos, y un método de prueba y reescritura pos-actuación.
+39	1	Un set de 2 minutos cronometrado, uno de 5 con plan B, uno de 10 con callbacks y el mapa honesto de 15 minutos. Más el hábito definitivo: probar en público y reescribir después.
+40	1	El registro escénico suele estar entre tu conversación normal y un grado más: claro, proyectado, pero sostenible. La caricatura sirve para act-outs puntuales, no para narrar.
+41	1	Desbloquear la reescritura por la vía inversa (ejercicio «la pire version» de Standup France): escribir a propósito la peor versión posible para ver el material desde fuera.
+42	1	Mi abuela me manda un corazón animado cada mañana. | Es su manera de decir que sigues soltero. ||\nY si no contesto, | me lo reenvía. || Con el corazón en negativo. ||
+43	1	15 minutos ≈ 2.000–2.300 palabras + risas ≈ 18–20 minutos reales. Es la puerta a las "primeras medias horas" de los circuitos: si este mapa existe, el material llega.
+44	1	Escucha la grabación: si tu siguiente frase empieza mientras en tu cabeza todavía oyes el eco del remate, precipitaste. El público necesita ese eco para reír.
+45	1	5 minutos ≈ 650–750 palabras + risas. El bit más fuerte va en el segundo tercio, nunca al principio ni al final absoluto (el final es del cierre).
+46	1	10 minutos ≈ 1.300–1.500 palabras + risas. Con un 30 % de tiempo de risa, estás cerca de 13 minutos reales: mejor sobrar material que faltar.
+47	1	2 minutos ≈ 260–300 palabras a ritmo escénico, más margen para risas. Si tu texto pasa de 350 palabras, está sobrecargado para 2 minutos.
+48	1	Entrenar los instrumentos de la interpretación: voz, ritmo, pausas, actitud, movimiento, relación con el público y gestión de las risas.
+49	1	Si la peor versión te da risa, anota por qué: a veces el desastre encontró un mecanismo que la buena había escondido.
+50	1	A 10 minutos, la persona escénica se nota: si el público no puede describirte en una frase, vuelve al módulo 06.
+51	1	Aprender a mejorar un texto sin destruir su personalidad, con un sistema de versiones que conserva cada pasada.
+52	1	Los primeros candidatos: adjetivos decorativos, "bastante", "prácticamente", frases de contexto duplicadas.
+53	1	Escucha la grabación una sola vez por pasada: reescuchar sin corregir es procrastinación con auriculares.
+54	1	Encontrar la emoción detrás del texto y probar conclusiones distintas, incluida una final sin punchline.
+55	1	La peor versión es un diagnóstico vestido de parodia: no la escribas con humor, escríbala con precisión.
+56	1	Aplicar el método de Nihill: pasadas con una misión cada una, grabación y un solo fallo por repetición.
+57	1	El silencio te parecerá el doble de largo de lo que es: confía en la grabación, no en tu sensación.
+58	1	La pausa antes del remate es corta (medio segundo); la posterior, larga (lo que tarde la risa).
+59	1	Ensayar 10 minutos requiere resistencia: alterna bloques en el ensayo, no siempre corridos.
+60	1	¿Superaste la prueba de interrupción o quedó documentado el punto exacto donde se rompe?
+61	1	Nerviosismo: …\nIndiferencia: …\nArrogancia: …\nVergüenza: …\nEnfado: …\nEntusiasmo: …
+62	1	Si tras tres segundos no hay risa, sigue el texto sin comentario. Nunca pidas la risa.
+63	1	El final honesto solo funciona si lo has ganado con risas antes: no empieces por ahí.
+64	1	Construir la estructura estándar de micrófono abierto: apertura + dos bits + cierre.
+65	1	Identifica tu eslabón débil y decide: reescribirlo, acortarlo o tener un sustituto.
+66	1	Entrenar la paciencia del tiempo de comprensión sin precipitar la frase siguiente.
+67	1	Conservar y comparar versión original, primera reescritura y segunda reescritura.
+68	1	Grabar y comparar distintas interpretaciones para encontrar tu registro escénico.
+69	1	Marca primero lo que SÍ funciona: la reescritura destructiva es el error clásico.
+70	1	¿La peor versión amplifica defectos concretos del texto, no defectos genéricos?
+71	1	La actitud que te dé vergüenza hacer es la que probablemente necesita trabajo.
+72	1	Marca los tres "momentos de risa grande" previstos: son la columna vertebral.
+73	1	Si te da vértigo el silencio, cuenta mentalmente hasta dos: es lo que dura.
+74	1	Grábate solo audio: con cámara te autosupervisas y el ejercicio se falsea.
+75	1	La zona donde te aburres al releer es exactamente donde el público se fue.
+76	1	¿El fallo de cada pasada es distinto del anterior (se corrigió el previo)?
+77	1	El callback final debe conectar con material que YA funcionó en este set.
+78	1	1. Remate actual: …\n2. Final oscuro/serio: …\n3. Final sin punchline: …
+79	1	Recortar el texto un tercio conservando el sentido y mejorando el ritmo.
+80	1	Marcar pausas antes y después de cada punchline y notar la diferencia.
+81	1	El act-out ahorra palabras: muestra la escena en lugar de explicarla.
+82	1	Una misión por pasada: si apuntas a tres cosas, no apuntas a ninguna.
+83	1	¿Cada versión es sustancialmente distinta, no una revisión de tildes?
+84	1	¿Identificaste la emoción sin diluirla ("me da igual" no es emoción)?
+85	1	La emoción real es el pegamento del bit: sin ella, son solo remates.
+86	1	Movimiento con intención, no con nervios: si dudas, quédate quieto.
+87	1	Repite el ejercicio cada mes: tu voz cambia cuando ganas confianza.
+88	1	Comprobar si el gesto y la posición ayudan al texto o lo distraen.
+89	1	Diagnóstico (funciona / no funciona / dónde se pierde la atención)
+90	1	Sostener tres o cuatro bloques con callbacks y variación de ritmo.
+91	1	Un mapa honesto con huecos es más valioso que 15 minutos inflados.
+92	1	Guarda SIEMPRE la versión original: te dice cuánto has aprendido.
+93	1	¿Cada pasada tenía una misión distinta y un fallo único anotado?
+94	1	¿Hiciste las seis versiones de verdad (se nota en la grabación)?
+95	1	¿Tu plan final tiene movimientos con propósito (no por nervios)?
+96	1	Si te incomoda oírte: a todos. El paso siguiente es aceptarlo.
+97	1	Diagnosticar y mejorar un texto que ya consideras terminado.
+98	1	El texto es la mitad del espectáculo. La otra mitad eres tú.
+99	1	Muestra de decisiones de edición (inventada para este curso)
+100	1	Minuto 1:40 — remate del vecino — plan B: tag del portero…
+101	1	¿El cierre es una frase con intención, no un "y nada más"?
+102	1	¿Pude retomar sin volver a empezar? ¿Qué frase se me cayó?
+103	1	Cuenta los remates: si pierdes alguno, recortaste de más.
+104	1	Comprobar que la actitud transmite más que las palabras.
+105	1	Diseñar el mapa completo: qué entra, qué falta y dónde.
+106	1	Ensáyalo de pie, no sentado: el cuerpo cambia el ritmo.
+107	1	¿El texto recortado es más rápido de decir en voz alta?
+108	1	El oficio está en la segunda pasada, no en la primera.
+109	1	Usa | para pausa y || para el silencio tras el remate…
+110	1	De la colección de piezas a un espectáculo con forma.
+111	1	Entre pasada y pasada, deja pasar al menos una noche.
+112	1	Pasada 3 — misión: remates antes de la última palabra
+113	1	¿El diagnóstico es concreto (frases, no sensaciones)?
+114	1	¿Identificaste al menos un defecto con nombre propio?
+115	1	Con pausas marcadas: | antes del remate, || después…
+116	1	Montar y cronometrar tu primera unidad de actuación.
+117	1	Pasada 4 (grabada) — misión: empalmes y transiciones
+118	1	Prueba de interrupción (chiste tres → paro → cuatro)
+119	1	¿Elegiste un registro sostenible (no la caricatura)?
+120	1	Mis defectos reales amplificados en la peor versión
+121	1	¿Aguantaste los tres segundos? ¿Dónde precipitaste?
+122	1	La peor versión posible (a propósito, con orgullo)
+123	1	Muestra de diagnóstico (inventada para este curso)
+124	1	¿Hay apertura, dos bloques y cierre diferenciados?
+125	1	¿La versión 3 corrige específicamente ese defecto?
+126	1	Fallo único: … / Qué escucharé en la grabación: …
+127	1	Dónde me muevo, dónde actúo, dónde estoy quieto…
+128	1	¿La versión mejorada conserva lo que funcionaba?
+129	1	Con marcas de pausa y notas de interpretación…
+130	1	Muestra de recorte (inventada para este curso)
+131	1	Si sobra tiempo, no aceleres: quita material.
+132	1	¿Cronometraste por bloques, no solo el total?
+133	1	¿Hiciste y escuchaste las cuatro grabaciones?
+134	1	¿La última versión es más corta y más rápida?
+135	1	Fallo único: … / Dónde se acumula el aire: …
+136	1	¿El texto marcado tiene las pausas escritas?
+137	1	Primera reescritura: qué cortaste y por qué
+138	1	¿El mapa tiene función asignada por bloque?
+139	1	¿La versión con pausas suena más tranquila?
+140	1	Segunda reescritura: qué remates cambiaste
+141	1	Material que falta y plan para escribirlo
+142	1	Pasada 2 — misión: respiraciones y pausas
+143	1	0:00–1:00 apertura…\n1:00–3:00 bit X…\n…
+144	1	La versión 3 (la buena, ya desbloqueada)
+145	1	Proyecto 4 · La estructura de 15 minutos
+146	1	Versión original (no la edites después)
+147	1	¿Detectaste tu patrón de precipitación?
+148	1	¿Probaste el final honesto en voz alta?
+149	1	El material más débil y mi plan si cae
+150	1	La primera versión es materia, no obra
+151	1	Mi plan de movimiento para este texto
+152	1	¿El ritmo alterna (narrativo/rápido)?
+153	1	¿Los huecos tienen plan de escritura?
+154	1	El texto atascado (resumen o pegado)
+155	1	Tiempo: … / Fallo único detectado: …
+156	1	Metros de risa previstos y planes B
+157	2	Muestra (inventada para este curso)
+158	1	Qué sobraba (patrón para el futuro)
+159	1	Qué es un set (y el error clásico)
+160	1	Tiempos de cada intento y ajustes…
+161	1	¿Aguantaste el tiempo en los tres?
+162	1	¿Cronometraste al menos dos veces?
+163	1	¿Identificaste tu actitud natural?
+164	1	Proyecto 3 · El set de 10 minutos
+165	1	¿Lograste el objetivo de recorte?
+166	1	Proyecto 1 · El set de 2 minutos
+167	1	Proyecto 2 · El set de 5 minutos
+168	1	La emoción real detrás del tema
+169	1	Mi registro escénico de partida
+170	1	Pasada 1 — misión: cronometraje
+171	1	Mejorar un sketch establecido
+172	1	Notas de los cuatro registros
+173	1	¿Probaste las tres versiones?
+174	1	Construir un set de stand-up
+175	1	El proyecto final progresivo
+176	1	La oralidad: la prueba final
+177	1	Qué elimino / qué desarrollo
+178	1	¿Hay al menos dos callbacks?
+179	1	Estructura de una actuación
+180	1	Notas de las seis versiones
+181	1	Notas de las tres versiones
+182	1	Cómo saber si precipitaste
+183	1	La actitud antes del texto
+184	1	Las risas: cómo se manejan
+185	1	Qué cambió entre versiones
+186	1	Resultado del cronometraje
+187	1	Cómo evaluar la grabación
+188	1	Duración, ensayo y prueba
+189	1	El texto completo del set
+190	1	Los tres chistes elegidos
+191	1	Qué aprendiste comparando
+192	1	Versión recortada (−30 %)
+193	1	Interpretación escénica
+194	1	interpretacion-escenica
+195	1	30–40 min (repartidos)
+196	1	El movimiento escénico
+197	1	El mapa de 15 minutos
+198	1	Reescritura y edición
+199	1	¿Cuál suena más a ti?
+200	2	El ensayo deliberado
+201	1	La lista de revisión
+202	4	Referencia de tiempo
+203	1	El remate emocional
+204	1	Guion del set de 10
+205	1	La versión mejorada
+206	1	Notas del ejercicio
+207	2	Principio de taller
+208	1	Guion del set de 5
+209	1	Muestra de marcado
+210	1	El texto marcado
+211	1	Eliminar el 30 %
+212	1	La risa diferida
+213	1	Los instrumentos
+214	1	Los tres finales
+215	1	La peor versión
+216	1	Fallo único: …
+217	1	Texto original
+218	1	Tres versiones
+219	1	m09-movimiento
+220	1	Los silencios
+221	1	construir-set
+222	1	m09-emocional
+223	1	m09-silencios
+224	1	Cómo evaluar
+225	1	interrupcion
+226	1	m09-diferida
+227	1	comparacion
+228	1	diagnostico
+229	1	m09-actitud
+230	1	reescritura
+231	1	conclusion
+232	1	decisiones
+233	1	m08-ensayo
+234	1	m08-sketch
+235	2	10–15 min
+236	2	15–20 min
+237	2	20–25 min
+238	1	25–30 min
+239	2	30–40 min
+240	1	30–45 min
+241	1	45–60 min
+242	1	60–90 min
+243	1	Veredicto
+244	1	lecciones
+245	1	m10-set10
+246	1	m10-set15
+247	1	recortado
+248	1	veredicto
+249	1	defectos
+250	1	m08-peor
+251	1	m08-tres
+252	1	m10-set2
+253	1	m10-set5
+254	1	mejorado
+255	2	original
+256	1	registro
+257	1	chistes
+258	1	emocion
+259	1	m09-voz
+260	1	marcado
+261	1	riesgos
+262	2	20 min
+263	1	La voz
+264	1	faltan
+265	1	m08-30
+266	1	metros
+267	1	buena
+268	1	crono
+269	2	guion
+270	5	notas
+271	1	texto
+272	1	mapa
+273	1	peor
+274	1	plan
+275	1	tres
+276	1	m08
+277	1	m09
+278	1	m10
+279	1	08
+280	1	09
+281	1	10
+282	1	p1
+283	1	p2
+284	1	p3
+285	1	p4
+286	1	v1
+287	1	v2
+288	1	v3
+289	25	

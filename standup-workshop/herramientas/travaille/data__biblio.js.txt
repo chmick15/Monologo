@@ -1,0 +1,511 @@
+0	1	Standup France (FR) publica fichas de ejercicios de stand-up en francés. Este proyecto las usa únicamente como fuente de inspiración pedagógica: cada ejercicio de este curso es una redacción original en español, ampliada y adaptada al programa (objetivos propios, teoría propia, ejemplos ficticios propios, campos de escritura y evaluación). No se ha copiado ningún texto, consigna ni ejemplo de esas
+1	1	La escuela argentina de Referentes del Stand Up (Pugliese, comediante con paso por Comedy Central Stand Up, y D’Agostino): la cadena tópico → actitud → premisa con las ocho actitudes básicas (odio, me parece raro, me molesta, me da miedo, es difícil, es estúpido, me da vergüenza, me incomoda), los recorridos de aprendizaje por colores (amarillo, verde, rojo, violeta, azul), la técnica de micrófono
+2	1	El método sistemático de escribir chistes por escrito: las Joke Webs (telarañas de asociación con el tema al centro y el material en las conexiones entre ramas), la minería de titulares de prensa como cantera de premisas, las redefiniciones tipo diccionario y la escritura surrealista con reglas propias. En este curso, su influencia está en la herramienta Joke Web (Herramientas) y en los ejercicios
+3	1	Los siete hábitos aplicables a cualquier orador: empezar con historias personales (la historia antes que el chiste), callbacks sistemáticos como segunda risa, ensayo deliberado (grabarse, una corrección por pasada), el hábito mínimo diario de dos minutos y el control del miedo escénico. En este curso, su influencia está en el Módulo 05 (callbacks), el Módulo 08 (ensayo deliberado) y el Módulo 14 (
+4	1	Codificación del chiste como lenguaje con gramática propia: componentes separables (premisa, ángulo, preparación, desvío, remate, tag), catálogo de formas recurrentes (paraprosdokian, switcheroo, símil, rant, repetición, chiste largo) y ritmo métrico del texto hablado (palabra clave sobre el pulso, ~92 bpm conversacionales). En este curso, su influencia está en el Módulo 15 (ritmo, anatomía extend
+5	1	La Llama School (ES) publica cursos de comedia con temarios públicos (Las fórmulas del chiste con David Martos; monólogos con Tomàs Fuentes; tu voz con Esther Gimeno; iniciación con Denny Horror; monólogos cómicos con Martín Piñol; el primer show con David Arnau). Este taller no reproduce sus lecciones: usa los temarios como mapa de temas del oficio y redacta sus propias lecciones y ejercicios. Sí
+6	1	Los ejercicios de los módulos, de las sesiones y del laboratorio de creatividad son redacciones originales en español. Cuando un ejercicio parte de una idea ya existente (por ejemplo, el "retournement" o la "survanne"), se indica en las secciones de fuentes (Standup France, Deviens-marrant, La Llama School y Fundación SGAE) qué ejercicio o lección lo inspiró. Las consignas, los pasos, las variante
+7	1	El marco hispanohablante del stand-up: «el raye» como la fisura que dejan los dolores cotidianos (rabia, desamor, olvido) y la rutina como su conversión en material manejable; la comedia como forma de sanación y de hablar a través de los demonios interiores. En este curso, su influencia está en el Módulo 01 (el raye como materia prima), el Módulo 06 (la persona escénica del adolorido) y el Módulo 
+8	1	Dónde aterriza en este taller: mecanismos 25 a 31 (misdirection, pullback, antonomasia, calambur, eufemismo, oxímoron, «qué será lo próximo»), módulo 21 (tema, tesis y punto de vista, costumbrismo y actualidad), módulo 18 (elegir y ordenar una hora, ensayo del estreno), módulo 14 (incidentes de sala) y módulo 16 (autoficción y cuarta pared), más los ejercicios c68, c69, c71 y c72 del laboratorio.
+9	1	El método de la fundadora del American Comedy Institute: el arco del show (aterrizaje, subida, pico, reasentamiento, cierre), la apertura como contrato con el público, la construcción por bloques de energía y el cierre como material que nunca se estrena. En este curso, su influencia está en el Módulo 18 (estructura del show) y refuerza el Módulo 10 (sets largos) y el Módulo 15 (ritmo).
+10	1	Los conceptos generales (premisa, preparación (setup), suposiciones, remate (punchline), persona escénica, contradicción, reescritura) son el fondo común de la enseñanza del stand-up, y los libros citados son su referencia más conocida. Aquí se presentan explicados con nuestras propias palabras. No se citan frases literales de los libros y no se reproducen capítulos.
+11	1	Enfoque centrado en la vida personal del autor de comedia: transformar problemas, frustraciones y contradicciones propias en material cómico; identificar una perspectiva auténtica; construir una persona escénica (persona) creíble. En este curso, sus ideas se reflejan sobre todo en el Módulo 01 (materia prima autobiográfica) y en el Módulo 06 (persona escénica).
+12	1	Aviso importante: los derechos de los libros citados pertenecen a sus autores y editoriales. Este taller no los sustituye; si un enfoque te resulta útil, compra el libro original. Enlaces externos: enlaces verificables hacia sitios oficiales o catálogos públicos; el contenido de esos sitios es responsabilidad de sus propietarios.
+13	1	La organización en módulos y sesiones, la progresión OBSERVAR → ... → PROBAR EN ESCENA, los criterios de autoevaluación de 1 a 5 y las definiciones simplificadas (por ejemplo, presentar 31 "mecanismos del humor" como herramientas de escritura y no como teorías psicológicas) son decisiones de diseño didáctico de este taller.
+14	1	Enfoque técnico y sistemático de la mecánica del chiste: premisa, preparación (setup), suposiciones del público, interpretaciones alternativas, remate (punchline), tags y act-outs. En este curso, su influencia está en el Módulo 03 (mecanismos), el Módulo 04 (construcción de chistes) y el Módulo 09 (interpretación).
+15	1	Comedia basada en el personaje: contradicciones entre la imagen que uno quiere proyectar y la realidad interior, objetivos, comportamientos y conflicto como motores del humor. En este curso, su influencia está en el Módulo 06 (contradicción central, defecto como superpoder) y en el Módulo 07 (estilo personal).
+16	1	Este taller no es un curso oficial de ninguno de los autores o sitios citados. Es una herramienta pedagógica original, construida a partir de conceptos ampliamente difundidos en la enseñanza del stand-up y de una didáctica propia. Esta sección explica, con transparencia, de dónde sale cada capa de contenido.
+17	1	Deviens-marrant.fr (FR) publica ejercicios y métodos de humor en francés. Este taller usa su blog de ejercicios como inspiración pedagógica, igual que Standup France: cada adopción es una redacción original en español, integrada en la progresión del curso. Ningún texto, consigna ni ejemplo se ha copiado.
+18	1	Las recomendaciones sobre voz, pausas, ritmo, actitud y sets proceden de la práctica habitual de los talleres de stand-up y del sentido común escénico, no de una fuente concreta. Trátalas como hipótesis de trabajo: comprueba en micrófonos abiertos (open mics) qué funciona con tu material y tu público.
+19	1	La segunda etapa del oficio: presentar shows como MC, improvisar con el público, actuar en eventos sociales y empresariales, y producir shows y unipersonales. En este curso, su influencia está en el Módulo 17 (profesionalización) y refuerza el Módulo 11 (improvisación) y el Módulo 14 (el circuito).
+20	1	Disciplina y oficio del escritor de comedia profesional: generar ideas en cantidad, organizar el material, escribir monólogos, construir secuencias y reescribir sin piedad. En este curso, su influencia está en el Módulo 05 (bits y secuencias) y en el Módulo 08 (reescritura y edición).
+21	1	Método en español para principiantes: extraer el humor de la propia vida, escribirlo y convertirlo en una primera rutina; escritura y actuación nivel 1. En este curso, su influencia está en los Módulos 01 a 04 (de la vida al primer chiste verificado) y en el Módulo 09 (actuación).
+22	1	Todos los ejemplos de chistes, premisas, bits y textos incluidos en el curso son ficticios, escritos para este proyecto y no corresponden a material de ningún cómic real ni de los libros citados. Puedes usarlos como modelos de construcción, no como material para interpretar.
+23	1	Escritura de monólogos cómicos — programa del curso de Pepe Macías (Fundación SGAE, Andalucía), PDF público. Es la fuente histórica de este taller en su parte de historia del stand-up: el módulo 22 sigue sus cinco etapas con redacción propia y ejercicios originales.
+24	1	1. El principio — qué, de qué, por qué; escribir actuando o actuar escribiendo; los inicios del stand up y el vodevil; contar sin palabras: slapstick, Chaplin vs Keaton. Ejercicio: hacer reír sin palabras.
+25	1	3. La nueva comedia — el renacer; de Allen a Pryor pasando por Lenny y Carlin; comedia es tragedia más tiempo; temas políticos, raciales y humor sexual. Ejercicio: la comedia comprometida.
+26	1	5. La nueva comedia 2.0 — el nuevo humor inglés (Gervais, Little Britain); USA contraataca (Larry David, Louis C.K.); lo políticamente incorrecto. Ejercicio: ¿de qué no nos podemos reír?
+27	1	Por qué hace reír un buen monólogo: sorpresa, incongruencia, exageración, verdad, reconocimiento, callback, running gag, patetismo, cultura popular, acting, juegos de palabras
+28	1	Inspirado en el artículo «Les 5 qualités d’une bonne blague de roast» y en las reglas del roast battle publicadas por Standup France («on ne roast que ceux que l’on aime»).
+29	1	2. Los clásicos — lo complicado de lo simple; el ritmo; el screwball comedy (Lubitsch, Wilder); la comedia de situación desde Plauto. Ejercicio: del diálogo al monólogo.
+30	1	Inspirado en los artículos «Le MC n’est pas là pour briller, il est là pour faire briller» y «Et si tu cassais la routine du MC ?» de Standup France.
+31	1	Inspirado en los artículos «La règle des triples» y «L’art du rythme ternaire en stand-up» listados en la sección Débutants de Standup France.
+32	1	Inspirado en los artículos «La chute émotionnelle — quand le rire se transforme en silence» y «Le concept du rire différé» de Standup France.
+33	1	Inspirado en el enfoque de la voz (ritmo, música, tensión, sinceridad; grabarse contando una historia simple) publicado por Standup France.
+34	1	4. El off comedy — el absurdo como crítica; Andy Kaufman y Gila; el naturalismo del surrealismo. Ejercicio: el sinsentido de la risa.
+35	1	Inspirado en el artículo «Le corps comique — faire rire avant même de parler» listado en la sección Avancés de Standup France.
+36	1	Inspirado en los artículos «Comment Négocier un Contrat avec son Producteur» y «La Négociation des Cachets» de Standup France.
+37	1	Manual de Stand Up II: ¿Cómo Vivir del Stand Up? Profesionalismo, Presentación, Improvisación, Eventos y Producción (2020)
+38	1	Estructuras útiles: la comparación como motor, sacar un chiste de cualquier objeto, la escala, el «qué será lo próximo»
+39	1	El misdirection: qué es, el pullback and reveal, Anthony Jeselnik y el humor negro, los dos tipos (contexto y acción)
+40	1	Inspirado en los ejercicios sobre memes y formatos replicables de la biblioteca de ejercicios de Standup France.
+41	1	https://standupfrance.fr/2020/11/exercice-de-mind-mapping-une-methode-tres-efficace-pour-trouver-des-blagues/
+42	1	Los juegos de palabras: por qué tienen mala fama, dónde colocarlos, los tres tipos, ejemplos de televisión
+43	1	Dónde aterriza en este taller: el módulo 22 completo (cinco secciones y cinco ejercicios, uno por etapa).
+44	1	https://standupfrance.fr/2024/07/exercice-de-stand-up-pour-les-vacances-dete-les-histoires-de-vacances/
+45	1	https://standupfrance.fr/2025/03/exercice-supprimez-vos-tics-de-langage-et-fluidifiez-vos-transitions/
+46	1	Mastering Stand-Up: The Complete Guide to Becoming a Successful Comedian (Chicago Review Press, 2017)
+47	1	Do You Talk Funny? 7 Comedy Habits to Become a Better (and Funnier) Public Speaker (BenBella, 2016)
+48	1	https://standupfrance.fr/2025/03/ecrire-tous-les-jours-avec-la-methode-des-croix-de-jerry-seinfeld/
+49	1	On Jokes (or, why everything you know about comedy is wrong): The Hidden Mechanics of Funny (2026)
+50	1	https://s3.amazonaws.com/fundacion-sgae/formacion/andalucia/Escritura_de_Monologos_Pepe_Macias.pdf
+51	1	https://standupfrance.fr/2025/03/exercice-anticipez-et-planifiez-votre-communication-comme-un-pro/
+52	1	https://standupfrance.fr/2025/04/%f0%9f%8e%a7-exercice-faites-le-point-et-ecoutez-ou-vous-en-etes/
+53	1	Actuando: adaptar el show, humor negro y colectivos, el heckler, el plan B, bajarse del escenario
+54	1	https://standupfrance.fr/2024/08/exercice-de-stand-up-pour-les-vacances-dete-limitation-des-gens/
+55	1	https://standupfrance.fr/2025/04/%f0%9f%8e%af-exercice-devenez-votre-propre-coach-de-progression/
+56	1	https://standupfrance.fr/2025/04/exercice-identifiez-vos-forces-et-declenchez-votre-acceleration/
+57	1	Inspirado en el principio «chaque mot inutile affaiblit la blague» publicado por Standup France.
+58	1	https://standupfrance.fr/2024/08/exercice-de-stand-up-pour-les-vacances-dete-les-sketchs-en-duo/
+59	1	https://books.google.com/books/about/The_New_Comedy_Writing_Step_by_Step.html?id=h8S7b_Il7SIC
+60	1	https://standupfrance.fr/2019/11/exercice-de-creativite-les-suppositions-sur-votre-apparence/
+61	1	https://standupfrance.fr/2020/04/exercice-de-reflexion-10-choses-que-vous-voulez-en-stand-up/
+62	1	https://standupfrance.fr/2020/09/exercice-de-creativite-les-choses-que-le-public-ne-sait-pas/
+63	1	La base del chiste: premisa y remate, planteamiento, nudo y desenlace, el timing en directo
+64	1	The Hidden Tools of Comedy: The Serious Business of Being Funny (Michael Wiese Productions)
+65	1	https://standupfrance.fr/2025/01/exercice-pratique-testez-et-faites-evoluer-votre-materiel/
+66	1	https://standupfrance.fr/2025/05/exercice-identifiez-et-amplifiez-ce-qui-fait-de-vous-vous/
+67	1	La contradicción: el oxímoron, la paradoja, el contraste entre lo que dices y lo que haces
+68	1	https://standupfrance.fr/2025/10/atelier-sujet-5-sujets-de-sketchs-tires-de-ta-propre-vie/
+69	1	https://standupfrance.fr/2026/01/exercice-travailler-tes-transitions-comme-un-fil-logique/
+70	1	El one-liner: cómicos del chiste corto, libros recomendados, el silencio como herramienta
+71	1	The New Comedy Bible: The Ultimate Guide to Writing and Performing Stand-Up Comedy (2020)
+72	1	https://standupfrance.fr/2019/10/exercice-decriture-lhistoire-a-partir-de-mots-au-hasard/
+73	1	https://standupfrance.fr/2025/05/exercice-reperez-renforcez-revendiquez-vos-points-forts/
+74	1	https://standupfrance.fr/2021/01/exercice-resumer-son-spectacle-meme-quand-on-nen-a-pas/
+75	1	https://standupfrance.fr/2019/07/exercice-de-creativite-le-point-de-vue-extraterrestre/
+76	1	https://standupfrance.fr/2024/10/exercice-creez-votre-propre-blague-en-rythme-ternaire/
+77	1	https://standupfrance.fr/2025/05/exercice-preparez-et-testez-votre-premiere-demi-heure/
+78	1	Formatear chistes: el titular como remate, agrupar noticias, la parodia de informativo
+79	1	https://standupfrance.fr/2020/11/exercice-damelioration-de-jeu-et-de-texte-linversion/
+80	1	https://standupfrance.fr/2024/07/exercice-echangez-avec-5-comediens-apres-un-open-mic/
+81	1	https://standupfrance.fr/2025/12/exercice-le-rire-differe-creer-la-seconde-de-silence/
+82	1	Preparación para el bolo: reescribir, ensayar, tu comedy buddy, selección de material
+83	1	Subiendo al escenario: preparación, ensayo, el miedo, el público que habla, la hojita
+84	1	https://standupfrance.fr/2019/12/exercice-de-creativite-la-liste-des-remerciements-1/
+85	1	Encontrar tu voz: el quién y el cómo, chistes a medida, personajes, tono, obsesiones
+86	1	https://standupfrance.fr/2019/10/exercice-de-creativite-a-2-confronter-ses-opinions/
+87	1	https://standupfrance.fr/2020/09/exercice-de-creativite-lhistoire-drole-revelatrice/
+88	1	https://standupfrance.fr/2021/01/exercice-damelioration-de-blague-lanalyse-profonde/
+89	1	https://standupfrance.fr/2024/06/exercice-pour-les-vacances-dete-les-defis-comiques/
+90	1	https://standupfrance.fr/2024/08/exercice-pour-les-vacances-dete-le-journal-comique/
+91	1	https://standupfrance.fr/2026/01/exercice-le-mouvement-scenique-au-service-du-texte/
+92	1	https://standupfrance.fr/2026/11/exercice-une-punchline-trois-rires-supplementaires/
+93	1	Consejos: disciplina, ordenar el material, tensión dramática, escribir y reescribir
+94	1	https://www.simonandschuster.com/books/Do-You-Talk-Funny/David-Nihill/9781942952275
+95	1	El paso siguiente: crecer en el escenario, renovar el material, olvidar las reglas
+96	1	https://standupfrance.fr/2024/07/exercice-vacances-dete-lobservation-humoristique/
+97	1	https://standupfrance.fr/2024/10/exercice-pratique-faites-de-lhumour-dobservation/
+98	1	Figuras retóricas (II): la antonomasia, el eufemismo, el disfemismo, el welerismo
+99	1	Técnicas (1): comparaciones, exageraciones, la regla del tres, juegos de palabras
+100	1	https://standupfrance.fr/2025/12/exercice-jouer-les-silences-comme-des-repliques/
+101	1	Consejos de escritura: lenguaje directo, palabras divertidas, el tipo de público
+102	1	https://standupfrance.fr/2019/07/exercice-de-creativite-il-se-passerait-quoi-si/
+103	1	https://standupfrance.fr/2019/09/exercice-de-creativite-les-strategies-obliques/
+104	1	https://standupfrance.fr/2021/04/exercice-listez-vos-faiblesses-et-adressez-les/
+105	1	https://standupfrance.fr/2025/02/reecriture-et-optimisation-boostez-vos-blagues/
+106	1	https://www.chicagoreviewpress.com/mastering-stand-up-products-9781613736920.php
+107	1	El Libro del Stand Up — Nivel 1 (curso online grabado, Referentes del Stand Up)
+108	1	https://standupfrance.fr/2019/07/exercice-de-creativite-lhistoire-qui-retrecit/
+109	1	https://standupfrance.fr/2019/09/exercice-decriture-la-liste-de-mots-au-hasard/
+110	1	https://standupfrance.fr/2025/08/exercice-hyperbole-lexageration-sous-controle/
+111	1	https://standupfrance.fr/2025/11/exercice-ameliorer-un-sketch-deja-bien-etabli/
+112	1	Técnicas de revisión: sinceridad con uno mismo, preguntas clave sobre el texto
+113	1	https://standupfrance.fr/2019/07/exercice-de-creativite-vous-vous-diriez-quoi/
+114	1	https://standupfrance.fr/2019/12/exercice-de-creativite-le-domaine-dexpertise/
+115	1	Acting: actitud y ritmo, el monólogo como autoficción, estilo directo y gesto
+116	1	Figuras retóricas (I): el calambur, el albur, la condensación, la paranomasia
+117	1	https://standupfrance.fr/2019/08/exercice-de-creativite-trouver-lobjectivite/
+118	1	https://standupfrance.fr/2019/09/exercice-decriture-le-pitch-version-twitter/
+119	1	https://standupfrance.fr/2019/10/exercice-de-creativite-fulminez-et-tempetez/
+120	1	https://standupfrance.fr/2020/01/exercice-decriture-connaitre-ses-classiques/
+121	2	https://www.amazon.com/Manual-Stand-Up-Escritura-Actuaci%C3%B3n/dp/9877086581
+122	1	10 exercices pour développer ton humour (blog, índice de ejercicios diarios)
+123	1	Exercice de Mind Mapping, une méthode très efficace pour trouver des blagues
+124	1	https://standupfrance.fr/2019/09/exercice-decriture-le-detournement-de-news/
+125	1	Del Raye a la Rutina: guía de comedia para seres adoloridos (Planeta, 2024)
+126	1	Relación con el público: caer bien, aquí y ahora, improvisar con el público
+127	1	https://standupfrance.fr/2018/10/exercice-de-creativite-donner-des-surnoms/
+128	1	https://standupfrance.fr/2019/07/exercice-de-creativite-jaime-je-naime-pas/
+129	1	https://standupfrance.fr/2020/05/exercice-de-creativite-leternel-optimiste/
+130	1	https://standupfrance.fr/2021/08/exercice-modifiez-votre-routine-decriture/
+131	1	https://standupfrance.fr/2025/06/exercice-pratique-ton-monde-en-une-phrase/
+132	1	https://standupfrance.fr/2025/12/exercice-travailler-la-chute-emotionnelle/
+133	1	La analogía: diferencia con la comparación, la analogía por contraposición
+134	1	Método del cuaderno de humor diario (réplica tardía, radar de observación)
+135	1	https://standupfrance.fr/2020/12/exercice-decriture-les-7-peches-capitaux/
+136	1	https://standupfrance.fr/2024/09/exercice-apprenez-a-resumer-votre-humour/
+137	1	https://standupfrance.fr/2025/02/improvisation-ecrite-ecrivez-sans-filtre/
+138	1	https://standupfrance.fr/2025/12/exercice-la-survanne-faire-durer-le-rire/
+139	1	The New Comedy Writing Step by Step (edición revisada, Linden Publishing)
+140	1	https://standupfrance.fr/2019/07/exercice-de-creativite-les-antagonismes/
+141	1	https://standupfrance.fr/2019/12/exercice-decriture-creusez-profondement/
+142	1	https://standupfrance.fr/2020/07/exercice-de-creativite-changer-lampoule/
+143	1	https://standupfrance.fr/2025/08/exercice-maitriser-lart-du-retournement/
+144	1	Exercice de stand-up pour les Vacances d’Été : Les Histoires de Vacances
+145	1	Manual de Stand Up I: ¿Cómo Hacer Stand Up? Escritura y Actuación (2020)
+146	1	https://standupfrance.fr/2018/12/exercice-decriture-a-2-le-journal-tele/
+147	1	https://standupfrance.fr/2019/07/exercice-de-creativite-creer-des-liens/
+148	1	https://standupfrance.fr/2024/10/exercez-votre-delivery-en-vous-filmant/
+149	1	Cómo abrir tu show: objetivo, telonero, hablar del sitio, la apariencia
+150	1	Técnicas (2): running gag, ironía, parodia, observación, verdad, acting
+151	1	Exercice : Supprimez vos tics de langage et fluidifiez vos transitions
+152	1	https://lallamaschool.com/como-escribir-un-monologo-con-tomas-fuentes/
+153	1	https://standupfrance.fr/2020/09/exercice-decriture-le-journal-intime/
+154	1	https://standupfrance.fr/2022/06/exercice-les-blagues-a-la-maniere-de/
+155	1	https://standupfrance.fr/2019/09/exercice-decriture-la-liste-de-mots/
+156	1	https://standupfrance.fr/2021/01/exercice-creer-sa-routine-decriture/
+157	1	https://standupfrance.fr/2025/07/exercice-pratique-la-machine-a-rire/
+158	1	El chiste: setup y punch line, chiste frente a observación divertida
+159	1	Elegir el tema: de dónde salen las ideas, documentarse, los detalles
+160	1	https://standupfrance.fr/2019/11/exercice-de-creativite-qui-suis-je/
+161	1	https://standupfrance.fr/2020/12/exercice-decriture-la-pire-version/
+162	1	https://standupfrance.fr/2023/09/exercice-decriture-langle-familial/
+163	1	https://standupfrance.fr/2024/11/exercice-maitriser-lart-des-pauses/
+164	1	https://standupfrance.fr/2024/12/exercice-chasse-aux-idees-comiques/
+165	1	https://standupfrance.fr/2025/07/exercice-pratique-twiste-ton-angle/
+166	1	https://www.planetadelibros.com.co/libro-del-raye-a-la-rutina/390156
+167	1	Exercice de stand-up pour les Vacances d’Été : L’Imitation des Gens
+168	1	https://standupfrance.fr/2020/01/exercice-de-creativite-les-7-ages/
+169	1	https://standupfrance.fr/2020/09/exercice-de-creativite-lhoroscope/
+170	1	https://standupfrance.fr/2020/09/exercice-decriture-amour-et-haine/
+171	1	https://standupfrance.fr/2020/12/exercice-decriture-ce-que-je-fais/
+172	1	https://standupfrance.fr/2025/12/exercice-lattitude-avant-le-texte/
+173	1	Exercice : Anticipez et planifiez votre communication comme un pro
+174	1	https://lallamaschool.com/encontrar-tu-voz-stand-up-esther-gimeno/
+175	1	https://standupfrance.fr/2019/07/exercice-de-creativite-lepitaphe/
+176	1	https://standupfrance.fr/2019/12/exercice-decriture-le-calendrier/
+177	1	https://standupfrance.fr/2022/06/exercice-demonter-une-thematique/
+178	1	https://standupfrance.fr/2024/06/exercice-points-de-vue-multiples/
+179	1	https://standupfrance.fr/2025/11/exercice-repenser-ton-role-de-mc/
+180	1	El oficio de guionista: escribir y reescribir, trabajar en equipo
+181	1	Exercice : Identifiez vos forces et déclenchez votre accélération
+182	1	Exercice de stand-up pour les Vacances d’Été : Les Sketchs en Duo
+183	1	https://lallamaschool.com/curso-iniciacion-stand-up-denny-horror/
+184	1	https://standupfrance.fr/2024/07/exercice-le-dialogue-improbable/
+185	1	https://standupfrance.fr/2024/07/exercice-le-polissage-de-blague/
+186	1	https://standupfrance.fr/2025/06/exercice-testez-votre-sincerite/
+187	1	Écrire tous les jours avec la méthode des croix de Jerry Seinfeld
+188	1	Cómo escribir un chiste: estructura, la sorpresa, la expectativa
+189	1	Estructura: el set, probar chistes, del open a la hora, el final
+190	1	Tu punto de vista y la opinión fuerte; original frente a genuino
+191	1	https://standupfrance.fr/2020/08/exercice-de-creativite-le-meme/
+192	1	https://standupfrance.fr/2020/09/exercice-a-2-que-des-questions/
+193	1	Estructura del texto: presentarse o no, ordenar temas y chistes
+194	1	https://referentesdelstandup.tiendup.com/curso/nivel-1-stand-up
+195	1	https://standupfrance.fr/2019/10/exercice-decriture-cest-comme/
+196	1	https://standupfrance.fr/2020/05/exercice-de-jeu-nom-et-prenom/
+197	1	https://standupfrance.fr/2025/07/exercice-pratique-chute-libre/
+198	1	https://standupfrance.fr/2019/10/exercice-decriture-detaillez/
+199	1	https://standupfrance.fr/2021/05/exercice-les-blagues-locales/
+200	1	https://standupfrance.fr/2025/02/analysez-votre-propre-humour/
+201	1	Consejos finales: probar en bares, los públicos, la carretera
+202	1	Exercice de créativité : Les choses que le public ne sait pas
+203	1	Exercice de créativité : les suppositions sur votre apparence
+204	1	Exercice de réflexion : 10 choses que vous voulez en stand-up
+205	1	La chuta emocional → sección de m16 y ejercicio m09-emocional
+206	1	https://standupfrance.fr/2019/09/exercice-decriture-le-roast/
+207	1	https://standupfrance.fr/2020/05/exercice-de-jeu-nommez-tout/
+208	1	https://standupfrance.fr/2020/09/exercice-qui-netes-vous-pas/
+209	1	https://standupfrance.fr/2024/06/exercice-le-voyage-temporel/
+210	1	https://standupfrance.fr/2026/01/exercice-travailler-la-voix/
+211	1	Exercice : Identifiez et amplifiez ce qui fait de vous… vous
+212	1	https://deviens-marrant.fr/blog/exercices-developper-humour/
+213	1	https://standupfrance.fr/2021/04/exercice-je-suis-tellement/
+214	1	Exercice : Repérez, renforcez, revendiquez vos points forts
+215	1	Exercice : Résumer son spectacle (même quand on n’en a pas)
+216	1	Exercice d’écriture : l’histoire à partir de mots au hasard
+217	1	Exercice pratique : Testez et faites évoluer votre matériel
+218	1	https://standupfrance.fr/2020/12/exercice-le-roast-express/
+219	1	Atelier Sujet — 5 sujets de sketchs tirés de ta propre vie
+220	1	Exercice : travailler tes transitions comme un fil logique
+221	1	https://standupfrance.fr/2021/12/exercice-challengez-vous/
+222	1	https://standupfrance.fr/2021/01/exercice-se-depresenter/
+223	1	Exercice : le rire différé — créer la seconde de silence
+224	1	Exercice d’amélioration de jeu et de texte : l’inversion
+225	1	https://sallyholloway.com/serious-guide-to-joke-writing/
+226	1	https://standupfrance.fr/2021/10/exercice-parlons-sport/
+227	1	Exercice : Créez votre propre blague en rythme ternaire
+228	1	Exercice : Préparez et testez votre première demi-heure
+229	1	Exercice de créativité : la liste des remerciements (1)
+230	1	Exercice de créativité : le point de vue extraterrestre
+231	1	Exercice : Échangez avec 5 comédiens après un open mic
+232	1	Exercice d’amélioration de blague : l’analyse profonde
+233	1	Exercice — Vacances d’Été : L’Observation Humoristique
+234	1	Interpretación: técnica, personaje, delivery, limpieza
+235	1	Exercice : Faites le point et écoutez où vous en êtes
+236	1	Exercice : Une punchline, trois rires supplémentaires
+237	1	Exercice de créativité : l’histoire drôle révélatrice
+238	1	Exercice pour les Vacances d’Été : Le Journal Comique
+239	1	Exercice pour les Vacances d’Été : Les Défis Comiques
+240	1	https://standupfrance.fr/2023/09/exercice-en-musique/
+241	1	https://standupfrance.fr/2024/04/exercice-lhoroscope/
+242	1	Exercice : Devenez votre propre coach de progression
+243	1	Exercice : le mouvement scénique au service du texte
+244	1	Exercice de créativité à 2 : confronter ses opinions
+245	1	Exercice pratique : Faites de l’humour d’observation
+246	1	https://lallamaschool.com/curso-formulas-del-chiste/
+247	1	Exercice : Hyperbole — L\'exagération sous contrôle
+248	1	Ritmo ternario y regla de tres → ejercicio m15-tres
+249	1	https://lallamaschool.com/curso-monologos-comicos/
+250	1	https://lallamaschool.com/tu-primer-show-stand-up/
+251	1	https://standupfrance.fr/2024/08/lobjet-inattendu/
+252	1	Exercice : jouer les silences comme des répliques
+253	1	Exercice de créativité : Il se passerait quoi si?
+254	1	Tu primer show de stand-up, diario de David Arnau
+255	1	Escribe sobre ti: si sufren contigo, gozarán más
+256	1	Exercice : Listez vos faiblesses et adressez les
+257	1	Exercice de créativité : les Stratégies Obliques
+258	1	Exercice de créativité : l’histoire qui rétrécit
+259	1	Exercice d’écriture : la liste de mots au hasard
+260	1	Réécriture et optimisation — Boostez vos blagues
+261	1	Cómo empezar a hacer stand-up, con Denny Horror
+262	1	Exercice : améliorer un sketch déjà bien établi
+263	1	Exercice de créativité : fulminez et tempêtez !
+264	1	Exercice de créativité : le domaine d’expertise
+265	1	Exercice de créativité : vous vous diriez quoi?
+266	1	https://standupfrance.fr/exercices-de-stand-up/
+267	1	Contratos y cachets → ejercicio m17-produccion
+268	1	Exercice de créativité : trouver l’objectivité
+269	1	Exercice d’écriture : connaitre ses classiques
+270	1	Exercice d’écriture : le pitch version twitter
+271	1	Voz como arma oculta → ejercicio m16-grabacion
+272	1	Exercice de créativité : j’aime/je n’aime pas
+273	1	Exercice d’écriture : le détournement de news
+274	1	Cómo escribir un monólogo, con Tomàs Fuentes
+275	1	Exercice : Modifiez votre routine d’écriture
+276	1	Exercice : la survanne — faire durer le rire
+277	1	Exercice de créativité : l’éternel optimiste
+278	1	Exercice : Maîtriser l\'art du retournement
+279	1	Exercice : travailler la chute émotionnelle
+280	1	Exercice de créativité : donner des surnoms
+281	1	Exercice d’écriture : les 7 péchés capitaux
+282	1	Exercice pratique : Ton monde en une phrase
+283	1	Hacer que los bloques se perciban compactos
+284	1	https://www.jimmycarr.com/product/on-jokes/
+285	1	Exercice : Apprenez à Résumer Votre Humour
+286	1	Exercice : les blagues « à la manière de »
+287	1	Exercice de créativité : changer l’ampoule
+288	1	Exercice d’écriture : Creusez profondément
+289	1	Improvisation écrite — Écrivez sans filtre
+290	1	https://www.kaplancomedy.com/product/book/
+291	1	1. Principios documentados de los autores
+292	1	Biblioteca de ejercicios (índice general)
+293	1	El MC → sección de m17 y ejercicio m17-mc
+294	1	Exercice de créativité : les antagonismes
+295	1	Exercice d’écriture à 2 : le journal télé
+296	1	La sorpresa y la estructura de tres actos
+297	1	Las fórmulas del chiste, con David Martos
+298	1	Primeros pasos e introducción al stand-up
+299	1	Cómo encontrar tu voz, con Esther Gimeno
+300	1	Exercice de créativité : Créer des liens
+301	1	Lo que dices importa: el test del tiempo
+302	1	The Serious Guide to Joke Writing (2010)
+303	1	Últimos consejos de gente que ya lo hizo
+304	1	2. Interpretaciones pedagógicas propias
+305	1	3. Ejercicios originales y adaptaciones
+306	1	Economía de texto → ejercicio m15-dieta
+307	1	El brainstorming y la elección del tema
+308	1	Exercice d’écriture : le journal intime
+309	1	Exercez votre delivery en vous filmant
+310	1	Exercice : Créer sa routine d’écriture
+311	1	Exercice d’écriture : la liste de mots
+312	1	Exercice d’écriture : l’angle familial
+313	1	El roast → sección y ejercicio de m12
+314	1	Exercice : Maîtriser l’art des pauses
+315	1	Exercice : l\'attitude avant le texte
+316	1	Exercice de créativité : Qui suis-je?
+317	1	Exercice d’écriture : Ce que je fais…
+318	1	Exercice d’écriture : la pire version
+319	1	Exercice d’écriture : « c’est comme »
+320	1	Exercice pratique : La machine à rire
+321	1	https://www.judycarter.com/shop-books
+322	1	Cuerpo cómico → ejercicio m16-cuerpo
+323	1	Exercice : Chasse aux idées comiques
+324	1	Exercice de créativité : le « mème »
+325	1	Exercice de créativité : l’horoscope
+326	1	Exercice d’écriture : Amour et haine
+327	1	Exercice pratique : Twiste ton angle
+328	1	Jimmy Carr, Amanda Baker y Abi Grant
+329	1	El criterio para elegir los bloques
+330	1	Exercice de créativité : les 7 âges
+331	1	Exercice de créativité : l’épitaphe
+332	1	Exercice d’écriture : le calendrier
+333	1	Monólogos cómicos, con Martín Piñol
+334	1	¿Qué necesitas para tener una hora?
+335	1	Ensayar una hora antes del estreno
+336	1	Exercice : Points de Vue Multiples
+337	1	Exercice : Repenser ton rôle de MC
+338	1	Exercice : démonter une thématique
+339	1	Exercice : Le Dialogue Improbable
+340	1	Exercice : Le Polissage de Blague
+341	1	Exercice : Testez votre sincérité
+342	1	Martín Pugliese y Flor D’Agostino
+343	1	5. Consejos de práctica escénica
+344	1	Exercice à 2 : que des questions
+345	1	El tema y la tesis del monólogo
+346	1	Exercice : Qui n’êtes vous pas?
+347	1	Exercice de jeu : nom et prénom
+348	1	Exercice de jeu : nommez tout !
+349	1	Exercice d’écriture : détaillez
+350	1	Exercice pratique : Chute libre
+351	1	Step by Step to Stand-Up Comedy
+352	1	Exercice : les blagues locales
+353	1	Exercice d’écriture : le roast
+354	1	Página oficial de Steve Kaplan
+355	1	Exercice : Je suis tellement…
+356	1	Exercice : Le Voyage Temporel
+357	1	Exercice : travailler la voix
+358	1	Ficha en Chicago Review Press
+359	1	Página oficial de Judy Carter
+360	1	Analysez votre propre humour
+361	1	Exercice : Challengez vous !
+362	1	Página oficial de Jimmy Carr
+363	1	Después de estrenar la hora
+364	1	Exercice : le roast express
+365	1	https://deviens-marrant.fr/
+366	1	https://stand-upcomedy.com/
+367	1	Ficha en Planeta de Libros
+368	1	Sitio oficial de Greg Dean
+369	1	Costumbrismo y actualidad
+370	1	El meme → creatividad c55
+371	1	Exercice : Se déprésenter
+372	1	Ficha en Simon & Schuster
+373	1	Cómo ordenar los bloques
+374	1	Exercice : Parlons sport
+375	1	Web oficial de la autora
+376	1	Exercice : En musique !
+377	1	Exercice : l’horoscope
+378	1	4. Ejemplos ficticios
+379	1	Ficha en Google Books
+380	1	El ritmo en una hora
+381	1	Gonzalo Valderrama
+382	1	Stephen Rosenfield
+383	1	L’Objet Inattendu
+384	2	m02-desproporcion
+385	1	Página del curso
+386	2	m04-retournement
+387	2	m05-transiciones
+388	4	m06-autorretrato
+389	2	Ficha en Amazon
+390	2	Kristof Micholt
+391	1	m02-perspectiva
+392	1	m16-autoficcion
+393	2	m19-reescritura
+394	1	Sally Holloway
+395	1	m06-superpoder
+396	1	m07-manifiesto
+397	1	m07-obsesiones
+398	1	m09-movimiento
+399	1	m17-produccion
+400	2	m02-actitudes
+401	1	m04-hiperbole
+402	1	m05-callbacks
+403	2	m09-emocional
+404	2	m09-silencios
+405	2	m12-distancia
+406	2	m13-personaje
+407	1	m16-grabacion
+408	1	m19-protocolo
+409	1	m21-costumbre
+410	1	David Nihill
+411	1	Steve Kaplan
+412	1	m05-survanne
+413	2	m07-tecnicas
+414	1	m09-diferida
+415	2	m15-anatomia
+416	2	m19-metricas
+417	2	m20-homenaje
+418	1	Gene Perret
+419	1	Judy Carter
+420	2	m01-detalle
+421	2	m02-abogado
+422	1	m04-maquina
+423	1	m09-actitud
+424	2	m11-publico
+425	2	m19-escucha
+426	4	m01-rutina
+427	1	m02-twiste
+428	1	m04-regla3
+429	3	m07-rasgos
+430	1	m08-sketch
+431	2	m14-diario
+432	1	m16-cuerpo
+433	1	m18-opener
+434	1	Greg Dean
+435	4	m01-temas
+436	4	m02-cinco
+437	2	m02-mundo
+438	1	m04-chute
+439	2	m05-cinco
+440	1	m06-nosoy
+441	1	m10-set10
+442	1	m10-set15
+443	1	m12-linea
+444	2	m12-roast
+445	1	m15-dieta
+446	3	m17-pitch
+447	2	m20-ficha
+448	1	m01-mina
+449	1	m07-tres
+450	1	m08-peor
+451	2	m08-tres
+452	1	m11-tags
+453	2	m14-plan
+454	1	m14-set5
+455	1	m15-beat
+456	1	m15-tres
+457	1	m20-ruta
+458	2	m01-inv
+459	4	m03-lab
+460	1	m09-voz
+461	1	m14-red
+462	1	m17-mc
+463	1	s01-c
+464	3	c01
+465	2	c02
+466	3	c03
+467	1	c04
+468	2	c05
+469	1	c07
+470	1	c08
+471	1	c10
+472	1	c13
+473	1	c15
+474	1	c16
+475	1	c19
+476	2	c28
+477	1	c29
+478	1	c30
+479	4	c31
+480	2	c32
+481	1	c33
+482	1	c34
+483	3	c37
+484	1	c40
+485	1	c42
+486	1	c44
+487	2	c45
+488	2	c46
+489	1	c49
+490	1	c50
+491	1	c51
+492	1	c52
+493	1	c53
+494	1	c54
+495	1	c55
+496	1	c56
+497	2	c57
+498	1	c60
+499	1	c61
+500	1	c62
+501	4	c63
+502	1	c64
+503	5	c65
+504	1	c66
+505	5	c67
+506	2	c69
+507	1	c70
+508	1	c71
+509	1	c72
+510	2	c73

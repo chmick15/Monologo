@@ -1,0 +1,443 @@
+0	1	⏎      <p>Toda la sesión sigue una misma cadena, que es el esqueleto de todo el curso:</p>⏎      <p class="lead"><strong>hecho → emoción → opinión → ángulo → premisa → chiste → tag → persona → bit → texto</strong></p>⏎      <p>Cada paso de las sesiones 1 y 2 trabaja un eslabón de esta cadena: la Sesión 01 llega hasta el bit, la Sesión 02 prueba estilos, edita y cierra el texto. Si al final tienes 
+1	1	1. Quiero parecer espontáneo / En realidad el "plan improvisado" lo redacté el jueves.\n2. Quiero parecer Minimalista / En realidad conservo cargadores de teléfonos que ya no existen.\n3. Quiero parecer buen conversador / En realidad escucho con la mente en mi próxima frase.\n4. Quiero parecer relajado con el dinero / En realidad llevo la cuenta de la cocina compartida con decimales.\n5. Quiero pa
+2	1	⏎      <p>Esta sesión está pensada para hacerse <strong>de una tirada o en dos bloques</strong>, con temporizador. La regla de la casa: <em>escribes primero, juzgas después</em>. Ningún ejercicio de esta sesión se corrige mientras lo haces; la relectura y la edición llegan en la Sesión 02, donde sí se edita.</p>⏎      <p>Necesitas: papel o esta aplicación, 90–105 minutos sin interrupciones, y hone
+3	1	Contexto: primera entrevista de trabajo. Traje nuevo, corbata prestada.\nObjetivo: parecer profesional, tranquilo, con el futuro bajo control.\nObstáculo: llegué 40 minutos pronto.\nEscalada: 1) decidí esperar en un banco; 2) el banco tenía sol y yo tenía ojos; 3) me dormí. Me despertó una recepcionista con tres toques ceremoniales.\nConclusión: "En la entrevista me preguntaron si estaba cómodo. D
+4	1	Historia: mi primera entrevista de trabajo.\nQué pasó: llegué 40 minutos pronto y esperé en un banco a que fuera "la hora".\nQué quería: parecer tranquilo y profesional.\nQué lo impidió: me dormí en el banco y entraron a buscarme dos veces.\nMejor detalle: la recepcionista me llamó tres veces con la mano antes de tocarme el hombro, como se despierta a un estatua.
+5	1	Quiero parecer alguien tranquilo que lo lleva todo con soltura.\nEn realidad gestiono mi vida con recordatorios que ignoro con estilo.\nMi contradicción central: predico la calma y administro el pánico con hoja de cálculo.\nDefiendo: que la mayoría de los problemas serios son problemas de horario.\nCuando algo sale mal: lo documento. Para futuros argumentos.
+6	1	Tema: quedarme dormido en la entrevista.\n- Exageración: "Fui tan puntual que llegué al día anterior. Literalmente: me dormí en él".\n- Ironía: "Adoro dar una primera impresión. La mía fue sonora".\n- Autodesprecio: "Soy la única persona que suspendió una entrevista por descansar".\n- Mala fe: "No me dormí: practicaba escucha activa con los ojos cerrados".
+7	1	Premisa: el afecto se mide en megas.\nPreparación: "Mi abuela me manda un corazón animado cada mañana a las 8:00. Puntual. Con música de fondo de una boda que no existe."\nRemate: "Es su manera de decirme: sigues soltero. Y sonríe: tiene datos".\nAlternativa: "Si no contesto antes del mediodía, me lo reenvía con el corazón en negativo".
+8	1	<p>Ensayo general completo: de pie, cronómetro, público imaginario o real. Después escribe tu lista de salida para la actuación real: dónde buscar micrófono abierto, qué llevas (guion impreso con pausas), tu plan si la sala está vacía, y la nota que te dejarás tras actuar (la reescritura pos-actuación, módulo 10).</p>
+9	1	⏎      <p>Repasa las secciones <a href="#/modulo/m02">Módulo 02 · Mirada cómica</a>: qué es un ángulo, el catálogo de actitudes y la regla del extremo honesto. Los pasos A-C cierran el material de la Sesión 01 (estilos, edición y primer texto guardado); los pasos D-F generan ángulos, premisas y sus variantes.</p>
+10	1	<p>Otros 10 minutos, dos listas de 5: <strong>obsesiones</strong> (cosas en las que piensas más de lo razonable) e <strong>injusticias personales</strong> (pequeñas o grandes cosas que te parecen mal y que nadie parece denunciar). Formato recomendado: "Lo que me vuelve loco de X no es X, es Y".</p>
+11	1	<p>Con todo lo anterior a la vista, responde en primera persona: ¿cómo quiero que me vean?, ¿cómo soy en realidad?, ¿cuál es mi contradicción central?, ¿qué defiendo?, ¿cómo reacciono cuando algo sale mal? Escribe la ficha en 8–10 frases. La encontrarás editable en la sección "Mis personajes".</p>
+12	1	<p>Repasa tu vida por etapas (infancia, instituto, primera casa, familia, trabajo, viajes). Para cada etapa, una historia que SIEMPRE cuentas en las cenas. Elige tres y escribe cada una en 5 líneas: qué pasó, qué querías, qué lo impidió y el mejor detalle (un objeto, una frase dicha, un olor).</p>
+13	1	ANTES: "Bueno, pues resulta que yo ese día llegué cuarenta minutos antes de la hora de la entrevista porque quería estar tranquilo, y me senté en un banco".\nDESPUÉS: "Llegué cuarenta minutos pronto. Quería estar tranquilo. Me senté en un banco." (12 palabras menos, mismo sentido, más ritmo).
+14	1	<p>Ensambla tu bit editado + tu chiste + un tag en un texto de 1 minuto con comienzo ("Buenas, soy… y hoy vengo a hablar de…") y cierre. Guárdalo en <a href="#/textos">Mis textos</a> con estado "Primera versión". Después continúa con el Paso D: premisas nuevas para la siguiente sesión.</p>
+15	1	Obsesiones:\n1. Las personas que entran al ascensor antes de que salgamos.\n2. El "te llamo" que es una forma de despedida, no un plan.\nInjusticias:\n1. El envase de la mozzarella: cuatro capas de plástico por una bola.\n2. Que el asiento "preferente" sea el más incómodo del transporte.
+16	1	<p>Pon un temporizador de 10 minutos y escribe <strong>10 contradicciones tuyas</strong> con el formato "Quiero parecer X / En realidad hago Y". No pares a pensar: si te paras, es que estás editando. Las contradicciones pequeñas y domésticas valen más que las grandes y filosóficas.</p>
+17	1	Observación: los grupos de familiares envían cadenas de buenos días.\nPremisa: "En mi familia, el afecto se mide en megas de reenvío".\nObservación: me dormí en la entrevista.\nPremisa: "Soy la prueba de que la puntualidad es una trampa diseñada para gente que madruga".
+18	1	<p>Toma cinco observaciones de los pasos anteriores y conviértelas en premisas con la fórmula: <strong>[tema específico] + [tu opinión extrema pero defendible]</strong>. Una premisa no es un dato: es una afirmación con la que alguien podría discrepar.</p>
+19	1	<p>Toma tu bit del Paso I (Sesión 01) y escribe dos versiones abreviadas: una en registro observacional (menos "yo", más "todos") y una en registro sarcástico (más filo, menos historia). Compara las tres versiones: ¿cuál suena más a ti?</p>
+20	1	<p>Tu bit elegido y tu mejor chiste, a prueba de tres filtros: 1) elimina toda palabra que no trabaje; 2) acerca cada remate al final de su frase; 3) lee en voz alta y corrige donde tropieces. No añadas nada nuevo: solo recorta y afina.</p>
+21	1	Cuando el material repose (idealmente 1–2 días), pasa a la Sesión 02: ahí sí se edita —estilos, reescritura y primer texto— y después se desarrollan premisas nuevas. Antes de eso, no edites: descansa la vista y vuelve con ojos de público.
+22	1	<p>Elige la mejor historia del paso C y escríbela en cinco etapas: contexto (2 frases), objetivo (1), obstáculo (1–2), escalada (3 intentos), conclusión con remate. Inserta al menos uno de tus chistes o tags del paso F-G si encaja.</p>
+23	1	⏎      <p>Repasa <a href="#/modulo/m06">Módulo 06 · Persona escénica</a>: máscara social vs realidad interior, ingredientes de la ficha. Tu ficha de la sesión 01 está en <a href="#/personaje">Mis personajes</a>: ábrela.</p>
+24	1	<p>De todo lo generado, elige TRES premisas para la sesión 03 con estos criterios: 1) te importa de verdad; 2) el público la reconocería; 3) aguanta desarrollo (hay personaje y obstáculo). Escribe por qué las eliges.</p>
+25	1	Observacional: "Llegar 40 minutos pronto a una entrevista es una forma elegante de decir que tienes miedo. Todos lo hemos hecho."\nSarcástico: "Sí, me dormí en la calle antes de mi entrevista. Elegante hasta el final".
+26	1	<p>Elige tus dos mejores premisas. Para cada una, escribe: preparación (2–3 frases que activan una expectativa) y remate (la frase que la rompe). Después escribe una alternativa de remate para cada chiste y elige.</p>
+27	1	⏎      <p>Repasa <a href="#/modulo/m07">Módulo 07 · Encontrar tu estilo</a>: tendencias y perfil de evolución. Ten a mano el <a href="#/evolucion">panel Mi evolución</a>: sus estadísticas alimentan este análisis.</p>
+28	1	Remate: "Es su manera de decirme: sigues soltero".\nTag 1 (exageración): "Y los cumpleaños: dos corazones. Es su 11-S emocional".\nTag 2 (voz del personaje): "Le pregunté por qué. Contestó con otro corazón. Táctica".
+29	1	<p>Haz los ejercicios "Una anécdota en cinco etapas" y "La escalada" del módulo 05 sobre la misma historia: primero la estructura, luego la cadena de consecuencias absurdas. Ensambla ambos en un borrador.</p>
+30	1	<p>Toma tus chistes de la sesión 03 y reescríbelos "con la voz de tu persona escénica" (su vocabulario, su actitud ante el conflicto). ¿Cambian? ¿Mejoran? Anota qué ajustes hace la persona al material.</p>
+31	1	<p>Haz los ejercicios "La actitud antes del texto" y "El movimiento escénico" del módulo 09 sobre la apertura y el cierre de tu set (las dos zonas más expuestas). Decide actitud y movimientos finales.</p>
+32	1	Set de 5 minutos ensayado, marcado, grabado y corregido; actitud y movimiento decididos; plan de test público escrito. El ciclo completo del curso: material → chistes → persona → bits → set → escenario.
+33	1	<p>Para cada chiste del paso F, escribe dos tags: frases breves que prolongan el mismo remate sin nueva preparación. Cambia el ángulo (exagera, da voz al personaje, saca una consecuencia).</p>
+34	1	<p>Elige los dos temas más potentes de los pasos A-C. Para cada uno, escribe cuatro ángulos con la fórmula de actitud: exageración, ironía, autodesprecio y mala fe. Una frase por ángulo.</p>
+35	1	Un primer texto cerrado (estilos probados, pasada de edición y texto guardado en Mis textos), diez premisas nuevas, quince ángulos y tres premisas seleccionadas para construcción de chistes.
+36	1	<p>Vuelve a responder las ocho preguntas del autorretrato (módulo 06) SIN mirar la primera versión. Después compáralas: dónde coinciden, ahí hay persona; donde no, hay estado de ánimo.</p>
+37	1	⏎      <p>Repasa <a href="#/modulo/m08">Módulo 08 · Reescritura</a> y <a href="#/modulo/m10">Módulo 10 · Construir un set</a>: lista de revisión, oralidad, estructura de actuación.</p>
+38	1	<p>Tu mejor chiste, pasado por el "chute libre" del módulo 04: remate sencillo, absurdo, sarcástico, de autodérision y de exageración. Guarda los que no elijas: son tags futuros.</p>
+39	1	<p>Elige tres premisas del ejercicio A. Para cada una, cinco ángulos con las actitudes del módulo 02. Luego haz el ejercicio "Twiste ton angle" del módulo 02 sobre la mejor.</p>
+40	1	<p>Ejercicio D del módulo 07: el manifiesto. Después escribe una frase de "carta de presentación" que resuma tu estilo en una línea (tu "mundo en una frase", actualizada).</p>
+41	1	⏎      <p>Repasa <a href="#/modulo/m05">Módulo 05 · Storytelling y bits</a>: anatomía del bit, tipos de transición, la regla "objetivo pequeño, empeño desproporcionado".</p>
+42	1	<p>Identifica el eslabón débil del set y escribe tu plan: qué haces si ese chiste cae (tag de reserva, transición de emergencia). Ensaya el set completo una vez de pie.</p>
+43	1	Un inventario completo de material personal (contradicciones, obsesiones, historias), cuatro ángulos, dos chistes con tags y un bit de 1 minuto listo para la Sesión 02.
+44	1	⏎      <p>Repasa <a href="#/modulo/m04">Módulo 04 · Construcción de chistes</a>: piezas del chiste, diagnóstico del chiste flojo. Ten a mano tus premisas elegidas.</p>
+45	1	<p>De tu tabla de contradicciones, elige una y escríbela en tres formatos: como titular de tu show, como respuesta a "¿de qué hablas?", y como chiste en sí misma.</p>
+46	1	<p>Dos tags por chiste y una "regla de tres" construida desde uno de ellos (dos elementos lógicos + el tercero roto). Lee el conjunto en voz alta y cronometra.</p>
+47	1	<p>Ejecuta la "máquina de chistes" del módulo 04 tres veces, una por premisa. No te detengas en perfeccionar el primero: termina los tres y luego compara.</p>
+48	1	<p>Haz los ejercicios B, C y E del módulo 07 (técnicas que salen solas, obsesiones, firmas). Con los datos, responde: ¿qué tendencia domina? ¿cuál falta?</p>
+49	1	⏎      <p>Repasa <a href="#/modulo/m09">Módulo 09 · Interpretación</a>: instrumentos, gestión de risas, risa diferida. Necesitarás teléfono para grabar.</p>
+50	1	<p>Ensambla apertura + bit + tag + cierre en un texto de 2 minutos. Crónometralo de pie, en voz alta. Guárdalo en Mis textos con estado "En desarrollo".</p>
+51	1	<p>Aplica la survanne (módulo 05) al mejor remate de tu bit, y conecta tu bit con el chiste de la sesión 03 mediante dos tipos de transición distintos.</p>
+52	1	<p>Marca tu set de 5 (pausas | y ||), ensáyalo tres veces de pie en voz alta y graba la tercera. Escucha: ¿dónde precipitas? ¿dónde se cae la energía?</p>
+53	1	<p>Diez premisas en 15 minutos con la fórmula [tema específico] + [opinión defendible]. Prohibido borrar. La calidad media no importa; el volumen sí.</p>
+54	1	<p>Aplica los ejercicios "Tres versiones" y "Eliminar el 30 %" del módulo 08 a tu bit de 2 minutos. Deja pasar una noche entre pasadas si puedes.</p>
+55	1	Ficha de persona escénica consolidada (autorretrato v2, contradicción central, ajuste de material). El resto del curso se escribe "con esta voz".
+56	1	Usa la tabla de actitudes del Módulo 02 como menú: exageración, ironía, sarcasmo, absurdo, autodesprecio, mala fe, perspectiva inesperada.
+57	1	Tres chistes completos, un chute libre, tags y una regla de tres. El mejor conjunto, guardado en Mis chistes con técnica y evaluación.
+58	1	<p>Monta el set de 5 con el ejercicio "Proyecto 2" del módulo 10 y el organizador de set. Guion completo marcado con pausas.</p>
+59	1	Pasos: premisa → situación → expectativa → lectura alternativa → punchline → 3 alternativas → leer en voz alta → elegir.
+60	1	1. Comienzo: presentación y tema (10 s).\n2. El chiste principal (20 s).\n3. El bit (40 s).\n4. Tag y cierre (10 s).
+61	1	Actúa. Anota justo después. Reescribe. Y vuelve a empezar: la sesión 1, un mes después, con mejor material.
+62	1	Si tu premisa podría estar en un titular de prensa sin molestar a nadie, no es una premisa: es una noticia.
+63	1	Producir tu primer inventario de material personal (contradicciones, obsesiones, injusticias, historias).
+64	1	Sesión 03: convertir esas tres premisas en chistes completos con la máquina de chistes y el chute libre.
+65	1	90 segundos por premisa. Si te bloqueas, cambia de área: casa, transporte, dinero, familia, tecnología.
+66	1	Un mapa de tu estilo actual (tendencias dominantes, técnicas, temas, firmas) y un manifiesto guardado.
+67	1	Bit reescrito en dos pasadas, set de 5 minutos montado y cronometrado, plan B para el material débil.
+68	1	Pregunta decisiva: si solo pudieras hablar de UNA cosa durante dos minutos, ¿cuál? Esa va primera.
+69	1	Guarda el texto con fecha: dentro de un mes, compararlo será la mejor métrica de tu progreso.
+70	1	El "mejor detalle" es la joya de la historia: sin él, es un resumen; con él, es una escena.
+71	1	Prueba de discutibilidad: ¿podrías imaginar a alguien respondiendo "¿y por qué dices eso?"?
+72	1	Sesión 08: interpretación y preparación escénica. A partir de aquí, el trabajo es de pie.
+73	1	Cerré el texto de la Sesión 01: está guardado en Mis textos, como el resto del material.
+74	1	Un bit de 2 minutos estructurado, con survanne y transiciones, guardado y cronometrado.
+75	1	El remate va al final de la última frase, siempre: nunca antes de la última palabra.
+76	1	No repitas el mismo tema diez veces: cambia de área (casa, trabajo, amigos, dinero).
+77	1	Si un tag es mejor que el remate, tienes un problema agradable: cámbialos de puesto.
+78	1	Tema 1:\n- Exageración: …\n- Ironía: …\n- Autodesprecio: …\n- Mala fe: …\nTema 2:\n…
+79	1	Las premisas que quedaron fuera no se pierden: guárdalas con etiqueta "reserva".
+80	1	No busques la "mejor": busca la más tuya. Ese dato alimenta la persona escénica.
+81	1	Convertir una de tus historias del paso C en una secuencia cómica de 1 minuto.
+82	1	Marca el ángulo que más se parece a cómo hablas: pista de tu persona (paso H).
+83	1	Cerrar la sesión con un texto de 1 minuto guardado, versionado y evaluado.
+84	1	Detectar la distancia entre tu imagen y tu conducta: la cantera principal.
+85	1	Producir 10 premisas nuevas de calidad variable (el filtro llega después).
+86	1	Listar aquello que te saca de quicio: la gasolina emocional del material.
+87	1	Terminé con un bit que podría decir en voz alta sin leerlo todo el rato.
+88	1	¿Tiene contexto, objetivo, obstáculo y al menos tres pasos de escalada?
+89	1	La estructura "no es X, es Y" ya es medio chiste: obliga a precisión.
+90	1	Construir tres chistes completos desde las premisas de la sesión 02.
+91	1	Una segunda pasada del autorretrato, una semana después del primero.
+92	1	Encontrar al menos cuatro ángulos distintos para tus mejores temas.
+93	1	Si el remate necesita explicación, no es el remate: es el problema.
+94	1	Chiste 1:\nPreparación: …\nRemate: …\nAlternativa: …\nChiste 2:\n…
+95	1	Contexto: …\nObjetivo: …\nObstáculo: …\nEscalada: …\nConclusión: …
+96	1	Sesión 04: dar con la persona escénica que sostendrá ese material.
+97	1	Si un chiste no cuaja en 10 minutos, apártalo y pasa al siguiente.
+98	1	Si una contradicción te da un poco de vergüenza, es buena: déjala.
+99	1	¿Tres chistes con expectativa clara y remate al final de la frase?
+100	1	Extraer tres historias reales con conflicto y detalle específico.
+101	1	Marca el ángulo que te resulte más natural: es tu firma otra vez.
+102	1	Convertir tus observaciones en enunciados con opinión y tensión.
+103	1	Léelo en voz alta dos veces: la segunda, a un oyente imaginario.
+104	1	Esta ficha es un borrador: se editará con cada mes de práctica.
+105	1	No imites a ningún cómico: usa las respuestas de los pasos A-D.
+106	1	Reescribir tu bit en dos estilos distintos para conocer tu voz.
+107	1	Sé qué emociones manejo en escena (confesar, acusar, rendirme).
+108	1	Montar el set de 5 minutos con apertura, dos bloques y cierre.
+109	1	Aplicar el catálogo de actitudes a tus tres mejores premisas.
+110	1	Añadir prolongaciones a tus remates para multiplicar la risa.
+111	1	Definir dos firmas de estilo que conservar y una que romper.
+112	1	Redactar el primer borrador de tu ficha de persona escénica.
+113	1	¿Cómo ha ido esta primera sesión de escritura, en una frase?
+114	1	Cerrar el primer texto con una pasada de estilos y edición.
+115	1	El contexto debe caber en dos frases: el resto es escalada.
+116	1	Encontré material suficiente (contradicciones e historias).
+117	1	Los cuatro ángulos deben sonar a cuatro personas distintas.
+118	1	Validar que el material del módulo 04 "suena" a tu persona.
+119	1	Producir los dos primeros remates completos de tu carrera.
+120	1	¿Al menos una te emociona de verdad (cabreo, risa, rabia)?
+121	1	¿Se puede leer sin saber quién eres y aun así reconocerte?
+122	1	Guarda las premisas con sus ángulos en el Banco de ideas.
+123	1	Sesión 02 · Cerrar el primer texto y desarrollar premisas
+124	1	Sesión 07: reescritura seria y construcción del set de 5.
+125	1	¿Alguna es tan tuya que nadie más podría haberla escrito?
+126	1	Distinguir observación de opinión en tus propios textos.
+127	1	Probar la persona reescribiendo un chiste tuyo con ella.
+128	1	Ampliar tu material de la sesión 01 con nuevos ángulos.
+129	1	Construir tus dos primeros chistes completos, con tags.
+130	1	Convertir observaciones en premisas con punto de vista.
+131	1	Prefiere historias donde TÚ sales mal: más complicidad.
+132	1	Producción masiva sin filtro, 15 minutos cronometrados.
+133	1	Sesión 06: mirar todo lo escrito y encontrar tu estilo.
+134	1	Tengo al menos un chiste que repetiría ante gente real.
+135	1	¿Los tres formatos dicen lo mismo sin repetir palabras?
+136	1	Elegir y escribir tu contradicción central de trabajo.
+137	1	Observacional: …\nSarcástico: …\nMe quedo con… porque…
+138	1	Elegir tus 3 premisas más potentes para la sesión 03.
+139	1	Guarda las dos listas: los pasos siguientes las usan.
+140	1	Las más absurdas a veces son las que más dan después.
+141	1	Primera pasada de edición sobre tu material del día.
+142	1	Analizar el material acumulado de las sesiones 1–5.
+143	1	Guarda las tres versiones en Mis textos si quieres.
+144	1	Profundizar el borrador de persona de la sesión 01.
+145	1	Aplicar criterios de selección en lugar de gustos.
+146	1	Sesión 05: de chistes sueltos a bits con historia.
+147	1	¿Hay al menos tres que podrías contar en voz alta?
+148	1	¿Los chistes reescritos suenan a la misma persona?
+149	1	¿Se entiende la expectativa que rompe cada remate?
+150	1	Aplicar la lista de revisión a tu mejor material.
+151	1	No lo des por malo ni por bueno: es la versión 1.
+152	1	Practicar cinco familias de remate (chute libre).
+153	1	Puedo leer los chistes en voz alta sin tropiezos.
+154	1	Sesión 08 · Interpretación y preparación escénica
+155	1	Tres chistes completos con el proceso de 8 pasos.
+156	1	Mis preparaciones activan una expectativa clara.
+157	1	Redactar un primer borrador de persona escénica.
+158	1	Tengo fecha o sitio para el primer test público.
+159	1	¿El plan B cabe en el hueco sin romper el ritmo?
+160	1	¿Se basa en piezas concretas, no en impresiones?
+161	1	Cinco familias de remate sobre tu mejor chiste.
+162	1	Conectar dos temas con transiciones trabajadas.
+163	1	El bit tiene estructura (objetivo y obstáculo).
+164	1	Marcar y ensayar el set con pausas y actitudes.
+165	1	Sé qué premisa voy a construir en la sesión 03.
+166	1	¿Las transiciones suenan naturales en voz alta?
+167	1	¿Los remates son cortos (menos de 20 palabras)?
+168	1	Ensayo general y preparación del test público.
+169	1	Historia 1:\n…\nHistoria 2:\n…\nHistoria 3:\n…
+170	1	Paso E · Transformar observaciones en premisas
+171	1	Salir con el set listo para un primer público.
+172	1	Verificar coherencia entre persona y material.
+173	1	Apertura + bit 1 + bit 2 + callback + cierre.
+174	1	Chiste 1 tags:\n1. …\n2. …\nChiste 2 tags:\n…
+175	1	Paso D · Calentamiento: diez premisas rápidas
+176	1	Paso F · El filtro: seleccionar tres premisas
+177	1	Preparar el material para el test en público.
+178	1	Sesión 05 · Storytelling y desarrollo de bits
+179	1	¿La última versión es más corta y suena oral?
+180	1	Añadir tags y una regla de tres al material.
+181	10	Ejemplo completo (inventado para este curso)
+182	1	La ficha está actualizada en Mis personajes.
+183	1	Los tags deben ser más cortos que el remate.
+184	1	Paso B · Obsesiones e injusticias personales
+185	1	¿Al menos dos te hacen sonreír al releerlos?
+186	1	¿Hay un remate de conclusión que reencuadre?
+187	1	¿Identificaste tus dos actitudes dominantes?
+188	1	Antes / después (inventado para este curso)
+189	1	No juzgues ninguna hasta terminar las diez.
+190	1	Si dudas entre dos versiones, la más corta.
+191	1	¿Hay al menos tres respuestas coincidentes?
+192	1	Mi material existente suena a esa persona.
+193	1	Mis premisas tienen punto de vista propio.
+194	1	Paso C · Encontrar material autobiográfico
+195	1	Proteger las risas y conectar los bloques.
+196	1	Sesión 03 · Construir chistes y punchlines
+197	1	¿Anotaste un detalle concreto en cada una?
+198	1	¿Cada historia tiene objetivo + obstáculo?
+199	1	¿El conjunto dura 40–60 segundos seguidos?
+200	1	A · Rehacer el autorretrato con distancia
+201	1	Cronométralo en voz alta: 60–90 segundos.
+202	1	Estructurar una anécdota en cinco etapas.
+203	1	Leer todo en voz alta y elegir versiones.
+204	1	Mi persona tiene una contradicción clara.
+205	1	Mis remates rompen una expectativa clara.
+206	1	Reescribí sin destruir lo que funcionaba.
+207	1	Sesión 06 · Encontrar estilo y voz propia
+208	1	Sesión 07 · Reescribir y construir un set
+209	1	Un bit estructurado con escalada interna.
+210	1	¿La lista de salida incluye dónde actuar?
+211	1	Desarrollar una escalada y una survanne.
+212	1	Mis remates llegan al final de la frase.
+213	1	Mis ángulos suenan a personas distintas.
+214	1	Paso I · Transformar una anécdota en bit
+215	1	Rodear tus chistes de material de apoyo.
+216	1	¿El texto es al menos un 20 % más corto?
+217	1	¿Ensayo completo sin pararte a corregir?
+218	1	1. Quiero parecer… / En realidad…\n2. …
+219	1	A · Anécdota en cinco etapas + escalada
+220	1	B · La contradicción central definitiva
+221	1	Clasificar remates y detectar patrones.
+222	1	Sesión 01 · Encontrar material personal
+223	1	Sé qué remate es el más fuerte del bit.
+224	1	¿Conservan el tema del chiste original?
+225	1	¿Las versiones son realmente distintas?
+226	1	¿Llegaste a 10 sin parar el cronómetro?
+227	1	Detectar técnicas y temas recurrentes.
+228	1	Mi bit tiene una historia reconocible.
+229	1	Paso A · Inventario de contradicciones
+230	1	Pega aquí el bit y el chiste editados…
+231	1	Sesión 04 · Crear una persona escénica
+232	1	Tres historias con conflicto y detalle
+233	1	¿Actualiza tu ficha en Mis personajes?
+234	1	Ajustar actitud y plan de movimiento.
+235	1	Dos minutos por remate. Sin corregir.
+236	1	Ensayar el movimiento y los act-outs.
+237	1	Mi actitud de apertura es consciente.
+238	1	Mi análisis se basa en material real.
+239	1	Obsesiones:\n1. …\nInjusticias:\n1. …
+240	1	Sé dónde precipito y lo he corregido.
+241	1	Dos pasadas de edición sobre tu bit.
+242	1	El ensayo general fluyó sin paradas.
+243	1	Grabarte y corregir precipitaciones.
+244	1	Guion marcado y tres pasadas de pie.
+245	1	Tengo plan B para el material débil.
+246	1	El texto es notablemente más corto.
+247	1	Encontrar tu contradicción central.
+248	2	Escribir tu manifiesto humorístico.
+249	1	¿Las tres pasan los tres criterios?
+250	1	Elegí con criterios, no por gusto.
+251	1	Manifiesto + frase de presentación
+252	1	Paso A · Probar diferentes estilos
+253	1	Paso E · Cinco ángulos por premisa
+254	1	¿Las cinco etapas están presentes?
+255	1	¿Puedes decirlo en 60–75 segundos?
+256	1	Chistes reescritos con la persona
+257	1	El guion está marcado con pausas.
+258	1	La contradicción en tres formatos
+259	1	Paso H · Primera persona escénica
+260	1	Tener un primer bit de 2 minutos.
+261	1	¿5:00–6:00 reales con cronómetro?
+262	1	¿Cada movimiento tiene propósito?
+263	1	¿Las cinco tienen punto de vista?
+264	1	¿Tomaste una decisión consciente?
+265	1	C · El bit completo de 2 minutos
+266	1	Segunda versión del autorretrato
+267	1	¿Al menos cinco son discutibles?
+268	1	¿Tres pasadas grabadas al menos?
+269	1	C · Simulacro y lista de salida
+270	1	Chiste 1: preparación / remate…
+271	1	Generé premisas sin bloquearme.
+272	1	La escalada agrava paso a paso.
+273	1	Los tags prolongan sin repetir.
+274	1	Puedo describirla en una frase.
+275	1	B · Chute libre sobre el mejor
+276	1	C · Tu persona lee tus chistes
+277	1	El set tiene estructura clara.
+278	1	Paso C · Crear un primer texto
+279	1	Practicar el recorte del 30 %.
+280	1	Sé qué técnicas dominan en mí.
+281	1	¿Cuatro tags en total, breves?
+282	1	¿Podrías defender la elección?
+283	1	¿Se puede decir sin tropiezos?
+284	1	Actitud y movimientos finales
+285	1	El conjunto dura lo que debe.
+286	1	Paso F · Construir punchlines
+287	1	Tres premisas × cinco ángulos
+288	1	¿Está guardado en Mis textos?
+289	1	¿Hay una contradicción clara?
+290	1	5 obsesiones + 5 injusticias
+291	1	A · Auditoría de tu material
+292	1	A · La máquina de chistes ×3
+293	1	A · Marcado y ensayo técnico
+294	1	Coincidencias con la primera
+295	1	Conclusiones de la auditoría
+296	1	El manifiesto me representa.
+297	1	Las transiciones no fuerzan.
+298	1	Método: del hecho a la frase
+299	1	Paso D · Identificar ángulos
+300	1	¿Elegiste con razón escrita?
+301	1	B · Survanne y transiciones
+302	1	Las tres elegidas y por qué
+303	1	Sé qué firma quiero romper.
+304	1	¿Podrías colgarla como bio?
+305	1	B · Actitudes y movimiento
+306	1	Dos temas × cuatro ángulos
+307	1	¿Cinco familias distintas?
+308	1	Cómo funciona esta sesión
+309	1	Preparar el test público.
+310	1	Sé qué me falta entrenar.
+311	1	A · Reescritura completa
+312	1	C · Tags y regla de tres
+313	1	Dos versiones + elección
+314	1	Ensamblar y cronometrar.
+315	1	Notas de las grabaciones
+316	1	Notas del ensayo general
+317	1	B · El set de 5 minutos
+318	1	Cronometré por bloques.
+319	1	¿Ocho ángulos en total?
+320	1	Eslabón débil y plan B
+321	1	Las versiones editadas
+322	1	Tres chistes completos
+323	2	10 min (cronometrado)
+324	1	Dos chistes completos
+325	1	La ficha (borrador 1)
+326	1	El texto de 1 minuto
+327	1	Estructura del texto
+328	1	Tags y regla de tres
+329	1	¿Diez en 15 minutos?
+330	1	Dos tags por chiste
+331	1	El bit de 2 minutos
+332	1	El borrador del bit
+333	1	Paso B · Reescribir
+334	1	Paso G · Crear tags
+335	1	Prueba de selección
+336	7	Recordatorio rápido
+337	1	¿Escribiste las 10?
+338	1	10 contradicciones
+339	1	El bit de 1 minuto
+340	1	Guion del set de 5
+341	1	¿2:00–2:30 reales?
+342	1	B · El manifiesto
+343	1	C · Plan de fuego
+344	1	Dos transiciones
+345	1	¿Quince ángulos?
+346	1	Lista de salida
+347	1	contradicciones
+348	1	Cinco premisas
+349	1	Ritmo objetivo
+350	1	Cinco remates
+351	1	Diez premisas
+352	1	Guion marcado
+353	1	Las versiones
+354	1	transiciones
+355	1	comparacion
+356	1	1. …\n2. …
+357	1	90–105 min
+358	2	90–120 min
+359	2	Qué cambió
+360	1	decisiones
+361	1	manifiesto
+362	1	reescritos
+363	2	60–75 min
+364	1	60–90 min
+365	2	75–90 min
+366	1	auditoria
+367	1	historias
+368	1	seleccion
+369	1	sensacion
+370	1	simulacro
+371	2	versiones
+372	2	premisas
+373	1	survanne
+374	1	Suvanne
+375	1	Tiempos
+376	2	angulos
+377	1	cambios
+378	2	chistes
+379	1	editado
+380	1	marcado
+381	1	remates
+382	7	10 min
+383	9	15 min
+384	5	20 min
+385	2	25 min
+386	6	30 min
+387	1	40 min
+388	1	listas
+389	1	salida
+390	1	crono
+391	1	ficha
+392	1	guion
+393	2	notas
+394	1	s01-a
+395	1	s01-b
+396	1	s01-c
+397	1	s01-d
+398	1	s01-e
+399	1	s01-f
+400	1	s01-g
+401	1	s01-h
+402	1	s01-i
+403	1	s01-j
+404	1	s01-k
+405	1	s01-l
+406	1	s02-a
+407	1	s02-b
+408	1	s02-c
+409	1	s03-a
+410	1	s03-b
+411	1	s03-c
+412	1	s04-a
+413	1	s04-b
+414	1	s04-c
+415	1	s05-a
+416	1	s05-b
+417	1	s05-c
+418	1	s06-a
+419	1	s06-b
+420	1	s07-a
+421	1	s07-b
+422	1	s07-c
+423	1	s08-a
+424	1	s08-b
+425	1	s08-c
+426	2	texto
+427	1	1. …
+428	3	Guía
+429	1	plan
+430	2	tags
+431	1	tres
+432	2	bit
+433	1	s01
+434	1	s02
+435	1	s03
+436	1	s04
+437	1	s05
+438	1	s06
+439	1	s07
+440	1	s08
+441	1	v2
+442	28	

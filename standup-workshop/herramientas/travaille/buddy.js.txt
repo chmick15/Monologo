@@ -1,0 +1,577 @@
+0	1	El objetivo aqu\u00ed es retrabajar y comentar, en cinco etapas guiadas: lee el original, comenta los pasajes que fallen, corrige tu copia, verifica el diff car\u00e1cter a car\u00e1cter y env\u00eda. Yo te acompa\u00f1o en cada etapa y la persona recibir\u00e1 un paquete con tus cambios y tus notas para decidir qu\u00e9 aceptar.
+1	1	<p class="page-sub">Abre el perfil .nrd de otro comediante (o tu propia copia) y trabaja encima: el original queda a la izquierda, tu copia a la derecha con los cambios resaltados, y nada entra en tu cuaderno sin que lo decidas. Para probar, abre el archivo <code>perfil-ejemplo.nrd</code> incluido en el taller.</p></header>
+2	1	<p class="buddy-hint">\uD83D\uDCA1 Selecciona un pasaje de tu copia \u2192 escribe en la burbuja que aparece justo al lado del pasaje (queda resaltado) \u2192 Enter o el bot\u00f3n guarda el comentario. Esc cierra la burbuja. Para un comentario general, usa el campo de abajo. El texto se corrige en la etapa Corregir.</p>
+3	1	<p class="page-sub">Taller guiado en 5 etapas: lee el original, comenta los pasajes, corrige tu copia, verifica el diff car\u00e1cter a car\u00e1cter y env\u00eda. La copia vive en tu zona Buddy: tu cuaderno no se toca hasta que pulses \u00abEnviar a mi cuaderno\u00bb.</p></header>
+4	1	Este es tu taller de retrabajo: elige un elemento del perfil, compara su original con tu copia y deja comentarios anclados donde veas un problema. Nada entra en tu cuaderno sin tu decisi\u00f3n, y al terminar le devuelves a la persona un paquete con tus cambios y tus notas.
+5	1	Lee primero el mensaje y las observaciones del autor, mira el diff car\u00e1cter a car\u00e1cter con sus comentarios al lado. Acepta lo que te convence, descarta lo que no, y responde a cada comentario: tus respuestas viajan en el contra-paquete.
+6	1	<section class="section"><h3>2 \u00b7 Elige qu\u00e9 trabajar</h3><div class="section-body"><p class="muted">Importa un perfil .nrd para ver aqu\u00ed sus ideas, chistes, bits y textos, detectados autom\u00e1ticamente.</p>
+7	1	<div class="buddy-com-gen"><input id="buddy-com-gen-txt" type="text" placeholder="Comentario general (sin anclar a un pasaje)..."><button type="button" class="btn" data-buddy-com-gen>\uD83D\uDCAC Comentar</button></div>
+8	1	<div class="buddy-panel"><h4>Enviar a mi cuaderno</h4><p class="muted">El bot\u00f3n \u00ab\u21AA Enviar a mi cuaderno\u00bb vive en la barra inferior: actualiza el elemento en tu cuaderno sin duplicarlo nada.</p></div>
+9	1	<p class="muted">\u2713 El paquete recibido se revisa sin cargar nada: pulsa \u00abRevisar en el taller\u00bb arriba. Solo el taller de creaci\u00f3n (copias y comentarios sobre un perfil) necesita el archivo .nrd.</p>
+10	1	<p class="buddy-hint">\uD83D\uDCA1 Marca cada comentario como tratada cuando hayas decidido qu\u00e9 hacer con \u00e9l, y escribe una respuesta si quieres: viajara en el contra-paquete.</p>
+11	1	. Revisa el diff car\u00e1cter a car\u00e1cter, responde a los comentarios, retoca la copia recibida si quieres y decide campo por campo antes de validar en tu cuaderno.</p></header>
+12	1	<div class="buddy-pila"><div class="buddy-pila-bloc"><span class="buddy-pila-tit">Sin cambios respecto al original \u2713 · este es el texto</span><div class="buddy-pila-linea">
+13	1	<label>Mensaje para la persona<textarea id="buddy-dev-msg" rows="3" placeholder="Ej: te he recortado el arranque y marcado d\u00f3nde el remate llega tarde."></textarea></label>
+14	1	<label>Frase contrase\u00f1a (solo si el archivo va cifrado)<input id="buddy-frase" type="password" placeholder="D\u00e9jalo vac\u00edo si no lleva cifrado"></label>
+15	1	<p class="muted">\u2713 Este elemento ya est\u00e1 en tu cuaderno: al enviar, se actualiza (el texto guarda una versi\u00f3n en su historial). Nunca se duplica.</p>
+16	1	<p class="buddy-hint">\uD83D\uDCA1 Decide campo por campo: lo que aceptes sera lo que entre en tu cuaderno al validar. El texto completo se muestra siempre.</p>
+17	1	<span class="muted">Copias, comentarios, historial y corresponsales en un solo archivo. Usa la frase contrase\u00f1a de arriba si quieres cifrarlo.</span>
+18	1	<label>Frase contrase\u00f1a (opcional)<input id="buddy-dev-frase" type="password" placeholder="D\u00e9jalo vac\u00edo para enviarlo sin cifrar"></label>
+19	1	 elemento(s) con cambios propuestos por revisar.</p><button type="button" class="btn" data-buddy-rev-abrir>Revisar en el taller</button></div></section>
+20	1	<label>Observaciones generales<textarea id="buddy-dev-obs" rows="3" placeholder="Ej: el ritmo sube bien, falta trabajar las pausas."></textarea></label>
+21	1	<div class="buddy-chg-nav"><button type="button" class="btn btn-sm btn-ghost" data-buddy-chg="prev">\u2191 Anterior</button><span id="buddy-chg-n">
+22	1	<label>Nombre de la persona (corresponsal, opcional)<input id="buddy-corresp" type="text" placeholder="Quien te envia este archivo" value="
+23	1	<div class="buddy-nanard buddy-analisis">\uD83E\uDDBE <strong>Antes de generar, esto es lo que recibir\u00e1 la persona:</strong></div>
+24	1	<div class="nb-actions"><button type="button" class="btn" data-buddy-rev-etapa-ir="2">\u2192 Responder a los comentarios</button></div>
+25	1	 comentario(s) a tratar. Pulsa \u25b8 en un comentario del panel: el pasaje se resalta en tu copia, y con \u270e saltas a corregirlo.
+26	1	<header class="page-head"><p class="page-kicker">Comedy Buddy \u00b7 revisi\u00f3n</p><h2>\uD83D\uDCE5 Cambios recibidos \u00b7 
+27	1	<section class="section"><h3>\uD83D\uDCE5 Cambios recibidos</h3><div class="section-body"><p class="muted">Paquete recibido el 
+28	1	<em class="buddy-com-cita buddy-ancla-perdida">\u26a0 la cita ya no est\u00e1 en el texto (pasaje modificado o eliminado)</em>
+29	1	</span><button type="button" class="btn btn-sm btn-ghost" data-buddy-chg="next">Siguiente \u2193</button><span class="muted">
+30	1	 palabras fuera): buen instinto, en stand-up recortar es editar. Verifica que el remate siga siendo la \u00faltima palabra.
+31	1	<div class="nb-actions"><button type="button" class="btn" data-buddy-etapa-ir="2">\u2192 Comenzar a comentar</button></div>
+32	1	<button type="button" class="btn btn-ghost" data-buddy-rev-contrap>\u21a9 Responder con un contra-paquete (.nrd)</button>
+33	1	<div class="buddy-com-ro"><h5>Comentarios del autor \u00b7 se responden en la etapa Comentar</h5><div class="buddy-com">
+34	1	Lee tu texto en voz alta: lo que te haga dudar al decirlo, lo dudar\u00e1 el p\u00fablico. Recorta antes de a\u00f1adir.
+35	1	<p class="muted">\u2705 Este elemento ya esta validado: tu cuaderno tiene las decisiones de las etapas anteriores.</p>
+36	1	<button type="button" class="btn btn-ghost" data-buddy-rev-limpiar>\uD83D\uDDD1 Archivar el paquete revisado</button>
+37	1	<div class="buddy-panel buddy-panel-com"><h4>Cambios respecto a tu original \u00b7 car\u00e1cter a car\u00e1cter</h4>
+38	1	No se pudo descifrar el paquete de vuelta: la frase contrase\u00f1a no coincide (o el archivo est\u00e1 da\u00f1ado).
+39	1	<button type="button" class="btn btn-ghost" data-buddy-zona-exp>\uD83D\uDCE6 Exportar mi zona Buddy (.nrd)</button>
+40	1	<button type="button" class="btn" data-buddy-dev>\uD83D\uDCE1 Confirmar y generar paquete de vuelta (.nrd)</button>
+41	1	<div class="buddy-panel buddy-panel-com"><h4>Cambios respecto al original \u00b7 car\u00e1cter a car\u00e1cter</h4>
+42	1	<p class="muted">Este elemento a\u00fan no est\u00e1 en tu cuaderno: al enviar se crear\u00e1 una sola vez.</p>
+43	1	 comentario(s). Despli\u00e9galo para revisar lo que recibir\u00e1 la persona antes de generar el archivo.</p>
+44	1	<p class="muted">Sin cambios respecto al original: corrige algo en la etapa Corregir o pasa al env\u00edo.</p>
+45	1	El remate vive en la \u00faltima palabra. Si hay una frase despu\u00e9s del golpe, m\u00fadela o c\u00f3rtala.
+46	1	<div class="buddy-pila-bloc copia"><span class="buddy-pila-tit">Tu copia</span><div class="buddy-pila-texto">
+47	1	<div class="buddy-pila-bloc orig"><span class="buddy-pila-tit">Original</span><div class="buddy-pila-texto">
+48	1	<div class="buddy-nanard buddy-nanard-intro">\uD83E\uDDBE <strong>Nanard te presenta el taller:</strong> 
+49	1	Un bit es una escalera, no un muro: cada p\u00e1rrafo debe subir la tensi\u00f3n hasta el remate final.
+50	1	Una idea buena es una opini\u00f3n con \u00e1ngulo: si no molesta un poco, probablemente no diga nada.
+51	1	Pasaje anclado: escribe el comentario en la burbuja junto al pasaje (Enter lo guarda, Esc la cierra).
+52	1	<button type="button" class="btn btn-ghost" data-buddy-rev-volver>\u2190 Volver a la lista</button>
+53	1	<div class="buddy-nanard buddy-analisis">\uD83E\uDDBE <strong>Nanard analiza el original:</strong> 
+54	1	<label>Archivo .nrd<input type="file" id="buddy-file" accept=".nrd,.json,application/json"></label>
+55	1	<button type="button" class="btn btn-ghost" data-buddy-rev-todo>\u2705 Aceptar todo lo restante (
+56	1	<button type="button" class="btn btn-ghost" data-buddy-volver>\u2190 Volver a la lista</button>
+57	1	<button type="button" class="btn" data-buddy-rev-validar>\u2705 Validar en mi cuaderno</button>
+58	1	<div class="buddy-resp"><input type="text" placeholder="Responder a este comentario..." value="
+59	1	): copia, comentarios anclados, mensaje y original. Env\u00edale el archivo .nrd a la persona.
+60	1	<button type="button" class="btn btn-ghost" data-buddy-rev-guardar>Guardar retoques</button>
+61	1	<input id="buddy-pack-frase" type="password" placeholder="Frase contrase\u00f1a (opcional)">
+62	1	<section class="section"><h3>2 \u00b7 Elige qu\u00e9 trabajar</h3><div class="section-body">
+63	1	<input id="buddy-pack-para" type="text" placeholder="Para (corresponsal, opcional)" value="
+64	1	<p class="muted">Sin comentarios todav\u00eda: apunta lo que quieras corregir o probar.</p>
+65	1	Elemento actualizado en tu cuaderno (sin duplicar: es el mismo elemento, con su historial).
+66	1	<button type="button" class="btn btn-sm" data-buddy-pop-add>\uD83D\uDCAC Comentar</button>
+67	1	<section class="section"><h3>1 \u00b7 Abrir un perfil .nrd</h3><div class="section-body">
+68	1	<button type="button" class="btn" data-buddy-enviar>\u21AA Enviar a mi cuaderno</button>
+69	1	<input id="buddy-pack-msg" type="text" placeholder="Mensaje para la persona (opcional)">
+70	1	<input id="buddy-pack-obs" type="text" placeholder="Observaciones generales (opcional)">
+71	1	no veo problemas evidentes en el texto: juzga t\u00fa ley\u00e9ndolo en voz alta.</div>
+72	1	<div class="buddy-panel buddy-panel-com buddy-panel-abajo"><h4>Comentarios del autor (
+73	1	<input id="buddy-buscar" type="search" placeholder="Buscar por t\u00edtulo..." value="
+74	1	 palabras): al decirla en voz alta te quedas sin aire. R\u00f3mpela o rec\u00f3rtala.
+75	1	<button type="button" class="btn btn-ghost" data-buddy-guardar>Guardar copia</button>
+76	1	<div class="buddy-nanard" id="buddy-reactivo">\uD83E\uDDBE <strong>Nanard:</strong> 
+77	2	<div class="buddy-nanard buddy-nanard-intro">\uD83E\uDDBE <strong>Nanard:</strong> 
+78	1	<header class="page-head"><p class="page-kicker">Cuaderno</p><h2>Comedy Buddy</h2>
+79	1	<input id="buddy-pop-txt" type="text" placeholder="Comentario sobre el pasaje...">
+80	1	<label>Para (corresponsal, opcional)<input id="buddy-dev-para" type="text" value="
+81	1	 (copia recibida \u00b7 retocable) <span class="buddy-contador" data-buddy-cont="
+82	1	 palabras): apunta directo al remate, el p\u00fablico se pierde antes del golpe.
+83	1	 palabra(s). Lee tu copia en voz alta: donde tropieces es donde hay que cortar.
+84	1	"><button type="button" class="btn btn-sm btn-ghost" data-buddy-rev-resp-save="
+85	1	 (tu copia \u00b7 solo lectura) <span class="buddy-contador" data-buddy-cont="
+86	1	<button type="button" class="btn btn-sm btn-ghost" data-buddy-rev-com-toggle="
+87	1	 palabra(s). Comprueba en Verificar que el chiste sigue funcionando sin eso.
+88	1	<blockquote class="buddy-rec-msg"><strong>Observaciones generales:</strong> 
+89	1	<button type="button" class="btn btn-sm btn-ghost" data-buddy-rev-etapa-next
+90	1	<button type="button" class="btn btn-sm btn-ghost" data-buddy-rev-etapa-prev
+91	1	<div class="buddy-panel buddy-panel-com buddy-panel-abajo"><h4>Comentarios (
+92	1	<div class="section"><div class="section-body"><p class="chip st-archivado">
+93	1	<p class="muted">Sin comentarios: ancla los tuyos en la etapa Comentar.</p>
+94	1	<button type="button" class="btn btn-sm btn-ghost" data-buddy-suger-msj="
+95	1	<button type="button" class="btn btn-sm btn-ghost" data-buddy-com-corr="
+96	1	<button type="button" class="btn btn-sm btn-ghost" data-buddy-etapa-next
+97	1	<button type="button" class="btn btn-sm btn-ghost" data-buddy-etapa-prev
+98	1	<span class="chip buddy-badge">\u2713 ya est\u00e1 en tu cuaderno</span>
+99	1	<button type="button" class="btn btn-sm btn-ghost" data-buddy-com-del="
+100	1	<button type="button" class="btn btn-sm btn-ghost" data-buddy-rev-rep="
+101	1	 elemento(s) del paquete no se pudieron leer y fueron descartados.</p>
+102	1	<blockquote class="buddy-rec-msg"><strong>Mensaje del autor:</strong> 
+103	1	<button type="button" class="btn btn-sm btn-ghost" data-buddy-com-ir="
+104	1	<p class="buddy-resumen">\uD83E\uDDBE <strong>Nanard resume:</strong> 
+105	1	<section class="section buddy-dev"><h3>\uD83D\uDCE6 Paquete de vuelta 
+106	1	Zona Buddy exportada: copias, comentarios, historial y corresponsales.
+107	1	 a tratar) \u00b7 solo lectura: se comentan en la etapa Comentar</h5>
+108	1	<button type="button" class="btn btn-sm btn-ghost" data-buddy-suger="
+109	1	<header class="page-head"><p class="page-kicker">Comedy Buddy</p><h2>
+110	1	<div class="esc-actions buddy-pack-bar"><span id="buddy-pack-count">
+111	1	>\uD83D\uDCE6 Paquete de vuelta de la selecci\u00f3n (.nrd)</button>
+112	1	El pasaje ya no est\u00e1 en el texto: se ha modificado o eliminado.
+113	1	<button type="button" class="btn btn-ghost" data-buddy-pack-limpiar
+114	1	<button type="button" class="btn btn-ghost" data-buddy-pack-toggle>
+115	1	<button type="button" class="btn btn-sm btn-ghost" data-buddy-rep="
+116	2	<p class="muted">El autor no dejo comentarios en este elemento.</p>
+117	1	<span class="chip st-probado">\u2705 copia revisada aceptada</span>
+118	1	El paquete de vuelta no contiene ning\u00fan elemento reconocible.
+119	1	Escribe al menos una respuesta antes de generar el contra-paquete.
+120	1	Paquete archivado: tu cuaderno ya tiene los cambios que aceptaste.
+121	1	Retoques guardados en el paquete recibido (tu cuaderno no cambia).
+122	1	He marcado d\u00f3nde el ritmo baja y d\u00f3nde falta un remate.
+123	1	Copia guardada en tu zona Buddy (Ctrl+S, el cuaderno no cambia).
+124	1	<div class="buddy-diff buddy-diff-ok">Sin cambios \u2713</div>
+125	1	 veces). Varia el vocabulario o convi\u00e9rtelo en callback.
+126	1	 cambio(s) \u00b7 car\u00e1cter a car\u00e1cter</span></div>
+127	1	Buen material: te marco el \u00e1ngulo que m\u00e1s promete.
+128	1	Encadena el segundo chiste con una pregunta del p\u00fablico
+129	1	<button type="button" class="btn btn-sm" data-buddy-abrir="
+130	1	Concreta el momento: d\u00f3nde estabas y qui\u00e9n estaba
+131	1	Contra-paquete: respuestas de la persona a tus comentarios.
+132	1	 (tu copia) <span class="buddy-contador" data-buddy-cont="
+133	2	<div class="buddy-cols-edit"><div class="buddy-copia-col">
+134	1	<input type="checkbox" class="esc-check" data-buddy-pack="
+135	2	<span class="chip buddy-chip-ok">Sin cambios \u2713</span>
+136	2	<div class="buddy-taller"><div class="buddy-taller-main">
+137	1	<span class="chip">\u2715 se mantiene tu original</span>
+138	1	Copia guardada en tu zona Buddy (el cuaderno no cambia).
+139	1	<button type="button" class="btn" data-buddy-continuar>
+140	1	 quitada(s), resaltadas car\u00e1cter a car\u00e1cter
+141	1	<button type="button" class="btn" data-buddy-pack-gen
+142	1	<div class="buddy-sel-pop" id="buddy-sel-pop" hidden>
+143	1	He recortado el setup para que el remate caiga antes.
+144	1	<div class="buddy-panel"><h4>Comentarios del autor (
+145	1	He reordenado los chistes para que la escalada suba.
+146	2	<div class="buddy-copia"><textarea id="buddy-campo-
+147	1	<div class="buddy-rec-progress"><span class="chip">
+148	1	" title="Ir al pasaje en la copia">\u25b8</button>
+149	1	</button><span class="muted">\u00faltimo taller: 
+150	1	El cierre puede ser un callback del primer chiste
+151	1	El remate llega tarde: recorta la mitad del setup
+152	1	Respuesta guardada: viajara en el contra-paquete.
+153	1	Se\u00f1ala d\u00f3nde el p\u00fablico se distrae
+154	1	Selecciona primero un trozo de texto de tu copia.
+155	1	Sin cambios que aplicar: se mantiene tu original.
+156	1	Sube la escalera: cada remate debe doler m\u00e1s
+157	1	 elemento(s) decididos</span><span class="chip">
+158	1	" title="Borrar este comentario">\u2715</button>
+159	1	Escribe el comentario general antes de añadirlo.
+160	1	<li>Sin mensaje para la persona (opcional)</li>
+161	1	Cambios aplicados a tu cuaderno (sin duplicar).
+162	1	" title="Corregir este pasaje">\u270e</button>
+163	1	<span class="buddy-barra-etapa">Revisi\u00f3n 
+164	1	El arranque tiene que enganchar en 10 segundos
+165	1	\u25b8 Preparar y revisar el paquete de vuelta
+166	1	" placeholder="Nombre de la persona"></label>
+167	3	<em class="buddy-com-resp">\u21a9 respuesta: 
+168	1	<span class="chip">\u2197 paquete enviado el 
+169	1	<span class="chip">material del perfil</span>
+170	1	Escribe el comentario antes de a\u00f1adirlo.
+171	1	\u00bfY si el \u00e1ngulo fuera el contrario?
+172	1	 (original)</h4><p class="buddy-origen-txt">
+173	1	 elemento(s) marcados para el paquete</span>
+174	1	Elemento creado en tu cuaderno una sola vez.
+175	1	Una sola idea por chiste: quita lo que sobra
+176	1	">\u2705 Aceptar la copia revisada</button>
+177	1	<div class="buddy-com-ro"><h5>Comentarios (
+178	1	<div class="nb-actions buddy-zona-actions">
+179	1	<div class="buddy-panel"><h4>Comentarios (
+180	1	Cierra el tema antes de abrir el siguiente
+181	1	Marca al menos un elemento con su casilla.
+182	1	<span class="chip" id="buddy-pack-badge">
+183	1	Selecciona primero un pasaje de tu copia.
+184	2	<button type="button" class="buddy-etapa
+185	1	<p class="page-sub">Paquete recibido el 
+186	1	<span class="muted" id="buddy-guardado">
+187	1	El pasaje se edita en la etapa Corregir.
+188	5	<button type="button" class="btn btn-sm
+189	4	<span class="muted">(vac\u00edo)</span>
+190	1	 a tratar)</h4><div class="buddy-com">
+191	1	 comentario(s) del autor tratados</li>
+192	1	 tratados)</h4><div class="buddy-com">
+193	1	">\u2715 Quedarme el original</button>
+194	1	<span class="buddy-barra-etapa">Etapa 
+195	2	<span class="buddy-barra-flex"></span>
+196	1	Busca el detalle que solo te pasa a ti
+197	1	>Quitar selecci\u00f3n</button></div>
+198	1	Termina en la palabra m\u00e1s fuerte
+199	1	\u25b4 Ocultar el resumen del paquete
+200	1	 \u00b7 copia revisada aceptada</li>
+201	1	 comentario(s) anclado(s) al texto (
+202	1	 comentario(s) tratados</span></div>
+203	1	<mark class="buddy-cita-rec" title="
+204	1	<p class="chip st-archivado">\u26a0 
+205	1	<span class="buddy-repere">$1</span>
+206	1	Prueba el remate con una pausa antes
+207	1	Reescribe el final en tres versiones
+208	2	 palabra(s) a\u00f1adida(s), \u2212
+209	1	">Abrir taller de trabajo</button>
+210	1	">Guardar respuesta</button></div>
+211	2	</div><div class="buddy-com-col">
+212	2	<div class="buddy-campo-toolbar">
+213	4	<em class="buddy-com-cita">\u00ab
+214	2	<span class="buddy-filtro-chips">
+215	1	Prueba a exagerar el problema x10
+216	1	mark.buddy-anchor[data-buddy-ir="
+217	1	)</h3><div class="section-body">
+218	1	</div><div class="buddy-avisos">
+219	1	<p class="muted" id="buddy-msg">
+220	1	Marca las pausas: el ritmo manda
+221	1	mark.buddy-anchor[data-buddy-ir]
+222	1	</h3><div class="section-body">
+223	1	 paquete(s) en el historial y 
+224	1	"><span class="buddy-com-txt">
+225	1	: se mantiene tu original</li>
+226	1	<del class="d-wdel" data-chg="
+227	1	<ins class="d-wins" data-chg="
+228	1	<p class="buddy-resumen-mini">
+229	1	<p class="muted">Repli\u00e9: 
+230	1	 Continuar donde lo dejaste: 
+231	1	 detectados en el perfil.</p>
+232	3	 palabra(s) a\u00f1adida(s), 
+233	1	<div class="buddy-continuar">
+234	8	<div class="buddy-panel"><h4>
+235	1	<section class="section"><h3>
+236	2	<ul class="buddy-recap-list">
+237	1	\u00bfBorrar este comentario?
+238	1	 comentario(s) a tratar.</p>
+239	1	" data-buddy-rev-rep-campo="
+240	3	<span class="buddy-com-txt">
+241	1	Paquete de vuelta generado (
+242	2	sin cambios de texto \u00b7 
+243	1	 comentario(s) a tratar</p>
+244	1	" data-buddy-rev-campo-no="
+245	1	" data-buddy-rev-campo-ok="
+246	1	" data-buddy-rev-etapa-ir="
+247	2	</h5><div data-buddy-diff="
+248	1	<div class="buddy-filtros">
+249	1	<div class="buddy-preview">
+250	1	<div class="buddy-rec-sel">
+251	2	<h5 class="buddy-diff-tit">
+252	1	Elemento ya validado \u2713
+253	1	Paquete de vuelta ilegible.
+254	1	[data-buddy-rev-com-toggle]
+255	1	[data-buddy-rev-etapa-next]
+256	1	[data-buddy-rev-etapa-prev]
+257	3	 <em class="muted">\u00b7 
+258	2	 cambio(s) de texto</span>
+259	1	" data-buddy-rev-resp-in="
+260	2	<aside class="buddy-rail">
+261	4	<div class="buddy-com-item
+262	2	<div class="buddy-etapas">
+263	1	[data-buddy-rev-resp-save]
+264	2	<div class="buddy-barra">
+265	2	<div class="buddy-suger">
+266	1	<mark class="buddy-anchor
+267	1	<span aria-hidden="true">
+268	1	[data-buddy-pack-limpiar]
+269	1	[data-buddy-rev-campo-no]
+270	1	[data-buddy-rev-campo-ok]
+271	1	[data-buddy-rev-etapa-ir]
+272	1	[data-buddy-rev-resp-in="
+273	1	data-buddy-rev-com-toggle
+274	1	" data-buddy-rep-campo="
+275	1	<div class="buddy-diff">
+276	1	<div class="buddy-pila">
+277	2	<div class="nb-actions">
+278	1	[data-buddy-pack-toggle]
+279	1	[data-buddy-rev-contrap]
+280	1	[data-buddy-rev-guardar]
+281	1	[data-buddy-rev-limpiar]
+282	1	[data-buddy-rev-validar]
+283	1	[mirada al p\u00fablico]
+284	1	data-buddy-rev-rep-campo
+285	1	data-buddy-rev-resp-save
+286	1	" data-buddy-etapa-ir="
+287	3	<div class="buddy-com">
+288	2	<div class="form-grid">
+289	1	Est\u00e1s recortando (
+290	1	Se repite mucho: \u00ab
+291	1	Zona Buddy restaurada: 
+292	1	[data-buddy-etapa-next]
+293	1	[data-buddy-etapa-prev]
+294	1	[data-buddy-rev-volver]
+295	1	\u270f copia modificada
+296	1	data-buddy-rev-campo-no
+297	1	data-buddy-rev-campo-ok
+298	1	data-buddy-rev-etapa-ir
+299	1	 \u00b7 mensaje \u2713
+300	1	 copia(s) de trabajo, 
+301	1	" data-buddy-festado="
+302	1	" data-buddy-rev-sel="
+303	1	<div class="esc-fila">
+304	1	<li>Tu mensaje: \u00ab
+305	1	<span class="esc-tit">
+306	1	Validar en mi cuaderno
+307	1	[data-buddy-continuar]
+308	1	[data-buddy-rev-abrir]
+309	1	[data-buddy-suger-msj]
+310	1	[data-buddy-com-corr]
+311	1	[data-buddy-etapa-ir]
+312	1	[data-buddy-pack-gen]
+313	1	[data-buddy-rev-todo]
+314	1	[data-buddy-zona-exp]
+315	1	 elemento(s) \u00b7 
+316	2	" data-buddy-campo="
+317	1	" data-buddy-ftipo="
+318	1	<del class="d-wdel">
+319	1	<div data-buddy-ro="
+320	1	<ins class="d-wins">
+321	1	[data-buddy-com-del]
+322	1	[data-buddy-com-gen]
+323	1	[data-buddy-festado]
+324	1	[data-buddy-guardar]
+325	2	[data-buddy-pop-add]
+326	1	[data-buddy-rev-rep]
+327	1	[data-buddy-rev-sel]
+328	1	data-buddy-rep-campo
+329	2	data-buddy-suger-msj
+330	3	sin cambios de texto
+331	1	 buddy-anchor-hecho
+332	2	 quitada(s) \u00b7 
+333	2	<span class="chip">
+334	1	Contenido ilegible.
+335	1	El setup arrastra (
+336	1	Propuesto por Buddy
+337	1	[data-buddy-com-ir]
+338	1	[data-buddy-enviar]
+339	1	[data-buddy-volver]
+340	1	\u270f modificada (
+341	1	data-buddy-com-corr
+342	1	data-buddy-etapa-ir
+343	1	 corresponsal(es).
+344	1	 marca(s) de juego
+345	2	#buddy-com-gen-txt
+346	2	</div></div></div>
+347	1	Chiste sin premisa
+348	1	Respuesta borrada.
+349	1	[data-buddy-abrir]
+350	8	[data-buddy-campo]
+351	2	[data-buddy-cont="
+352	2	[data-buddy-diff="
+353	1	[data-buddy-ftipo]
+354	1	[data-buddy-suger]
+355	1	data-buddy-com-del
+356	1	data-buddy-festado
+357	1	data-buddy-rev-rep
+358	1	data-buddy-rev-sel
+359	1	 palabras \u00b7 
+360	1	 sin tratar)</li>
+361	1	" data-buddy-ir="
+362	2	#buddy-pack-frase
+363	1	.buddy-chg-activa
+364	2	</textarea></div>
+365	1	<p class="muted">
+366	1	<span class="chip
+367	1	Has a\u00f1adido 
+368	1	[data-buddy-pack]
+369	1	copia sin cambios
+370	2	data-buddy-com-ir
+371	1	nanard-buddy-zona
+372	1	nanard-devolucion
+373	1	 sin t\u00edtulo
+374	1	" id="buddy-com-
+375	4	#buddy-dev-frase
+376	2	#buddy-pack-para
+377	1	.buddy-sel-marca
+378	5	</div></section>
+379	1	</p></div></div>
+380	2	>\u2190</button>
+381	2	>\u2192</button>
+382	1	Perfil abierto: 
+383	2	Preparaci\u00f3n
+384	1	[data-buddy-chg]
+385	1	[data-buddy-dev]
+386	1	[data-buddy-rep]
+387	1	\u2197 enviada (
+388	2	\u2713 guardado 
+389	1	_correspondiente
+390	1	application/json
+391	2	buddy-chg-activa
+392	1	data-buddy-abrir
+393	6	data-buddy-campo
+394	1	data-buddy-ftipo
+395	2	data-buddy-suger
+396	1	 a tratar)</h4>
+397	1	 tratados)</h4>
+398	1	#buddy-dev-para
+399	1	#buddy-guardado
+400	2	#buddy-pack-msg
+401	2	#buddy-pack-obs
+402	1	[data-buddy-ro]
+403	4	\u25cb a tratar
+404	1	buddy-sel-marca
+405	1	data-buddy-pack
+406	1	 car. \u00b7 +
+407	1	 comentario(s)
+408	1	#buddy-corresp
+409	5	#buddy-dev-msg
+410	4	#buddy-dev-obs
+411	4	#buddy-pop-txt
+412	5	#buddy-sel-pop
+413	2	</aside></div>
+414	2	\u2713 tratada
+415	2	\u2713 tratado
+416	1	data-buddy-chg
+417	1	data-buddy-rep
+418	2	#buddy-buscar
+419	4	#buddy-campo-
+420	2	</blockquote>
+421	1	</span></div>
+422	4	En desarrollo
+423	1	Frase larga (
+424	1	Texto del bit
+425	1	[bajar ritmo]
+426	1	[pausa larga]
+427	1	[subir ritmo]
+428	2	buddy-sel-pop
+429	1	contrapaquete
+430	1	data-buddy-ir
+431	2	data-buddy-ro
+432	1	sin cambios (
+433	1	#buddy-chg-n
+434	3	#buddy-frase
+435	1	(vac\u00edo)
+436	10	</div></div>
+437	3	</span></h4>
+438	1	Has quitado 
+439	1	\u270f\uFE0F
+440	2	\uD83C\uDFAC
+441	1	\uD83D\uDCA1
+442	1	\uD83D\uDCAC
+443	1	\uD83D\uDCCF
+444	1	\uD83D\uDCD6
+445	1	\uD83D\uDCDD
+446	1	\uD83D\uDCE6
+447	1	\uD83D\uDD01
+448	1	\uD83D\uDD0D
+449	1	\uD83D\uDE02
+450	2	 quitada(s)
+451	1	 st-probado
+452	1	#buddy-com-
+453	1	#buddy-file
+454	1	:</strong> 
+455	2	[data-chg="
+456	4	\u00bb</em>
+457	1	\u00bb</li>
+458	5	actualizado
+459	1	pointerdown
+460	1	zona-buddy-
+461	2	 btn-ghost
+462	1	"></label>
+463	1	)</button>
+464	2	/5 \u00b7 
+465	1	</p></div>
+466	1	[data-chg]
+467	1	[silencio]
+468	1	_packFrase
+469	1	devolucion
+470	2	modificada
+471	1	use strict
+472	1	 <strong>
+473	6	 disabled
+474	1	 elemento
+475	1	" \u00b7 
+476	11	</button>
+477	1	Verificar
+478	1	contenido
+479	1	pointerup
+480	1	punchline
+481	10	 \u00b7 
+482	1	 checked
+483	1	Comentar
+484	1	Corregir
+485	1	\u00bb (
+486	1	_packMsg
+487	1	_packObs
+488	1	aceptado
+489	1	data-chg
+490	2	function
+491	2	original
+492	1	recibido
+493	1	 \u2212
+494	1	 \u2713
+495	5	 activa
+496	2	</mark>
+497	14	</span>
+498	1	Tienes 
+499	1	[pausa]
+500	1	\u270d 
+501	2	\u2713 
+502	1	chistes
+503	2	enviada
+504	1	enviado
+505	3	keydown
+506	4	 hecho
+507	2	 vista
+508	2	</del>
+509	40	</div>
+510	2	</ins>
+511	1	Chiste
+512	1	Enviar
+513	1	Escape
+514	1	Remate
+515	3	center
+516	2	change
+517	3	chiste
+518	1	creado
+519	4	number
+520	1	scroll
+521	1	textos
+522	6	</em>
+523	2	</h2>
+524	4	</h4>
+525	1	</li>
+526	2	</ul>
+527	2	Enter
+528	2	Texto
+529	2	Todos
+530	41	click
+531	1	elem-
+532	1	focus
+533	1	ideas
+534	7	input
+535	1	setup
+536	2	texto
+537	2	.nrd
+538	2	</p>
+539	5	<li>
+540	2	Idea
+541	1	Leer
+542	1	auto
+543	1	bits
+544	1	idea
+545	1	prev
+546	1	0/0
+547	1	<p>
+548	1	Bit
+549	1	NFD
+550	1	bit
+551	1	div
+552	8	err
+553	2	s (
+554	28	">
+555	8	"]
+556	3	, 
+557	1	1/
+558	2	: 
+559	2	\n
+560	5	no
+561	6	ok
+562	7	px
+563	20	 
+564	2	"
+565	4	)
+566	10	+
+567	12	-
+568	1	.
+569	6	/
+570	6	:
+571	14	=
+572	1	>
+573	1	S
+574	1	a
+575	4	s
+576	186	

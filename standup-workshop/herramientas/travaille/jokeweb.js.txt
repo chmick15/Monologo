@@ -1,0 +1,178 @@
+0	1	<div class="inset jw-ejemplo"><strong>Ejemplo trabajado — tema: «el coche compartido con mi hermano».</strong> Ramas honestas: <em>él</em> (llega tarde, pide favores, nunca pone gasolina), <em>yo</em> (taxista gratis, nervioso, pago las reparaciones), <em>el coche</em> (huele a kebab, radio secuestrada, repuesto en el asiento). Colisiono «él llega tarde» × «yo pago las reparaciones» y sale: «Mi he
+1	1	<div class="inset jw-ejemplo"><strong>Cómo funciona (4 pasos):</strong> 1) escribe tu tema en el centro; 2) llena las ramas con asociaciones <em>honestas</em> (aún no graciosas): quién aparece, qué va mal, qué se repite, qué temes, qué te da vergüenza; 3) profundiza cada rama con sus propias asociaciones en la nota de cada rama; 4) colisiona ramas: cruza dos asociaciones y busca el chiste en la zo
+2	1	<p class="page-sub">El método de Sally Holloway (The Serious Guide to Joke Writing) para escribir chistes «a pedido» sobre cualquier tema: una telaraña de asociaciones alrededor de tu tema, y después colisiones entre ramas para encontrar el chiste. Todo se guarda y se puede enviar al banco de ideas.</p></header>
+3	1	<label class="jw-campo">El chiste (o la observación todavía no graciosa) que nace del cruce<textarea id="jw-col-texto" class="in" rows="3" placeholder="Imagina la escena y escríbela tal cual; el remate se pule después…"></textarea></label>
+4	1	«él llega tarde» × «yo pago las reparaciones» → «Mi hermano dice que compartimos todo: él comparte el coche, yo comparto los gastos, los seguros y la terapeuta.» (pregunta 1: el mundo de él invade mi cartera; pregunta 2: yo pierdo)<br>
+5	1	<defs><marker id="jw-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#94a0b0"/></marker></defs>
+6	1	«yo taxista gratis» × «el coche huele a kebab» → «Soy taxista sin tarifa: me pagan en envoltorios de kebab.» (pregunta 3: la peor versión de mi "trabajo")<br>
+7	1	Si el cruce solo produce una observación todavía no graciosa, guárdala igual: una observación honesta es una premisa esperando su remate (módulo 08).</div>
+8	1	<div class="inset jw-ejemplo"><strong>Cómo colisionar (método Holloway):</strong> elige dos ramas y hazte estas cuatro preguntas, en orden:<br>
+9	1	<p class="muted">Aún no hay telarañas. Empieza por un tema que te obsesione (tu raye del módulo 01 funciona muy bien como centro).</p>
+10	1	<p class="page-sub">Trabaja en orden: centro → ramas → profundidad → colisiones. El canvas muestra tu telaraña actual.</p></header>
+11	1	<form id="jw-nueva" class="jw-nueva"><label class="jw-campo">Tema de la telaraña (un tema que te obsesione, no un tema "gracioso")
+12	1	<input class="in" id="jw-tema" list="jw-temas-ej" placeholder="Ej.: el coche compartido con mi hermano" autocomplete="off">
+13	1	" rows="3" placeholder="Profundiza (opcional): quiénes aparecen, qué va mal, qué se repite, qué te da vergüenza…">
+14	1	Mi hermano dice que compartimos todo: él comparte el coche, yo comparto los gastos, los seguros y la terapeuta.
+15	1	" width="230" height="48" rx="24" style="fill:var(--accent-soft, #eee)" stroke="#94a0b0" stroke-width="1.5"/>
+16	1	<button type="button" class="btn btn-ghost" data-jw-demo>Probar con este ejemplo</button></div></section>
+17	1	<button type="button" class="btn btn-ghost" id="jw-guardar-tema">Renombrar tema</button></div></section>
+18	1	1) ¿Qué pasa cuando el mundo de la rama A invade el de la rama B? (imagina la escena, no la gracia)<br>
+19	1	2) ¿Quién manda en esa colisión? El desequilibrio de poder es cómico: uno siempre sale perdiendo.<br>
+20	1	3) ¿Cuál es la PEOR versión posible del cruce? (ejercicio "la peor versión" del módulo 08)<br>
+21	1	<strong>Ejemplos de verdad</strong> (de la telaraña "el coche compartido con mi hermano"):<br>
+22	1	<span class="jw-col-btns"><button type="button" class="btn btn-ghost btn-sm" data-col-idea="
+23	1	<header class="page-head"><p class="page-kicker">Herramientas</p><h2>Joke Web</h2>
+24	1	<button type="button" class="btn btn-ghost btn-sm jw-rama-del" data-borrar-rama="
+25	1	<section class="section"><h3>Paso 1 · El centro</h3><div class="section-body">
+26	1	<span class="jw-rama-drag" title="Arrastra la tarjeta para reordenar">☰</span>
+27	1	" text-anchor="middle" font-size="13" font-weight="600" fill="currentColor">
+28	1	" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">
+29	1	<section class="section"><h3>Paso 3 · Colisiones: el Hadron Joke Collider (
+30	1	<section class="section"><h3>Nueva telaraña</h3><div class="section-body">
+31	1	" role="img" aria-label="Telaraña: tema en el centro y ramas alrededor">
+32	1	<article class="item-row"><span class="item-main"><a href="#/jokeweb/
+33	1	<button type="button" class="btn btn-ghost btn-sm" data-col-borrar="
+34	1	" stroke="#94a0b0" stroke-width="1.4" marker-end="url(#jw-arrow)"/>
+35	1	<header class="page-head"><h2>Telaraña no encontrada</h2></header>
+36	1	<header class="page-head"><p class="page-kicker">Joke Web</p><h2>
+37	1	<button type="button" class="btn btn-ghost btn-sm" data-del-jw="
+38	1	<button type="submit" class="btn">Crear telaraña</button></form>
+39	1	<label class="jw-campo">Rama A<select id="jw-col-a" class="in">
+40	1	<label class="jw-campo">Rama B<select id="jw-col-b" class="in">
+41	1	<div class="jw-colision"><header><span class="jw-col-cruce">
+42	1	<section class="section"><h3>Paso 2 · Ramas de asociación (
+43	1	Soy taxista sin tarifa: me pagan en envoltorios de kebab.
+44	1	4) ¿Qué exagero hasta el absurdo y qué dejo literal?<br>
+45	1	" title="Eliminar colisión">✕</button></span></header>
+46	1	<div class="jw-rama-head"><span class="jw-rama-num">
+47	1	<button type="button" class="btn" id="jw-add-rama" 
+48	1	" title="Enviar al banco de ideas">→ idea</button>
+49	1	<button type="button" class="btn" id="jw-add-col" 
+50	1	llevar muebles, recoger primos, mudanzas exprés
+51	1	turnos de conducción, propinas que nunca llegan
+52	1	<p class="muted">Sin colisiones todavía.</p>
+53	1	<section class="section"><h3>Mis telarañas (
+54	1	facturas, neumáticos, el taller ya me saluda
+55	1	<input class="in" id="jw-tema-edit" value="
+56	1	minutos, excusas, llamadas desde el portal
+57	1	" title="Eliminar rama">✕</button></div>
+58	1	una sola emisora, volumen pactado por él
+59	1	<p class="muted">Sin ramas todavía.</p>
+60	1	restos, envoltorios, arqueología urbana
+61	1	" r="10" style="fill:var(--accent)"/>
+62	1	<svg class="jw-canvas" viewBox="0 0 
+63	1	<textarea class="in jw-sub" data-i="
+64	1	Elige dos ramas y escribe el chiste.
+65	1	/10)</h3><div class="section-body">
+66	1	<input class="in jw-texto" data-i="
+67	1	Mi raye: lo que me critican siempre
+68	1	deja el depósito en reserva sagrada
+69	2	El coche compartido con mi hermano
+70	2	)</h3><div class="section-body">
+71	1	<div class="jw-colision-form">
+72	1	">Eliminar</button></article>
+73	1	<div class="jw-rama" data-i="
+74	1	<datalist id="jw-temas-ej">
+75	1	<div class="jw-colisiones">
+76	1	<span class="jw-x">✕</span>
+77	1	El coche: radio secuestrada
+78	1	" placeholder="Asociación 
+79	1	>Guardar colisión</button>
+80	1	Enviada al banco de ideas.
+81	1	Yo: pago las reparaciones
+82	1	<p class="jw-col-texto">
+83	1	Las reuniones de trabajo
+84	1	¿Eliminar esta telaraña?
+85	1	<div class="jw-centro">
+86	1	<span class="muted"> · 
+87	1	>+ Añadir rama</button>
+88	1	El coche: huele a kebab
+89	1	Él: llega tarde siempre
+90	1	Él: nunca pone gasolina
+91	1	</title><circle cx="
+92	1	<div class="jw-web">
+93	1	Comprar con mi madre
+94	1	El gimnasio en enero
+95	1	" draggable="true">
+96	1	Yo: taxista gratis
+97	1	[data-borrar-rama]
+98	2	</select></label>
+99	1	[data-col-borrar]
+100	1	#jw-guardar-tema
+101	3	</div></section>
+102	1	data-borrar-rama
+103	1	Él: pide favores
+104	3	<option value="
+105	1	[data-col-idea]
+106	1	data-col-borrar
+107	1	 colisiones · 
+108	1	</span></span>
+109	1	[data-jw-demo]
+110	1	#jw-col-texto
+111	1	#jw-tema-edit
+112	1	[data-del-jw]
+113	1	data-col-idea
+114	1	#jw-add-rama
+115	1	"></option>
+116	1	#jw-add-col
+117	1	</datalist>
+118	1	</text></g>
+119	1	</textarea>
+120	1	data-del-jw
+121	2	#/jokeweb/
+122	1	</p></div>
+123	1	<g><title>
+124	1	<line x1="
+125	1	Colisión: 
+126	2	hashchange
+127	1	text/plain
+128	1	use strict
+129	1	 ramas · 
+130	1	 selected
+131	1	" value="
+132	1	#jw-col-a
+133	1	#jw-col-b
+134	1	#jw-nueva
+135	1	.jw-texto
+136	2	</option>
+137	1	<rect x="
+138	2	<text x="
+139	1	dragleave
+140	1	dragstart
+141	1	#jw-tema
+142	1	.jw-rama
+143	1	</label>
+144	2	disabled
+145	1	dragover
+146	1	joke-web
+147	1	.jw-sub
+148	2	</span>
+149	1	</text>
+150	1	dragend
+151	2	jw-drag
+152	3	jw-over
+153	1	" cy="
+154	1	" x2="
+155	1	" y1="
+156	1	" y2="
+157	5	</div>
+158	1	</svg>
+159	2	change
+160	4	data-i
+161	1	submit
+162	3	" y="
+163	1	</h2>
+164	8	click
+165	3	rama 
+166	1	</a>
+167	1	Idea
+168	1	drop
+169	2	move
+170	2	 ✕ 
+171	1	err
+172	4	">
+173	1	 
+174	1	"
+175	1	>
+176	4	?
+177	17	

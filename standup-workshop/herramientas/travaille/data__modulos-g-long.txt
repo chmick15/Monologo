@@ -1,0 +1,241 @@
+
+===== [0] =====
+
+      <p>Cuatro especiales clásicos y fáciles de encontrar, cada uno enseña una lección distinta:</p>
+      <ul class="compact">
+        <li><strong>Richard Pryor \u2014 Live in Concert (1979):</strong> la persona escénica total. Pryor no cuenta chistes: encarna personajes, actúa las escenas (act-out) y convierte su propia vida \u2014 con sus heridas incluidas \u2014 en el material. Míralo para estudiar <strong>act-out y verdad personal</strong>.</li>
+        <li><strong>George Carlin \u2014 Jammin' in New York (1992):</strong> la escritura como arquitectura. Carlin trabajaba cada palabra durante años y montaba los especiales como piezas con tema y variaciones. Míralo para estudiar <strong>premisa y construcción acumulativa</strong>: cómo una lista se convierte en un edificio.</li>
+        <li><strong>Bill Hicks \u2014 Relentless (1992):</strong> la actitud como motor. Hicks mantiene una tensión moral constante (rabia, incomodidad, profecía) y la sala ríe desde el malestar. Míralo para estudiar <strong>actitud sostenida</strong> y el valor de no buscar la aprobación.</li>
+        <li><strong>Hannah Gadsby \u2014 Nanette (2018):</strong> el giro de expectativas a escala de show entero. Gadsby construye chistes aparentemente convencionales y después desmonta el propio mecanismo. Míralo para estudiar <strong>expectativa del público</strong>: qué promete un setup, y qué pasa cuando decides no pagarlo.</li>
+      </ul>
+      <p>No son los únicos ni los «mejores»: son cuatro ventanas distintas sobre el mismo oficio. Añade luego los tuyos \u2014 los comediantes en tu idioma y tu escena cuentan doble.</p>
+
+===== [1] =====
+
+      <p>Stephen Rosenfield, fundador del American Comedy Institute, insiste en la diferencia entre un conjunto de chistes y un espectáculo: el espectáculo <strong>tiene forma temporal</strong> — la sala entra con una expectativa, sube, se reasienta, ríe más fuerte que al principio, y sale con una sensación final concreta. Un set que solo encadena bits «que funcionan» produce una sensación de lista, no de show: el público no sabe dónde está ni cuándo aplaudir.</p>
+      <p>El arco mínimo reconocible en cualquier duración:</p>
+      <ol class="compact">
+        <li><strong>Aterrizaje:</strong> los primeros segundos deciden si la sala te presta atención. No empiezas con tu mejor chiste: empiezas con el que instala quién eres.</li>
+        <li><strong>Subida:</strong> dos o tres piezas que confirman que merece la pena escucharte. Aquí va material sólido y conocido.</li>
+        <li><strong>Pico:</strong> tu mejor bloque, precedido de una transición que lo anuncia sin prometerlo.</li>
+        <li><strong>Reasentamiento:</strong> un momento deliberadamente más bajo (una historia, un cambio de tema) que prepara el segundo pico o el cierre.</li>
+        <li><strong>Cierre:</strong> el remate más seguro + la chuta emocional (módulo 16) si la duración lo permite.</li>
+      </ol>
+      <p>En un set de 5 minutos el arco cabe comprimido (aterrizaje → subida → cierre). En una hora hay que diseñarlo con bloques completos: es la diferencia entre escribir y componer.</p>
+
+===== [2] =====
+
+      <p><strong>Tema</strong> es el área de la que hablas: «los cumpleaños familiares», «el trabajo de oficina», «mi madre y la tecnología». <strong>Tesis</strong> es lo que defiendes sobre ese tema, dicho como enunciado discutible: «en esta familia los cumpleaños son un trámite de lealtad, no una fiesta», «el trabajo de oficina entrena para nada: es el ensayo general de una obra que nunca se estrena», «mi madre no usa la tecnología, la negocia».</p>
+      <p>La diferencia es operativa. El tema organiza los bloques; la tesis decide <strong>qué chistes entran</strong>: si un chiste no defiende (ni ataca) tu tesis, sobra aunque sea gracioso. En el monólogo clásico de tres actos (curso de Tomàs Fuentes, ver bibliografía), la tesis es lo que sostiene el segundo acto: cuando los chistes flaquean, es el punto de vista el que mantiene al público en tu bando.</p>
+      <div class="inset"><strong>Prueba de la frase con verbo:</strong> «los cumpleaños de mi familia» es un tema. «En mi familia los cumpleaños son censos con tarta» es una tesis: tiene verbo, tiene juicio y alguien podría discutirla. Si tu frase no molestaría a nadie de tu familia, probablemente sigue siendo un tema.</div>
+
+===== [3] =====
+
+      <p>Escuchar tu propio set sin método solo produce vergüenza. Con método produce material. La primera escucha (una sola vez, sin detener) marca tres cosas: <strong>dónde rió la sala</strong> (risa real), <strong>dónde solo sonrió</strong> (complicidad, no risa) y <strong>dónde se oyó silencio con toses</strong> (muerte). No corrijas nada mientras escuchas: solo marca tiempos.</p>
+      <p>En la segunda escucha, para cada marca, anota la causa probable:</p>
+      <ol class="compact">
+        <li><strong>Risa grande:</strong> ¿por qué funcionó? (sorpresa, callback, actitud, atrevimiento) — esto es tu firma, protégela.</li>
+        <li><strong>Sonrisa sin risa:</strong> casi siempre setup demasiado largo o remate enterrado entre palabras. Es material recortable, no malo.</li>
+        <li><strong>Silencio:</strong> ¿faltaba el remate, se entendió la premisa, era el tema equivocado para esa sala? Tres muertes seguidas en el mismo tema = el tema aún no es tuyo.</li>
+        <li><strong>Risas del propio comediante o relleno</strong> («¿sabéis?, ¿no?, o sea»): ruido que come tiempo. Se corta sin piedad.</li>
+      </ol>
+
+===== [4] =====
+
+      <p>La comedia <strong>costumbrista</strong> habla de costumbres que apenas cambian: la sobremesa, los grupos de WhatsApp, las compras de Navidad, el dentista. Ventajas: el material envejece bien, el público lo reconoce siempre y puedes reutilizarlo durante años. Inconvenientes: competirás contra mil versiones de la misma observación, y la tuya necesita un detalle propio que la distinga.</p>
+      <p>La comedia de <strong>actualidad</strong> habla de lo que pasó esta semana. Ventajas: la urgencia multiplica la risa (el público ya viene predispuesto) y hay menos competencia directa. Inconvenientes: caduca rápido, exige reescritura constante y a veces el tema no es divertido por sí mismo — si la noticia no ha dejado rabia, miedo o absurdo en ti, no hay ángulo: hay crónica.</p>
+      <p>La pregunta práctica no es «cuál es mejor» sino <strong>«¿qué calendario quiero para mi show?»</strong>: una hora costumbrista se puede girar años; una hora de actualidad obliga a un mantenimiento continuo. Muchos monologuistas mezclan: bloque costumbrista como columna vertebral, bloque de actualidad como apertura renovable.</p>
+
+===== [5] =====
+
+      <p>La apertura tiene un trabajo concreto: <strong>instalar tu persona escénica y el contrato de la noche</strong>. Errores clásicos documentados en casi todas las guías: abrir con el chiste más fuerte (y no tener dónde subir después), abrir con material de contexto improvisado durante cinco minutos (la sala espera el show), o abrir con una disculpa (disculparse es el único recurso que nunca funciona).</p>
+      <p>Qué sí hace una buena apertura:</p>
+      <ul class="compact">
+        <li><strong>Se afirma en lo local:</strong> una frase sobre la sala, la noche o la ciudad demuestra que no es un disco rayado. Una sola, no un monólogo de contexto.</li>
+        <li><strong>Presenta el territorio:</strong> si tu show va de tu familia, la apertura ya huele a familia. La sala se orienta.</li>
+        <li><strong>Consigue la primera risa rápido:</strong> con el chiste número 40 de tu catálogo, no con el número 1. Fiable por encima de brillante.</li>
+        <li><strong>No depende del público:</strong> la interacción (módulo 17) nunca es la apertura: si la sala está fría, empiezas igual.</li>
+      </ul>
+
+===== [6] =====
+
+      <p>El público no recuerda la media del show: recuerda el último minuto. Por eso el cierre se elige con criterio distinto al resto: <strong>no el chiste más valiente, el más fiable</strong>. Rosenfield recomienda cerrar con material ya probado muchas veces y cuya reacción conoces de memoria: la sala se lleva la seguridad, no la sorpresa.</p>
+      <p>Herramientas de cierre, en orden creciente de ambición:</p>
+      <ol class="compact">
+        <li><strong>El remate seguro:</strong> tu chiste con mejor porcentaje histórico. Simple y honesto.</li>
+        <li><strong>El callback final:</strong> cerrar con el eco de un chiste del principio. Requiere planificación (módulo 05) y recompensa a quien estuvo atento toda la noche: es el cierre de los shows redondos.</li>
+        <li><strong>La chuta emocional:</strong> remate + una frase verdadera (módulo 16). Para shows de 45–60 minutos; en un set de 5 suele sobrar.</li>
+      </ol>
+      <p>Regla técnica: <strong>nunca estrenes un cierre</strong>. El material nuevo estrena en el bloque medio, donde un fallo no define la noche.</p>
+
+===== [7] =====
+
+      <p>Una hora no se rellena: se <strong>elige</strong>. El método del diario de un primer show (David Arnau, ver bibliografía) es el mapa: primero mide lo que tienes de verdad (minutos reales grabados, no "más o menos una hora"), después decide qué entra.</p>
+      <p><strong>Elegir:</strong> tres criterios en orden. 1) Verificado: solo entra lo que ya funcionó delante de público desconocido (módulo 10). 2) Variedad: alternar temas, energías y formatos (narración, one liners, act-out, chuta emocional) para que la hora no sea una canción única. 3) Hito: cada bloque fuerte se sostiene sobre uno pequeño que lo prepara; si todo es pico, nada lo es.</p>
+      <p><strong>Ordenar:</strong> la energía del show es una curva, no una línea: apertura local y rápida, primer pico antes del minuto cinco, valle deliberado a mitad (dónde pones el bloque lento decide si la hora respira), escalada final y cierre ensayado. Y la regla de cohesión: bloques distintos se sienten un espectáculo si comparten tu punto de vista (módulo 21) — la cohesión no la dan los temas, la da la tesis.</p>
+
+===== [8] =====
+
+      <p>La transición es la frase (o el silencio) que lleva de un bloque al siguiente. Es la parte más olvidada del show y la que separa los sets «de fragmentos» de los sets redondos. Tipos básicos:</p>
+      <ul class="compact">
+        <li><strong>Por tema:</strong> nombra el nuevo territorio («y si mi familia es un circo, mi edificio es la jaula…»). La más segura.</li>
+        <li><strong>Por contraste:</strong> usa el bloque anterior como tabla de salto («eso fue mi semana; mi año fue peor»).</li>
+        <li><strong>Por callback:</strong> la transición dispara un eco del material anterior y el nuevo tema sale de ahí. La más elegante, la más difícil.</li>
+        <li><strong>Por gesto:</strong> cambio físico de zona escénica (módulo 16) sin palabra: la sala entiende que empieza otro capítulo.</li>
+      </ul>
+      <p>Micholt recomienda escribir las transiciones completas, igual que los chistes: son las frases que más veces dices en una noche y las que se memorizan peor. En el mapa del show, cada costura se escribe: una transición improvisada se nota.</p>
+
+===== [9] =====
+
+      <p>Matt Nihill dedica un capítulo entero a esto: <strong>graba todos tus sets, todos, sin excepción</strong> — incluidos los desastrosos. La memoria del comediante es generosa consigo mismo en las noches buenas y cruel en las malas; la grabación es el único dato objetivo. Un archivo por set, con fecha, sala y minutos, crea con los meses algo más valioso que cualquier consejo: tu <strong>línea base</strong>, el registro de cómo sonabas cuando empezaste.</p>
+      <p>Protocolo mínimo (vale con el móvil):</p>
+      <ul class="compact">
+        <li>Graba <strong>desde la sala</strong> si puedes (una mesita, un amigo, la barra): la referencia es lo que oye el público, no lo que sale del altavoz.</li>
+        <li>Anota en el diario de mics la fecha y el orden de piezas <strong>antes</strong> de subir: después no lo recordarás.</li>
+        <li>Nombra los archivos con fecha y sala. Un archivo llamado <em>audio_003.m4a</em> no se escucha nunca.</li>
+        <li>La noche del mic no se analiza: se graba. El análisis es trabajo de mesa, con tiempo.</li>
+      </ul>
+
+===== [10] =====
+
+      <p>Por encima de 15 minutos, el show se organiza en <strong>bloques temáticos</strong>: grupos de 2–4 piezas que comparten territorio (la familia, el trabajo, el cuerpo, el vecindario). Los bloques hacen tres trabajos: dan forma reconocible al show, permiten reordenar sin reescribir (mueves el bloque entero) y marcan los momentos de reasentamiento entre ellos.</p>
+      <p>La energía dentro del bloque también tiene forma: cada bloque empieza mediano, sube a su propio pico y baja. Dos picos consecutivos sin valle entre medio agotan a la sala; dos valles seguidos la pierden. En el constructor de set lists, la columna de energía (1–5) existe exactamente para dibujar esto antes del mic.</p>
+      <p>La continuidad (Standup France lo llama «l’Art de la Continuité») es la coherencia implícita entre bloques: aunque los temas cambien, <strong>la persona escénica es la misma</strong>. El show de una hora con tres estilos distintos de chiste funciona si detrás hay una sola mirada; falla si hay tres personajes sin relación.</p>
+
+===== [11] =====
+
+      <p>El estreno de una hora no es el primer ensayo: es el último. Antes hay tres niveles de prueba que no gastan el estreno:</p>
+      <ol class="compact">
+        <li><strong>Ensayo de escritorio:</strong> la hora entera de pie, cronómetro, sin público. Objetivo: duración real y costuras (transiciones) escritas.</li>
+        <li><strong>Ensayo con público amable:</strong> tres o cuatro personas de confianza. Objetivo: detectar dónde te aceleras y dónde te pierdes — no pedir risas (no las darán de verdad) sino medir atención.</li>
+        <li><strong>Bloques sueltos en mics normales:</strong> estrenas piezas de la hora en tus mics de siempre, como siempre has hecho (módulo 10). La hora entera solo se entera ante el estreno; los bloques ya pagaron su entrada.</li>
+      </ol>
+      <div class="inset"><strong>Último consejo del diario:</strong> después del estreno empieza la segunda vida de la hora — reescribir lo que no funcionó y decidir qué bloque muere. Una hora no se termina: se mantiene.</div>
+
+===== [12] =====
+
+      <p>Con dos o tres sets grabados puedes calcular tus números reales, los mismos que usa el diario de mics pero ahora con evidencia: <strong>porcentaje de piezas que funcionan</strong> (risas reales / piezas totales), <strong>risas por minuto</strong> (la densidad de risa que persigue todo el oficio) y el <strong>minuto muerto</strong> — el tramo más largo sin reacción del público. Ese minuto es tu tarea de escritura número uno: no añadas material nuevo, arregla el que ya tienes.</p>
+      <p>Reglas de interpretación honestas:</p>
+      <ul class="compact">
+        <li>Compara contra <strong>ti mismo</strong>, no contra los especiales: un 15 % de piezas grandes en un open mic es un buen número.</li>
+        <li>Una pieza solo es «verificada» cuando ha reaccionado la sala en <strong>dos salas distintas</strong>. Una noche no es un dato.</li>
+        <li>La mejora real entre sets es de 1–2 piezas por ciclo. Si «reescribiste todo», no mediste nada.</li>
+      </ul>
+
+===== [13] =====
+
+      <p>La ficha de visionado tiene cuatro apartados, siempre en este orden:</p>
+      <ol class="compact">
+        <li><strong>Estructura:</strong> ¿cómo abre? ¿dónde sitúa el pico? ¿cómo cierra? ¿cuántos bloques temáticos tiene y cómo cosió las transiciones (módulo 18)?</li>
+        <li><strong>Persona escénica:</strong> ¿cómo se define en los primeros dos minutos? ¿cuál es su contradicción central (módulo 07)? ¿qué actitud dominante sostiene?</li>
+        <li><strong>Mecanismos:</strong> marca tres chistes concretos y clasifícalos con el eje de mecanismos (exageración, regla de tres, doble sentido, reverso, act-out, listas…). ¿Qué mecanismo domina el especial?</li>
+        <li><strong>Eco:</strong> localiza dos callbacks. ¿Cuántos minutos separan el original del eco? ¿Qué hizo para que recordaras el original sin que pareciese importante?</li>
+      </ol>
+      <p>Un especial bien analizado con esta ficha rinde más que veinte vistos de corrido.</p>
+
+===== [14] =====
+
+      <p>Hay dos maneras de ver un especial: dejarse llevar (legítimo, es su trabajo) o <strong>ver con la pregunta constante de \u00ab¿cómo lo está haciendo?\u00bb</strong>. La visión activa cambia las preguntas: no «¿es gracioso?» sino «¿por qué ha reído la sala AHORA y no diez segundos antes?», «¿qué me ha contado de sí mismo antes de soltar el primer chiste?», «¿dónde guarda la información que usará el callback final?».</p>
+      <p>Tres ajustes inmediatos para ver como artesano:</p>
+      <ul class="compact">
+        <li><strong>Primera pasada completa</strong> como espectador (sin lápiz). Si no funciona como show, el análisis sobra.</li>
+        <li><strong>Segunda pasada por bloques</strong> de 5\u201310 minutos, con pausa, anotando estructura y mecanismos.</li>
+        <li><strong>Una sola pregunta por pasada</strong> (hoy: solo callbacks; mañana: solo actitudes). Verlo todo a la vez es no ver nada.</li>
+      </ul>
+
+===== [15] =====
+
+      <p>En los años sesenta y setenta, el stand-up dejó de ser un número de variedades y se convirtió en un punto de vista. Lenny Bruce habló de lo que no se hablaba y pagó el precio legal; George Carlin convirtió la rabia en arquitectura verbal; Richard Pryor puso su vida entera — con sus heridas — sobre el escenario. En paralelo, Woody Allen demostró que el neurótico urbano también es material de primera. La fórmula del período la resume la ecuación clásica de los talleres: comedia es tragedia más tiempo — la pregunta es cuánto tiempo.</p>
+      <p>Lo que queda para ti: los temas políticos, raciales y de humor sexual no son temas prohibidos; son temas donde el blanco correcto y la distancia (módulo 12) importan el doble. Y la ecuación «tragedia más tiempo» es literal: el mismo hecho, contado demasiado pronto, duele; contado con la distancia justa, ríe (el raye del módulo 01 es exactamente eso).</p>
+
+===== [16] =====
+
+      <p>El stand-up no nace del micrófono: nace del vodevil, el teatro de variedades donde cada número tenía que ganarse a una sala ruidosa en pocos minutos. De ahí vienen dos tradiciones que aún conviven: el cómico que <strong>habla</strong> (la anécdota, el chiste de estructura) y el cómico que <strong>hace</strong> (el gag físico, la pantomima).</p>
+      <p>El cine mudo llevó la segunda al extremo: Charles Chaplin construía la escena para que el público supiera lo que el personaje siente, mientras Buster Keaton mantenía la cara imperturbable dentro de un mundo que se derrumbaba — dos maneras opuestas y complementarias de gestionar la distancia entre el personaje y el desastre.</p>
+      <p>Lo que queda para ti: la risa sin palabras existe y se entrena. El cuerpo narra antes de que la boca abra (módulo 16), y un gag físico bien construido se entiende en cualquier idioma y en cualquier década.</p>
+
+===== [17] =====
+
+      <p>El punto de vista es la tesis dicha con tu carácter. Esther Gimeno lo plantea sin rodeos (ver bibliografía): escribe sobre ti, con tu opinión fuerte, y elige ser genuino antes que original. Un punto de vista fuerte tiene tres rasgos:</p>
+      <ul class="compact">
+        <li><strong>Está de parte de alguien</strong> (tú, casi siempre): no describe el conflicto, tiene un ganador.</li>
+        <li><strong>Se puede discutir</strong>: si nadie del público pensaría lo contrario, no es fuerte, es ambiente.</li>
+        <li><strong>Sobrevive a sus peores defensores</strong>: puedes decirlo mal, con prisa y con miedo, y la frase sigue sosteniendo el bit.</li>
+      </ul>
+      <p>Ojo con la trampa del impopular de adorno: la opinión fuerte no es la más polémica, es la más tuya. Una tesis moderada pero exacta gana a una polémica destruida por falsa.</p>
+
+===== [18] =====
+
+      <p>La comedia clásica de Hollywood — el screwball de los años treinta y cuarenta, la esgrima verbal de Ernst Lubitsch, la construcción quirúrgica de Billy Wilder — fijó el modelo del diálogo como combate: dos personajes con intenciones opuestas intercambiando frases a velocidad de duelo. Y el modelo es más viejo de lo que parece: la comedia de situación desciende directamente de Plauto — personajes arquetípicos, equívocos acumulados y un final que lo ordena todo.</p>
+      <p>Lo que queda para ti: el ritmo es estructural, no decorativo. Y la sitcom enseña la mecánica del personaje recurrente: un carácter fijo que reacciona siempre igual ante situaciones distintas. Esa fórmula (personaje fijo + situaciones cambiantes) es la misma de tu persona escénica (módulo 06).</p>
+
+===== [19] =====
+
+      <p>Fuera del circuito comercial nació una comedia que no pedía risa inmediata: el absurdo como forma de crítica. Andy Kaufman defendía personajes que no sabías si eran reales y convertía la incomodidad del público en el espectáculo; Miguel Gila hacía lo propio desde la llamada de teléfono más famosa de España: ¿es el enemigo? La tradición del naturalismo surrealista — explicar lo imposible con todo el detalle de lo cotidiano — sigue viva en buena parte del alternative comedy inglés y en media escena actual.</p>
+      <p>Lo que queda para ti: la risa no siempre llega en el momento exacto. Un bit sinsentido bien construido sostiene la tensión y paga tarde; el público que confía en ti te concede una lógica interna aunque todavía no la entienda.</p>
+
+===== [20] =====
+
+      <p>Los años 2000 reordenaron el mapa. El humor inglés (Ricky Gervais, Little Britain) trajo la vergüenza como motor y la incomodidad sostenida como forma; USA contraatacó con series de autor (Larry David y la conversación imposible, Louis C.K. y el monólogo como confesión incómoda). En paralelo, el debate sobre lo políticamente incorrecto — qué se puede decir, quién puede decirlo y qué pasa cuando el público cambia — se volvió parte del oficio, no un apéndice.</p>
+      <p>Lo que queda para ti: el test del tiempo (curso de Denny Horror, ver bibliografía) — antes de defender un chiste incómodo, pregúntate si sobrevivirá al público de dentro de diez años. Y la regla del blanco correcto: poder, no vulnerabilidad (módulo 12).</p>
+
+===== [21] =====
+
+      <p>El oficio avanza en ciclos: <strong>subir → grabar → escuchar con método → reescribir lo marcado → volver a probar lo reescrito</strong>. Nihill insiste en que el segundo punto — volver a probar — es donde se abandona todo: el material reescrito que no vuelve al escenario es solo literatura. Cada ciclo debería durar una o dos semanas, y cada ciclo debería terminar con una versión nueva en el cuaderno (el editor de textos guarda la versión anterior: úsalo para comparar qué cambió).</p>
+      <p>Señal de madurez: cuando puedas predecir antes de subir qué va a funcionar y qué no, y acertar. Ese momento llega solo con grabaciones acumuladas — nunca antes.</p>
+
+===== [22] =====
+
+      <p>Todo comediante aprende imitando \u2014 y el límite es nítido: <strong>la técnica es herencia común, el chiste es propiedad</strong>. Copiar la estructura de un gran chiste (la escalada, el reverso, el timing) y llenarla con tu verdad es homenaje y escuela; copiar la frase es robo, y en una sala pequeña se descubre en una noche.</p>
+      <p>El test en dos preguntas antes de subir cualquier material nacido del análisis: 1) ¿el chiste cuenta <strong>tu</strong> experiencia o la suya? 2) si el comediante original escuchara tu versión, ¿reconocería la estructura pero no el chiste? Si las dos respuestas son sí, es aprendizaje.</p>
+
+===== [23] =====
+Tema: los cumpleaños familiares.\nTesis: en mi familia los cumpleaños son censos con tarta: nadie celebra, todos registran.\nPunto de vista: yo soy el que apunta, así que soy cómplice y víctima a la vez.\nChistes: 1) «Mi tía pregunta por mi vida con formato de encuesta: trabajo, pareja, vivienda. Si contesto rápido me deja ir al baño.» 2) «La tarta aquí no se corta: se reparte por orden de mérito.» 3) «Mi abuela sopla las velas y dice "por si acaso": es la única del pueblo con seguro de vida ritual.»\nTest: la 3 funciona igual con cualquier familia de tesis distinta; la tacho. Sobreviven 1 y 2: la tesis aguanta.
+
+===== [24] =====
+Inventario verificado: 52 min (gimnasio 9, mudanzas 8, WhatsApp familiar 12, ascensores 5, dentista 6, sobremesa 7, app del banco 5).\nDescartes: app del banco (actualidad, caduca antes del final del giro); sobremesa (repite energía con WhatsApp familiar, mismo tipo de chiste).\nCurva: apertura local (3) → WhatsApp familiar (12, primer pico) → ascensores (5, respiro) → mudanzas (8) → dentista (6, valle deliberado) → gimnasio (9, escalada) → cierre nuevo (4) = 47 min + margen.\nCosturas: la nevera del WhatsApp conduce a la mudanza de la nevera; el dentista termina en "menos agujeros" y abre el gimnasio.
+
+===== [25] =====
+<p>A partir de la etapa 2.0 (lo políticamente incorrecto como parte del oficio), escribe tu criterio: tres preguntas que le harías a cualquier chiste tuyo antes de defenderlo (por ejemplo: ¿quién paga el precio del chiste?, ¿seguiría siendo verdad en diez años?, ¿lo contaría igual delante de quien aparece en él?). Después pruébalo con tres chistes: uno tuyo que dudaste, uno ajeno que te incomodó y uno que hoy te parecería distinto que hace cinco años. Escribe el veredicto de cada uno con tu criterio — no con el de la moda ni el del miedo.</p>
+
+===== [26] =====
+Criterio: 1) ¿quién paga el chiste (yo, un sistema o el más débil de la escena)? 2) ¿sigue siendo verdad con el público que no eligió venir? 3) ¿lo cuento igual si aparece la persona que aparece en él?\nCasos: mi chiste del gimnasio (pago yo: pasa); un chiste ajeno sobre despidos (paga el despedido: no pasa, pero el sistema sí puede); un chiste mío de 2021 sobre mascarillas (deja de ser verdad: reformular como época).\nDecisión: el de despidos lo reescribo con el sistema como blanco; el de mascarillas se jubila con honores.
+
+===== [27] =====
+<p>Inventa una premisa imposible y trátala con naturalismo total: una llamada a un servicio imposible (la línea de atención al cliente del destino, el soporte técnico del tiempo), un trámite absurdo llevado con papeles serios, una queja formal por algo que no existe. Reglas del naturalismo surrealista: ningún guiño al público («esto es una locura, ¿verdad?» está prohibido), la lógica interna se respeta de principio a fin y los detalles son de lo cotidiano (horarios, tasas, música de espera).</p>
+
+===== [28] =====
+<p>Elige una tarea doméstica concreta (abrir un paquete, hacer la cama, encontrar las llaves) y escribe su guion de acción: paso a paso, sin palabras, con un solo desastre lógico (algo va mal de forma progresiva y el personaje intenta resolverlo con más de lo mismo). Decide tu escuela: Chaplin (el público sabe lo que sientes) o Keaton (tú no sabes nada y el mundo se derrumba). Grábalo en vídeo sin sonido y pásalo a tres personas: si describen el desastre sin que se los digas, funciona.</p>
+
+===== [29] =====
+<p>Lista diez piezas tuyas (chistes, bits, ideas). Clasifica cada una: costumbre (funcionará igual en cinco años), actualidad (caduca en meses) o mixta. Para las de actualidad anota su fecha de caducidad estimada y qué haría falta para renovarlas. Después decide tu calendario: ¿columna costumbrista con apertura renovable, hora de actualidad con mantenimiento continuo, o costumbrismo puro? Escribe la decisión y la regla de mantenimiento que se deriva (cuánto material nuevo por mes).</p>
+
+===== [30] =====
+<p>Coge una escena de diálogo cómico que admires (una sitcom, una película clásica) y extrae su esqueleto: quién quiere qué, quién se opone, dónde está la escalada. Reescríbela como monólogo en primera persona: tú haces a los dos personajes (act-out, módulo 05), la escalada sobrevive y el remate cierra. Reglas: ningún diálogo narrado («y entonces él dijo» no vale salvo en act-out) y la escena debe acabar con una conclusión tuya — qué aprendiste de forma absurda.</p>
+
+===== [31] =====
+<p>Toma tres temas de tu inventario (módulo 01). Para cada uno escribe: el tema en tres palabras, la tesis en una frase con verbo y bando (que alguien de tu vida podría discutir), tu punto de vista en una frase más (por qué tú, por qué ahora) y tres chistes o ideas que <strong>defiendan</strong> esa tesis — no que hablen del tema: que defiendan el enunciado. Después, el test: tacha cada idea que funcione igual con otra tesis; lo que sobrevive es tuyo.</p>
+
+===== [32] =====
+Costumbre (7): sobremesa, grupos de WhatsApp, dentista, compras de Navidad, ascensores, el tío de los remates, la siesta del domingo.\nActualidad (2): la app del banco que me bloquea por seguridad (caduca cuando cambien la app; renovable cambiando el nombre del obstáculo), las llamadas de ofertas.\nMixta (1): los aniversarios en redes.\nDecisión: columna costumbrista; la actualidad solo como apertura renovable, 30 minutos el primer domingo de cada mes.
+
+===== [33] =====
+Plan: 1) 12 de mayo, hora entera de pie en casa. 2) 19 de mayo, cuatro amigos, medir atención (sin pedir risas). 3) 23 y 30 de mayo: mudanzas y dentista en mics de siempre; apertura local escrita el día del mic.\nEscritorio: 54:20 real (bien, margen de 6 min). Puntos: acelero en la costura mudanzas→dentista (la transición no está escrita); me pierdo en el minuto 30 (falta el respiro anotado); el cierre nuevo se nota nuevo (lo grabaré en el mic del 30).
+
+===== [34] =====
+Escena elegida: discusión de pareja sobre quién dejó abierta la nevera (sitcom genérica). Esqueleto: ella quiere una confesión; él quiere sobrevivir; escalada por evidencias (las huellas en el bote de pepinillos).\nMonólogo: «Mi pareja y yo tenemos el sistema forense más avanzado del barrio…» — los dos personajes en act-out, la escalada de evidencias intacta.\nCierre: «Aprendí que en esta casa la verdad se sabe, pero el bote de pepinillos pesa más.»
+
+===== [35] =====
+<p>Elige un tema que te importe de verdad (algo político, social o de tu vida que te enfada). Escribe un bit de un minuto con las reglas del período de la nueva comedia: tu punto de vista explícito (módulo 21), el blanco del chiste es el poder o el sistema — nunca el más vulnerable de la escena — y la distancia justa: «tragedia más tiempo», tu tiempo medido. Si el tema duele todavía, dilo dentro del bit: la honestidad también es estructura.</p>
+
+===== [36] =====
+Tarea: abrir un paquete con cuchillo de cocina.\nGag: corta la cinta (1), abre la caja (2), la espuma de dentro salta (3), pelea con la espuma (4), la espuma gana (5), usa un cuchillo más grande (6), la caja gana (7), se sienta sobre la caja (8), llamada al vendedor: «¿se abre solo?» (9).\nEscuela: Keaton — cara seria, el mundo incrementa.\nTest: dos de tres dijeron «la caja manda»; el tercero dijo «la espuma está viva». Aprobado.
+
+===== [37] =====
+<p>Escribe tres aperturas distintas para el mismo set: 1) la de contexto (una frase de sala + tu chiste fiable n.º 40); 2) la de territorio (tu tema central anunciado con humor desde la primera frase); 3) la de personaje (tu persona escénica instalándose con un act-out antes de contar nada). Lee las tres en voz alta cronometrando 60–90 segundos y elige: ¿cuál instala mejor quién eres? Guárdala como apertura por defecto.</p>
+
+===== [38] =====
+<p>Saca tu diario de mics (módulo 14) y lista tus 5 remates más utilizados con su porcentaje de éxito estimado (cuántas veces funcionó de cuántas se usó). Elige el cierre: el de mejor porcentaje entre los que te sigan gustando decir. Escribe el cierre completo: remate + (si el show supera 45 min) la chuta emocional de dos frases como máximo. Marca el último elemento de tu set list con la casilla «cierre».</p>
+
+===== [39] =====
+<p>Agrupa tu catálogo en 3–4 bloques temáticos (2–4 piezas cada uno). Para cada bloque: nómbralo, ordena sus piezas en forma de energía (mediano → pico → bajada) y escribe la transición de salida hacia el bloque siguiente (por tema, contraste, callback o gesto). Después monta el orden completo en el constructor de set lists con energías 1–5 y revisa que ningún par de picos consecutivos quede sin valle.</p>
