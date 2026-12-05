@@ -70,6 +70,19 @@
    "#gl-buscar"
   ]
  },
+ "ensayo.js": {
+  "restos": 14,
+  "muestras": [
+   "<button type=\"button\" class=\"btn btn-sm\" data-ens-cerrar>Fermer ✕</button>",
+   "data-ens-cerrar",
+   "texto",
+   "#/texto/",
+   "bit",
+   "Bit sans titre",
+   "#/bits",
+   "chiste"
+  ]
+ },
  "data/modulos-a.js": {
   "restos": 7,
   "muestras": [
