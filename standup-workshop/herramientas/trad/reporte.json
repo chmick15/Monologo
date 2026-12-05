@@ -100,5 +100,16 @@
    "Histoire : mon premier entretien d’embauche.\\nCe qui s’est passé : je suis arrivé 40 minutes en avance et j’ai…",
    "chistes"
   ]
+ },
+ "data/biblio.js": {
+  "restos": 6,
+  "muestras": [
+   "Discipline et métier de l’auteur comique professionnel : générer des idées en quantité, organiser le matériel,…",
+   "La Llama School (ES) publie des cours de comédie avec des programmes publics (Las fórmulas del chiste avec Dav…",
+   "Las fórmulas del chiste, avec David Martos",
+   "https://lallamaschool.com/curso-formulas-del-chiste/",
+   "https://lallamaschool.com/como-escribir-un-monologo-con-tomas-fuentes/",
+   "Tous les exemples de blagues, prémisses, bits et textes inclus dans le cours sont fictifs, écrits pour ce proj…"
+  ]
  }
 }
