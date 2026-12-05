@@ -349,6 +349,21 @@
     }
   }
 
+  /* ---------- Normalización de estados (datos compartidas ES/FR) ---------- */
+  var TABLA_ESTADOS = { 'Idea': 'Idée', 'En desarrollo': 'En développement', 'Primera versión': 'Première version', 'En reescritura': 'En réécriture', 'Ensayado': 'Répété', 'Probado en público': 'Testé en public', 'Validado': 'Validé', 'Archivado': 'Archivé' };
+  function normalizarEstados(data) {
+    ['ideas', 'chistes', 'bits', 'textos'].forEach(function (k) {
+      (data[k] || []).forEach(function (it) {
+        if (it && it.estado && TABLA_ESTADOS[it.estado]) it.estado = TABLA_ESTADOS[it.estado];
+      });
+    });
+    (data.textos || []).forEach(function (t) {
+      (t.versiones || []).forEach(function (v) {
+        if (v && v.estado && TABLA_ESTADOS[v.estado]) v.estado = TABLA_ESTADOS[v.estado];
+      });
+    });
+  }
+
   /* ---------- API pública (window.STORE) ---------- */
   var store = {
     data: null,
@@ -369,6 +384,7 @@
           }
           if (!looksValid(parsed)) throw new Error('Structure inattendue');
           store.data = deepMergeDefaults(parsed);
+          normalizarEstados(store.data);
         }
       } catch (e) {
         store.data = defaultData();
@@ -511,7 +527,7 @@
       var idea = {
         id: UTIL.uid('idea'), titulo: obj.titulo || 'Sans titre', tema: obj.tema || '',
         idea: obj.idea || '', observacion: obj.observacion || '', opinion: obj.opinion || '',
-        angulo: obj.angulo || '', estado: obj.estado || 'Idea', etiquetas: obj.etiquetas || [],
+        angulo: obj.angulo || '', estado: obj.estado || 'Idée', etiquetas: obj.etiquetas || [],
         fecha: UTIL.nowISO(), modificado: UTIL.nowISO()
       };
       store.data.ideas.unshift(idea);
@@ -538,7 +554,7 @@
         id: UTIL.uid('ch'), premisa: obj.premisa || '', setup: obj.setup || '',
         punchline: obj.punchline || '', tags: obj.tags || '', tecnica: obj.tecnica || '',
         etiquetas: obj.etiquetas || [],
-        estado: obj.estado || 'Idea', notas: obj.notas || '',
+        estado: obj.estado || 'Idée', notas: obj.notas || '',
         origenIdea: obj.origenIdea || '', personaId: obj.personaId || '',
         fecha: UTIL.nowISO(), modificado: UTIL.nowISO()
       };
@@ -567,7 +583,7 @@
         premisa: obj.premisa || '', texto: obj.texto || '', duracion: obj.duracion || '',
         punchlines: obj.punchlines || '', tags: obj.tags || '', callbacks: obj.callbacks || '', cierre: obj.cierre || '', transiciones: obj.transiciones || '', notas: obj.notas || '',
         etiquetas: obj.etiquetas || [],
-        estado: obj.estado || 'Idea',
+        estado: obj.estado || 'Idée',
         origenChiste: obj.origenChiste || '', personaId: obj.personaId || '',
         escalera: obj.escalera || [], puentes: obj.puentes || [], ejerciciosBit: obj.ejerciciosBit || {},
         fecha: UTIL.nowISO(), modificado: UTIL.nowISO()
@@ -594,7 +610,7 @@
     addTexto: function (obj) {
       var t = {
         id: UTIL.uid('tx'), titulo: obj.titulo || 'Texte sans titre', contenido: obj.contenido || '',
-        estado: obj.estado || 'Idea', notas: obj.notas || '', versiones: [],
+        estado: obj.estado || 'Idée', notas: obj.notas || '', versiones: [],
         etiquetas: obj.etiquetas || [],
         ideaId: obj.ideaId || '', bitId: obj.bitId || '', personaId: obj.personaId || '',
         estructura: obj.estructura || [], estructuraAnclada: obj.estructuraAnclada || [], materiales: obj.materiales || [],
@@ -1055,6 +1071,7 @@
         var parsed = JSON.parse(u8ToStr(new Uint8Array(pt)));
         if (!looksValid(parsed)) throw new Error('estructura');
         store.data = deepMergeDefaults(parsed);
+        normalizarEstados(store.data);
         store._claveAes = claveObtenida;
         store._saltAlmacen = b64ToU8(env.salt);
         store._envCerrado = null;

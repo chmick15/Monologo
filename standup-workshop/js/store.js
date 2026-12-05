@@ -349,6 +349,21 @@
     }
   }
 
+  /* ---------- Normalización de estados (datos compartidas ES/FR) ---------- */
+  var TABLA_ESTADOS = { 'Idée': 'Idea', 'En développement': 'En desarrollo', 'Première version': 'Primera versión', 'En réécriture': 'En reescritura', 'Répété': 'Ensayado', 'Testé en public': 'Probado en público', 'Validé': 'Validado', 'Archivé': 'Archivado' };
+  function normalizarEstados(data) {
+    ['ideas', 'chistes', 'bits', 'textos'].forEach(function (k) {
+      (data[k] || []).forEach(function (it) {
+        if (it && it.estado && TABLA_ESTADOS[it.estado]) it.estado = TABLA_ESTADOS[it.estado];
+      });
+    });
+    (data.textos || []).forEach(function (t) {
+      (t.versiones || []).forEach(function (v) {
+        if (v && v.estado && TABLA_ESTADOS[v.estado]) v.estado = TABLA_ESTADOS[v.estado];
+      });
+    });
+  }
+
   /* ---------- API pública (window.STORE) ---------- */
   var store = {
     data: null,
@@ -369,6 +384,7 @@
           }
           if (!looksValid(parsed)) throw new Error('Estructura inesperada');
           store.data = deepMergeDefaults(parsed);
+          normalizarEstados(store.data);
         }
       } catch (e) {
         store.data = defaultData();
@@ -1055,6 +1071,7 @@
         var parsed = JSON.parse(u8ToStr(new Uint8Array(pt)));
         if (!looksValid(parsed)) throw new Error('estructura');
         store.data = deepMergeDefaults(parsed);
+        normalizarEstados(store.data);
         store._claveAes = claveObtenida;
         store._saltAlmacen = b64ToU8(env.salt);
         store._envCerrado = null;
