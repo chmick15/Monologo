@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Plan de lancement commercial — Taller de Nanard (imprimer en PDF)</title>
+<style>
+  :root {
+    --bg: #faf6ef; --bg-card: #fffdf8; --ink: #2e2b26; --ink-soft: #5b554a; --ink-faint: #8a8377;
+    --accent: #663399; --accent-soft: #ede4f5; --olive: #6b7a4f; --ok: #4a7c3f; --warn: #b3541e; --line: #e5ddcf;
+    --serif: Georgia, 'Times New Roman', serif;
+    --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #d9d2c9; font-family: var(--sans); color: var(--ink); line-height: 1.5; }
+  .pagina { background: var(--bg); width: 210mm; min-height: 297mm; margin: 12px auto; padding: 16mm 15mm; box-shadow: 0 6px 24px rgba(0,0,0,.25); position: relative; font-size: 10pt; }
+  h1, h2, h3 { font-family: var(--serif); line-height: 1.25; }
+  h1 { font-size: 26pt; }
+  h2 { font-size: 15pt; margin-bottom: 4mm; }
+  h3 { font-size: 11pt; margin: 3mm 0 1.5mm; }
+  p { margin-bottom: 2.5mm; }
+  .kicker { color: var(--accent); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; font-size: 8.5pt; }
+  .muted { color: var(--ink-soft); }
+  .logo-cabecera { display: flex; align-items: center; gap: 8px; border-bottom: 2px solid var(--line); padding-bottom: 4mm; margin-bottom: 6mm; }
+  .brand { font-family: var(--serif); font-size: 11pt; }
+  .brand strong { color: var(--accent); }
+  .pie-pagina { position: absolute; bottom: 8mm; left: 15mm; right: 15mm; border-top: 1px solid var(--line); padding-top: 3mm; color: var(--ink-faint); font-size: 8pt; display: flex; justify-content: space-between; }
+  table { width: 100%; border-collapse: collapse; margin: 3mm 0 4mm; font-size: 9pt; }
+  th { background: var(--accent-soft); color: var(--ink); text-align: left; padding: 2mm 2.5mm; border: 1px solid var(--line); font-size: 8.5pt; }
+  td { padding: 2mm 2.5mm; border: 1px solid var(--line); vertical-align: top; }
+  td strong { color: var(--accent); }
+  .ok { color: var(--ok); font-weight: 700; }
+  .warn { color: var(--warn); font-weight: 700; }
+  .caja { background: var(--bg-card); border: 1px solid var(--line); border-radius: 3mm; padding: 4mm 5mm; margin: 3mm 0; }
+  .caja-accent { background: var(--accent-soft); border: 1px solid var(--accent-line, #d8c7ea); border-radius: 3mm; padding: 4mm 5mm; margin: 3mm 0; }
+  .dos-col { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; }
+  .check { list-style: none; }
+  .check li { padding: 1mm 0 1mm 6mm; position: relative; }
+  .check li::before { content: "☐"; position: absolute; left: 0; color: var(--accent); }
+  .portada-flex { display: flex; flex-direction: column; }
+  .portada h1 { margin: 4mm 0 3mm; }
+  .chiffres { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3mm; margin: 4mm 0; }
+  .chiffre { background: var(--bg-card); border: 1px solid var(--line); border-radius: 3mm; padding: 3mm; text-align: center; }
+  .chiffre b { display: block; font-family: var(--serif); font-size: 15pt; color: var(--accent); }
+  .chiffre span { font-size: 8pt; color: var(--ink-soft); }
+  .foto-banda { width: 100%; height: 45mm; object-fit: cover; border-radius: 3mm; margin: 4mm 0; }
+  @page { size: A4; margin: 0; }
+  @media print {
+    body { background: none; }
+    .pagina { margin: 0; box-shadow: none; width: auto; height: 297mm; page-break-after: always; }
+    .pagina:last-child { page-break-after: auto; }
+    img { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+
+<!-- INSTRUCTION : ouvrir ce fichier dans le navigateur et imprimer en PDF (Cmd/Ctrl+P, A4, marges "Aucune"). 6 pages. -->
+
+<div class="pagina portada-flex">
+  <div class="logo-cabecera">
+    <svg width="30" height="22" viewBox="0 0 64 46" role="img" aria-label="Béret de Nanard"><path d="M7 34 C3 20 15 8 32 8 C49 8 61 20 57 34 Z" fill="#6b7a4f"/><path d="M7 34 C3 20 15 8 32 8 C22 12 12 22 10 34 Z" fill="#7d8b5a"/><rect x="4" y="32" width="56" height="7" rx="3.5" fill="#57643f"/><circle cx="32" cy="7" r="3.2" fill="#4a5535"/></svg>
+    <span class="brand">Taller de <strong>Nanard</strong> — Plan de lancement commercial</span>
+  </div>
+  <p class="kicker">Document de travail — confidentiel</p>
+  <h1>Vendre la formation :<br>abonnements, marketing, prévisions</h1>
+  <p class="muted" style="max-width:150mm">Objectif : transformer l'app gratuite en moteur de revenus récurrents, avec du contenu qui se débloque progressivement, trois abonnements adaptés aux budgets, et un lancement hispanophone (Espagne + Amérique latine) suivi de la France.</p>
+  <div class="chiffres">
+    <div class="chiffre"><b>3</b><span>niveaux d'abonnement</span></div>
+    <div class="chiffre"><b>12-129 €</b><span>de 12 à 129 €/mois</span></div>
+    <div class="chiffre"><b>~1 500 €</b><span>MRR visé, an 1 (base)</span></div>
+    <div class="chiffre"><b>90 j</b><span>pour le lancement public</span></div>
+  </div>
+  <img class="foto-banda" src="../img/foto-escenario-micro.jpg" alt="Scène de comedy club">
+  <div class="caja-accent">
+    <h3 style="margin-top:0">Les 5 décisions actées</h3>
+    <p><strong>1.</strong> Abonnements uniquement — revenu récurrent, pas de gros paiement unique, plusieurs paliers pour s'adapter aux budgets. <strong>2.</strong> L'app reste gratuite : c'est le funnel et la preuve de valeur. <strong>3.</strong> Contenu en goutte-à-goutte (drip) pour créer l'habitude et limiter l'abandon. <strong>4.</strong> Lancement hispanophone complet (Espagne + Amérique latine), France ensuite. <strong>5.</strong> Prix ancrés sur le budget local (référence : 40-60 €/mois pour une activité), sans prix élevés.</p>
+  </div>
+  <div class="pie-pagina"><span>Taller de Nanard · Plan commercial</span><span>1 / 6</span></div>
+</div>
+
+<div class="pagina">
+  <div class="logo-cabecera">
+    <span class="brand">1. <strong>L'offre</strong> — trois abonnements</span>
+  </div>
+  <h2>L'app gratuite attire, l'accompagnement paie</h2>
+  <p>L'app Taller de Nanard reste <strong>gratuite, locale et complète</strong> : c'est le produit d'appel, la démonstration de sérieux et le réservoir de prospects. La formation payante ajoute ce que l'app ne peut pas donner : <strong>un chemin guidé qui se débloque semaine après semaine, des corrections et un humain</strong>.</p>
+  <table>
+    <tr><th style="width:22%">Niveau</th><th style="width:44%">Contenu</th><th>Prix Europe</th><th>Prix LatAm (~55 %)</th></tr>
+    <tr>
+      <td><strong>El Material</strong><br><span class="muted">le cours tutoré</span></td>
+      <td>Le parcours complet livré en <strong>goutte-à-goutte</strong> : 2 módulos/semaine pendant 11 semaines, exercices avec corrigés types, bibliothèque de mécanismes, communauté WhatsApp/Discord. Sans rendez-vous.</td>
+      <td><strong>12 €/mois</strong></td>
+      <td>~7 €/mois</td>
+    </tr>
+    <tr>
+      <td><strong>El Club</strong><br><span class="muted">le plus vendable</span></td>
+      <td>El Material <strong>+ cours collectif hebdomadaire à distance</strong> (1h, groupe de 8-12, sur Zoom) <strong>+ 1h personnalisée par mois</strong> pour travailler son texte, son bit ou sa scène. Replays inclus.</td>
+      <td><strong>49 €/mois</strong></td>
+      <td>~27 €/mois</td>
+    </tr>
+    <tr>
+      <td><strong>Mentoría</strong><br><span class="muted">préparation 90 jours</span></td>
+      <td>El Material <strong>+ 1h d'entretien individuel par semaine</strong>. Objectif affiché : premier mic (ou set de 5 minutes retravaillé) en 90 jours. Places limitées (4 à 6 personnes).</td>
+      <td><strong>129 €/mois</strong></td>
+      <td>~71 €/mois</td>
+    </tr>
+  </table>
+  <div class="dos-col">
+    <div class="caja">
+      <h3 style="margin-top:0">Pourquoi l'abonnement</h3>
+      <p>Revenu récurrent et prévisible ; pas de barrière d'un gros paiement unique ; chaque budget trouve son palier ; la remise annuelle (-15 %, soit 2 mois offerts) récompense la fidélité et avance la trésorerie.</p>
+    </div>
+    <div class="caja">
+      <h3 style="margin-top:0">Pourquoi le drip (débloquage progressif)</h3>
+      <p>Crée le rendez-vous hebdomadaire (rétention), lisse ta charge de production (tu produis 2 semaines d'avance), valorise la durée d'abonnement et rend le niveau El Material quasi passif une fois les 11 semaines enregistrées.</p>
+    </div>
+  </div>
+  <div class="caja-accent">
+    <h3 style="margin-top:0">Évolution prévue (à maturité, mois 6-12)</h3>
+    <p>Le parcours El Material, une fois entièrement enregistré et rodé, peut aussi s'ouvrir en accès à la carte au sein de l'abonnement (bibliothèque evergreen) : le contenu ne coûte plus rien à produire, la valeur passe entièrement à l'accompagnement (Club et Mentoría), où se joue la marge.</p>
+  </div>
+  <div class="pie-pagina"><span>Taller de Nanard · Plan commercial</span><span>2 / 6</span></div>
+</div>
+
+<div class="pagina">
+  <div class="logo-cabecera">
+    <span class="brand">2. <strong>Marchés et prix</strong> — hispanophone d'abord</span>
+  </div>
+  <h2>Espagne + Amérique latine dès le lancement, France ensuite</h2>
+  <table>
+    <tr><th style="width:18%">Marché</th><th style="width:34%">Pourquoi</th><th style="width:24%">Prix conseillé</th><th>Quand</th></tr>
+    <tr><td><strong>Espagne</strong></td><td>Langue de l'app, scène d'open mics dense (Madrid, Barcelona, Valencia), paiement en euros, proche de toi.</td><td>Prix Europe de référence.</td><td class="ok">Lancement (T0)</td></tr>
+    <tr><td><strong>Amérique latine</strong></td><td>Gros volume hispanophone (Mexique, Argentine, Colombie, Chili…). Pouvoir d'achat plus faible : tarif adapté plutôt que renoncer au marché.</td><td>~55 % du prix Europe, affiché en devise locale ou en euros arrondis (7 / 27 / 71 €).</td><td class="ok">Lancement (T0)</td></tr>
+    <tr><td><strong>France</strong></td><td>Communauté stand-up active (Paris, Lyon), mais l'app est en espagnol : nécessite la traduction du parcours payant ou un positionnement « curso en español para francófonos ».</td><td>Prix Europe.</td><td class="warn">T+4 mois</td></tr>
+  </table>
+  <div class="caja">
+    <h3 style="margin-top:0">Ancrage de prix (décision actée)</h3>
+    <p>Référence observée : dans ta région, les gens paient <strong>40 à 60 €/mois</strong> pour une activité régulière. D'où : El Club à <strong>49 €/mois</strong> (pile dans la norme d'une activité hebdomadaire), El Material à <strong>12 €/mois</strong> (entrée sans friction, LatAm 7 €), Mentoría à <strong>129 €/mois</strong> (catégorie supérieure : 4-5 h d'individuel par mois ≈ 30 €/h, mais sans passer les 150 €). Consigne : <strong>ne pas dépasser ces ancrages au lancement</strong> ; les augmentations se font par ajout de valeur (replays, invités, corrections), jamais par renchérissement sec.</p>
+  </div>
+  <div class="dos-col">
+    <div class="caja">
+      <h3 style="margin-top:0">Règles commerciales</h3>
+      <ul style="margin-left:5mm">
+        <li>Réduction fondateurs <strong>-30 % à vie</strong> pour les 15 premiers (bêta).</li>
+        <li>Annuel : <strong>-15 %</strong> (2 mois offerts).</li>
+        <li>Essai : 7 jours El Material à 1 € (récupère les hésitants).</li>
+        <li>Résiliation en 2 clics (obligation UE + argument de confiance).</li>
+        <li>Passage Club → Mentoría : la différence au prorata.</li>
+      </ul>
+    </div>
+    <div class="caja">
+      <h3 style="margin-top:0">Paiement et facturation</h3>
+      <p><strong>Stripe</strong> (abonnements, cartes, SEPA) + lien PayPal pour le LatAm si besoin. Factures automatiques. Statut : micro-entreprise ou équivalent local ; CGV avec droit de rétractation UE (14 jours) et politique de remboursement claire (7 jours satisfaits ou remboursé au premier abonnement — réduit fortement les objections).</p>
+    </div>
+  </div>
+  <div class="pie-pagina"><span>Taller de Nanard · Plan commercial</span><span>3 / 6</span></div>
+</div>
+
+<div class="pagina">
+  <div class="logo-cabecera">
+    <span class="brand">3. <strong>Marketing</strong> — le tunnel, canal par canal</span>
+  </div>
+  <h2>Le tunnel : app gratuite → liste d'attente → webinar → abonnement</h2>
+  <table>
+    <tr><th style="width:24%">Étape</th><th style="width:46%">Action</th><th>Objectif</th></tr>
+    <tr><td><strong>1 · App gratuite</strong></td><td>La app reste le produit d'appel : partage organique, posts, bouche-à-oreille des open mics.</td><td>500 utilisateurs/mois (T+6)</td></tr>
+    <tr><td><strong>2 · Capture</strong></td><td>Dans l'app et sur la landing : invitation à rejoindre la <strong>liste d'attente</strong> de la formation (email). Aimant : PDF « tus primeros 5 minutos » + modèle de cuaderno.</td><td>50 inscrits liste/sem (T0-T4)</td></tr>
+    <tr><td><strong>3 · Contenu</strong></td><td><strong>3 posts courts/semaine</strong> (TikTok, IG Reels, YouTube Shorts) : un conseil d'écriture, un avant/après de chiste, un extrait de répétition. Réutiliser les 4 posts du kit comme modèles de ton.</td><td>Autorité + trafic continu</td></tr>
+    <tr><td><strong>4 · Webinar</strong></td><td>1 fois par mois, gratuit : « Escribe tu primer chiste en 60 minutos » (atelier réel). Vente douce en fin de session vers El Club/Mentoría.</td><td>Conversion 5-10 % de l'assistance</td></tr>
+    <tr><td><strong>5 · Communauté</strong></td><td>WhatsApp/Discord : défi hebdo d'écriture, retours entre pairs, annonces de open mics.</td><td>Rétention + preuve sociale</td></tr>
+    <tr><td><strong>6 · Parrainage</strong></td><td>1 mois offert pour chaque filleul abonné (le Comedy Buddy de l'app prépare déjà les binômes).</td><td>CAC ≈ 0 sur ce canal</td></tr>
+  </table>
+  <h2>Calendrier 90 jours</h2>
+  <table>
+    <tr><th style="width:22%">Période</th><th style="width:44%">Actions</th><th>Jalons mesurables</th></tr>
+    <tr><td><strong>Semaines 1-4</strong><br>Validation</td><td>Page de vente + liste d'attente en ligne ; 3 posts/sem ; annonce du prix fondateur -30 % à vie ; enregistrement des semaines 1-2 du drip ; Stripe + CGV prêts.</td><td class="ok">50-100 emails collectés</td></tr>
+    <tr><td><strong>Semaines 5-8</strong><br>Bêta fondateurs</td><td>Ouverture à 10-15 fondateurs (El Club -30 %) ; collectif hebdo en réel ; drip des semaines 1-4 ; corrections et ajustements ; demande de témoignages écrits et vidéo.</td><td class="ok">10-15 payants · 3 témoignages</td></tr>
+    <tr><td><strong>Semaines 9-12</strong><br>Lancement</td><td>Ouverture publique des 3 niveaux ; 1er webinar de vente ; publication des témoignages ; prix LatAm activés ; calendrier des collectifs fixé (même jour/heure chaque semaine).</td><td class="ok">25-40 abonnés cumulés</td></tr>
+    <tr><td><strong>T+4 mois</strong></td><td>Version française du parcours (ou offre bilingue) ; partenariats écoles de comédie et comedy clubs ; programme d'affiliation.</td><td class="warn">France ouverte</td></tr>
+  </table>
+  <div class="pie-pagina"><span>Taller de Nanard · Plan commercial</span><span>4 / 6</span></div>
+</div>
+
+<div class="pagina">
+  <div class="logo-cabecera">
+    <span class="brand">4. <strong>Prévisions</strong> — revenus, coûts, capacité</span>
+  </div>
+  <h2>Scénarios an 1 (revenu mensuel récurrent, MRR)</h2>
+  <table>
+    <tr><th style="width:28%">Abonnement</th><th>Prix (Europe)</th><th>Prudent<br>(clients)</th><th>Base<br>(clients)</th><th>Optimiste<br>(clients)</th></tr>
+    <tr><td>El Material</td><td>12 €/mois</td><td>15 → 180 €</td><td>35 → 420 €</td><td>90 → 1 080 €</td></tr>
+    <tr><td>El Club</td><td>49 €/mois</td><td>5 → 245 €</td><td>12 → 588 €</td><td>28 → 1 372 €</td></tr>
+    <tr><td>Mentoría</td><td>129 €/mois</td><td>2 → 258 €</td><td>4 → 516 €</td><td>6 → 774 €</td></tr>
+    <tr><td><strong>MRR total</strong></td><td></td><td><strong>≈ 680 €</strong></td><td><strong>≈ 1 520 €</strong></td><td><strong>≈ 3 230 €</strong></td></tr>
+    <tr><td><strong>Annuel (×12)</strong></td><td></td><td><strong>≈ 8,2 k€</strong></td><td><strong>≈ 18,3 k€</strong></td><td><strong>≈ 38,8 k€</strong></td></tr>
+  </table>
+  <p class="muted">Hypothèses : churn mensuel 8 % (drip + collectif visé à le ramener à 6 %) ; mix Europe/LatAm 70/30 ; effet annuel -15 % déjà intégré approximativement dans les moyennes ; scénario optimiste borné par ta capacité, pas par la demande.</p>
+  <div class="dos-col">
+    <div class="caja">
+      <h3 style="margin-top:0">Valeur client (LTV, churn 8 %)</h3>
+      <ul style="margin-left:5mm">
+        <li>El Material : ~150 €</li>
+        <li>El Club : ~610 €</li>
+        <li>Mentoría : ~1 600 €</li>
+      </ul>
+      <p class="muted" style="margin-top:2mm">Chaque heure passée à acquérir un Club vaut ~25× un Material : prioriser les canaux qui amènent des Club.</p>
+    </div>
+    <div class="caja">
+      <h3 style="margin-top:0">Ta capacité (le vrai plafond)</h3>
+      <ul style="margin-left:5mm">
+        <li>Collectif : 1 h/sem (1 groupe, puis 2 au-delà de 24 Club).</li>
+        <li>Personnalisées Club : 1 h/mois × client → 12 clients = 3 h/sem.</li>
+        <li>Mentoría : 1 h/sem × client → 4 clients = 4 h/sem.</li>
+        <li><strong>Total prestation : ~8 h/sem</strong> en scénario base. Optimiste : ~12 h/sem → embaucher un 2ᵉ coach ou fermer la Mentoría (liste d'attente = argument de rareté).</li>
+      </ul>
+    </div>
+  </div>
+  <h2>Coûts de départ (très faibles)</h2>
+  <table>
+    <tr><th>Poste</th><th>Coût mensuel estimé</th></tr>
+    <tr><td>Stripe (commissions ~1,5 % + 0,25 €/transaction) + Zoom + hébergement landing + emails (ex. Mailerlite)</td><td>~30-60 €/mois + commissions</td></tr>
+    <tr><td>Outils de création (montage, micro, lumière)</td><td>invest unique ~200-400 €</td></tr>
+    <tr><td>Publicité payante (facultatif, seulement après preuve organique)</td><td>0 € au départ — l'organique d'abord</td></tr>
+  </table>
+  <div class="pie-pagina"><span>Taller de Nanard · Plan commercial</span><span>5 / 6</span></div>
+</div>
+
+<div class="pagina">
+  <div class="logo-cabecera">
+    <span class="brand">5. <strong>Exécution</strong> — techno, KPIs, risques, checklist</span>
+  </div>
+  <h2>La techno minimaliste (zéro LMS au départ)</h2>
+  <table>
+    <tr><th style="width:30%">Besoin</th><th>Outil</th></tr>
+    <tr><td>Paiements et abonnements</td><td>Stripe Billing (cartes, SEPA, résiliation self-service)</td></tr>
+    <tr><td>Drip du contenu (débloquage hebdo)</td><td>Email automatique hebdo (Mailerlite/Brevo) + dossier privé Google Drive/Notion structuré par semaine</td></tr>
+    <tr><td>Collectif et sessions individuelles</td><td>Zoom + Calendly (réservation des 1h perso)</td></tr>
+    <tr><td>Communauté</td><td>WhatsApp (Espagne/LatAm) ou Discord selon la population</td></tr>
+    <tr><td>L'app</td><td>Rester gratuite : ajouter dans Ajustes un lien discret « Formación con acompañamiento » vers la page de vente</td></tr>
+  </table>
+  <h2>KPIs hebdomadaires (à suivre dès la semaine 1)</h2>
+  <table>
+    <tr><th>KPI</th><th>Cible</th><th>Signal d'alerte</th></tr>
+    <tr><td>Nouveaux emails (liste d'attente)</td><td>≥ 50/sem avant lancement</td><td>&lt; 20/sem → doubler les posts</td></tr>
+    <tr><td>Conversion liste → abonnement</td><td>5-10 %</td><td>&lt; 3 % → revoir l'offre ou le prix d'entrée</td></tr>
+    <tr><td>Churn mensuel</td><td>&lt; 8 %</td><td>&gt; 12 % → interviewer les partants, renforcer le collectif</td></tr>
+    <tr><td>Complétion du drip (semaines 1-4)</td><td>&gt; 60 %</td><td>&lt; 40 % → alléger la charge des premières semaines</td></tr>
+    <tr><td>Assiduité au collectif</td><td>&gt; 50 % en direct</td><td>Baisse → changer le jour/heure, ajouter les replays</td></tr>
+  </table>
+  <h2>Risques et parades</h2>
+  <table>
+    <tr><th style="width:34%">Risque</th><th>Parade</th></tr>
+    <tr><td>Surcharge de ton temps (Mentoría + collectif)</td><td>Plafond dur : 4 Mentoría + 12 Club au départ ; liste d'attente assumée ; replays pour réduire les rattrapages</td></tr>
+    <tr><td>Churn élevé sur El Material (sans humain)</td><td>Drip hebdo + défi communautaire + email de relance personnalisé si 2 semaines d'inactivité</td></tr>
+    <tr><td>Dépendance à un canal (1 seule plateforme)</td><td>2 canaux minimum dès le départ + liste email (tu possèdes les contacts)</td></tr>
+    <tr><td>Concurrence (écoles de comédie, cours en ligne)</td><td>Différenciateurs : l'app gratuite unique (cuaderno + ensayo), le prix d'entrée à 12 €, la pédagogie « de la idea al escenario »</td></tr>
+    <tr><td>Fuseaux horaires LatAm</td><td>Collectif en 2 créneaux (Europe soir / Amérique soir), replays systématiques</td></tr>
+  </table>
+  <h2>Checklist des 7 premiers jours</h2>
+  <ul class="check">
+    <li>Créer la page de vente (réutiliser <code>promo/landing/</code> + section formation avec les 3 niveaux)</li>
+    <li>Ouvrir la liste d'attente (email) et placer l'invitation dans l'app et sur la landing</li>
+    <li>Écrire les CGV + politique de remboursement 7 jours</li>
+    <li>Configurer Stripe (3 abonnements + annuel -15 % + essai 1 €/7 j)</li>
+    <li>Structurer le Drive du drip : 11 semaines × 2 módulos, semaines 1-2 remplies</li>
+    <li>Fixer le créneau du collectif hebdo et ouvrir Calendly</li>
+    <li>Programmer les 12 premiers posts (réutiliser <code>promo/posts/</code>)</li>
+  </ul>
+  <div class="pie-pagina"><span>Taller de Nanard · Plan commercial</span><span>6 / 6</span></div>
+</div>
+
+</body>
+</html>
