@@ -2286,9 +2286,18 @@ body.grille-8::after {
     repeating-linear-gradient(to bottom, rgba(102, 51, 153, .14) 0 1px, transparent 1px 8px);
 }
 
+.search-ayuda { margin: var(--esp-1) 0 0; font-size: .75rem; color: var(--ink-soft); }
+.skip-link {
+  position: absolute; left: -9999px; top: var(--esp-1); z-index: 999;
+  background: var(--bg-card); color: var(--ink); padding: var(--esp-1) var(--esp-2);
+  border: 2px solid var(--accent); border-radius: 8px;
+}
+.skip-link:focus { left: var(--esp-2); }
+
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main">Ir al contenido</a>
 <div id="splash" class="splash" aria-hidden="true">
   <div class="splash-card">
     <div class="splash-logo"><svg width="96" height="70" viewBox="0 0 64 46" role="img" aria-label="Béret de Nanard"><path d="M7 34 C3 20 15 8 32 8 C49 8 61 20 57 34 Z" fill="#6b7a4f"/><path d="M7 34 C3 20 15 8 32 8 C22 12 12 22 10 34 Z" fill="#7d8b5a"/><rect x="4" y="32" width="56" height="7" rx="3.5" fill="#57643f"/><circle cx="32" cy="7" r="3.2" fill="#4a5535"/></svg></div>
@@ -2309,7 +2318,7 @@ body.grille-8::after {
   </a>
   <div class="topbar-tools">
     <button id="btn-buscar" class="btn btn-ghost btn-sm" type="button">🔍 <span data-i18n="ui.buscar">Buscar</span></button>
-    <button id="btn-idioma" class="btn btn-ghost btn-sm" type="button" title="Español / Français" aria-label="Cambiar idioma">FR</button>
+<button id="btn-idioma" class="btn btn-ghost btn-sm" type="button" title="El taller está en español; solo los menús se traducen" aria-label="Idioma de los menús" disabled>FR</button>
     <span id="topbar-user" class="topbar-user" hidden></span>
     <span id="save-indicator" class="save-indicator" role="status" aria-live="polite" data-i18n="ui.guardado">Guardado</span>
   </div>
@@ -2318,6 +2327,7 @@ body.grille-8::after {
 <div id="search-panel" class="search-panel no-print" hidden>
   <label class="visually-hidden" for="search-input">Buscar en tu contenido y en el curso</label>
   <input id="search-input" type="search" placeholder="Busca en tu contenido y en todo el curso (módulos, ejercicios, mecanismos, bibliografía)…" autocomplete="off" data-i18n="ui.buscar_ph">
+<p class="search-ayuda" data-i18n="ui.atajos_ayuda">Atajos: Ctrl/Cmd + K o / para buscar · Ctrl + Enter para guardar los formularios · Esc para cerrar</p>
   <div id="search-filtros" class="search-filtros">
     <button type="button" class="sf-btn on" data-sf="todo" data-i18n="ui.sf_todo">Todo</button>
     <button type="button" class="sf-btn" data-sf="mio" data-i18n="ui.sf_mio">Mi contenido</button>
@@ -6906,6 +6916,7 @@ window.GUIA_FR = {
       'ui.timer_terminar': 'Terminer',
       'ui.timer_nota': 'Ton texte n’est pas effacé à la fin.',
       'ui.buscar_ph': 'Cherche dans ton contenu et dans tout le cours (modules, exercices, mécanismes, bibliographie)…',
+      'ui.atajos_ayuda': 'Raccourcis : Ctrl/Cmd + K ou / pour chercher · Ctrl + Entrée pour valider les formulaires · Échap pour fermer',
       'ui.sf_todo': 'Tout',
       'ui.sf_mio': 'Mon contenu',
       'ui.sf_curso': 'Le cours'
@@ -16500,6 +16511,14 @@ window.RUTAS.push(
     try {
       var d = window.STORE && window.STORE.data;
       if (!d) return out;
+      var ajE = d.ajustes || {};
+      var diasCop = ajE.ultimoExportNrd ? Math.floor((Date.now() - new Date(ajE.ultimoExportNrd).getTime()) / 86400000) : -1;
+      var hayMaterial = ((d.ideas || []).length + (d.chistes || []).length + (d.bits || []).length + (d.textos || []).length) > 0;
+      if (hayMaterial && diasCop < 0) {
+        out.push('Nunca has exportado una copia .nrd: en Ajustes, descarga tu perfil para que nada se pierda si limpian el navegador.');
+      } else if (hayMaterial && diasCop >= 30) {
+        out.push('Tu \u00faltima copia .nrd data de hace ' + diasCop + ' d\u00edas: exporta una copia fresca desde Ajustes.');
+      }
       var ideasLibres = (d.ideas || []).filter(function (i) { return window.STORE.usoDe('idea', i.id).enChistes === 0 && window.STORE.usoDe('idea', i.id).enTextos === 0; });
       if ((d.ideas || []).length && ideasLibres.length) {
         out.push('Tienes ' + ideasLibres.length + ' idea(s) sin usar. Coge una del banco y conviértela en chiste: en «Mis chistes» elige «Nacido de la idea».');
@@ -16694,6 +16713,8 @@ window.RUTAS.push(
     document.querySelectorAll('[data-nav]').forEach(function (link) {
       var active = link.getAttribute('data-nav') === nameNav;
       link.classList.toggle('active', active);
+      if (active) link.setAttribute('aria-current', 'page');
+      else link.removeAttribute('aria-current');
     });
     var actLink = document.querySelector('[data-nav].active');
     if (actLink) {
@@ -17144,6 +17165,8 @@ window.RUTAS.push(
       a.remove();
       setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
       UTIL.toast(frase ? 'Perfil .nrd cifrado (AES) descargado. No pierdas la frase.' : 'Perfil .nrd descargado.');
+      STORE.data.ajustes.ultimoExportNrd = UTIL.nowISO();
+      STORE.scheduleSave();
       });
     });
 
@@ -17553,6 +17576,14 @@ window.RUTAS.push(
         e.preventDefault();
         document.body.classList.toggle('grille-8');
       }
+      if (e.key === '/' && !e.ctrlKey && !e.metaKey && !e.altKey) {
+        var ae = document.activeElement;
+        var tg = ae ? ae.tagName : '';
+        if (tg !== 'INPUT' && tg !== 'TEXTAREA' && tg !== 'SELECT' && !(ae && ae.isContentEditable)) {
+          e.preventDefault();
+          if (panel.hidden) abrirPanel();
+        }
+      }
       if (e.key === 'Escape' && !panel.hidden) { panel.hidden = true; }
     });
     input.addEventListener('keydown', function (e) {
@@ -17584,6 +17615,12 @@ window.RUTAS.push(
     initTimerWidget();
     initTemaToggle();
     initSearch();
+    var skip = document.querySelector('.skip-link');
+    if (skip) skip.addEventListener('click', function (ev) {
+      ev.preventDefault();
+      var m = document.getElementById('main');
+      if (m) m.focus();
+    });
     window.addEventListener('hashchange', route);
     route();
     refreshProgress();
@@ -17664,9 +17701,9 @@ window.RUTAS.push(
   var TOUR_PASOS = [
     { ico: '\uD83D\uDC4B', tit: 'Bienvenida', txt: 'Soy Nanard, tu compa\u00f1ero de taller (el del b\u00e9ret caqui). Todo lo que escribas se queda en este navegador: sin servidores, sin cuentas. Son 8 paradas r\u00e1pidas: navega con Anterior y Siguiente, o entra directo con el bot\u00f3n Abrir.', link: '', ver: '' },
     { ico: '\uD83C\uDFA4', tit: 'Aprender', txt: '<strong>Caminos</strong> con hitos (desde cero, primer mic\u2026), el <strong>curso</strong> de 22 m\u00f3dulos con lecciones, ejercicios y sesiones guiadas (las menciones \u00ab m\u00f3dulo N \u00bb son enlaces clicables), <strong>creatividad diaria</strong> con 73 ejercicios cortos y <strong>glosario</strong> de t\u00e9rminos del stand-up.', link: '#/rutas', ver: 'Abrir Caminos' },
-    { ico: '\uD83D\uDCD3', tit: 'Cuaderno', txt: 'La jerarqu\u00eda de tu material: <strong>Ideas \u2192 Chistes \u2192 Bits \u2192 Escritos</strong>, con <strong>personas</strong> (personajes) que narran \u2014 eliges qu\u00e9 rasgos de su personalidad usas \u2014 y <strong>etiquetas reutilizables</strong> que siguen al texto cuando lo editas. Cada nivel se alimenta del anterior.', link: '#/ideas', ver: 'Abrir el cuaderno' },
+    { ico: '\uD83D\uDCD3', tit: 'Cuaderno', txt: 'La jerarqu\u00eda de tu material: <strong>Ideas \u2192 Chistes \u2192 Bits \u2192 Textos (y escritos)</strong>, con <strong>personas</strong> (personajes) que narran \u2014 eliges qu\u00e9 rasgos de su personalidad usas \u2014 y <strong>etiquetas reutilizables</strong> que siguen al texto cuando lo editas. Cada nivel se alimenta del anterior.', link: '#/ideas', ver: 'Abrir el cuaderno' },
     { ico: '\uD83E\uDD1D', tit: 'Comedy Buddy', txt: 'El taller con un colega: comentas su material en <strong>5 etapas</strong> (Leer \u00b7 Comentar \u00b7 Corregir \u00b7 Verificar \u00b7 Enviar), le mandas un paquete .nrd y, cuando te devuelve el suyo, lo <strong>revisas con diff car\u00e1cter a car\u00e1cter</strong> y decides qu\u00e9 aceptas en tu cuaderno.', link: '#/buddy', ver: 'Abrir Comedy Buddy' },
-    { ico: '\uD83D\uDD27', tit: 'Herramientas', txt: 'Editor de textos con <strong>repertorios anclados</strong>, <strong>analizador</strong> de estructura con pastillas de colores, <strong>Joke Web</strong> (la telara\u00f1a de asociaciones de Sally Holloway) y <strong>Buscar</strong> (Ctrl/Cmd + K) para encontrar cualquier tema. Cada p\u00e1gina se exporta a <strong>PDF</strong> con una maqueta limpia.', link: '#/textos', ver: 'Abrir Herramientas' },
+    { ico: '\uD83D\uDD27', tit: 'Herramientas', txt: '<strong>Analizador</strong> de estructura con pastillas de colores, <strong>Joke Web</strong> (la telara\u00f1a de asociaciones de Sally Holloway) y <strong>Buscar</strong> (Ctrl/Cmd + K) para encontrar cualquier tema. Cada p\u00e1gina se exporta a <strong>PDF</strong> con una maqueta limpia. El editor de textos vive en el Cuaderno.', link: '#/analisis', ver: 'Abrir el analizador' },
     { ico: '\uD83C\uDFA4', tit: 'Ensayo', txt: 'Tu sala de ensayo: <strong>teleprompter</strong> a pantalla completa con velocidad regulable y grabaci\u00f3n directa, <strong>memorizaci\u00f3n</strong> por ocultaci\u00f3n progresiva de palabras (los remates se ocultan al final) y <strong>tomas grabadas</strong> comparables lado a lado. Prueba con cualquier texto del cuaderno.', link: '#/ensayo', ver: 'Abrir Ensayo' },
     { ico: '\uD83D\uDCC8', tit: 'Seguimiento', txt: 'Cadena de pr\u00e1ctica, <strong>evoluci\u00f3n</strong> gr\u00e1fica, estad\u00edsticas, XP con <strong>niveles y logros</strong> y un <strong>diploma</strong> imprimible al completar los m\u00f3dulos.', link: '#/evolucion', ver: 'Abrir Seguimiento' },
     { ico: '\u2699\uFE0F', tit: 'Tus datos', txt: 'Todo se guarda solo, en este navegador. Con contrase\u00f1a local, <strong>tus datos quedan cifrados</strong> (AES-256-GCM) y sin ella no se pueden leer; el <strong>perfil .nrd</strong> exportado viaja cifrado con frase contrase\u00f1a. Y el <strong>velo de privacidad</strong> tapa la app cuando cambias de ventana.', link: '#/ajustes', ver: 'Abrir Ajustes' }
