@@ -121,6 +121,19 @@
    "<button type=\"button\" class=\"btn btn-ghost btn-sm\" data-col-borrar=\""
   ]
  },
+ "exporter.js": {
+  "restos": 20,
+  "muestras": [
+   "ejercicio",
+   "texto",
+   "<div class=\"p-texto\">",
+   "Bibliothèque de bits",
+   "<p class=\"p-meta\">Pas encore de bits enregistrés.</p>",
+   "Idées, blagues, bits, personnage et textes",
+   "ideas",
+   "chistes"
+  ]
+ },
  "progress.js": {
   "restos": 8,
   "muestras": [
