@@ -114,6 +114,21 @@ for (const a of ARCHIVOS) {
   reporte[base] = { restos: restos.length, muestras: restos.slice(0, 8) };
 }
 
+// Página FR: index-fr.html desde index.html (scripts de archivos traducidos → js/fr/).
+const indexSrc = path.join(RAIZ, 'index.html');
+if (fs.existsSync(indexSrc)) {
+  let html = fs.readFileSync(indexSrc, 'utf8');
+  html = html.replace('<html lang="es">', '<html lang="fr">');
+  html = html.replace(/<title>[\s\S]*?<\/title>/, '<title>Atelier de Nanard — Laboratoire personnel d’écriture comique</title>');
+  for (const a of ARCHIVOS) {
+    html = html.split('src="' + a + '"').join('src="' + a.replace('js/', 'js/fr/') + '"');
+  }
+  // fr-guia.js no se carga: las variantes FR de datos ya están traducidas.
+  html = html.replace(/[ \t]*<script src="js\/data\/fr-guia\.js"><\/script>\r?\n/, '');
+  fs.writeFileSync(path.join(RAIZ, 'index-fr.html'), html);
+  reporte['index-fr.html'] = { restos: 0, muestras: [] };
+}
+
 fs.writeFileSync(path.join(__dirname, 'trad', 'reporte.json'), JSON.stringify(reporte, null, 1));
 console.log('Variantes generadas:', generados);
 if (errores.length) { console.log('ERRORES (' + errores.length + '):'); errores.slice(0, 20).forEach(e => console.log(' -', e)); }

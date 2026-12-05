@@ -4,7 +4,7 @@
    - M3: tecla / para abrir la busqueda + leyenda de atajos en el panel (i18n FR incluida)
    - M4: aria-current en el enlace activo del menu
    - M5: skip-link al contenido (HTML + JS + CSS)
-   - M6: boton de idioma desactivado con titulo explicativo */
+   - M6: boton de idioma activo con titulo bilingue (switch ES/FR entre index.html e index-fr.html) */
 var fs = require('fs');
 var ok = 0, fail = 0;
 function check(id, desc, cond) {
@@ -34,10 +34,10 @@ check('T91-08', 'leyenda de atajos en el panel con clave i18n', idx.indexOf('cla
 
 /* D. M4+M5: micro-accesibilidad */
 check('T91-09', 'aria-current page en el enlace activo del menu', app.indexOf("if (active) link.setAttribute('aria-current', 'page');") !== -1 && app.indexOf("else link.removeAttribute('aria-current');") !== -1);
-check('T91-10', 'skip-link presente (HTML, JS y CSS)', idx.indexOf('<a class="skip-link" href="#main">Ir al contenido</a>') !== -1 && app.indexOf("var skip = document.querySelector('.skip-link');") !== -1 && css.indexOf('.skip-link:focus { left: var(--esp-2); }') !== -1);
+check('T91-10', 'skip-link presente (HTML, JS y CSS)', idx.indexOf('<a class="skip-link" href="#main" data-i18n="ui.skip">Ir al contenido</a>') !== -1 && app.indexOf("var skip = document.querySelector('.skip-link');") !== -1 && css.indexOf('.skip-link:focus { left: var(--esp-2); }') !== -1);
 
-/* E. M6: idioma asumido */
-check('T91-11', 'boton de idioma desactivado con titulo explicativo', idx.indexOf('aria-label="Idioma de los men') !== -1 && idx.indexOf('"Cambiar idioma"') === -1 && idx.indexOf('disabled>FR</button>') !== -1);
+/* E. M6: switch de idioma activo */
+check('T91-11', 'boton de idioma activo con titulo bilingue y redireccion a index-fr.html', idx.indexOf('title="Espa\u00f1ol / Fran\u00e7ais"') !== -1 && idx.indexOf('disabled>FR</button>') === -1 && i18.indexOf("paginaDe(lang) + location.hash") !== -1);
 
 /* F. Archivo unico regenerado */
 check('T91-12', 'archivo unico con los cambios del turno 91', solo.indexOf('<strong>Ideas \\u2192 Chistes \\u2192 Bits \\u2192 Textos</strong>') !== -1 && solo.indexOf('skip-link') !== -1 && solo.indexOf('search-ayuda') !== -1 && solo.indexOf('Nunca has exportado una copia .nrd') !== -1 && solo.indexOf('disabled>FR</button>') !== -1);

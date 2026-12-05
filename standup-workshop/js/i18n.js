@@ -56,7 +56,13 @@
       'ui.atajos_ayuda': 'Raccourcis : Ctrl/Cmd + K ou / pour chercher · Ctrl + Entrée pour valider les formulaires · Échap pour fermer',
       'ui.sf_todo': 'Tout',
       'ui.sf_mio': 'Mon contenu',
-      'ui.sf_curso': 'Le cours'
+      'ui.sf_curso': 'Le cours',
+      'ui.skip': 'Aller au contenu',
+      'ui.buscar_label': 'Chercher dans ton contenu et dans le cours',
+      'ui.noscript': 'Cette application a besoin de JavaScript pour fonctionner. Active-le et recharge la page.',
+      'ui.aria_menu': 'Ouvrir le menu de navigation',
+      'ui.aria_nav': 'Navigation principale',
+      'ui.aria_progreso': 'Progression générale du cours'
     }
   };
 
@@ -78,9 +84,19 @@
       if (el.tagName === 'INPUT' && el.type === 'search') el.placeholder = txt;
       else el.textContent = txt;
     });
+    document.querySelectorAll('[data-i18n-aria]').forEach(function (el) {
+      var txt = t(el.getAttribute('data-i18n-aria'));
+      if (txt !== null) el.setAttribute('aria-label', txt);
+    });
     var sel = document.getElementById('btn-idioma');
     if (sel) sel.textContent = lang === 'es' ? 'FR' : 'ES';
   }
+
+  function paginaActual() {
+    var p = location.pathname.split('/').pop();
+    return p === '' ? 'index.html' : p;
+  }
+  function paginaDe(l) { return l === 'fr' ? 'index-fr.html' : 'index.html'; }
 
   function resolver(clave) {
     var segs = clave.split('.');
@@ -180,11 +196,19 @@
     setLang: function (nuevo) {
       lang = nuevo === 'fr' ? 'fr' : 'es';
       try { localStorage.setItem(LS_IDIOMA, lang); } catch (e) {}
+      if (paginaActual() !== paginaDe(lang)) {
+        location.href = paginaDe(lang) + location.hash;
+        return;
+      }
       aplicar();
     }
   };
 
   function init() {
+    if (paginaActual() !== paginaDe(lang)) {
+      location.replace(paginaDe(lang) + location.hash);
+      return;
+    }
     var btn = document.getElementById('btn-idioma');
     if (btn) {
       btn.addEventListener('click', function () {
