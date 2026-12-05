@@ -115,6 +115,19 @@
    "Bits"
   ]
  },
+ "carrera.js": {
+  "restos": 9,
+  "muestras": [
+   "idea-1",
+   "idea-10",
+   "chiste-1",
+   "chiste-10",
+   "bit-1",
+   "Premier bit",
+   "Un bit développé dans ta bibliothèque",
+   "texto-1"
+  ]
+ },
  "data/modulos-a.js": {
   "restos": 7,
   "muestras": [
