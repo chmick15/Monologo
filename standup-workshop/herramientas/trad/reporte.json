@@ -177,6 +177,19 @@
    "[data-guardar]"
   ]
  },
+ "analysis.js": {
+  "restos": 28,
+  "muestras": [
+   "texto",
+   "#/texto/",
+   "bit",
+   "Bit · ",
+   "#/bits",
+   "chiste",
+   "chiste ",
+   "#/chistes"
+  ]
+ },
  "data/modulos-a.js": {
   "restos": 7,
   "muestras": [
