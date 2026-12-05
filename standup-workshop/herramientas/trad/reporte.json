@@ -57,6 +57,19 @@
    "Bit en 1:45 de texte, répété debout."
   ]
  },
+ "glosario.js": {
+  "restos": 8,
+  "muestras": [
+   "Bit",
+   "Ensemble de bits ordonné pour un passage concret, avec ouverture, corps et clôture. Sa longueur se mesure en m…",
+   "L’ordre de show écrit : quel bit entre après lequel et pourquoi (énergie, sujet, callbacks). Il se travaille e…",
+   "Phrase pont entre deux bits : elle connecte des sujets ou contraste des énergies. Un set sans transitions est …",
+   "Le mur imaginaire entre la scène et le public. Le briser (regarder de face, commenter la salle) fonctionne de …",
+   "Une pause sans texte utilisée comme blague (deux secondes à regarder le public). Une par bit, deux au maximum …",
+   "<section class=\"section\"><div class=\"section-body\"><input id=\"gl-buscar\" class=\"in\" type=\"search\" placeholder=…",
+   "#gl-buscar"
+  ]
+ },
  "data/modulos-a.js": {
   "restos": 7,
   "muestras": [
