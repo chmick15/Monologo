@@ -96,6 +96,19 @@
    "escritos"
   ]
  },
+ "course.js": {
+  "restos": 15,
+  "muestras": [
+   "Personnage scénique, bits, style et réécriture.",
+   "<section class=\"section curso-buscar\"><h3>Recherche de thèmes et de sujets</h3><div class=\"section-body\">",
+   "<section class=\"section\" id=\"curso-sesiones\"><h3>Sessions guidées (",
+   "#curso-sesiones",
+   "<div class=\"nb-actions\"><button type=\"button\" class=\"btn\" data-term-cerrar>Fermer et revenir au contenu</butto…",
+   "[data-term-cerrar]",
+   "<div class=\"lej-ejercicios\"><span class=\"muted\">Exercices de cette leçon (déplie et fais-les sur place, sans q…",
+   "<p class=\"muted\">Il n’y a pas encore de sets. Crée-en un pour organiser tes bits.</p>"
+  ]
+ },
  "creativity.js": {
   "restos": 7,
   "muestras": [
