@@ -23,8 +23,9 @@ progreso                y valida                    y genera js/data/fr-guia.js 
 | `revisor-guia.src.html` → `revisor-guia.html` | Herramienta del corrector (autónoma). Carga la sesión del autor, corrige sobre la reescritura, marca revisadas, avisa de espacios sospechosos, exporta `guia-corregida.json`. |
 | `aplicar.mjs` | Reintegra al repo. Garantías: reescanea la fuente, verifica que el texto original no cambió desde la extracción, rechaza claves desconocidas o ambiguas, jamás toca nada fuera de los literales localizados, deja copia `.bak-aplicar`. |
 | `construir.mjs` | Regenera los tres HTML incrustando `guia-data.js` (y para trad-taller: cuerpo de index.html + reporte + dicts + índice de literales). |
-| `trad-taller.src.html` → `trad-taller.html` | **La app real como software de reformulación** (autónoma, junto al repo). Carga la app viva en ES o FR (`?variante=`) y el panel sigue la lengua abierta — sin selector: variante **ES → Étape 1, reformula el español con sus palabras**; variante **FR → Étape 2, reformula el francés** (botón « Voir en ES / Voir en FR » para pasar de una a otra). Dos pestañas: **Fragments** — velo amarillo sobre todo fragmento español visible, con sus literales fuente candidatos (índice de 9.000+ literales), edición con reglas (apóstrofo tipográfico, marcado intacto), chips del glosario, diff en vivo y vecinos; **Session** — flujo en 3 etapas con contadores, export `sesion-revision.json` / `sesion-trad.json`, import de sesiones y las dos comandos de aplicación. |
+| `trad-taller.src.html` → `trad-taller.html` | **La app real como software de reformulación** (autónoma, junto al repo). Carga la app viva en ES o FR (`?variante=`) y el panel sigue la lengua abierta — sin selector: variante **ES → Étape 1, reformula el español con sus palabras**; variante **FR → Étape 2, reformula el francés** (botón « Voir en ES / Voir en FR » para pasar de una a otra). Onglet **Aide** ouvert d’office à la première visite (objectif + pas-à-pas, bouton « C’est parti »), puis deux pestañas de travail: **Fragments** — velo amarillo sobre todo fragmento español visible, con sus literales fuente candidatos (índice de 9.000+ literales), edición con reglas (apóstrofo tipográfico, marcado intacto), chips del glosario, diff en vivo y vecinos; **Session** — flujo en 3 etapas con contadores, export `sesion-revision.json` / `sesion-trad.json`, import de sesiones y las dos comandos de aplicación; **navegador por archivo** (tabla « Par fichier » en la Session): los 30 archivos con dicts, todo literal — visible o no en pantalla — es clicable para traducirlo o reformularlo (filtro « Voir tous » y filtro por texto). |
 | `trad-aplicar.mjs` | Reintegra la sesión a `trad/dicts/*.json`. Garantías: archivo de la lista de 30, literal ES presente en el fuente (aviso si n>1), FR no vacío/distinto, sobrescribe con aviso, copia `.bak-trad`, y `--generar` regenera `js/fr` en el mismo paso. | |
+| `trad-couverture.mjs` | Auditoría estática de cobertura: lista los literales únicos de los 33 archivos (misma lista que `trad-extraer.mjs`) y verifica que cada uno está en el inventario — `exit 1` si algún literal queda fuera (ejecutar `trad-extraer.mjs` entonces). Muestra la cobertura FR por archivo con dicts. Referencia del Turno 106: **9.867 literales únicos, 0 fuera del inventario, 40 % FR**. |
 
 ## Comandos
 
@@ -66,7 +67,7 @@ vacío. El mismo formato sirve para `guia-final.json` (autor) y
 
 ## Flux de reformulación (Turno 105)
 
-El flujo sigue el objetivo, sin selector de modo: **la lengua en la que abres la app decide la etapa**.
+El flujo sigue el objetivo, sin selector de modo: **la lengua en la que abres la app decide la etapa**. La herramienta se abre de lleno en el onglet **Aide**, que enuncia el objetivo y el paso a paso.
 
 1. **Reformular el ES con sus palabras** — abre `trad-taller.html` en variante `?variante=es` (« Étape 1 · Reformule l’espagnol (tes mots) »): clic sobre un fragment → reformulación + nota, estado por unidad (`reformulado` / `verificado`), sesión persistida, export **`sesion-revision.json`**.
 2. **Reformular el FR** — mismo mecanismo en la variante FR (« Étape 2 · Reformule le français »), botón « Voir en ES / Voir en FR » para alternar → export **`sesion-trad.json`**.
@@ -108,7 +109,9 @@ node verify-t99.js                       # 14 comprobaciones del flujo de revisi
 node verify-t100.js                      # 12 comprobaciones del seguimiento P1
 node verify-t101.js                      # 10 comprobaciones del contexto de edición
 node verify-t103.js                      # 12 comprobaciones de la finalización P3 (revisor FR + resumen)
-node verify-t105.js                      # 12 comprobaciones de la refonte du flux (guidé par la variante, allégé)
+node verify-t105.js                      # 14 comprobaciones de la refonte du flux (guidé par la variante, allégé)
+node verify-t106.js                      # 13 comprobaciones de la cobertura (todo literal traducible y revisable)
+node herramientas/trad-couverture.mjs    # auditoría de cobertura (0 literal fuera del inventario)
 node herramientas/trad-coherencia.mjs    # informe de coherencia terminológica (0 divergencias desde el Turno 102)
 node verify-t80.js                       # 21 comprobaciones del flujo base
 node verify-t81.js                       # 22 comprobaciones de la ampliación (campos, biblio, resultados, glosario)
