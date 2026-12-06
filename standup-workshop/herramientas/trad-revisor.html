@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Trad-revisor — vérification orthographique (ES)</title>
+<title>Trad-revisor — vérification orthographique (ES + FR)</title>
 <style>
   :root { color-scheme: dark; }
   body { margin: 0; background: #12151c; color: #e8ebf4;
@@ -42,12 +42,13 @@
 </head>
 <body>
 <div class="wrap">
-  <h1>Trad-revisor — vérification orthographique (ES)</h1>
-  <p class="sub">Ouvre la <b>sesion-revision.json</b> exportée par trad-taller (mode Révision ES), corrige l’orthographe de chaque reformulation, puis exporte la <b>sesion-revision-corregida.json</b> qui reviendra à l’auteur.</p>
+  <h1>Trad-revisor — vérification orthographique (ES + FR)</h1>
+  <p class="sub">Ouvre une session exportée par trad-taller : <b>sesion-revision.json</b> (mode Révision ES) ou <b>sesion-trad.json</b> (propositions FR). Corrige l’orthographe de chaque texte, puis exporte la session corrigée : <b>sesion-revision-corregida.json</b> (ES) ou <b>sesion-trad-corregida.json</b> (FR).</p>
 
   <div class="bar">
-    <button type="button" class="prim" id="btn-abrir">Ouvrir sesion-revision.json</button>
+    <button type="button" class="prim" id="btn-abrir">Ouvrir une session (.json)</button>
     <input type="file" id="file-abrir" accept=".json,application/json" style="display:none">
+    <span class="contador" id="modo"></span>
     <select id="filtro">
       <option value="todas">Toutes</option>
       <option value="pendientes">À vérifier</option>
@@ -72,8 +73,9 @@
   var revisiones = [];
   var guardados = {};
   var sel = 0;
+  var modo = 'es';
   try { guardados = JSON.parse(localStorage.getItem(LS) || '{}') || {}; } catch (e) { guardados = {}; }
-  function clave(r) { return r.archivo + '\u0000' + r.es; }
+  function clave(r) { return (modo === 'fr' ? 'fr\u0000' : '') + r.archivo + '\u0000' + r.es; }
 
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
@@ -133,21 +135,37 @@
     var html = '<div class="card">' +
       '<span class="fich">' + esc(r.archivo) + '</span>' +
       '<span class="fich">' + (sel + 1) + ' / ' + visibles.length + '</span>' +
-      (r.nota ? '<p class="ayuda">Note de l’auteur : ' + esc(r.nota) + '</p>' : '') +
-      '<h3>ES original</h3><pre>' + esc(r.es) + '</pre>' +
-      '<h3>Reformulation de l’auteur (changements surlignés)</h3><pre class="dif">' + diff(r.es, r.esNuevo) + '</pre>' +
-      '<h3>Ta correction (correcteur orthographique du navigateur actif)</h3>' +
-      '<textarea id="rev-final" spellcheck="true" lang="es">' + esc(esFinal) + '</textarea>' +
+      (r.nota ? '<p class="ayuda">Note de l’auteur : ' + esc(r.nota) + '</p>' : '');
+    if (modo === 'fr') {
+      var frFinal = g.frFinal !== undefined ? g.frFinal : r.fr;
+      html +=
+        '<h3>ES original</h3><pre>' + esc(r.es) + '</pre>' +
+        '<h3>Proposition FR de l’auteur</h3><pre>' + esc(r.fr) + '</pre>' +
+        '<h3>Ta correction (changements surlignés)</h3><pre class="dif">' + diff(r.fr, frFinal) + '</pre>' +
+        '<h3>Ta correction (correcteur orthographique du navigateur actif)</h3>' +
+        '<textarea id="rev-final" spellcheck="true" lang="fr">' + esc(frFinal) + '</textarea>';
+    } else {
+      html +=
+        '<h3>ES original</h3><pre>' + esc(r.es) + '</pre>' +
+        '<h3>Reformulation de l’auteur (changements surlignés)</h3><pre class="dif">' + diff(r.es, r.esNuevo) + '</pre>' +
+        '<h3>Ta correction (correcteur orthographique du navigateur actif)</h3>' +
+        '<textarea id="rev-final" spellcheck="true" lang="es">' + esc(esFinal) + '</textarea>';
+    }
+    html +=
       '<h3>Remarque du correcteur</h3>' +
       '<input class="nota" id="rev-nota-c" value="' + esc(g.notaCorrector || '') + '">' +
       '<div class="check"><input type="checkbox" id="rev-verif"' + (g.verificada ? ' checked' : '') + '>' +
-      '<label for="rev-verif">Orthographe vérifiée — l’espagnol est correct</label></div>' +
+      '<label for="rev-verif">Orthographe vérifiée — ' + (modo === 'fr' ? 'le français' : 'l’espagnol') + ' est correct</label></div>' +
       '</div>';
     zona.innerHTML = html;
     var ta = document.getElementById('rev-final');
     var guardadoLocal = null;
     function sincro() {
-      guardados[clave(r)] = {
+      guardados[clave(r)] = modo === 'fr' ? {
+        frFinal: document.getElementById('rev-final').value,
+        notaCorrector: document.getElementById('rev-nota-c').value,
+        verificada: document.getElementById('rev-verif').checked
+      } : {
         esFinal: document.getElementById('rev-final').value,
         notaCorrector: document.getElementById('rev-nota-c').value,
         verificada: document.getElementById('rev-verif').checked
@@ -169,8 +187,17 @@
   function abrir(texto) {
     var data;
     try { data = JSON.parse(texto); } catch (e) { alert('Fichier JSON invalide.'); return; }
-    if (!data || !Array.isArray(data.revisiones)) { alert('Ce fichier n’est pas une sesion-revision.json (export du mode Révision ES de trad-taller).'); return; }
-    revisiones = data.revisiones.filter(function (r) { return r.archivo && r.es && r.esNuevo; });
+    if (data && Array.isArray(data.propuestas)) {
+      modo = 'fr';
+      revisiones = data.propuestas.filter(function (p) { return p.archivo && p.es && p.fr; });
+    } else if (data && Array.isArray(data.revisiones)) {
+      modo = 'es';
+      revisiones = data.revisiones.filter(function (r) { return r.archivo && r.es && r.esNuevo; });
+    } else {
+      alert('Ce fichier n’est ni une sesion-revision.json (mode Révision ES) ni une sesion-trad.json (propositions FR) de trad-taller.');
+      return;
+    }
+    document.getElementById('modo').innerHTML = modo === 'fr' ? 'Mode : <b>Traduction FR</b>' : 'Mode : <b>Révision ES</b>';
     sel = 0;
     render();
   }
@@ -190,12 +217,28 @@
         verificada: !!g.verificada
       };
     });
-    var data = { herramienta: 'trad-revisor', version: 1, tipo: 'revision-es-corregida',
-      fecha: new Date().toISOString(), verificadas: contar(), total: revisiones.length, revisiones: out };
+    var data;
+    if (modo === 'fr') {
+      var props = revisiones.map(function (r) {
+        var g = guardados[clave(r)] || {};
+        return {
+          archivo: r.archivo,
+          es: r.es,
+          fr: g.frFinal !== undefined ? g.frFinal : r.fr,
+          notaCorrector: g.notaCorrector || '',
+          verificada: !!g.verificada
+        };
+      });
+      data = { herramienta: 'trad-revisor', version: 1, tipo: 'sesion-trad-corregida',
+        fecha: new Date().toISOString(), verificadas: contar(), total: revisiones.length, propuestas: props };
+    } else {
+      data = { herramienta: 'trad-revisor', version: 1, tipo: 'revision-es-corregida',
+        fecha: new Date().toISOString(), verificadas: contar(), total: revisiones.length, revisiones: out };
+    }
     var blob = new Blob([JSON.stringify(data, null, 1)], { type: 'application/json' });
     var a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = 'sesion-revision-corregida.json';
+    a.download = modo === 'fr' ? 'sesion-trad-corregida.json' : 'sesion-revision-corregida.json';
     a.click();
     setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
   }

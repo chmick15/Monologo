@@ -591,7 +591,7 @@
     if (archivos.length) {
       html += '<div class="acciones" style="margin-top:12px"><button type="button" class="prim" id="trad-export">Exporter la session FR (.json)</button>' +
         '<button type="button" id="trad-vidar">Vider</button></div>' +
-        '<p class="ayuda" style="margin-top:10px">Puis dans le repo :<br><b>node herramientas/trad-aplicar.mjs sesion-trad.json --generar</b><br>(valide, fusionne dans les dicts, régénère js/fr).</p>';
+        '<p class="ayuda" style="margin-top:10px">Puis dans le repo :<br><b>node herramientas/trad-aplicar.mjs sesion-trad.json --generar</b><br>(valide, fusionne dans les dicts, régénère js/fr).<br>Pour une passe orthographique du FR : ouvre <b>sesion-trad.json</b> dans <b>herramientas/trad-revisor.html</b> (mode Traduction FR), puis applique la <b>sesion-trad-corregida.json</b> avec le même script.</p>';
     }
     corps.innerHTML = html;
     var ex = document.getElementById('trad-export');
