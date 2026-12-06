@@ -45,6 +45,21 @@
   .trad-detalle .estado { font-size: 11.5px; color: #9aa3bd; margin: 8px 0 0; }
   .trad-detalle .estado b { color: #7d9c5a; }
   #trad-importar { display: none; }
+  .glo-chips { display: flex; gap: 6px; flex-wrap: wrap; margin: 6px 0 2px; }
+  .glo-chips .glo { font-size: 11px; border-radius: 999px; padding: 2px 9px; background: #232a3e; color: #9aa3bd; }
+  .glo-chips .glo b { color: #e0b34c; font-weight: 600; }
+  .glo-chips .glo.manque { background: rgba(217,143,143,.15); color: #d98f8f; }
+  .glo-chips .glo.manque b { color: #d98f8f; }
+  .trad-detalle .dif-live { background: #12151c; border: 1px solid #323b56; border-radius: 8px; padding: 8px;
+    font: 12px/1.55 ui-monospace, monospace; white-space: pre-wrap; word-break: break-word; margin-top: 6px; }
+  .dif-live ins { color: #9fd07c; text-decoration: none; background: rgba(125,156,90,.18); }
+  .dif-live del { color: #d98f8f; text-decoration: line-through; background: rgba(217,143,143,.12); }
+  .trad-detalle .vecinos { margin-top: 10px; }
+  .trad-detalle .vecinos pre { max-height: none; font-size: 11px; }
+  .trad-detalle .vecinos .vec { display: flex; gap: 8px; align-items: baseline; padding: 4px 0; border-bottom: 1px dashed #232a3e; }
+  .trad-detalle .vecinos .vec:last-child { border-bottom: 0; }
+  .trad-detalle .vecinos .vec .fr-ok { color: #7d9c5a; font-size: 10.5px; white-space: nowrap; }
+  .trad-detalle .vecinos .vec .fr-no { color: #d98f8f; font-size: 10.5px; white-space: nowrap; }
   .trad-detalle { background: #1b2030; border: 1px solid #e0b34c; border-radius: 10px; padding: 12px; margin-bottom: 12px; }
   .trad-detalle h3 { margin: 0 0 8px; font-size: 13px; color: #e0b34c; }
   .trad-detalle pre { background: #12151c; border: 1px solid #323b56; border-radius: 8px; padding: 8px;
@@ -349,6 +364,8 @@
     var etiquetaEstado = r ? (r.estado === 'verificado' ? '<b>orthographe vérifiée</b> ✓✓' : 'reformulé ✓') : 'à reformuler';
     var html = '<div class="trad-detalle"><h3>' + esc(c.a) + '</h3>' +
       '<h3>ES original (littéral exact du source)</h3><pre>' + esc(c.r) + '</pre>' +
+      chipsGlosario(c.r) +
+      bloqueVecinos(c) +
       '<h3>Ta reformulation (tes mots, même sens)</h3>' +
       '<textarea id="rev-es">' + esc(r ? r.esNuevo : c.r) + '</textarea>' +
       '<h3>Note pour toi (contexte, intention)</h3>' +
@@ -390,16 +407,30 @@
 
   function editarLiteral(it, c) {
     var existente = (TRAD_DATA.dicts[c.a] && TRAD_DATA.dicts[c.a].chunks[c.r]) || (sesion[c.a] && sesion[c.a][c.r]) || '';
+    var base = existente || c.r;
     var html = '<div class="trad-detalle"><h3>' + esc(c.a) + '</h3>' +
       '<h3>ES (littéral exact du source)</h3><pre>' + esc(c.r) + '</pre>' +
+      chipsGlosario(c.r) +
       '<h3>FR (traduction proposée)</h3>' +
-      '<textarea id="trad-fr">' + esc(existente || c.r) + '</textarea>' +
+      '<textarea id="trad-fr">' + esc(base) + '</textarea>' +
+      '<div id="trad-fr-manque"></div>' +
+      (existente ? '<h3>Diff avec la FR existante</h3><div class="dif-live" id="trad-fr-dif">' + diffTexto(existente, base) + '</div>' : '') +
       '<p class="ayuda">Apostrophe typographique \u2019 uniquement · garde le balisage HTML tel quel · traduit seulement le texte.</p>' +
+      bloqueVecinos(c) +
       '<div class="acciones"><button type="button" class="prim" id="trad-guardar">Ajouter à la session</button>' +
       '<button type="button" id="trad-cancel">Annuler</button></div></div>';
     corps.innerHTML = html;
     var ta = document.getElementById('trad-fr');
     ta.focus();
+    function refresca() {
+      var fr = ta.value;
+      var manque = document.getElementById('trad-fr-manque');
+      if (manque) manque.innerHTML = chipsManque(c.r, fr);
+      var dif = document.getElementById('trad-fr-dif');
+      if (dif && existente) dif.innerHTML = fr === existente ? 'Identique à la FR existante.' : diffTexto(existente, fr);
+    }
+    ta.addEventListener('input', refresca);
+    refresca();
     document.getElementById('trad-cancel').addEventListener('click', function () { abrirDetalle(items.indexOf(it)); });
     document.getElementById('trad-guardar').addEventListener('click', function () {
       var fr = ta.value;
@@ -503,6 +534,75 @@
   }
 
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+  /* ---- Contexte d'édition : glossaire, diff live, voisins ---- */
+  var GLOSARIO = TRAD_DATA.glosario || {};
+  function terminosDe(txt) {
+    var bajos = String(txt).toLowerCase();
+    return Object.keys(GLOSARIO).filter(function (t) {
+      var escT = t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      return new RegExp('(^|[^a-záéíóúñü])' + escT + '([^a-záéíóúñü]|$)', 'i').test(bajos);
+    });
+  }
+  function palabrasDe(s) { return String(s).split(/(\s+)/); }
+  function diffTexto(oldS, newS) {
+    var a = palabrasDe(oldS).filter(function (w) { return /\S/.test(w); });
+    var b = palabrasDe(newS).filter(function (w) { return /\S/.test(w); });
+    if (a.length * b.length > 40000) return esc(newS);
+    var n = a.length, m = b.length, L = [], i, j;
+    for (i = 0; i <= n; i++) { L[i] = []; for (j = 0; j <= m; j++) L[i][j] = 0; }
+    for (i = n - 1; i >= 0; i--) for (j = m - 1; j >= 0; j--)
+      L[i][j] = a[i] === b[j] ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
+    var out = [], x = 0, y = 0;
+    while (x < n && y < m) {
+      if (a[x] === b[y]) { out.push(esc(a[x])); x++; y++; }
+      else if (L[x + 1][y] >= L[x][y + 1]) { out.push('<del>' + esc(a[x]) + '</del>'); x++; }
+      else { out.push('<ins>' + esc(b[y]) + '</ins>'); y++; }
+    }
+    while (x < n) { out.push('<del>' + esc(a[x]) + '</del>'); x++; }
+    while (y < m) { out.push('<ins>' + esc(b[y]) + '</ins>'); y++; }
+    return out.join(' ');
+  }
+  function vecinosDe(c) {
+    var pos = -1;
+    for (var i = 0; i < TRAD_DATA.indice.length; i++) {
+      if (TRAD_DATA.indice[i].a === c.a && TRAD_DATA.indice[i].r === c.r) { pos = i; break; }
+    }
+    if (pos < 0) return [];
+    var out = [];
+    for (var k = Math.max(0, pos - 3); k <= Math.min(TRAD_DATA.indice.length - 1, pos + 3); k++) {
+      if (k !== pos && TRAD_DATA.indice[k].a === c.a) out.push(TRAD_DATA.indice[k]);
+    }
+    return out;
+  }
+  function bloqueVecinos(c) {
+    var vecs = vecinosDe(c);
+    if (!vecs.length) return '';
+    var html = '<div class="vecinos"><h3>Voisins du même fichier (ton, cohérence)</h3>';
+    vecs.forEach(function (v) {
+      var fr = (TRAD_DATA.dicts[v.a] && TRAD_DATA.dicts[v.a][v.r]) || (sesion[v.a] && sesion[v.a][v.r]) || '';
+      html += '<div class="vec"><span class="' + (fr ? 'fr-ok' : 'fr-no') + '">' + (fr ? '✓ FR' : 'ES') + '</span><pre>' + esc(v.r.length > 120 ? v.r.slice(0, 120) + '…' : v.r) + '</pre></div>';
+    });
+    return html + '</div>';
+  }
+  function chipsGlosario(es) {
+    var terms = terminosDe(es);
+    if (!terms.length) return '';
+    return '<div class="glo-chips">' + terms.map(function (t) {
+      return '<span class="glo"><b>' + esc(t) + '</b> → ' + esc(GLOSARIO[t]) + '</span>';
+    }).join('') + '</div>';
+  }
+  function chipsManque(es, fr) {
+    var terms = terminosDe(es).filter(function (t) {
+      var esperado = GLOSARIO[t];
+      if (t === esperado) return false;
+      return String(fr).toLowerCase().indexOf(esperado.toLowerCase()) === -1;
+    });
+    if (!terms.length) return '';
+    return '<div class="glo-chips">' + terms.map(function (t) {
+      return '<span class="glo manque"><b>' + esc(t) + '</b> attendu : ' + esc(GLOSARIO[t]) + '</span>';
+    }).join('') + '</div>';
+  }
 
   document.querySelectorAll('#trad-onglets button').forEach(function (b) {
     b.addEventListener('click', function () {

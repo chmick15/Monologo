@@ -102,11 +102,29 @@ Flujo en 4 pasos, todo trazado (Turno 99):
   (español visible real — 585 hoy) y **tech** (identificadores, rutas, ids —
   150); la pestaña Carte muestra las dos columnas y el total.
 
+## Contexto de edición y coherencia (Turno 101, P2)
+
+- **`herramientas/trad/glosario.json`** — fuente única de 30 términos del
+  curso (`remate→chute`, `chiste→blague`, `taller→atelier`, `sesión→séance`…),
+  embarcado en `TRAD_DATA.glosario` por construir.mjs.
+- **En trad-taller**, cada pantalla de edición muestra: chips del glosario
+  presente en el literal ES, chips rojos « attendu : … » si la FR escrita no
+  usa el término esperado, **diff en vivo** FR existente ↔ lo que escribes, y
+  **vecinos del mismo archivo** (±3 literales adyacentes, con estado FR) para
+  el tono y la coherencia.
+- **`herramientas/trad-coherencia.mjs`** — informe (no modifica):
+  incoherencias de glosario por archivo y claves ES compartidas con FR
+  divergentes. `--todo` muestra los casos; `--strict` sale 1.
+- Corregido de paso: `exporter.js` tenía «Texto sin titulo» y «Bit sin
+  titulo» sin traducir en la variante FR.
+
 ## Verificación
 
 ```bash
 node verify-t99.js                       # 14 comprobaciones del flujo de revisión
 node verify-t100.js                      # 12 comprobaciones del seguimiento P1
+node verify-t101.js                      # 10 comprobaciones del contexto de edición
+node herramientas/trad-coherencia.mjs    # informe de coherencia terminológica
 node verify-t80.js                       # 21 comprobaciones del flujo base
 node verify-t81.js                       # 22 comprobaciones de la ampliación (campos, biblio, resultados, glosario)
 node test-carga.node.js && node test-store.node.js
