@@ -1,8 +1,0 @@
-0	1	use strict
-1	2	readwrite
-2	1	undefined
-3	1	readonly
-4	1	sw-takes
-5	1	delete
-6	1	takes
-7	1	id
