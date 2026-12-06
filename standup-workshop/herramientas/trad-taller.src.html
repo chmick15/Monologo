@@ -37,6 +37,14 @@
   .trad-item .meta { font-size: 11px; color: #9aa3bd; margin-top: 3px; display: flex; gap: 6px; flex-wrap: wrap; }
   .trad-item .meta .fich { background: #232a3e; border-radius: 999px; padding: 1px 8px; }
   .trad-item.en-sesion .t::after { content: " ✓ en session"; color: #7d9c5a; font-size: 11px; }
+  .trad-item.rev-ok .t::after { content: " ✓ reformulé"; color: #e0b34c; font-size: 11px; }
+  .trad-item.rev-ortho .t::after { content: " ✓✓ orthographe vérifiée"; color: #7d9c5a; font-size: 11px; }
+  #trad-modo { font-size: 12px; }
+  .trad-detalle .nota { width: 100%; background: #12151c; color: #e8ebf4; border: 1px solid #323b56;
+    border-radius: 8px; padding: 6px 8px; font: 12.5px/1.4 system-ui, sans-serif; box-sizing: border-box; }
+  .trad-detalle .estado { font-size: 11.5px; color: #9aa3bd; margin: 8px 0 0; }
+  .trad-detalle .estado b { color: #7d9c5a; }
+  #trad-importar { display: none; }
   .trad-detalle { background: #1b2030; border: 1px solid #e0b34c; border-radius: 10px; padding: 12px; margin-bottom: 12px; }
   .trad-detalle h3 { margin: 0 0 8px; font-size: 13px; color: #e0b34c; }
   .trad-detalle pre { background: #12151c; border: 1px solid #323b56; border-radius: 8px; padding: 8px;
@@ -71,6 +79,10 @@
   <header>
     <h1>Trad-taller</h1>
     <span class="badge" id="trad-badge">FR</span>
+    <select id="trad-modo" title="Traduction FR : compléter ou corriger le FR. Révision ES : reformule l’espagnol avec tes mots.">
+      <option value="trad">Mode : Traduction FR</option>
+      <option value="rev-es">Mode : Révision ES</option>
+    </select>
     <button id="trad-toggle" type="button" title="Voir la même page dans l'autre langue (recharge l'outil)">Voir en ES</button>
     <button type="button" onclick="document.body.classList.remove('trad-abierto')" title="Replier le panneau">✕</button>
   </header>
@@ -126,6 +138,79 @@
   }
   function guardarSesion() { try { localStorage.setItem(LS_SESION, JSON.stringify(sesion)); } catch (e) {} }
 
+  /* ---- Mode Révision ES : reformulation de l’espagnol avec ses mots ---- */
+  var LS_MODO = 'trad-taller-modo-v1';
+  var MODO = 'trad';
+  try { MODO = localStorage.getItem(LS_MODO) === 'rev-es' ? 'rev-es' : 'trad'; } catch (e) {}
+  var selModo = document.getElementById('trad-modo');
+  selModo.value = MODO;
+  selModo.addEventListener('change', function () {
+    MODO = selModo.value === 'rev-es' ? 'rev-es' : 'trad';
+    try { localStorage.setItem(LS_MODO, MODO); } catch (e) {}
+    sel = -1;
+    render();
+  });
+
+  var LS_REV = 'trad-taller-revision-v1';
+  var rev = {};
+  try { rev = JSON.parse(localStorage.getItem(LS_REV) || '{}') || {}; } catch (e) { rev = {}; }
+  function guardarRev() { try { localStorage.setItem(LS_REV, JSON.stringify(rev)); } catch (e) {} }
+  function contarRev(estado) {
+    var n = 0;
+    Object.keys(rev).forEach(function (a) {
+      Object.keys(rev[a]).forEach(function (es) {
+        if (!estado || rev[a][es].estado === estado) n++;
+      });
+    });
+    return n;
+  }
+  function estadoRevDe(it) {
+    for (var i = 0; i < it.candidatos.length; i++) {
+      var c = it.candidatos[i];
+      if (rev[c.a] && rev[c.a][c.r]) return rev[c.a][c.r].estado || 'reformulado';
+    }
+    return null;
+  }
+  function guardarRevision(c, esNuevo, nota, estado) {
+    if (!rev[c.a]) rev[c.a] = {};
+    rev[c.a][c.r] = { esNuevo: esNuevo, nota: nota || '', estado: estado || 'reformulado' };
+    guardarRev();
+  }
+  function exportarRevision() {
+    var revisiones = [];
+    Object.keys(rev).forEach(function (a) {
+      Object.keys(rev[a]).forEach(function (es) {
+        var r = rev[a][es];
+        revisiones.push({ archivo: a, es: es, esNuevo: r.esNuevo, nota: r.nota || '', estado: r.estado || 'reformulado' });
+      });
+    });
+    var data = { herramienta: 'trad-taller', version: 1, tipo: 'revision-es', fecha: new Date().toISOString(), variante: VARIANTE, revisiones: revisiones };
+    var blob = new Blob([JSON.stringify(data, null, 1)], { type: 'application/json' });
+    var aEl = document.createElement('a');
+    aEl.href = URL.createObjectURL(blob);
+    aEl.download = 'sesion-revision.json';
+    aEl.click();
+    setTimeout(function () { URL.revokeObjectURL(aEl.href); }, 2000);
+  }
+  function importarCorregida(texto) {
+    var data;
+    try { data = JSON.parse(texto); } catch (e) { alert('Fichier JSON invalide.'); return; }
+    var lista = data.revisiones;
+    if (!Array.isArray(lista)) { alert('Ce fichier n’est pas une session de révision.'); return; }
+    var n = 0;
+    lista.forEach(function (r) {
+      if (!r.archivo || !r.es || !r.esFinal) return;
+      if (!rev[r.archivo]) rev[r.archivo] = {};
+      var previa = rev[r.archivo][r.es] || {};
+      rev[r.archivo][r.es] = { esNuevo: r.esFinal, nota: previa.nota || r.nota || '',
+        estado: 'verificado', notaCorrector: r.notaCorrector || '' };
+      n++;
+    });
+    guardarRev();
+    render();
+    alert(n + ' révision(s) marquée(s) « orthographe vérifiée ».');
+  }
+
   var RE = /\b(para|porque|entonces|cuando|donde|ahora|despue\u0301s|despu\u00e9s|tambi\u00e9n|pero|sobre|todos|todas|esto|aquel|mismo|nada|alguien|peque\u00f1o|n\u00famero|texto|chiste|chistes|guardado|guardando|guardar|borrar|editar|a\u00f1adir|nuevo|nueva|nuevos|nuevas|buscar|filtro|orden|estado|estados|cancelar|cerrar|abrir|empezar|comenzar|siguiente|anterior|paso|pasos|consejo|consejos|ejercicio|ejercicios|m\u00f3dulo|m\u00f3dulos|sesi\u00f3n|sesiones|semana|a\u00f1o|veces|escribir|escrito|escritos|idea|ideas|bit|bits|responde|responder|respuesta|elige|elijas|elijes|minuto|minutos|d\u00eda|d\u00edas)\b/gi;
   var ZONAS = ['#view', '.topbar', '#sidebar', '#search-panel', '.footer', '#toast', '#timer-widget'];
 
@@ -179,11 +264,17 @@
   }
 
   function renderCobertura() {
-    var html = '<p class="contador"><b>' + items.length + '</b> fragment(s) espagnol(s) visible(s) sur cette page · <b>' + contarSesion() + '</b> proposition(s) en session</p>';
+    var html = '<p class="contador">Mode <b>' + (MODO === 'rev-es' ? 'Révision ES' : 'Traduction FR') + '</b> · <b>' + items.length + '</b> fragment(s) espagnol(s) visible(s) sur cette page';
+    if (MODO === 'trad') html += ' · <b>' + contarSesion() + '</b> proposition(s) FR en session';
+    else html += ' · <b>' + contarRev() + '</b> révision(s) ES (<b>' + contarRev('verificado') + '</b> orthographe vérifiée)';
+    html += '</p>';
+    if (MODO === 'rev-es' && VARIANTE !== 'es') html += '<p class="ayuda">⚠ Tu es en variante FR : pour réviser l\u2019espagnol, clique d\u2019abord sur <b>Voir en ES</b>.</p>';
     if (!items.length) html += '<p class="ayuda">Rien à signaler ici : navigue dans l\u2019app (menu à gauche), les fragments encore espagnols s\u2019afficheront et seront surlignés dans la page.</p>';
     items.forEach(function (it, i) {
       var enSesion = it.candidatos.some(function (c) { return sesion[c.a] && sesion[c.a][c.r]; });
-      html += '<div class="trad-item' + (i === sel ? ' sel' : '') + (enSesion ? ' en-sesion' : '') + '" data-i="' + i + '">' +
+      var revEstado = MODO === 'rev-es' ? estadoRevDe(it) : null;
+      var clase = (i === sel ? ' sel' : '') + (enSesion ? ' en-sesion' : '') + (revEstado === 'reformulado' ? ' rev-ok' : '') + (revEstado === 'verificado' ? ' rev-ortho' : '');
+      html += '<div class="trad-item' + clase + '" data-i="' + i + '">' +
         '<div class="t">' + esc(it.texto.slice(0, 110)) + '</div>' +
         '<div class="meta">' + (it.candidatos.length ? it.candidatos.slice(0, 3).map(function (c) { return '<span class="fich">' + esc(c.a) + '</span>'; }).join('') : '<span class="fich">sans candidat (construit en runtime ?)</span>') + '</div></div>';
     });
@@ -220,7 +311,52 @@
     if (editar) editar.addEventListener('click', function () {
       var chk = corps.querySelector('input[name="cand"]:checked');
       var j = parseInt(chk ? chk.value : '0', 10);
-      editarLiteral(it, it.candidatos[j]);
+      if (MODO === 'rev-es') revisarLiteral(it, it.candidatos[j]);
+      else editarLiteral(it, it.candidatos[j]);
+    });
+  }
+
+  function revisarLiteral(it, c) {
+    var r = (rev[c.a] && rev[c.a][c.r]) || null;
+    var etiquetaEstado = r ? (r.estado === 'verificado' ? '<b>orthographe vérifiée</b> ✓✓' : 'reformulé ✓') : 'à reformuler';
+    var html = '<div class="trad-detalle"><h3>' + esc(c.a) + '</h3>' +
+      '<h3>ES original (littéral exact du source)</h3><pre>' + esc(c.r) + '</pre>' +
+      '<h3>Ta reformulation (tes mots, même sens)</h3>' +
+      '<textarea id="rev-es">' + esc(r ? r.esNuevo : c.r) + '</textarea>' +
+      '<h3>Note pour toi (contexte, intention)</h3>' +
+      '<input class="nota" id="rev-nota" value="' + esc(r ? (r.nota || '') : '') + '">' +
+      '<p class="ayuda">Garde le balisage HTML tel quel · change seulement le texte · le sens doit rester le même.</p>' +
+      '<p class="estado">État : ' + etiquetaEstado + '</p>' +
+      '<div class="acciones"><button type="button" class="prim" id="rev-guardar">Enregistrer la reformulation</button>' +
+      '<button type="button" id="rev-ortho">Marquer orthographe vérifiée</button>' +
+      '<button type="button" id="rev-cancel">Annuler</button></div></div>';
+    corps.innerHTML = html;
+    var ta = document.getElementById('rev-es');
+    ta.focus();
+    document.getElementById('rev-cancel').addEventListener('click', function () { abrirDetalle(items.indexOf(it)); });
+    function balanza(esNuevo) {
+      for (var k = 0; k < 4; k++) {
+        var ch = '"\'<>'.charAt(k);
+        if (c.r.split(ch).length !== esNuevo.split(ch).length) return ch;
+      }
+      return null;
+    }
+    document.getElementById('rev-guardar').addEventListener('click', function () {
+      var esNuevo = ta.value;
+      if (!esNuevo.trim()) { alert('Reformulation vide.'); return; }
+      if (esNuevo === c.r) { alert('Identique à l\u2019ES original : rien à enregistrer.'); return; }
+      var ch = balanza(esNuevo);
+      if (ch) { alert('La quantité de « ' + ch + ' » a changé : garde le balisage HTML tel quel, change seulement le texte.'); return; }
+      guardarRevision(c, esNuevo, document.getElementById('rev-nota').value, 'reformulado');
+      render();
+    });
+    document.getElementById('rev-ortho').addEventListener('click', function () {
+      var esNuevo = ta.value;
+      if (!esNuevo.trim()) { alert('Reformulation vide.'); return; }
+      var ch = balanza(esNuevo);
+      if (ch) { alert('La quantité de « ' + ch + ' » a changé : garde le balisage HTML tel quel, change seulement le texte.'); return; }
+      guardarRevision(c, esNuevo, document.getElementById('rev-nota').value, 'verificado');
+      render();
     });
   }
 
@@ -250,14 +386,26 @@
 
   function renderSesion() {
     var archivos = Object.keys(sesion);
-    var html = '<p class="contador"><b>' + contarSesion() + '</b> proposition(s) · session gardée dans ce navigateur</p>';
-    if (!archivos.length) html += '<p class="ayuda">Session vide : onglet Couverture → clic sur un fragment → « Traduire ce littéral » → « Ajouter à la session ».</p>';
+    var html = '<p class="contador"><b>' + contarRev() + '</b> révision(s) ES · <b>' + contarSesion() + '</b> proposition(s) FR · sessions gardées dans ce navigateur</p>';
+    html += '<div class="trad-item"><div class="t">Suivi du flux de révision</div><table><tbody>' +
+      '<tr><td>1. Révisé ES</td><td class="n">' + contarRev() + '</td></tr>' +
+      '<tr><td>2. Orthographe ES vérifiée</td><td class="n">' + contarRev('verificado') + '</td></tr>' +
+      '<tr><td>3. Révisé FR</td><td class="n">' + contarSesion() + '</td></tr>' +
+      '<tr><td>4. Appliqué à l’app</td><td class="n">scripts trad-revisar / trad-aplicar</td></tr>' +
+      '</tbody></table></div>';
+    html += '<div class="acciones" style="margin-top:12px"><button type="button" class="prim" id="rev-export">Exporter la révision ES (.json)</button>' +
+      '<button type="button" id="rev-importar-btn">Charger la session corrigée</button>' +
+      '<input type="file" id="trad-importar" accept=".json,application/json"></div>' +
+      '<p class="ayuda" style="margin-top:6px">1. Exporte <b>sesion-revision.json</b> → ouvre-le dans <b>herramientas/trad-revisor.html</b> (la personne corrige l’orthographe et exporte la session corrigée).<br>' +
+      '2. Recharge ici la session corrigée → les révisions passent en « orthographe vérifiée ».<br>' +
+      '3. Dans le repo : <b>node herramientas/trad-revisar.mjs sesion-revision-corregida.json --generar</b> (remplace l’ES dans les sources, re-clé les dicts, régénère js/fr + trad-taller.html).</p>';
+    html += '<div class="trad-item" style="margin-top:12px"><div class="t">Propositions FR (Traduction)</div><div class="meta"><span class="fich">' + contarSesion() + ' proposition(s)</span></div></div>';
     archivos.forEach(function (a) {
       var claves = Object.keys(sesion[a]);
       html += '<div class="trad-item"><div class="t">' + esc(a) + '</div><div class="meta"><span class="fich">' + claves.length + ' proposition(s)</span></div></div>';
     });
     if (archivos.length) {
-      html += '<div class="acciones" style="margin-top:12px"><button type="button" class="prim" id="trad-export">Exporter la session (.json)</button>' +
+      html += '<div class="acciones" style="margin-top:12px"><button type="button" class="prim" id="trad-export">Exporter la session FR (.json)</button>' +
         '<button type="button" id="trad-vidar">Vider</button></div>' +
         '<p class="ayuda" style="margin-top:10px">Puis dans le repo :<br><b>node herramientas/trad-aplicar.mjs sesion-trad.json --generar</b><br>(valide, fusionne dans les dicts, régénère js/fr).</p>';
     }
@@ -268,6 +416,20 @@
     if (vd) vd.addEventListener('click', function () {
       if (confirm('Vider toute la session (' + contarSesion() + ' propositions) ?')) { sesion = {}; guardarSesion(); render(); }
     });
+    var rex = document.getElementById('rev-export');
+    if (rex) rex.addEventListener('click', exportarRevision);
+    var rim = document.getElementById('rev-importar-btn');
+    var rin = document.getElementById('trad-importar');
+    if (rim && rin) {
+      rim.addEventListener('click', function () { rin.click(); });
+      rin.addEventListener('change', function () {
+        var f = rin.files && rin.files[0];
+        if (!f) return;
+        var lector = new FileReader();
+        lector.onload = function () { importarCorregida(String(lector.result)); };
+        lector.readAsText(f);
+      });
+    }
   }
 
   function exportar() {

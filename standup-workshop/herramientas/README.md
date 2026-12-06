@@ -64,9 +64,35 @@ vacío. El mismo formato sirve para `guia-final.json` (autor) y
 - Versión inicial de demostración incluida: cabecera y primera sección del
   módulo 01 + dos términos del glosario.
 
+## Revisión del autor (ES) y corrección ortográfica
+
+Flujo en 4 pasos, todo trazado (Turno 99):
+
+1. **Reformular el ES con sus palabras** — `trad-taller.html`, selector de modo
+   **« Révision ES »** (variante `?variante=es`): clic sobre un fragment →
+   reformulación + nota, estado por unidad (`reformulado` / `verificado`),
+   sesión persistida, export **`sesion-revision.json`**.
+2. **Corrección ortográfica por un tercero** — abrir `sesion-revision.json` en
+   **`herramientas/trad-revisor.html`** (página autónoma): ES original vs
+   reformulación con diff palabra a palabra, campo de corrección con
+   corrector del navegador (`spellcheck lang="es"`), remarca, casilla
+   « vérifiée », filtro y export **`sesion-revision-corregida.json`**.
+3. **Aplicar a toda la app** — de vuelta en trad-taller (pestaña Session),
+   cargar la sesión corregida (los estados pasan a `verificado`); luego en el
+   repo: `node herramientas/trad-revisar.mjs sesion-revision-corregida.json --generar`
+   — sustituye el ES en los fuentes (30 archivos, mismo criterio que
+   trad-aplicar), **re-clave los dicts** conservando la FR, verifica la
+   sintaxis JS y la cantidad de marcas estructurales (`"`, `'`, `<`, `>`),
+   respalda con `.bak-revisar` y regenera `js/fr` + `trad-taller.html`.
+   Sin sesión corregida aborta (salvo `--sin-revisor`).
+4. **Reformular el FR** — mismo mecanismo: modo « Traduction FR » de
+   trad-taller → `trad-aplicar.mjs sesion-trad.json --generar` (los dicts son
+   la única vía del FR; `fr-guia.js` queda sin uso).
+
 ## Verificación
 
 ```bash
+node verify-t99.js                       # 14 comprobaciones del flujo de revisión
 node verify-t80.js                       # 21 comprobaciones del flujo base
 node verify-t81.js                       # 22 comprobaciones de la ampliación (campos, biblio, resultados, glosario)
 node test-carga.node.js && node test-store.node.js
