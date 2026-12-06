@@ -52,8 +52,14 @@ function construirTradTaller() {
   const reporte = JSON.parse(fs.readFileSync(path.join(__dirname, 'trad', 'reporte.json'), 'utf8'));
   const inventario = JSON.parse(fs.readFileSync(path.join(__dirname, 'trad', 'inventario.json'), 'utf8'));
   const dicts = {};
+  const frlists = {};
   for (const f of fs.readdirSync(path.join(__dirname, 'trad', 'dicts'))) {
-    if (!f.endsWith('.json') || f.endsWith('.frlist.json')) continue;
+    if (!f.endsWith('.json')) continue;
+    if (f.endsWith('.frlist.json')) {
+      frlists['js/' + f.replace(/__/, '/').replace(/\.frlist\.json$/, '')] =
+        JSON.parse(fs.readFileSync(path.join(__dirname, 'trad', 'dicts', f), 'utf8'));
+      continue;
+    }
     dicts['js/' + f.replace(/__/, '/').replace(/\.json$/, '')] =
       JSON.parse(fs.readFileSync(path.join(__dirname, 'trad', 'dicts', f), 'utf8')).chunks || {};
   }
@@ -62,15 +68,17 @@ function construirTradTaller() {
   const indice = [];
   for (const a of Object.keys(inventario)) {
     if (!inventario[a] || !inventario[a].lista) continue;
+    let idx = 0;
     for (const lit of inventario[a].lista) {
       const t = normar(lit.raw);
-      if (t) indice.push({ a, r: lit.raw, t });
+      if (t) indice.push({ a, r: lit.raw, t, i: idx });
+      idx++;
     }
   }
 
   let glosario = {};
   try { glosario = JSON.parse(fs.readFileSync(path.join(__dirname, 'trad', 'glosario.json'), 'utf8')); } catch (e) {}
-  const data = 'window.TRAD_DATA = ' + JSON.stringify({ scripts, reporte, dicts, indice, glosario }) + ';';
+  const data = 'window.TRAD_DATA = ' + JSON.stringify({ scripts, reporte, dicts, frlists, indice, glosario }) + ';';
   let out = plantilla.replace('<!--__APP_BODY__-->', () => cuerpo);
   out = out.replace('/*__TRAD_DATA__*/', () => data);
   if (out.includes('<!--__APP_BODY__-->') || out.includes('<script>/*__TRAD_DATA__*/</script>') || !out.includes('window.TRAD_DATA')) {

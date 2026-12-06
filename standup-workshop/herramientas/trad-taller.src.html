@@ -294,7 +294,25 @@
      révisable, même s'il n'apparaît jamais à l'écran ---- */
   var VUE = 'scan';
   var FIC = { a: null, q: '', tous: false };
-  function frDe(a, r) { return (TRAD_DATA.dicts[a] && TRAD_DATA.dicts[a][r]) || (sesion[a] && sesion[a][r]) || ''; }
+  var POS = null;
+  function posDe(a, r) {
+    if (!POS) {
+      POS = {};
+      for (var i = 0; i < TRAD_DATA.indice.length; i++) {
+        var e = TRAD_DATA.indice[i];
+        if (e.i !== undefined) POS[e.a + '\u0000' + e.r] = e.i;
+      }
+    }
+    var v = POS[a + '\u0000' + r];
+    return v === undefined ? -1 : v;
+  }
+  function frDe(a, r) {
+    if (TRAD_DATA.dicts[a] && TRAD_DATA.dicts[a][r]) return TRAD_DATA.dicts[a][r];
+    if (sesion[a] && sesion[a][r]) return sesion[a][r];
+    var fl = TRAD_DATA.frlists && TRAD_DATA.frlists[a];
+    if (fl) { var p = posDe(a, r); if (p !== -1 && fl[p]) return fl[p]; }
+    return '';
+  }
   function revDe(a, r) { return (rev[a] && rev[a][r]) || null; }
   function retourEdition(it) {
     if (VUE === 'fichier') renderFichier();
@@ -415,7 +433,7 @@
     if (it.candidatos.length) {
       html += '<h3>Littéral(s) source possible(s)</h3>';
       it.candidatos.forEach(function (c, j) {
-        var existente = (TRAD_DATA.dicts[c.a] && TRAD_DATA.dicts[c.a][c.r]) || '';
+        var existente = frDe(c.a, c.r);
         var enSesion = sesion[c.a] && sesion[c.a][c.r];
         html += '<div class="cand"><input type="radio" name="cand" value="' + j + '"' + (j === 0 ? ' checked' : '') + '>' +
           '<div><div class="fich">' + esc(c.a) + (existente ? ' · dict : déjà traduit' : '') + (enSesion ? ' · ✓ en session' : '') + '</div>' +
@@ -485,7 +503,7 @@
   }
 
   function editarLiteral(it, c) {
-    var existente = (TRAD_DATA.dicts[c.a] && TRAD_DATA.dicts[c.a][c.r]) || (sesion[c.a] && sesion[c.a][c.r]) || '';
+    var existente = frDe(c.a, c.r);
     var base = existente || c.r;
     var html = '<div class="trad-detalle"><h3>' + esc(c.a) + '</h3>' +
       '<h3>ES (littéral exact du source)</h3><pre>' + esc(c.r) + '</pre>' +
@@ -542,7 +560,7 @@
     html += '<div class="trad-item" style="margin-top:12px"><div class="t">Par fichier — chaque littéral est traduisible et révisable ici</div>' +
       '<table><thead><tr><th>Fichier</th><th class="n">Littéraux</th><th class="n">FR ok</th></tr></thead><tbody>';
     var stats = {};
-    TRAD_DATA.indice.forEach(function (e) { if (TRAD_DATA.dicts[e.a]) stats[e.a] = (stats[e.a] || 0) + 1; });
+    TRAD_DATA.indice.forEach(function (e) { stats[e.a] = (stats[e.a] || 0) + 1; });
     Object.keys(stats).sort().forEach(function (a) {
       var faits = 0;
       TRAD_DATA.indice.forEach(function (e) { if (e.a === a && frDe(a, e.r)) faits++; });
