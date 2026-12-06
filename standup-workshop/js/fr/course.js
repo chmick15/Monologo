@@ -14,7 +14,7 @@
      ni de <a> ya existentes. */
   function autolinkRefs(html) {
     var s = String(html || '');
-    if (!/module|session/i.test(s)) return s;
+    if (!/module|s[ée]ance|session/i.test(s)) return s;
     var mods = {}, ses = {};
     ((window.DATA || {}).modulos || []).forEach(function (m) {
       var n = parseInt(m.num, 10);
@@ -30,7 +30,7 @@
           var dest = mods[parseInt(num, 10)];
           return dest ? '<a href="#/modulo/' + dest + '">' + full + '</a>' : full;
         })
-        .replace(/sessions?\s+(\d{1,2})(?![\d\p{L}])/giu, function (full, num) {
+        .replace(/(?:s[ée]ances?|sessions?)\s+(\d{1,2})(?![\d\p{L}])/giu, function (full, num) {
           var dest = ses[parseInt(num, 10)];
           return dest ? '<a href="#/sesion/' + dest + '">' + full + '</a>' : full;
         });
@@ -73,11 +73,11 @@
     var mods = window.DATA.modulos;
     var ses = window.DATA.sesiones;
     var html = '<header class="page-head"><p class="page-kicker">Apprendre · Cours</p>' +
-      '<h2>' + mods.length + ' modules et ' + ses.length + ' sessions, de la matière première à la scène</h2>' +
+      '<h2>' + mods.length + ' modules et ' + ses.length + ' séances, de la matière première à la scène</h2>' +
       '<p class="page-sub">Chaque module = leçons théoriques + exercices pratiques (chaque leçon apporte ses exercices à faire sur place et chaque exercice renvoie à sa leçon). Les modules se combinent dans les parcours d’apprentissage.</p></header>' +
       '<section class="section curso-buscar"><h3>Recherche de thèmes et de sujets</h3><div class="section-body">' +
       '<input id="curso-q" class="in" type="search" placeholder="Thème ou sujet : voisins, famille, travail, peur, impro…" aria-label="Rechercher un thème dans les cours">' +
-      '<p class="muted" id="curso-q-info">Écris un thème et seuls restent les modules et sessions qui le traitent (sans accents, dans les titres et le contenu). Tu as aussi la recherche globale avec Ctrl/Cmd + K.</p>' +
+      '<p class="muted" id="curso-q-info">Écris un thème et seuls restent les modules et séances qui le traitent (sans accents, dans les titres et le contenu). Tu as aussi la recherche globale avec Ctrl/Cmd + K.</p>' +
       '</div></section>' +
       FASES.map(function (f) {
         var enPhase = mods.filter(function (m) { return m.num >= f.desde && m.num <= f.hasta; });
@@ -98,8 +98,8 @@
               '<a class="btn" href="#/modulo/' + (m.slug || m.id) + '">Ouvrir le module</a></div></details>';
           }).join('') + '</div></section>';
       }).join('') +
-      '<section class="section" id="curso-sesiones"><h3>Sessions guidées (' + ses.length + ')</h3>' +
-      '<p class="muted">Parcours séquentiels avec théorie, exercices et autoévaluation. La session 1 est l’atelier complet (90–120 min) ; les autres sont des consolidations.</p>' +
+      '<section class="section" id="curso-sesiones"><h3>Séances guidées (' + ses.length + ')</h3>' +
+      '<p class="muted">Parcours séquentiels avec théorie, exercices et autoévaluation. La séance 1 est l’atelier complet (90–120 min) ; les autres sont des consolidations.</p>' +
       '<div class="session-list">' + ses.map(function (s, i) {
         var hecha = STORE.isSesionDone(s.id);
         return '<details class="module-card session-card" data-ses-id="' + s.id + '"><summary>' +
@@ -107,7 +107,7 @@
           '<span class="module-titles"><strong>' + UTIL.esc(s.titulo) + '</strong><em>' + UTIL.esc(s.duracion) + ' · ' + s.ejercicios.length + ' exercices</em></span>' +
           '<span class="module-pct">' + (hecha ? '✓' : 'À faire') + '</span></summary>' +
           '<div class="module-body"><p>' + s.objetivos.map(function (o) { return '• ' + autolinkRefs(o); }).join('<br>') + '</p>' +
-          '<a class="btn" href="#/sesion/' + s.id + '">Ouvrir la session</a></div></details>';
+          '<a class="btn" href="#/sesion/' + s.id + '">Ouvrir la séance</a></div></details>';
       }).join('') + '</div></section>';
     view.innerHTML = html;
 
@@ -134,8 +134,8 @@
       });
       view.querySelector('#curso-sesiones').hidden = q ? visSes === 0 : false;
       view.querySelector('#curso-q-info').textContent = q
-        ? 'Résultats pour « ' + input.value.trim() + '»: ' + visibles + ' module(s) et ' + visSes + ' session(s).'
-        : 'Écris un thème et seuls restent les modules et sessions qui le traitent (sans accents, dans les titres et le contenu). Tu as aussi la recherche globale avec Ctrl/Cmd + K.';
+        ? 'Résultats pour « ' + input.value.trim() + '»: ' + visibles + ' module(s) et ' + visSes + ' séance(s).'
+        : 'Écris un thème et seuls restent les modules et séances qui le traitent (sans accents, dans les titres et le contenu). Tu as aussi la recherche globale avec Ctrl/Cmd + K.';
     }
     input.addEventListener('input', UTIL.debounce(filtrar, 150));
   };
@@ -423,8 +423,8 @@
   /* ================= Sesiones ================= */
   C.renderSesiones = function (view) {
     view.innerHTML = '<header class="page-head"><p class="page-kicker">Programme guidé</p>' +
-      '<h2>Huit sessions progressives</h2>' +
-      '<p class="page-sub">Un parcours séquentiel, de la découverte du matériau à la préparation de ta première scène. La session 1 est l’atelier complet (90–120 min) ; les autres sont des consolidations.</p></header>' +
+      '<h2>Huit séances progressives</h2>' +
+      '<p class="page-sub">Un parcours séquentiel, de la découverte du matériau à la préparation de ta première scène. La séance 1 est l’atelier complet (90–120 min) ; les autres sont des consolidations.</p></header>' +
       '<div class="session-list">' + window.DATA.sesiones.map(function (s, i) {
         var hecha = STORE.isSesionDone(s.id);
         return '<details class="module-card session-card"><summary>' +
@@ -432,13 +432,13 @@
           '<span class="module-titles"><strong>' + UTIL.esc(s.titulo) + '</strong><em>' + UTIL.esc(s.duracion) + ' · ' + s.ejercicios.length + ' exercices</em></span>' +
           '<span class="module-pct">' + (hecha ? '✓' : 'À faire') + '</span></summary>' +
           '<div class="module-body"><p>' + s.objetivos.map(function (o) { return '• ' + autolinkRefs(o); }).join('<br>') + '</p>' +
-          '<a class="btn" href="#/sesion/' + s.id + '">Ouvrir la session</a></div></details>';
+          '<a class="btn" href="#/sesion/' + s.id + '">Ouvrir la séance</a></div></details>';
       }).join('') + '</div>';
   };
 
   C.renderSesion = function (id, view, actions) {
     var s = window.DATA.sesiones.find(function (x) { return x.id === id; });
-    if (!s) { view.innerHTML = '<p class="muted">Session introuvable.</p>'; return; }
+    if (!s) { view.innerHTML = '<p class="muted">Séance introuvable.</p>'; return; }
 
     var teoriaHTML = (s.teoria || []).map(function (t) {
       return '<section class="section theory"><h3>' + t.t + '</h3><div class="section-body">' + autolinkRefs(t.h) + '</div></section>';
@@ -454,14 +454,14 @@
     }).join('');
 
     view.innerHTML =
-      '<header class="page-head"><p class="page-kicker"><a href="#/sesiones">← Sessions guidées</a></p><h2>' + UTIL.esc(s.titulo) + '</h2>' +
+      '<header class="page-head"><p class="page-kicker"><a href="#/sesiones">← Séances guidées</a></p><h2>' + UTIL.esc(s.titulo) + '</h2>' +
       '<p class="page-sub">' + UTIL.esc(s.duracion) + '</p></header>' +
       '<div class="page-intro"><h3>Objectifs</h3><ul>' + s.objetivos.map(function (o) { return '<li>' + autolinkRefs(o) + '</li>'; }).join('') + '</ul>' +
-      '<button type="button" class="btn btn-ghost" data-ses-done>' + (STORE.isSesionDone(s.id) ? '✓ Session réalisée (clic pour décocher)' : 'Marquer la session comme réalisée') + '</button></div>' +
+      '<button type="button" class="btn btn-ghost" data-ses-done>' + (STORE.isSesionDone(s.id) ? '✓ Séance réalisée (clic pour décocher)' : 'Marquer la séance comme réalisée') + '</button></div>' +
       teoriaHTML +
-      '<section class="section exercises-section"><h3>Exercices de la session</h3><div id="ses-exercises" class="exercises"></div></section>' +
+      '<section class="section exercises-section"><h3>Exercices de la séance</h3><div id="ses-exercises" class="exercises"></div></section>' +
       (s.resultado ? '<section class="section resultado"><h3>Résultat attendu</h3><div class="section-body">' + autolinkRefs(s.resultado) + '</div></section>' : '') +
-      (s.autoeval && s.autoeval.length ? '<section class="section autoeval"><h3>Autoévaluation de la session</h3><p class="muted">Évalue chaque affirmation de 1 (pas du tout) à 5 (totalement). Ce n’est qu’une boussole, pas une note.</p>' + autoevalHTML + '</section>' : '') +
+      (s.autoeval && s.autoeval.length ? '<section class="section autoeval"><h3>Autoévaluation de la séance</h3><p class="muted">Évalue chaque affirmation de 1 (pas du tout) à 5 (totalement). Ce n’est qu’une boussole, pas une note.</p>' + autoevalHTML + '</section>' : '') +
       (s.siguiente ? '<section class="section siguiente"><h3>Conclusion et prochaines étapes</h3><div class="section-body">' + autolinkRefs(s.siguiente) + '</div></section>' : '');
 
     RENDER.renderInto(view.querySelector('#ses-exercises'), s.ejercicios, { meta: false });
@@ -469,7 +469,7 @@
     var done = view.querySelector('[data-ses-done]');
     done.addEventListener('click', function () {
       var hecha = STORE.toggleSesionDone(s.id);
-      done.textContent = hecha ? '✓ Session réalisée (clic pour décocher)' : 'Marquer la session comme réalisée';
+      done.textContent = hecha ? '✓ Séance réalisée (clic pour décocher)' : 'Marquer la séance comme réalisée';
       if (window.APP) window.APP.refreshProgress();
     });
 

@@ -25,13 +25,40 @@ const TODO = process.argv.includes('--todo');
 const STRICT = process.argv.includes('--strict');
 const RESUMEN = process.argv.includes('--resumen');
 
+/* Une occurrence du terme ne compte que si elle est du texte visible :
+   on ignore les occurrences collées à un identifiant (m09-actitud,
+   bit-texto, #/textos), valeur d'attribut HTML (data-f="etiquetas") ou
+   clé d'objet JS (etiqueta: '…'). Sinon le rapport crie au loup pour des
+   ids et classes parfaitement légitimes. */
+function terminoRealEn(txt, t) {
+  const esc = t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const re = new RegExp('(^|[^a-záéíóúñü])(' + esc + ')([^a-záéíóúñü]|$)', 'gi');
+  let m;
+  while ((m = re.exec(String(txt)))) {
+    const ini = m.index + m[1].length;
+    const fin = ini + t.length;
+    const antes = txt[ini - 1] || '';
+    const despues = txt[fin] || '';
+    if (/[a-z0-9áéíóúñü_\-\/.\\]/i.test(antes) || /[a-z0-9_\-\/]/i.test(despues)) continue;
+    if (/(?:=\s*["'])$/.test(txt.slice(0, ini))) continue;
+    const prev = txt.slice(0, ini).replace(/[ \t]+$/, '').slice(-1);
+    if ((ini === 0 || prev === '{' || prev === ',' || prev === '\n' || prev === ';') && /^\s*:/.test(txt.slice(fin))) continue;
+    return true;
+  }
+  return false;
+}
+
 function terminosDe(txt) {
   const bajos = String(txt).toLowerCase();
-  return Object.keys(glosario).filter(t => {
-    const esc = t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-    return new RegExp('(^|[^a-záéíóúñü])' + esc + '([^a-záéíóúñü]|$)', 'i').test(bajos);
-  });
+  return Object.keys(glosario).filter(t => terminoRealEn(bajos, t));
 }
+
+/* Cas réels écartés à la main : traductions légitimes qui ne peuvent pas
+   contenir le terme attendu. */
+const EXCEPCIONES = [
+  { nom: 'jokeweb.js', es: 'el taller ya me saluda',
+    motivo: 'el taller del chiste es el garaje del mecánico (biblio), no el taller del curso' }
+];
 
 const dicts = {};
 for (const f of fs.readdirSync(DICTS)) {
@@ -40,6 +67,7 @@ for (const f of fs.readdirSync(DICTS)) {
 }
 
 const casosGlosario = [];
+const casosExcepcion = [];
 const porClave = {};
 for (const [nom, chunks] of Object.entries(dicts)) {
   for (const [es, fr] of Object.entries(chunks)) {
@@ -48,6 +76,8 @@ for (const [nom, chunks] of Object.entries(dicts)) {
       const esperado = glosario[t];
       if (t === esperado) continue;
       if (String(fr).toLowerCase().includes(esperado.toLowerCase())) continue;
+      const ex = EXCEPCIONES.find(x => x.nom === nom && es.includes(x.es));
+      if (ex) { casosExcepcion.push({ nom, es, fr, t, esperado, motivo: ex.motivo }); continue; }
       casosGlosario.push({ nom, es, fr, t, esperado });
     }
   }
@@ -70,6 +100,10 @@ console.log('términos del glosario ausentes en la FR:', casosGlosario.length);
 const porArchivo = {};
 casosGlosario.forEach(c => { porArchivo[c.nom] = (porArchivo[c.nom] || 0) + 1; });
 Object.entries(porArchivo).sort((a, b) => b[1] - a[1]).forEach(([k, n]) => console.log('  ', k.padEnd(30), n));
+if (casosExcepcion.length) {
+  console.log('excepciones legítimas (ecartées à la main):', casosExcepcion.length);
+  casosExcepcion.forEach(c => console.log('  =', c.nom, '|', JSON.stringify(c.t), '→', JSON.stringify(c.esperado), '|', c.motivo));
+}
 
 if (RESUMEN) {
   const porTermino = {};
