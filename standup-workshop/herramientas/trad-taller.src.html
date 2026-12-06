@@ -290,11 +290,74 @@
     });
   }
 
+  /* ---- Navigateur par fichier : chaque littéral est traduisible et
+     révisable, même s'il n'apparaît jamais à l'écran ---- */
+  var VUE = 'scan';
+  var FIC = { a: null, q: '', tous: false };
+  function frDe(a, r) { return (TRAD_DATA.dicts[a] && TRAD_DATA.dicts[a][r]) || (sesion[a] && sesion[a][r]) || ''; }
+  function revDe(a, r) { return (rev[a] && rev[a][r]) || null; }
+  function retourEdition(it) {
+    if (VUE === 'fichier') renderFichier();
+    else abrirDetalle(items.indexOf(it));
+  }
+  function ouvrirFichier(a) { FIC = { a: a, q: '', tous: false }; VUE = 'fichier'; sel = -1; render(); }
+
   function render() {
     syncOnglets();
+    if (VUE === 'fichier') { renderFichier(); return; }
     if (TAB === 'aide') renderAide();
     else if (TAB === 'cobertura') renderCobertura();
     else renderSesion();
+  }
+
+  function renderFichier() {
+    var a = FIC.a;
+    var lits = TRAD_DATA.indice.filter(function (e) { return e.a === a; });
+    var total = lits.length;
+    var faits = lits.filter(function (e) { return frDe(a, e.r); }).length;
+    var q = normar(FIC.q || '');
+    var matches = [];
+    for (var i = 0; i < TRAD_DATA.indice.length; i++) {
+      var e = TRAD_DATA.indice[i];
+      if (e.a !== a) continue;
+      if (!FIC.tous && frDe(a, e.r)) continue;
+      if (q && normar(e.r).indexOf(q) === -1) continue;
+      matches.push({ e: e, pos: i });
+    }
+    var html = '<p class="contador"><b>' + esc(a) + '</b> · <b>' + faits + '</b>/' + total + ' littéral(s) avec FR · ' + (total - faits) + ' à faire</p>' +
+      '<div class="acciones"><button type="button" id="fic-volver">← Retour aux fichiers</button>' +
+      '<button type="button" id="fic-tous">' + (FIC.tous ? 'Voir seulement les à faire' : 'Voir tous (fait + à faire)') + '</button>' +
+      '<input class="nota" id="fic-q" placeholder="Filtrer par texte…" value="' + esc(FIC.q || '') + '"></div>' +
+      '<p class="ayuda">' + (MODO === 'es' ? 'Mode Révision ES : cliquez un littéral pour le reformuler avec vos mots.' : 'Mode Traduction FR : cliquez un littéral pour écrire ou corriger sa traduction.') + '</p>';
+    var MAX = 300;
+    matches.slice(0, MAX).forEach(function (m) {
+      var rv = revDe(a, m.e.r);
+      html += '<div class="trad-item" data-l="' + m.pos + '"><div class="t">' + esc(m.e.r.slice(0, 110)) + '</div>' +
+        '<div class="meta"><span class="fich">' + (frDe(a, m.e.r) ? '✓ FR' : 'ES à faire') + '</span>' +
+        (rv ? '<span class="fich">✓ reformulé' + (rv.estado === 'verificado' ? ' + orthographe' : '') + '</span>' : '') + '</div></div>';
+    });
+    if (matches.length > MAX) html += '<p class="ayuda">… ' + (matches.length - MAX) + ' littéral(s) de plus : affinez avec le filtre de texte.</p>';
+    if (!matches.length) html += '<p class="ayuda">Rien à afficher avec ce filtre.</p>';
+    corps.innerHTML = html;
+    document.getElementById('fic-volver').addEventListener('click', function () { VUE = 'scan'; FIC.a = null; render(); });
+    document.getElementById('fic-tous').addEventListener('click', function () { FIC.tous = !FIC.tous; renderFichier(); });
+    var fq = document.getElementById('fic-q');
+    fq.addEventListener('input', function () {
+      FIC.q = fq.value;
+      renderFichier();
+      var nq = document.getElementById('fic-q');
+      nq.focus();
+      try { nq.setSelectionRange(nq.value.length, nq.value.length); } catch (e2) {}
+    });
+    corps.querySelectorAll('.trad-item[data-l]').forEach(function (el) {
+      el.addEventListener('click', function () {
+        var m = TRAD_DATA.indice[parseInt(el.getAttribute('data-l'), 10)];
+        if (!m) return;
+        var pseudo = { texto: normar(m.r), el: null, candidatos: [m] };
+        if (MODO === 'es') revisarLiteral(pseudo, m);
+        else editarLiteral(pseudo, m);
+      });
+    });
   }
 
   function renderAide() {
@@ -345,13 +408,14 @@
   function abrirDetalle(i) {
     var it = items[i];
     if (!it) return;
+    VUE = 'scan';
     sel = i;
     if (it.el && it.el.scrollIntoView) it.el.scrollIntoView({ block: 'center' });
     var html = '<div class="trad-detalle"><h3>Fragment visible</h3><pre>' + esc(it.texto) + '</pre>';
     if (it.candidatos.length) {
       html += '<h3>Littéral(s) source possible(s)</h3>';
       it.candidatos.forEach(function (c, j) {
-        var existente = TRAD_DATA.dicts[c.a] && TRAD_DATA.dicts[c.a].chunks[c.r];
+        var existente = (TRAD_DATA.dicts[c.a] && TRAD_DATA.dicts[c.a][c.r]) || '';
         var enSesion = sesion[c.a] && sesion[c.a][c.r];
         html += '<div class="cand"><input type="radio" name="cand" value="' + j + '"' + (j === 0 ? ' checked' : '') + '>' +
           '<div><div class="fich">' + esc(c.a) + (existente ? ' · dict : déjà traduit' : '') + (enSesion ? ' · ✓ en session' : '') + '</div>' +
@@ -393,7 +457,7 @@
     corps.innerHTML = html;
     var ta = document.getElementById('rev-es');
     ta.focus();
-    document.getElementById('rev-cancel').addEventListener('click', function () { abrirDetalle(items.indexOf(it)); });
+    document.getElementById('rev-cancel').addEventListener('click', function () { retourEdition(it); });
     function balanza(esNuevo) {
       for (var k = 0; k < 4; k++) {
         var ch = '"\'<>'.charAt(k);
@@ -421,7 +485,7 @@
   }
 
   function editarLiteral(it, c) {
-    var existente = (TRAD_DATA.dicts[c.a] && TRAD_DATA.dicts[c.a].chunks[c.r]) || (sesion[c.a] && sesion[c.a][c.r]) || '';
+    var existente = (TRAD_DATA.dicts[c.a] && TRAD_DATA.dicts[c.a][c.r]) || (sesion[c.a] && sesion[c.a][c.r]) || '';
     var base = existente || c.r;
     var html = '<div class="trad-detalle"><h3>' + esc(c.a) + '</h3>' +
       '<h3>ES (littéral exact du source)</h3><pre>' + esc(c.r) + '</pre>' +
@@ -446,7 +510,7 @@
     }
     ta.addEventListener('input', refresca);
     refresca();
-    document.getElementById('trad-cancel').addEventListener('click', function () { abrirDetalle(items.indexOf(it)); });
+    document.getElementById('trad-cancel').addEventListener('click', function () { retourEdition(it); });
     document.getElementById('trad-guardar').addEventListener('click', function () {
       var fr = ta.value;
       if (!fr.trim() || fr === c.r) { alert('Traduction vide ou identique à l\u2019ES.'); return; }
@@ -475,17 +539,25 @@
       '<b>node herramientas/trad-revisar.mjs sesion-revision-corregida.json --generar</b> (révisions ES : remplace l’ES dans les sources, re-clé les dicts, régénère js/fr + trad-taller.html)<br>' +
       '<b>node herramientas/trad-aplicar.mjs sesion-trad.json --generar</b> (propositions FR : valide, fusionne dans les dicts, régénère js/fr).</p>';
 
-    html += '<div class="trad-item" style="margin-top:12px"><div class="t">Propositions FR (Traduction)</div><div class="meta"><span class="fich">' + contarSesion() + ' proposition(s)</span></div></div>';
-    archivos.forEach(function (a) {
-      var claves = Object.keys(sesion[a]);
-      html += '<div class="trad-item"><div class="t">' + esc(a) + '</div><div class="meta"><span class="fich">' + claves.length + ' proposition(s)</span></div></div>';
+    html += '<div class="trad-item" style="margin-top:12px"><div class="t">Par fichier — chaque littéral est traduisible et révisable ici</div>' +
+      '<table><thead><tr><th>Fichier</th><th class="n">Littéraux</th><th class="n">FR ok</th></tr></thead><tbody>';
+    var stats = {};
+    TRAD_DATA.indice.forEach(function (e) { if (TRAD_DATA.dicts[e.a]) stats[e.a] = (stats[e.a] || 0) + 1; });
+    Object.keys(stats).sort().forEach(function (a) {
+      var faits = 0;
+      TRAD_DATA.indice.forEach(function (e) { if (e.a === a && frDe(a, e.r)) faits++; });
+      html += '<tr class="fic-row" data-f="' + esc(a) + '"><td>' + esc(a) + '</td><td class="n">' + stats[a] + '</td><td class="n">' + faits + '</td></tr>';
     });
+    html += '</tbody></table><p class="ayuda" style="margin-top:6px">Cliquez un fichier pour parcourir tous ses littéraux — même ceux qui n’apparaissent jamais à l’écran — et les traduire ou les reformuler directement.</p></div>';
     if (archivos.length) {
       html += '<div class="acciones" style="margin-top:12px"><button type="button" class="prim" id="trad-export">Exporter la session FR (.json)</button>' +
         '<button type="button" id="trad-vidar">Vider</button></div>' +
         '<p class="ayuda" style="margin-top:10px">Puis dans le repo :<br><b>node herramientas/trad-aplicar.mjs sesion-trad.json --generar</b><br>(valide, fusionne dans les dicts, régénère js/fr).<br>Pour une passe orthographique du FR : ouvre <b>sesion-trad.json</b> dans <b>herramientas/trad-revisor.html</b> (mode Traduction FR), puis applique la <b>sesion-trad-corregida.json</b> avec le même script.</p>';
     }
     corps.innerHTML = html;
+    corps.querySelectorAll('.fic-row').forEach(function (el) {
+      el.addEventListener('click', function () { ouvrirFichier(el.getAttribute('data-f')); });
+    });
     var ex = document.getElementById('trad-export');
     if (ex) ex.addEventListener('click', exportar);
     var vd = document.getElementById('trad-vidar');
