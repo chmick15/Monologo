@@ -51,9 +51,15 @@ for (const [nom, chunks] of Object.entries(dicts)) {
   }
 }
 
+/* Deux FR qui ne diffèrent que par l'échappement (\u00e9 vs é) se rendent
+   à l'identique : on compare le rendu, pas l'échappement. */
+function desescapar(s) {
+  return String(s).replace(/\\u([0-9a-fA-F]{4})/g, (_, h) => String.fromCharCode(parseInt(h, 16)));
+}
+
 const casosDivergencia = [];
 for (const [es, usos] of Object.entries(porClave)) {
-  const frs = [...new Set(usos.map(u => u.fr))];
+  const frs = [...new Set(usos.map(u => desescapar(u.fr)))];
   if (usos.length > 1 && frs.length > 1) casosDivergencia.push({ es, usos });
 }
 

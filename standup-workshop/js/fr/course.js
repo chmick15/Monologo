@@ -491,7 +491,7 @@
       });
     });
 
-    if (window.EXPORTER) window.EXPORTER.mount(actions, { type: 'sesion', id: s.id, titulo: 'Session — ' + s.titulo });
+    if (window.EXPORTER) window.EXPORTER.mount(actions, { type: 'sesion', id: s.id, titulo: 'Séance — ' + s.titulo });
   };
 
   function sEval(sid) {
