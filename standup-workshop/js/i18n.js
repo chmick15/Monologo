@@ -196,7 +196,7 @@
     setLang: function (nuevo) {
       lang = nuevo === 'fr' ? 'fr' : 'es';
       try { localStorage.setItem(LS_IDIOMA, lang); } catch (e) {}
-      if (paginaActual() !== paginaDe(lang)) {
+      if (!window.I18N_NO_REDIRECT && paginaActual() !== paginaDe(lang)) {
         location.href = paginaDe(lang) + location.hash;
         return;
       }
@@ -205,7 +205,7 @@
   };
 
   function init() {
-    if (paginaActual() !== paginaDe(lang)) {
+    if (!window.I18N_NO_REDIRECT && paginaActual() !== paginaDe(lang)) {
       location.replace(paginaDe(lang) + location.hash);
       return;
     }

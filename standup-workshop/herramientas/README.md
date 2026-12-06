@@ -22,7 +22,9 @@ progreso                y valida                    y genera js/data/fr-guia.js 
 | `guia-personal.src.html` → `guia-personal.html` | Herramienta del autor (autónoma, funciona por email/USB). Texto actual + idea 💡 + contexto 📍 + textos vecinos del mismo bloque (para el tono y la fluidez) + reescritura; propuesta FR pre-cargada cuando existe; etiquetas HTML protegidas; sesión en localStorage; export/import JSON. |
 | `revisor-guia.src.html` → `revisor-guia.html` | Herramienta del corrector (autónoma). Carga la sesión del autor, corrige sobre la reescritura, marca revisadas, avisa de espacios sospechosos, exporta `guia-corregida.json`. |
 | `aplicar.mjs` | Reintegra al repo. Garantías: reescanea la fuente, verifica que el texto original no cambió desde la extracción, rechaza claves desconocidas o ambiguas, jamás toca nada fuera de los literales localizados, deja copia `.bak-aplicar`. |
-| `construir.mjs` | Regenera los dos HTML incrustando `guia-data.js`. |
+| `construir.mjs` | Regenera los tres HTML incrustando `guia-data.js` (y para trad-taller: cuerpo de index.html + reporte + dicts + índice de literales). |
+| `trad-taller.src.html` → `trad-taller.html` | **La app real como software de traducción** (autónoma, junto al repo). Carga la app viva en ES o FR (`?variante=`), y un panel de 3 pestañas: **Couverture** — voile amarillo sobre todo fragment español visible a pantalla, con sus literales fuente candidatos (índice de 9.000+ literales), edición FR con prefill y reglas (apóstrofo tipográfico, marcado intacto), todo por página; **Session** — propuestas agrupadas por archivo, persistidas en localStorage, export `sesion-trad.json`; **Carte** — restos por archivo según `generar-fr.mjs`. Botón « Voir en ES / Voir en FR » para verificar cada página en ambas variantes (i18n en modo sin redirección). |
+| `trad-aplicar.mjs` | Reintegra la sesión a `trad/dicts/*.json`. Garantías: archivo de la lista de 30, literal ES presente en el fuente (aviso si n>1), FR no vacío/distinto, sobrescribe con aviso, copia `.bak-trad`, y `--generar` regenera `js/fr` en el mismo paso. | |
 
 ## Comandos
 
