@@ -23,7 +23,7 @@ progreso                y valida                    y genera js/data/fr-guia.js 
 | `revisor-guia.src.html` → `revisor-guia.html` | Herramienta del corrector (autónoma). Carga la sesión del autor, corrige sobre la reescritura, marca revisadas, avisa de espacios sospechosos, exporta `guia-corregida.json`. |
 | `aplicar.mjs` | Reintegra al repo. Garantías: reescanea la fuente, verifica que el texto original no cambió desde la extracción, rechaza claves desconocidas o ambiguas, jamás toca nada fuera de los literales localizados, deja copia `.bak-aplicar`. |
 | `construir.mjs` | Regenera los tres HTML incrustando `guia-data.js` (y para trad-taller: cuerpo de index.html + reporte + dicts + índice de literales). |
-| `trad-taller.src.html` → `trad-taller.html` | **La app real como software de traducción** (autónoma, junto al repo). Carga la app viva en ES o FR (`?variante=`), y un panel de 3 pestañas: **Couverture** — voile amarillo sobre todo fragment español visible a pantalla, con sus literales fuente candidatos (índice de 9.000+ literales), edición FR con prefill y reglas (apóstrofo tipográfico, marcado intacto), todo por página; **Session** — propuestas agrupadas por archivo, persistidas en localStorage, export `sesion-trad.json`; **Carte** — restos por archivo según `generar-fr.mjs`. Botón « Voir en ES / Voir en FR » para verificar cada página en ambas variantes (i18n en modo sin redirección). |
+| `trad-taller.src.html` → `trad-taller.html` | **La app real como software de reformulación** (autónoma, junto al repo). Carga la app viva en ES o FR (`?variante=`) y el panel sigue la lengua abierta — sin selector: variante **ES → Étape 1, reformula el español con sus palabras**; variante **FR → Étape 2, reformula el francés** (botón « Voir en ES / Voir en FR » para pasar de una a otra). Dos pestañas: **Fragments** — velo amarillo sobre todo fragmento español visible, con sus literales fuente candidatos (índice de 9.000+ literales), edición con reglas (apóstrofo tipográfico, marcado intacto), chips del glosario, diff en vivo y vecinos; **Session** — flujo en 3 etapas con contadores, export `sesion-revision.json` / `sesion-trad.json`, import de sesiones y las dos comandos de aplicación. |
 | `trad-aplicar.mjs` | Reintegra la sesión a `trad/dicts/*.json`. Garantías: archivo de la lista de 30, literal ES presente en el fuente (aviso si n>1), FR no vacío/distinto, sobrescribe con aviso, copia `.bak-trad`, y `--generar` regenera `js/fr` en el mismo paso. | |
 
 ## Comandos
@@ -64,49 +64,22 @@ vacío. El mismo formato sirve para `guia-final.json` (autor) y
 - Versión inicial de demostración incluida: cabecera y primera sección del
   módulo 01 + dos términos del glosario.
 
-## Revisión del autor (ES) y corrección ortográfica
+## Flux de reformulación (Turno 105)
 
-Flujo en 4 pasos, todo trazado (Turno 99):
+El flujo sigue el objetivo, sin selector de modo: **la lengua en la que abres la app decide la etapa**.
 
-1. **Reformular el ES con sus palabras** — `trad-taller.html`, selector de modo
-   **« Révision ES »** (variante `?variante=es`): clic sobre un fragment →
-   reformulación + nota, estado por unidad (`reformulado` / `verificado`),
-   sesión persistida, export **`sesion-revision.json`**.
-2. **Corrección ortográfica por un tercero** — abrir `sesion-revision.json` en
-   **`herramientas/trad-revisor.html`** (página autónoma): ES original vs
-   reformulación con diff palabra a palabra, campo de corrección con
-   corrector del navegador (`spellcheck lang="es"`), remarca, casilla
-   « vérifiée », filtro y export **`sesion-revision-corregida.json`**.
-3. **Aplicar a toda la app** — de vuelta en trad-taller (pestaña Session),
-   cargar la sesión corregida (los estados pasan a `verificado`); luego en el
-   repo: `node herramientas/trad-revisar.mjs sesion-revision-corregida.json --generar`
-   — sustituye el ES en los fuentes (30 archivos, mismo criterio que
-   trad-aplicar), **re-clave los dicts** conservando la FR, verifica la
-   sintaxis JS y la cantidad de marcas estructurales (`"`, `'`, `<`, `>`),
-   respalda con `.bak-revisar` y regenera `js/fr` + `trad-taller.html`.
-   Sin sesión corregida aborta (salvo `--sin-revisor`).
-4. **Reformular el FR** — mismo mecanismo: modo « Traduction FR » de
-   trad-taller → `trad-aplicar.mjs sesion-trad.json --generar` (los dicts son
-   la única vía del FR; `fr-guia.js` queda sin uso).
-5. **Pase ortográfica del FR** — `sesion-trad.json` (export del modo « Traduction FR »)
-   se abre en **`herramientas/trad-revisor.html`** (modo Traducción FR): ES original ↔
-   propuesta FR, diff de los cambios del corrector, campo con corrector del navegador
-   (`spellcheck lang="fr"`), casilla « vérifiée » y export **`sesion-trad-corregida.json`**
-   (mismo formato `propuestas`) → `node herramientas/trad-aplicar.mjs
-   sesion-trad-corregida.json --generar` la aplica sin cambios (validado e2e).
+1. **Reformular el ES con sus palabras** — abre `trad-taller.html` en variante `?variante=es` (« Étape 1 · Reformule l’espagnol (tes mots) »): clic sobre un fragment → reformulación + nota, estado por unidad (`reformulado` / `verificado`), sesión persistida, export **`sesion-revision.json`**.
+2. **Reformular el FR** — mismo mecanismo en la variante FR (« Étape 2 · Reformule le français »), botón « Voir en ES / Voir en FR » para alternar → export **`sesion-trad.json`**.
+3. **Validar la ortografía del ES propuesto** — otra persona abre **`sesion-revision.json`** en **`herramientas/trad-revisor.html`**: ES original vs reformulación con diff palabra a palabra, campo con corrector del navegador (`spellcheck lang="es"`), casilla « vérifiée » y export **`sesion-revision-corregida.json`**; se recarga en trad-taller (los estados pasan a « orthographe vérifiée »). Pase ortográfica del FR opcional por la misma página (modo Traducción FR → `sesion-trad-corregida.json`).
+4. **Todo actualizado en la app** — en el repo: `node herramientas/trad-revisar.mjs sesion-revision-corregida.json --generar` (sustituye el ES en los 30 fuentes, re-clave los dicts conservando la FR, verifica sintaxis y balizamiento, `.bak-revisar`, regenera `js/fr` + `trad-taller.html`; aborta sin sesión corregida salvo `--sin-revisor`) y `node herramientas/trad-aplicar.mjs sesion-trad.json --generar` (fusiona las propuestas FR en los dicts y regenera `js/fr`).
 
-## Seguimiento P1 del flujo de traducción (Turno 100)
+El contexto de edición (chips del glosario, diff en vivo, vecinos del mismo archivo) acompaña las dos etapas de reformulación.
 
-- **Import de sesión en trad-taller**: el botón « Charger une session (.json) »
-  recarga una `sesion-trad.json` (propuestas FR), una `sesion-revision.json`
-  (no corregida) o la `sesion-revision-corregida.json` — el trabajo del
-  navegador ya no se pierde.
-- **Progresión por página**: cada escaneo guarda por ruta los fragmentos vistos
-  y tratados (FR y Révision); contador « sur cette page » en Couverture,
-  tabla en la pestaña Session, reinicio disponible.
-- **Reporte clasificado**: `generar-fr.mjs` separa los restos en **texto**
-  (español visible real — 585 hoy) y **tech** (identificadores, rutas, ids —
-  150); la pestaña Carte muestra las dos columnas y el total.
+## Seguimiento del flujo (Turno 100, aligerado en el Turno 105)
+
+- **Import de sesión en trad-taller**: el botón « Charger une session (.json) » recarga una `sesion-trad.json` (propuestas FR), una `sesion-revision.json` (no corregida) o la `sesion-revision-corregida.json` — el trabajo del navegador ya no se pierde.
+- **Reporte clasificado**: `generar-fr.mjs` separa los restos en **texto** (español visible real) y **tech** (identificadores, rutas, ids) en `herramientas/trad/reporte.json`; el velo de la pestaña Fragments, él, muestra lo que se pinta de verdad en pantalla.
+- La progresión por página y la pestaña Carte se retiraron en el Turno 105 para aligerar el panel: los contadores del flux en 3 etapas bastan.
 
 ## Contexto de edición y coherencia (Turno 101, P2)
 
@@ -135,6 +108,7 @@ node verify-t99.js                       # 14 comprobaciones del flujo de revisi
 node verify-t100.js                      # 12 comprobaciones del seguimiento P1
 node verify-t101.js                      # 10 comprobaciones del contexto de edición
 node verify-t103.js                      # 12 comprobaciones de la finalización P3 (revisor FR + resumen)
+node verify-t105.js                      # 12 comprobaciones de la refonte du flux (guidé par la variante, allégé)
 node herramientas/trad-coherencia.mjs    # informe de coherencia terminológica (0 divergencias desde el Turno 102)
 node verify-t80.js                       # 21 comprobaciones del flujo base
 node verify-t81.js                       # 22 comprobaciones de la ampliación (campos, biblio, resultados, glosario)

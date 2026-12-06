@@ -39,7 +39,7 @@
   .trad-item.en-sesion .t::after { content: " ✓ en session"; color: #7d9c5a; font-size: 11px; }
   .trad-item.rev-ok .t::after { content: " ✓ reformulé"; color: #e0b34c; font-size: 11px; }
   .trad-item.rev-ortho .t::after { content: " ✓✓ orthographe vérifiée"; color: #7d9c5a; font-size: 11px; }
-  #trad-modo { font-size: 12px; }
+  #trad-etape { font-size: 11.5px; font-weight: 600; color: #e0b34c; }
   .trad-detalle .nota { width: 100%; background: #12151c; color: #e8ebf4; border: 1px solid #323b56;
     border-radius: 8px; padding: 6px 8px; font: 12.5px/1.4 system-ui, sans-serif; box-sizing: border-box; }
   .trad-detalle .estado { font-size: 11.5px; color: #9aa3bd; margin: 8px 0 0; }
@@ -94,17 +94,13 @@
   <header>
     <h1>Trad-taller</h1>
     <span class="badge" id="trad-badge">FR</span>
-    <select id="trad-modo" title="Traduction FR : compléter ou corriger le FR. Révision ES : reformule l’espagnol avec tes mots.">
-      <option value="trad">Mode : Traduction FR</option>
-      <option value="rev-es">Mode : Révision ES</option>
-    </select>
+    <span id="trad-etape"></span>
     <button id="trad-toggle" type="button" title="Voir la même page dans l'autre langue (recharge l'outil)">Voir en ES</button>
     <button type="button" onclick="document.body.classList.remove('trad-abierto')" title="Replier le panneau">✕</button>
   </header>
   <div id="trad-onglets">
-    <button type="button" data-tab="cobertura" class="on">Couverture</button>
+    <button type="button" data-tab="cobertura" class="on">Fragments</button>
     <button type="button" data-tab="sesion">Session</button>
-    <button type="button" data-tab="mapa">Carte</button>
   </div>
   <div id="trad-corps"></div>
 </div>
@@ -153,18 +149,15 @@
   }
   function guardarSesion() { try { localStorage.setItem(LS_SESION, JSON.stringify(sesion)); } catch (e) {} }
 
-  /* ---- Mode Révision ES : reformulation de l’espagnol avec ses mots ---- */
-  var LS_MODO = 'trad-taller-modo-v1';
-  var MODO = 'trad';
-  try { MODO = localStorage.getItem(LS_MODO) === 'rev-es' ? 'rev-es' : 'trad'; } catch (e) {}
-  var selModo = document.getElementById('trad-modo');
-  selModo.value = MODO;
-  selModo.addEventListener('change', function () {
-    MODO = selModo.value === 'rev-es' ? 'rev-es' : 'trad';
-    try { localStorage.setItem(LS_MODO, MODO); } catch (e) {}
-    sel = -1;
-    render();
-  });
+  /* ---- Flux guidé : la langue ouverte décide de l’étape ----
+     variante ES → étape 1 : reformuler l’espagnol avec ses mots.
+     variante FR → étape 2 : reformuler le français.
+     Le bouton « Voir en ES / Voir en FR » bascule d’une étape à l’autre. */
+  var MODO = VARIANTE;
+  var etapeEl = document.getElementById('trad-etape');
+  etapeEl.textContent = MODO === 'es'
+    ? 'Étape 1 · Reformule l’espagnol (tes mots)'
+    : 'Étape 2 · Reformule le français';
 
   var LS_REV = 'trad-taller-revision-v1';
   var rev = {};
@@ -246,10 +239,6 @@
 
   function normar(s) { return s.replace(/\s+/g, ' ').trim().toLowerCase(); }
 
-  var LS_PAGINAS = 'trad-taller-paginas-v1';
-  var paginas = {};
-  try { paginas = JSON.parse(localStorage.getItem(LS_PAGINAS) || '{}') || {}; } catch (e) { paginas = {}; }
-  function guardarPaginas() { try { localStorage.setItem(LS_PAGINAS, JSON.stringify(paginas)); } catch (e) {} }
 
   var items = [];
   var sel = -1;
@@ -276,12 +265,6 @@
       }
     });
     items.sort(function (a, b) { return a.texto.length - b.texto.length; });
-    var ruta = location.hash || '(accueil)';
-    var p = paginas[ruta] = paginas[ruta] || { vus: 0, frFaits: 0, revFaits: 0 };
-    p.vus = Math.max(p.vus, items.length);
-    p.frFaits = items.filter(function (it) { return it.candidatos.some(function (c) { return sesion[c.a] && sesion[c.a][c.r]; }); }).length;
-    p.revFaits = items.filter(function (it) { return estadoRevDe(it); }).length;
-    guardarPaginas();
     sel = -1;
     render();
   }
@@ -300,22 +283,18 @@
 
   function render() {
     if (TAB === 'cobertura') renderCobertura();
-    else if (TAB === 'sesion') renderSesion();
-    else renderMapa();
+    else renderSesion();
   }
 
   function renderCobertura() {
-    var html = '<p class="contador">Mode <b>' + (MODO === 'rev-es' ? 'Révision ES' : 'Traduction FR') + '</b> · <b>' + items.length + '</b> fragment(s) espagnol(s) visible(s) sur cette page';
-    var p = paginas[location.hash || '(accueil)'];
-    if (p) html += ' · sur cette page : <b>' + (MODO === 'trad' ? p.frFaits : p.revFaits) + '</b>/' + p.vus + ' déjà traité(s)';
-    if (MODO === 'trad') html += ' · <b>' + contarSesion() + '</b> proposition(s) FR en session';
-    else html += ' · <b>' + contarRev() + '</b> révision(s) ES (<b>' + contarRev('verificado') + '</b> orthographe vérifiée)';
+    var html = '<p class="contador"><b>' + items.length + '</b> fragment(s) espagnol(s) visible(s) sur cette page';
+    if (MODO === 'es') html += ' · <b>' + contarRev() + '</b> reformulation(s) ES (<b>' + contarRev('verificado') + '</b> orthographe vérifiée)';
+    else html += ' · <b>' + contarSesion() + '</b> proposition(s) FR en session';
     html += '</p>';
-    if (MODO === 'rev-es' && VARIANTE !== 'es') html += '<p class="ayuda">⚠ Tu es en variante FR : pour réviser l\u2019espagnol, clique d\u2019abord sur <b>Voir en ES</b>.</p>';
     if (!items.length) html += '<p class="ayuda">Rien à signaler ici : navigue dans l\u2019app (menu à gauche), les fragments encore espagnols s\u2019afficheront et seront surlignés dans la page.</p>';
     items.forEach(function (it, i) {
       var enSesion = it.candidatos.some(function (c) { return sesion[c.a] && sesion[c.a][c.r]; });
-      var revEstado = MODO === 'rev-es' ? estadoRevDe(it) : null;
+      var revEstado = MODO === 'es' ? estadoRevDe(it) : null;
       var clase = (i === sel ? ' sel' : '') + (enSesion ? ' en-sesion' : '') + (revEstado === 'reformulado' ? ' rev-ok' : '') + (revEstado === 'verificado' ? ' rev-ortho' : '');
       html += '<div class="trad-item' + clase + '" data-i="' + i + '">' +
         '<div class="t">' + esc(it.texto.slice(0, 110)) + '</div>' +
@@ -342,9 +321,9 @@
           '<div><div class="fich">' + esc(c.a) + (existente ? ' · dict : déjà traduit' : '') + (enSesion ? ' · ✓ en session' : '') + '</div>' +
           '<pre>' + esc(c.r.length > 300 ? c.r.slice(0, 300) + '…' : c.r) + '</pre></div></div>';
       });
-      html += '<div class="acciones"><button type="button" class="prim" id="trad-editar">Traduire ce littéral</button></div>';
+      html += '<div class="acciones"><button type="button" class="prim" id="trad-editar">' + (MODO === 'es' ? 'Reformuler ce littéral' : 'Traduire ce littéral') + '</button></div>';
     } else {
-      html += '<p class="ayuda">Aucun littéral source ne contient ce texte : chaîne construite en runtime. Cherche-la à la main dans le dict du fichier concerné (onglet Carte pour trouver le fichier).</p>';
+      html += '<p class="ayuda">Aucun littéral source ne contient ce texte : chaîne construite en runtime. Cherche-la à la main dans le dict du fichier concerné (voir herramientas/trad/reporte.json pour trouver le fichier).</p>';
     }
     html += '<div class="acciones"><button type="button" id="trad-volver">← Retour à la liste</button></div></div>';
     corps.innerHTML = html;
@@ -354,7 +333,7 @@
     if (editar) editar.addEventListener('click', function () {
       var chk = corps.querySelector('input[name="cand"]:checked');
       var j = parseInt(chk ? chk.value : '0', 10);
-      if (MODO === 'rev-es') revisarLiteral(it, it.candidatos[j]);
+      if (MODO === 'es') revisarLiteral(it, it.candidatos[j]);
       else editarLiteral(it, it.candidatos[j]);
     });
   }
@@ -446,27 +425,20 @@
   function renderSesion() {
     var archivos = Object.keys(sesion);
     var html = '<p class="contador"><b>' + contarRev() + '</b> révision(s) ES · <b>' + contarSesion() + '</b> proposition(s) FR · sessions gardées dans ce navigateur</p>';
-    html += '<div class="trad-item"><div class="t">Suivi du flux de révision</div><table><tbody>' +
-      '<tr><td>1. Révisé ES</td><td class="n">' + contarRev() + '</td></tr>' +
-      '<tr><td>2. Orthographe ES vérifiée</td><td class="n">' + contarRev('verificado') + '</td></tr>' +
-      '<tr><td>3. Révisé FR</td><td class="n">' + contarSesion() + '</td></tr>' +
-      '<tr><td>4. Appliqué à l’app</td><td class="n">scripts trad-revisar / trad-aplicar</td></tr>' +
+    html += '<div class="trad-item"><div class="t">Flux en 3 étapes</div><table><tbody>' +
+      '<tr><td>1. Reformulation ES (tes mots)</td><td class="n">' + contarRev() + '</td></tr>' +
+      '<tr><td>2. Orthographe ES validée (trad-revisor.html)</td><td class="n">' + contarRev('verificado') + '</td></tr>' +
+      '<tr><td>3. Reformulation FR</td><td class="n">' + contarSesion() + '</td></tr>' +
       '</tbody></table></div>';
+
     html += '<div class="acciones" style="margin-top:12px"><button type="button" class="prim" id="rev-export">Exporter la révision ES (.json)</button>' +
       '<button type="button" id="rev-importar-btn">Charger une session (.json)</button>' +
       '<input type="file" id="trad-importar" accept=".json,application/json"></div>' +
-      '<p class="ayuda" style="margin-top:6px">1. Exporte <b>sesion-revision.json</b> → ouvre-le dans <b>herramientas/trad-revisor.html</b> (la personne corrige l’orthographe et exporte la session corrigée).<br>' +
-      '2. Recharge ici la session corrigée → les révisions passent en « orthographe vérifiée ». Le même bouton recharge aussi une session FR (propuestas) ou une révision non corrigée — exporte régulièrement pour ne rien perdre.<br>' +
-      '3. Dans le repo : <b>node herramientas/trad-revisar.mjs sesion-revision-corregida.json --generar</b> (remplace l’ES dans les sources, re-clé les dicts, régénère js/fr + trad-taller.html).</p>';
-    var rutas = Object.keys(paginas);
-    if (rutas.length) {
-      html += '<div class="trad-item" style="margin-top:12px"><div class="t">Progression par page</div><table><thead><tr><th>Page</th><th class="n">Frag.</th><th class="n">FR</th><th class="n">Rév.</th></tr></thead><tbody>';
-      rutas.sort(function (a, b) { return paginas[b].vus - paginas[a].vus; }).forEach(function (r2) {
-        var pg = paginas[r2];
-        html += '<tr><td>' + esc(r2) + '</td><td class="n">' + pg.vus + '</td><td class="n">' + pg.frFaits + '</td><td class="n">' + pg.revFaits + '</td></tr>';
-      });
-      html += '</tbody></table><div class="acciones" style="margin-top:8px"><button type="button" id="pag-vidar" class="mini">Réinitialiser la progression</button></div></div>';
-    }
+      '<p class="ayuda" style="margin-top:6px"><b>Étape 3 — orthographe ES</b> : exporte <b>sesion-revision.json</b>, la personne l’ouvre dans <b>herramientas/trad-revisor.html</b>, corrige l’orthographe et exporte la session corrigée ; recharge-la ici pour passer les révisions en « orthographe vérifiée » — le même bouton recharge aussi une session FR ou une révision non corrigée ; exporte régulièrement pour ne rien perdre.<br>' +
+      '<b>Étape 4 — tout actualiser dans l’app</b>, dans le repo :<br>' +
+      '<b>node herramientas/trad-revisar.mjs sesion-revision-corregida.json --generar</b> (révisions ES : remplace l’ES dans les sources, re-clé les dicts, régénère js/fr + trad-taller.html)<br>' +
+      '<b>node herramientas/trad-aplicar.mjs sesion-trad.json --generar</b> (propositions FR : valide, fusionne dans les dicts, régénère js/fr).</p>';
+
     html += '<div class="trad-item" style="margin-top:12px"><div class="t">Propositions FR (Traduction)</div><div class="meta"><span class="fich">' + contarSesion() + ' proposition(s)</span></div></div>';
     archivos.forEach(function (a) {
       var claves = Object.keys(sesion[a]);
@@ -486,10 +458,6 @@
     });
     var rex = document.getElementById('rev-export');
     if (rex) rex.addEventListener('click', exportarRevision);
-    var pv = document.getElementById('pag-vidar');
-    if (pv) pv.addEventListener('click', function () {
-      if (confirm('Réinitialiser la progression par page ?')) { paginas = {}; guardarPaginas(); render(); }
-    });
     var rim = document.getElementById('rev-importar-btn');
     var rin = document.getElementById('trad-importar');
     if (rim && rin) {
@@ -518,20 +486,6 @@
     setTimeout(function () { URL.revokeObjectURL(aEl.href); }, 2000);
   }
 
-  function renderMapa() {
-    var filas = Object.keys(TRAD_DATA.reporte).map(function (k) {
-      var r = TRAD_DATA.reporte[k] || {};
-      return [k, r.restosTexto !== undefined ? r.restosTexto : (r.restos || 0), r.restosTech !== undefined ? r.restosTech : null];
-    }).sort(function (a, b) { return b[1] - a[1]; });
-    var totT = 0, totC = 0;
-    filas.forEach(function (f) { totT += f[1]; if (f[2] !== null) totC += f[2]; });
-    var html = '<p class="ayuda"><b>Carte de couverture</b> — restos espagnols détectés par <b>generar-fr.mjs</b> (analyse statique). <b>Texte</b> = espagnol visible réel à traduire · <b>Tech</b> = identifiants, routes, ids (pas à traduire). Le voile de l\u2019onglet Couverture, lui, montre ce qui s\u2019affiche vraiment à l\u2019écran.</p>' +
-      '<p class="contador">Total : <b>' + totT + '</b> restos texte · <b>' + totC + '</b> tech</p>' +
-      '<table><thead><tr><th>Fichier</th><th class="n">Texte</th><th class="n">Tech</th></tr></thead><tbody>';
-    filas.forEach(function (f) { html += '<tr><td>' + esc(f[0]) + '</td><td class="n">' + f[1] + '</td><td class="n">' + (f[2] === null ? '—' : f[2]) + '</td></tr>'; });
-    html += '</tbody></table>';
-    corps.innerHTML = html;
-  }
 
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
