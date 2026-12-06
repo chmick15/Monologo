@@ -17,11 +17,11 @@ var built = fs.readFileSync('herramientas/trad-taller.html', 'utf8');
 var readme = fs.readFileSync('herramientas/README.md', 'utf8');
 
 /* A. M1: modo Révision ES */
-check('T99-01', 'selector de modo (Traduction FR / Révision ES) persistido', src.indexOf('id="trad-modo"') !== -1 && src.indexOf('trad-taller-modo-v1') !== -1);
+check('T99-01', 'flujo guiado: el modo sigue la variante (ES \u2192 reformulación, FR \u2192 traducción), sin selector', src.indexOf('var MODO = VARIANTE') !== -1 && src.indexOf('id="trad-modo"') === -1 && src.indexOf('id="trad-etape"') !== -1);
 check('T99-02', 'sesión de revisión ES con estados (reformulado / verificado)', src.indexOf('trad-taller-revision-v1') !== -1 && src.indexOf("'reformulado'") !== -1 && src.indexOf("'verificado'") !== -1);
 check('T99-03', 'revisarLiteral: ES original + reformulación + nota + estado', src.indexOf('function revisarLiteral(it, c)') !== -1 && src.indexOf('ES original (littéral exact du source)') !== -1 && src.indexOf('Ta reformulation (tes mots, même sens)') !== -1);
 check('T99-04', 'export sesion-revision.json + guardia de balizamiento', src.indexOf('sesion-revision.json') !== -1 && src.indexOf('balanza(esNuevo)') !== -1);
-check('T99-05', 'suivi del flujo en la pestaña Session (4 pasos)', src.indexOf('Suivi du flux de révision') !== -1 && src.indexOf('Orthographe ES vérifiée') !== -1);
+check('T99-05', 'flujo en 3 etapas en la pestaña Session', src.indexOf('Flux en 3 étapes') !== -1 && src.indexOf('Orthographe ES validée') !== -1 && src.indexOf('Reformulation FR') !== -1);
 
 /* B. M2: import de la sesión corregida */
 check('T99-06', 'import de la sesión corregida → estado verificado', src.indexOf('function importarCorregida(texto)') !== -1 && src.indexOf('révision(s) rechargée(s)') !== -1);
@@ -37,7 +37,7 @@ check('T99-11', 'aborta sin corrector salvo --sin-revisor', aplicar.indexOf('--s
 check('T99-12', 're-clave de dicts conservando la FR + --generar regenera', aplicar.indexOf('dict.chunks[r.esFinal] = fr') !== -1 && aplicar.indexOf('--generar') !== -1 && aplicar.indexOf('generar-fr.mjs') !== -1 && aplicar.indexOf('construir.mjs') !== -1);
 
 /* E. M5: construcción al día + doc */
-check('T99-13', 'trad-taller.html generado contiene el modo revisión', built.indexOf('id="trad-modo"') !== -1 && built.indexOf('revisarLiteral') !== -1);
+check('T99-13', 'trad-taller.html generado contiene el flujo guiado', built.indexOf('id="trad-etape"') !== -1 && built.indexOf('revisarLiteral') !== -1);
 check('T99-14', 'README documenta el flujo de revisión', readme.indexOf('trad-revisor.html') !== -1 && readme.indexOf('trad-revisar.mjs') !== -1);
 
 console.log('\nTurno 99: ' + ok + ' OK, ' + fail + ' fallos');

@@ -22,7 +22,7 @@ check('T98-01', 'init() respeta I18N_NO_REDIRECT', i18.indexOf('if (!window.I18N
 check('T98-02', 'setLang() respeta I18N_NO_REDIRECT (2 usos)', i18.split('!window.I18N_NO_REDIRECT').length === 3);
 
 /* B. M2: la herramienta */
-check('T98-03', 'panel con 3 pestañas (cobertura, sesión, mapa)', src.indexOf('data-tab="cobertura"') !== -1 && src.indexOf('data-tab="sesion"') !== -1 && src.indexOf('data-tab="mapa"') !== -1);
+check('T98-03', 'panel con 2 pestañas (cobertura/fragments, sesión — mapa retirado en Turno 105)', src.indexOf('data-tab="cobertura"') !== -1 && src.indexOf('data-tab="sesion"') !== -1 && src.indexOf('data-tab="mapa"') === -1);
 check('T98-04', 'voile .trad-veil + escaneo por zonas reales de la app', src.indexOf('.trad-veil') !== -1 && src.indexOf("'#view', '.topbar', '#sidebar'") !== -1);
 check('T98-05', 'sesión persistente + export JSON + regla de apóstrofo', src.indexOf('trad-taller-sesion-v1') !== -1 && src.indexOf('sesion-trad.json') !== -1 && src.indexOf("Apostrophe droite interdite") !== -1);
 check('T98-06', 'carga las dos variantes según ?variante= (fr sin fr-guia)', src.indexOf("VARIANTE === 'fr' && p === 'js/data/fr-guia.js'") !== -1 && src.indexOf('../js/fr/') !== -1);
