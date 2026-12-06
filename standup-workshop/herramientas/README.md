@@ -120,9 +120,11 @@ Flujo en 4 pasos, todo trazado (Turno 99):
   el tono y la coherencia.
 - **`herramientas/trad-coherencia.mjs`** — informe (no modifica):
   incoherencias de glosario por archivo y claves ES compartidas con FR
-  divergentes. `--todo` muestra los casos; `--resumen` los agrupa por término
-  (p. ej. « sesión → séance: 9 en course.js ») para arbitrar por familia;
-  `--strict` sale 1.
+  divergentes, ignorando las ocurrencias pegadas a identificadores, atributos
+  HTML o claves de objeto JS (desde el Turno 104: 0 falsos positivos).
+  `--todo` muestra los casos; `--resumen` los agrupa por término para arbitrar
+  por familia; `--strict` sale 1. Las traducciones legítimas que nunca
+  contendrán el término esperado se listan en `EXCEPCIONES` con su motivo.
 - Corregido de paso: `exporter.js` tenía «Texto sin titulo» y «Bit sin
   titulo» sin traducir en la variante FR.
 

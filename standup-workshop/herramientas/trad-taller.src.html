@@ -537,12 +537,24 @@
 
   /* ---- Contexte d'édition : glossaire, diff live, voisins ---- */
   var GLOSARIO = TRAD_DATA.glosario || {};
+  function terminoRealEn(txt, t) {
+    var escT = t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    var re = new RegExp('(^|[^a-záéíóúñü])(' + escT + ')([^a-záéíóúñü]|$)', 'gi');
+    var m;
+    while ((m = re.exec(txt))) {
+      var ini = m.index + m[1].length, fin = ini + t.length;
+      var antes = txt.charAt(ini - 1), despues = txt.charAt(fin);
+      if (/[a-z0-9áéíóúñü_\-\/.\\]/i.test(antes) || /[a-z0-9_\-\/]/i.test(despues)) continue;
+      if (/=\s*["']$/.test(txt.slice(0, ini))) continue;
+      var prev = txt.slice(0, ini).replace(/[ \t]+$/, '').slice(-1);
+      if ((ini === 0 || prev === '{' || prev === ',' || prev === '\n' || prev === ';') && /^\s*:/.test(txt.slice(fin))) continue;
+      return true;
+    }
+    return false;
+  }
   function terminosDe(txt) {
     var bajos = String(txt).toLowerCase();
-    return Object.keys(GLOSARIO).filter(function (t) {
-      var escT = t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-      return new RegExp('(^|[^a-záéíóúñü])' + escT + '([^a-záéíóúñü]|$)', 'i').test(bajos);
-    });
+    return Object.keys(GLOSARIO).filter(function (t) { return terminoRealEn(bajos, t); });
   }
   function palabrasDe(s) { return String(s).split(/(\s+)/); }
   function diffTexto(oldS, newS) {
