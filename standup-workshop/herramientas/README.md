@@ -89,10 +89,24 @@ Flujo en 4 pasos, todo trazado (Turno 99):
    trad-taller → `trad-aplicar.mjs sesion-trad.json --generar` (los dicts son
    la única vía del FR; `fr-guia.js` queda sin uso).
 
+## Seguimiento P1 del flujo de traducción (Turno 100)
+
+- **Import de sesión en trad-taller**: el botón « Charger une session (.json) »
+  recarga una `sesion-trad.json` (propuestas FR), una `sesion-revision.json`
+  (no corregida) o la `sesion-revision-corregida.json` — el trabajo del
+  navegador ya no se pierde.
+- **Progresión por página**: cada escaneo guarda por ruta los fragmentos vistos
+  y tratados (FR y Révision); contador « sur cette page » en Couverture,
+  tabla en la pestaña Session, reinicio disponible.
+- **Reporte clasificado**: `generar-fr.mjs` separa los restos en **texto**
+  (español visible real — 585 hoy) y **tech** (identificadores, rutas, ids —
+  150); la pestaña Carte muestra las dos columnas y el total.
+
 ## Verificación
 
 ```bash
 node verify-t99.js                       # 14 comprobaciones del flujo de revisión
+node verify-t100.js                      # 12 comprobaciones del seguimiento P1
 node verify-t80.js                       # 21 comprobaciones del flujo base
 node verify-t81.js                       # 22 comprobaciones de la ampliación (campos, biblio, resultados, glosario)
 node test-carga.node.js && node test-store.node.js
