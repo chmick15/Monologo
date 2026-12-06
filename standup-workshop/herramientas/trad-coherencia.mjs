@@ -4,6 +4,7 @@
    Uso:
      node herramientas/trad-coherencia.mjs            informe resumido
      node herramientas/trad-coherencia.mjs --todo     muestra todos los casos
+     node herramientas/trad-coherencia.mjs --resumen  casos del glosario agrupados por término
      node herramientas/trad-coherencia.mjs --strict   sale 1 si hay casos
 
    Comprueba, sobre herramientas/trad/glosario.json:
@@ -22,6 +23,7 @@ const DICTS = path.join(__dirname, 'trad', 'dicts');
 const glosario = JSON.parse(fs.readFileSync(path.join(__dirname, 'trad', 'glosario.json'), 'utf8'));
 const TODO = process.argv.includes('--todo');
 const STRICT = process.argv.includes('--strict');
+const RESUMEN = process.argv.includes('--resumen');
 
 function terminosDe(txt) {
   const bajos = String(txt).toLowerCase();
@@ -68,6 +70,19 @@ console.log('términos del glosario ausentes en la FR:', casosGlosario.length);
 const porArchivo = {};
 casosGlosario.forEach(c => { porArchivo[c.nom] = (porArchivo[c.nom] || 0) + 1; });
 Object.entries(porArchivo).sort((a, b) => b[1] - a[1]).forEach(([k, n]) => console.log('  ', k.padEnd(30), n));
+
+if (RESUMEN) {
+  const porTermino = {};
+  casosGlosario.forEach(c => { const k = c.t + ' → ' + c.esperado; (porTermino[k] = porTermino[k] || []).push(c.nom); });
+  console.log('\n— Resumen por término —');
+  Object.entries(porTermino).sort((a, b) => b[1].length - a[1].length).forEach(([k, lits]) => {
+    const porArch = {};
+    lits.forEach(n => { porArch[n] = (porArch[n] || 0) + 1; });
+    console.log('  ', k.padEnd(28), String(lits.length).padStart(3), ' |',
+      Object.entries(porArch).sort((a, b) => b[1] - a[1]).map(([a, n]) => a + '×' + n).join(', '));
+  });
+  process.exit(0);
+}
 if (TODO) casosGlosario.slice(0, 80).forEach(c =>
   console.log(' -', c.nom, '|', JSON.stringify(c.t), '→ esperado', JSON.stringify(c.esperado), '|', JSON.stringify(c.es.slice(0, 60)), '=>', JSON.stringify(c.fr.slice(0, 60))));
 console.log('claves ES compartidas con FR divergentes:', casosDivergencia.length);

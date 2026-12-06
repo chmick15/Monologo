@@ -88,6 +88,12 @@ Flujo en 4 pasos, todo trazado (Turno 99):
 4. **Reformular el FR** — mismo mecanismo: modo « Traduction FR » de
    trad-taller → `trad-aplicar.mjs sesion-trad.json --generar` (los dicts son
    la única vía del FR; `fr-guia.js` queda sin uso).
+5. **Pase ortográfica del FR** — `sesion-trad.json` (export del modo « Traduction FR »)
+   se abre en **`herramientas/trad-revisor.html`** (modo Traducción FR): ES original ↔
+   propuesta FR, diff de los cambios del corrector, campo con corrector del navegador
+   (`spellcheck lang="fr"`), casilla « vérifiée » y export **`sesion-trad-corregida.json`**
+   (mismo formato `propuestas`) → `node herramientas/trad-aplicar.mjs
+   sesion-trad-corregida.json --generar` la aplica sin cambios (validado e2e).
 
 ## Seguimiento P1 del flujo de traducción (Turno 100)
 
@@ -114,7 +120,9 @@ Flujo en 4 pasos, todo trazado (Turno 99):
   el tono y la coherencia.
 - **`herramientas/trad-coherencia.mjs`** — informe (no modifica):
   incoherencias de glosario por archivo y claves ES compartidas con FR
-  divergentes. `--todo` muestra los casos; `--strict` sale 1.
+  divergentes. `--todo` muestra los casos; `--resumen` los agrupa por término
+  (p. ej. « sesión → séance: 9 en course.js ») para arbitrar por familia;
+  `--strict` sale 1.
 - Corregido de paso: `exporter.js` tenía «Texto sin titulo» y «Bit sin
   titulo» sin traducir en la variante FR.
 
@@ -124,6 +132,7 @@ Flujo en 4 pasos, todo trazado (Turno 99):
 node verify-t99.js                       # 14 comprobaciones del flujo de revisión
 node verify-t100.js                      # 12 comprobaciones del seguimiento P1
 node verify-t101.js                      # 10 comprobaciones del contexto de edición
+node verify-t103.js                      # 12 comprobaciones de la finalización P3 (revisor FR + resumen)
 node herramientas/trad-coherencia.mjs    # informe de coherencia terminológica (0 divergencias desde el Turno 102)
 node verify-t80.js                       # 21 comprobaciones del flujo base
 node verify-t81.js                       # 22 comprobaciones de la ampliación (campos, biblio, resultados, glosario)
