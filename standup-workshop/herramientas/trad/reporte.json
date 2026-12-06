@@ -279,8 +279,8 @@
   ]
  },
  "exporter.js": {
-  "restos": 20,
-  "restosTexto": 11,
+  "restos": 19,
+  "restosTexto": 10,
   "restosTech": 9,
   "muestras": [
    "ejercicio",
@@ -299,8 +299,8 @@
    "Idées, blagues, bits, personnage et textes",
    " bits · ",
    "<tr><th>Bits</th><td>",
-   "Texto sin titulo",
-   "Bit"
+   "Bit",
+   "Bit sans titre"
   ]
  },
  "progress.js": {

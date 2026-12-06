@@ -264,10 +264,10 @@
     } else if (spec.type === 'escritos') {
       var itemsW = [];
       (STORE.data.textos || []).forEach(function (t) {
-        itemsW.push({ tipo: 'Texte', titulo: t.titulo || 'Texto sin titulo', estado: t.estado || 'Idée', texto: t.contenido || '' });
+        itemsW.push({ tipo: 'Texte', titulo: t.titulo || 'Texte sans titre', estado: t.estado || 'Idée', texto: t.contenido || '' });
       });
       (STORE.data.bits || []).forEach(function (b) {
-        itemsW.push({ tipo: 'Bit', titulo: b.titulo || 'Bit sin titulo', estado: b.estado || 'Idée', texto: b.texto || '' });
+        itemsW.push({ tipo: 'Bit', titulo: b.titulo || 'Bit sans titre', estado: b.estado || 'Idée', texto: b.texto || '' });
       });
       (STORE.data.chistes || []).forEach(function (c) {
         itemsW.push({ tipo: 'Blague', titulo: c.premisa || 'Blague sans prémisse', estado: c.estado || 'Idée', texto: [c.setup, c.punchline].filter(Boolean).join('\n\n') });
