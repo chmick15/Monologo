@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trad-taller — Taller de Nanard</title>
+<link rel="stylesheet" href="../styles.css">
+<style>
+  #trad-panel { position: fixed; top: 0; right: 0; bottom: 0; width: 400px; max-width: 92vw;
+    z-index: 5000; background: #171a22; color: #e8ebf4; border-left: 1px solid #323b56;
+    font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; display: none;
+    flex-direction: column; box-shadow: -8px 0 24px rgba(0,0,0,.35); }
+  body.trad-abierto #trad-panel { display: flex; }
+  #trad-panel header { padding: 10px 14px; background: #1b2030; border-bottom: 1px solid #323b56;
+    display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  #trad-panel header h1 { font-size: 15px; margin: 0; flex: 1; }
+  #trad-panel header .badge { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px;
+    background: #7d9c5a; color: #10130a; }
+  #trad-panel header .badge.es { background: #c98a2d; }
+  #trad-panel button, #trad-panel select { background: #232a3e; color: #e8ebf4; border: 1px solid #323b56;
+    border-radius: 8px; padding: 5px 10px; cursor: pointer; font-size: 12.5px; }
+  #trad-panel button:hover { border-color: #e0b34c; }
+  #trad-panel button.prim { background: #e0b34c; color: #1a1508; border-color: #e0b34c; font-weight: 600; }
+  #trad-panel button.mini { padding: 2px 8px; font-size: 11px; }
+  #trad-panel button:disabled { opacity: .45; cursor: default; }
+  #trad-onglets { display: flex; gap: 4px; padding: 8px 14px 0; background: #1b2030; }
+  #trad-onglets button { border-radius: 8px 8px 0 0; border-bottom: 0; }
+  #trad-onglets button.on { background: #232a3e; color: #e0b34c; font-weight: 600; }
+  #trad-corps { flex: 1; overflow-y: auto; padding: 12px 14px; }
+  #trad-panel .contador { font-size: 12.5px; color: #9aa3bd; margin: 0 0 10px; }
+  #trad-panel .contador b { color: #e0b34c; }
+  .trad-item { background: #1b2030; border: 1px solid #323b56; border-radius: 10px; padding: 10px 12px;
+    margin-bottom: 10px; cursor: pointer; }
+  .trad-item:hover { border-color: #e0b34c; }
+  .trad-item.sel { border-color: #e0b34c; box-shadow: 0 0 0 1px #e0b34c; }
+  .trad-item .t { font-weight: 600; font-size: 13px; }
+  .trad-item .meta { font-size: 11px; color: #9aa3bd; margin-top: 3px; display: flex; gap: 6px; flex-wrap: wrap; }
+  .trad-item .meta .fich { background: #232a3e; border-radius: 999px; padding: 1px 8px; }
+  .trad-item.en-sesion .t::after { content: " ✓ en session"; color: #7d9c5a; font-size: 11px; }
+  .trad-detalle { background: #1b2030; border: 1px solid #e0b34c; border-radius: 10px; padding: 12px; margin-bottom: 12px; }
+  .trad-detalle h3 { margin: 0 0 8px; font-size: 13px; color: #e0b34c; }
+  .trad-detalle pre { background: #12151c; border: 1px solid #323b56; border-radius: 8px; padding: 8px;
+    font: 11.5px/1.5 ui-monospace, monospace; white-space: pre-wrap; word-break: break-word; max-height: 130px; overflow: auto; }
+  .trad-detalle textarea { width: 100%; min-height: 84px; background: #12151c; color: #e8ebf4;
+    border: 1px solid #323b56; border-radius: 8px; padding: 8px; font: 12.5px/1.5 ui-monospace, monospace; box-sizing: border-box; }
+  .trad-detalle .cand { display: flex; gap: 8px; align-items: baseline; padding: 6px 0; border-bottom: 1px dashed #232a3e; }
+  .trad-detalle .cand:last-of-type { border-bottom: 0; }
+  .trad-detalle .cand input { margin: 0; }
+  .trad-detalle .cand .fich { font-size: 11px; color: #9aa3bd; }
+  .trad-detalle .acciones { display: flex; gap: 8px; margin-top: 10px; }
+  #trad-panel table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  #trad-panel td, #trad-panel th { padding: 5px 6px; border-bottom: 1px solid #232a3e; text-align: left; }
+  #trad-panel td.n { text-align: right; color: #9aa3bd; }
+  #trad-panel .ayuda { font-size: 12px; color: #9aa3bd; }
+  #trad-panel .ayuda b { color: #e8ebf4; }
+  .trad-veil { background: rgba(224, 179, 76, .28) !important; outline: 1.5px dashed #e0b34c; outline-offset: 1px; }
+  @media (min-width: 1100px) { body.trad-abierto .layout { margin-right: 400px; } body.trad-abierto .topbar { margin-right: 400px; } }
+  #trad-flotante { position: fixed; right: 12px; bottom: 12px; z-index: 4999;
+    background: #e0b34c; color: #1a1508; border: 0; border-radius: 999px; padding: 10px 16px;
+    font: 600 13px system-ui, sans-serif; cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,.35); }
+  body.trad-abierto #trad-flotante { display: none; }
+  #btn-idioma { display: none; }
+</style>
+</head>
+<body>
+<!--__APP_BODY__-->
+
+<button id="trad-flotante" type="button" onclick="document.body.classList.add('trad-abierto')">🈯 Traduction</button>
+
+<div id="trad-panel">
+  <header>
+    <h1>Trad-taller</h1>
+    <span class="badge" id="trad-badge">FR</span>
+    <button id="trad-toggle" type="button" title="Voir la même page dans l'autre langue (recharge l'outil)">Voir en ES</button>
+    <button type="button" onclick="document.body.classList.remove('trad-abierto')" title="Replier le panneau">✕</button>
+  </header>
+  <div id="trad-onglets">
+    <button type="button" data-tab="cobertura" class="on">Couverture</button>
+    <button type="button" data-tab="sesion">Session</button>
+    <button type="button" data-tab="mapa">Carte</button>
+  </div>
+  <div id="trad-corps"></div>
+</div>
+
+<script>/*__TRAD_DATA__*/</script>
+
+<script>
+/* ============================================================
+   Trad-taller : l'app réelle + voile de couverture + session
+   de propositions → herramientas/trad-aplicar.mjs → dicts.
+   Construit par herramientas/construir.mjs :
+     - marqueur APP_BODY  = corps de index.html (sans scripts)
+     - marqueur TRAD_DATA = reporte + dicts + indice des littéraux
+   ============================================================ */
+(function () {
+  'use strict';
+
+  var VARIANTE = /variante=es/.test(location.search) ? 'es' : 'fr';
+  var LS_IDIOMA = 'idioma-taller-v1';
+  try { localStorage.setItem(LS_IDIOMA, VARIANTE); } catch (e) {}
+  window.I18N_NO_REDIRECT = true;
+  document.getElementById('trad-badge').textContent = VARIANTE.toUpperCase();
+  document.getElementById('trad-badge').className = 'badge' + (VARIANTE === 'es' ? ' es' : '');
+  document.getElementById('trad-toggle').textContent = VARIANTE === 'fr' ? 'Voir en ES' : 'Voir en FR';
+  document.getElementById('trad-toggle').addEventListener('click', function () {
+    location.href = location.pathname + '?variante=' + (VARIANTE === 'fr' ? 'es' : 'fr') + location.hash;
+  });
+
+  var lista = TRAD_DATA.scripts[VARIANTE];
+  lista.forEach(function (p) {
+    if (VARIANTE === 'fr' && p === 'js/data/fr-guia.js') return;
+    var s = document.createElement('script');
+    if (VARIANTE === 'fr' && p !== 'js/i18n.js' && p !== 'js/idb.js') s.src = '../js/fr/' + p.slice(3);
+    else s.src = '../' + p;
+    s.async = false;
+    document.body.appendChild(s);
+  });
+
+  var LS_SESION = 'trad-taller-sesion-v1';
+  var sesion = {};
+  try { sesion = JSON.parse(localStorage.getItem(LS_SESION) || '{}') || {}; } catch (e) { sesion = {}; }
+  function contarSesion() {
+    var n = 0;
+    Object.keys(sesion).forEach(function (a) { n += Object.keys(sesion[a]).length; });
+    return n;
+  }
+  function guardarSesion() { try { localStorage.setItem(LS_SESION, JSON.stringify(sesion)); } catch (e) {} }
+
+  var RE = /\b(para|porque|entonces|cuando|donde|ahora|despue\u0301s|despu\u00e9s|tambi\u00e9n|pero|sobre|todos|todas|esto|aquel|mismo|nada|alguien|peque\u00f1o|n\u00famero|texto|chiste|chistes|guardado|guardando|guardar|borrar|editar|a\u00f1adir|nuevo|nueva|nuevos|nuevas|buscar|filtro|orden|estado|estados|cancelar|cerrar|abrir|empezar|comenzar|siguiente|anterior|paso|pasos|consejo|consejos|ejercicio|ejercicios|m\u00f3dulo|m\u00f3dulos|sesi\u00f3n|sesiones|semana|a\u00f1o|veces|escribir|escrito|escritos|idea|ideas|bit|bits|responde|responder|respuesta|elige|elijas|elijes|minuto|minutos|d\u00eda|d\u00edas)\b/gi;
+  var ZONAS = ['#view', '.topbar', '#sidebar', '#search-panel', '.footer', '#toast', '#timer-widget'];
+
+  function normar(s) { return s.replace(/\s+/g, ' ').trim().toLowerCase(); }
+
+  var items = [];
+  var sel = -1;
+
+  function escanear() {
+    document.querySelectorAll('.trad-veil').forEach(function (el) { el.classList.remove('trad-veil'); });
+    items = [];
+    var vistos = {};
+    ZONAS.forEach(function (selZona) {
+      var raiz = document.querySelector(selZona);
+      if (!raiz) return;
+      var walker = document.createTreeWalker(raiz, NodeFilter.SHOW_TEXT, null, false);
+      var nodo;
+      while ((nodo = walker.nextNode())) {
+        var p = nodo.parentElement;
+        if (!p || /^(SCRIPT|STYLE|NOSCRIPT|TEXTAREA)$/.test(p.tagName)) continue;
+        var m = nodo.nodeValue.match(RE);
+        if (!m) continue;
+        var texto = normar(nodo.nodeValue);
+        if (!texto || vistos[texto]) continue;
+        vistos[texto] = 1;
+        p.classList.add('trad-veil');
+        items.push({ texto: texto, el: p, candidatos: buscarCandidatos(texto) });
+      }
+    });
+    items.sort(function (a, b) { return a.texto.length - b.texto.length; });
+    sel = -1;
+    render();
+  }
+
+  function buscarCandidatos(texto) {
+    var outs = [];
+    for (var i = 0; i < TRAD_DATA.indice.length && outs.length < 5; i++) {
+      var e = TRAD_DATA.indice[i];
+      if (e.t.indexOf(texto) !== -1) outs.push(e);
+    }
+    return outs;
+  }
+
+  var TAB = 'cobertura';
+  var corps = document.getElementById('trad-corps');
+
+  function render() {
+    if (TAB === 'cobertura') renderCobertura();
+    else if (TAB === 'sesion') renderSesion();
+    else renderMapa();
+  }
+
+  function renderCobertura() {
+    var html = '<p class="contador"><b>' + items.length + '</b> fragment(s) espagnol(s) visible(s) sur cette page · <b>' + contarSesion() + '</b> proposition(s) en session</p>';
+    if (!items.length) html += '<p class="ayuda">Rien à signaler ici : navigue dans l\u2019app (menu à gauche), les fragments encore espagnols s\u2019afficheront et seront surlignés dans la page.</p>';
+    items.forEach(function (it, i) {
+      var enSesion = it.candidatos.some(function (c) { return sesion[c.a] && sesion[c.a][c.r]; });
+      html += '<div class="trad-item' + (i === sel ? ' sel' : '') + (enSesion ? ' en-sesion' : '') + '" data-i="' + i + '">' +
+        '<div class="t">' + esc(it.texto.slice(0, 110)) + '</div>' +
+        '<div class="meta">' + (it.candidatos.length ? it.candidatos.slice(0, 3).map(function (c) { return '<span class="fich">' + esc(c.a) + '</span>'; }).join('') : '<span class="fich">sans candidat (construit en runtime ?)</span>') + '</div></div>';
+    });
+    corps.innerHTML = html;
+    corps.querySelectorAll('.trad-item').forEach(function (el) {
+      el.addEventListener('click', function () { abrirDetalle(parseInt(el.getAttribute('data-i'), 10)); });
+    });
+  }
+
+  function abrirDetalle(i) {
+    var it = items[i];
+    if (!it) return;
+    sel = i;
+    if (it.el && it.el.scrollIntoView) it.el.scrollIntoView({ block: 'center' });
+    var html = '<div class="trad-detalle"><h3>Fragment visible</h3><pre>' + esc(it.texto) + '</pre>';
+    if (it.candidatos.length) {
+      html += '<h3>Littéral(s) source possible(s)</h3>';
+      it.candidatos.forEach(function (c, j) {
+        var existente = TRAD_DATA.dicts[c.a] && TRAD_DATA.dicts[c.a].chunks[c.r];
+        var enSesion = sesion[c.a] && sesion[c.a][c.r];
+        html += '<div class="cand"><input type="radio" name="cand" value="' + j + '"' + (j === 0 ? ' checked' : '') + '>' +
+          '<div><div class="fich">' + esc(c.a) + (existente ? ' · dict : déjà traduit' : '') + (enSesion ? ' · ✓ en session' : '') + '</div>' +
+          '<pre>' + esc(c.r.length > 300 ? c.r.slice(0, 300) + '…' : c.r) + '</pre></div></div>';
+      });
+      html += '<div class="acciones"><button type="button" class="prim" id="trad-editar">Traduire ce littéral</button></div>';
+    } else {
+      html += '<p class="ayuda">Aucun littéral source ne contient ce texte : chaîne construite en runtime. Cherche-la à la main dans le dict du fichier concerné (onglet Carte pour trouver le fichier).</p>';
+    }
+    html += '<div class="acciones"><button type="button" id="trad-volver">← Retour à la liste</button></div></div>';
+    corps.innerHTML = html;
+    var volver = document.getElementById('trad-volver');
+    if (volver) volver.addEventListener('click', render);
+    var editar = document.getElementById('trad-editar');
+    if (editar) editar.addEventListener('click', function () {
+      var chk = corps.querySelector('input[name="cand"]:checked');
+      var j = parseInt(chk ? chk.value : '0', 10);
+      editarLiteral(it, it.candidatos[j]);
+    });
+  }
+
+  function editarLiteral(it, c) {
+    var existente = (TRAD_DATA.dicts[c.a] && TRAD_DATA.dicts[c.a].chunks[c.r]) || (sesion[c.a] && sesion[c.a][c.r]) || '';
+    var html = '<div class="trad-detalle"><h3>' + esc(c.a) + '</h3>' +
+      '<h3>ES (littéral exact du source)</h3><pre>' + esc(c.r) + '</pre>' +
+      '<h3>FR (traduction proposée)</h3>' +
+      '<textarea id="trad-fr">' + esc(existente || c.r) + '</textarea>' +
+      '<p class="ayuda">Apostrophe typographique \u2019 uniquement · garde le balisage HTML tel quel · traduit seulement le texte.</p>' +
+      '<div class="acciones"><button type="button" class="prim" id="trad-guardar">Ajouter à la session</button>' +
+      '<button type="button" id="trad-cancel">Annuler</button></div></div>';
+    corps.innerHTML = html;
+    var ta = document.getElementById('trad-fr');
+    ta.focus();
+    document.getElementById('trad-cancel').addEventListener('click', function () { abrirDetalle(items.indexOf(it)); });
+    document.getElementById('trad-guardar').addEventListener('click', function () {
+      var fr = ta.value;
+      if (!fr.trim() || fr === c.r) { alert('Traduction vide ou identique à l\u2019ES.'); return; }
+      if (fr.indexOf("'") !== -1) { alert('Apostrophe droite interdite : utilise l\u2019apostrophe typographique \u2019.'); return; }
+      if (!sesion[c.a]) sesion[c.a] = {};
+      sesion[c.a][c.r] = fr;
+      guardarSesion();
+      render();
+    });
+  }
+
+  function renderSesion() {
+    var archivos = Object.keys(sesion);
+    var html = '<p class="contador"><b>' + contarSesion() + '</b> proposition(s) · session gardée dans ce navigateur</p>';
+    if (!archivos.length) html += '<p class="ayuda">Session vide : onglet Couverture → clic sur un fragment → « Traduire ce littéral » → « Ajouter à la session ».</p>';
+    archivos.forEach(function (a) {
+      var claves = Object.keys(sesion[a]);
+      html += '<div class="trad-item"><div class="t">' + esc(a) + '</div><div class="meta"><span class="fich">' + claves.length + ' proposition(s)</span></div></div>';
+    });
+    if (archivos.length) {
+      html += '<div class="acciones" style="margin-top:12px"><button type="button" class="prim" id="trad-export">Exporter la session (.json)</button>' +
+        '<button type="button" id="trad-vidar">Vider</button></div>' +
+        '<p class="ayuda" style="margin-top:10px">Puis dans le repo :<br><b>node herramientas/trad-aplicar.mjs sesion-trad.json --generar</b><br>(valide, fusionne dans les dicts, régénère js/fr).</p>';
+    }
+    corps.innerHTML = html;
+    var ex = document.getElementById('trad-export');
+    if (ex) ex.addEventListener('click', exportar);
+    var vd = document.getElementById('trad-vidar');
+    if (vd) vd.addEventListener('click', function () {
+      if (confirm('Vider toute la session (' + contarSesion() + ' propositions) ?')) { sesion = {}; guardarSesion(); render(); }
+    });
+  }
+
+  function exportar() {
+    var propuestas = [];
+    Object.keys(sesion).forEach(function (a) {
+      Object.keys(sesion[a]).forEach(function (es) { propuestas.push({ archivo: a, es: es, fr: sesion[a][es] }); });
+    });
+    var data = { herramienta: 'trad-taller', version: 1, fecha: new Date().toISOString(), variante: VARIANTE, propuestas: propuestas };
+    var blob = new Blob([JSON.stringify(data, null, 1)], { type: 'application/json' });
+    var aEl = document.createElement('a');
+    aEl.href = URL.createObjectURL(blob);
+    aEl.download = 'sesion-trad.json';
+    aEl.click();
+    setTimeout(function () { URL.revokeObjectURL(aEl.href); }, 2000);
+  }
+
+  function renderMapa() {
+    var filas = Object.keys(TRAD_DATA.reporte).map(function (k) { return [k, TRAD_DATA.reporte[k].restos || 0]; })
+      .sort(function (a, b) { return b[1] - a[1]; });
+    var html = '<p class="ayuda"><b>Carte de couverture</b> — restos espagnols détectés par <b>generar-fr.mjs</b> (analyse statique, mise à jour à chaque génération). Le voile de l\u2019onglet Couverture, lui, montre ce qui s\u2019affiche vraiment à l\u2019écran.</p><table><thead><tr><th>Fichier</th><th class="n">Restos</th></tr></thead><tbody>';
+    filas.forEach(function (f) { html += '<tr><td>' + esc(f[0]) + '</td><td class="n">' + f[1] + '</td></tr>'; });
+    html += '</tbody></table>';
+    corps.innerHTML = html;
+  }
+
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+  document.querySelectorAll('#trad-onglets button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      document.querySelectorAll('#trad-onglets button').forEach(function (x) { x.classList.remove('on'); });
+      b.classList.add('on');
+      TAB = b.getAttribute('data-tab');
+      render();
+    });
+  });
+  window.addEventListener('hashchange', function () { setTimeout(escanear, 60); });
+  document.addEventListener('DOMContentLoaded', function () {
+    setTimeout(escanear, 150);
+    if (window.innerWidth >= 1100) document.body.classList.add('trad-abierto');
+  });
+})();
+</script>
+</body>
+</html>
