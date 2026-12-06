@@ -407,7 +407,7 @@
       var t = tipoInfo(a.tipos[i]);
       return '<tr><td>' + (t ? '<strong>' + t.nombre + '</strong>' : '—') + '</td><td>' + UTIL.esc(f) + '</td></tr>';
     }).join('');
-    return '<h2>Structure du texte</h2><table><thead><tr><th style="width:22%">Type</th><th>Phrase</th></tr></thead><tbody>' + filas + '</tbody></table>' +
+    return '<h2>Structure du texte</h2><div class="table-scroll"><table><thead><tr><th style="width:22%">Type</th><th>Phrase</th></tr></thead><tbody>' + filas + '</tbody></table></div>' +
       '<h2>Métriques</h2>' + metricasHTML(m) + '<h2>Diagnostic</h2>' + diagnosticoHTML(m);
   };
 

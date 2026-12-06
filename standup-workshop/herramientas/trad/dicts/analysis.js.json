@@ -10,7 +10,6 @@
   "</select><button type=\"button\" class=\"btn btn-ghost\" id=\"an-importar-edit\">Cargar este texto (reemplaza el actual)</button></div>": "</select><button type=\"button\" class=\"btn btn-ghost\" id=\"an-importar-edit\">Charger ce texte (remplace l’actuel)</button></div>",
   "Densidad baja (< 2 remates/min): material para sets largos o estilo narrativo; para un set corto, sube el número de remates.": "Densité basse (< 2 chutes/min) : matériel pour sets longs ou style narratif ; pour un set court, augmente le nombre de chutes.",
   "<p class=\"muted\">Si el número de frases cambia, revisa las etiquetas: los tipos guardados quedan por posición.</p>": "<p class=\"muted\">Si le nombre de phrases change, revérifie les étiquettes : les types enregistrés restent par position.</p>",
-  "<h2>Estructura del texto</h2><table><thead><tr><th style=\"width:22%\">Tipo</th><th>Frase</th></tr></thead><tbody>": "<h2>Structure du texte</h2><table><thead><tr><th style=\"width:22%\">Type</th><th>Phrase</th></tr></thead><tbody>",
   "<p class=\"muted\">Guarda textos, bits, chistes o ideas en el cuaderno y podrás analizarlos aquí con un clic.</p>": "<p class=\"muted\">Enregistre des textes, bits, blagues ou idées dans le cahier et tu pourras les analyser ici en un clic.</p>",
   "<form id=\"an-nueva\"><input class=\"in\" id=\"an-titulo\" placeholder=\"Título (ej.: Bit del gimnasio — versión 3)\">": "<form id=\"an-nueva\"><input class=\"in\" id=\"an-titulo\" placeholder=\"Titre (ex. : Bit de la salle de sport — version 3)\">",
   "<p class=\"muted\">Aún no hay análisis. El mejor candidato: el texto de un bit que ya funcione (módulo 05).</p>": "<p class=\"muted\">Pas encore d’analyses. Meilleur candidat : le texte d’un bit qui fonctionne déjà (module 05).</p>",
@@ -95,6 +94,7 @@
   "nombre: 'Desvío'": "nombre: 'Détour'",
   "nombre: 'Remate'": "nombre: 'Chute'",
   "nombre: 'Pausa'": "nombre: 'Pause'",
-  "nombre: 'Chuta emocional'": "nombre: 'Chute émotionnelle'"
+  "nombre: 'Chuta emocional'": "nombre: 'Chute émotionnelle'",
+  "'<h2>Estructura del texto</h2><div class=\"table-scroll\"><table><thead><tr><th style=\"width:22%\">Tipo</th><th>Frase</th></tr></thead><tbody>' + filas + '</tbody></table></div>'": "'<h2>Structure du texte</h2><div class=\"table-scroll\"><table><thead><tr><th style=\"width:22%\">Type</th><th>Phrase</th></tr></thead><tbody>' + filas + '</tbody></table></div>'"
  }
 }

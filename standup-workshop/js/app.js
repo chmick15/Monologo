@@ -1024,6 +1024,7 @@
         }
       }
       if (e.key === 'Escape' && !panel.hidden) { panel.hidden = true; }
+      if (e.key === 'Escape') closeSidebar();
     });
     input.addEventListener('keydown', function (e) {
       if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
