@@ -39,6 +39,8 @@ check('T105-09', 'trad-revisor.html accepte toujours la révision ES et exporte 
 /* E. M5: construction et syntaxe */
 check('T105-10', 'script du panneau (source) sans erreur de syntaxe', (function () { try { new Function(scriptDe(src)); return true; } catch (e) { return false; } })());
 check('T105-11', 'trad-taller.html régénéré : flux guidé, sans Carte ni progression', built.indexOf('trad-etape') !== -1 && built.indexOf('Flux en 3 \u00e9tapes') !== -1 && built.indexOf('renderMapa') === -1 && built.indexOf('LS_PAGINAS') === -1);
+check('T105-13', 'onglet Aide ouvert d’office à la première visite', src.indexOf('data-tab="aide"') !== -1 && src.indexOf("if (!localStorage.getItem(LS_VU)) TAB = 'aide'") !== -1 && src.indexOf('aide-go') !== -1);
+check('T105-14', 'l’aide énonce l’objectif et le geste (fragment surligné, enregistrer, exporter)', src.indexOf('tout le contenu de l’application avec vos propres mots') !== -1 && src.indexOf('surlignés en jaune') !== -1 && src.indexOf('exportez régulièrement') !== -1);
 check('T105-12', 'README herramientas : flux en 3 étapes + une commande par étape', readme.indexOf('Flux de reformulaci\u00f3n') !== -1 && readme.indexOf('trad-revisar.mjs') !== -1 && readme.indexOf('trad-aplicar.mjs') !== -1);
 
 console.log('\nTurno 105: ' + ok + ' OK, ' + fail + ' fallos');
