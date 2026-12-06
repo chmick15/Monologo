@@ -601,7 +601,7 @@
   }
   function anclajeImportado(txtIns, pares) {
     var ps = String(txtIns || '').split(/\n\s*\n/).map(function (x) { return x.trim(); }).filter(Boolean);
-    var mapa = { setup: 'Préparation', actout: 'Acting', pausa: 'Note scénique' };
+    var mapa = { setup: 'Préparation', actout: 'Acting', pausa: 'Note de scène' };
     return ps.map(function (pp, i) {
       var np = normParrafo(pp);
       var rol = '';
@@ -1021,7 +1021,7 @@
           if (c.premisa) partes.push({ txt: c.premisa, rol: 'Prémisse' });
           if (c.setup || c.punchline) partes.push({ txt: [c.setup, c.punchline].filter(Boolean).join('\n'), rol: c.punchline ? 'Chute' : 'Préparation' });
           if (c.tags) partes.push({ txt: 'Tag : ' + c.tags, rol: 'Tag' });
-          if (c.notas) partes.push({ txt: c.notas, rol: 'Note scénique' });
+          if (c.notas) partes.push({ txt: c.notas, rol: 'Note de scène' });
           var t = STORE.addTexto({
             titulo: c.premisa ? c.premisa.slice(0, 60) : 'Blague',
             contenido: partes.map(function (p) { return p.txt; }).join('\n\n'),
@@ -2119,7 +2119,7 @@
     if (window.EXPORTER) window.EXPORTER.mount(actions, { type: 'cuaderno-seccion', titulo: 'Mes textes' });
   };
 
-  var ROLES = ['', 'Préparation', 'Chute', 'Acting', 'Note scénique', 'Observation', 'Contexte', 'Prémisse', 'Setup', 'Détour', 'Tag', 'Act-out', 'Pause', 'Callback', 'Chute émotionnelle'];
+  var ROLES = ['', 'Préparation', 'Chute', 'Acting', 'Note de scène', 'Observation', 'Contexte', 'Prémisse', 'Setup', 'Détour', 'Tag', 'Act-out', 'Pause', 'Callback', 'Chute émotionnelle'];
 
   function parrafosDe(txt) {
     var ps = String(txt || '').split(/\n\s*\n/).map(function (s) { return s.trim(); }).filter(Boolean);
@@ -2281,7 +2281,7 @@
 
   function rolColor(rol) {
     if (!rol || !window.ANALYSIS) return '';
-    var key = { 'Préparation': 'setup', 'Acting': 'actout', 'Note scénique': 'pausa' }[rol];
+    var key = { 'Préparation': 'setup', 'Acting': 'actout', 'Note de scène': 'pausa' }[rol];
     var tp = window.ANALYSIS.TIPOS.filter(function (x) { return key ? x.key === key : x.nombre === rol; })[0];
     return tp ? tp.color : '';
   }
@@ -2321,8 +2321,8 @@
     if (!ps.length) return '<p class="muted">Écris le contenu et tu verras ici sa composition, paragraphe par paragraphe : choisis la pastille de chacun dans son déroulant.</p>';
     return '<div class="comp-texto">' + ps.map(function (pp, i) {
       var rol = est[i] || '';
-      var clsChip = rol === 'Chute' ? ' comp-remate' : rol === 'Acting' ? ' comp-acting' : rol === 'Note scénique' ? ' comp-nota' : rol ? ' comp-prep' : ' comp-nada';
-      var clsP = rol === 'Chute' ? ' comp-p-remate' : rol === 'Acting' ? ' comp-p-acting' : rol === 'Note scénique' ? ' comp-p-nota' : '';
+      var clsChip = rol === 'Chute' ? ' comp-remate' : rol === 'Acting' ? ' comp-acting' : rol === 'Note de scène' ? ' comp-nota' : rol ? ' comp-prep' : ' comp-nada';
+      var clsP = rol === 'Chute' ? ' comp-p-remate' : rol === 'Acting' ? ' comp-p-acting' : rol === 'Note de scène' ? ' comp-p-nota' : '';
       var col = rolColor(rol);
       var chipSt = col ? ' style="background:' + col + '"' : '';
       var pSt = col ? ' style="border-left-color:' + col + '"' : '';
@@ -2565,7 +2565,7 @@
           var key = b.getAttribute('data-anpick');
           var t2 = window.ANALYSIS ? window.ANALYSIS.TIPOS.filter(function (x) { return x.key === key; })[0] : null;
           if (!t2) return;
-          var rolNombre = { setup: 'Préparation', actout: 'Acting', pausa: 'Note scénique' }[key] || t2.nombre;
+          var rolNombre = { setup: 'Préparation', actout: 'Acting', pausa: 'Note de scène' }[key] || t2.nombre;
           var t2 = textoVivo();
           if (!t2) return;
           var est = rolesPorParrafo(t2);

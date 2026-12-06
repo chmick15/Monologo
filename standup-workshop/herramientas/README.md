@@ -124,7 +124,7 @@ Flujo en 4 pasos, todo trazado (Turno 99):
 node verify-t99.js                       # 14 comprobaciones del flujo de revisión
 node verify-t100.js                      # 12 comprobaciones del seguimiento P1
 node verify-t101.js                      # 10 comprobaciones del contexto de edición
-node herramientas/trad-coherencia.mjs    # informe de coherencia terminológica
+node herramientas/trad-coherencia.mjs    # informe de coherencia terminológica (0 divergencias desde el Turno 102)
 node verify-t80.js                       # 21 comprobaciones del flujo base
 node verify-t81.js                       # 22 comprobaciones de la ampliación (campos, biblio, resultados, glosario)
 node test-carga.node.js && node test-store.node.js

@@ -101,8 +101,8 @@
       var fields = [
         ['Comment je veux qu’on me voie', 'comoMeVen'], ['Comment je suis vraiment', 'comoSoy'],
         ['Ce que je veux dominer', 'quieroDominar'], ['Ce qui m’est difficile à reconnaître', 'meCuesta'],
-        ['Ce que je critique chez les autres (et que je fais)', 'critico'], ['Sur quoi je me sens supérieur', 'superior'],
-        ['De quoi je me sens incertain', 'inseguro'], ['Contradiction centrale', 'contradiccionCentral'],
+        ['Ce que je critique chez les autres (et que je fais)', 'critico'], ['De quoi je me sens supérieur', 'superior'],
+        ['De quoi je me sens peu sûr', 'inseguro'], ['Contradiction centrale', 'contradiccionCentral'],
         ['Défaut comme superpouvoir', 'defectoSuperpoder'], ['Attitude dominante', 'actitud']
       ];
       html += '<table><tbody>' + fields.map(function (f) {
@@ -319,7 +319,7 @@
         var rol = estS[i] || '';
         var cuerpo = rol === 'Chute' ? '<strong>' + UTIL.esc(pp) + '</strong>'
           : rol === 'Acting' ? '<em>' + UTIL.esc(pp) + '</em>'
-          : rol === 'Note de sc\u00e9nique' ? '<span class="p-nota-esc">' + UTIL.esc(pp) + '</span>'
+          : rol === 'Note de scène' ? '<span class="p-nota-esc">' + UTIL.esc(pp) + '</span>'
           : UTIL.esc(pp);
         return '<p class="p-parrafo">' + (rol ? '<span class="p-chip">' + UTIL.esc(rol) + '</span> ' : '') + cuerpo + '</p>';
       }).join('') + '</div>';
