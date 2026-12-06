@@ -24,7 +24,7 @@ check('T99-04', 'export sesion-revision.json + guardia de balizamiento', src.ind
 check('T99-05', 'suivi del flujo en la pestaña Session (4 pasos)', src.indexOf('Suivi du flux de révision') !== -1 && src.indexOf('Orthographe ES vérifiée') !== -1);
 
 /* B. M2: import de la sesión corregida */
-check('T99-06', 'import de la sesión corregida → estado verificado', src.indexOf('function importarCorregida(texto)') !== -1 && src.indexOf('révision(s) marquée(s)') !== -1);
+check('T99-06', 'import de la sesión corregida → estado verificado', src.indexOf('function importarCorregida(texto)') !== -1 && src.indexOf('révision(s) rechargée(s)') !== -1);
 
 /* C. M3: trad-revisor */
 check('T99-07', 'abre sesion-revision.json y valida el tipo', rev.indexOf('sesion-revision.json') !== -1 && rev.indexOf('revision-es') !== -1);

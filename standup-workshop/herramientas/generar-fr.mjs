@@ -58,6 +58,15 @@ function aplicarChunks(src, chunks, nombre, esGlobal) {
   return src;
 }
 
+/* Clasificación de un resto: « tech » (identificadores, rutas, ids, claves)
+   o « texto » (español visible real, candidato a traducir). */
+function tipoResto(raw) {
+  const t = raw.trim();
+  if (/^(#\/|data-|nano\.)/.test(t)) return 'tech';
+  if (!t.includes(' ') && /^[a-z0-9_\/-]+$/.test(t)) return 'tech';
+  return 'texto';
+}
+
 function restosEspanol(src) {
   const RE = /\b(para|porque|entonces|cuando|donde|ahora|despue\u0301s|despu\u00e9s|tambi\u00e9n|pero|sobre|todos|todas|esto|aquel|mismo|nada|alguien|peque\u00f1o|n\u00famero|texto|chiste|chistes|guardado|guardando|guardar|borrar|editar|a\u00f1adir|nuevo|nueva|nuevos|nuevas|buscar|filtro|orden|estado|estados|cancelar|cerrar|abrir|empezar|comenzar|siguiente|anterior|paso|pasos|consejo|consejos|ejercicio|ejercicios|m\u00f3dulo|m\u00f3dulos|sesi\u00f3n|sesiones|semana|a\u00f1o|veces|escribir|escrito|escritos|idea|ideas|bit|bits|responde|responder|respuesta|elige|elijas|elijes|minuto|minutos|d\u00eda|d\u00edas)\b/gi;
   const vistos = new Set();
@@ -111,7 +120,10 @@ for (const a of ARCHIVOS) {
   fs.writeFileSync(dest, fr);
   generados++;
   const restos = restosEspanol(fr);
-  reporte[base] = { restos: restos.length, muestras: restos.slice(0, 8) };
+  const texto = restos.filter(r => tipoResto(r) === 'texto');
+  reporte[base] = { restos: restos.length,
+    restosTexto: texto.length, restosTech: restos.length - texto.length,
+    muestras: restos.slice(0, 8), muestrasTexto: texto.slice(0, 8) };
 }
 
 // Página FR: index-fr.html desde index.html (scripts de archivos traducidos → js/fr/).
@@ -126,7 +138,7 @@ if (fs.existsSync(indexSrc)) {
   // fr-guia.js no se carga: las variantes FR de datos ya están traducidas.
   html = html.replace(/[ \t]*<script src="js\/data\/fr-guia\.js"><\/script>\r?\n/, '');
   fs.writeFileSync(path.join(RAIZ, 'index-fr.html'), html);
-  reporte['index-fr.html'] = { restos: 0, muestras: [] };
+  reporte['index-fr.html'] = { restos: 0, restosTexto: 0, restosTech: 0, muestras: [], muestrasTexto: [] };
 }
 
 fs.writeFileSync(path.join(__dirname, 'trad', 'reporte.json'), JSON.stringify(reporte, null, 1));

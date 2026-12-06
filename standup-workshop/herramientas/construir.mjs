@@ -68,7 +68,9 @@ function construirTradTaller() {
     }
   }
 
-  const data = 'window.TRAD_DATA = ' + JSON.stringify({ scripts, reporte, dicts, indice }) + ';';
+  let glosario = {};
+  try { glosario = JSON.parse(fs.readFileSync(path.join(__dirname, 'trad', 'glosario.json'), 'utf8')); } catch (e) {}
+  const data = 'window.TRAD_DATA = ' + JSON.stringify({ scripts, reporte, dicts, indice, glosario }) + ';';
   let out = plantilla.replace('<!--__APP_BODY__-->', () => cuerpo);
   out = out.replace('/*__TRAD_DATA__*/', () => data);
   if (out.includes('<!--__APP_BODY__-->') || out.includes('<script>/*__TRAD_DATA__*/</script>') || !out.includes('window.TRAD_DATA')) {

@@ -45,6 +45,21 @@
   .trad-detalle .estado { font-size: 11.5px; color: #9aa3bd; margin: 8px 0 0; }
   .trad-detalle .estado b { color: #7d9c5a; }
   #trad-importar { display: none; }
+  .glo-chips { display: flex; gap: 6px; flex-wrap: wrap; margin: 6px 0 2px; }
+  .glo-chips .glo { font-size: 11px; border-radius: 999px; padding: 2px 9px; background: #232a3e; color: #9aa3bd; }
+  .glo-chips .glo b { color: #e0b34c; font-weight: 600; }
+  .glo-chips .glo.manque { background: rgba(217,143,143,.15); color: #d98f8f; }
+  .glo-chips .glo.manque b { color: #d98f8f; }
+  .trad-detalle .dif-live { background: #12151c; border: 1px solid #323b56; border-radius: 8px; padding: 8px;
+    font: 12px/1.55 ui-monospace, monospace; white-space: pre-wrap; word-break: break-word; margin-top: 6px; }
+  .dif-live ins { color: #9fd07c; text-decoration: none; background: rgba(125,156,90,.18); }
+  .dif-live del { color: #d98f8f; text-decoration: line-through; background: rgba(217,143,143,.12); }
+  .trad-detalle .vecinos { margin-top: 10px; }
+  .trad-detalle .vecinos pre { max-height: none; font-size: 11px; }
+  .trad-detalle .vecinos .vec { display: flex; gap: 8px; align-items: baseline; padding: 4px 0; border-bottom: 1px dashed #232a3e; }
+  .trad-detalle .vecinos .vec:last-child { border-bottom: 0; }
+  .trad-detalle .vecinos .vec .fr-ok { color: #7d9c5a; font-size: 10.5px; white-space: nowrap; }
+  .trad-detalle .vecinos .vec .fr-no { color: #d98f8f; font-size: 10.5px; white-space: nowrap; }
   .trad-detalle { background: #1b2030; border: 1px solid #e0b34c; border-radius: 10px; padding: 12px; margin-bottom: 12px; }
   .trad-detalle h3 { margin: 0 0 8px; font-size: 13px; color: #e0b34c; }
   .trad-detalle pre { background: #12151c; border: 1px solid #323b56; border-radius: 8px; padding: 8px;
@@ -195,26 +210,46 @@
   function importarCorregida(texto) {
     var data;
     try { data = JSON.parse(texto); } catch (e) { alert('Fichier JSON invalide.'); return; }
+    if (Array.isArray(data.propuestas)) {
+      var nf = 0;
+      data.propuestas.forEach(function (p) {
+        if (!p.archivo || !p.es || !p.fr) return;
+        if (!sesion[p.archivo]) sesion[p.archivo] = {};
+        sesion[p.archivo][p.es] = p.fr;
+        nf++;
+      });
+      guardarSesion();
+      render();
+      alert(nf + ' proposition(s) FR rechargée(s) dans la session.');
+      return;
+    }
     var lista = data.revisiones;
-    if (!Array.isArray(lista)) { alert('Ce fichier n’est pas une session de révision.'); return; }
+    if (!Array.isArray(lista)) { alert('Ce fichier n’est ni une session FR (propuestas) ni une session de révision (revisiones).'); return; }
+    var corregida = data.tipo === 'revision-es-corregida';
     var n = 0;
     lista.forEach(function (r) {
-      if (!r.archivo || !r.es || !r.esFinal) return;
+      var esNuevo = r.esFinal || r.esNuevo;
+      if (!r.archivo || !r.es || !esNuevo) return;
       if (!rev[r.archivo]) rev[r.archivo] = {};
       var previa = rev[r.archivo][r.es] || {};
-      rev[r.archivo][r.es] = { esNuevo: r.esFinal, nota: previa.nota || r.nota || '',
-        estado: 'verificado', notaCorrector: r.notaCorrector || '' };
+      rev[r.archivo][r.es] = { esNuevo: esNuevo, nota: previa.nota || r.nota || '',
+        estado: corregida || r.verificada ? 'verificado' : 'reformulado', notaCorrector: r.notaCorrector || '' };
       n++;
     });
     guardarRev();
     render();
-    alert(n + ' révision(s) marquée(s) « orthographe vérifiée ».');
+    alert(n + ' révision(s) rechargée(s)' + (corregida ? ' « orthographe vérifiée »' : '') + '.');
   }
 
   var RE = /\b(para|porque|entonces|cuando|donde|ahora|despue\u0301s|despu\u00e9s|tambi\u00e9n|pero|sobre|todos|todas|esto|aquel|mismo|nada|alguien|peque\u00f1o|n\u00famero|texto|chiste|chistes|guardado|guardando|guardar|borrar|editar|a\u00f1adir|nuevo|nueva|nuevos|nuevas|buscar|filtro|orden|estado|estados|cancelar|cerrar|abrir|empezar|comenzar|siguiente|anterior|paso|pasos|consejo|consejos|ejercicio|ejercicios|m\u00f3dulo|m\u00f3dulos|sesi\u00f3n|sesiones|semana|a\u00f1o|veces|escribir|escrito|escritos|idea|ideas|bit|bits|responde|responder|respuesta|elige|elijas|elijes|minuto|minutos|d\u00eda|d\u00edas)\b/gi;
   var ZONAS = ['#view', '.topbar', '#sidebar', '#search-panel', '.footer', '#toast', '#timer-widget'];
 
   function normar(s) { return s.replace(/\s+/g, ' ').trim().toLowerCase(); }
+
+  var LS_PAGINAS = 'trad-taller-paginas-v1';
+  var paginas = {};
+  try { paginas = JSON.parse(localStorage.getItem(LS_PAGINAS) || '{}') || {}; } catch (e) { paginas = {}; }
+  function guardarPaginas() { try { localStorage.setItem(LS_PAGINAS, JSON.stringify(paginas)); } catch (e) {} }
 
   var items = [];
   var sel = -1;
@@ -241,6 +276,12 @@
       }
     });
     items.sort(function (a, b) { return a.texto.length - b.texto.length; });
+    var ruta = location.hash || '(accueil)';
+    var p = paginas[ruta] = paginas[ruta] || { vus: 0, frFaits: 0, revFaits: 0 };
+    p.vus = Math.max(p.vus, items.length);
+    p.frFaits = items.filter(function (it) { return it.candidatos.some(function (c) { return sesion[c.a] && sesion[c.a][c.r]; }); }).length;
+    p.revFaits = items.filter(function (it) { return estadoRevDe(it); }).length;
+    guardarPaginas();
     sel = -1;
     render();
   }
@@ -265,6 +306,8 @@
 
   function renderCobertura() {
     var html = '<p class="contador">Mode <b>' + (MODO === 'rev-es' ? 'Révision ES' : 'Traduction FR') + '</b> · <b>' + items.length + '</b> fragment(s) espagnol(s) visible(s) sur cette page';
+    var p = paginas[location.hash || '(accueil)'];
+    if (p) html += ' · sur cette page : <b>' + (MODO === 'trad' ? p.frFaits : p.revFaits) + '</b>/' + p.vus + ' déjà traité(s)';
     if (MODO === 'trad') html += ' · <b>' + contarSesion() + '</b> proposition(s) FR en session';
     else html += ' · <b>' + contarRev() + '</b> révision(s) ES (<b>' + contarRev('verificado') + '</b> orthographe vérifiée)';
     html += '</p>';
@@ -321,6 +364,8 @@
     var etiquetaEstado = r ? (r.estado === 'verificado' ? '<b>orthographe vérifiée</b> ✓✓' : 'reformulé ✓') : 'à reformuler';
     var html = '<div class="trad-detalle"><h3>' + esc(c.a) + '</h3>' +
       '<h3>ES original (littéral exact du source)</h3><pre>' + esc(c.r) + '</pre>' +
+      chipsGlosario(c.r) +
+      bloqueVecinos(c) +
       '<h3>Ta reformulation (tes mots, même sens)</h3>' +
       '<textarea id="rev-es">' + esc(r ? r.esNuevo : c.r) + '</textarea>' +
       '<h3>Note pour toi (contexte, intention)</h3>' +
@@ -362,16 +407,30 @@
 
   function editarLiteral(it, c) {
     var existente = (TRAD_DATA.dicts[c.a] && TRAD_DATA.dicts[c.a].chunks[c.r]) || (sesion[c.a] && sesion[c.a][c.r]) || '';
+    var base = existente || c.r;
     var html = '<div class="trad-detalle"><h3>' + esc(c.a) + '</h3>' +
       '<h3>ES (littéral exact du source)</h3><pre>' + esc(c.r) + '</pre>' +
+      chipsGlosario(c.r) +
       '<h3>FR (traduction proposée)</h3>' +
-      '<textarea id="trad-fr">' + esc(existente || c.r) + '</textarea>' +
+      '<textarea id="trad-fr">' + esc(base) + '</textarea>' +
+      '<div id="trad-fr-manque"></div>' +
+      (existente ? '<h3>Diff avec la FR existante</h3><div class="dif-live" id="trad-fr-dif">' + diffTexto(existente, base) + '</div>' : '') +
       '<p class="ayuda">Apostrophe typographique \u2019 uniquement · garde le balisage HTML tel quel · traduit seulement le texte.</p>' +
+      bloqueVecinos(c) +
       '<div class="acciones"><button type="button" class="prim" id="trad-guardar">Ajouter à la session</button>' +
       '<button type="button" id="trad-cancel">Annuler</button></div></div>';
     corps.innerHTML = html;
     var ta = document.getElementById('trad-fr');
     ta.focus();
+    function refresca() {
+      var fr = ta.value;
+      var manque = document.getElementById('trad-fr-manque');
+      if (manque) manque.innerHTML = chipsManque(c.r, fr);
+      var dif = document.getElementById('trad-fr-dif');
+      if (dif && existente) dif.innerHTML = fr === existente ? 'Identique à la FR existante.' : diffTexto(existente, fr);
+    }
+    ta.addEventListener('input', refresca);
+    refresca();
     document.getElementById('trad-cancel').addEventListener('click', function () { abrirDetalle(items.indexOf(it)); });
     document.getElementById('trad-guardar').addEventListener('click', function () {
       var fr = ta.value;
@@ -394,11 +453,20 @@
       '<tr><td>4. Appliqué à l’app</td><td class="n">scripts trad-revisar / trad-aplicar</td></tr>' +
       '</tbody></table></div>';
     html += '<div class="acciones" style="margin-top:12px"><button type="button" class="prim" id="rev-export">Exporter la révision ES (.json)</button>' +
-      '<button type="button" id="rev-importar-btn">Charger la session corrigée</button>' +
+      '<button type="button" id="rev-importar-btn">Charger une session (.json)</button>' +
       '<input type="file" id="trad-importar" accept=".json,application/json"></div>' +
       '<p class="ayuda" style="margin-top:6px">1. Exporte <b>sesion-revision.json</b> → ouvre-le dans <b>herramientas/trad-revisor.html</b> (la personne corrige l’orthographe et exporte la session corrigée).<br>' +
-      '2. Recharge ici la session corrigée → les révisions passent en « orthographe vérifiée ».<br>' +
+      '2. Recharge ici la session corrigée → les révisions passent en « orthographe vérifiée ». Le même bouton recharge aussi une session FR (propuestas) ou une révision non corrigée — exporte régulièrement pour ne rien perdre.<br>' +
       '3. Dans le repo : <b>node herramientas/trad-revisar.mjs sesion-revision-corregida.json --generar</b> (remplace l’ES dans les sources, re-clé les dicts, régénère js/fr + trad-taller.html).</p>';
+    var rutas = Object.keys(paginas);
+    if (rutas.length) {
+      html += '<div class="trad-item" style="margin-top:12px"><div class="t">Progression par page</div><table><thead><tr><th>Page</th><th class="n">Frag.</th><th class="n">FR</th><th class="n">Rév.</th></tr></thead><tbody>';
+      rutas.sort(function (a, b) { return paginas[b].vus - paginas[a].vus; }).forEach(function (r2) {
+        var pg = paginas[r2];
+        html += '<tr><td>' + esc(r2) + '</td><td class="n">' + pg.vus + '</td><td class="n">' + pg.frFaits + '</td><td class="n">' + pg.revFaits + '</td></tr>';
+      });
+      html += '</tbody></table><div class="acciones" style="margin-top:8px"><button type="button" id="pag-vidar" class="mini">Réinitialiser la progression</button></div></div>';
+    }
     html += '<div class="trad-item" style="margin-top:12px"><div class="t">Propositions FR (Traduction)</div><div class="meta"><span class="fich">' + contarSesion() + ' proposition(s)</span></div></div>';
     archivos.forEach(function (a) {
       var claves = Object.keys(sesion[a]);
@@ -418,6 +486,10 @@
     });
     var rex = document.getElementById('rev-export');
     if (rex) rex.addEventListener('click', exportarRevision);
+    var pv = document.getElementById('pag-vidar');
+    if (pv) pv.addEventListener('click', function () {
+      if (confirm('Réinitialiser la progression par page ?')) { paginas = {}; guardarPaginas(); render(); }
+    });
     var rim = document.getElementById('rev-importar-btn');
     var rin = document.getElementById('trad-importar');
     if (rim && rin) {
@@ -447,15 +519,90 @@
   }
 
   function renderMapa() {
-    var filas = Object.keys(TRAD_DATA.reporte).map(function (k) { return [k, TRAD_DATA.reporte[k].restos || 0]; })
-      .sort(function (a, b) { return b[1] - a[1]; });
-    var html = '<p class="ayuda"><b>Carte de couverture</b> — restos espagnols détectés par <b>generar-fr.mjs</b> (analyse statique, mise à jour à chaque génération). Le voile de l\u2019onglet Couverture, lui, montre ce qui s\u2019affiche vraiment à l\u2019écran.</p><table><thead><tr><th>Fichier</th><th class="n">Restos</th></tr></thead><tbody>';
-    filas.forEach(function (f) { html += '<tr><td>' + esc(f[0]) + '</td><td class="n">' + f[1] + '</td></tr>'; });
+    var filas = Object.keys(TRAD_DATA.reporte).map(function (k) {
+      var r = TRAD_DATA.reporte[k] || {};
+      return [k, r.restosTexto !== undefined ? r.restosTexto : (r.restos || 0), r.restosTech !== undefined ? r.restosTech : null];
+    }).sort(function (a, b) { return b[1] - a[1]; });
+    var totT = 0, totC = 0;
+    filas.forEach(function (f) { totT += f[1]; if (f[2] !== null) totC += f[2]; });
+    var html = '<p class="ayuda"><b>Carte de couverture</b> — restos espagnols détectés par <b>generar-fr.mjs</b> (analyse statique). <b>Texte</b> = espagnol visible réel à traduire · <b>Tech</b> = identifiants, routes, ids (pas à traduire). Le voile de l\u2019onglet Couverture, lui, montre ce qui s\u2019affiche vraiment à l\u2019écran.</p>' +
+      '<p class="contador">Total : <b>' + totT + '</b> restos texte · <b>' + totC + '</b> tech</p>' +
+      '<table><thead><tr><th>Fichier</th><th class="n">Texte</th><th class="n">Tech</th></tr></thead><tbody>';
+    filas.forEach(function (f) { html += '<tr><td>' + esc(f[0]) + '</td><td class="n">' + f[1] + '</td><td class="n">' + (f[2] === null ? '—' : f[2]) + '</td></tr>'; });
     html += '</tbody></table>';
     corps.innerHTML = html;
   }
 
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+  /* ---- Contexte d'édition : glossaire, diff live, voisins ---- */
+  var GLOSARIO = TRAD_DATA.glosario || {};
+  function terminosDe(txt) {
+    var bajos = String(txt).toLowerCase();
+    return Object.keys(GLOSARIO).filter(function (t) {
+      var escT = t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      return new RegExp('(^|[^a-záéíóúñü])' + escT + '([^a-záéíóúñü]|$)', 'i').test(bajos);
+    });
+  }
+  function palabrasDe(s) { return String(s).split(/(\s+)/); }
+  function diffTexto(oldS, newS) {
+    var a = palabrasDe(oldS).filter(function (w) { return /\S/.test(w); });
+    var b = palabrasDe(newS).filter(function (w) { return /\S/.test(w); });
+    if (a.length * b.length > 40000) return esc(newS);
+    var n = a.length, m = b.length, L = [], i, j;
+    for (i = 0; i <= n; i++) { L[i] = []; for (j = 0; j <= m; j++) L[i][j] = 0; }
+    for (i = n - 1; i >= 0; i--) for (j = m - 1; j >= 0; j--)
+      L[i][j] = a[i] === b[j] ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
+    var out = [], x = 0, y = 0;
+    while (x < n && y < m) {
+      if (a[x] === b[y]) { out.push(esc(a[x])); x++; y++; }
+      else if (L[x + 1][y] >= L[x][y + 1]) { out.push('<del>' + esc(a[x]) + '</del>'); x++; }
+      else { out.push('<ins>' + esc(b[y]) + '</ins>'); y++; }
+    }
+    while (x < n) { out.push('<del>' + esc(a[x]) + '</del>'); x++; }
+    while (y < m) { out.push('<ins>' + esc(b[y]) + '</ins>'); y++; }
+    return out.join(' ');
+  }
+  function vecinosDe(c) {
+    var pos = -1;
+    for (var i = 0; i < TRAD_DATA.indice.length; i++) {
+      if (TRAD_DATA.indice[i].a === c.a && TRAD_DATA.indice[i].r === c.r) { pos = i; break; }
+    }
+    if (pos < 0) return [];
+    var out = [];
+    for (var k = Math.max(0, pos - 3); k <= Math.min(TRAD_DATA.indice.length - 1, pos + 3); k++) {
+      if (k !== pos && TRAD_DATA.indice[k].a === c.a) out.push(TRAD_DATA.indice[k]);
+    }
+    return out;
+  }
+  function bloqueVecinos(c) {
+    var vecs = vecinosDe(c);
+    if (!vecs.length) return '';
+    var html = '<div class="vecinos"><h3>Voisins du même fichier (ton, cohérence)</h3>';
+    vecs.forEach(function (v) {
+      var fr = (TRAD_DATA.dicts[v.a] && TRAD_DATA.dicts[v.a][v.r]) || (sesion[v.a] && sesion[v.a][v.r]) || '';
+      html += '<div class="vec"><span class="' + (fr ? 'fr-ok' : 'fr-no') + '">' + (fr ? '✓ FR' : 'ES') + '</span><pre>' + esc(v.r.length > 120 ? v.r.slice(0, 120) + '…' : v.r) + '</pre></div>';
+    });
+    return html + '</div>';
+  }
+  function chipsGlosario(es) {
+    var terms = terminosDe(es);
+    if (!terms.length) return '';
+    return '<div class="glo-chips">' + terms.map(function (t) {
+      return '<span class="glo"><b>' + esc(t) + '</b> → ' + esc(GLOSARIO[t]) + '</span>';
+    }).join('') + '</div>';
+  }
+  function chipsManque(es, fr) {
+    var terms = terminosDe(es).filter(function (t) {
+      var esperado = GLOSARIO[t];
+      if (t === esperado) return false;
+      return String(fr).toLowerCase().indexOf(esperado.toLowerCase()) === -1;
+    });
+    if (!terms.length) return '';
+    return '<div class="glo-chips">' + terms.map(function (t) {
+      return '<span class="glo manque"><b>' + esc(t) + '</b> attendu : ' + esc(GLOSARIO[t]) + '</span>';
+    }).join('') + '</div>';
+  }
 
   document.querySelectorAll('#trad-onglets button').forEach(function (b) {
     b.addEventListener('click', function () {
