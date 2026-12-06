@@ -2292,3 +2292,24 @@ body.grille-8::after {
   border: 2px solid var(--accent); border-radius: 8px;
 }
 .skip-link:focus { left: var(--esp-2); }
+
+/* ================= Turno 97: mobile (tableaux scrollables, topbar, zoom iOS, cibles tactiles) ================= */
+@media (max-width: 640px) {
+  /* topbar respirable: recherche en icone seule, indicateur tronque */
+  #btn-buscar span[data-i18n="ui.buscar"] { display: none; }
+  .save-indicator { max-width: 96px; overflow: hidden; text-overflow: ellipsis; }
+  /* 16px: Safari iOS ne zoome plus au focus des champs */
+  input[type="text"], input[type="search"], input[type="number"], select, textarea { font-size: 16px; }
+  /* cibles tactiles: 40px (5x8) pour les boutons, chips et etoiles elargis */
+  .btn, .btn-sm { min-height: 40px; }
+  .chip { padding: 8px 12px; }
+  .eval-item button { padding: 8px; font-size: 1.2rem; }
+}
+/* encoche iPhone (paysage): topbar sticky et teleprompteur plein ecran */
+.topbar { padding-left: max(1rem, env(safe-area-inset-left)); padding-right: max(1rem, env(safe-area-inset-right)); }
+#ensayo-lectura { padding-top: calc(72px + env(safe-area-inset-top)); }
+#ensayo-lectura .ensayo-barra {
+  padding-top: max(8px, env(safe-area-inset-top));
+  padding-left: max(16px, env(safe-area-inset-left));
+  padding-right: max(16px, env(safe-area-inset-right));
+}
