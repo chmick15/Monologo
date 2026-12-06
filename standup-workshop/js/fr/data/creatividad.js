@@ -594,7 +594,7 @@ window.DATA.creatividad = [
   ejemplo:'Original : « Ma salle de sport me félicite pour ma constance. J’y suis allé quatre fois cette année. »\nMoitié des mots : « Ma salle de sport me félicite d’y aller : quatre fois cette année. »\nAutre coupable : « Ce n’est pas que je manque la salle de sport : c’est que la salle de sport ne me cherche pas. »\nFutur : « Dans dix ans, ma salle de sport m’écrira un diplôme : pour fidélité à distance. »\nRetenue : celle du futur. Elle sonnait comme moi.',
   variantes:['La même idée en registre formel et en registre de bar.','Trois versions, mais seulement avec des questions (aucune phrase déclarative).','Applique les trois règles à la pire blague de ton carnet : ça entraîne mieux.'],
   consejos:['La première version ment : ce n’est pas « ta voix », c’est ton premier brouillon.','Si la troisième version te surprend, c’est la bonne : la surprise propre est le meilleur thermomètre.'],
-  criterios:['Chaque règle a-t-elle été appliquée entière et séparément ?','¿Elegiste una versión ganadora y anotaste por qué?'],
+  criterios:['Chaque règle a-t-elle été appliquée entière et séparément ?','As-tu choisi une version gagnante et noté pourquoi ?'],
   fields:[{key:'versiones',label:'Original + les trois reformulations',ph:'',tall:true},{key:'elegida',label:'La marquée et pourquoi',ph:'',tall:true}] },
 
 { id:'c65', titulo:'Le radar des dix minutes', cat:'Vie quotidienne', nivel:'Débutant', duracion:'10 min/jour',

@@ -100,8 +100,7 @@
   "Valora cada afirmación del 1 (nada) al 5 (totalmente). Solo es una brújula, no una nota.": "Évalue chaque affirmation de 1 (pas du tout) à 5 (totalement). Ce n’est qu’une boussole, pas une note.",
   "<section class=\"section siguiente\"><h3>Conclusión y siguientes pasos</h3><div class=\"section-body\">": "<section class=\"section siguiente\"><h3>Conclusion et prochaines étapes</h3><div class=\"section-body\">",
   "Sesión — ": "Séance — ",
-  "<header class=\"page-head\"><p class=\"page-kicker\">Fuentes</p><h2>Bibliografía y transparencia pedagógica</h2>": "<header class=\"page-head\"><p class=\"page-kicker\">Sources</p><h2>Bibliografía y transparencia pedagógica</h2>",
-  "Bibliografía y transparencia pedagógica": "Bibliographie et transparence pédagogique",
+  "<header class=\"page-head\"><p class=\"page-kicker\">Fuentes</p><h2>Bibliografía y transparencia pedagógica</h2>": "<header class=\"page-head\"><p class=\"page-kicker\">Sources</p><h2>Bibliographie et transparence pédagogique</h2>",
   "<p class=\"page-sub\">Qué libros y páginas inspiraron este taller, y qué parte de cada contenido es original.</p></header>": "<p class=\"page-sub\">Quels livres et quelles pages ont inspiré cet atelier, et quelle part de chaque contenu est originale.</p></header>",
   "<section class=\"section\"><h3>Libros de referencia</h3><div class=\"section-body\">": "<section class=\"section\"><h3>Livres de référence</h3><div class=\"section-body\">",
   "<span class=\"muted\"> — inspiró: ": "<span class=\"muted\"> — a inspiré : ",
@@ -127,6 +126,7 @@
   "Bits, persona escénica, estilo y reescritura.": "Personnage scénique, bits, style et réécriture.",
   "Buscador de temas y sujetos": "Recherche de thèmes et de sujets",
   "\\u2705 Módulo validado: todas las lecciones estudiadas. Tu camino y el menú ya muestran el paso con el \\u2705 (haz también sus ejercicios).": "✅ Module validé : toutes les leçons étudiées. Ton parcours et le menu affichent déjà l’étape avec le ✅ (fais aussi ses exercices).",
-  "\\u2713 Módulo estudiado (clic para desmarcar)": "\\u2713 Module étudié (clic pour décocher)"
+  "\\u2713 Módulo estudiado (clic para desmarcar)": "\\u2713 Module étudié (clic pour décocher)",
+  " secciones de teoría · ": " sections de théorie · "
  }
 }

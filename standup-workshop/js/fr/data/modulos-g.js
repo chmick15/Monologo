@@ -215,7 +215,7 @@ window.DATA.modulos.push(
       consigna: `<p>Décide les règles fixes de ton système : où tu places le portable ou qui enregistre, comment tu nommes les fichiers, ce que tu notes avant de monter et ce que tu laisses pour l’écoute. Un protocole décidé aujourd’hui évite le « je ne l’ai pas enregistré » de demain.</p>`,
       fields: [
         { key: 'sistema', label: 'Où et comment j’enregistrerai (téléphone, ami, enregistreur de la salle)', ph: 'Ex. : téléphone sur la table du fond, mode avion, enregistreur natif…', tall: true },
-        { key: 'nombrar', label: 'Comment je nommerai chaque fichier', ph: 'Ej.: 2026-03-14_barsito_set1.m4a', tall: false },
+        { key: 'nombrar', label: 'Comment je nommerai chaque fichier', ph: 'Ex. : 2026-03-14_barsito_set1.m4a', tall: false },
         { key: 'antes', label: 'Ce que je noterai TOUJOURS avant de monter', ph: 'Ex. : date, salle, ordre des pièces, objectif de la soirée…', tall: true },
         { key: 'despues', label: 'Ce que je laisserai pour l’écoute (ne pas analyser la même soirée)', ph: '', tall: true }
       ],

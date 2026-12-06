@@ -52,7 +52,7 @@
         ],
         colisiones: [
           { a: 0, b: 4, texto: 'Mon frère dit qu’on partage tout : lui partage la voiture, moi je partage les dépenses, les assurances et la thérapeute.' },
-          { a: 3, b: 5, texto: 'Soy taxista sin tarifa: me pagan en envoltorios de kebab.' }
+          { a: 3, b: 5, texto: 'Je suis taxi sans compteur : on me paie en emballages de kebab.' }
         ]
       });
       window.location.hash = '#/jokeweb/' + w.id;

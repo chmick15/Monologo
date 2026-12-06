@@ -130,7 +130,7 @@
     card.innerHTML =
       '<div class="ex-head">' +
         '<h4 class="ex-title">' + (ex.titulo || '') + '</h4>' +
-        '<button type="button" class="fav-btn' + (STORE.isFav(ex.id) ? ' on' : '') + '" data-fav aria-pressed="' + (STORE.isFav(ex.id) ? 'true' : 'false') + '" title="Marcar como favorito">' + (STORE.isFav(ex.id) ? '★' : '☆') + '</button>' +
+        '<button type="button" class="fav-btn' + (STORE.isFav(ex.id) ? ' on' : '') + '" data-fav aria-pressed="' + (STORE.isFav(ex.id) ? 'true' : 'false') + '" title="Marquer comme favori">' + (STORE.isFav(ex.id) ? '★' : '☆') + '</button>' +
       '</div>' +
       chips(ex) +
       (ex.objetivo ? '<p class="ex-objetivo"><strong>Objectif :</strong> ' + AL(ex.objetivo) + '</p>' : '') +

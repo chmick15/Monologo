@@ -85,11 +85,11 @@ Angle : l’austérité comme religion que je pratique avec fanatisme... sauf qu
       duracion: '30–45 min',
       consigna: `<p>Écris des listes rapides, sans autocensure et sans chercher à ce qu’elles soient drôles. Écris des <strong>faits concrets</strong>, pas des catégories. Mal : « les discussions avec mon frère ». Bien : « la discussion avec mon frère sur qui a payé le dernier taxi, ouverte depuis 4 ans ».</p>`,
       fields: [
-        { key: 'vergonzosos', label: '10 souvenirs gênants', ph: 'Uno por línea…', tall: true },
-        { key: 'absurdas', label: '10 situations absurdes qui te sont arrivées', ph: 'Uno por línea…', tall: true },
-        { key: 'frustraciones', label: '10 frustrations actuelles', ph: 'Uno por línea…', tall: true },
-        { key: 'habitos', label: '10 hábitos tuyos', ph: 'Uno por línea…', tall: true },
-        { key: 'contradicciones', label: '10 contradictions à toi', ph: 'Uno por línea…', tall: true }
+        { key: 'vergonzosos', label: '10 souvenirs gênants', ph: 'Une par ligne…', tall: true },
+        { key: 'absurdas', label: '10 situations absurdes qui te sont arrivées', ph: 'Une par ligne…', tall: true },
+        { key: 'frustraciones', label: '10 frustrations actuelles', ph: 'Une par ligne…', tall: true },
+        { key: 'habitos', label: '10 habitudes bien à toi', ph: 'Une par ligne…', tall: true },
+        { key: 'contradicciones', label: '10 contradictions à toi', ph: 'Une par ligne…', tall: true }
       ],
       ejemplo: [{ label: 'Exemple (inventé pour ce cours)', text: 'Contradictions :\n1. Je dis que je déteste les chaînes WhatsApp et je les transfère.\n2. Je me présente comme spontané et j’ai le week-end planifié dans des notes.\n3. Je prêche la déconnexion numérique et je rêve que quelqu’un voie mes stories.' }],
       consejos: ['Écris d’abord, pense ensuite. Cet exercice se note en quantité.', 'Si tu bloques, change de décennie : qu’est-ce qui te gênait à 12 ans ?', 'Garde la liste entière, même ce qui te semble faible aujourd’hui : dans un mois tu le verras autrement.'],
@@ -273,7 +273,7 @@ Angle 2 (accusateur) : « Le traducteur automatique ne te traduit pas : il te fa
       duracion: '15–20 min',
       consigna: `<p>Choisis UN sujet générique (le supermarché, les mariages, le travail, ton quartier). Écris huit premisses, une pour chaque attitude de base (haine, ça me paraît bizarre, ça m’agace, ça me fait peur, c’est difficile, c’est stupide, ça me gêne, ça me met mal à l’aise), chacune en une phrase au format « [attitude] + [ce qui m’arrive avec le sujet] ». Ensuite : marque les deux qui sont le plus TES (celles que tu pourrais dire à un dîner sans jouer) et développe l’une d’elles en une blague complète (premisse + préparation + chute).</p>`,
       fields: [
-        { key: 'topico', label: 'El tópico', ph: '' },
+        { key: 'topico', label: 'Le cliché', ph: '' },
         { key: 'ocho', label: 'Les huit premisses (une par attitude)', ph: 'Haine : …\nÇa me paraît bizarre : …\nÇa m’agace : …\nÇa me fait peur : …\nC’est difficile : …\nC’est stupide : …\nÇa me gêne : …\nÇa me met mal à l’aise : …', tall: true },
         { key: 'mias', label: 'Les deux les plus toi (et pourquoi)', ph: '', tall: true },
         { key: 'chiste', label: 'La blague développée à partir de l’une d’elles', ph: '', tall: true }
