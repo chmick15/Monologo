@@ -35,6 +35,7 @@
   "\">Eliminar</button>": "\">Supprimer</button>",
   "Ejercicio: ": "Exercice : ",
   "Ejemplo": "Exemple",
-  "|| 'Ejercicio')": "|| 'Exercice')"
+  "|| 'Ejercicio')": "|| 'Exercice')",
+  "\" title=\"Marcar como favorito\">": "\" title=\"Marquer comme favori\">"
  }
 }

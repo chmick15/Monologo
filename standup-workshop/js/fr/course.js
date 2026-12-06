@@ -94,7 +94,7 @@
               '<span class="module-titles"><strong>' + UTIL.esc(m.titulo) + '</strong><em>' + UTIL.esc(m.sub) + '</em></span>' +
               '<span class="module-pct">' + pctM + ' %</span></summary>' +
               '<div class="module-body"><p><strong>Objectif :</strong> ' + autolinkRefs(m.objetivo) + '</p>' +
-              '<p class="module-meta">' + m.secciones.length + ' secciones de teoría · ' + m.ejercicios.length + ' exercices interactifs</p>' +
+              '<p class="module-meta">' + m.secciones.length + ' sections de théorie · ' + m.ejercicios.length + ' exercices interactifs</p>' +
               '<a class="btn" href="#/modulo/' + (m.slug || m.id) + '">Ouvrir le module</a></div></details>';
           }).join('') + '</div></section>';
       }).join('') +

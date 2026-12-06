@@ -38,7 +38,7 @@
     { cat: 'Scène', t: 'Personnage scénique', def: 'La version de toi que voit le public : cohérente, amplifiée, avec sa logique. Ce n’est pas un faux personnage : c’est toi avec le volume monté (Carter, module 06).' },
     { cat: 'Scène', t: 'Act-out', def: 'Jouer (et non raconter) un personnage de la blague : changer de voix et de corps un instant. Dean : montrer la scène au lieu de la décrire.' },
     { cat: 'Scène', t: 'Pause', def: 'Silence mesuré avant la chute : il crée l’attente et donne au public le temps de rire ensuite. Le rythme de la blague est la musique de la parole (module 15).' },
-    { cat: 'Scène', t: 'Timing', def: 'La colocación exacta de palabras, pausas y respiración. No es rapidez: es precisión.' },
+    { cat: 'Scène', t: 'Timing', def: 'La place exacte des mots, des pauses et du souffle. Pas la vitesse : la précision.' },
     { cat: 'Scène', t: 'Crowd work', def: 'Interaction improvisée avec le public. Ça s’entraîne (module 11) et ça se protège : jamais au prix d’humilier qui que ce soit.' },
     { cat: 'Scène', t: 'Heckler', def: 'Personne du public qui interrompt. Protocole de base : ignorer la première, répondre court à la deuxième, clore la troisième. Jamais plus de trois phrases.' },
     { cat: 'Progression', t: 'Open mic', def: 'Micro ouvert : l’école du circuit. Sets courts, public varié, zéro exigence de qualité : le lieu où le matériel se teste (module 14).' },

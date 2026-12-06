@@ -170,7 +170,7 @@
       var dip = document.createElement('button');
       dip.type = 'button';
       dip.className = 'btn btn-ghost';
-      dip.textContent = '\uD83C\uDF93 Diploma (PDF)';
+      dip.textContent = '\uD83C\uDF93 Diplôme (PDF)';
       dip.title = 'Certificat de progression ou de fin, selon ton avancée';
       dip.addEventListener('click', function () { window.EXPORTER.export({ type: 'diploma' }); });
       actions.appendChild(dip);

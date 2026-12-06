@@ -2100,7 +2100,7 @@
       sec.hidden = false;
       view.querySelector('.an-viejos-lista').innerHTML = ans.map(function (a) {
         return '<article class="item-row"><span class="item-main"><strong>' + UTIL.esc(a.titulo) + '</strong>' +
-          '<span class="muted"> · ' + UTIL.words(a.texto) + ' palabras · ' + UTIL.fmtDate(a.modificado) + '</span></span>' +
+          '<span class="muted"> · ' + UTIL.words(a.texto) + ' mots · ' + UTIL.fmtDate(a.modificado) + '</span></span>' +
           '<button type="button" class="btn btn-sm btn-ghost" data-an-a-texto="' + a.id + '">Transformer en texte</button></article>';
       }).join('');
       view.querySelectorAll('[data-an-a-texto]').forEach(function (b) {
