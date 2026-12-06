@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trad-revisor — vérification orthographique (ES)</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; background: #12151c; color: #e8ebf4;
+    font: 15px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 24px 20px 64px; }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  .sub { color: #9aa3bd; font-size: 13.5px; margin: 0 0 20px; }
+  button, select { background: #232a3e; color: #e8ebf4; border: 1px solid #323b56;
+    border-radius: 8px; padding: 7px 14px; cursor: pointer; font-size: 13.5px; }
+  button:hover { border-color: #e0b34c; }
+  button.prim { background: #e0b34c; color: #1a1508; border-color: #e0b34c; font-weight: 600; }
+  button:disabled { opacity: .45; cursor: default; }
+  .bar { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 16px; }
+  .contador { font-size: 13.5px; color: #9aa3bd; }
+  .contador b { color: #e0b34c; }
+  .card { background: #1b2030; border: 1px solid #323b56; border-radius: 12px; padding: 16px 18px; margin-bottom: 14px; }
+  .card .fich { display: inline-block; background: #232a3e; border-radius: 999px; padding: 2px 10px;
+    font-size: 11.5px; color: #9aa3bd; margin-bottom: 10px; }
+  .card h3 { margin: 10px 0 4px; font-size: 12.5px; color: #e0b34c; }
+  .card pre { background: #12151c; border: 1px solid #323b56; border-radius: 8px; padding: 10px;
+    font: 13px/1.55 ui-monospace, monospace; white-space: pre-wrap; word-break: break-word; margin: 0; }
+  .card textarea, .card input { width: 100%; box-sizing: border-box; background: #12151c; color: #e8ebf4;
+    border: 1px solid #323b56; border-radius: 8px; padding: 10px;
+    font: 14px/1.6 ui-monospace, monospace; }
+  .card .nota { font-family: system-ui, sans-serif; font-size: 13.5px; }
+  .card .check { display: flex; gap: 8px; align-items: center; margin-top: 12px; font-size: 13.5px; }
+  .card .check input { width: auto; }
+  .dif ins { color: #9fd07c; text-decoration: none; background: rgba(125,156,90,.18); }
+  .dif del { color: #d98f8f; text-decoration: line-through; background: rgba(217,143,143,.12); }
+  .nav { display: flex; gap: 10px; align-items: center; justify-content: space-between; margin: 18px 0; }
+  .aviso { background: rgba(224,179,76,.12); border: 1px solid #e0b34c; border-radius: 10px;
+    padding: 12px 14px; font-size: 13.5px; margin-bottom: 16px; }
+  .ayuda { color: #9aa3bd; font-size: 13px; }
+  .vacia { color: #9aa3bd; padding: 30px 0; text-align: center; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Trad-revisor — vérification orthographique (ES)</h1>
+  <p class="sub">Ouvre la <b>sesion-revision.json</b> exportée par trad-taller (mode Révision ES), corrige l’orthographe de chaque reformulation, puis exporte la <b>sesion-revision-corregida.json</b> qui reviendra à l’auteur.</p>
+
+  <div class="bar">
+    <button type="button" class="prim" id="btn-abrir">Ouvrir sesion-revision.json</button>
+    <input type="file" id="file-abrir" accept=".json,application/json" style="display:none">
+    <select id="filtro">
+      <option value="todas">Toutes</option>
+      <option value="pendientes">À vérifier</option>
+      <option value="verificadas">Vérifiées</option>
+    </select>
+    <span class="contador" id="contador"></span>
+  </div>
+
+  <div id="zona"><p class="vacia">Aucune session ouverte.</p></div>
+
+  <div class="nav" id="nav" style="display:none">
+    <button type="button" id="btn-prev">← Précédent</button>
+    <button type="button" class="prim" id="btn-export">Exporter la session corrigée (.json)</button>
+    <button type="button" id="btn-next">Suivant →</button>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var LS = 'trad-revisor-v1';
+  var revisiones = [];
+  var guardados = {};
+  var sel = 0;
+  try { guardados = JSON.parse(localStorage.getItem(LS) || '{}') || {}; } catch (e) { guardados = {}; }
+  function clave(r) { return r.archivo + '\u0000' + r.es; }
+
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+  function palabras(s) { return String(s).split(/(\s+)/); }
+  function diff(oldS, newS) {
+    var a = palabras(oldS).filter(function (w) { return /\S/.test(w); });
+    var b = palabras(newS).filter(function (w) { return /\S/.test(w); });
+    if (a.length * b.length > 40000) return esc(newS);
+    var n = a.length, m = b.length, L = [], i, j;
+    for (i = 0; i <= n; i++) { L[i] = []; for (j = 0; j <= m; j++) L[i][j] = 0; }
+    for (i = n - 1; i >= 0; i--) for (j = m - 1; j >= 0; j--)
+      L[i][j] = a[i] === b[j] ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
+    var out = [], x = 0, y = 0;
+    while (x < n && y < m) {
+      if (a[x] === b[y]) { out.push(esc(a[x])); x++; y++; }
+      else if (L[x + 1][y] >= L[x][y + 1]) { out.push('<del>' + esc(a[x]) + '</del>'); x++; }
+      else { out.push('<ins>' + esc(b[y]) + '</ins>'); y++; }
+    }
+    while (x < n) { out.push('<del>' + esc(a[x]) + '</del>'); x++; }
+    while (y < m) { out.push('<ins>' + esc(b[y]) + '</ins>'); y++; }
+    return out.join(' ');
+  }
+
+  function guardar() {
+    try { localStorage.setItem(LS, JSON.stringify(guardados)); } catch (e) {}
+  }
+
+  function contar() {
+    var v = 0;
+    revisiones.forEach(function (r) { if (estaVerificada(r)) v++; });
+    return v;
+  }
+  function estaVerificada(r) {
+    var g = guardados[clave(r)];
+    return !!(g && g.verificada);
+  }
+
+  function render() {
+    var zona = document.getElementById('zona');
+    var filtro = document.getElementById('filtro').value;
+    var visibles = [];
+    revisiones.forEach(function (r, i) {
+      var v = estaVerificada(r);
+      if (filtro === 'pendientes' && v) return;
+      if (filtro === 'verificadas' && !v) return;
+      visibles.push(i);
+    });
+    document.getElementById('contador').innerHTML = '<b>' + contar() + '</b> / ' + revisiones.length + ' vérifiée(s)';
+    if (!revisiones.length) { zona.innerHTML = '<p class="vacia">Aucune session ouverte.</p>'; document.getElementById('nav').style.display = 'none'; return; }
+    if (sel >= visibles.length) sel = Math.max(0, visibles.length - 1);
+    var idx = visibles[sel];
+    document.getElementById('nav').style.display = 'flex';
+    if (idx === undefined) { zona.innerHTML = '<p class="vacia">Rien dans ce filtre.</p>'; return; }
+    var r = revisiones[idx];
+    var g = guardados[clave(r)] || {};
+    var esFinal = g.esFinal !== undefined ? g.esFinal : r.esNuevo;
+    var html = '<div class="card">' +
+      '<span class="fich">' + esc(r.archivo) + '</span>' +
+      '<span class="fich">' + (sel + 1) + ' / ' + visibles.length + '</span>' +
+      (r.nota ? '<p class="ayuda">Note de l’auteur : ' + esc(r.nota) + '</p>' : '') +
+      '<h3>ES original</h3><pre>' + esc(r.es) + '</pre>' +
+      '<h3>Reformulation de l’auteur (changements surlignés)</h3><pre class="dif">' + diff(r.es, r.esNuevo) + '</pre>' +
+      '<h3>Ta correction (correcteur orthographique du navigateur actif)</h3>' +
+      '<textarea id="rev-final" spellcheck="true" lang="es">' + esc(esFinal) + '</textarea>' +
+      '<h3>Remarque du correcteur</h3>' +
+      '<input class="nota" id="rev-nota-c" value="' + esc(g.notaCorrector || '') + '">' +
+      '<div class="check"><input type="checkbox" id="rev-verif"' + (g.verificada ? ' checked' : '') + '>' +
+      '<label for="rev-verif">Orthographe vérifiée — l’espagnol est correct</label></div>' +
+      '</div>';
+    zona.innerHTML = html;
+    var ta = document.getElementById('rev-final');
+    var guardadoLocal = null;
+    function sincro() {
+      guardados[clave(r)] = {
+        esFinal: document.getElementById('rev-final').value,
+        notaCorrector: document.getElementById('rev-nota-c').value,
+        verificada: document.getElementById('rev-verif').checked
+      };
+      guardar();
+      clearTimeout(guardadoLocal);
+      guardadoLocal = setTimeout(actualizarContador, 300);
+    }
+    [ta, document.getElementById('rev-nota-c'), document.getElementById('rev-verif')].forEach(function (el) {
+      el.addEventListener('change', sincro);
+      if (el.tagName === 'TEXTAREA' || el.tagName === 'INPUT') el.addEventListener('input', sincro);
+    });
+  }
+
+  function actualizarContador() {
+    document.getElementById('contador').innerHTML = '<b>' + contar() + '</b> / ' + revisiones.length + ' vérifiée(s)';
+  }
+
+  function abrir(texto) {
+    var data;
+    try { data = JSON.parse(texto); } catch (e) { alert('Fichier JSON invalide.'); return; }
+    if (!data || !Array.isArray(data.revisiones)) { alert('Ce fichier n’est pas une sesion-revision.json (export du mode Révision ES de trad-taller).'); return; }
+    revisiones = data.revisiones.filter(function (r) { return r.archivo && r.es && r.esNuevo; });
+    sel = 0;
+    render();
+  }
+
+  function exportar() {
+    if (!revisiones.length) { alert('Aucune session ouverte.'); return; }
+    var sinVerificar = revisiones.length - contar();
+    if (sinVerificar && !confirm(sinVerificar + ' révision(s) pas encore marquée(s) « vérifiée(s) ». Exporter quand même ?')) return;
+    var out = revisiones.map(function (r) {
+      var g = guardados[clave(r)] || {};
+      return {
+        archivo: r.archivo,
+        es: r.es,
+        esFinal: g.esFinal !== undefined ? g.esFinal : r.esNuevo,
+        nota: r.nota || '',
+        notaCorrector: g.notaCorrector || '',
+        verificada: !!g.verificada
+      };
+    });
+    var data = { herramienta: 'trad-revisor', version: 1, tipo: 'revision-es-corregida',
+      fecha: new Date().toISOString(), verificadas: contar(), total: revisiones.length, revisiones: out };
+    var blob = new Blob([JSON.stringify(data, null, 1)], { type: 'application/json' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'sesion-revision-corregida.json';
+    a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+  }
+
+  document.getElementById('btn-abrir').addEventListener('click', function () { document.getElementById('file-abrir').click(); });
+  document.getElementById('file-abrir').addEventListener('change', function () {
+    var f = this.files && this.files[0];
+    if (!f) return;
+    var lector = new FileReader();
+    lector.onload = function () { abrir(String(lector.result)); };
+    lector.readAsText(f);
+  });
+  document.getElementById('filtro').addEventListener('change', function () { sel = 0; render(); });
+  document.getElementById('btn-prev').addEventListener('click', function () { if (sel > 0) { sel--; render(); } });
+  document.getElementById('btn-next').addEventListener('click', function () { sel++; render(); });
+  document.getElementById('btn-export').addEventListener('click', exportar);
+  document.addEventListener('keydown', function (e) {
+    if (e.target.tagName === 'TEXTAREA' || e.target.tagName === 'INPUT') return;
+    if (e.key === 'ArrowLeft' && sel > 0) { sel--; render(); }
+    if (e.key === 'ArrowRight') { sel++; render(); }
+  });
+})();
+</script>
+</body>
+</html>
