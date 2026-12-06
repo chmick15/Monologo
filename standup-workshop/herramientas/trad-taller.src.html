@@ -195,26 +195,46 @@
   function importarCorregida(texto) {
     var data;
     try { data = JSON.parse(texto); } catch (e) { alert('Fichier JSON invalide.'); return; }
+    if (Array.isArray(data.propuestas)) {
+      var nf = 0;
+      data.propuestas.forEach(function (p) {
+        if (!p.archivo || !p.es || !p.fr) return;
+        if (!sesion[p.archivo]) sesion[p.archivo] = {};
+        sesion[p.archivo][p.es] = p.fr;
+        nf++;
+      });
+      guardarSesion();
+      render();
+      alert(nf + ' proposition(s) FR rechargée(s) dans la session.');
+      return;
+    }
     var lista = data.revisiones;
-    if (!Array.isArray(lista)) { alert('Ce fichier n’est pas une session de révision.'); return; }
+    if (!Array.isArray(lista)) { alert('Ce fichier n’est ni une session FR (propuestas) ni une session de révision (revisiones).'); return; }
+    var corregida = data.tipo === 'revision-es-corregida';
     var n = 0;
     lista.forEach(function (r) {
-      if (!r.archivo || !r.es || !r.esFinal) return;
+      var esNuevo = r.esFinal || r.esNuevo;
+      if (!r.archivo || !r.es || !esNuevo) return;
       if (!rev[r.archivo]) rev[r.archivo] = {};
       var previa = rev[r.archivo][r.es] || {};
-      rev[r.archivo][r.es] = { esNuevo: r.esFinal, nota: previa.nota || r.nota || '',
-        estado: 'verificado', notaCorrector: r.notaCorrector || '' };
+      rev[r.archivo][r.es] = { esNuevo: esNuevo, nota: previa.nota || r.nota || '',
+        estado: corregida || r.verificada ? 'verificado' : 'reformulado', notaCorrector: r.notaCorrector || '' };
       n++;
     });
     guardarRev();
     render();
-    alert(n + ' révision(s) marquée(s) « orthographe vérifiée ».');
+    alert(n + ' révision(s) rechargée(s)' + (corregida ? ' « orthographe vérifiée »' : '') + '.');
   }
 
   var RE = /\b(para|porque|entonces|cuando|donde|ahora|despue\u0301s|despu\u00e9s|tambi\u00e9n|pero|sobre|todos|todas|esto|aquel|mismo|nada|alguien|peque\u00f1o|n\u00famero|texto|chiste|chistes|guardado|guardando|guardar|borrar|editar|a\u00f1adir|nuevo|nueva|nuevos|nuevas|buscar|filtro|orden|estado|estados|cancelar|cerrar|abrir|empezar|comenzar|siguiente|anterior|paso|pasos|consejo|consejos|ejercicio|ejercicios|m\u00f3dulo|m\u00f3dulos|sesi\u00f3n|sesiones|semana|a\u00f1o|veces|escribir|escrito|escritos|idea|ideas|bit|bits|responde|responder|respuesta|elige|elijas|elijes|minuto|minutos|d\u00eda|d\u00edas)\b/gi;
   var ZONAS = ['#view', '.topbar', '#sidebar', '#search-panel', '.footer', '#toast', '#timer-widget'];
 
   function normar(s) { return s.replace(/\s+/g, ' ').trim().toLowerCase(); }
+
+  var LS_PAGINAS = 'trad-taller-paginas-v1';
+  var paginas = {};
+  try { paginas = JSON.parse(localStorage.getItem(LS_PAGINAS) || '{}') || {}; } catch (e) { paginas = {}; }
+  function guardarPaginas() { try { localStorage.setItem(LS_PAGINAS, JSON.stringify(paginas)); } catch (e) {} }
 
   var items = [];
   var sel = -1;
@@ -241,6 +261,12 @@
       }
     });
     items.sort(function (a, b) { return a.texto.length - b.texto.length; });
+    var ruta = location.hash || '(accueil)';
+    var p = paginas[ruta] = paginas[ruta] || { vus: 0, frFaits: 0, revFaits: 0 };
+    p.vus = Math.max(p.vus, items.length);
+    p.frFaits = items.filter(function (it) { return it.candidatos.some(function (c) { return sesion[c.a] && sesion[c.a][c.r]; }); }).length;
+    p.revFaits = items.filter(function (it) { return estadoRevDe(it); }).length;
+    guardarPaginas();
     sel = -1;
     render();
   }
@@ -265,6 +291,8 @@
 
   function renderCobertura() {
     var html = '<p class="contador">Mode <b>' + (MODO === 'rev-es' ? 'Révision ES' : 'Traduction FR') + '</b> · <b>' + items.length + '</b> fragment(s) espagnol(s) visible(s) sur cette page';
+    var p = paginas[location.hash || '(accueil)'];
+    if (p) html += ' · sur cette page : <b>' + (MODO === 'trad' ? p.frFaits : p.revFaits) + '</b>/' + p.vus + ' déjà traité(s)';
     if (MODO === 'trad') html += ' · <b>' + contarSesion() + '</b> proposition(s) FR en session';
     else html += ' · <b>' + contarRev() + '</b> révision(s) ES (<b>' + contarRev('verificado') + '</b> orthographe vérifiée)';
     html += '</p>';
@@ -394,11 +422,20 @@
       '<tr><td>4. Appliqué à l’app</td><td class="n">scripts trad-revisar / trad-aplicar</td></tr>' +
       '</tbody></table></div>';
     html += '<div class="acciones" style="margin-top:12px"><button type="button" class="prim" id="rev-export">Exporter la révision ES (.json)</button>' +
-      '<button type="button" id="rev-importar-btn">Charger la session corrigée</button>' +
+      '<button type="button" id="rev-importar-btn">Charger une session (.json)</button>' +
       '<input type="file" id="trad-importar" accept=".json,application/json"></div>' +
       '<p class="ayuda" style="margin-top:6px">1. Exporte <b>sesion-revision.json</b> → ouvre-le dans <b>herramientas/trad-revisor.html</b> (la personne corrige l’orthographe et exporte la session corrigée).<br>' +
-      '2. Recharge ici la session corrigée → les révisions passent en « orthographe vérifiée ».<br>' +
+      '2. Recharge ici la session corrigée → les révisions passent en « orthographe vérifiée ». Le même bouton recharge aussi une session FR (propuestas) ou une révision non corrigée — exporte régulièrement pour ne rien perdre.<br>' +
       '3. Dans le repo : <b>node herramientas/trad-revisar.mjs sesion-revision-corregida.json --generar</b> (remplace l’ES dans les sources, re-clé les dicts, régénère js/fr + trad-taller.html).</p>';
+    var rutas = Object.keys(paginas);
+    if (rutas.length) {
+      html += '<div class="trad-item" style="margin-top:12px"><div class="t">Progression par page</div><table><thead><tr><th>Page</th><th class="n">Frag.</th><th class="n">FR</th><th class="n">Rév.</th></tr></thead><tbody>';
+      rutas.sort(function (a, b) { return paginas[b].vus - paginas[a].vus; }).forEach(function (r2) {
+        var pg = paginas[r2];
+        html += '<tr><td>' + esc(r2) + '</td><td class="n">' + pg.vus + '</td><td class="n">' + pg.frFaits + '</td><td class="n">' + pg.revFaits + '</td></tr>';
+      });
+      html += '</tbody></table><div class="acciones" style="margin-top:8px"><button type="button" id="pag-vidar" class="mini">Réinitialiser la progression</button></div></div>';
+    }
     html += '<div class="trad-item" style="margin-top:12px"><div class="t">Propositions FR (Traduction)</div><div class="meta"><span class="fich">' + contarSesion() + ' proposition(s)</span></div></div>';
     archivos.forEach(function (a) {
       var claves = Object.keys(sesion[a]);
@@ -418,6 +455,10 @@
     });
     var rex = document.getElementById('rev-export');
     if (rex) rex.addEventListener('click', exportarRevision);
+    var pv = document.getElementById('pag-vidar');
+    if (pv) pv.addEventListener('click', function () {
+      if (confirm('Réinitialiser la progression par page ?')) { paginas = {}; guardarPaginas(); render(); }
+    });
     var rim = document.getElementById('rev-importar-btn');
     var rin = document.getElementById('trad-importar');
     if (rim && rin) {
@@ -447,10 +488,16 @@
   }
 
   function renderMapa() {
-    var filas = Object.keys(TRAD_DATA.reporte).map(function (k) { return [k, TRAD_DATA.reporte[k].restos || 0]; })
-      .sort(function (a, b) { return b[1] - a[1]; });
-    var html = '<p class="ayuda"><b>Carte de couverture</b> — restos espagnols détectés par <b>generar-fr.mjs</b> (analyse statique, mise à jour à chaque génération). Le voile de l\u2019onglet Couverture, lui, montre ce qui s\u2019affiche vraiment à l\u2019écran.</p><table><thead><tr><th>Fichier</th><th class="n">Restos</th></tr></thead><tbody>';
-    filas.forEach(function (f) { html += '<tr><td>' + esc(f[0]) + '</td><td class="n">' + f[1] + '</td></tr>'; });
+    var filas = Object.keys(TRAD_DATA.reporte).map(function (k) {
+      var r = TRAD_DATA.reporte[k] || {};
+      return [k, r.restosTexto !== undefined ? r.restosTexto : (r.restos || 0), r.restosTech !== undefined ? r.restosTech : null];
+    }).sort(function (a, b) { return b[1] - a[1]; });
+    var totT = 0, totC = 0;
+    filas.forEach(function (f) { totT += f[1]; if (f[2] !== null) totC += f[2]; });
+    var html = '<p class="ayuda"><b>Carte de couverture</b> — restos espagnols détectés par <b>generar-fr.mjs</b> (analyse statique). <b>Texte</b> = espagnol visible réel à traduire · <b>Tech</b> = identifiants, routes, ids (pas à traduire). Le voile de l\u2019onglet Couverture, lui, montre ce qui s\u2019affiche vraiment à l\u2019écran.</p>' +
+      '<p class="contador">Total : <b>' + totT + '</b> restos texte · <b>' + totC + '</b> tech</p>' +
+      '<table><thead><tr><th>Fichier</th><th class="n">Texte</th><th class="n">Tech</th></tr></thead><tbody>';
+    filas.forEach(function (f) { html += '<tr><td>' + esc(f[0]) + '</td><td class="n">' + f[1] + '</td><td class="n">' + (f[2] === null ? '—' : f[2]) + '</td></tr>'; });
     html += '</tbody></table>';
     corps.innerHTML = html;
   }
